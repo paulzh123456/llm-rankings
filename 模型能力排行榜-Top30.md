@@ -1,6 +1,6 @@
 # 大模型能力分类排行榜（Top 30）· HF + LLM Stats + OpenRouter 三数据源
 
-> 汇总生成时间：**2026-11-11 20:46（UTC+8）**　|　共 **308** 张榜单、**8530** 条模型条目
+> 汇总生成时间：**2026-11-11 22:27（UTC+8）**　|　共 **308** 张榜单、**8530** 条模型条目
 > **有效数据基础：最近 3 个月（截止 2026-08-11）**　|　全量库 **318** 张 / **8764** 条；窗口外 **10** 张（见附录 C，未删除、可切「全部」找回）
 
 ## 说明（必读）
@@ -8171,34 +8171,34 @@
 ### LLM Stats 综合榜 · 代码与软件工程
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=code，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=code，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 50.74 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
-| 2 | Claude Opus 5.5 | anthropic | 48.8 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
-| 3 | Claude Sonnet 5.5 | anthropic | 47.07 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
+| 1 | Claude Fable 5.2 | anthropic | 50.74 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Opus 5.5 | anthropic | 48.8 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 3 | Claude Sonnet 5.5 | anthropic | 47.07 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
 | 4 | Gemini 4 Carbon | google | 46.43 | model_id=gemini-4-carbon；open_weight=False |
-| 5 | Claude Mythos 5.2 | anthropic | 45.14 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8 |
-| 6 | GPT-6 Astra | openai | 45.11 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
+| 5 | Claude Mythos 5.2 | anthropic | 45.14 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 6 | GPT-6 Astra | openai | 45.11 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
 | 7 | Claude Mythos Preview | anthropic | 43.23 | model_id=claude-mythos-preview；open_weight=False |
-| 8 | Claude Fable 5 | anthropic | 43.02 | model_id=claude-fable-5；open_weight=False；min_input_price=10 |
+| 8 | Claude Fable 5 | anthropic | 43.02 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
 | 9 | Muse Wonder Full | meta | 42.98 | model_id=muse-wonder-full-1.0；open_weight=False |
-| 10 | Gemini 4 Argon | google | 42.26 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
-| 11 | Kimi K3.1 Pro | moonshotai | 41.73 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
-| 12 | GPT-5.6 Sol | openai | 41.63 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
-| 13 | Muse Wonder | meta | 40.43 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4 |
+| 10 | Gemini 4 Argon | google | 42.26 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 11 | Kimi K3.1 Pro | moonshotai | 41.73 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 12 | GPT-5.6 Sol | openai | 41.63 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 13 | Muse Wonder | meta | 40.43 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
 | 14 | DeepSeek-V4.1-Flash | deepseek | 40.08 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
 | 15 | Kimi K3 | moonshotai | 39.97 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 16 | DeepSeek-V4.1-Flash-1017 | deepseek | 39.78 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
 | 17 | GLM-5.3 | zai-org | 39.11 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
 | 18 | Muse Spark 1.3 | meta | 38.98 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 19 | GPT-6.1 Sol | openai | 38.81 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2 |
-| 20 | Claude Opus 5 | anthropic | 38.78 | model_id=claude-opus-5；open_weight=False；min_input_price=5 |
-| 21 | Claude Opus 4.8 | anthropic | 38.43 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 19 | GPT-6.1 Sol | openai | 38.81 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 20 | Claude Opus 5 | anthropic | 38.78 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 21 | Claude Opus 4.8 | anthropic | 38.43 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 22 | Claude Haiku 5.5 | anthropic | 38.4 | model_id=claude-haiku-5-5；open_weight=False；min_input_price=0.1 |
 | 23 | MiMo-V2.6-Pro | xiaomi | 38.34 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
-| 24 | GPT-5.6 Terra | openai | 38.29 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 24 | GPT-5.6 Terra | openai | 38.29 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 25 | DeepSeek-V4-Pro-0813 | deepseek | 38.13 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
 | 26 | MiniMax M3.1 Flash | minimax | 38.03 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
 | 27 | LongCat-2.5 | meituan | 38.03 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
@@ -8209,39 +8209,39 @@
 ### LLM Stats 综合榜 · 数学
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=math，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=math，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | Claude Mythos Preview | anthropic | 47.31 | model_id=claude-mythos-preview；open_weight=False |
-| 2 | Claude Fable 5.2 | anthropic | 46.8 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
-| 3 | Claude Fable 5.1 | anthropic | 43.84 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10 |
-| 4 | Claude Opus 5 | anthropic | 42.99 | model_id=claude-opus-5；open_weight=False；min_input_price=5 |
+| 2 | Claude Fable 5.2 | anthropic | 46.8 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 3 | Claude Fable 5.1 | anthropic | 43.84 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
+| 4 | Claude Opus 5 | anthropic | 42.99 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
 | 5 | Qwen3.7 Max | qwen | 42.68 | model_id=qwen3.7-max；open_weight=False；min_input_price=1.25 |
-| 6 | Gemini 3.1 Pro | google | 42.56 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2 |
-| 7 | Claude Opus 5.5 | anthropic | 42.15 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
+| 6 | Gemini 3.1 Pro | google | 42.56 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2.0 |
+| 7 | Claude Opus 5.5 | anthropic | 42.15 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
 | 8 | Kimi K3 | moonshotai | 41.95 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 9 | Claude Fable 5 | anthropic | 41.82 | model_id=claude-fable-5；open_weight=False；min_input_price=10 |
+| 9 | Claude Fable 5 | anthropic | 41.82 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
 | 10 | GLM-5.3 | zai-org | 41.7 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
 | 11 | Grok-4 Heavy | xai | 41.65 | model_id=grok-4-heavy；open_weight=False |
 | 12 | GLM-5.2 | zai-org | 41.38 | model_id=glm-5.2；open_weight=True；min_input_price=0.75 |
 | 13 | Muse Spark 1.1 | meta | 41.13 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
-| 14 | Claude Opus 4.6 | anthropic | 40.47 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5 |
+| 14 | Claude Opus 4.6 | anthropic | 40.47 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
 | 15 | DeepSeek-V4-Pro-Max | deepseek | 40.16 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
 | 16 | Muse Spark | meta | 40.08 | model_id=muse-spark；open_weight=False |
-| 17 | Claude Opus 4.8 | anthropic | 39.8 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 17 | Claude Opus 4.8 | anthropic | 39.8 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 18 | Seed 2.1 Pro | bytedance | 39.64 | model_id=seed-2.1-pro；open_weight=False |
-| 19 | Claude Opus 4.7 | anthropic | 39.43 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5 |
+| 19 | Claude Opus 4.7 | anthropic | 39.43 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
 | 20 | Qwen3.7-Plus | qwen | 39.37 | model_id=qwen3.7-plus；open_weight=False |
 | 21 | DeepSeek-V4-Flash-Max | deepseek | 39.15 | model_id=deepseek-v4-flash-max；open_weight=True；min_input_price=0.09 |
 | 22 | Seed 2.1 Turbo | bytedance | 38.9 | model_id=seed-2.1-turbo；open_weight=False |
 | 23 | Qwen3.6 Plus | qwen | 38.83 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
 | 24 | GPT-5.2 Pro | openai | 38.5 | model_id=gpt-5.2-pro-2025-12-11；open_weight=False |
-| 25 | Kimi K3.1 Pro | moonshotai | 38.46 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
-| 26 | GPT-5.5 | openai | 38.44 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
+| 25 | Kimi K3.1 Pro | moonshotai | 38.46 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 26 | GPT-5.5 | openai | 38.44 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
 | 27 | Hy4 preview | tencent | 38.29 | model_id=hy4-preview；open_weight=True |
 | 28 | DeepSeek-V4-Pro-0813 | deepseek | 38.27 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
-| 29 | Claude Sonnet 5.5 | anthropic | 37.96 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
+| 29 | Claude Sonnet 5.5 | anthropic | 37.96 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
 | 30 | Sakana Namazu | sakana | 37.78 | model_id=sakana-namazu；open_weight=False；min_input_price=0.95 |
 
 ---
@@ -8249,32 +8249,32 @@
 ### LLM Stats 综合榜 · 推理
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=reasoning，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=reasoning，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 60.25 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
-| 2 | Claude Opus 5.5 | anthropic | 57.6 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
-| 3 | Claude Sonnet 5.5 | anthropic | 55.63 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
-| 4 | GPT-6 Astra | openai | 55.39 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
+| 1 | Claude Fable 5.2 | anthropic | 60.25 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Opus 5.5 | anthropic | 57.6 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 3 | Claude Sonnet 5.5 | anthropic | 55.63 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 4 | GPT-6 Astra | openai | 55.39 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
 | 5 | Claude Mythos Preview | anthropic | 54.67 | model_id=claude-mythos-preview；open_weight=False |
-| 6 | Kimi K3.1 Pro | moonshotai | 53.91 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
+| 6 | Kimi K3.1 Pro | moonshotai | 53.91 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 7 | Gemini 4 Carbon | google | 53.48 | model_id=gemini-4-carbon；open_weight=False |
-| 8 | Claude Mythos 5.2 | anthropic | 53.32 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8 |
-| 9 | Claude Opus 5 | anthropic | 52.59 | model_id=claude-opus-5；open_weight=False；min_input_price=5 |
-| 10 | Gemini 4 Argon | google | 51.32 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
-| 11 | GPT-5.6 Sol | openai | 51.16 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
-| 12 | GPT-6.1 Sol | openai | 50.29 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2 |
+| 8 | Claude Mythos 5.2 | anthropic | 53.32 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 9 | Claude Opus 5 | anthropic | 52.59 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 10 | Gemini 4 Argon | google | 51.32 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 11 | GPT-5.6 Sol | openai | 51.16 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 12 | GPT-6.1 Sol | openai | 50.29 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
 | 13 | Kimi K3 | moonshotai | 50.24 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 14 | Muse Spark 1.3 | meta | 50.09 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 15 | Claude Fable 5 | anthropic | 50.04 | model_id=claude-fable-5；open_weight=False；min_input_price=10 |
+| 15 | Claude Fable 5 | anthropic | 50.04 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
 | 16 | GLM-5.3 | zai-org | 49.79 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
-| 17 | Claude Fable 5.1 | anthropic | 49.56 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10 |
-| 18 | Claude Opus 4.8 | anthropic | 49.22 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 17 | Claude Fable 5.1 | anthropic | 49.56 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
+| 18 | Claude Opus 4.8 | anthropic | 49.22 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 19 | Qwen3.8 Max | qwen | 49.13 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
 | 20 | Hy4 preview | tencent | 48.87 | model_id=hy4-preview；open_weight=True |
 | 21 | Muse Spark 1.1 | meta | 48.64 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
-| 22 | GPT-6.1 Terra | openai | 48.34 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1 |
+| 22 | GPT-6.1 Terra | openai | 48.34 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
 | 23 | LongCat-2.5 | meituan | 48.04 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
 | 24 | Qwen3.8-Flash-Next | qwen | 48.01 | model_id=qwen3.8-flash-next；open_weight=True |
 | 25 | Qwen3.8 Flash | qwen | 47.93 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
@@ -8289,45 +8289,45 @@
 ### LLM Stats 综合榜 · 通用能力
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=general，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=general，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 61.25 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
-| 2 | Claude Mythos 5.2 | anthropic | 59.62 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8 |
-| 3 | Claude Opus 5.5 | anthropic | 58.9 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
+| 1 | Claude Fable 5.2 | anthropic | 61.25 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Mythos 5.2 | anthropic | 59.62 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 3 | Claude Opus 5.5 | anthropic | 58.9 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
 | 4 | Gemini 4 Carbon | google | 57.48 | model_id=gemini-4-carbon；open_weight=False |
-| 5 | Claude Sonnet 5.5 | anthropic | 57.16 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
-| 6 | GPT-6 Astra | openai | 56.84 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
-| 7 | Kimi K3.1 Pro | moonshotai | 55.15 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
+| 5 | Claude Sonnet 5.5 | anthropic | 57.16 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 6 | GPT-6 Astra | openai | 56.84 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 7 | Kimi K3.1 Pro | moonshotai | 55.15 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 8 | Claude Mythos Preview | anthropic | 53.85 | model_id=claude-mythos-preview；open_weight=False |
-| 9 | Gemini 4 Argon | google | 53.81 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
-| 10 | GPT-6.1 Sol | openai | 53.07 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2 |
-| 11 | Claude Opus 5 | anthropic | 52.99 | model_id=claude-opus-5；open_weight=False；min_input_price=5 |
+| 9 | Gemini 4 Argon | google | 53.81 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 10 | GPT-6.1 Sol | openai | 53.07 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 11 | Claude Opus 5 | anthropic | 52.99 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
 | 12 | Muse Wonder Full | meta | 52.75 | model_id=muse-wonder-full-1.0；open_weight=False |
-| 13 | Claude Fable 5 | anthropic | 52.42 | model_id=claude-fable-5；open_weight=False；min_input_price=10 |
-| 14 | GPT-5.6 Sol | openai | 52.36 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
-| 15 | Claude Fable 5.1 | anthropic | 52.16 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10 |
+| 13 | Claude Fable 5 | anthropic | 52.42 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
+| 14 | GPT-5.6 Sol | openai | 52.36 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 15 | Claude Fable 5.1 | anthropic | 52.16 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
 | 16 | Muse Spark 1.3 | meta | 51.93 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
 | 17 | Kimi K3 | moonshotai | 51.17 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 18 | DeepSeek-V4.1-Flash-1017 | deepseek | 50.67 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
 | 19 | Qwen3.8 Max | qwen | 50.3 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
 | 20 | GLM-5.3 | zai-org | 50.23 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
 | 21 | LongCat-2.5 | meituan | 49.74 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 22 | Muse Wonder | meta | 49.62 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4 |
-| 23 | Claude Opus 4.8 | anthropic | 49.3 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 22 | Muse Wonder | meta | 49.62 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
+| 23 | Claude Opus 4.8 | anthropic | 49.3 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 24 | DeepSeek-V4-Pro-0813 | deepseek | 49.27 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
 | 25 | DeepSeek-V4.1-Flash | deepseek | 49.18 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
 | 26 | Claude Haiku 5.5 | anthropic | 49.13 | model_id=claude-haiku-5-5；open_weight=False；min_input_price=0.1 |
 | 27 | Hy4 preview | tencent | 48.86 | model_id=hy4-preview；open_weight=True |
-| 28 | GPT-5.6 Terra | openai | 48.68 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 28 | GPT-5.6 Terra | openai | 48.68 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 
 ---
 
 ### LLM Stats 综合榜 · 对话
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=chat，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=chat，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8336,8 +8336,8 @@
 | 3 | Nova 2 Pro | amazon | 29.89 | model_id=nova-2-pro；open_weight=False |
 | 4 | Qwen3.5-397B-A17B | qwen | 29.31 | model_id=qwen3.5-397b-a17b；open_weight=True；min_input_price=0.45 |
 | 5 | Nova 2 Lite | amazon | 28.92 | model_id=nova-2-lite；open_weight=False；min_input_price=0.3 |
-| 6 | Qwen3.5-27B | qwen | 28.63 | model_id=qwen3.5-27b；open_weight=True；min_input_price=0.26 |
-| 7 | Muse Glimmer-30B | meta | 28.63 | model_id=muse-glimmer-30b；open_weight=True；min_input_price=0.3 |
+| 6 | Muse Glimmer-30B | meta | 28.63 | model_id=muse-glimmer-30b；open_weight=True；min_input_price=0.3 |
+| 7 | Qwen3.5-27B | qwen | 28.63 | model_id=qwen3.5-27b；open_weight=True；min_input_price=0.26 |
 | 8 | Qwen3 Max Thinking | qwen | 28.55 | model_id=qwen3-max-thinking；open_weight=False；min_input_price=1.2 |
 | 9 | Qwen3.7-Plus | qwen | 27.77 | model_id=qwen3.7-plus；open_weight=False |
 | 10 | Claude 3.7 Sonnet | anthropic | 27.71 | model_id=claude-3-7-sonnet-20250219；open_weight=False |
@@ -8345,7 +8345,7 @@
 | 12 | LongCat-Flash-Thinking-2601 | meituan | 27.21 | model_id=longcat-flash-thinking-2601；open_weight=True |
 | 13 | Qwen3.7 Max | qwen | 26.76 | model_id=qwen3.7-max；open_weight=False；min_input_price=1.25 |
 | 14 | Qwen3.6 Plus | qwen | 26.72 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
-| 15 | Claude Sonnet 4.5 | anthropic | 26.7 | model_id=claude-sonnet-4-5-20250929；open_weight=False；min_input_price=3 |
+| 15 | Claude Sonnet 4.5 | anthropic | 26.7 | model_id=claude-sonnet-4-5-20250929；open_weight=False；min_input_price=3.0 |
 | 16 | GPT-5 | openai | 26.66 | model_id=gpt-5-2025-08-07；open_weight=False |
 | 17 | Claude Opus 4.1 | anthropic | 25.2 | model_id=claude-opus-4-1-20250805；open_weight=False |
 | 18 | Seed 1.8 | bytedance | 25.15 | model_id=seed-1.8；open_weight=False；min_input_price=0.25 |
@@ -8367,25 +8367,25 @@
 ### LLM Stats 综合榜 · 长上下文
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=long_context，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=long_context，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | Muse Spark 1.3 | meta | 31.67 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 2 | GPT-5.6 Sol | openai | 30.81 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 2 | GPT-5.6 Sol | openai | 30.81 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 3 | Gemini 3.7 Flash | google | 29.65 | model_id=gemini-3.7-flash；open_weight=False；min_input_price=0.75 |
 | 4 | Beam 1.0 | reflection | 29.25 | model_id=beam-1.0-501b-a23b；open_weight=True；min_input_price=0.4 |
-| 5 | Gemini 4 Argon | google | 28.63 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
+| 5 | Gemini 4 Argon | google | 28.63 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 6 | Qwen3.8 Max | qwen | 27.78 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
 | 7 | Seed 2.1 Pro | bytedance | 27.58 | model_id=seed-2.1-pro；open_weight=False |
 | 8 | Seed 2.1 Turbo | bytedance | 27.4 | model_id=seed-2.1-turbo；open_weight=False |
 | 9 | Solar Mini 4 | upstage | 26.52 | model_id=solar-mini4；open_weight=False；min_input_price=0.1 |
 | 10 | Qwen3.7-Plus | qwen | 25.87 | model_id=qwen3.7-plus；open_weight=False |
 | 11 | Gemini 4 Carbon | google | 25.81 | model_id=gemini-4-carbon；open_weight=False |
-| 12 | GPT-5.6 Terra | openai | 25.34 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 12 | GPT-5.6 Terra | openai | 25.34 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 13 | Muse Glimmer-30B | meta | 24.97 | model_id=muse-glimmer-30b；open_weight=True；min_input_price=0.3 |
 | 14 | Gemini 3.8 Flash | google | 24.73 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
-| 15 | Claude Opus 4.6 | anthropic | 23.87 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5 |
+| 15 | Claude Opus 4.6 | anthropic | 23.87 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
 | 16 | Qwen3.6 Plus | qwen | 23.48 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
 | 17 | Mercury 3 | inceptionlabs | 22.94 | model_id=mercury-3；open_weight=False；min_input_price=0.1 |
 | 18 | Kimi K2.5 | moonshotai | 22.88 | model_id=kimi-k2.5；open_weight=True |
@@ -8395,10 +8395,10 @@
 | 22 | K2 Horizon 375B-A23B | ifm | 21.18 | model_id=k2-horizon-375b-a23b；open_weight=True |
 | 23 | Qwen3.5-122B-A10B | qwen | 21.12 | model_id=qwen3.5-122b-a10b；open_weight=True；min_input_price=0.29 |
 | 24 | GPT-5.6 Luna | openai | 20.44 | model_id=gpt-5.6-luna；open_weight=False；min_input_price=0.2 |
-| 25 | GPT-5.5 | openai | 20.3 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
+| 25 | GPT-5.5 | openai | 20.3 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
 | 26 | Qwen3.5-27B | qwen | 20.21 | model_id=qwen3.5-27b；open_weight=True；min_input_price=0.26 |
 | 27 | Hy3 | tencent | 20.14 | model_id=hy3；open_weight=True；min_input_price=0.14 |
-| 28 | Claude Opus 4.8 | anthropic | 19.83 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 28 | Claude Opus 4.8 | anthropic | 19.83 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 29 | MiniCPM-SALA | openbmb | 19.75 | model_id=minicpm-sala；open_weight=True |
 | 30 | MiniMax M1 80K | minimax | 19.5 | model_id=minimax-m1-80k；open_weight=True |
 
@@ -8407,7 +8407,7 @@
 ### LLM Stats 综合榜 · 指令遵循
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=instruction_following，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=instruction_following，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8447,7 +8447,7 @@
 ### LLM Stats 综合榜 · 写作
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=writing，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=writing，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8487,113 +8487,113 @@
 ### LLM Stats 综合榜 · Agent
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=agents，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=agents，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 47.12 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
-| 2 | Claude Mythos 5.2 | anthropic | 44.62 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8 |
-| 3 | Claude Opus 5.5 | anthropic | 44.49 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
+| 1 | Claude Fable 5.2 | anthropic | 47.12 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Mythos 5.2 | anthropic | 44.62 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 3 | Claude Opus 5.5 | anthropic | 44.49 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
 | 4 | Gemini 4 Carbon | google | 44.41 | model_id=gemini-4-carbon；open_weight=False |
-| 5 | GPT-6 Astra | openai | 43.33 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
-| 6 | Claude Sonnet 5.5 | anthropic | 42.7 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
-| 7 | Kimi K3.1 Pro | moonshotai | 40.88 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
+| 5 | GPT-6 Astra | openai | 43.33 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 6 | Claude Sonnet 5.5 | anthropic | 42.7 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 7 | Kimi K3.1 Pro | moonshotai | 40.88 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 8 | Muse Wonder Full | meta | 40.86 | model_id=muse-wonder-full-1.0；open_weight=False |
-| 9 | Gemini 4 Argon | google | 40.53 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
+| 9 | Gemini 4 Argon | google | 40.53 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 10 | DeepSeek-V4.1-Flash-1017 | deepseek | 38.66 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
-| 11 | GPT-5.6 Sol | openai | 38.23 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
-| 12 | Claude Fable 5 | anthropic | 38.05 | model_id=claude-fable-5；open_weight=False；min_input_price=10 |
-| 13 | Muse Wonder | meta | 37.81 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4 |
-| 14 | GPT-6.1 Terra | openai | 37.74 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1 |
+| 11 | GPT-5.6 Sol | openai | 38.23 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 12 | Claude Fable 5 | anthropic | 38.05 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
+| 13 | Muse Wonder | meta | 37.81 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
+| 14 | GPT-6.1 Terra | openai | 37.74 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
 | 15 | DeepSeek-V4.1-Flash | deepseek | 37.72 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 16 | Claude Opus 5 | anthropic | 37.66 | model_id=claude-opus-5；open_weight=False；min_input_price=5 |
-| 17 | Claude Fable 5.1 | anthropic | 37.65 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10 |
+| 16 | Claude Opus 5 | anthropic | 37.66 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 17 | Claude Fable 5.1 | anthropic | 37.65 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
 | 18 | Muse Spark 1.3 | meta | 37.64 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 19 | GPT-6.1 Sol | openai | 37.56 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2 |
+| 19 | GPT-6.1 Sol | openai | 37.56 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
 | 20 | Kimi K3 | moonshotai | 36.89 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 21 | GLM-5.3 | zai-org | 36.4 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
 | 22 | LongCat-2.5 | meituan | 35.79 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
 | 23 | Claude Mythos Preview | anthropic | 35.77 | model_id=claude-mythos-preview；open_weight=False |
 | 24 | MiMo-V2.6-Pro | xiaomi | 35.69 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
-| 25 | Qwen3.8 Max | qwen | 35.42 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 26 | MiniMax M3.1 Flash | minimax | 35.42 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
+| 25 | MiniMax M3.1 Flash | minimax | 35.42 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
+| 26 | Qwen3.8 Max | qwen | 35.42 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
 | 27 | SWE-2 | cognition | 35.09 | model_id=swe-2；open_weight=False |
-| 28 | GPT-5.6 Terra | openai | 35.03 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 28 | GPT-5.6 Terra | openai | 35.03 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 
 ---
 
 ### LLM Stats 综合榜 · 工具调用
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=tool_calling，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=tool_calling，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Mythos 5.2 | anthropic | 38.01 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8 |
-| 2 | Claude Fable 5.2 | anthropic | 37.12 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
-| 3 | Claude Sonnet 5.5 | anthropic | 35.11 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
-| 4 | GPT-6 Astra | openai | 34.87 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
+| 1 | Claude Mythos 5.2 | anthropic | 38.01 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Fable 5.2 | anthropic | 37.12 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 3 | Claude Sonnet 5.5 | anthropic | 35.11 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 4 | GPT-6 Astra | openai | 34.87 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
 | 5 | Gemini 4 Carbon | google | 34.31 | model_id=gemini-4-carbon；open_weight=False |
-| 6 | Claude Opus 5.5 | anthropic | 33.36 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
-| 7 | GPT-6.1 Terra | openai | 32.36 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1 |
+| 6 | Claude Opus 5.5 | anthropic | 33.36 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 7 | GPT-6.1 Terra | openai | 32.36 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
 | 8 | DeepSeek-V4.1-Flash | deepseek | 31.88 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 9 | Gemini 4 Argon | google | 31.38 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
+| 9 | Gemini 4 Argon | google | 31.38 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 10 | DeepSeek-V4.1-Flash-1017 | deepseek | 31.04 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
 | 11 | Llama 3.1 405B Instruct | meta | 30.82 | model_id=llama-3.1-405b-instruct；open_weight=True |
 | 12 | Muse Spark 1.3 | meta | 30.63 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 13 | Mistral Large 4 | mistral | 30.62 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
-| 14 | Kimi K3 | moonshotai | 30.62 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
+| 13 | Kimi K3 | moonshotai | 30.62 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
+| 14 | Mistral Large 4 | mistral | 30.62 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
 | 15 | GLM-5.3 | zai-org | 30.34 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
 | 16 | Qwen3.8-Flash-Next | qwen | 29.97 | model_id=qwen3.8-flash-next；open_weight=True |
 | 17 | Qwen3.8 Flash | qwen | 29.9 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
 | 18 | LongCat-2.5 | meituan | 29.89 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
 | 19 | Claude Mythos Preview | anthropic | 29.72 | model_id=claude-mythos-preview；open_weight=False |
 | 20 | Gemini 3.5 Flash | google | 29.64 | model_id=gemini-3.5-flash；open_weight=False；min_input_price=1.5 |
-| 21 | Kimi K3.1 Pro | moonshotai | 29.61 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
+| 21 | Kimi K3.1 Pro | moonshotai | 29.61 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 22 | Muse Spark 1.1 | meta | 29.57 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
 | 23 | MiMo-V2.6-Pro | xiaomi | 29.54 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
 | 24 | GLM-5.3-Flash | zai-org | 29.14 | model_id=glm-5.3-flash；open_weight=True；min_input_price=0.15 |
 | 25 | Qwen3.8 Max | qwen | 29.13 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 26 | GPT-5.6 Sol | openai | 28.85 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 26 | GPT-5.6 Sol | openai | 28.85 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 27 | Hy4 preview | tencent | 28.66 | model_id=hy4-preview；open_weight=True |
 | 28 | Inkling 2 Small | thinking-machines | 28.31 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
 | 29 | Claude Mythos 5.1 | anthropic | 28.11 | model_id=claude-mythos-5-1；open_weight=False |
-| 30 | Claude Opus 4.8 | anthropic | 27.82 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 30 | Claude Opus 4.8 | anthropic | 27.82 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 
 ---
 
 ### LLM Stats 综合榜 · 视觉理解
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=vision，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=vision，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 48.07 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
-| 2 | Claude Opus 5.5 | anthropic | 41.53 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
-| 3 | Claude Fable 5.1 | anthropic | 41.14 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10 |
-| 4 | GPT-6 Astra | openai | 40.99 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
-| 5 | Kimi K3.1 Pro | moonshotai | 40.18 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
+| 1 | Claude Fable 5.2 | anthropic | 48.07 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Opus 5.5 | anthropic | 41.53 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 3 | Claude Fable 5.1 | anthropic | 41.14 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
+| 4 | GPT-6 Astra | openai | 40.99 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 5 | Kimi K3.1 Pro | moonshotai | 40.18 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 6 | Claude Mythos Preview | anthropic | 39.54 | model_id=claude-mythos-preview；open_weight=False |
-| 7 | Claude Opus 5 | anthropic | 37.96 | model_id=claude-opus-5；open_weight=False；min_input_price=5 |
-| 8 | Claude Sonnet 5.5 | anthropic | 37.73 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
+| 7 | Claude Opus 5 | anthropic | 37.96 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 8 | Claude Sonnet 5.5 | anthropic | 37.73 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
 | 9 | Qwen3.8 Max | qwen | 37.46 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 10 | Claude Opus 4.8 | anthropic | 36.97 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 10 | Claude Opus 4.8 | anthropic | 36.97 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 11 | Kimi K3 | moonshotai | 35.87 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 12 | GPT-6.1 Sol | openai | 35.78 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2 |
-| 13 | Gemini 4 Argon | google | 35.75 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
-| 14 | Claude Fable 5 | anthropic | 35.68 | model_id=claude-fable-5；open_weight=False；min_input_price=10 |
-| 15 | GPT-5.5 | openai | 35.34 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
+| 12 | GPT-6.1 Sol | openai | 35.78 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 13 | Gemini 4 Argon | google | 35.75 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 14 | Claude Fable 5 | anthropic | 35.68 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
+| 15 | GPT-5.5 | openai | 35.34 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
 | 16 | Gemini 4 Carbon | google | 35.19 | model_id=gemini-4-carbon；open_weight=False |
 | 17 | Muse Spark 1.1 | meta | 34.64 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
 | 18 | GLM-5.3 | zai-org | 34.51 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
 | 19 | Seed 2.1 Pro | bytedance | 34.11 | model_id=seed-2.1-pro；open_weight=False |
 | 20 | Qwen3.8-Flash-Next | qwen | 33.71 | model_id=qwen3.8-flash-next；open_weight=True |
 | 21 | Qwen3.8 Flash | qwen | 33.68 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
-| 22 | GPT-5.6 Sol | openai | 33.64 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 22 | GPT-5.6 Sol | openai | 33.64 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 23 | Gemini 3.8 Flash | google | 33.57 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
-| 24 | Claude Sonnet 5 | anthropic | 33.51 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2 |
-| 25 | Claude Opus 4.7 | anthropic | 33.51 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5 |
+| 24 | Claude Opus 4.7 | anthropic | 33.51 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
+| 25 | Claude Sonnet 5 | anthropic | 33.51 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2.0 |
 | 26 | DeepSeek-V4-Pro-0813 | deepseek | 33.26 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
 | 27 | Qwen3.8-27B | qwen | 32.76 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
 | 28 | Gemini 3.6 Flash | google | 32.49 | model_id=gemini-3.6-flash；open_weight=False；min_input_price=1.5 |
@@ -8605,39 +8605,39 @@
 ### LLM Stats 综合榜 · 多模态
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=multimodal，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=multimodal，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 44.49 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
-| 2 | Claude Opus 5.5 | anthropic | 40.95 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
-| 3 | Kimi K3.1 Pro | moonshotai | 40.41 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
-| 4 | GPT-6 Astra | openai | 38.5 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
+| 1 | Claude Fable 5.2 | anthropic | 44.49 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Opus 5.5 | anthropic | 40.95 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 3 | Kimi K3.1 Pro | moonshotai | 40.41 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 4 | GPT-6 Astra | openai | 38.5 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
 | 5 | Qwen3.8 Max | qwen | 38.1 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 6 | Claude Sonnet 5.5 | anthropic | 37.39 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
+| 6 | Claude Sonnet 5.5 | anthropic | 37.39 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
 | 7 | Seed 2.1 Pro | bytedance | 36.73 | model_id=seed-2.1-pro；open_weight=False |
 | 8 | Claude Mythos Preview | anthropic | 36.56 | model_id=claude-mythos-preview；open_weight=False |
 | 9 | Kimi K3 | moonshotai | 36.54 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 10 | Gemini 4 Carbon | google | 36.42 | model_id=gemini-4-carbon；open_weight=False |
-| 11 | Claude Opus 4.8 | anthropic | 35.91 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 11 | Claude Opus 4.8 | anthropic | 35.91 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 12 | Qwen3.8-27B | qwen | 35.86 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
-| 13 | Gemini 4 Argon | google | 35.61 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
-| 14 | GPT-6.1 Sol | openai | 35.36 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2 |
+| 13 | Gemini 4 Argon | google | 35.61 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 14 | GPT-6.1 Sol | openai | 35.36 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
 | 15 | LongCat-2.5 | meituan | 34.76 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
 | 16 | Qwen3.8-Flash-Next | qwen | 34.73 | model_id=qwen3.8-flash-next；open_weight=True |
 | 17 | Qwen3.8 Flash | qwen | 34.71 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
 | 18 | DeepSeek-V4.1-Flash-1017 | deepseek | 34.54 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
 | 19 | Qwen3.7-Plus | qwen | 34.4 | model_id=qwen3.7-plus；open_weight=False |
 | 20 | Gemini 3.8 Flash | google | 34.38 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
-| 21 | GPT-5.6 Sol | openai | 33.79 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 21 | GPT-5.6 Sol | openai | 33.79 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 22 | Gemini 3.6 Flash | google | 33.33 | model_id=gemini-3.6-flash；open_weight=False；min_input_price=1.5 |
 | 23 | Gemini 3.7 Flash | google | 32.82 | model_id=gemini-3.7-flash；open_weight=False；min_input_price=0.75 |
 | 24 | Muse Spark Open | meta | 32.75 | model_id=muse-spark-open；open_weight=True；min_input_price=1.25 |
 | 25 | Seed 2.1 Turbo | bytedance | 32.41 | model_id=seed-2.1-turbo；open_weight=False |
 | 26 | Muse Spark 1.1 | meta | 32.13 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
-| 27 | Claude Fable 5.1 | anthropic | 32.01 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10 |
+| 27 | Claude Fable 5.1 | anthropic | 32.01 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
 | 28 | DeepSeek-V4.1-Flash | deepseek | 31.97 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 29 | Claude Mythos 5.2 | anthropic | 31.71 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8 |
+| 29 | Claude Mythos 5.2 | anthropic | 31.71 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
 | 30 | Muse Spark | meta | 31.67 | model_id=muse-spark；open_weight=False |
 
 ---
@@ -8645,7 +8645,7 @@
 ### LLM Stats 综合榜 · 语音
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=audio，方法=trueskill，经 MCP 获取）。原始返回 8 条，按模型名去重后 8 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 audio-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=audio，方法=trueskill，经 REST 获取）。原始返回 8 条，按模型名去重后 8 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 audio-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8663,7 +8663,7 @@
 ### LLM Stats 综合榜 · 金融
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=finance，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=finance，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8683,16 +8683,16 @@
 | 14 | Qwen3.6-27B | qwen | 32.35 | model_id=qwen3.6-27b；open_weight=True；min_input_price=0.32 |
 | 15 | Qwen3 VL 235B A22B Thinking | qwen | 32.03 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
 | 16 | DeepSeek-V4-Pro-Max | deepseek | 31.99 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
-| 17 | Claude Opus 4.7 | anthropic | 31.59 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5 |
+| 17 | Claude Opus 4.7 | anthropic | 31.59 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
 | 18 | Kimi K2.5 | moonshotai | 31.36 | model_id=kimi-k2.5；open_weight=True |
 | 19 | GLM-4.5 | zai-org | 31.33 | model_id=glm-4.5；open_weight=True |
 | 20 | Qwen3.5-35B-A3B | qwen | 31.21 | model_id=qwen3.5-35b-a3b；open_weight=True；min_input_price=0.14 |
 | 21 | ERNIE 5.0 | baidu | 30.76 | model_id=ernie-5.0；open_weight=False |
 | 22 | Seed 2.1 Turbo | bytedance | 30.74 | model_id=seed-2.1-turbo；open_weight=False |
 | 23 | Gemini 3.5 Flash | google | 30.24 | model_id=gemini-3.5-flash；open_weight=False；min_input_price=1.5 |
-| 24 | Claude Sonnet 4.6 | anthropic | 29.97 | model_id=claude-sonnet-4-6；open_weight=False；min_input_price=3 |
+| 24 | Claude Sonnet 4.6 | anthropic | 29.97 | model_id=claude-sonnet-4-6；open_weight=False；min_input_price=3.0 |
 | 25 | Muse Spark 1.1 | meta | 29.57 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
-| 26 | GPT-5.5 | openai | 29.47 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
+| 26 | GPT-5.5 | openai | 29.47 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
 | 27 | GPT-5 | openai | 29.36 | model_id=gpt-5-2025-08-07；open_weight=False |
 | 28 | Qwen3.6-35B-A3B | qwen | 29.32 | model_id=qwen3.6-35b-a3b；open_weight=True；min_input_price=0.1 |
 | 29 | MAI-Thinking-1 | microsoft | 29.18 | model_id=mai-thinking-1；open_weight=False |
@@ -8703,7 +8703,7 @@
 ### LLM Stats 综合榜 · 法律
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=legal，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=legal，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8743,7 +8743,7 @@
 ### LLM Stats 综合榜 · 医疗健康
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=healthcare，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=healthcare，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8751,26 +8751,26 @@
 | 2 | Qwen3.7-Plus | qwen | 42.13 | model_id=qwen3.7-plus；open_weight=False |
 | 3 | Qwen3.6 Plus | qwen | 42.03 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
 | 4 | Qwen3.5-397B-A17B | qwen | 39.21 | model_id=qwen3.5-397b-a17b；open_weight=True；min_input_price=0.45 |
-| 5 | Claude Sonnet 5.5 | anthropic | 38.28 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
+| 5 | Claude Sonnet 5.5 | anthropic | 38.28 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
 | 6 | Qwen3.5-122B-A10B | qwen | 38.19 | model_id=qwen3.5-122b-a10b；open_weight=True；min_input_price=0.29 |
 | 7 | Muse Spark | meta | 36.9 | model_id=muse-spark；open_weight=False |
 | 8 | Sakana Namazu | sakana | 36.34 | model_id=sakana-namazu；open_weight=False；min_input_price=0.95 |
-| 9 | Claude Fable 5.2 | anthropic | 36.24 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8 |
+| 9 | Claude Fable 5.2 | anthropic | 36.24 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
 | 10 | Qwen3.6-27B | qwen | 36.13 | model_id=qwen3.6-27b；open_weight=True；min_input_price=0.32 |
 | 11 | Kimi K2.5 | moonshotai | 35.78 | model_id=kimi-k2.5；open_weight=True |
 | 12 | Gemini 3 Pro | google | 35.27 | model_id=gemini-3-pro-preview；open_weight=False |
 | 13 | Qwen3.5-27B | qwen | 35.26 | model_id=qwen3.5-27b；open_weight=True；min_input_price=0.26 |
 | 14 | Seed 1.8 | bytedance | 35.07 | model_id=seed-1.8；open_weight=False；min_input_price=0.25 |
 | 15 | Nemotron 3 Ultra (550B A55B) | nvidia | 34.56 | model_id=nemotron-3-ultra-550b-a55b；open_weight=True；min_input_price=0.5 |
-| 16 | GPT-6.1 Sol | openai | 34.33 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2 |
+| 16 | GPT-6.1 Sol | openai | 34.33 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
 | 17 | Qwen3.6-35B-A3B | qwen | 33.39 | model_id=qwen3.6-35b-a3b；open_weight=True；min_input_price=0.1 |
 | 18 | MiniMax M2.1 | minimax | 33.38 | model_id=minimax-m2.1；open_weight=True；min_input_price=0.3 |
 | 19 | Qwen3 Max Thinking | qwen | 32.98 | model_id=qwen3-max-thinking；open_weight=False；min_input_price=1.2 |
 | 20 | GPT-5 | openai | 32.41 | model_id=gpt-5-2025-08-07；open_weight=False |
-| 21 | GPT-5.6 Sol | openai | 32.28 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 21 | GPT-5.6 Sol | openai | 32.28 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 22 | Seed 2.1 Pro | bytedance | 32.28 | model_id=seed-2.1-pro；open_weight=False |
 | 23 | Qwen3-235B-A22B-Thinking-2507 | qwen | 32.16 | model_id=qwen3-235b-a22b-thinking-2507；open_weight=True |
-| 24 | Claude Opus 5.5 | anthropic | 32.06 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
+| 24 | Claude Opus 5.5 | anthropic | 32.06 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
 | 25 | Qwen3.5-35B-A3B | qwen | 32.04 | model_id=qwen3.5-35b-a3b；open_weight=True；min_input_price=0.14 |
 | 26 | DeepSeek-V4-Pro-Max | deepseek | 31.99 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
 | 27 | GPT-5.2 | openai | 31.96 | model_id=gpt-5.2-2025-12-11；open_weight=False；min_input_price=1.75 |
@@ -8783,19 +8783,19 @@
 ### LLM Stats 综合榜 · 科学
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=science，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=science，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Mythos 5.2 | anthropic | 26.89 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8 |
-| 2 | GPT-6 Astra | openai | 20.61 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
+| 1 | Claude Mythos 5.2 | anthropic | 26.89 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | GPT-6 Astra | openai | 20.61 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
 | 3 | Nemotron 3 Ultra (550B A55B) | nvidia | 20.2 | model_id=nemotron-3-ultra-550b-a55b；open_weight=True；min_input_price=0.5 |
-| 4 | Claude Sonnet 5.5 | anthropic | 18.92 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2 |
-| 5 | Claude Opus 5 | anthropic | 18.75 | model_id=claude-opus-5；open_weight=False；min_input_price=5 |
-| 6 | Claude Opus 5.5 | anthropic | 18.35 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4 |
-| 7 | Grok 4.5 | xai | 18.2 | model_id=grok-4.5；open_weight=False；min_input_price=2 |
+| 4 | Claude Sonnet 5.5 | anthropic | 18.92 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 5 | Claude Opus 5 | anthropic | 18.75 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 6 | Claude Opus 5.5 | anthropic | 18.35 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 7 | Grok 4.5 | xai | 18.2 | model_id=grok-4.5；open_weight=False；min_input_price=2.0 |
 | 8 | K2 Horizon 375B-A23B | ifm | 18.18 | model_id=k2-horizon-375b-a23b；open_weight=True |
-| 9 | GPT-5.6 Sol | openai | 17.93 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 9 | GPT-5.6 Sol | openai | 17.93 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 10 | Seed 2.1 Turbo | bytedance | 17.34 | model_id=seed-2.1-turbo；open_weight=False |
 | 11 | Mercury 3 | inceptionlabs | 15.87 | model_id=mercury-3；open_weight=False；min_input_price=0.1 |
 | 12 | Muse Spark | meta | 15.49 | model_id=muse-spark；open_weight=False |
@@ -8804,41 +8804,41 @@
 | 15 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 13.89 | model_id=nemotron-3.5-super-vl-120b-a12b；open_weight=True；min_input_price=0.2 |
 | 16 | K2 Horizon MoVA 36B-A4B | ifm | 13.74 | model_id=k2-horizon-mova-36b-a4b；open_weight=True |
 | 17 | Seed 2.1 Pro | bytedance | 12.41 | model_id=seed-2.1-pro；open_weight=False |
-| 18 | Kimi K3.1 Pro | moonshotai | 11.53 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
+| 18 | Kimi K3.1 Pro | moonshotai | 11.53 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 19 | Beam 1.0 | reflection | 11.45 | model_id=beam-1.0-501b-a23b；open_weight=True；min_input_price=0.4 |
 | 20 | GPT-5.5 Pro | openai | 10.98 | model_id=gpt-5.5-pro；open_weight=False |
-| 21 | GPT-5.6 Terra | openai | 10.82 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 21 | GPT-5.6 Terra | openai | 10.82 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 22 | Hy3 | tencent | 9.77 | model_id=hy3；open_weight=True；min_input_price=0.14 |
-| 23 | Gemini 4 Argon | google | 9.29 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
+| 23 | Gemini 4 Argon | google | 9.29 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 24 | Claude Haiku 5.5 | anthropic | 9.28 | model_id=claude-haiku-5-5；open_weight=False；min_input_price=0.1 |
 | 25 | Hy4 preview | tencent | 9.07 | model_id=hy4-preview；open_weight=True |
 | 26 | Inkling | thinking-machines | 8.08 | model_id=inkling；open_weight=True；min_input_price=0.95 |
 | 27 | Gemini 3.8 Flash | google | 7.73 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
-| 28 | GPT-5.5 | openai | 6.11 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
+| 28 | GPT-5.5 | openai | 6.11 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
 | 29 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 5.21 | model_id=nemotron-3.5-lightning-30b-a3b；open_weight=True；min_input_price=0.08 |
-| 30 | GPT-Rosalind | openai | 4.4 | model_id=gpt-rosalind-research；open_weight=False；min_input_price=5 |
+| 30 | GPT-Rosalind | openai | 4.4 | model_id=gpt-rosalind-research；open_weight=False；min_input_price=5.0 |
 
 ---
 
 ### LLM Stats 综合榜 · 知识
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=knowledge，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=knowledge，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | Nemotron 3 Ultra (550B A55B) | nvidia | 23.69 | model_id=nemotron-3-ultra-550b-a55b；open_weight=True；min_input_price=0.5 |
-| 2 | Muse Wonder Full | meta | 21.26 | model_id=muse-wonder-full；open_weight=False |
-| 3 | Gemini 4 Argon | google | 20.53 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
+| 2 | Muse Wonder Full | meta | 21.26 | model_id=muse-wonder-full-1.0；open_weight=False |
+| 3 | Gemini 4 Argon | google | 20.53 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 4 | Gemini 3.8 Flash | google | 18.22 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
-| 5 | Grok 4.5 | xai | 18.2 | model_id=grok-4.5；open_weight=False；min_input_price=2 |
-| 6 | Kimi K3.1 Pro | moonshotai | 18.18 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
-| 7 | K2 Horizon 375B-A23B | ifm | 18.18 | model_id=k2-horizon-375b-a23b；open_weight=True |
+| 5 | Grok 4.5 | xai | 18.2 | model_id=grok-4.5；open_weight=False；min_input_price=2.0 |
+| 6 | K2 Horizon 375B-A23B | ifm | 18.18 | model_id=k2-horizon-375b-a23b；open_weight=True |
+| 7 | Kimi K3.1 Pro | moonshotai | 18.18 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 8 | Seed 2.1 Pro | bytedance | 17.54 | model_id=seed-2.1-pro；open_weight=False |
 | 9 | Gemini 3.7 Flash | google | 16.2 | model_id=gemini-3.7-flash；open_weight=False；min_input_price=0.75 |
-| 10 | Grok 4.7 | xai | 15.95 | model_id=grok-4.7；open_weight=False；min_input_price=2 |
+| 10 | Grok 4.7 | xai | 15.95 | model_id=grok-4.7；open_weight=False；min_input_price=2.0 |
 | 11 | Mercury 3 | inceptionlabs | 15.87 | model_id=mercury-3；open_weight=False；min_input_price=0.1 |
-| 12 | Muse Wonder | meta | 15.56 | model_id=muse-wonder；open_weight=False |
+| 12 | Muse Wonder | meta | 15.56 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
 | 13 | Hy4 preview | tencent | 15.49 | model_id=hy4-preview；open_weight=True |
 | 14 | Muse Spark Open | meta | 14.77 | model_id=muse-spark-open；open_weight=True；min_input_price=1.25 |
 | 15 | K2 Horizon 32B | ifm | 14.41 | model_id=k2-horizon-32b；open_weight=True |
@@ -8861,39 +8861,39 @@
 ### LLM Stats 综合榜 · 安全与对齐
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=safety，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=safety，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | Gemini 4 Carbon | google | 32.65 | model_id=gemini-4-carbon；open_weight=False |
-| 2 | GPT-6 Astra | openai | 30.54 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
-| 3 | GPT-5.6 Sol | openai | 27.28 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 2 | GPT-6 Astra | openai | 30.54 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 3 | GPT-5.6 Sol | openai | 27.28 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 4 | MiMo-V2.6-Pro | xiaomi | 24.33 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
-| 5 | Kimi K3.1 Pro | moonshotai | 23.53 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
-| 6 | GPT-6 Cyber | openai | 23.38 | model_id=gpt-6-cyber；open_weight=False；min_input_price=20 |
+| 5 | Kimi K3.1 Pro | moonshotai | 23.53 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 6 | GPT-6 Cyber | openai | 23.38 | model_id=gpt-6-cyber；open_weight=False；min_input_price=20.0 |
 | 7 | DeepSeek-V4.1-Flash | deepseek | 22.98 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 8 | Claude Fable 5 | anthropic | 22.37 | model_id=claude-fable-5；open_weight=False；min_input_price=10 |
+| 8 | Claude Fable 5 | anthropic | 22.37 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
 | 9 | GLM-5.3 | zai-org | 21.95 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
-| 10 | GPT-5.6 Terra | openai | 21.85 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 10 | GPT-5.6 Terra | openai | 21.85 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 11 | Claude Mythos Preview | anthropic | 19.79 | model_id=claude-mythos-preview；open_weight=False |
 | 12 | Gemini 3.8 Flash Cyber | google | 18.66 | model_id=gemini-3.8-flash-cyber；open_weight=False |
 | 13 | DeepSeek-V4-Pro-0813 | deepseek | 17.79 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
 | 14 | Gemini 3.5 Flash Cyber | google | 16.66 | model_id=gemini-3.5-flash-cyber；open_weight=False |
 | 15 | GPT-5.6 Luna | openai | 15.23 | model_id=gpt-5.6-luna；open_weight=False；min_input_price=0.2 |
-| 16 | Gemini 4 Argon | google | 15.09 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
+| 16 | Gemini 4 Argon | google | 15.09 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 17 | Mistral Large 4 | mistral | 14.59 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
 | 18 | MiniMax M3.1 Flash | minimax | 14.51 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
 | 19 | MiMo-V2.6-Flash | xiaomi | 14.27 | model_id=mimo-v2.6-flash；open_weight=True；min_input_price=0.14 |
 | 20 | Qwen3.8 Omni Flash | qwen | 13.8 | model_id=qwen3.8-omni-flash；open_weight=False |
 | 21 | Gemini 1.5 Pro | google | 13.8 | model_id=gemini-1.5-pro；open_weight=False |
-| 22 | GPT-5.5 | openai | 12.39 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
-| 23 | LFM2.5-VL-3B | liquid | 12.05 | model_id=lfm-2.5-vl-3b；open_weight=True |
-| 24 | LFM3-VL-2B | liquid | 12.05 | model_id=lfm3-vl-2b；open_weight=True |
+| 22 | GPT-5.5 | openai | 12.39 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
+| 23 | LFM3-VL-2B | liquid | 12.05 | model_id=lfm3-vl-2b；open_weight=True |
+| 24 | LFM2.5-VL-3B | liquid | 12.05 | model_id=lfm-2.5-vl-3b；open_weight=True |
 | 25 | GPT-5.3 Codex | openai | 11.46 | model_id=gpt-5.3-codex；open_weight=False；min_input_price=1.75 |
-| 26 | Grok 4.7 | xai | 11.32 | model_id=grok-4.7；open_weight=False；min_input_price=2 |
-| 27 | Claude Opus 4.8 | anthropic | 10.22 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
-| 28 | Gemini 1.5 Flash | google | 9.89 | model_id=gemini-1.5-flash；open_weight=False |
-| 29 | Inkling | thinking-machines | 9.89 | model_id=inkling；open_weight=True；min_input_price=0.95 |
+| 26 | Grok 4.7 | xai | 11.32 | model_id=grok-4.7；open_weight=False；min_input_price=2.0 |
+| 27 | Claude Opus 4.8 | anthropic | 10.22 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 28 | Inkling | thinking-machines | 9.89 | model_id=inkling；open_weight=True；min_input_price=0.95 |
+| 29 | Gemini 1.5 Flash | google | 9.89 | model_id=gemini-1.5-flash；open_weight=False |
 | 30 | Granite 3.3 8B Base | ibm | 9.56 | model_id=granite-3.3-8b-base；open_weight=True |
 
 ---
@@ -8901,32 +8901,32 @@
 ### LLM Stats 综合榜 · 检索与联网
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=search，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=search，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Kimi K3.1 Pro | moonshotai | 33.95 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
+| 1 | Kimi K3.1 Pro | moonshotai | 33.95 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 2 | Kimi K3 | moonshotai | 33.77 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 3 | LongCat-2.5 | meituan | 32.69 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 4 | GPT-6 Astra | openai | 31.56 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
-| 5 | Claude Opus 5 | anthropic | 29.75 | model_id=claude-opus-5；open_weight=False；min_input_price=5 |
-| 6 | GPT-5.6 Sol | openai | 28.97 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 4 | GPT-6 Astra | openai | 31.56 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 5 | Claude Opus 5 | anthropic | 29.75 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 6 | GPT-5.6 Sol | openai | 28.97 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 7 | Inkling 2 Small | thinking-machines | 28.25 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
 | 8 | GPT-5.5 Pro | openai | 27.57 | model_id=gpt-5.5-pro；open_weight=False |
-| 9 | Claude Opus 4.8 | anthropic | 27.18 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
-| 10 | GPT-5.6 Terra | openai | 26.92 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 9 | Claude Opus 4.8 | anthropic | 27.18 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 10 | GPT-5.6 Terra | openai | 26.92 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 11 | Hy4 preview | tencent | 26.87 | model_id=hy4-preview；open_weight=True |
 | 12 | Claude Mythos Preview | anthropic | 26.3 | model_id=claude-mythos-preview；open_weight=False |
 | 13 | Kimi K2.6 | moonshotai | 26.28 | model_id=kimi-k2.6；open_weight=True；min_input_price=0.75 |
-| 14 | Claude Opus 4.6 | anthropic | 25.47 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5 |
+| 14 | Claude Opus 4.6 | anthropic | 25.47 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
 | 15 | Hy3 | tencent | 25.44 | model_id=hy3；open_weight=True；min_input_price=0.14 |
 | 16 | Seed 2.1 Pro | bytedance | 25.12 | model_id=seed-2.1-pro；open_weight=False |
-| 17 | Gemini 3.1 Pro | google | 24.56 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2 |
+| 17 | Gemini 3.1 Pro | google | 24.56 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2.0 |
 | 18 | Seed 2.1 Turbo | bytedance | 24 | model_id=seed-2.1-turbo；open_weight=False |
-| 19 | Claude Sonnet 5 | anthropic | 23.46 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2 |
+| 19 | Claude Sonnet 5 | anthropic | 23.46 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2.0 |
 | 20 | Mistral Large 4 | mistral | 22.94 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
 | 21 | Qwen3.8 Max | qwen | 22.45 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 22 | GPT-5.5 | openai | 22.41 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
+| 22 | GPT-5.5 | openai | 22.41 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
 | 23 | MiniMax M3 | minimax | 21.55 | model_id=minimax-m3；open_weight=True；min_input_price=0.28 |
 | 24 | Kimi K2.5 | moonshotai | 21.43 | model_id=kimi-k2.5；open_weight=True |
 | 25 | DeepSeek-V4-Pro-Max | deepseek | 19.91 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
@@ -8934,30 +8934,30 @@
 | 27 | GPT-5.4 | openai | 18.93 | model_id=gpt-5.4；open_weight=False；min_input_price=2.5 |
 | 28 | Muse Spark 1.3 | meta | 18.82 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
 | 29 | GLM-5.1 | zai-org | 18.59 | model_id=glm-5.1；open_weight=True；min_input_price=1.05 |
-| 30 | Claude Opus 4.7 | anthropic | 18.45 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5 |
+| 30 | Claude Opus 4.7 | anthropic | 18.45 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
 
 ---
 
 ### LLM Stats 综合榜 · 空间推理
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=spatial_reasoning，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=spatial_reasoning，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | GPT-6 Astra | openai | 36.55 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
+| 1 | GPT-6 Astra | openai | 36.55 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
 | 2 | Qwen3.8 Max | qwen | 32.99 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
 | 3 | Qwen3.8-Flash-Next | qwen | 31.69 | model_id=qwen3.8-flash-next；open_weight=True |
 | 4 | Qwen3.8 Flash | qwen | 31.67 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
 | 5 | Qwen3.7-Plus | qwen | 30.67 | model_id=qwen3.7-plus；open_weight=False |
 | 6 | Seed 2.1 Pro | bytedance | 28.8 | model_id=seed-2.1-pro；open_weight=False |
-| 7 | GPT-5.6 Sol | openai | 28.62 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
-| 8 | Claude Opus 4.8 | anthropic | 28.16 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
-| 9 | GPT-5.5 | openai | 28.15 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
-| 10 | Gemini 4 Argon | google | 27.97 | model_id=gemini-4-argon；open_weight=False；min_input_price=2 |
+| 7 | GPT-5.6 Sol | openai | 28.62 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 8 | Claude Opus 4.8 | anthropic | 28.16 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 9 | GPT-5.5 | openai | 28.15 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
+| 10 | Gemini 4 Argon | google | 27.97 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 11 | Qwen3.6-27B | qwen | 27.93 | model_id=qwen3.6-27b；open_weight=True；min_input_price=0.32 |
 | 12 | Qwen3.6 Plus | qwen | 27.79 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
-| 13 | Claude Opus 4.6 | anthropic | 27.04 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5 |
+| 13 | Claude Opus 4.6 | anthropic | 27.04 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
 | 14 | Gemini 4 Carbon | google | 26.95 | model_id=gemini-4-carbon；open_weight=False |
 | 15 | Qwen3.5-122B-A10B | qwen | 26.48 | model_id=qwen3.5-122b-a10b；open_weight=True；min_input_price=0.29 |
 | 16 | GPT-5.2 | openai | 26.37 | model_id=gpt-5.2-2025-12-11；open_weight=False；min_input_price=1.75 |
@@ -8967,12 +8967,12 @@
 | 20 | Muse Spark | meta | 25.72 | model_id=muse-spark；open_weight=False |
 | 21 | GPT-5.4 | openai | 25.52 | model_id=gpt-5.4；open_weight=False；min_input_price=2.5 |
 | 22 | Qwen3.7 Max | qwen | 25.22 | model_id=qwen3.7-max；open_weight=False；min_input_price=1.25 |
-| 23 | Gemini 3.1 Pro | google | 25.12 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2 |
+| 23 | Gemini 3.1 Pro | google | 25.12 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2.0 |
 | 24 | Qwen3.8-27B | qwen | 24.66 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
 | 25 | Qwen3.5-35B-A3B | qwen | 24.29 | model_id=qwen3.5-35b-a3b；open_weight=True；min_input_price=0.14 |
 | 26 | GPT-5.2 Pro | openai | 23.94 | model_id=gpt-5.2-pro-2025-12-11；open_weight=False |
 | 27 | Qwen3.6-35B-A3B | qwen | 23.67 | model_id=qwen3.6-35b-a3b；open_weight=True；min_input_price=0.1 |
-| 28 | GPT-5.6 Terra | openai | 22.97 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 28 | GPT-5.6 Terra | openai | 22.97 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 29 | Gemini 3.5 Flash | google | 22.63 | model_id=gemini-3.5-flash；open_weight=False；min_input_price=1.5 |
 | 30 | Qwen3 VL 235B A22B Thinking | qwen | 22.05 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
 
@@ -8981,7 +8981,7 @@
 ### LLM Stats 综合榜 · 视频理解
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=video，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=video，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9021,24 +9021,24 @@
 ### LLM Stats 综合榜 · 生物学
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=biology，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=biology，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Gemini 3.1 Pro | google | 41.51 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2 |
-| 2 | GPT-6 Astra | openai | 40.81 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
-| 3 | GPT-5.6 Sol | openai | 39.77 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 1 | Gemini 3.1 Pro | google | 41.51 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2.0 |
+| 2 | GPT-6 Astra | openai | 40.81 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 3 | GPT-5.6 Sol | openai | 39.77 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 4 | Claude Mythos Preview | anthropic | 39.74 | model_id=claude-mythos-preview；open_weight=False |
-| 5 | Claude Opus 4.7 | anthropic | 38.24 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5 |
-| 6 | GPT-5.5 | openai | 37.81 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
-| 7 | Claude Opus 4.8 | anthropic | 37.71 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 5 | Claude Opus 4.7 | anthropic | 38.24 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
+| 6 | GPT-5.5 | openai | 37.81 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
+| 7 | Claude Opus 4.8 | anthropic | 37.71 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 8 | Qwen3.7 Max | qwen | 37.4 | model_id=qwen3.7-max；open_weight=False；min_input_price=1.25 |
 | 9 | Kimi K3 | moonshotai | 37.27 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 10 | GPT-5.2 Pro | openai | 36.75 | model_id=gpt-5.2-pro-2025-12-11；open_weight=False |
 | 11 | Inkling 2 Small | thinking-machines | 36.38 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
-| 12 | Grok 4.5 | xai | 36.25 | model_id=grok-4.5；open_weight=False；min_input_price=2 |
-| 13 | GPT-5.6 Terra | openai | 35.91 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
-| 14 | Kimi K3.1 Pro | moonshotai | 35.64 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
+| 12 | Grok 4.5 | xai | 36.25 | model_id=grok-4.5；open_weight=False；min_input_price=2.0 |
+| 13 | GPT-5.6 Terra | openai | 35.91 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
+| 14 | Kimi K3.1 Pro | moonshotai | 35.64 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 15 | Muse Spark Open | meta | 35.54 | model_id=muse-spark-open；open_weight=True；min_input_price=1.25 |
 | 16 | GPT-5.4 | openai | 35.45 | model_id=gpt-5.4；open_weight=False；min_input_price=2.5 |
 | 17 | Mistral Large 4 | mistral | 35.42 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
@@ -9052,8 +9052,8 @@
 | 25 | Gemini 3 Pro | google | 34.06 | model_id=gemini-3-pro-preview；open_weight=False |
 | 26 | Qwen3.8-Flash-Next | qwen | 33.84 | model_id=qwen3.8-flash-next；open_weight=True |
 | 27 | Qwen3.8 Flash | qwen | 33.65 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
-| 28 | Claude Opus 4.6 | anthropic | 33.44 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5 |
-| 29 | Claude Mythos 5.2 | anthropic | 33.27 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8 |
+| 28 | Claude Opus 4.6 | anthropic | 33.44 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
+| 29 | Claude Mythos 5.2 | anthropic | 33.27 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
 | 30 | GLM-5.2 | zai-org | 33.04 | model_id=glm-5.2；open_weight=True；min_input_price=0.75 |
 
 ---
@@ -9061,29 +9061,29 @@
 ### LLM Stats 综合榜 · 物理学
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=physics，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=physics，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Gemini 3.1 Pro | google | 41.51 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2 |
+| 1 | Gemini 3.1 Pro | google | 41.51 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2.0 |
 | 2 | Qwen3.7 Max | qwen | 41.33 | model_id=qwen3.7-max；open_weight=False；min_input_price=1.25 |
-| 3 | GPT-6 Astra | openai | 40.81 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
-| 4 | GPT-5.6 Sol | openai | 39.77 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5 |
+| 3 | GPT-6 Astra | openai | 40.81 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 4 | GPT-5.6 Sol | openai | 39.77 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 5 | Claude Mythos Preview | anthropic | 39.74 | model_id=claude-mythos-preview；open_weight=False |
 | 6 | Gemini 3 Pro | google | 39.37 | model_id=gemini-3-pro-preview；open_weight=False |
 | 7 | Qwen3.7-Plus | qwen | 38.34 | model_id=qwen3.7-plus；open_weight=False |
-| 8 | Kimi K3.1 Pro | moonshotai | 38.32 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2 |
-| 9 | Claude Opus 4.7 | anthropic | 38.24 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5 |
-| 10 | GPT-5.5 | openai | 37.81 | model_id=gpt-5.5；open_weight=False；min_input_price=5 |
-| 11 | Claude Opus 4.8 | anthropic | 37.71 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 8 | Kimi K3.1 Pro | moonshotai | 38.32 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 9 | Claude Opus 4.7 | anthropic | 38.24 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
+| 10 | GPT-5.5 | openai | 37.81 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
+| 11 | Claude Opus 4.8 | anthropic | 37.71 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 12 | Qwen3.6 Plus | qwen | 37.58 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
 | 13 | Kimi K3 | moonshotai | 37.27 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 14 | Seed 2.1 Pro | bytedance | 37.26 | model_id=seed-2.1-pro；open_weight=False |
 | 15 | Gemini 3 Flash | google | 36.76 | model_id=gemini-3-flash-preview；open_weight=False；min_input_price=0.5 |
 | 16 | GPT-5.2 Pro | openai | 36.75 | model_id=gpt-5.2-pro-2025-12-11；open_weight=False |
 | 17 | Inkling 2 Small | thinking-machines | 36.38 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
-| 18 | Grok 4.5 | xai | 36.25 | model_id=grok-4.5；open_weight=False；min_input_price=2 |
-| 19 | GPT-5.6 Terra | openai | 35.91 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2 |
+| 18 | Grok 4.5 | xai | 36.25 | model_id=grok-4.5；open_weight=False；min_input_price=2.0 |
+| 19 | GPT-5.6 Terra | openai | 35.91 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 20 | Muse Spark Open | meta | 35.54 | model_id=muse-spark-open；open_weight=True；min_input_price=1.25 |
 | 21 | GPT-5.4 | openai | 35.45 | model_id=gpt-5.4；open_weight=False；min_input_price=2.5 |
 | 22 | Mistral Large 4 | mistral | 35.42 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
@@ -9101,7 +9101,7 @@
 ### LLM Stats 综合榜 · 结构化输出
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=structured_output，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=structured_output，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9120,8 +9120,8 @@
 | 13 | Ling 3.0 Flash | inclusionai | 24.51 | model_id=ling-3.0-flash；open_weight=False；min_input_price=0.06 |
 | 14 | Qwen3.5-35B-A3B | qwen | 24.46 | model_id=qwen3.5-35b-a3b；open_weight=True；min_input_price=0.14 |
 | 15 | Claude 3.7 Sonnet | anthropic | 24.44 | model_id=claude-3-7-sonnet-20250219；open_weight=False |
-| 16 | Qwen3 VL 235B A22B Thinking | qwen | 24.36 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
-| 17 | Qwen3-235B-A22B-Thinking-2507 | qwen | 24.36 | model_id=qwen3-235b-a22b-thinking-2507；open_weight=True |
+| 16 | Qwen3-235B-A22B-Thinking-2507 | qwen | 24.36 | model_id=qwen3-235b-a22b-thinking-2507；open_weight=True |
+| 17 | Qwen3 VL 235B A22B Thinking | qwen | 24.36 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
 | 18 | Qwen3.8-27B | qwen | 24.02 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
 | 19 | GLM-4.5 | zai-org | 23.71 | model_id=glm-4.5；open_weight=True |
 | 20 | MAI-Thinking-1 | microsoft | 23.54 | model_id=mai-thinking-1；open_weight=False |
@@ -9141,7 +9141,7 @@
 ### LLM Stats 综合榜 · 创造力
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=creativity，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=creativity，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9156,7 +9156,7 @@
 | 9 | Llama-3.3 Nemotron Super 49B v1 | nvidia | 23.32 | model_id=llama-3.3-nemotron-super-49b-v1；open_weight=True |
 | 10 | Hermes 3 70B | nous-research | 23.27 | model_id=hermes-3-70b；open_weight=True；min_input_price=0.7 |
 | 11 | Qwen3 30B A3B | qwen | 21.73 | model_id=qwen3-30b-a3b；open_weight=True；min_input_price=0.1 |
-| 12 | Hermes 3 405B | nous-research | 21.61 | model_id=hermes-3-405b；open_weight=True；min_input_price=1 |
+| 12 | Hermes 3 405B | nous-research | 21.61 | model_id=hermes-3-405b；open_weight=True；min_input_price=1.0 |
 | 13 | Qwen3 VL 235B A22B Thinking | qwen | 21.46 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
 | 14 | DeepSeek-V2.5 | deepseek | 19.6 | model_id=deepseek-v2.5；open_weight=True |
 | 15 | Grok-4.1 Thinking | xai | 18.88 | model_id=grok-4.1-thinking-2025-11-17；open_weight=False |
@@ -9174,14 +9174,14 @@
 | 27 | Grok-4.1 | xai | 15.04 | model_id=grok-4.1-2025-11-17；open_weight=False |
 | 28 | Phi 4 Reasoning | microsoft | 14.69 | model_id=phi-4-reasoning；open_weight=True |
 | 29 | IBM Granite 4.2 30B | ibm | 14.54 | model_id=granite-4.2-30b；open_weight=True；min_input_price=0.16 |
-| 30 | Ministral 8B Instruct | mistral | 14.15 | model_id=ministral-8b-instruct-2410；open_weight=True |
+| 30 | Qwen3 VL 30B A3B Thinking | qwen | 14.15 | model_id=qwen3-vl-30b-a3b-thinking；open_weight=True |
 
 ---
 
 ### LLM Stats 综合榜 · 经济学
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=economics，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=economics，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9221,7 +9221,7 @@
 ### LLM Stats 综合榜 · 图像转文字（OCR/VQA）
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=image_to_text，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=image_to_text，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9261,12 +9261,12 @@
 ### LLM Stats 综合榜 · 视觉定位
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=grounding，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=grounding，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | GPT-6 Astra | openai | 26.47 | model_id=gpt-6-astra；open_weight=False；min_input_price=10 |
-| 2 | Claude Opus 4.8 | anthropic | 24.9 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
+| 1 | GPT-6 Astra | openai | 26.47 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 2 | Claude Opus 4.8 | anthropic | 24.9 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 3 | GPT-5.2 | openai | 23.46 | model_id=gpt-5.2-2025-12-11；open_weight=False；min_input_price=1.75 |
 | 4 | Qwen3.6-27B | qwen | 22.38 | model_id=qwen3.6-27b；open_weight=True；min_input_price=0.32 |
 | 5 | Qwen3.8 Max | qwen | 22.19 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
@@ -9301,21 +9301,21 @@
 ### LLM Stats 综合榜 · 前端开发
 
 - **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=frontend_development，方法=trueskill，经 MCP 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=frontend_development，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5 | anthropic | 36.37 | model_id=claude-fable-5；open_weight=False；min_input_price=10 |
+| 1 | Claude Fable 5 | anthropic | 36.37 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
 | 2 | Claude Mythos Preview | anthropic | 35.16 | model_id=claude-mythos-preview；open_weight=False |
-| 3 | Ember-1 | fireworks | 34.11 | model_id=ember-1；open_weight=False；min_input_price=3 |
-| 4 | Claude Opus 4.8 | anthropic | 33.2 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5 |
-| 5 | Claude Opus 4.7 | anthropic | 32.4 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5 |
-| 6 | Claude Sonnet 5 | anthropic | 31.68 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2 |
+| 3 | Ember-1 | fireworks | 34.11 | model_id=ember-1；open_weight=False；min_input_price=3.0 |
+| 4 | Claude Opus 4.8 | anthropic | 33.2 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 5 | Claude Opus 4.7 | anthropic | 32.4 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
+| 6 | Claude Sonnet 5 | anthropic | 31.68 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2.0 |
 | 7 | Inkling 2 Small | thinking-machines | 31 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
 | 8 | Beam 1.0 | reflection | 30.36 | model_id=beam-1.0-501b-a23b；open_weight=True；min_input_price=0.4 |
 | 9 | Claude Opus 4.5 | anthropic | 29.76 | model_id=claude-opus-4-5-20251101；open_weight=False |
-| 10 | Claude Opus 4.6 | anthropic | 29.18 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5 |
-| 11 | Gemini 3.1 Pro | google | 28.73 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2 |
+| 10 | Claude Opus 4.6 | anthropic | 29.18 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
+| 11 | Gemini 3.1 Pro | google | 28.73 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2.0 |
 | 12 | DeepSeek-V4-Pro-Max | deepseek | 28.62 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
 | 13 | MiniMax M3 | minimax | 28.2 | model_id=minimax-m3；open_weight=True；min_input_price=0.28 |
 | 14 | Qwen3.7 Max | qwen | 27.69 | model_id=qwen3.7-max；open_weight=False；min_input_price=1.25 |
@@ -9323,7 +9323,7 @@
 | 16 | Kimi K2.6 | moonshotai | 27.32 | model_id=kimi-k2.6；open_weight=True；min_input_price=0.75 |
 | 17 | Inkling-Small | thinking-machines | 27.19 | model_id=inkling-small；open_weight=True；min_input_price=0.3 |
 | 18 | GPT-5.2 | openai | 26.97 | model_id=gpt-5.2-2025-12-11；open_weight=False；min_input_price=1.75 |
-| 19 | Claude Sonnet 4.6 | anthropic | 26.51 | model_id=claude-sonnet-4-6；open_weight=False；min_input_price=3 |
+| 19 | Claude Sonnet 4.6 | anthropic | 26.51 | model_id=claude-sonnet-4-6；open_weight=False；min_input_price=3.0 |
 | 20 | DeepSeek-V4-Flash-Max | deepseek | 26.05 | model_id=deepseek-v4-flash-max；open_weight=True；min_input_price=0.09 |
 | 21 | MiMo-V2.5-Pro | xiaomi | 25.59 | model_id=mimo-v2.5-pro；open_weight=True；min_input_price=0.435 |
 | 22 | Qwen3.6 Plus | qwen | 25.14 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
@@ -9331,7 +9331,7 @@
 | 24 | MiMo-V2-Pro | xiaomi | 24.58 | model_id=mimo-v2-pro；open_weight=False |
 | 25 | Hy3 | tencent | 24.42 | model_id=hy3；open_weight=True；min_input_price=0.14 |
 | 26 | Gemini 3 Flash | google | 24.25 | model_id=gemini-3-flash-preview；open_weight=False；min_input_price=0.5 |
-| 27 | GLM-5 | zai-org | 24.15 | model_id=glm-5；open_weight=True；min_input_price=1 |
+| 27 | GLM-5 | zai-org | 24.15 | model_id=glm-5；open_weight=True；min_input_price=1.0 |
 | 28 | Qwen3.7-Plus | qwen | 23.72 | model_id=qwen3.7-plus；open_weight=False |
 | 29 | Mistral Medium 3.5 | mistral | 23.47 | model_id=mistral-medium-3-5；open_weight=True；min_input_price=1.5 |
 | 30 | Inkling | thinking-machines | 23.3 | model_id=inkling；open_weight=True；min_input_price=0.95 |
