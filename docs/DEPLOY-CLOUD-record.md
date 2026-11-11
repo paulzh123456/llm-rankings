@@ -194,3 +194,21 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
 - tmeet-ui 根入口：仍 **200**，未受影响。
 - 本地服务：`127.0.0.1:8765` healthy，未受影响。
 - 结论：**Stage 2 实际部署完成，可进入阶段 3 安全评审。**
+
+## 13. Stage 4 加固重建（2026-11-12 00:15 CST）
+
+触发：Reviewer 阶段 3 的 Minor①（镜像含 `raw/`、`docs/`、`deploy/`、部署文档）与 Minor②（缺 `X-Frame-Options`）。
+
+- Backend 提交：`4a1545b`（`X-Frame-Options: DENY` 两种模式都发；`Server` 头去掉 Python 版本）。
+- DevOps 提交：`39bd649`（`.dockerignore` 增 `raw/ docs/ deploy/ *.md`）。
+- 构建：`docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261112-39bd649 .` → `build_exit=0`
+- 打包：`docker save` → `save_ok size_mb=147.49 sha256=BCD69EE839AE1DED79BAC22966B74BC3CA23025CBEE9BCC9270845CEBD628BA0`
+- 传输/加载：`scp_exit=0`；服务器 `sha256sum` 为 `bcd69ee839ae1ded79bac22966b74bc3ca23025cbee9bcc9270845cebd628ba0`（一致）；`docker load` → `Loaded image: llm-rankings-ui:cloud-20261112-39bd649`
+- 服务器镜像：`llm-rankings-ui:cloud-20261112-39bd649 | 38a6160e3c89 | 629MB`；旧镜像 `llm-rankings-ui:cloud-20261111-b8f31c6 | 79d4cb8a4ecd | 636MB` 保留作回滚
+- `docker compose up -d --force-recreate` → 容器 `llm-rankings-ui` **Up (healthy)**，`127.0.0.1:8765`，`health=running/healthy after 2s`
+- 镜像内路径：`ABSENT /app/raw`、`ABSENT /app/docs`、`ABSENT /app/deploy`、`ABSENT /app/README.md`
+- 容器 env：仅 `PUBLIC_READONLY=1` + `PUBLIC_HOSTS=...`（无数据源 key）；`Mounts=[]`
+- 公网响应头：`HTTP/1.1 200 OK`、`Server: llm-rankings-ui/2.1.0`（无 `Python/`）、`X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`
+- 公网断言：`/` 200（tmeet 标记）、`/llm-rankings/` 200、`/api/ping` 200 readonly、`/api/status` 404、`POST /api/update` 404、`/data.js` 200、`/serve_ui.py` 404、`/README.md` 404、`preview/01-capability-top30.png` 200
+- 本地 8765 回归：ping 仍含 `pid=9`，本地 compose 未动
+- Funnel 未改动：`/` → 127.0.0.1:8787（tmeet），`/llm-rankings` → 127.0.0.1:8765
