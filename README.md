@@ -49,7 +49,7 @@ uv run ui/serve_ui.py --open     # 启动并自动打开浏览器
 | 安全边界 | 端口只发布到宿主机 `127.0.0.1:8765`；容器内监听 `0.0.0.0`（端口映射所需），serve_ui 的 Host 校验保留为第二道防线 |
 | 时区 | 容器 `TZ=Asia/Shanghai`，报告/派工表时间戳保持 UTC+8（实测与宿主机一致） |
 | 自启 | `restart: unless-stopped`，Docker Desktop 启动后服务自动恢复；带 healthcheck（`docker ps` 显示 healthy） |
-| LLM Stats 凭据 | 容器通过环境变量 `LLMSTAT_API_KEY` 透传（**不落盘**）。未设置时该分组告警并保留旧快照，其余分组不受影响 |
+| LLM Stats 凭据 | 容器通过环境变量 `LLMSTAT_API_KEY` / `LLMSTAT_API_KEY1` 透传（**不落盘**）。未设置时该分组告警并保留旧快照，其余分组不受影响 |
 
 常用命令：
 
@@ -215,7 +215,7 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 | HF 官方基准 | ✅ | `fetch_official_bench.py` | HF 全部官方榜，约 1–2 分钟 |
 | 代码与软件工程 | ✅ | `fetchers/collect_code_bench.py` | SWE-Arena / BigCodeBench / 红帽榜等 |
 | 嵌入检索与其他专项 | ✅ | `fetchers/build_misc.py` | MTEB 全量较慢（数分钟） |
-| **LLM Stats** | ✅ | `fetchers/fetch_llmstats.py` | 70 张表（30 综合 + 40 基准），约 2 分钟；需 `LLMSTAT_API_KEY`；额度紧张可 `--resume` 分批 |
+| **LLM Stats** | ✅ | `fetchers/fetch_llmstats.py` | 70 张表（30 综合 + 40 基准），约 2 分钟；需 `LLMSTAT_API_KEY`（配额耗尽时自动回退 `LLMSTAT_API_KEY1`）；额度紧张可 `--resume` 分批 |
 | **OpenRouter** | ✅ | `fetchers/fetch_openrouter.py` | 32 张表（1 价格目录 + 3 AA 指数 + 28 Design Arena）；目录公开免 key，`OPENROUTER_API_KEY` 仅用于健康检查 |
 | 语音识别与合成 | ❌ 快照保留 | — | 官方 Space 仅提供 Gradio 端点、无静态数据文件，暂未做自动重拉；界面与报告中保留 2026-11-07 快照并标注日期 |
 
@@ -253,7 +253,14 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
   - 官网：https://llm-stats.com　｜　MCP 端点：`https://mcp.llm-stats.com/mcp`　｜　Stats API：`https://api.llm-stats.com/stats/v1`
   - 文档：https://docs.llm-stats.com/api-reference/mcp
   - 取数口径：`/rankings`（TrueSkill 综合榜）+ `/scores`（单基准实测榜），每表标注 `as_of` 与传输方式
-  - 凭据：`LLMSTAT_API_KEY`（`sk_ze_` 前缀），真源在 AI-settings 的 `secrets/secrets.env`；本项目不保存明文
+  - 凭据（**双槽位**）：主 `LLMSTAT_API_KEY` → 备用 `LLMSTAT_API_KEY1`，均按
+  `环境变量 → ~/.dsh/.env → AI-settings/secrets/secrets.env` 解析（`--key-file` 仅覆盖主 key）；本项目不保存明文。
+  - **回退策略（仅配额）**：只有主 key 返回 `HTTP 429 quota_exceeded` 才切到备用槽位并重试同一请求；
+    `401/403/5xx/普通 429 限流` 一律**不回退、不掩盖**（避免把权限/故障问题伪装成配额问题）。
+  - **取证字段**：`raw/llm-stats.json` 的 `transport` 里记录 `key_slots`（每个槽位的来源与请求数）、
+    `key_slot_used`、`fallback{triggered,from,to,reason}`、`requests_by_slot`、`key_error` —— 均**不含 key 本体**，
+    QA/运维可据此证明回退是否真的发生。
+  - `uv run fetchers/fetch_llmstats.py --probe-keys`：只读探测两个槽位状态（HTTP/错误码），不写任何文件。
 
 - **OpenRouter**（第七组）：
   - 官网 / 目录 API：https://openrouter.ai/api/v1/models （公开，免 key）

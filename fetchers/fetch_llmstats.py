@@ -55,6 +55,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -162,31 +163,127 @@ RETRY_429_MAX = 4
 
 
 # ────────────────────────────────────────────────────────────── 凭据解析
-def resolve_key(key_file: str | None = None) -> tuple[str | None, str]:
-    """返回 (key, 来源说明)。绝不打印 key 本体。"""
-    if key_file:
+# 两个槽位：主 key 优先；**仅当主 key 返回 429 quota_exceeded** 时才回退到备用 key。
+# 其它错误码（401/403/5xx/普通 429 限流）一律不回退，避免掩盖真实故障。
+KEY_SLOTS: list[tuple[str, str]] = [
+    ("primary", "LLMSTAT_API_KEY"),
+    ("backup", "LLMSTAT_API_KEY1"),
+]
+
+
+@dataclass
+class KeySlot:
+    slot: str        # primary / backup
+    name: str        # 环境变量名（可公开）
+    value: str       # 密钥本体（绝不打印）
+    source: str      # 来源说明（可公开）
+
+
+def _read_named_key(name: str, key_file: str | None = None) -> tuple[str | None, str]:
+    """按名字读取一个 key。顺序：--key-file（仅主 key）→ 环境变量 → ~/.dsh/.env → AI-settings。"""
+    if key_file and name == "LLMSTAT_API_KEY":
         p = Path(key_file).expanduser()
         if p.is_file():
             txt = p.read_text(encoding="utf-8", errors="replace")
-            m = re.search(r"^\s*LLMSTAT_API_KEY\s*=\s*(\S+)\s*$", txt, re.M)
+            m = re.search(rf"^\s*{re.escape(name)}\s*=\s*(\S+)\s*$", txt, re.M)
             if m:
                 return m.group(1).strip().strip('"\''), f"--key-file {p}"
-    env = os.environ.get("LLMSTAT_API_KEY", "").strip()
+    env = os.environ.get(name, "").strip()
     if env:
-        return env, "环境变量 LLMSTAT_API_KEY"
+        return env, f"环境变量 {name}"
     home_env = Path.home() / ".dsh" / ".env"
     if home_env.is_file():
-        m = re.search(r"^\s*LLMSTAT_API_KEY\s*=\s*(\S+)\s*$",
+        m = re.search(rf"^\s*{re.escape(name)}\s*=\s*(\S+)\s*$",
                       home_env.read_text(encoding="utf-8", errors="replace"), re.M)
         if m:
             return m.group(1).strip().strip('"\''), "~/.dsh/.env"
     secrets = ROOT.parent.parent / "AI-settings" / "secrets" / "secrets.env"
     if secrets.is_file():
-        m = re.search(r"^\s*LLMSTAT_API_KEY\s*=\s*(\S+)\s*$",
+        m = re.search(rf"^\s*{re.escape(name)}\s*=\s*(\S+)\s*$",
                       secrets.read_text(encoding="utf-8", errors="replace"), re.M)
         if m:
             return m.group(1).strip().strip('"\''), "AI-settings/secrets/secrets.env"
-    return None, "未找到（--key-file / LLMSTAT_API_KEY / ~/.dsh/.env / AI-settings）"
+    return None, "未找到"
+
+
+def resolve_keys(key_file: str | None = None) -> list[KeySlot]:
+    """解析全部可用 key 槽位（只含解析到的）。绝不打印 key 本体。"""
+    out: list[KeySlot] = []
+    for slot, name in KEY_SLOTS:
+        val, src = _read_named_key(name, key_file)
+        if val:
+            out.append(KeySlot(slot=slot, name=name, value=val, source=src))
+    return out
+
+
+def resolve_key(key_file: str | None = None) -> tuple[str | None, str]:
+    """兼容旧调用：返回主 key 与来源。"""
+    for s in resolve_keys(key_file):
+        if s.slot == "primary":
+            return s.value, s.source
+    return None, "未找到（LLMSTAT_API_KEY / ~/.dsh/.env / AI-settings）"
+
+
+class KeyRing:
+    """key 槽位环：记录每个槽位的请求数，并在配额耗尽时切到下一个槽位。"""
+
+    def __init__(self, slots: list[KeySlot]) -> None:
+        if not slots:
+            raise ValueError("没有可用的 key 槽位")
+        self.slots = slots
+        self.idx = 0
+        self.used: dict[str, int] = {s.slot: 0 for s in slots}
+        self.fallback: dict | None = None
+        self.exhausted = False
+        self.broken: str | None = None      # 非配额类硬失败（401/403），后续请求直接快速失败
+
+    @property
+    def current(self) -> KeySlot:
+        return self.slots[self.idx]
+
+    def note_request(self) -> None:
+        self.used[self.current.slot] += 1
+
+    def quota_advance(self, detail: str = "") -> bool:
+        """配额耗尽 → 切下一个槽位。无槽位可切时返回 False 并标记 exhausted。"""
+        if self.idx + 1 >= len(self.slots):
+            self.exhausted = True
+            print(f"    ✗ 全部 key 槽位均配额耗尽（当前 {self.current.slot}）", file=sys.stderr)
+            return False
+        old = self.current.slot
+        self.idx += 1
+        self.fallback = {"triggered": True, "from": old, "to": self.current.slot,
+                         "reason": "quota_exceeded", "detail": detail[:200]}
+        print(f"    ⚠️ {old} 配额耗尽（quota_exceeded）→ 切换到 {self.current.slot}"
+              f"（{self.current.source}）", flush=True)
+        return True
+
+    def note_fatal(self, status: int, data: dict | None) -> None:
+        """401/403 属 key 级不可用（如未开通 Stats API）——记录原因，避免逐表重复打 70 次。"""
+        if status in (401, 403) and not self.broken:
+            try:
+                code = ((data or {}).get("error") or {}).get("code") or ""
+            except AttributeError:
+                code = ""
+            self.broken = f"HTTP {status}" + (f" {code}" if code else "")
+
+    def meta(self) -> dict:
+        return {
+            "key_slots": [{"slot": s.slot, "source": s.source, "used": self.used.get(s.slot, 0)}
+                          for s in self.slots],
+            "key_slot_used": self.current.slot,
+            "fallback": self.fallback or {"triggered": False},
+            "requests_by_slot": dict(self.used),
+            "key_error": self.broken,
+        }
+
+
+def is_quota_exceeded(status: int, data: dict | None) -> bool:
+    """是否「配额耗尽」型 429（区别于普通限流）——只有它触发换 key。"""
+    if status != 429:
+        return False
+    txt = json.dumps(data or {}, ensure_ascii=False).lower()
+    return "quota_exceeded" in txt or "quota" in txt and "exceeded" in txt
 
 
 # ────────────────────────────────────────────────────────────── HTTP 基础
@@ -224,6 +321,13 @@ def _request(url: str, headers: dict, body: dict | None = None,
         except urllib.error.HTTPError as exc:
             body_txt = exc.read().decode("utf-8", "replace")
             hdrs = {k.lower(): v for k, v in (exc.headers or {}).items()}
+            try:
+                payload = json.loads(body_txt)
+            except json.JSONDecodeError:
+                payload = {"_raw": body_txt}
+            # 配额耗尽 ≠ 普通限流：立即返回，由 KeyRing 换槽重试（不在这里空转 4 次）
+            if is_quota_exceeded(exc.code, payload):
+                return exc.code, hdrs, payload
             if exc.code == 429 and attempt < RETRY_429_MAX:
                 m = re.search(r"[Rr]etry after (\d+)", body_txt)
                 wait = int(m.group(1)) + 1 if m else 5 * (attempt + 1)
@@ -247,15 +351,26 @@ def _request(url: str, headers: dict, body: dict | None = None,
 class RestTransport:
     name = "rest"
 
-    def __init__(self, key: str, budget: Budget) -> None:
-        self.key = key
+    def __init__(self, ring: KeyRing, budget: Budget) -> None:
+        self.ring = ring
         self.budget = budget
 
     def _get(self, path: str) -> tuple[int, dict, dict]:
-        self.budget.spend()
-        return _request(f"{API_BASE}{path}",
-                        {"Authorization": f"Bearer {self.key}", "Accept": "application/json",
-                         "User-Agent": USER_AGENT})
+        while True:
+            if self.ring.broken:
+                raise RuntimeError(f"key 槽位不可用（{self.ring.broken}），已停止请求")
+            if self.ring.exhausted:
+                raise RuntimeError("所有 key 槽位均已配额耗尽（quota_exceeded）")
+            self.budget.spend()
+            self.ring.note_request()
+            status, hdrs, data = _request(
+                f"{API_BASE}{path}",
+                {"Authorization": f"Bearer {self.ring.current.value}",
+                 "Accept": "application/json", "User-Agent": USER_AGENT})
+            if is_quota_exceeded(status, data) and self.ring.quota_advance(detail=str(data)[:160]):
+                continue          # 换 key 后重试同一请求
+            self.ring.note_fatal(status, data)
+            return status, hdrs, data
 
     def rankings(self, category: str, limit: int = 50) -> dict:
         status, _h, data = self._get(f"/rankings?category={urllib.request.quote(category)}&limit={limit}")
@@ -290,14 +405,29 @@ class McpTransport:
 
     name = "mcp"
 
-    def __init__(self, key: str, budget: Budget) -> None:
-        self.key = key
+    def __init__(self, ring: KeyRing, budget: Budget) -> None:
+        self.ring = ring
         self.budget = budget
         self.session_id: str | None = None
         self._next_id = 1
 
+    def _post(self, payload: dict) -> tuple[int, dict, dict]:
+        """带配额换槽的 POST（与 RestTransport 同语义）。"""
+        while True:
+            if self.ring.broken:
+                raise RuntimeError(f"key 槽位不可用（{self.ring.broken}），已停止请求")
+            if self.ring.exhausted:
+                raise RuntimeError("所有 key 槽位均已配额耗尽（quota_exceeded）")
+            self.budget.spend()
+            self.ring.note_request()
+            status, hdrs, data = _request(MCP_URL, self._headers(), payload)
+            if is_quota_exceeded(status, data) and self.ring.quota_advance(detail=str(data)[:160]):
+                continue
+            self.ring.note_fatal(status, data)
+            return status, hdrs, data
+
     def _headers(self) -> dict:
-        h = {"Authorization": f"Bearer {self.key}",
+        h = {"Authorization": f"Bearer {self.ring.current.value}",
              "Content-Type": "application/json",
              "Accept": "application/json, text/event-stream",
              "User-Agent": USER_AGENT}
@@ -321,8 +451,7 @@ class McpTransport:
             return {}
 
     def initialize(self) -> None:
-        self.budget.spend()
-        status, hdrs, data = _request(MCP_URL, self._headers(), {
+        status, hdrs, data = self._post({
             "jsonrpc": "2.0", "id": self._next_id, "method": "initialize",
             "params": {"protocolVersion": "2025-06-18", "capabilities": {},
                        "clientInfo": {"name": "llm-rankings-fetcher", "version": "2.0"}},
@@ -331,15 +460,12 @@ class McpTransport:
         if status != 200:
             raise RuntimeError(f"MCP initialize HTTP {status}")
         self.session_id = hdrs.get("mcp-session-id")
-        self.budget.spend()
-        _request(MCP_URL, self._headers(),
-                 {"jsonrpc": "2.0", "method": "notifications/initialized"})
+        self._post({"jsonrpc": "2.0", "method": "notifications/initialized"})
 
     def call_tool(self, name: str, arguments: dict) -> dict:
         if not self.session_id:
             self.initialize()
-        self.budget.spend()
-        status, _h, data = _request(MCP_URL, self._headers(), {
+        status, _h, data = self._post({
             "jsonrpc": "2.0", "id": self._next_id, "method": "tools/call",
             "params": {"name": name, "arguments": arguments},
         })
@@ -495,17 +621,17 @@ def table_from_scores(bench: str, label: str, mapping: str, relation: str,
 
 
 # ────────────────────────────────────────────────────────────── 主流程
-def pick_transport(args, key: str, budget: Budget):
+def pick_transport(args, ring: KeyRing, budget: Budget):
     if args.transport == "mcp":
-        t = McpTransport(key, budget)
+        t = McpTransport(ring, budget)
         try:
             t.initialize()
             print(f"  · MCP 会话已建立（session {str(t.session_id)[:8]}…）", flush=True)
             return t
         except Exception as exc:  # noqa: BLE001
             print(f"  ! MCP 初始化失败（{exc}）→ 全部回退 REST", file=sys.stderr)
-            return RestTransport(key, budget)
-    return RestTransport(key, budget)
+            return RestTransport(ring, budget)
+    return RestTransport(ring, budget)
 
 
 def load_existing_today(today: str) -> dict[str, dict]:
@@ -524,10 +650,10 @@ def load_existing_today(today: str) -> dict[str, dict]:
     return out
 
 
-def fetch_all(args, key: str) -> tuple[list[dict], list[dict], dict]:
+def fetch_all(args, ring: KeyRing) -> tuple[list[dict], list[dict], dict]:
     budget = Budget(args.max_requests, args.sleep)
-    transport = pick_transport(args, key, budget)
-    rest = RestTransport(key, budget)      # 基准榜一律用 REST（MCP 该工具不给全量）
+    transport = pick_transport(args, ring, budget)
+    rest = RestTransport(ring, budget)     # 基准榜一律用 REST（MCP 该工具不给全量）
     tables: list[dict] = []
     failed: list[dict] = []
     meta = {"transport_primary": transport.name, "categories": [], "benchmarks": [],
@@ -582,6 +708,7 @@ def fetch_all(args, key: str) -> tuple[list[dict], list[dict], dict]:
                            "reason": str(exc)[:200]})
 
     meta["requests_used"] = budget.used
+    meta.update(ring.meta())          # key_slots / key_slot_used / fallback / requests_by_slot
     return tables, failed, meta
 
 
@@ -608,6 +735,27 @@ def write_md(tables: list[dict], failed: list[dict], meta: dict) -> None:
             lines.append(f"- `{f['name']}` — {f['reason']}（{f['url']}）")
         lines.append("")
     OUT_MD.write_text("\n".join(lines), encoding="utf-8")
+
+
+def probe_keys(ring: KeyRing) -> int:
+    """只读探测每个 key 槽位的可用性：打印 HTTP 状态与错误码，绝不打印 key。
+
+    用途：配额/权限排障与 QA 取证（不写 raw、不改任何文件）。
+    """
+    print("")
+    print("key 槽位探测（GET /rankings?category=code&limit=1，只读）：")
+    for s in ring.slots:
+        status, _h, data = _request(
+            f"{API_BASE}/rankings?category=code&limit=1",
+            {"Authorization": f"Bearer {s.value}", "Accept": "application/json",
+             "User-Agent": USER_AGENT})
+        try:
+            code = ((data or {}).get("error") or {}).get("code") or ""
+        except AttributeError:
+            code = ""
+        verdict = "可用" if status == 200 else (code or "失败")
+        print(f"  {s.slot:8s} ← {s.source:36s} → HTTP {status}　{verdict}")
+    return 0
 
 
 def verify_mcp(key: str, top: int) -> int:
@@ -645,6 +793,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--key-file", default=None, help="从指定文件读取 LLMSTAT_API_KEY")
     ap.add_argument("--dry-run", action="store_true", help="只打印计划，不联网")
     ap.add_argument("--verify-mcp", action="store_true", help="MCP vs REST 前 N 名比对")
+    ap.add_argument("--probe-keys", action="store_true",
+                    help="只读探测各 key 槽位状态（打印 HTTP/错误码，不写文件）")
     args = ap.parse_args(argv)
 
     if args.dry_run:
@@ -658,20 +808,26 @@ def main(argv: list[str] | None = None) -> int:
         print(f"预计请求数：{len(CATEGORIES) + len(BENCHMARKS)}（+ 分页/重试）")
         return 0
 
-    key, src = resolve_key(args.key_file)
-    if not key:
-        print(f"错误：未找到 LLMSTAT_API_KEY（{src}）\n"
-              f"  · 本机：~/.dsh/.env 或 AI-settings/secrets/secrets.env\n"
-              f"  · Docker：docker compose 透传 LLMSTAT_API_KEY", file=sys.stderr)
+    slots = resolve_keys(args.key_file)
+    if not slots:
+        print("错误：未找到任何 LLM Stats key 槽位\n"
+              "  · 需要 LLMSTAT_API_KEY（主）/ LLMSTAT_API_KEY1（备用）\n"
+              "  · 本机：~/.dsh/.env 或 AI-settings/secrets/secrets.env\n"
+              "  · Docker：docker compose 透传", file=sys.stderr)
         return 2
-    print(f"凭据来源：{src}（key 不打印）")
+    ring = KeyRing(slots)
+    print("凭据槽位：" + "；".join(f"{s.slot} ← {s.source}" for s in slots)
+          + "（key 不打印）")
+
+    if args.probe_keys:
+        return probe_keys(ring)
 
     if args.verify_mcp:
-        return verify_mcp(key, args.top)
+        return verify_mcp(ring.current.value, args.top)
 
     t0 = time.time()
     print(f"=== LLM Stats 取数 {datetime.now(TZ).strftime('%Y-%m-%d %H:%M:%S')} ===")
-    tables, failed, meta = fetch_all(args, key)
+    tables, failed, meta = fetch_all(args, ring)
     if not tables:
         print("错误：一张表都没取到", file=sys.stderr)
         return 1
