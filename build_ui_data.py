@@ -4,11 +4,13 @@
 # ///
 """把 raw/*.json 汇总成可视化界面用的 ui/data.js（+ ui/data.json）。
 
-数据源（2026-11-11 起为双源）：
+数据源（2026-11-11 起为三源，分组清单见 `source_registry.py`，此处不再手写）：
   * Hugging Face（6 组：official-bench / arena-text / arena-media / code-bench /
     audio-bench / misc-bench）
-  * LLM Stats（第 7 组 llm-stats：16 张跨榜 TrueSkill 综合榜 + 20 张单基准实测榜）
-  * `crosssource` 块给出两源在同一基准上的模型名次对照与秩相关（Spearman）。
+  * LLM Stats（llm-stats 组：跨榜 TrueSkill 综合榜 + 单基准实测榜）
+  * OpenRouter（openrouter 组：价格目录 + Artificial Analysis 三指数 + Design Arena 各榜）
+  * `crosssource` 块给出前两源在同一基准上的模型名次对照与秩相关（Spearman）；
+    OpenRouter 首期不进对照（ADR-001 §4），其覆盖面单列在 coverage.or_models。
 
 设计原则：
   * 界面上的每个数字都直接来自 raw/*.json，脚本不做人工转录。
@@ -17,12 +19,17 @@
   * 输出为 window.__LLM_DATA__ = {...}，供 ui/index.html 以 <script> 方式加载，
     这样 file:// 直接双击打开也能用（不受 fetch 的 CORS 限制）。
 
+时间戳（审计 M4）：不给 `--stamp` 时用 raw/ 里最新的 generated_at，因此不拉数据时
+重复重建 data.js 是逐字节幂等的。
+
 用法：
   uv run build_ui_data.py
+  uv run build_ui_data.py --stamp 2026-11-11T18:00:00+08:00
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -34,38 +41,20 @@ UI = HERE / "ui"
 OUT_JS = UI / "data.js"
 OUT_JSON = UI / "data.json"
 
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+from source_registry import (  # noqa: E402
+    extra_keep as registry_extra_keep, latest_raw_stamp, parse_stamp,
+    ui_group_order,
+)
+
 TZ = timezone(timedelta(hours=8))
 
-GROUP_ORDER = [
-    ("official-bench", "〇、HF 官方基准实测榜", "官方基准"),
-    ("arena-text", "一、文本对话与知识推理", "文本偏好"),
-    ("arena-media", "二、多模态理解与生成", "多模态"),
-    ("code-bench", "三、代码与软件工程", "代码工程"),
-    ("audio-bench", "四、语音识别与合成", "语音"),
-    ("misc-bench", "五、嵌入检索与其他专项", "其他专项"),
-    ("llm-stats", "六、LLM Stats 第二数据源", "LLM Stats"),
-]
+# 分组顺序/标题/短名与 extra 白名单来自注册表（唯一真源，ADR-001 §3.1）
+GROUP_ORDER = ui_group_order()
 
 # 各组 extra 白名单（其余字段不进 UI，减小 data.js 体积）
-EXTRA_KEEP = {
-    "official-bench": {"source_rank", "verified", "external_source", "params"},
-    "arena-text": {"votes", "license", "score_ci", "variance", "sessions", "observations",
-                   "cost_per_task_p50_usd", "output_tokens_per_task_p50"},
-    "arena-media": {"votes", "license", "score_ci", "variance", "Eval Date", "Param (B)",
-                    "Language Model", "Vision Model"},
-    "code-bench": {"benchmark", "harness", "model_is_oss", "mean_cost_usd_per_task",
-                   "n_tasks", "n_errors", "pass4", "dist", "ci_lower", "ci_upper",
-                   "win_rate", "bradley_terry", "size_b", "setting", "prefill"},
-    "audio-bench": {"rtfx", "size_b", "n_languages", "utmos_en", "license", "coverage",
-                    "combined_board_rank", "voice_cloning", "batch_inference",
-                    "average_rtfx", "rank_delta"},
-    "mteb": {"n_tasks", "scope"},
-    "misc-bench": {"n_tasks", "scope", "elo_95ci", "type", "verified", "arch", "source",
-                   "quality_score", "semantic_score", "certification", "date"},
-    "llm-stats": {"model_id", "open_weight", "min_input_price", "benchmarks_evaluated",
-                  "bt_score", "url", "transport", "raw_score", "max_score",
-                  "normalized_score", "verified", "is_self_reported", "scored_at"},
-}
+EXTRA_KEEP = registry_extra_keep()
 
 # ── 跨源对照配对：HF 榜 ↔ LLM Stats 榜（同基准/同能力域）────────────────────
 # (HF board id, LLM Stats table id, 对照说明)
@@ -181,19 +170,29 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
             "n_hf": len(hmap), "n_ls": len(lmap), "n_matched": len(matched),
             "spearman": rho, "matched": matched,
         })
-    # 覆盖度：两个数据源各自有多少模型
+    # 覆盖度：两个数据源各自有多少模型（openrouter 首期不进对照，单列不混入 HF 桶）
+    def _is_openrouter(tid) -> bool:
+        return str(tid).startswith("openrouter_")
+
     hf_models = {_norm_model(r["m"]) for t in by_id.values()
-                 if not str(t["id"]).startswith("llmstats_") for r in t["rows"]}
+                 if not str(t["id"]).startswith("llmstats_") and not _is_openrouter(t["id"])
+                 for r in t["rows"]}
     ls_models = {_norm_model(r["m"]) for t in by_id.values()
                  if str(t["id"]).startswith("llmstats_") for r in t["rows"]}
+    or_models = {_norm_model(r["m"]) for t in by_id.values()
+                 if _is_openrouter(t["id"]) for r in t["rows"]}
     return {
         "pairs": pairs,
+        "note": ("OpenRouter 第三数据源首期不纳入本对照（ADR-001 §4）：其 Artificial "
+                 "Analysis / Design Arena 属另一套第三方口径，与 HF 侧无「同一基准」可配对；"
+                 "其覆盖率见 coverage.or_models。"),
         "coverage": {
             "hf_models": len(hf_models),
             "ls_models": len(ls_models),
             "both": len(hf_models & ls_models),
             "hf_only": len(hf_models - ls_models),
             "ls_only": len(ls_models - hf_models),
+            "or_models": len(or_models),
         },
     }
 
@@ -369,6 +368,8 @@ HEADLINES = [
     ("llmstats_bench_browsecomp", "LLM Stats · BrowseComp（联网检索客观分）"),
     ("llmstats_bench_ifeval", "LLM Stats · IFEval（指令遵循客观分）"),
     ("llmstats_bench_osworld_verified", "LLM Stats · OSWorld（GUI Agent）"),
+    # ── OpenRouter 第三数据源（第三方口径聚合；价格表「越低越好」不适合放进速览前三）──
+    ("openrouter_aa_intelligence", "OpenRouter 聚合 · Artificial Analysis 智能指数"),
 ]
 
 
@@ -648,7 +649,18 @@ def build_stats(tables: list[dict], failed: list[dict]) -> dict:
     }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="重建 ui/data.js")
+    ap.add_argument("--stamp", default=None,
+                    help="meta.generated_at（ISO）；默认取 raw/ 最新 generated_at（M4：不拉数据则不推进）")
+    a = ap.parse_args(argv)
+    stamp = parse_stamp(a.stamp) if a.stamp else latest_raw_stamp()
+    if a.stamp and stamp is None:
+        print(f"错误：--stamp 无法解析（{a.stamp}）", file=sys.stderr)
+        return 2
+    if stamp is None:
+        stamp = datetime.now(TZ)
+
     UI.mkdir(parents=True, exist_ok=True)
     tables, group_meta, failed = load_tables()
     if not tables:
@@ -657,7 +669,7 @@ def main() -> int:
     by_id = table_index(tables)
     data = {
         "meta": {
-            "generated_at": datetime.now(TZ).isoformat(timespec="seconds"),
+            "generated_at": stamp.astimezone(TZ).isoformat(timespec="seconds"),
             "groups": [{"id": gid, "title": title, "short": short,
                         "generated_at": group_meta.get(gid, "")}
                        for gid, title, short in GROUP_ORDER],

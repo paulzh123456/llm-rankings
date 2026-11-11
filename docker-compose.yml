@@ -19,6 +19,10 @@ services:
       # Windows 一次性用法（只影响当前 powershell 进程）：
       #   $env:LLMSTAT_API_KEY = ((Get-Content "$HOME\.dsh\.env" | Select-String '^LLMSTAT_API_KEY=').Line -split '=',2)[1]
       - LLMSTAT_API_KEY=${LLMSTAT_API_KEY:-}
+      # OpenRouter 第三数据源的 key：仅用于 /api/v1/auth/key 刷新前健康检查；
+      # 目录端点公开免 key，未设置时只跳过健康检查，openrouter 组仍可正常取数。
+      # 同样从宿主机同名环境变量透传，不落盘、不写进任何配置文件。
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8765/api/ping', timeout=3)"]

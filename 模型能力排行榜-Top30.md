@@ -1,10 +1,10 @@
-# 大模型能力分类排行榜（Top 30）· HF + LLM Stats 双数据源
+# 大模型能力分类排行榜（Top 30）· HF + LLM Stats + OpenRouter 三数据源
 
-> 汇总生成时间：**2026-11-11 17:15（UTC+8）**　|　共 **285** 张榜单、**7537** 条模型条目
+> 汇总生成时间：**2026-11-11 18:15（UTC+8）**　|　共 **317** 张榜单、**8784** 条模型条目
 
 ## 说明（必读）
 
-1. **数据来自两个独立数据源**：① Hugging Face 站内的官方/权威榜单（Space 或配套 dataset，第〇～五章）；② LLM Stats（https://llm-stats.com，第六章，经 MCP/Stats API 获取）。两源口径独立，可互相交叉验证（见「双源对照」章节）。
+1. **数据来自 3 个独立数据源**：① HF：Hugging Face 站内的官方基准与权威榜单（Space / 配套 dataset，第〇～五章）；② LLM Stats：LLM Stats（https://llm-stats.com，经 Stats API 获取）的跨榜 TrueSkill 综合榜与单基准实测榜（第六章）；③ OpenRouter：OpenRouter（https://openrouter.ai）模型目录，及其聚合的第三方评测 —— Artificial Analysis 三指数与 Design Arena Elo（属第三方口径，非 OpenRouter 自评测，第七章）。各源口径独立，可互相交叉验证（见「双源对照」章节）。
 2. **排名一律采用榜单自身的 rank/行序**，未按分数自行重排；不同榜单之间**不可横向比较**（指标口径、评测集、时间点都不同）。
 3. 分数列保留榜单原始数值（未做单位换算）；`—` 表示来源未提供该字段。
 4. 每类榜单取前 30 名；**原始榜单不足 30 个模型的**，全量收录并在该表「口径/说明」中写明实际数量。
@@ -15,6 +15,7 @@
 | 来源 | 表数 | 条目数 | 数据日期 | 链接 |
 |---|---:|---:|---|---|
 | LMArena Leaderboard | 144 | 4212 | 2025-01-24 ~ 2026-11-06 | https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset |
+| OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena） | 32 | 1247 | 2026-11-11 | https://openrouter.ai/models |
 | LLM Stats（单基准实测） | 40 | 1133 | 2026-11-11 | https://llm-stats.com/benchmarks |
 | LLM Stats（TrueSkill 跨基准综合） | 30 | 870 | 2026-11-11 | https://llm-stats.com/leaderboards |
 | Red Hat Coding Agent Leaderboard | 3 | 62 | 2026-11-03 | https://huggingface.co/spaces/red-hat-emerging-technologies/coding-agent-leaderboard |
@@ -150,13 +151,16 @@
 | LLM Stats · BrowseComp（联网检索客观分） | Kimi K3.1 Pro (92.1) | LongCat-2.5 (91.9) | GPT-6 Astra (91.5) | 2026-11-11 |
 | LLM Stats · IFEval（指令遵循客观分） | LFM3-1.7B (96.66) | Qwen3.5-27B (95) | Qwen3.7-Plus (94.6) | 2026-11-11 |
 | LLM Stats · OSWorld（GUI Agent） | Qwen3.8 Max (86.1) | Claude Fable 5 (85) | Qwen3.8-27B (84.3) | 2026-11-11 |
+| OpenRouter 聚合 · Artificial Analysis 智能指数 | anthropic/claude-fable-5.2 (64.6) | anthropic/claude-fable-5.2:batch (64.6) | google/gemini-4-carbon (60) | 2026-11-11 |
 
-（速览覆盖 37/37 个维度；未收录的维度见「附录 A」或下文各章节。）
+（速览覆盖 38/38 个维度；未收录的维度见「附录 A」或下文各章节。）
 
 ## 双源对照：Hugging Face × LLM Stats
 
 > 两个独立数据源在同一基准上的名次一致性。**ρ 越接近 1 越一致**；ρ 低通常来自口径不同（人类偏好 vs 跨榜综合）或版本差异，不代表谁错。
 > 模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。
+
+> **第三数据源（OpenRouter）首期不纳入本对照**（ADR-001 §4）：它带来的Artificial Analysis / Design Arena 属另一套第三方口径，与 HF 侧没有「同一基准」可配对；其榜单见「七、」章节，价格目录亦不参与名次对照。
 
 | 对照基准 | HF 模型数 | LLM Stats 模型数 | 共同模型 | Spearman ρ | 数据日期（HF / LS） |
 |---|---:|---:|---:|---:|---|
@@ -430,7 +434,7 @@
 
 ## 目录
 
-- **〇、HF 官方基准实测榜（58 官方基准 · eval_results 实测 · 含数学/知识/Agent/文档）**（52 张表）
+- **〇、HF 官方基准实测榜（52 个官方基准 · eval_results 实测 · 含数学/知识/Agent/文档）**（52 张表）
   - 综合/其他·ARTPARK-IISc/Vaani-Benchmark-V1.0（11 条）
   - 文档与 OCR·Delores-Lin/MDPBench（16 条）
   - 决策与安全·FutureMa/EvasionBench（5 条）
@@ -722,8 +726,41 @@
   - LLM Stats 基准榜 · CharXiv-R（图表推理）（30 条）
   - LLM Stats 基准榜 · AA-LCR（长上下文推理）（30 条）
   - LLM Stats 基准榜 · Finance Agent v2（金融 Agent）（28 条）
+- **七、OpenRouter 第三数据源（1 张价格目录 + 3 张 AA 指数榜 + 28 张 Design Arena 榜）**（32 张表）
+  - OpenRouter 价格目录（输入价升序）（469 条）
+  - Artificial Analysis · 智能指数（经 OpenRouter 目录聚合）（30 条）
+  - Artificial Analysis · 编码指数（经 OpenRouter 目录聚合）（30 条）
+  - Artificial Analysis · Agent 指数（经 OpenRouter 目录聚合）（30 条）
+  - Design Arena · models/website（172 个模型）（30 条）
+  - Design Arena · models/codecategories（166 个模型）（30 条）
+  - Design Arena · models/gamedev（165 个模型）（30 条）
+  - Design Arena · models/uicomponent（161 个模型）（30 条）
+  - Design Arena · models/dataviz（158 个模型）（30 条）
+  - Design Arena · models/3d（157 个模型）（30 条）
+  - Design Arena · models/svg（118 个模型）（30 条）
+  - Design Arena · models/asciiart（99 个模型）（30 条）
+  - Design Arena · agents/mobileapps（74 个模型）（30 条）
+  - Design Arena · agents/webapps（73 个模型）（30 条）
+  - Design Arena · agents/fullstack（67 个模型）（30 条）
+  - Design Arena · agents/androidnative（65 个模型）（30 条）
+  - Design Arena · agents/godotgamedev（52 个模型）（30 条）
+  - Design Arena · agents/spreadsheet（48 个模型）（30 条）
+  - Design Arena · agents/python-pptxslides（47 个模型）（30 条）
+  - Design Arena · agents/blender3d（44 个模型）（30 条）
+  - Design Arena · agents/pdf（44 个模型）（30 条）
+  - Design Arena · agents/agenticgamedev（42 个模型）（30 条）
+  - Design Arena · agents/codetovideo（39 个模型）（30 条）
+  - Design Arena · agents/htmlslides（39 个模型）（30 条）
+  - Design Arena · agents/agentichtmlslides（15 个模型）（15 条）
+  - Design Arena · agents/agenticslides（15 个模型）（15 条）
+  - Design Arena · agents/agenticslides(html)（15 个模型）（15 条）
+  - Design Arena · agents/agenticslides(python-pptx)（15 个模型）（15 条）
+  - Design Arena · agents/pptxslides（13 个模型）（13 条）
+  - Design Arena · models/graphicdesign（5 个模型）（5 条）
+  - Design Arena · models/image（5 个模型）（5 条）
+  - Design Arena · models/logo（5 个模型）（5 条）
 
-## 〇、HF 官方基准实测榜（58 官方基准 · eval_results 实测 · 含数学/知识/Agent/文档）
+## 〇、HF 官方基准实测榜（52 个官方基准 · eval_results 实测 · 含数学/知识/Agent/文档）
 
 ### 综合/其他·ARTPARK-IISc/Vaani-Benchmark-V1.0
 
@@ -11130,6 +11167,1581 @@
 
 ---
 
+## 七、OpenRouter 第三数据源（1 张价格目录 + 3 张 AA 指数榜 + 28 张 Design Arena 榜）
+
+### OpenRouter 价格目录（输入价升序）
+
+- **指标**：输入价 USD/1M tokens（**越低越好**；免费模型为 0）；排序键=本目录按输入价升序，同价按模型 id 字典序　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **⚠️ 注意**：本表有 **8/469** 行在来源榜单上**无指标/无名次**，已与有名次的行分开列出（下方第二张表不构成排名）
+- **口径/说明**：OpenRouter 目录 469 个模型全部收录（含 `:free` 变体，id 原样保留）。其中免费档（prompt 与 completion 均为 0）16 个。**rank 语义（重要）**：OpenRouter 没有官方价格榜，本表的 `rank` 是**本脚本按输入价升序**（同价按 model id 字典序）编出的位次，属「声明过的排序键」，不是源方名次；价格数值本身逐字来自 `pricing.prompt`，未做任何推算。**8 个模型无固定单价**（`pricing.prompt` 为负值哨兵 `-1`，表示按路由动态计价，如 `openrouter/auto`、`openrouter/fusion`、`nvidia/switchyard` 等路由模型）：这些行 `score` 为空、排在表末尾，**不为其编造价格名次**，仅以 `extra.dynamic_pricing` 标注。无定价的模型同样排在末尾。extra 含输出价/上下文长度/模态/是否免费/知识截止。数据来自 REST `/api/v1/models`（公开免 key）。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | baidu/ernie-5.5-flash-preview:free | baidu | 0 | completion_price=0.0；context_length=1024000；modalities=text,text |
+| 2 | cohere/north-mini-code:free | cohere | 0 | completion_price=0.0；context_length=256000；modalities=text,text |
+| 3 | dots-studio/dots-3-note-preview:free | dots-studio | 0 | completion_price=0.0；context_length=512000；modalities=text,image,text |
+| 4 | google/gemma-4-26b-a4b-it:free | google | 0 | completion_price=0.0；context_length=262144；modalities=image,text,video,text |
+| 5 | google/gemma-4-31b-it:free | google | 0 | completion_price=0.0；context_length=262144；modalities=image,text,video,text |
+| 6 | google/lyria-3-clip-preview | google | 0 | completion_price=0.0；context_length=1048576；modalities=text,image,text,audio |
+| 7 | google/lyria-3-pro-preview | google | 0 | completion_price=0.0；context_length=1048576；modalities=text,image,text,audio |
+| 8 | liquid/lfm-2.5-2.6b:free | liquid | 0 | completion_price=0.0；context_length=65536；modalities=text,text |
+| 9 | liquid/lfm-3-1.7b:free | liquid | 0 | completion_price=0.0；context_length=262144；modalities=text,text |
+| 10 | nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | nvidia | 0 | completion_price=0.0；context_length=256000；modalities=text,audio,image,video,text |
+| 11 | nvidia/nemotron-3-ultra-550b-a55b:free | nvidia | 0 | completion_price=0.0；context_length=1000000；modalities=text,text |
+| 12 | nvidia/nemotron-3.5-lightning:free | nvidia | 0 | completion_price=0.0；context_length=1000000；modalities=text,text |
+| 13 | nvidia/nemotron-3.5-super-vl:free | nvidia | 0 | completion_price=0.0；context_length=1000000；modalities=text,image,video,text |
+| 14 | openrouter/free | openrouter | 0 | completion_price=0.0；context_length=200000；modalities=text,image,text |
+| 15 | recursive/flint-v1.0:free | recursive | 0 | completion_price=0.0；context_length=262144；modalities=text,text |
+| 16 | thinkingmachines/inkling-2-small:free | thinkingmachines | 0 | completion_price=0.0；context_length=1048576；modalities=text,image,text |
+| 17 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 0.006 | completion_price=0.5；context_length=1048576；modalities=text,image,text |
+| 18 | ~deepseek/deepseek-flash-latest | ~deepseek | 0.006 | completion_price=0.5；context_length=1048576；modalities=text,image,text |
+| 19 | z-ai/glm-5.2 | z-ai | 0.007 | completion_price=6.8；context_length=1048576；modalities=text,text |
+| 20 | deepseek/deepseek-v4.1-flash-1017:batch | deepseek | 0.011 | completion_price=0.2；context_length=1048576；modalities=text,image,text |
+| 21 | inclusionai/ling-3.0-tiny | inclusionai | 0.015 | completion_price=0.045；context_length=262144；modalities=text,text |
+| 22 | meta-llama/llama-3.1-8b-instruct | meta-llama | 0.02 | completion_price=0.04；context_length=131072；modalities=text,text |
+| 23 | inclusionai/ling-3.0-flash | inclusionai | 0.021 | completion_price=0.063；context_length=262144；modalities=text,text |
+| 24 | openai/gpt-oss-20b:batch | openai | 0.024 | completion_price=0.112；context_length=131072；modalities=text,text |
+| 25 | nex-agi/nex-n2.5-mini | nex-agi | 0.025 | completion_price=0.1；context_length=262144；modalities=text,image,text |
+| 26 | openai/gpt-5-nano:batch | openai | 0.025 | completion_price=0.2；context_length=400000；modalities=text,image,file,text |
+| 27 | meta-llama/llama-3.2-1b-instruct | meta-llama | 0.027 | completion_price=0.201；context_length=60000；modalities=text,text |
+| 28 | mistralai/mistral-nemo | mistralai | 0.029 | completion_price=0.03；context_length=131072；modalities=text,text |
+| 29 | openai/gpt-oss-120b:batch | openai | 0.0296 | completion_price=0.136；context_length=131072；modalities=text,text |
+| 30 | inference-net/schematron-v2-turbo | inference-net | 0.03 | completion_price=0.15；context_length=128000；modalities=text,text |
+| 31 | openai/gpt-oss-20b | openai | 0.03 | completion_price=0.13；context_length=131072；modalities=text,text |
+| 32 | qwen/qwen3.7-flash | qwen | 0.03 | completion_price=0.13；context_length=1000000；modalities=text,image,video,text |
+| 33 | amazon/nova-micro-v1 | amazon | 0.035 | completion_price=0.14；context_length=128000；modalities=text,text |
+| 34 | cohere/command-r7b-12-2024 | cohere | 0.0375 | completion_price=0.15；context_length=128000；modalities=text,text |
+| 35 | z-ai/glm-5.3-flash | z-ai | 0.0399 | completion_price=0.0784；context_length=1048576；modalities=text,image,video,text |
+| 36 | ~z-ai/glm-flash-latest | ~z-ai | 0.0399 | completion_price=0.0784；context_length=1048576；modalities=text,image,video,text |
+| 37 | sao10k/l3-lunaris-8b | sao10k | 0.04 | completion_price=0.05；context_length=8192；modalities=text,text |
+| 38 | scaledown/extract | scaledown | 0.04 | completion_price=0.0；context_length=1000000；modalities=text,image,file,text |
+| 39 | scaledown/summarize | scaledown | 0.04 | completion_price=0.0；context_length=1000000；modalities=text,image,file,text |
+| 40 | deepseek/deepseek-v4-flash-0731 | deepseek | 0.0434 | completion_price=0.3；context_length=1048576；modalities=text,text |
+| 41 | ~deepseek/deepseek-v4-flash-latest | ~deepseek | 0.0434 | completion_price=0.3；context_length=1048576；modalities=text,text |
+| 42 | tencent/hy-mt2-1.8b | tencent | 0.044 | completion_price=0.177；context_length=8192；modalities=text,text |
+| 43 | inclusionai/ling-3.1-flash | inclusionai | 0.045 | completion_price=0.135；context_length=1000000；modalities=text,text |
+| 44 | z-ai/glm-5.3-flash:batch | z-ai | 0.047 | completion_price=0.061；context_length=1048576；modalities=text,image,video,text |
+| 45 | deepseek/deepseek-v4-flash-0731:batch | deepseek | 0.048 | completion_price=0.144；context_length=1048576；modalities=text,text |
+| 46 | anthropic/claude-haiku-5.5:batch | anthropic | 0.05 | completion_price=0.25；context_length=1000000；modalities=text,image,file,text |
+| 47 | google/gemma-3-12b-it | google | 0.05 | completion_price=0.15；context_length=131072；modalities=text,image,text |
+| 48 | google/gemma-3-4b-it | google | 0.05 | completion_price=0.1；context_length=131072；modalities=text,image,text |
+| 49 | inference-net/schematron-v2-small | inference-net | 0.05 | completion_price=0.23；context_length=128000；modalities=text,text |
+| 50 | liquid/lfm-2.5-24b-a2b | liquid | 0.05 | completion_price=0.7；context_length=128000；modalities=text,text |
+| 51 | meta-llama/llama-3.2-3b-instruct | meta-llama | 0.05 | completion_price=0.33；context_length=131072；modalities=text,text |
+| 52 | mistralai/mistral-small-24b-instruct-2501 | mistralai | 0.05 | completion_price=0.08；context_length=32768；modalities=text,text |
+| 53 | openai/gpt-4.1-nano:batch | openai | 0.05 | completion_price=0.2；context_length=1047576；modalities=image,text,file,text |
+| 54 | openai/gpt-5-nano | openai | 0.05 | completion_price=0.4；context_length=400000；modalities=text,image,file,text |
+| 55 | openai/gpt-6-luna-pro:batch | openai | 0.05 | completion_price=0.25；context_length=1050000；modalities=file,image,text,text |
+| 56 | openai/gpt-6-luna:batch | openai | 0.05 | completion_price=0.25；context_length=1050000；modalities=file,image,text,text |
+| 57 | particle-ai/particle-1 | particle-ai | 0.05 | completion_price=0.5；context_length=1048576；modalities=text,image,text |
+| 58 | upstage/solar-mini4 | upstage | 0.05 | completion_price=0.2；context_length=524288；modalities=text,text |
+| 59 | deepseek/deepseek-v4.1-flash | deepseek | 0.051 | completion_price=0.567；context_length=1048576；modalities=text,image,text |
+| 60 | amazon/nova-lite-v1 | amazon | 0.06 | completion_price=0.24；context_length=300000；modalities=text,image,text |
+| 61 | ibm-granite/granite-4.2-8b | ibm-granite | 0.06 | completion_price=0.25；context_length=131072；modalities=text,text |
+| 62 | inclusionai/ling-3.0-flash-vl | inclusionai | 0.06 | completion_price=0.18；context_length=131072；modalities=text,image,video,text |
+| 63 | nvidia/nemotron-3-nano-30b-a3b | nvidia | 0.06 | completion_price=0.24；context_length=262144；modalities=text,text |
+| 64 | z-ai/glm-4.7-flash | z-ai | 0.0605 | completion_price=0.4；context_length=200000；modalities=text,text |
+| 65 | qwen/qwen3.5-flash-02-23 | qwen | 0.065 | completion_price=0.26；context_length=1000000；modalities=text,image,video,text |
+| 66 | z-ai/glm-5.3 | z-ai | 0.0699 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 67 | ~z-ai/glm-latest | ~z-ai | 0.0699 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 68 | microsoft/phi-4 | microsoft | 0.07 | completion_price=0.14；context_length=16384；modalities=text,text |
+| 69 | nvidia/nemotron-3.5-lightning | nvidia | 0.07 | completion_price=0.2；context_length=262144；modalities=text,text |
+| 70 | tencent/hy-mt2-30b-a3b | tencent | 0.074 | completion_price=0.295；context_length=8192；modalities=text,text |
+| 71 | tencent/hy-mt2-7b | tencent | 0.074 | completion_price=0.295；context_length=8192；modalities=text,text |
+| 72 | bytedance-seed/seed-1.6-flash | bytedance-seed | 0.075 | completion_price=0.3；context_length=262144；modalities=image,text,video,text |
+| 73 | nex-agi/nex-n2.5-pro | nex-agi | 0.075 | completion_price=0.25；context_length=262144；modalities=text,image,text |
+| 74 | nvidia/nemotron-3-super-120b-a12b | nvidia | 0.075 | completion_price=0.4；context_length=262144；modalities=text,text |
+| 75 | openai/gpt-4o-mini:batch | openai | 0.075 | completion_price=0.3；context_length=128000；modalities=text,image,file,text |
+| 76 | openai/gpt-oss-safeguard-20b | openai | 0.075 | completion_price=0.3；context_length=131072；modalities=text,text |
+| 77 | prism-ml/ternary-bonsai-2-27b | prism-ml | 0.075 | completion_price=0.5；context_length=262144；modalities=text,image,text |
+| 78 | google/gemma-3-27b-it | google | 0.08 | completion_price=0.45；context_length=131072；modalities=text,image,text |
+| 79 | google/gemma-4-26b-a4b-it | google | 0.08 | completion_price=0.1；context_length=262144；modalities=image,text,video,text |
+| 80 | gryphe/mythomax-l2-13b | gryphe | 0.08 | completion_price=0.11；context_length=8192；modalities=text,text |
+| 81 | liquid/lfm-3-1.7b | liquid | 0.08 | completion_price=0.2；context_length=262144；modalities=text,text |
+| 82 | prism-ml/ternary-bonsai-2-9b | prism-ml | 0.08 | completion_price=0.13；context_length=262144；modalities=text,image,text |
+| 83 | qwen/qwen3-32b | qwen | 0.08 | completion_price=0.28；context_length=131072；modalities=text,text |
+| 84 | deepseek/deepseek-v4-flash | deepseek | 0.09 | completion_price=0.18；context_length=1048576；modalities=text,text |
+| 85 | qwen/qwen3-next-80b-a3b-instruct | qwen | 0.09 | completion_price=1.1；context_length=262144；modalities=text,text |
+| 86 | ~deepseek/deepseek-pro-latest | ~deepseek | 0.0999 | completion_price=8.0；context_length=1048576；modalities=text,text |
+| 87 | anthropic/claude-haiku-5.5 | anthropic | 0.1 | completion_price=0.5；context_length=1000000；modalities=text,image,file,text |
+| 88 | bytedance-seed/seed-2.0-mini | bytedance-seed | 0.1 | completion_price=0.4；context_length=262144；modalities=text,image,video,text |
+| 89 | bytedance/ui-tars-1.5-7b | bytedance | 0.1 | completion_price=0.2；context_length=128000；modalities=image,text,text |
+| 90 | google/gemini-2.5-flash-lite | google | 0.1 | completion_price=0.4；context_length=1048576；modalities=text,image,file,audio,video,text |
+| 91 | meta-llama/llama-4-scout | meta-llama | 0.1 | completion_price=0.3；context_length=1310720；modalities=text,image,text |
+| 92 | meta/muse-ember | meta | 0.1 | completion_price=0.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 93 | meta/muse-spark-1.2-contributor | meta | 0.1 | completion_price=0.2；context_length=1048576；modalities=text,image,video,file,text |
+| 94 | meta/muse-spark-1.3-contributor | meta | 0.1 | completion_price=0.2；context_length=1048576；modalities=text,image,video,file,text |
+| 95 | mistralai/ministral-3b-2512 | mistralai | 0.1 | completion_price=0.1；context_length=131072；modalities=text,image,text |
+| 96 | mistralai/mistral-small-3.2-24b-instruct | mistralai | 0.1 | completion_price=0.3；context_length=256000；modalities=image,text,text |
+| 97 | mistralai/voxtral-small-24b-2507 | mistralai | 0.1 | completion_price=0.3；context_length=32768；modalities=text,audio,file,text |
+| 98 | openai/gpt-4.1-nano | openai | 0.1 | completion_price=0.4；context_length=1047576；modalities=image,text,file,text |
+| 99 | openai/gpt-5.4-nano:batch | openai | 0.1 | completion_price=0.625；context_length=400000；modalities=file,image,text,text |
+| 100 | openai/gpt-5.6-luna-pro:batch | openai | 0.1 | completion_price=0.6；context_length=1050000；modalities=file,image,text,text |
+| 101 | openai/gpt-5.6-luna:batch | openai | 0.1 | completion_price=0.6；context_length=1050000；modalities=file,image,text,text |
+| 102 | openai/gpt-6-luna | openai | 0.1 | completion_price=0.5；context_length=1050000；modalities=file,image,text,text |
+| 103 | openai/gpt-6-luna-pro | openai | 0.1 | completion_price=0.5；context_length=1050000；modalities=file,image,text,text |
+| 104 | qwen/qwen3-14b | qwen | 0.1 | completion_price=0.22；context_length=40960；modalities=text,text |
+| 105 | qwen/qwen3-30b-a3b-instruct-2507 | qwen | 0.1 | completion_price=0.3；context_length=262144；modalities=text,text |
+| 106 | qwen/qwen3.6-35b-a3b | qwen | 0.1 | completion_price=0.9；context_length=262144；modalities=text,image,video,text |
+| 107 | rekaai/reka-edge | rekaai | 0.1 | completion_price=0.1；context_length=16384；modalities=image,text,video,text |
+| 108 | rekaai/reka-flash-3 | rekaai | 0.1 | completion_price=0.2；context_length=65536；modalities=text,text |
+| 109 | stepfun/step-3.5-flash | stepfun | 0.1 | completion_price=0.3；context_length=262144；modalities=text,text |
+| 110 | ~anthropic/claude-haiku-latest | ~anthropic | 0.1 | completion_price=0.5；context_length=1000000；modalities=text,image,file,text |
+| 111 | ~openai/gpt-luna-latest | ~openai | 0.1 | completion_price=0.5；context_length=1050000；modalities=file,image,text,text |
+| 112 | deepseek/deepseek-v4-pro-0813 | deepseek | 0.111 | completion_price=4.44；context_length=1048576；modalities=text,text |
+| 113 | deepseek/deepseek-v4.1-flash:batch | deepseek | 0.112 | completion_price=0.336；context_length=1048576；modalities=text,image,text |
+| 114 | nex-agi/nex-n2.6 | nex-agi | 0.12 | completion_price=0.4；context_length=262144；modalities=text,image,text |
+| 115 | qwen/qwen3-30b-a3b | qwen | 0.12 | completion_price=0.5；context_length=40960；modalities=text,text |
+| 116 | qwen/qwen3-coder-next | qwen | 0.12 | completion_price=0.8；context_length=262144；modalities=text,text |
+| 117 | google/gemini-3.1-flash-lite:batch | google | 0.125 | completion_price=0.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 118 | openai/gpt-5-mini:batch | openai | 0.125 | completion_price=1.0；context_length=400000；modalities=text,image,file,text |
+| 119 | tencent/hy3 | tencent | 0.132 | completion_price=0.528；context_length=262144；modalities=text,text |
+| 120 | qwen/qwen3-235b-a22b-2507 | qwen | 0.14 | completion_price=0.8；context_length=262144；modalities=text,text |
+| 121 | qwen/qwen3.5-35b-a3b | qwen | 0.14 | completion_price=1.0；context_length=262144；modalities=text,image,video,text |
+| 122 | tencent/hunyuan-a13b-instruct | tencent | 0.14 | completion_price=0.57；context_length=131072；modalities=text,text |
+| 123 | xiaomi/mimo-v2.6-flash | xiaomi | 0.14 | completion_price=0.28；context_length=1050000；modalities=text,image,video,audio,text |
+| 124 | cohere/command-r-08-2024 | cohere | 0.15 | completion_price=0.6；context_length=128000；modalities=text,text |
+| 125 | google/gemini-3.5-flash-lite:batch | google | 0.15 | completion_price=1.25；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 126 | minimax/minimax-m3.1-flash | minimax | 0.15 | completion_price=0.6；context_length=1048576；modalities=text,image,video,text |
+| 127 | mistralai/ministral-8b-2512 | mistralai | 0.15 | completion_price=0.15；context_length=262144；modalities=text,image,text |
+| 128 | mistralai/mistral-small-2603 | mistralai | 0.15 | completion_price=0.6；context_length=262144；modalities=text,image,text |
+| 129 | nvidia/nemotron-3.5-super-vl | nvidia | 0.15 | completion_price=0.47；context_length=1048576；modalities=text,image,video,text |
+| 130 | openai/gpt-4o-mini | openai | 0.15 | completion_price=0.6；context_length=128000；modalities=text,image,file,text |
+| 131 | openai/gpt-4o-mini-2024-07-18 | openai | 0.15 | completion_price=0.6；context_length=128000；modalities=text,image,file,text |
+| 132 | openai/gpt-oss-120b | openai | 0.15 | completion_price=0.6；context_length=131072；modalities=text,text |
+| 133 | perceptron/perceptron-mk1 | perceptron | 0.15 | completion_price=1.5；context_length=32768；modalities=text,image,video,text |
+| 134 | perceptron/perceptron-mk1.5 | perceptron | 0.15 | completion_price=1.5；context_length=36864；modalities=text,image,video,audio,text |
+| 135 | qwen/qwen3-coder-30b-a3b-instruct | qwen | 0.15 | completion_price=0.6；context_length=262144；modalities=text,text |
+| 136 | qwen/qwen3-vl-30b-a3b-instruct | qwen | 0.15 | completion_price=0.6；context_length=262144；modalities=text,image,text |
+| 137 | qwen/qwen3.8-27b | qwen | 0.15 | completion_price=1.875；context_length=1048575；modalities=text,image,video,text |
+| 138 | qwen/qwen3.8-flash | qwen | 0.15 | completion_price=0.47；context_length=1000000；modalities=text,image,video,text |
+| 139 | qwen/qwen3.8-omni-flash | qwen | 0.15 | completion_price=0.47；context_length=1000000；modalities=text,image,audio,video,text |
+| 140 | upstage/solar-pro4 | upstage | 0.15 | completion_price=0.6；context_length=524288；modalities=text,text |
+| 141 | qwen/qwen3.8-27b:batch | qwen | 0.16 | completion_price=2.0；context_length=262144；modalities=text,image,video,text |
+| 142 | qwen/qwen3.5-9b | qwen | 0.17 | completion_price=0.25；context_length=262144；modalities=text,image,video,text |
+| 143 | meta-llama/llama-guard-4-12b | meta-llama | 0.18 | completion_price=0.18；context_length=163840；modalities=image,text,text |
+| 144 | tencent/hy3-preview | tencent | 0.18 | completion_price=0.6；context_length=262144；modalities=text,text |
+| 145 | ~moonshotai/kimi-latest | ~moonshotai | 0.1824 | completion_price=11.0055；context_length=1048576；modalities=text,image,video,text |
+| 146 | qwen/qwen3.6-flash | qwen | 0.1875 | completion_price=1.125；context_length=1000000；modalities=text,image,video,text |
+| 147 | moonshotai/kimi-k3 | moonshotai | 0.192 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 148 | qwen/qwen3-coder-flash | qwen | 0.195 | completion_price=0.975；context_length=1000000；modalities=text,text |
+| 149 | cognitivecomputations/dolphin-mistral-24b-venice-edition | cognitivecomputations | 0.2 | completion_price=0.9；context_length=128000；modalities=text,text |
+| 150 | google/gemma-4-31b-it | google | 0.2 | completion_price=0.4；context_length=262144；modalities=image,text,video,text |
+| 151 | kt/midm-k-3.0-pro | kt | 0.2 | completion_price=0.8；context_length=261795；modalities=text,text |
+| 152 | mistralai/ministral-14b-2512 | mistralai | 0.2 | completion_price=0.2；context_length=262144；modalities=text,image,text |
+| 153 | mistralai/mistral-saba | mistralai | 0.2 | completion_price=0.6；context_length=32768；modalities=text,file,text |
+| 154 | nvidia/nemotron-3.5-content-safety | nvidia | 0.2 | completion_price=0.2；context_length=131072；modalities=text,image,text |
+| 155 | openai/gpt-4.1-mini:batch | openai | 0.2 | completion_price=0.8；context_length=1047576；modalities=image,text,file,text |
+| 156 | openai/gpt-5.4-nano | openai | 0.2 | completion_price=1.25；context_length=400000；modalities=file,image,text,text |
+| 157 | openai/gpt-5.6-luna | openai | 0.2 | completion_price=1.2；context_length=1050000；modalities=file,image,text,text |
+| 158 | openai/gpt-5.6-luna-pro | openai | 0.2 | completion_price=1.2；context_length=1050000；modalities=file,image,text,text |
+| 159 | ricursiveai/ripple-65b-preview | ricursiveai | 0.2 | completion_price=0.6；context_length=1048576；modalities=text,text |
+| 160 | stepfun/step-3.7-flash | stepfun | 0.2 | completion_price=1.15；context_length=262144；modalities=text,image,video,text |
+| 161 | z-ai/glm-4.5-air | z-ai | 0.2 | completion_price=1.1；context_length=131072；modalities=text,text |
+| 162 | minimax/minimax-m2.7 | minimax | 0.21 | completion_price=0.84；context_length=196608；modalities=text,text |
+| 163 | qwen/qwen3-vl-235b-a22b-instruct | qwen | 0.21 | completion_price=1.9；context_length=262144；modalities=text,image,text |
+| 164 | minimax/minimax-m3:batch | minimax | 0.224 | completion_price=0.88；context_length=524288；modalities=text,image,video,text |
+| 165 | qwen/qwen3.7-plus:batch | qwen | 0.23 | completion_price=0.92；context_length=262144；modalities=text,image,text |
+| 166 | meta/muse-glimmer-30b:batch | meta | 0.24 | completion_price=0.96；context_length=131072；modalities=text,image,text |
+| 167 | bytedance-seed/seed-1.6 | bytedance-seed | 0.25 | completion_price=2.0；context_length=262144；modalities=image,text,video,text |
+| 168 | bytedance-seed/seed-2.0-lite | bytedance-seed | 0.25 | completion_price=2.0；context_length=262144；modalities=text,image,video,text |
+| 169 | deepseek/deepseek-chat-v3.1 | deepseek | 0.25 | completion_price=0.95；context_length=163840；modalities=text,text |
+| 170 | google/gemini-3-flash-preview:batch | google | 0.25 | completion_price=1.5；context_length=1048576；modalities=text,image,file,audio,video,text |
+| 171 | google/gemini-3.1-flash-lite | google | 0.25 | completion_price=1.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 172 | google/gemini-3.1-flash-lite-image | google | 0.25 | completion_price=1.5；context_length=65536；modalities=image,text,image,text |
+| 173 | google/gemini-3.1-flash-lite-preview | google | 0.25 | completion_price=1.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 174 | openai/gpt-5-mini | openai | 0.25 | completion_price=2.0；context_length=400000；modalities=text,image,file,text |
+| 175 | openai/gpt-5.1-codex-mini | openai | 0.25 | completion_price=2.0；context_length=400000；modalities=image,text,text |
+| 176 | qwen/qwen3-vl-8b-instruct | qwen | 0.25 | completion_price=0.75；context_length=262144；modalities=image,text,text |
+| 177 | deepseek/deepseek-v3.2 | deepseek | 0.26 | completion_price=0.38；context_length=163840；modalities=text,text |
+| 178 | qwen/qwen-plus | qwen | 0.26 | completion_price=0.78；context_length=1000000；modalities=text,text |
+| 179 | qwen/qwen3.5-122b-a10b | qwen | 0.26 | completion_price=2.08；context_length=262144；modalities=text,image,video,text |
+| 180 | qwen/qwen3.5-27b | qwen | 0.26 | completion_price=2.6；context_length=262144；modalities=text,image,video,text |
+| 181 | qwen/qwen3.5-plus-02-15 | qwen | 0.26 | completion_price=1.56；context_length=1000000；modalities=text,image,video,text |
+| 182 | deepseek/deepseek-v3.1-terminus | deepseek | 0.27 | completion_price=1.0；context_length=163840；modalities=text,text |
+| 183 | deepseek/deepseek-v3.2-exp | deepseek | 0.27 | completion_price=0.41；context_length=163840；modalities=text,text |
+| 184 | deepseek/deepseek-chat-v3-0324 | deepseek | 0.29 | completion_price=1.14；context_length=163840；modalities=text,text |
+| 185 | qwen/qwen3-vl-30b-a3b-thinking | qwen | 0.29 | completion_price=1.0；context_length=262144；modalities=text,image,text |
+| 186 | amazon/nova-2-lite-v1 | amazon | 0.3 | completion_price=2.5；context_length=1000000；modalities=text,image,video,file,text |
+| 187 | cohere/command-a-plus | cohere | 0.3 | completion_price=1.5；context_length=192000；modalities=text,image,text |
+| 188 | google/gemini-2.5-flash | google | 0.3 | completion_price=2.5；context_length=1048576；modalities=file,image,text,audio,video,text |
+| 189 | google/gemini-2.5-flash-image | google | 0.3 | completion_price=2.5；context_length=32768；modalities=image,text,image,text |
+| 190 | google/gemini-3.5-flash-lite | google | 0.3 | completion_price=2.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 191 | mancer/weaver | mancer | 0.3 | completion_price=0.5；context_length=8000；modalities=text,text |
+| 192 | meituan/longcat-2.0 | meituan | 0.3 | completion_price=1.2；context_length=1048756；modalities=text,text |
+| 193 | meta/muse-glimmer-30b | meta | 0.3 | completion_price=1.2；context_length=131072；modalities=text,image,text |
+| 194 | minimax/minimax-m2.5 | minimax | 0.3 | completion_price=1.2；context_length=200000；modalities=text,text |
+| 195 | minimax/minimax-m3 | minimax | 0.3 | completion_price=1.2；context_length=1048576；modalities=text,image,video,text |
+| 196 | mistralai/codestral-2508 | mistralai | 0.3 | completion_price=0.9；context_length=256000；modalities=text,file,text |
+| 197 | moondream/moondream3-preview | moondream | 0.3 | completion_price=2.5；context_length=32000；modalities=text,image,text |
+| 198 | moondream/moondream3.1-9b-a2b | moondream | 0.3 | completion_price=2.5；context_length=32000；modalities=text,image,text |
+| 199 | motif-technologies/motif-3 | motif-technologies | 0.3 | completion_price=1.2；context_length=262144；modalities=text,text |
+| 200 | qwen/qwen3-coder | qwen | 0.3 | completion_price=1.0；context_length=262144；modalities=text,text |
+| 201 | qwen/qwen3.5-plus-20260420 | qwen | 0.3 | completion_price=1.8；context_length=1000000；modalities=text,image,video,text |
+| 202 | reflection/beam-1.0-501b-a23b | reflection | 0.3 | completion_price=1.0；context_length=1048576；modalities=text,text |
+| 203 | thedrummer/cydonia-24b-v4.1 | thedrummer | 0.3 | completion_price=0.5；context_length=131072；modalities=text,text |
+| 204 | undi95/remm-slerp-l2-13b | undi95 | 0.3 | completion_price=0.5；context_length=6144；modalities=text,text |
+| 205 | z-ai/glm-4.6v | z-ai | 0.3 | completion_price=0.9；context_length=131072；modalities=image,text,video,text |
+| 206 | deepseek/deepseek-chat | deepseek | 0.32 | completion_price=0.89；context_length=163840；modalities=text,text |
+| 207 | qwen/qwen3.6-27b | qwen | 0.32 | completion_price=3.2；context_length=262144；modalities=text,image,video,text |
+| 208 | qwen/qwen3.7-plus | qwen | 0.32 | completion_price=1.28；context_length=1000000；modalities=text,image,text |
+| 209 | qwen/qwen3.6-plus | qwen | 0.325 | completion_price=1.95；context_length=1000000；modalities=text,image,video,text |
+| 210 | liquid/lfm-2.5-2.6b | liquid | 0.35 | completion_price=0.5；context_length=128000；modalities=text,text |
+| 211 | meta-llama/llama-4-maverick | meta-llama | 0.35 | completion_price=1.0；context_length=524288；modalities=text,image,text |
+| 212 | mistralai/mistral-small-3.1-24b-instruct | mistralai | 0.351 | completion_price=0.555；context_length=128000；modalities=text,image,text |
+| 213 | qwen/qwen-2.5-72b-instruct | qwen | 0.36 | completion_price=0.4；context_length=32768；modalities=text,text |
+| 214 | thinkingmachines/inkling-small:batch | thinkingmachines | 0.36 | completion_price=0.96；context_length=524288；modalities=text,image,audio,text |
+| 215 | z-ai/glm-5.3-flashx | z-ai | 0.37 | completion_price=1.25；context_length=1048576；modalities=text,image,video,text |
+| 216 | z-ai/glm-5.3-flashx-legal | z-ai | 0.37 | completion_price=1.25；context_length=1048576；modalities=text,image,video,text |
+| 217 | google/gemini-3.6-flash:batch | google | 0.375 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 218 | google/gemini-3.7-flash:batch | google | 0.375 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 219 | google/gemini-3.8-flash:batch | google | 0.375 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 220 | openai/gpt-5.4-mini:batch | openai | 0.375 | completion_price=2.25；context_length=400000；modalities=file,image,text,text |
+| 221 | mistralai/devstral-2512 | mistralai | 0.4 | completion_price=2.0；context_length=262144；modalities=text,file,text |
+| 222 | mistralai/mistral-medium-3 | mistralai | 0.4 | completion_price=2.0；context_length=131072；modalities=text,image,file,text |
+| 223 | mistralai/mistral-medium-3.1 | mistralai | 0.4 | completion_price=2.0；context_length=131072；modalities=text,image,file,text |
+| 224 | morph/morph-v3-fast:batch | morph | 0.4 | completion_price=0.6；context_length=81920；modalities=text,text |
+| 225 | openai/gpt-4.1-mini | openai | 0.4 | completion_price=1.6；context_length=1047576；modalities=image,text,file,text |
+| 226 | thedrummer/unslopnemo-12b | thedrummer | 0.4 | completion_price=0.4；context_length=1024000；modalities=text,text |
+| 227 | xiaomi/mimo-v2.5 | xiaomi | 0.4 | completion_price=2.0；context_length=1000000；modalities=text,audio,image,video,text |
+| 228 | tencent/hy4 | tencent | 0.417 | completion_price=1.2505；context_length=1048576；modalities=text,image,text |
+| 229 | xiaomi/mimo-v2.6-pro | xiaomi | 0.435 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 230 | deepseek/deepseek-v4-flash-vision-exp | deepseek | 0.44 | completion_price=1.32；context_length=1048576；modalities=text,image,text |
+| 231 | morph/morph-v3-large:batch | morph | 0.45 | completion_price=0.95；context_length=262144；modalities=text,text |
+| 232 | qwen/qwen3-235b-a22b-thinking-2507 | qwen | 0.45 | completion_price=3.5；context_length=128000；modalities=text,text |
+| 233 | thinkingmachines/inkling-small | thinkingmachines | 0.45 | completion_price=1.2；context_length=524288；modalities=text,image,audio,text |
+| 234 | z-ai/glm-5.3:batch | z-ai | 0.45 | completion_price=2.0；context_length=1048576；modalities=text,text |
+| 235 | xiaomi/mimo-v2.5-pro | xiaomi | 0.48 | completion_price=1.8；context_length=1024000；modalities=text,text |
+| 236 | anthropic/claude-haiku-4.5:batch | anthropic | 0.5 | completion_price=2.5；context_length=200000；modalities=text,image,file,text |
+| 237 | bytedance-seed/seed-2-1-turbo | bytedance-seed | 0.5 | completion_price=2.5；context_length=262144；modalities=text,image,video,text |
+| 238 | bytedance-seed/seed-2.0-code | bytedance-seed | 0.5 | completion_price=3.0；context_length=262144；modalities=text,image,video,text |
+| 239 | deepseek/deepseek-r1-0528 | deepseek | 0.5 | completion_price=2.15；context_length=163840；modalities=text,text |
+| 240 | google/gemini-3-flash-preview | google | 0.5 | completion_price=3.0；context_length=1048576；modalities=text,image,file,audio,video,text |
+| 241 | google/gemini-3.1-flash-image | google | 0.5 | completion_price=3.0；context_length=131072；modalities=image,text,image,text |
+| 242 | google/gemini-3.1-flash-image-preview | google | 0.5 | completion_price=3.0；context_length=65536；modalities=image,text,image,text |
+| 243 | mistralai/mistral-large-2512 | mistralai | 0.5 | completion_price=1.5；context_length=262144；modalities=text,image,file,text |
+| 244 | openai/gpt-6.1-terra-pro:batch | openai | 0.5 | completion_price=2.5；context_length=1050000；modalities=file,image,text,text |
+| 245 | openai/gpt-6.1-terra:batch | openai | 0.5 | completion_price=2.5；context_length=1050000；modalities=file,image,text,text |
+| 246 | z-ai/glm-4.6 | z-ai | 0.5 | completion_price=2.0；context_length=204800；modalities=text,text |
+| 247 | z-ai/glm-5.2:batch | z-ai | 0.527 | completion_price=1.075；context_length=1048576；modalities=text,text |
+| 248 | moonshotai/kimi-k2.5 | moonshotai | 0.532 | completion_price=3.325；context_length=262144；modalities=text,image,text |
+| 249 | openai/o3-mini:batch | openai | 0.55 | completion_price=2.2；context_length=200000；modalities=text,file,text |
+| 250 | openai/o4-mini:batch | openai | 0.55 | completion_price=2.2；context_length=200000；modalities=image,text,file,text |
+| 251 | thedrummer/skyfall-36b-v2 | thedrummer | 0.55 | completion_price=0.8；context_length=32768；modalities=text,text |
+| 252 | moonshotai/kimi-k2 | moonshotai | 0.57 | completion_price=2.3；context_length=131072；modalities=text,text |
+| 253 | elorian/glimpse | elorian | 0.6 | completion_price=3.0；context_length=262144；modalities=text,image,video,text |
+| 254 | moonshotai/kimi-k2-0905 | moonshotai | 0.6 | completion_price=2.5；context_length=262144；modalities=text,text |
+| 255 | moonshotai/kimi-k2-thinking | moonshotai | 0.6 | completion_price=2.5；context_length=262144；modalities=text,text |
+| 256 | moonshotai/kimi-k2.7-code | moonshotai | 0.6 | completion_price=3.5；context_length=262144；modalities=text,image,text |
+| 257 | nvidia/nemotron-3-ultra-550b-a55b | nvidia | 0.6 | completion_price=2.4；context_length=262144；modalities=text,text |
+| 258 | openai/gpt-audio-mini | openai | 0.6 | completion_price=2.4；context_length=128000；modalities=text,audio,text,audio |
+| 259 | qwen/qwen3.5-397b-a17b | qwen | 0.6 | completion_price=3.6；context_length=262144；modalities=text,image,video,text |
+| 260 | writer/palmyra-x5 | writer | 0.6 | completion_price=6.0；context_length=1040000；modalities=text,text |
+| 261 | z-ai/glm-4.5 | z-ai | 0.6 | completion_price=2.2；context_length=131072；modalities=text,text |
+| 262 | z-ai/glm-4.5v | z-ai | 0.6 | completion_price=1.8；context_length=65536；modalities=text,image,text |
+| 263 | z-ai/glm-4.7 | z-ai | 0.6 | completion_price=2.2；context_length=204800；modalities=text,text |
+| 264 | openai/gpt-5.1:batch | openai | 0.625 | completion_price=5.0；context_length=400000；modalities=image,text,file,text |
+| 265 | openai/gpt-5:batch | openai | 0.625 | completion_price=5.0；context_length=400000；modalities=text,image,file,text |
+| 266 | google/gemma-2-27b-it | google | 0.65 | completion_price=0.65；context_length=8192；modalities=text,text |
+| 267 | moonshotai/kimi-k2.6 | moonshotai | 0.65 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 268 | qwen/qwen-2.5-coder-32b-instruct | qwen | 0.66 | completion_price=1.0；context_length=32768；modalities=text,text |
+| 269 | aion-labs/aion-3.0-mini | aion-labs | 0.7 | completion_price=1.4；context_length=131072；modalities=text,text |
+| 270 | aion-labs/aion-3.5-mini | aion-labs | 0.7 | completion_price=1.4；context_length=262144；modalities=text,text |
+| 271 | mistralai/mistral-large-4-0 | mistralai | 0.7 | completion_price=2.1；context_length=1048576；modalities=text,image,text |
+| 272 | meta-llama/llama-3.3-70b-instruct | meta-llama | 0.71 | completion_price=0.71；context_length=131072；modalities=text,text |
+| 273 | meta-llama/llama-3.1-70b-instruct | meta-llama | 0.72 | completion_price=0.72；context_length=131072；modalities=text,text |
+| 274 | google/gemini-3.5-flash:batch | google | 0.75 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 275 | google/gemini-3.6-flash | google | 0.75 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 276 | google/gemini-3.7-flash | google | 0.75 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 277 | mistralai/mistral-medium-3-5:batch | mistralai | 0.75 | completion_price=3.75；context_length=262144；modalities=text,image,file,text |
+| 278 | openai/gpt-5.4-mini | openai | 0.75 | completion_price=4.5；context_length=400000；modalities=file,image,text,text |
+| 279 | ~google/gemini-flash-latest | ~google | 0.75 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 280 | ~openai/gpt-mini-latest | ~openai | 0.75 | completion_price=4.5；context_length=400000；modalities=file,image,text,text |
+| 281 | aion-labs/aion-2.0 | aion-labs | 0.8 | completion_price=1.6；context_length=131072；modalities=text,text |
+| 282 | aion-labs/aion-rp-llama-3.1-8b | aion-labs | 0.8 | completion_price=1.6；context_length=32768；modalities=text,text |
+| 283 | amazon/nova-pro-v1 | amazon | 0.8 | completion_price=3.2；context_length=300000；modalities=text,image,text |
+| 284 | morph/morph-v3-fast | morph | 0.8 | completion_price=1.2；context_length=262144；modalities=text,text |
+| 285 | qwen/qwen2.5-vl-72b-instruct | qwen | 0.8 | completion_price=1.0；context_length=128000；modalities=text,image,text |
+| 286 | unbiased/pareto-26.10 | unbiased | 0.8 | completion_price=3.2；context_length=1048576；modalities=text,image,text |
+| 287 | ~unbiased/pareto-latest | ~unbiased | 0.8 | completion_price=3.2；context_length=1048576；modalities=text,image,text |
+| 288 | google/gemini-3.8-flash | google | 0.825 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 289 | tencent/hy4-preview | tencent | 0.834 | completion_price=2.501；context_length=1048576；modalities=text,text |
+| 290 | relace/relace-apply-3 | relace | 0.85 | completion_price=1.25；context_length=256000；modalities=text,text |
+| 291 | sao10k/l3.1-euryale-70b | sao10k | 0.85 | completion_price=0.85；context_length=131072；modalities=text,text |
+| 292 | openai/gpt-5.2:batch | openai | 0.875 | completion_price=7.0；context_length=400000；modalities=file,image,text,text |
+| 293 | morph/morph-v3-large | morph | 0.9 | completion_price=1.9；context_length=262144；modalities=text,text |
+| 294 | sakana/sakana-namazu | sakana | 0.95 | completion_price=4.0；context_length=262144；modalities=text,image,file,text |
+| 295 | deepseek/deepseek-v4-pro | deepseek | 0.9553 | completion_price=1.91052；context_length=1048576；modalities=text,text |
+| 296 | anthropic/claude-haiku-4.5 | anthropic | 1 | completion_price=5.0；context_length=200000；modalities=text,image,file,text |
+| 297 | anthropic/claude-sonnet-5.5:batch | anthropic | 1 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 298 | anthropic/claude-sonnet-5:batch | anthropic | 1 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 299 | google/gemini-3.1-pro-preview:batch | google | 1 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 300 | google/gemini-4-argon:batch | google | 1 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 301 | google/gemini-4-carbon:batch | google | 1 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 302 | nousresearch/hermes-4-405b | nousresearch | 1 | completion_price=3.0；context_length=131072；modalities=text,text |
+| 303 | openai/gpt-3.5-turbo-0613 | openai | 1 | completion_price=2.0；context_length=4095；modalities=text,text |
+| 304 | openai/gpt-4.1:batch | openai | 1 | completion_price=4.0；context_length=1047576；modalities=image,text,file,text |
+| 305 | openai/gpt-5.6-terra-pro:batch | openai | 1 | completion_price=6.0；context_length=1050000；modalities=file,image,text,text |
+| 306 | openai/gpt-5.6-terra:batch | openai | 1 | completion_price=6.0；context_length=1050000；modalities=file,image,text,text |
+| 307 | openai/gpt-6-sol-pro:batch | openai | 1 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 308 | openai/gpt-6-sol:batch | openai | 1 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 309 | openai/gpt-6.1-sol-pro:batch | openai | 1 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 310 | openai/gpt-6.1-sol:batch | openai | 1 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 311 | openai/gpt-6.1-terra | openai | 1 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 312 | openai/gpt-6.1-terra-pro | openai | 1 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 313 | openai/o3:batch | openai | 1 | completion_price=4.0；context_length=200000；modalities=image,text,file,text |
+| 314 | perplexity/sonar | perplexity | 1 | completion_price=1.0；context_length=127072；modalities=text,image,text |
+| 315 | relace/relace-search | relace | 1 | completion_price=3.0；context_length=256000；modalities=text,text |
+| 316 | stepfun/step-5-preview | stepfun | 1 | completion_price=2.7；context_length=1000000；modalities=text,image,video,text |
+| 317 | thinkingmachines/inkling | thinkingmachines | 1 | completion_price=4.05；context_length=524288；modalities=text,image,audio,text |
+| 318 | x-ai/grok-4.3:batch | x-ai | 1 | completion_price=2.0；context_length=1000000；modalities=text,image,file,text |
+| 319 | x-ai/grok-build-0.1 | x-ai | 1 | completion_price=2.0；context_length=256000；modalities=text,image,file,text |
+| 320 | z-ai/glm-5 | z-ai | 1 | completion_price=3.2；context_length=204800；modalities=text,text |
+| 321 | ~openai/gpt-terra-latest | ~openai | 1 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 322 | baidu/ernie-light-dt-1.0-intl | baidu | 1.13 | completion_price=3.94；context_length=1024000；modalities=text,text |
+| 323 | qwen/qwen3.8-max-0902:batch | qwen | 1.15 | completion_price=3.45；context_length=262144；modalities=text,image,video,text |
+| 324 | z-ai/glm-5-turbo | z-ai | 1.2 | completion_price=4.0；context_length=202752；modalities=text,text |
+| 325 | z-ai/glm-5v-turbo | z-ai | 1.2 | completion_price=4.0；context_length=202752；modalities=image,text,video,text |
+| 326 | google/gemini-2.5-pro | google | 1.25 | completion_price=10.0；context_length=1048576；modalities=text,image,file,audio,video,text |
+| 327 | google/gemini-2.5-pro-preview | google | 1.25 | completion_price=10.0；context_length=1048576；modalities=file,image,text,audio,text |
+| 328 | meta/muse-spark-1.1 | meta | 1.25 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 329 | meta/muse-spark-1.2 | meta | 1.25 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 330 | meta/muse-spark-1.3 | meta | 1.25 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 331 | meta/muse-spark-open | meta | 1.25 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 332 | openai/gpt-4o:batch | openai | 1.25 | completion_price=5.0；context_length=128000；modalities=text,image,file,text |
+| 333 | openai/gpt-5 | openai | 1.25 | completion_price=10.0；context_length=400000；modalities=text,image,file,text |
+| 334 | openai/gpt-5.1 | openai | 1.25 | completion_price=10.0；context_length=400000；modalities=image,text,file,text |
+| 335 | openai/gpt-5.1-codex | openai | 1.25 | completion_price=10.0；context_length=400000；modalities=text,image,text |
+| 336 | openai/gpt-5.1-codex-max | openai | 1.25 | completion_price=10.0；context_length=400000；modalities=text,image,text |
+| 337 | openai/gpt-5.4:batch | openai | 1.25 | completion_price=7.5；context_length=1050000；modalities=text,image,file,text |
+| 338 | x-ai/grok-4.20 | x-ai | 1.25 | completion_price=2.5；context_length=2000000；modalities=text,image,file,text |
+| 339 | x-ai/grok-4.20-multi-agent | x-ai | 1.25 | completion_price=2.5；context_length=2000000；modalities=text,image,file,text |
+| 340 | x-ai/grok-4.3 | x-ai | 1.25 | completion_price=2.5；context_length=1000000；modalities=text,image,file,text |
+| 341 | z-ai/glm-5.1 | z-ai | 1.33 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 342 | qwen/qwen3.7-max | qwen | 1.475 | completion_price=4.425；context_length=1000000；modalities=text,text |
+| 343 | anthropic/claude-sonnet-4.5:batch | anthropic | 1.5 | completion_price=7.5；context_length=1000000；modalities=text,image,file,text |
+| 344 | anthropic/claude-sonnet-4.6:batch | anthropic | 1.5 | completion_price=7.5；context_length=1000000；modalities=text,image,file,text |
+| 345 | google/gemini-3.5-flash | google | 1.5 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 346 | google/gemini-nano-banana-2.1 | google | 1.5 | completion_price=7.5；context_length=65536；modalities=image,text,image,text |
+| 347 | google/gemini-omni-1.1-flash | google | 1.5 | completion_price=9.0；context_length=131072；modalities=text,image,video,text,video |
+| 348 | google/gemini-omni-1.2-flash | google | 1.5 | completion_price=9.0；context_length=131072；modalities=text,image,video,text,video |
+| 349 | mistralai/mistral-medium-3-5 | mistralai | 1.5 | completion_price=7.5；context_length=262144；modalities=text,image,file,text |
+| 350 | x-ai/grok-4.6:batch | x-ai | 1.6 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 351 | x-ai/grok-4.7:batch | x-ai | 1.6 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 352 | openai/gpt-5.2 | openai | 1.75 | completion_price=14.0；context_length=400000；modalities=file,image,text,text |
+| 353 | openai/gpt-5.2-chat | openai | 1.75 | completion_price=14.0；context_length=128000；modalities=file,image,text,text |
+| 354 | openai/gpt-5.2-codex | openai | 1.75 | completion_price=14.0；context_length=400000；modalities=text,image,text |
+| 355 | openai/gpt-5.3-codex | openai | 1.75 | completion_price=14.0；context_length=400000；modalities=text,image,file,text |
+| 356 | anthropic/claude-opus-5.5:batch | anthropic | 2 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 357 | anthropic/claude-sonnet-5 | anthropic | 2 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 358 | anthropic/claude-sonnet-5.5 | anthropic | 2 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 359 | google/gemini-3-pro-image | google | 2 | completion_price=12.0；context_length=131072；modalities=image,text,image,text |
+| 360 | google/gemini-3-pro-image-preview | google | 2 | completion_price=12.0；context_length=65536；modalities=image,text,image,text |
+| 361 | google/gemini-3.1-pro-preview | google | 2 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 362 | google/gemini-3.1-pro-preview-customtools | google | 2 | completion_price=12.0；context_length=1048576；modalities=text,audio,image,video,file,text |
+| 363 | google/gemini-4-argon | google | 2 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 364 | google/gemini-4-carbon | google | 2 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 365 | mistralai/mistral-large | mistralai | 2 | completion_price=6.0；context_length=128000；modalities=text,file,text |
+| 366 | mistralai/mistral-large-2407 | mistralai | 2 | completion_price=6.0；context_length=131072；modalities=text,file,text |
+| 367 | mistralai/mixtral-8x22b-instruct | mistralai | 2 | completion_price=6.0；context_length=65536；modalities=text,file,text |
+| 368 | moonshotai/kimi-k3.1-pro | moonshotai | 2 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 369 | openai/gpt-4.1 | openai | 2 | completion_price=8.0；context_length=1047576；modalities=image,text,file,text |
+| 370 | openai/gpt-5.6-sol-pro:batch | openai | 2 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 371 | openai/gpt-5.6-sol:batch | openai | 2 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 372 | openai/gpt-5.6-terra | openai | 2 | completion_price=12.0；context_length=1050000；modalities=file,image,text,text |
+| 373 | openai/gpt-5.6-terra-pro | openai | 2 | completion_price=12.0；context_length=1050000；modalities=file,image,text,text |
+| 374 | openai/gpt-6-sol | openai | 2 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 375 | openai/gpt-6-sol-pro | openai | 2 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 376 | openai/gpt-6.1-sol | openai | 2 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 377 | openai/gpt-6.1-sol-pro | openai | 2 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 378 | openai/o3 | openai | 2 | completion_price=8.0；context_length=200000；modalities=image,text,file,text |
+| 379 | perplexity/sonar-deep-research | perplexity | 2 | completion_price=8.0；context_length=128000；modalities=text,text |
+| 380 | perplexity/sonar-reasoning-pro | perplexity | 2 | completion_price=8.0；context_length=128000；modalities=text,image,text |
+| 381 | qwen/qwen3.8-2.4t-a95b | qwen | 2 | completion_price=6.0；context_length=1048576；modalities=text,text |
+| 382 | qwen/qwen3.8-max-0902 | qwen | 2 | completion_price=6.0；context_length=1000000；modalities=text,image,video,text |
+| 383 | sakana/fugu-max | sakana | 2 | completion_price=6.0；context_length=1000000；modalities=text,image,file,text |
+| 384 | x-ai/grok-4.5 | x-ai | 2 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 385 | x-ai/grok-4.6 | x-ai | 2 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 386 | x-ai/grok-4.7 | x-ai | 2 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 387 | ~anthropic/claude-sonnet-latest | ~anthropic | 2 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 388 | ~google/gemini-pro-latest | ~google | 2 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 389 | ~openai/gpt-sol-latest | ~openai | 2 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 390 | ~x-ai/grok-latest | ~x-ai | 2 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 391 | moonshotai/kimi-k3:batch | moonshotai | 2.28 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 392 | amazon/nova-premier-v1 | amazon | 2.5 | completion_price=12.5；context_length=1000000；modalities=text,image,text |
+| 393 | anthracite-org/magnum-v4-72b | anthracite-org | 2.5 | completion_price=5.0；context_length=32768；modalities=text,text |
+| 394 | anthropic/claude-opus-4.5:batch | anthropic | 2.5 | completion_price=12.5；context_length=200000；modalities=file,image,text,text |
+| 395 | anthropic/claude-opus-4.6:batch | anthropic | 2.5 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 396 | anthropic/claude-opus-4.7:batch | anthropic | 2.5 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 397 | anthropic/claude-opus-4.8:batch | anthropic | 2.5 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 398 | anthropic/claude-opus-5:batch | anthropic | 2.5 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 399 | cohere/command-a | cohere | 2.5 | completion_price=10.0；context_length=256000；modalities=text,text |
+| 400 | cohere/command-r-plus-08-2024 | cohere | 2.5 | completion_price=10.0；context_length=128000；modalities=text,text |
+| 401 | openai/gpt-4o | openai | 2.5 | completion_price=10.0；context_length=128000；modalities=text,image,file,text |
+| 402 | openai/gpt-4o-2024-08-06 | openai | 2.5 | completion_price=10.0；context_length=128000；modalities=text,image,file,text |
+| 403 | openai/gpt-4o-2024-11-20 | openai | 2.5 | completion_price=10.0；context_length=128000；modalities=text,image,file,text |
+| 404 | openai/gpt-5-image-mini | openai | 2.5 | completion_price=2.0；context_length=400000；modalities=file,image,text,image,text |
+| 405 | openai/gpt-5.4 | openai | 2.5 | completion_price=15.0；context_length=1050000；modalities=text,image,file,text |
+| 406 | openai/gpt-5.5:batch | openai | 2.5 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 407 | openai/gpt-audio | openai | 2.5 | completion_price=10.0；context_length=128000；modalities=text,audio,text,audio |
+| 408 | unbiased/pareto-26.9 | unbiased | 2.5 | completion_price=7.5；context_length=262144；modalities=text,image,text |
+| 409 | z-ai/glm-5.3-prime | z-ai | 2.8 | completion_price=8.8；context_length=1000000；modalities=text,text |
+| 410 | aion-labs/aion-3.0 | aion-labs | 3 | completion_price=6.0；context_length=131072；modalities=text,text |
+| 411 | aion-labs/aion-3.5 | aion-labs | 3 | completion_price=6.0；context_length=262144；modalities=text,text |
+| 412 | anthropic/claude-sonnet-4.5 | anthropic | 3 | completion_price=15.0；context_length=1000000；modalities=text,image,file,text |
+| 413 | anthropic/claude-sonnet-4.6 | anthropic | 3 | completion_price=15.0；context_length=1000000；modalities=text,image,file,text |
+| 414 | fireworks/ember-1 | fireworks | 3 | completion_price=15.0；context_length=1048576；modalities=text,image,text |
+| 415 | openai/gpt-3.5-turbo-16k | openai | 3 | completion_price=4.0；context_length=16385；modalities=text,text |
+| 416 | perplexity/sonar-pro | perplexity | 3 | completion_price=15.0；context_length=200000；modalities=text,image,text |
+| 417 | perplexity/sonar-pro-search | perplexity | 3 | completion_price=15.0；context_length=200000；modalities=text,image,text |
+| 418 | anthropic/claude-fable-5.2:batch | anthropic | 4 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 419 | anthropic/claude-opus-5.5 | anthropic | 4 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 420 | meta/muse-wonder | meta | 4 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 421 | openai/gpt-5.6-sol | openai | 4 | completion_price=20.0；context_length=1050000；modalities=file,image,text,text |
+| 422 | openai/gpt-5.6-sol-pro | openai | 4 | completion_price=20.0；context_length=1050000；modalities=file,image,text,text |
+| 423 | qwen/qwen3.8-max-prime | qwen | 4 | completion_price=12.0；context_length=1000000；modalities=text,image,video,text |
+| 424 | ~anthropic/claude-opus-latest | ~anthropic | 4 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 425 | xiaomi/mimo-v2.6-pro-ultraspeed | xiaomi | 4.35 | completion_price=8.7；context_length=1048576；modalities=text,image,video,audio,text |
+| 426 | anthropic/claude-fable-5.1:batch | anthropic | 5 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 427 | anthropic/claude-fable-5:batch | anthropic | 5 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 428 | anthropic/claude-opus-4.5 | anthropic | 5 | completion_price=25.0；context_length=200000；modalities=file,image,text,text |
+| 429 | anthropic/claude-opus-4.6 | anthropic | 5 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 430 | anthropic/claude-opus-4.7 | anthropic | 5 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 431 | anthropic/claude-opus-4.8 | anthropic | 5 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 432 | anthropic/claude-opus-5 | anthropic | 5 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 433 | openai/gpt-4-turbo:batch | openai | 5 | completion_price=15.0；context_length=128000；modalities=text,image,text |
+| 434 | openai/gpt-4o-2024-05-13 | openai | 5 | completion_price=15.0；context_length=128000；modalities=text,image,file,text |
+| 435 | openai/gpt-5.5 | openai | 5 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 436 | openai/gpt-6-astra-pro:batch | openai | 5 | completion_price=25.0；context_length=1050000；modalities=file,image,text,text |
+| 437 | openai/gpt-6-astra:batch | openai | 5 | completion_price=25.0；context_length=1050000；modalities=file,image,text,text |
+| 438 | openai/gpt-chat-latest | openai | 5 | completion_price=30.0；context_length=400000；modalities=text,image,file,text |
+| 439 | sakana/fugu-ultra | sakana | 5 | completion_price=30.0；context_length=1000000；modalities=text,image,text |
+| 440 | sakana/fugu-ultra-v2 | sakana | 5 | completion_price=30.0；context_length=1000000；modalities=text,image,file,text |
+| 441 | anthropic/claude-opus-4.1:batch | anthropic | 7.5 | completion_price=37.5；context_length=200000；modalities=image,text,file,text |
+| 442 | openai/gpt-5-pro:batch | openai | 7.5 | completion_price=60.0；context_length=400000；modalities=image,text,file,text |
+| 443 | anthropic/claude-fable-5.2 | anthropic | 8 | completion_price=40.0；context_length=1000000；modalities=text,image,file,text |
+| 444 | openai/gpt-5.4-image-2 | openai | 8 | completion_price=15.0；context_length=272000；modalities=image,text,file,image,text |
+| 445 | ~anthropic/claude-fable-latest | ~anthropic | 8 | completion_price=40.0；context_length=1000000；modalities=text,image,file,text |
+| 446 | anthropic/claude-fable-5 | anthropic | 10 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 447 | anthropic/claude-fable-5.1 | anthropic | 10 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 448 | openai/gpt-5-image | openai | 10 | completion_price=10.0；context_length=400000；modalities=image,text,file,image,text |
+| 449 | openai/gpt-6-astra | openai | 10 | completion_price=50.0；context_length=1050000；modalities=file,image,text,text |
+| 450 | openai/gpt-6-astra-pro | openai | 10 | completion_price=50.0；context_length=1050000；modalities=file,image,text,text |
+| 451 | ~openai/gpt-astra-latest | ~openai | 10 | completion_price=50.0；context_length=1050000；modalities=file,image,text,text |
+| 452 | openai/gpt-5.2-pro:batch | openai | 10.5 | completion_price=84.0；context_length=400000；modalities=image,text,file,text |
+| 453 | anthropic/claude-opus-4.1 | anthropic | 15 | completion_price=75.0；context_length=200000；modalities=image,text,file,text |
+| 454 | openai/gpt-5-pro | openai | 15 | completion_price=120.0；context_length=400000；modalities=image,text,file,text |
+| 455 | openai/gpt-5.4-pro:batch | openai | 15 | completion_price=90.0；context_length=1050000；modalities=text,image,file,text |
+| 456 | openai/gpt-5.5-pro:batch | openai | 15 | completion_price=90.0；context_length=1050000；modalities=file,image,text,text |
+| 457 | openai/o3-pro | openai | 20 | completion_price=80.0；context_length=200000；modalities=text,file,image,text |
+| 458 | openai/gpt-5.2-pro | openai | 21 | completion_price=168.0；context_length=400000；modalities=image,text,file,text |
+| 459 | openai/gpt-4 | openai | 30 | completion_price=60.0；context_length=8191；modalities=text,text |
+| 460 | openai/gpt-5.4-pro | openai | 30 | completion_price=180.0；context_length=1050000；modalities=text,image,file,text |
+| 461 | openai/gpt-5.5-pro | openai | 30 | completion_price=180.0；context_length=1050000；modalities=file,image,text,text |
+
+**以下 8 行在来源榜单上无均值/无名次**（仅按来源的覆盖度等次序列出，**不构成排名**，请勿当作第 462 名之后的名次）：
+
+| 模型 | 机构 | 分数 | 备注 |
+|---|---|---|---|
+| nvidia/switchyard | nvidia | — | context_length=1000000；modalities=text,text |
+| openrouter/auto | openrouter | — | context_length=2000000；modalities=text,image,audio,file,video,text,image |
+| openrouter/auto-beta | openrouter | — | context_length=2000000；modalities=text,image,audio,file,video,text,image |
+| openrouter/auto-code | openrouter | — | context_length=2000000；modalities=text,image,audio,file,video,text,image |
+| openrouter/bodybuilder | openrouter | — | context_length=128000；modalities=text,text |
+| openrouter/fusion | openrouter | — | context_length=1000000；modalities=text,text |
+| openrouter/pareto-code | openrouter | — | context_length=2000000；modalities=text,text |
+| typesafe/jev-router | typesafe | — | context_length=1000000；modalities=audio,file,image,text,video,text |
+
+---
+
+### Artificial Analysis · 智能指数（经 OpenRouter 目录聚合）
+
+- **指标**：Artificial Analysis 智能指数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.intelligence_index` 的模型 91 个，按该指数降序取前 30 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5.2 | anthropic | 64.6 | completion_price=40.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5.2:batch | anthropic | 64.6 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | google/gemini-4-carbon | google | 60 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 4 | google/gemini-4-carbon:batch | google | 60 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 5 | anthropic/claude-opus-5.5 | anthropic | 59.1 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-opus-5.5:batch | anthropic | 59.1 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 7 | openai/gpt-6-astra | openai | 56.9 | completion_price=50.0；context_length=1050000；modalities=file,image,text,text |
+| 8 | openai/gpt-6-astra:batch | openai | 56.9 | completion_price=25.0；context_length=1050000；modalities=file,image,text,text |
+| 9 | openai/gpt-6.1-sol | openai | 54.6 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 10 | openai/gpt-6.1-sol:batch | openai | 54.6 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 11 | anthropic/claude-sonnet-5.5 | anthropic | 54.5 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 12 | anthropic/claude-sonnet-5.5:batch | anthropic | 54.5 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 13 | openai/gpt-6.1-terra | openai | 51.3 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 14 | openai/gpt-6.1-terra:batch | openai | 51.3 | completion_price=2.5；context_length=1050000；modalities=file,image,text,text |
+| 15 | google/gemini-4-argon | google | 50.4 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 16 | google/gemini-4-argon:batch | google | 50.4 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 17 | anthropic/claude-fable-5.1 | anthropic | 50 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 18 | anthropic/claude-fable-5.1:batch | anthropic | 50 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 19 | moonshotai/kimi-k3.1-pro | moonshotai | 46.5 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 20 | anthropic/claude-opus-5 | anthropic | 44.2 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 21 | anthropic/claude-opus-5:batch | anthropic | 44.2 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 22 | openai/gpt-6-sol | openai | 44.2 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 23 | openai/gpt-6-sol:batch | openai | 44.2 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 24 | meta/muse-wonder | meta | 43.6 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 25 | meta/muse-spark-1.3 | meta | 36.6 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 26 | anthropic/claude-haiku-5.5 | anthropic | 36.5 | completion_price=0.5；context_length=1000000；modalities=text,image,file,text |
+| 27 | anthropic/claude-haiku-5.5:batch | anthropic | 36.5 | completion_price=0.25；context_length=1000000；modalities=text,image,file,text |
+| 28 | x-ai/grok-4.7 | x-ai | 35.5 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 29 | x-ai/grok-4.7:batch | x-ai | 35.5 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 30 | tencent/hy4 | tencent | 34.6 | completion_price=1.2505；context_length=1048576；modalities=text,image,text |
+
+---
+
+### Artificial Analysis · 编码指数（经 OpenRouter 目录聚合）
+
+- **指标**：Artificial Analysis 编码指数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.coding_index` 的模型 169 个，按该指数降序取前 30 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5.1 | anthropic | 80.7 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5.1:batch | anthropic | 80.7 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | openai/gpt-5.6-sol | openai | 78.3 | completion_price=20.0；context_length=1050000；modalities=file,image,text,text |
+| 4 | openai/gpt-5.6-sol:batch | openai | 78.3 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 5 | anthropic/claude-opus-5 | anthropic | 78 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-opus-5:batch | anthropic | 78 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 7 | openai/gpt-6-astra | openai | 76.9 | completion_price=50.0；context_length=1050000；modalities=file,image,text,text |
+| 8 | openai/gpt-6-astra:batch | openai | 76.9 | completion_price=25.0；context_length=1050000；modalities=file,image,text,text |
+| 9 | openai/gpt-5.6-terra | openai | 76.7 | completion_price=12.0；context_length=1050000；modalities=file,image,text,text |
+| 10 | openai/gpt-5.6-terra:batch | openai | 76.7 | completion_price=6.0；context_length=1050000；modalities=file,image,text,text |
+| 11 | anthropic/claude-fable-5 | anthropic | 76.5 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 12 | anthropic/claude-fable-5:batch | anthropic | 76.5 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 13 | google/gemini-3.8-flash | google | 76.3 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 14 | google/gemini-3.8-flash:batch | google | 76.3 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 15 | qwen/qwen3.8-max-0902 | qwen | 76.2 | completion_price=6.0；context_length=1000000；modalities=text,image,video,text |
+| 16 | qwen/qwen3.8-max-0902:batch | qwen | 76.2 | completion_price=3.45；context_length=262144；modalities=text,image,video,text |
+| 17 | google/gemini-3.7-flash | google | 76.1 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 18 | google/gemini-3.7-flash:batch | google | 76.1 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 19 | x-ai/grok-4.6 | x-ai | 75.9 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 20 | x-ai/grok-4.6:batch | x-ai | 75.9 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 21 | meta/muse-spark-1.3 | meta | 75.8 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 22 | openai/gpt-5.5 | openai | 74.9 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 23 | openai/gpt-5.5:batch | openai | 74.9 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 24 | z-ai/glm-5.3 | z-ai | 74.8 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 25 | z-ai/glm-5.3:batch | z-ai | 74.8 | completion_price=2.0；context_length=1048576；modalities=text,text |
+| 26 | anthropic/claude-opus-4.8 | anthropic | 74.3 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 27 | anthropic/claude-opus-4.8:batch | anthropic | 74.3 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 28 | anthropic/claude-opus-4.7 | anthropic | 73.6 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 29 | anthropic/claude-opus-4.7:batch | anthropic | 73.6 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 30 | x-ai/grok-4.5 | x-ai | 72.4 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+
+---
+
+### Artificial Analysis · Agent 指数（经 OpenRouter 目录聚合）
+
+- **指标**：Artificial Analysis Agent 指数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.agentic_index` 的模型 137 个，按该指数降序取前 30 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5.1 | anthropic | 57.2 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5.1:batch | anthropic | 57.2 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-opus-5 | anthropic | 56.5 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | anthropic/claude-opus-5:batch | anthropic | 56.5 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 5 | qwen/qwen3.8-max-0902 | qwen | 56 | completion_price=6.0；context_length=1000000；modalities=text,image,video,text |
+| 6 | qwen/qwen3.8-max-0902:batch | qwen | 56 | completion_price=3.45；context_length=262144；modalities=text,image,video,text |
+| 7 | meta/muse-spark-1.3 | meta | 55.5 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 8 | z-ai/glm-5.3 | z-ai | 53.1 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 9 | z-ai/glm-5.3:batch | z-ai | 53.1 | completion_price=2.0；context_length=1048576；modalities=text,text |
+| 10 | x-ai/grok-4.6 | x-ai | 52.5 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 11 | x-ai/grok-4.6:batch | x-ai | 52.5 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 12 | openai/gpt-6-astra | openai | 51 | completion_price=50.0；context_length=1050000；modalities=file,image,text,text |
+| 13 | openai/gpt-6-astra:batch | openai | 51 | completion_price=25.0；context_length=1050000；modalities=file,image,text,text |
+| 14 | z-ai/glm-5.3-flash | z-ai | 50.9 | completion_price=0.0784；context_length=1048576；modalities=text,image,video,text |
+| 15 | z-ai/glm-5.3-flash:batch | z-ai | 50.9 | completion_price=0.061；context_length=1048576；modalities=text,image,video,text |
+| 16 | anthropic/claude-fable-5 | anthropic | 50.7 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 17 | anthropic/claude-fable-5:batch | anthropic | 50.7 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 18 | qwen/qwen3.8-2.4t-a95b | qwen | 50.1 | completion_price=6.0；context_length=1048576；modalities=text,text |
+| 19 | deepseek/deepseek-v4-flash-vision-exp | deepseek | 47.5 | completion_price=1.32；context_length=1048576；modalities=text,image,text |
+| 20 | openai/gpt-5.6-sol | openai | 47.4 | completion_price=20.0；context_length=1050000；modalities=file,image,text,text |
+| 21 | openai/gpt-5.6-sol:batch | openai | 47.4 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 22 | qwen/qwen3.8-27b | qwen | 45.8 | completion_price=1.875；context_length=1048575；modalities=text,image,video,text |
+| 23 | qwen/qwen3.8-27b:batch | qwen | 45.8 | completion_price=2.0；context_length=262144；modalities=text,image,video,text |
+| 24 | anthropic/claude-sonnet-5 | anthropic | 43.6 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 25 | anthropic/claude-sonnet-5:batch | anthropic | 43.6 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 26 | meta/muse-spark-1.2 | meta | 43.2 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 27 | openai/gpt-5.6-terra | openai | 43.2 | completion_price=12.0；context_length=1050000；modalities=file,image,text,text |
+| 28 | openai/gpt-5.6-terra:batch | openai | 43.2 | completion_price=6.0；context_length=1050000；modalities=file,image,text,text |
+| 29 | openai/gpt-5.6-luna | openai | 42.1 | completion_price=1.2；context_length=1050000；modalities=file,image,text,text |
+| 30 | openai/gpt-5.6-luna:batch | openai | 42.1 | completion_price=0.6；context_length=1050000；modalities=file,image,text,text |
+
+---
+
+### Design Arena · models/website（172 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 172 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | meta/muse-wonder | meta | 1367 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 2 | meta/muse-spark-1.3 | meta | 1352 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 3 | moonshotai/kimi-k3 | moonshotai | 1331 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 4 | moonshotai/kimi-k3:batch | moonshotai | 1331 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 5 | anthropic/claude-opus-5.5 | anthropic | 1324 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-opus-5.5:batch | anthropic | 1324 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 7 | moonshotai/kimi-k3.1-pro | moonshotai | 1320 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 8 | anthropic/claude-sonnet-5.5 | anthropic | 1314 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | anthropic/claude-sonnet-5.5:batch | anthropic | 1314 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | google/gemini-4-argon | google | 1314 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 11 | google/gemini-4-argon:batch | google | 1314 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 12 | meta/muse-spark-1.2 | meta | 1310 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 13 | openai/gpt-6.1-sol | openai | 1309 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 14 | openai/gpt-6.1-sol:batch | openai | 1309 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 15 | anthropic/claude-fable-5.1 | anthropic | 1306 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 16 | anthropic/claude-fable-5.1:batch | anthropic | 1306 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 17 | anthropic/claude-opus-5 | anthropic | 1305 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 18 | anthropic/claude-opus-5:batch | anthropic | 1305 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 19 | xiaomi/mimo-v2.6-pro | xiaomi | 1304 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 20 | google/gemini-3.7-flash | google | 1300 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 21 | google/gemini-3.7-flash:batch | google | 1300 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 22 | meta/muse-spark-open | meta | 1300 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 23 | google/gemini-3.8-flash | google | 1296 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 24 | google/gemini-3.8-flash:batch | google | 1296 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 25 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1295 | completion_price=0.5；context_length=1048576；modalities=text,image,text |
+| 26 | deepseek/deepseek-v4.1-flash-1017:batch | deepseek | 1295 | completion_price=0.2；context_length=1048576；modalities=text,image,text |
+| 27 | google/gemini-3.6-flash | google | 1294 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 28 | google/gemini-3.6-flash:batch | google | 1294 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 29 | anthropic/claude-fable-5 | anthropic | 1292 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 30 | anthropic/claude-fable-5:batch | anthropic | 1292 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · models/codecategories（166 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 166 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | meta/muse-wonder | meta | 1383 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 2 | anthropic/claude-opus-5.5 | anthropic | 1381 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-opus-5.5:batch | anthropic | 1381 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | openai/gpt-6.1-sol | openai | 1354 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 5 | openai/gpt-6.1-sol:batch | openai | 1354 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 6 | moonshotai/kimi-k3.1-pro | moonshotai | 1351 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 7 | moonshotai/kimi-k3 | moonshotai | 1348 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 8 | moonshotai/kimi-k3:batch | moonshotai | 1348 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 9 | anthropic/claude-sonnet-5.5 | anthropic | 1347 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | anthropic/claude-sonnet-5.5:batch | anthropic | 1347 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 11 | meta/muse-spark-1.3 | meta | 1346 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 12 | anthropic/claude-fable-5.1 | anthropic | 1329 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 13 | anthropic/claude-fable-5.1:batch | anthropic | 1329 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 14 | google/gemini-4-argon | google | 1324 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 15 | google/gemini-4-argon:batch | google | 1324 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 16 | anthropic/claude-opus-5 | anthropic | 1319 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 17 | anthropic/claude-opus-5:batch | anthropic | 1319 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 18 | xiaomi/mimo-v2.6-pro | xiaomi | 1311 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 19 | meta/muse-spark-1.2 | meta | 1307 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 20 | anthropic/claude-fable-5 | anthropic | 1304 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 21 | anthropic/claude-fable-5:batch | anthropic | 1304 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 22 | google/gemini-3.7-flash | google | 1302 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 23 | google/gemini-3.7-flash:batch | google | 1302 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 24 | google/gemini-3.8-flash | google | 1297 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 25 | google/gemini-3.8-flash:batch | google | 1297 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 26 | meta/muse-spark-open | meta | 1297 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 27 | z-ai/glm-5.3 | z-ai | 1290 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 28 | z-ai/glm-5.3:batch | z-ai | 1290 | completion_price=2.0；context_length=1048576；modalities=text,text |
+| 29 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1288 | completion_price=0.5；context_length=1048576；modalities=text,image,text |
+| 30 | deepseek/deepseek-v4.1-flash-1017:batch | deepseek | 1288 | completion_price=0.2；context_length=1048576；modalities=text,image,text |
+
+---
+
+### Design Arena · models/gamedev（165 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 165 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1429 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5.5:batch | anthropic | 1429 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | openai/gpt-6.1-sol | openai | 1409 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 4 | openai/gpt-6.1-sol:batch | openai | 1409 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 5 | meta/muse-wonder | meta | 1407 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 6 | moonshotai/kimi-k3.1-pro | moonshotai | 1406 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 7 | anthropic/claude-sonnet-5.5 | anthropic | 1394 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | anthropic/claude-sonnet-5.5:batch | anthropic | 1394 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | anthropic/claude-fable-5.1 | anthropic | 1368 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | anthropic/claude-fable-5.1:batch | anthropic | 1368 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 11 | google/gemini-4-argon | google | 1361 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 12 | google/gemini-4-argon:batch | google | 1361 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 13 | moonshotai/kimi-k3 | moonshotai | 1348 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 14 | moonshotai/kimi-k3:batch | moonshotai | 1348 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 15 | anthropic/claude-opus-5 | anthropic | 1338 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 16 | anthropic/claude-opus-5:batch | anthropic | 1338 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 17 | meta/muse-spark-1.3 | meta | 1338 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 18 | anthropic/claude-fable-5 | anthropic | 1329 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 19 | anthropic/claude-fable-5:batch | anthropic | 1329 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 20 | anthropic/claude-haiku-5.5 | anthropic | 1314 | completion_price=0.5；context_length=1000000；modalities=text,image,file,text |
+| 21 | anthropic/claude-haiku-5.5:batch | anthropic | 1314 | completion_price=0.25；context_length=1000000；modalities=text,image,file,text |
+| 22 | google/gemini-3.7-flash | google | 1313 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 23 | google/gemini-3.7-flash:batch | google | 1313 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 24 | xiaomi/mimo-v2.6-pro | xiaomi | 1310 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 25 | x-ai/grok-4.7 | x-ai | 1309 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 26 | x-ai/grok-4.7:batch | x-ai | 1309 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 27 | google/gemini-3.8-flash | google | 1298 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 28 | google/gemini-3.8-flash:batch | google | 1298 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 29 | meta/muse-spark-1.2 | meta | 1294 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 30 | z-ai/glm-5.3 | z-ai | 1293 | completion_price=1.4；context_length=1048576；modalities=text,text |
+
+---
+
+### Design Arena · models/uicomponent（161 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 161 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 19 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | moonshotai/kimi-k3.1-pro | moonshotai | 1393 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 2 | anthropic/claude-sonnet-5.5 | anthropic | 1386 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-sonnet-5.5:batch | anthropic | 1386 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | meta/muse-wonder | meta | 1376 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 5 | anthropic/claude-opus-5.5 | anthropic | 1370 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-opus-5.5:batch | anthropic | 1370 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 7 | meta/muse-spark-1.3 | meta | 1346 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 8 | openai/gpt-6.1-sol | openai | 1343 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 9 | openai/gpt-6.1-sol:batch | openai | 1343 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 10 | moonshotai/kimi-k3 | moonshotai | 1341 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 11 | moonshotai/kimi-k3:batch | moonshotai | 1341 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 12 | anthropic/claude-opus-5 | anthropic | 1340 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 13 | anthropic/claude-opus-5:batch | anthropic | 1340 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 14 | xiaomi/mimo-v2.6-pro | xiaomi | 1333 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 15 | anthropic/claude-fable-5.1 | anthropic | 1331 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 16 | anthropic/claude-fable-5.1:batch | anthropic | 1331 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 17 | google/gemini-4-argon | google | 1331 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 18 | google/gemini-4-argon:batch | google | 1331 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 19 | meta/muse-spark-open | meta | 1313 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 20 | anthropic/claude-fable-5 | anthropic | 1311 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 21 | anthropic/claude-fable-5:batch | anthropic | 1311 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 22 | google/gemini-3.8-flash | google | 1307 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 23 | google/gemini-3.8-flash:batch | google | 1307 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 24 | z-ai/glm-5.3-flash | z-ai | 1300 | completion_price=0.0784；context_length=1048576；modalities=text,image,video,text |
+| 25 | z-ai/glm-5.3-flash:batch | z-ai | 1300 | completion_price=0.061；context_length=1048576；modalities=text,image,video,text |
+| 26 | meta/muse-spark-1.2 | meta | 1298 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 27 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1293 | completion_price=0.5；context_length=1048576；modalities=text,image,text |
+| 28 | deepseek/deepseek-v4.1-flash-1017:batch | deepseek | 1293 | completion_price=0.2；context_length=1048576；modalities=text,image,text |
+| 29 | z-ai/glm-5.1 | z-ai | 1292 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 30 | google/gemini-3.6-flash | google | 1292 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+
+---
+
+### Design Arena · models/dataviz（158 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 158 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1390 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5.5:batch | anthropic | 1390 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | z-ai/glm-5.1 | z-ai | 1366 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 4 | anthropic/claude-sonnet-5.5 | anthropic | 1362 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-sonnet-5.5:batch | anthropic | 1362 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | moonshotai/kimi-k3 | moonshotai | 1348 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 7 | moonshotai/kimi-k3:batch | moonshotai | 1348 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 8 | anthropic/claude-fable-5.1 | anthropic | 1342 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | anthropic/claude-fable-5.1:batch | anthropic | 1342 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | meta/muse-spark-1.3 | meta | 1339 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 11 | xiaomi/mimo-v2.6-pro | xiaomi | 1336 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 12 | google/gemini-4-argon | google | 1333 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 13 | google/gemini-4-argon:batch | google | 1333 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 14 | anthropic/claude-opus-5 | anthropic | 1327 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 15 | anthropic/claude-opus-5:batch | anthropic | 1327 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 16 | meta/muse-spark-1.2 | meta | 1325 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 17 | google/gemini-3.7-flash | google | 1314 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 18 | google/gemini-3.7-flash:batch | google | 1314 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 19 | moonshotai/kimi-k3.1-pro | moonshotai | 1306 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 20 | meta/muse-wonder | meta | 1305 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 21 | anthropic/claude-fable-5 | anthropic | 1302 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 22 | anthropic/claude-fable-5:batch | anthropic | 1302 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 23 | google/gemini-3.6-flash | google | 1288 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 24 | google/gemini-3.6-flash:batch | google | 1288 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 25 | anthropic/claude-haiku-5.5 | anthropic | 1283 | completion_price=0.5；context_length=1000000；modalities=text,image,file,text |
+| 26 | anthropic/claude-haiku-5.5:batch | anthropic | 1283 | completion_price=0.25；context_length=1000000；modalities=text,image,file,text |
+| 27 | z-ai/glm-5.2 | z-ai | 1283 | completion_price=6.8；context_length=1048576；modalities=text,text |
+| 28 | z-ai/glm-5.2:batch | z-ai | 1283 | completion_price=1.075；context_length=1048576；modalities=text,text |
+| 29 | openai/gpt-6.1-sol | openai | 1281 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 30 | openai/gpt-6.1-sol:batch | openai | 1281 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+
+---
+
+### Design Arena · models/3d（157 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 157 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1462 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5.5:batch | anthropic | 1462 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1442 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 4 | meta/muse-wonder | meta | 1432 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 5 | openai/gpt-6.1-sol | openai | 1426 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 6 | openai/gpt-6.1-sol:batch | openai | 1426 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 7 | anthropic/claude-sonnet-5.5 | anthropic | 1399 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | anthropic/claude-sonnet-5.5:batch | anthropic | 1399 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | anthropic/claude-fable-5.1 | anthropic | 1391 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | anthropic/claude-fable-5.1:batch | anthropic | 1391 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 11 | meta/muse-spark-1.3 | meta | 1383 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 12 | moonshotai/kimi-k3 | moonshotai | 1369 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 13 | moonshotai/kimi-k3:batch | moonshotai | 1369 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 14 | google/gemini-4-argon | google | 1357 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 15 | google/gemini-4-argon:batch | google | 1357 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 16 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1346 | completion_price=0.5；context_length=1048576；modalities=text,image,text |
+| 17 | deepseek/deepseek-v4.1-flash-1017:batch | deepseek | 1346 | completion_price=0.2；context_length=1048576；modalities=text,image,text |
+| 18 | z-ai/glm-5.1 | z-ai | 1336 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 19 | anthropic/claude-haiku-5.5 | anthropic | 1329 | completion_price=0.5；context_length=1000000；modalities=text,image,file,text |
+| 20 | anthropic/claude-haiku-5.5:batch | anthropic | 1329 | completion_price=0.25；context_length=1000000；modalities=text,image,file,text |
+| 21 | anthropic/claude-opus-5 | anthropic | 1325 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 22 | anthropic/claude-opus-5:batch | anthropic | 1325 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 23 | xiaomi/mimo-v2.6-pro | xiaomi | 1323 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 24 | z-ai/glm-5.3 | z-ai | 1305 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 25 | z-ai/glm-5.3:batch | z-ai | 1305 | completion_price=2.0；context_length=1048576；modalities=text,text |
+| 26 | anthropic/claude-fable-5 | anthropic | 1303 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 27 | anthropic/claude-fable-5:batch | anthropic | 1303 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 28 | z-ai/glm-5.3-flash | z-ai | 1302 | completion_price=0.0784；context_length=1048576；modalities=text,image,video,text |
+| 29 | z-ai/glm-5.3-flash:batch | z-ai | 1302 | completion_price=0.061；context_length=1048576；modalities=text,image,video,text |
+| 30 | google/gemini-3.7-flash | google | 1294 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+
+---
+
+### Design Arena · models/svg（118 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 118 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | google/gemini-4-argon | google | 1329 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 2 | google/gemini-4-argon:batch | google | 1329 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1325 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 4 | anthropic/claude-opus-5.5 | anthropic | 1320 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-opus-5.5:batch | anthropic | 1320 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | meta/muse-spark-1.3 | meta | 1320 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 7 | anthropic/claude-opus-5 | anthropic | 1306 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | anthropic/claude-opus-5:batch | anthropic | 1306 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 9 | xiaomi/mimo-v2.6-pro | xiaomi | 1303 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 10 | anthropic/claude-sonnet-5.5 | anthropic | 1302 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 11 | anthropic/claude-sonnet-5.5:batch | anthropic | 1302 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 12 | moonshotai/kimi-k3 | moonshotai | 1300 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 13 | moonshotai/kimi-k3:batch | moonshotai | 1300 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 14 | anthropic/claude-fable-5 | anthropic | 1296 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 15 | anthropic/claude-fable-5:batch | anthropic | 1296 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 16 | anthropic/claude-fable-5.1 | anthropic | 1294 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 17 | anthropic/claude-fable-5.1:batch | anthropic | 1294 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 18 | google/gemini-3.8-flash | google | 1290 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 19 | google/gemini-3.8-flash:batch | google | 1290 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 20 | google/gemini-3.7-flash | google | 1280 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 21 | google/gemini-3.7-flash:batch | google | 1280 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 22 | google/gemini-3.1-pro-preview | google | 1279 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 23 | google/gemini-3.1-pro-preview:batch | google | 1279 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 24 | meta/muse-spark-1.2 | meta | 1275 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 25 | z-ai/glm-5.3-flash | z-ai | 1273 | completion_price=0.0784；context_length=1048576；modalities=text,image,video,text |
+| 26 | z-ai/glm-5.3-flash:batch | z-ai | 1273 | completion_price=0.061；context_length=1048576；modalities=text,image,video,text |
+| 27 | x-ai/grok-4.7 | x-ai | 1272 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 28 | x-ai/grok-4.7:batch | x-ai | 1272 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 29 | z-ai/glm-5.3 | z-ai | 1256 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 30 | z-ai/glm-5.3:batch | z-ai | 1256 | completion_price=2.0；context_length=1048576；modalities=text,text |
+
+---
+
+### Design Arena · models/asciiart（99 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 99 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5 | anthropic | 1358 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5:batch | anthropic | 1358 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-opus-5.5 | anthropic | 1356 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | anthropic/claude-opus-5.5:batch | anthropic | 1356 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-fable-5 | anthropic | 1324 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-fable-5:batch | anthropic | 1324 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 7 | anthropic/claude-fable-5.1 | anthropic | 1321 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | anthropic/claude-fable-5.1:batch | anthropic | 1321 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | moonshotai/kimi-k3.1-pro | moonshotai | 1297 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 10 | meta/muse-spark-1.3 | meta | 1291 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 11 | google/gemini-3.7-flash | google | 1277 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 12 | google/gemini-3.7-flash:batch | google | 1277 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 13 | meta/muse-spark-1.2 | meta | 1276 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 14 | google/gemini-3.6-flash | google | 1275 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 15 | google/gemini-3.6-flash:batch | google | 1275 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 16 | anthropic/claude-opus-4.8 | anthropic | 1272 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 17 | anthropic/claude-opus-4.8:batch | anthropic | 1272 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 18 | google/gemini-3.8-flash | google | 1272 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 19 | google/gemini-3.8-flash:batch | google | 1272 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 20 | x-ai/grok-4.6 | x-ai | 1269 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 21 | x-ai/grok-4.6:batch | x-ai | 1269 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 22 | google/gemini-3.1-pro-preview | google | 1267 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 23 | google/gemini-3.1-pro-preview:batch | google | 1267 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 24 | z-ai/glm-5.3-flash | z-ai | 1266 | completion_price=0.0784；context_length=1048576；modalities=text,image,video,text |
+| 25 | z-ai/glm-5.3-flash:batch | z-ai | 1266 | completion_price=0.061；context_length=1048576；modalities=text,image,video,text |
+| 26 | meta/muse-spark-1.1 | meta | 1259 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 27 | x-ai/grok-4.5 | x-ai | 1255 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 28 | anthropic/claude-opus-4.6 | anthropic | 1252 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 29 | anthropic/claude-opus-4.6:batch | anthropic | 1252 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 30 | google/gemini-3.5-flash | google | 1249 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+
+---
+
+### Design Arena · agents/mobileapps（74 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 74 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5 | anthropic | 1348 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5:batch | anthropic | 1348 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-opus-5.5 | anthropic | 1299 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | anthropic/claude-opus-5.5:batch | anthropic | 1299 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | moonshotai/kimi-k3.1-pro | moonshotai | 1274 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 6 | anthropic/claude-sonnet-5.5 | anthropic | 1263 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 7 | anthropic/claude-sonnet-5.5:batch | anthropic | 1263 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | moonshotai/kimi-k3 | moonshotai | 1260 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 9 | moonshotai/kimi-k3:batch | moonshotai | 1260 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 10 | anthropic/claude-fable-5 | anthropic | 1259 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 11 | anthropic/claude-fable-5:batch | anthropic | 1259 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 12 | anthropic/claude-fable-5.1 | anthropic | 1259 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 13 | anthropic/claude-fable-5.1:batch | anthropic | 1259 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 14 | x-ai/grok-4.7 | x-ai | 1251 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 15 | x-ai/grok-4.7:batch | x-ai | 1251 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 16 | google/gemini-3.8-flash | google | 1230 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 17 | google/gemini-3.8-flash:batch | google | 1230 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 18 | google/gemini-3.7-flash | google | 1229 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 19 | google/gemini-3.7-flash:batch | google | 1229 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 20 | openai/gpt-6.1-sol | openai | 1228 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 21 | openai/gpt-6.1-sol:batch | openai | 1228 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 22 | x-ai/grok-4.6 | x-ai | 1227 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 23 | x-ai/grok-4.6:batch | x-ai | 1227 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 24 | meta/muse-spark-1.3 | meta | 1215 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 25 | anthropic/claude-opus-4.8 | anthropic | 1212 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 26 | anthropic/claude-opus-4.8:batch | anthropic | 1212 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 27 | x-ai/grok-4.5 | x-ai | 1209 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 28 | anthropic/claude-sonnet-4.6 | anthropic | 1208 | completion_price=15.0；context_length=1000000；modalities=text,image,file,text |
+| 29 | anthropic/claude-sonnet-4.6:batch | anthropic | 1208 | completion_price=7.5；context_length=1000000；modalities=text,image,file,text |
+| 30 | anthropic/claude-sonnet-5 | anthropic | 1206 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/webapps（73 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 73 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1319 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5.5:batch | anthropic | 1319 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-fable-5.1 | anthropic | 1318 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | anthropic/claude-fable-5.1:batch | anthropic | 1318 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | moonshotai/kimi-k3.1-pro | moonshotai | 1299 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 6 | meta/muse-spark-1.3 | meta | 1284 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 7 | moonshotai/kimi-k3 | moonshotai | 1282 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 8 | moonshotai/kimi-k3:batch | moonshotai | 1282 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 9 | anthropic/claude-sonnet-5.5 | anthropic | 1281 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | anthropic/claude-sonnet-5.5:batch | anthropic | 1281 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 11 | xiaomi/mimo-v2.6-pro | xiaomi | 1277 | completion_price=0.87；context_length=1050000；modalities=text,image,video,audio,text |
+| 12 | z-ai/glm-5.3 | z-ai | 1273 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 13 | z-ai/glm-5.3:batch | z-ai | 1273 | completion_price=2.0；context_length=1048576；modalities=text,text |
+| 14 | moonshotai/kimi-k2.6 | moonshotai | 1268 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 15 | openai/gpt-6.1-sol | openai | 1267 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 16 | openai/gpt-6.1-sol:batch | openai | 1267 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 17 | anthropic/claude-opus-5 | anthropic | 1255 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 18 | anthropic/claude-opus-5:batch | anthropic | 1255 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 19 | anthropic/claude-fable-5 | anthropic | 1245 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 20 | anthropic/claude-fable-5:batch | anthropic | 1245 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 21 | x-ai/grok-4.6 | x-ai | 1233 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 22 | x-ai/grok-4.6:batch | x-ai | 1233 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 23 | anthropic/claude-sonnet-5 | anthropic | 1225 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 24 | anthropic/claude-sonnet-5:batch | anthropic | 1225 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 25 | google/gemini-3.8-flash | google | 1225 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 26 | google/gemini-3.8-flash:batch | google | 1225 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 27 | anthropic/claude-opus-4.8 | anthropic | 1218 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 28 | anthropic/claude-opus-4.8:batch | anthropic | 1218 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 29 | google/gemini-3.7-flash | google | 1213 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 30 | google/gemini-3.7-flash:batch | google | 1213 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+
+---
+
+### Design Arena · agents/fullstack（67 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 67 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1410 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5.5:batch | anthropic | 1410 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1329 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 4 | anthropic/claude-fable-5.1 | anthropic | 1306 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-fable-5.1:batch | anthropic | 1306 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | moonshotai/kimi-k3 | moonshotai | 1296 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 7 | moonshotai/kimi-k3:batch | moonshotai | 1296 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 8 | meta/muse-spark-1.3 | meta | 1293 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 9 | anthropic/claude-opus-5 | anthropic | 1285 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | anthropic/claude-opus-5:batch | anthropic | 1285 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 11 | anthropic/claude-fable-5 | anthropic | 1260 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 12 | anthropic/claude-fable-5:batch | anthropic | 1260 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 13 | x-ai/grok-4.6 | x-ai | 1244 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 14 | x-ai/grok-4.6:batch | x-ai | 1244 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 15 | anthropic/claude-opus-4.8 | anthropic | 1229 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 16 | anthropic/claude-opus-4.8:batch | anthropic | 1229 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 17 | anthropic/claude-sonnet-5 | anthropic | 1229 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 18 | anthropic/claude-sonnet-5:batch | anthropic | 1229 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 19 | x-ai/grok-4.5 | x-ai | 1228 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 20 | google/gemini-3.8-flash | google | 1222 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 21 | google/gemini-3.8-flash:batch | google | 1222 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 22 | z-ai/glm-5.2 | z-ai | 1221 | completion_price=6.8；context_length=1048576；modalities=text,text |
+| 23 | z-ai/glm-5.2:batch | z-ai | 1221 | completion_price=1.075；context_length=1048576；modalities=text,text |
+| 24 | anthropic/claude-opus-4.6 | anthropic | 1200 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 25 | anthropic/claude-opus-4.6:batch | anthropic | 1200 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 26 | anthropic/claude-sonnet-4.6 | anthropic | 1193 | completion_price=15.0；context_length=1000000；modalities=text,image,file,text |
+| 27 | anthropic/claude-sonnet-4.6:batch | anthropic | 1193 | completion_price=7.5；context_length=1000000；modalities=text,image,file,text |
+| 28 | meta/muse-spark-1.2 | meta | 1190 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 29 | google/gemini-3.7-flash | google | 1187 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 30 | google/gemini-3.7-flash:batch | google | 1187 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+
+---
+
+### Design Arena · agents/androidnative（65 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 65 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1406 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5.5:batch | anthropic | 1406 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | meta/muse-spark-1.3 | meta | 1291 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 4 | x-ai/grok-4.6 | x-ai | 1289 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 5 | x-ai/grok-4.6:batch | x-ai | 1289 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 6 | anthropic/claude-fable-5 | anthropic | 1285 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 7 | anthropic/claude-fable-5:batch | anthropic | 1285 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | anthropic/claude-sonnet-5.5 | anthropic | 1273 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | anthropic/claude-sonnet-5.5:batch | anthropic | 1273 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | z-ai/glm-5v-turbo | z-ai | 1267 | completion_price=4.0；context_length=202752；modalities=image,text,video,text |
+| 11 | moonshotai/kimi-k3 | moonshotai | 1260 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 12 | moonshotai/kimi-k3:batch | moonshotai | 1260 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 13 | anthropic/claude-opus-5 | anthropic | 1253 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 14 | anthropic/claude-opus-5:batch | anthropic | 1253 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 15 | google/gemini-3.7-flash | google | 1241 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 16 | google/gemini-3.7-flash:batch | google | 1241 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 17 | x-ai/grok-4.5 | x-ai | 1235 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 18 | anthropic/claude-opus-4.8 | anthropic | 1233 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 19 | anthropic/claude-opus-4.8:batch | anthropic | 1233 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 20 | anthropic/claude-sonnet-5 | anthropic | 1221 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 21 | anthropic/claude-sonnet-5:batch | anthropic | 1221 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 22 | meta/muse-spark-1.2 | meta | 1221 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 23 | openai/gpt-6.1-sol | openai | 1209 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 24 | openai/gpt-6.1-sol:batch | openai | 1209 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 25 | google/gemini-3.6-flash | google | 1203 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 26 | google/gemini-3.6-flash:batch | google | 1203 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 27 | anthropic/claude-sonnet-4.6 | anthropic | 1192 | completion_price=15.0；context_length=1000000；modalities=text,image,file,text |
+| 28 | anthropic/claude-sonnet-4.6:batch | anthropic | 1192 | completion_price=7.5；context_length=1000000；modalities=text,image,file,text |
+| 29 | anthropic/claude-opus-4.6 | anthropic | 1189 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 30 | anthropic/claude-opus-4.6:batch | anthropic | 1189 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/godotgamedev（52 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 52 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5.1 | anthropic | 1327 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5.1:batch | anthropic | 1327 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-fable-5 | anthropic | 1292 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | anthropic/claude-fable-5:batch | anthropic | 1292 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-opus-5 | anthropic | 1281 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-opus-5:batch | anthropic | 1281 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 7 | x-ai/grok-4.6 | x-ai | 1277 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 8 | x-ai/grok-4.6:batch | x-ai | 1277 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 9 | google/gemini-3.8-flash | google | 1272 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 10 | google/gemini-3.8-flash:batch | google | 1272 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 11 | google/gemini-3.7-flash | google | 1260 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 12 | google/gemini-3.7-flash:batch | google | 1260 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 13 | meta/muse-spark-1.3 | meta | 1241 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 14 | google/gemini-3.1-pro-preview | google | 1236 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 15 | google/gemini-3.1-pro-preview:batch | google | 1236 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 16 | anthropic/claude-opus-4.8 | anthropic | 1233 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 17 | anthropic/claude-opus-4.8:batch | anthropic | 1233 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 18 | x-ai/grok-4.5 | x-ai | 1229 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 19 | anthropic/claude-sonnet-4.6 | anthropic | 1226 | completion_price=15.0；context_length=1000000；modalities=text,image,file,text |
+| 20 | anthropic/claude-sonnet-4.6:batch | anthropic | 1226 | completion_price=7.5；context_length=1000000；modalities=text,image,file,text |
+| 21 | anthropic/claude-sonnet-5 | anthropic | 1225 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 22 | anthropic/claude-sonnet-5:batch | anthropic | 1225 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 23 | moonshotai/kimi-k3 | moonshotai | 1223 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 24 | moonshotai/kimi-k3:batch | moonshotai | 1223 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 25 | moonshotai/kimi-k2.5 | moonshotai | 1219 | completion_price=3.325；context_length=262144；modalities=text,image,text |
+| 26 | qwen/qwen3.7-max | qwen | 1187 | completion_price=4.425；context_length=1000000；modalities=text,text |
+| 27 | z-ai/glm-4.6 | z-ai | 1180 | completion_price=2.0；context_length=204800；modalities=text,text |
+| 28 | openai/gpt-5.5 | openai | 1173 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 29 | openai/gpt-5.5:batch | openai | 1173 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 30 | google/gemini-3-flash-preview | google | 1161 | completion_price=3.0；context_length=1048576；modalities=text,image,file,audio,video,text |
+
+---
+
+### Design Arena · agents/spreadsheet（48 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 48 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5.1 | anthropic | 1397 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5.1:batch | anthropic | 1397 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-opus-5.5 | anthropic | 1380 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | anthropic/claude-opus-5.5:batch | anthropic | 1380 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | z-ai/glm-5.1 | z-ai | 1315 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 6 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1304 | completion_price=0.5；context_length=1048576；modalities=text,image,text |
+| 7 | deepseek/deepseek-v4.1-flash-1017:batch | deepseek | 1304 | completion_price=0.2；context_length=1048576；modalities=text,image,text |
+| 8 | anthropic/claude-sonnet-5.5 | anthropic | 1291 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | anthropic/claude-sonnet-5.5:batch | anthropic | 1291 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | x-ai/grok-4.6 | x-ai | 1289 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 11 | x-ai/grok-4.6:batch | x-ai | 1289 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 12 | meta/muse-wonder | meta | 1286 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 13 | moonshotai/kimi-k2.6 | moonshotai | 1276 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 14 | anthropic/claude-opus-5 | anthropic | 1270 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 15 | anthropic/claude-opus-5:batch | anthropic | 1270 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 16 | openai/gpt-6.1-sol | openai | 1268 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 17 | openai/gpt-6.1-sol:batch | openai | 1268 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 18 | minimax/minimax-m3 | minimax | 1246 | completion_price=1.2；context_length=1048576；modalities=text,image,video,text |
+| 19 | minimax/minimax-m3:batch | minimax | 1246 | completion_price=0.88；context_length=524288；modalities=text,image,video,text |
+| 20 | meta/muse-spark-1.3 | meta | 1217 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 21 | google/gemini-4-argon | google | 1209 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 22 | google/gemini-4-argon:batch | google | 1209 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 23 | anthropic/claude-sonnet-5 | anthropic | 1168 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 24 | anthropic/claude-sonnet-5:batch | anthropic | 1168 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 25 | anthropic/claude-opus-4.8 | anthropic | 1163 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 26 | anthropic/claude-opus-4.8:batch | anthropic | 1163 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 27 | meta/muse-spark-1.1 | meta | 1126 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 28 | google/gemini-3.7-flash | google | 1119 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 29 | google/gemini-3.7-flash:batch | google | 1119 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 30 | anthropic/claude-opus-4.6 | anthropic | 1118 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/python-pptxslides（47 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 47 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 18 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5.1 | anthropic | 1316 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5.1:batch | anthropic | 1316 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1304 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 4 | anthropic/claude-opus-4.8 | anthropic | 1298 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-opus-4.8:batch | anthropic | 1298 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 6 | z-ai/glm-5.1 | z-ai | 1258 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 7 | anthropic/claude-fable-5 | anthropic | 1248 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | anthropic/claude-fable-5:batch | anthropic | 1248 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | google/gemini-3.5-flash | google | 1247 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 10 | google/gemini-3.5-flash:batch | google | 1247 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 11 | moonshotai/kimi-k3 | moonshotai | 1220 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 12 | moonshotai/kimi-k3:batch | moonshotai | 1220 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 13 | anthropic/claude-opus-5 | anthropic | 1209 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 14 | anthropic/claude-opus-5:batch | anthropic | 1209 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 15 | z-ai/glm-5.3 | z-ai | 1208 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 16 | z-ai/glm-5.3:batch | z-ai | 1208 | completion_price=2.0；context_length=1048576；modalities=text,text |
+| 17 | meta/muse-spark-1.3 | meta | 1199 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 18 | x-ai/grok-4.6 | x-ai | 1193 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 19 | x-ai/grok-4.6:batch | x-ai | 1193 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 20 | x-ai/grok-4.5 | x-ai | 1189 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 21 | moonshotai/kimi-k2.6 | moonshotai | 1180 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 22 | minimax/minimax-m3 | minimax | 1168 | completion_price=1.2；context_length=1048576；modalities=text,image,video,text |
+| 23 | minimax/minimax-m3:batch | minimax | 1168 | completion_price=0.88；context_length=524288；modalities=text,image,video,text |
+| 24 | z-ai/glm-5v-turbo | z-ai | 1165 | completion_price=4.0；context_length=202752；modalities=image,text,video,text |
+| 25 | anthropic/claude-sonnet-5 | anthropic | 1164 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 26 | anthropic/claude-sonnet-5:batch | anthropic | 1164 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 27 | z-ai/glm-5.2 | z-ai | 1152 | completion_price=6.8；context_length=1048576；modalities=text,text |
+| 28 | z-ai/glm-5.2:batch | z-ai | 1152 | completion_price=1.075；context_length=1048576；modalities=text,text |
+| 29 | openai/gpt-5.5 | openai | 1152 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 30 | openai/gpt-5.5:batch | openai | 1152 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+
+---
+
+### Design Arena · agents/blender3d（44 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 44 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | google/gemini-4-argon | google | 1382 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 2 | google/gemini-4-argon:batch | google | 1382 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 3 | openai/gpt-6.1-sol | openai | 1294 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 4 | openai/gpt-6.1-sol:batch | openai | 1294 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 5 | anthropic/claude-sonnet-5.5 | anthropic | 1272 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-sonnet-5.5:batch | anthropic | 1272 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 7 | anthropic/claude-opus-5.5 | anthropic | 1262 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | anthropic/claude-opus-5.5:batch | anthropic | 1262 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 9 | anthropic/claude-opus-5 | anthropic | 1201 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | anthropic/claude-opus-5:batch | anthropic | 1201 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 11 | google/gemini-3.8-flash | google | 1195 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 12 | google/gemini-3.8-flash:batch | google | 1195 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 13 | meta/muse-wonder | meta | 1175 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 14 | moonshotai/kimi-k3 | moonshotai | 1166 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 15 | moonshotai/kimi-k3:batch | moonshotai | 1166 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 16 | x-ai/grok-4.7 | x-ai | 1163 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 17 | x-ai/grok-4.7:batch | x-ai | 1163 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 18 | x-ai/grok-4.6 | x-ai | 1162 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 19 | x-ai/grok-4.6:batch | x-ai | 1162 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 20 | meta/muse-spark-1.3 | meta | 1145 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 21 | google/gemini-3.7-flash | google | 1112 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 22 | google/gemini-3.7-flash:batch | google | 1112 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 23 | minimax/minimax-m3 | minimax | 1100 | completion_price=1.2；context_length=1048576；modalities=text,image,video,text |
+| 24 | minimax/minimax-m3:batch | minimax | 1100 | completion_price=0.88；context_length=524288；modalities=text,image,video,text |
+| 25 | google/gemini-3.6-flash | google | 1098 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 26 | google/gemini-3.6-flash:batch | google | 1098 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 27 | anthropic/claude-opus-4.8 | anthropic | 1096 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 28 | anthropic/claude-opus-4.8:batch | anthropic | 1096 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 29 | meta/muse-spark-1.2 | meta | 1053 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 30 | x-ai/grok-4.5 | x-ai | 1053 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/pdf（44 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 44 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1292 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5.5:batch | anthropic | 1292 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | moonshotai/kimi-k3 | moonshotai | 1285 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 4 | moonshotai/kimi-k3:batch | moonshotai | 1285 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 5 | x-ai/grok-4.6 | x-ai | 1269 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 6 | x-ai/grok-4.6:batch | x-ai | 1269 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 7 | minimax/minimax-m3 | minimax | 1269 | completion_price=1.2；context_length=1048576；modalities=text,image,video,text |
+| 8 | minimax/minimax-m3:batch | minimax | 1269 | completion_price=0.88；context_length=524288；modalities=text,image,video,text |
+| 9 | moonshotai/kimi-k3.1-pro | moonshotai | 1252 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 10 | z-ai/glm-5.2 | z-ai | 1244 | completion_price=6.8；context_length=1048576；modalities=text,text |
+| 11 | z-ai/glm-5.2:batch | z-ai | 1244 | completion_price=1.075；context_length=1048576；modalities=text,text |
+| 12 | anthropic/claude-sonnet-5.5 | anthropic | 1235 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 13 | anthropic/claude-sonnet-5.5:batch | anthropic | 1235 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 14 | anthropic/claude-opus-5 | anthropic | 1234 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 15 | anthropic/claude-opus-5:batch | anthropic | 1234 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 16 | meta/muse-wonder | meta | 1234 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 17 | anthropic/claude-sonnet-5 | anthropic | 1211 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 18 | anthropic/claude-sonnet-5:batch | anthropic | 1211 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 19 | z-ai/glm-5.1 | z-ai | 1211 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 20 | google/gemini-3.8-flash | google | 1207 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 21 | google/gemini-3.8-flash:batch | google | 1207 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 22 | anthropic/claude-opus-4.6 | anthropic | 1205 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 23 | anthropic/claude-opus-4.6:batch | anthropic | 1205 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 24 | meta/muse-spark-1.3 | meta | 1195 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 25 | x-ai/grok-4.7 | x-ai | 1177 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 26 | x-ai/grok-4.7:batch | x-ai | 1177 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 27 | google/gemini-3.6-flash | google | 1174 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 28 | google/gemini-3.6-flash:batch | google | 1174 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 29 | google/gemini-3.7-flash | google | 1174 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 30 | google/gemini-3.7-flash:batch | google | 1174 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+
+---
+
+### Design Arena · agents/agenticgamedev（42 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 42 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | google/gemini-4-argon | google | 1265 | completion_price=10.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 2 | google/gemini-4-argon:batch | google | 1265 | completion_price=5.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 3 | anthropic/claude-fable-5 | anthropic | 1233 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | anthropic/claude-fable-5:batch | anthropic | 1233 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-opus-5 | anthropic | 1203 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-opus-5:batch | anthropic | 1203 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 7 | moonshotai/kimi-k3 | moonshotai | 1202 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 8 | moonshotai/kimi-k3:batch | moonshotai | 1202 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 9 | anthropic/claude-opus-4.8 | anthropic | 1184 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 10 | anthropic/claude-opus-4.8:batch | anthropic | 1184 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 11 | x-ai/grok-4.5 | x-ai | 1184 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 12 | google/gemini-3.7-flash | google | 1181 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 13 | google/gemini-3.7-flash:batch | google | 1181 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 14 | anthropic/claude-sonnet-5 | anthropic | 1170 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 15 | anthropic/claude-sonnet-5:batch | anthropic | 1170 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 16 | z-ai/glm-5.2 | z-ai | 1157 | completion_price=6.8；context_length=1048576；modalities=text,text |
+| 17 | z-ai/glm-5.2:batch | z-ai | 1157 | completion_price=1.075；context_length=1048576；modalities=text,text |
+| 18 | x-ai/grok-4.6 | x-ai | 1157 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 19 | x-ai/grok-4.6:batch | x-ai | 1157 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 20 | anthropic/claude-opus-4.6 | anthropic | 1146 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 21 | anthropic/claude-opus-4.6:batch | anthropic | 1146 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 22 | meta/muse-spark-1.1 | meta | 1132 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 23 | google/gemini-3.5-flash | google | 1128 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 24 | google/gemini-3.5-flash:batch | google | 1128 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 25 | meta/muse-spark-1.2 | meta | 1126 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 26 | google/gemini-3.6-flash | google | 1125 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 27 | google/gemini-3.6-flash:batch | google | 1125 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 28 | openai/gpt-5.5 | openai | 1125 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 29 | openai/gpt-5.5:batch | openai | 1125 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 30 | anthropic/claude-sonnet-4.6 | anthropic | 1119 | completion_price=15.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/codetovideo（39 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 39 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 17 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1352 | completion_price=20.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-5.5:batch | anthropic | 1352 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | anthropic/claude-sonnet-5.5 | anthropic | 1335 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 4 | anthropic/claude-sonnet-5.5:batch | anthropic | 1335 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | moonshotai/kimi-k3 | moonshotai | 1271 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 6 | moonshotai/kimi-k3:batch | moonshotai | 1271 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 7 | anthropic/claude-opus-5 | anthropic | 1261 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | anthropic/claude-opus-5:batch | anthropic | 1261 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 9 | moonshotai/kimi-k3.1-pro | moonshotai | 1247 | completion_price=10.0；context_length=1048576；modalities=text,image,video,text |
+| 10 | meta/muse-spark-1.3 | meta | 1237 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 11 | minimax/minimax-m3 | minimax | 1228 | completion_price=1.2；context_length=1048576；modalities=text,image,video,text |
+| 12 | minimax/minimax-m3:batch | minimax | 1228 | completion_price=0.88；context_length=524288；modalities=text,image,video,text |
+| 13 | anthropic/claude-opus-4.8 | anthropic | 1201 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 14 | anthropic/claude-opus-4.8:batch | anthropic | 1201 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 15 | google/gemini-3.8-flash | google | 1201 | completion_price=4.125；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 16 | google/gemini-3.8-flash:batch | google | 1201 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 17 | openai/gpt-6.1-sol | openai | 1200 | completion_price=10.0；context_length=1050000；modalities=file,image,text,text |
+| 18 | openai/gpt-6.1-sol:batch | openai | 1200 | completion_price=5.0；context_length=1050000；modalities=file,image,text,text |
+| 19 | google/gemini-3.7-flash | google | 1197 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 20 | google/gemini-3.7-flash:batch | google | 1197 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 21 | google/gemini-3.5-flash | google | 1157 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 22 | google/gemini-3.5-flash:batch | google | 1157 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 23 | x-ai/grok-4.6 | x-ai | 1155 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 24 | x-ai/grok-4.6:batch | x-ai | 1155 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 25 | google/gemini-3.1-pro-preview | google | 1137 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 26 | google/gemini-3.1-pro-preview:batch | google | 1137 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 27 | x-ai/grok-4.5 | x-ai | 1132 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 28 | anthropic/claude-opus-4.6 | anthropic | 1128 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 29 | anthropic/claude-opus-4.6:batch | anthropic | 1128 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 30 | x-ai/grok-4.7 | x-ai | 1123 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/htmlslides（39 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 39 个模型，本表按源方 `rank` 升序取前 30 名（不足则全量）。源方 `rank` 存在并列（本表收录的 30 行对应 19 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..30，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5.1 | anthropic | 1394 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5.1:batch | anthropic | 1394 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | z-ai/glm-5.3 | z-ai | 1189 | completion_price=1.4；context_length=1048576；modalities=text,text |
+| 4 | z-ai/glm-5.3:batch | z-ai | 1189 | completion_price=2.0；context_length=1048576；modalities=text,text |
+| 5 | x-ai/grok-4.20 | x-ai | 1180 | completion_price=2.5；context_length=2000000；modalities=text,image,file,text |
+| 6 | anthropic/claude-fable-5 | anthropic | 1173 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 7 | anthropic/claude-fable-5:batch | anthropic | 1173 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 8 | moonshotai/kimi-k3 | moonshotai | 1153 | completion_price=16.0；context_length=1048576；modalities=text,image,video,text |
+| 9 | moonshotai/kimi-k3:batch | moonshotai | 1153 | completion_price=11.4；context_length=1048576；modalities=text,image,video,text |
+| 10 | x-ai/grok-4.6 | x-ai | 1145 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 11 | x-ai/grok-4.6:batch | x-ai | 1145 | completion_price=4.8；context_length=500000；modalities=text,image,file,text |
+| 12 | meta/muse-wonder | meta | 1133 | completion_price=20.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 13 | anthropic/claude-opus-4.8 | anthropic | 1117 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 14 | anthropic/claude-opus-4.8:batch | anthropic | 1117 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 15 | anthropic/claude-sonnet-5 | anthropic | 1114 | completion_price=10.0；context_length=1000000；modalities=text,image,file,text |
+| 16 | anthropic/claude-sonnet-5:batch | anthropic | 1114 | completion_price=5.0；context_length=1000000；modalities=text,image,file,text |
+| 17 | x-ai/grok-4.5 | x-ai | 1101 | completion_price=6.0；context_length=500000；modalities=text,image,file,text |
+| 18 | moonshotai/kimi-k2.7-code | moonshotai | 1097 | completion_price=3.5；context_length=262144；modalities=text,image,text |
+| 19 | meta/muse-spark-1.1 | meta | 1091 | completion_price=4.25；context_length=1048576；modalities=text,image,video,file,text |
+| 20 | moonshotai/kimi-k2.6 | moonshotai | 1081 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 21 | minimax/minimax-m3 | minimax | 1076 | completion_price=1.2；context_length=1048576；modalities=text,image,video,text |
+| 22 | minimax/minimax-m3:batch | minimax | 1076 | completion_price=0.88；context_length=524288；modalities=text,image,video,text |
+| 23 | z-ai/glm-5.2 | z-ai | 1071 | completion_price=6.8；context_length=1048576；modalities=text,text |
+| 24 | z-ai/glm-5.2:batch | z-ai | 1071 | completion_price=1.075；context_length=1048576；modalities=text,text |
+| 25 | z-ai/glm-5.1 | z-ai | 1066 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 26 | qwen/qwen3.7-max | qwen | 1055 | completion_price=4.425；context_length=1000000；modalities=text,text |
+| 27 | google/gemini-3.1-pro-preview | google | 1049 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 28 | google/gemini-3.1-pro-preview:batch | google | 1049 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 29 | google/gemini-3.6-flash | google | 1045 | completion_price=3.75；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 30 | google/gemini-3.6-flash:batch | google | 1045 | completion_price=1.875；context_length=1048576；modalities=text,image,video,file,audio,text |
+
+---
+
+### Design Arena · agents/agentichtmlslides（15 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 15 个模型，本表按源方 `rank` 升序取前 15 名（不足则全量）。源方 `rank` 存在并列（本表收录的 15 行对应 9 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..15，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5 | anthropic | 1254 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5:batch | anthropic | 1254 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | moonshotai/kimi-k2.6 | moonshotai | 1248 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 4 | anthropic/claude-opus-4.8 | anthropic | 1227 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-opus-4.8:batch | anthropic | 1227 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 6 | google/gemini-3.1-pro-preview | google | 1226 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 7 | google/gemini-3.1-pro-preview:batch | google | 1226 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 8 | z-ai/glm-5.1 | z-ai | 1205 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 9 | google/gemini-3.5-flash | google | 1162 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 10 | google/gemini-3.5-flash:batch | google | 1162 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 11 | z-ai/glm-5v-turbo | z-ai | 1134 | completion_price=4.0；context_length=202752；modalities=image,text,video,text |
+| 12 | openai/gpt-5.5 | openai | 1084 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 13 | openai/gpt-5.5:batch | openai | 1084 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 14 | x-ai/grok-4.3 | x-ai | 1066 | completion_price=2.5；context_length=1000000；modalities=text,image,file,text |
+| 15 | x-ai/grok-4.3:batch | x-ai | 1066 | completion_price=2.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/agenticslides（15 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 15 个模型，本表按源方 `rank` 升序取前 15 名（不足则全量）。源方 `rank` 存在并列（本表收录的 15 行对应 9 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..15，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-4.8 | anthropic | 1294 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-4.8:batch | anthropic | 1294 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 3 | z-ai/glm-5.1 | z-ai | 1245 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 4 | google/gemini-3.5-flash | google | 1244 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 5 | google/gemini-3.5-flash:batch | google | 1244 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 6 | moonshotai/kimi-k2.6 | moonshotai | 1187 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 7 | z-ai/glm-5v-turbo | z-ai | 1171 | completion_price=4.0；context_length=202752；modalities=image,text,video,text |
+| 8 | openai/gpt-5.5 | openai | 1150 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 9 | openai/gpt-5.5:batch | openai | 1150 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 10 | google/gemini-3.1-pro-preview | google | 1112 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 11 | google/gemini-3.1-pro-preview:batch | google | 1112 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 12 | google/gemini-3-flash-preview | google | 1073 | completion_price=3.0；context_length=1048576；modalities=text,image,file,audio,video,text |
+| 13 | google/gemini-3-flash-preview:batch | google | 1073 | completion_price=1.5；context_length=1048576；modalities=text,image,file,audio,video,text |
+| 14 | x-ai/grok-4.3 | x-ai | 1072 | completion_price=2.5；context_length=1000000；modalities=text,image,file,text |
+| 15 | x-ai/grok-4.3:batch | x-ai | 1072 | completion_price=2.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/agenticslides(html)（15 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 15 个模型，本表按源方 `rank` 升序取前 15 名（不足则全量）。源方 `rank` 存在并列（本表收录的 15 行对应 9 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..15，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5 | anthropic | 1252 | completion_price=50.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-fable-5:batch | anthropic | 1252 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 3 | moonshotai/kimi-k2.6 | moonshotai | 1252 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 4 | anthropic/claude-opus-4.8 | anthropic | 1230 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 5 | anthropic/claude-opus-4.8:batch | anthropic | 1230 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 6 | google/gemini-3.1-pro-preview | google | 1219 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 7 | google/gemini-3.1-pro-preview:batch | google | 1219 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 8 | z-ai/glm-5.1 | z-ai | 1204 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 9 | google/gemini-3.5-flash | google | 1162 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 10 | google/gemini-3.5-flash:batch | google | 1162 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 11 | z-ai/glm-5v-turbo | z-ai | 1137 | completion_price=4.0；context_length=202752；modalities=image,text,video,text |
+| 12 | openai/gpt-5.5 | openai | 1077 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 13 | openai/gpt-5.5:batch | openai | 1077 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 14 | x-ai/grok-4.3 | x-ai | 1066 | completion_price=2.5；context_length=1000000；modalities=text,image,file,text |
+| 15 | x-ai/grok-4.3:batch | x-ai | 1066 | completion_price=2.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/agenticslides(python-pptx)（15 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 15 个模型，本表按源方 `rank` 升序取前 15 名（不足则全量）。源方 `rank` 存在并列（本表收录的 15 行对应 9 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..15，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-4.8 | anthropic | 1310 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-4.8:batch | anthropic | 1310 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 3 | google/gemini-3.5-flash | google | 1242 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 4 | google/gemini-3.5-flash:batch | google | 1242 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 5 | z-ai/glm-5.1 | z-ai | 1240 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 6 | moonshotai/kimi-k2.6 | moonshotai | 1186 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 7 | z-ai/glm-5v-turbo | z-ai | 1183 | completion_price=4.0；context_length=202752；modalities=image,text,video,text |
+| 8 | openai/gpt-5.5 | openai | 1155 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 9 | openai/gpt-5.5:batch | openai | 1155 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 10 | google/gemini-3.1-pro-preview | google | 1107 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 11 | google/gemini-3.1-pro-preview:batch | google | 1107 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 12 | google/gemini-3-flash-preview | google | 1075 | completion_price=3.0；context_length=1048576；modalities=text,image,file,audio,video,text |
+| 13 | google/gemini-3-flash-preview:batch | google | 1075 | completion_price=1.5；context_length=1048576；modalities=text,image,file,audio,video,text |
+| 14 | x-ai/grok-4.3 | x-ai | 1068 | completion_price=2.5；context_length=1000000；modalities=text,image,file,text |
+| 15 | x-ai/grok-4.3:batch | x-ai | 1068 | completion_price=2.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · agents/pptxslides（13 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 13 个模型，本表按源方 `rank` 升序取前 13 名（不足则全量）。源方 `rank` 存在并列（本表收录的 13 行对应 8 个不同源方名次），本表 `rank` 是按源方 `rank` 升序排列后的位次 1..13，源方原始并列名次原样保留在 `extra.source_rank`，未作篡改。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-4.8 | anthropic | 1306 | completion_price=25.0；context_length=1000000；modalities=text,image,file,text |
+| 2 | anthropic/claude-opus-4.8:batch | anthropic | 1306 | completion_price=12.5；context_length=1000000；modalities=text,image,file,text |
+| 3 | google/gemini-3.5-flash | google | 1244 | completion_price=9.0；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 4 | google/gemini-3.5-flash:batch | google | 1244 | completion_price=4.5；context_length=1048576；modalities=text,image,video,file,audio,text |
+| 5 | z-ai/glm-5.1 | z-ai | 1241 | completion_price=4.18；context_length=204800；modalities=text,text |
+| 6 | moonshotai/kimi-k2.6 | moonshotai | 1181 | completion_price=3.41；context_length=262144；modalities=text,image,text |
+| 7 | z-ai/glm-5v-turbo | z-ai | 1164 | completion_price=4.0；context_length=202752；modalities=image,text,video,text |
+| 8 | openai/gpt-5.5 | openai | 1157 | completion_price=30.0；context_length=1050000；modalities=file,image,text,text |
+| 9 | openai/gpt-5.5:batch | openai | 1157 | completion_price=15.0；context_length=1050000；modalities=file,image,text,text |
+| 10 | google/gemini-3.1-pro-preview | google | 1110 | completion_price=12.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 11 | google/gemini-3.1-pro-preview:batch | google | 1110 | completion_price=6.0；context_length=1048576；modalities=audio,file,image,text,video,text |
+| 12 | x-ai/grok-4.3 | x-ai | 1071 | completion_price=2.5；context_length=1000000；modalities=text,image,file,text |
+| 13 | x-ai/grok-4.3:batch | x-ai | 1071 | completion_price=2.0；context_length=1000000；modalities=text,image,file,text |
+
+---
+
+### Design Arena · models/graphicdesign（5 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 5 个模型，本表按源方 `rank` 升序取前 5 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | google/gemini-3.1-flash-image-preview | google | 1261 | completion_price=3.0；context_length=65536；modalities=image,text,image,text |
+| 2 | google/gemini-3-pro-image-preview | google | 1251 | completion_price=12.0；context_length=65536；modalities=image,text,image,text |
+| 3 | openai/gpt-5-image | openai | 1172 | completion_price=10.0；context_length=400000；modalities=image,text,file,image,text |
+| 4 | google/gemini-2.5-flash-image | google | 1167 | completion_price=2.5；context_length=32768；modalities=image,text,image,text |
+| 5 | openai/gpt-5-image-mini | openai | 1165 | completion_price=2.0；context_length=400000；modalities=file,image,text,image,text |
+
+---
+
+### Design Arena · models/image（5 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 5 个模型，本表按源方 `rank` 升序取前 5 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | google/gemini-3.1-flash-image-preview | google | 1259 | completion_price=3.0；context_length=65536；modalities=image,text,image,text |
+| 2 | google/gemini-3-pro-image-preview | google | 1226 | completion_price=12.0；context_length=65536；modalities=image,text,image,text |
+| 3 | openai/gpt-5-image | openai | 1174 | completion_price=10.0；context_length=400000；modalities=image,text,file,image,text |
+| 4 | google/gemini-2.5-flash-image | google | 1168 | completion_price=2.5；context_length=32768；modalities=image,text,image,text |
+| 5 | openai/gpt-5-image-mini | openai | 1166 | completion_price=2.0；context_length=400000；modalities=file,image,text,image,text |
+
+---
+
+### Design Arena · models/logo（5 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录中共覆盖 5 个模型，本表按源方 `rank` 升序取前 5 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | google/gemini-3.1-flash-image-preview | google | 1263 | completion_price=3.0；context_length=65536；modalities=image,text,image,text |
+| 2 | google/gemini-3-pro-image-preview | google | 1241 | completion_price=12.0；context_length=65536；modalities=image,text,image,text |
+| 3 | openai/gpt-5-image-mini | openai | 1209 | completion_price=2.0；context_length=400000；modalities=file,image,text,image,text |
+| 4 | openai/gpt-5-image | openai | 1202 | completion_price=10.0；context_length=400000；modalities=image,text,file,image,text |
+| 5 | google/gemini-2.5-flash-image | google | 1169 | completion_price=2.5；context_length=32768；modalities=image,text,image,text |
+
+---
+
 ## 附录 A：未能取数的来源
 
 | 分组 | 来源 | 链接 | 原因 |
@@ -11149,6 +12761,7 @@
 | official-bench | mercor/ACE | https://huggingface.co/api/datasets/mercor/ACE/leaderboard | 排行榜为空（尚无 .eval_results 条目） |
 | official-bench | multimodalart/decision-index-vision-leaderboard | https://huggingface.co/api/datasets/multimodalart/decision-index-vision-leaderboard/leaderboard | 排行榜为空（尚无 .eval_results 条目） |
 | official-bench | tiiuae/PBench | https://huggingface.co/api/datasets/tiiuae/PBench/leaderboard | 排行榜为空（尚无 .eval_results 条目） |
+| openrouter | Design Arena models/imageediting | https://openrouter.ai/models | 目录中仅 1 个模型（<5 门槛，不成榜） |
 
 ## 附录 B：数据校验告警（原样保留，未修正）
 
@@ -11221,3 +12834,12 @@
 - official-bench.json/official_mteb-arguana: 仅 4 行（<30）
 - official-bench.json/official_multimodalart-decision-index-leaderboard: 仅 1 行（<30）
 - official-bench.json/official_openai-gsm8k: 仅 28 行（<30）
+- openrouter.json/openrouter_price_catalog: 8/469 行 score 为空（该行在来源榜单上无指标名次，请核对是否应保留）
+- openrouter.json/openrouter_design_arena_agents_agentichtmlslides: 仅 15 行（<30）
+- openrouter.json/openrouter_design_arena_agents_agenticslides: 仅 15 行（<30）
+- openrouter.json/openrouter_design_arena_agents_agenticslides_html: 仅 15 行（<30）
+- openrouter.json/openrouter_design_arena_agents_agenticslides_python_pptx: 仅 15 行（<30）
+- openrouter.json/openrouter_design_arena_agents_pptxslides: 仅 13 行（<30）
+- openrouter.json/openrouter_design_arena_models_graphicdesign: 仅 5 行（<30）
+- openrouter.json/openrouter_design_arena_models_image: 仅 5 行（<30）
+- openrouter.json/openrouter_design_arena_models_logo: 仅 5 行（<30）

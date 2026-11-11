@@ -1,10 +1,14 @@
-# 大模型能力排行榜 Top30 · 交付说明（HF + LLM Stats 双数据源）
+# 大模型能力排行榜 Top30 · 交付说明（HF + LLM Stats + OpenRouter 三数据源）
 
-本目录是「从 Hugging Face 与 LLM Stats 获取大模型各能力分类排名（每类 Top 30）」任务的完整交付物，
+本目录是「从 Hugging Face、LLM Stats 与 OpenRouter 获取大模型各能力分类排名（每类 Top 30）」任务的完整交付物，
 并提供**可视化界面**（下拉筛选 + 双源对照 + 一键更新）。
 
-> **2026-11-11 起为双数据源**：原有 6 组数据全部来自 Hugging Face；新增第 7 组来自 **LLM Stats**
-> （经 MCP / Stats API 获取），并在界面与报告中提供**同基准交叉验证**（双源对照页）。
+> **2026-11-11 起为三数据源**：原有 6 组数据全部来自 Hugging Face；第 7 组来自 **LLM Stats**
+> （经 MCP / Stats API 获取）；第 8 组来自 **OpenRouter**（模型目录 + 其聚合的 Artificial Analysis / Design Arena 第三方评测）。
+> 前两源在界面与报告中提供**同基准交叉验证**（双源对照页）；OpenRouter 属另一套第三方口径，首期**不进**对照配对。
+>
+> **可插拔多源架构（ADR-001）**：分组清单的唯一真源是 `source_registry.py`；新增数据源 = 注册表加一条 + 写一个 fetcher，
+> 不用再改 `refresh_data.py` / `build_report.py` / `build_ui_data.py` / `ui/serve_ui.py` 里的任何清单。
 
 ## 1. 主交付物
 
@@ -15,7 +19,7 @@
 | **`任务派工速查表.md`** | 40 个任务场景 → 首选模型 + 分数 + 信号性质 + CI 显著性标注（含 LLM Stats 补的函数调用场景） |
 | **`五大任务Top10.md`** | 5 个具体任务（英文简历 / 中文报告 / 资料整理 / 金融量化 / 长程编排）的 Top10 合成榜（多榜平均名次，≥2 榜门槛） |
 | `csv/all-rankings.csv` | 全部榜单的长表（一行一个模型条目，含来源/日期/口径字段），便于二次分析 |
-| `csv/<group>__<category>.csv` | 按榜单拆分的 285 个 CSV |
+| `csv/<group>__<category>.csv` | 按榜单拆分的 317 个 CSV |
 
 ## 2. 可视化界面（推荐）
 
@@ -64,12 +68,12 @@ docker compose up -d
 
 | 标签页 | 内容 |
 |---|---|
-| 📊 能力排行 Top30 | **三级下拉筛选**：分组（7 组：HF 6 组 + LLM Stats）→ 榜单（285 张，支持关键词过滤）→ 显示条数（Top10/30/全部）；名次条形图 + 完整表 + 指标/日期/来源/口径说明；⚠️ 陈旧榜、CI 重叠、越低越好、自报未审计等标记；导出 CSV、复制直链 |
+| 📊 能力排行 Top30 | **三级下拉筛选**：分组（8 组：HF 6 组 + LLM Stats + OpenRouter）→ 榜单（317 张，支持关键词过滤）→ 显示条数（Top10/30/全部）；名次条形图 + 完整表 + 指标/日期/来源/口径说明；⚠️ 陈旧榜、CI 重叠、越低越好、自报未审计等标记；导出 CSV、复制直链 |
 | 🎯 任务执行 Top10 | **下拉选择 5 大任务** → 合成 Top10（平均名次 + 入选榜数 + 逐榜证据，可点击跳转）；单榜突出未达门槛名单；补充证据榜前三 |
 | 🧭 派工速查 | 40 个任务场景 → 首选/第2/第3 + 数据日期 + 信号性质 + 备注；按信号性质筛选、关键词搜索、导出 CSV |
-| 🔀 **双源对照** | **HF × LLM Stats 同基准交叉验证**：覆盖度（HF 861 / LS 327 / 共同 150 个模型）+ 15 组配对总览（Spearman ρ）+ 逐模型名次对照（Δ名次）；导出 CSV |
-| 🔍 模型查询 | 输入模型名（1272 个模型，支持模糊匹配）→ 上榜次数、前 3/前 10 次数、平均名次、逐榜表现；**支持双模型对比**（名次差 + 逐榜并排） |
-| ℹ️ 数据总览 | 数据规模统计、7 个分组分布、各能力维度冠军速览、数据源清单、未取数来源、口径与可比性、更新记录 |
+| 🔀 **双源对照** | **HF × LLM Stats 同基准交叉验证**：覆盖度（HF 861 / LS 327 / 共同 150 个模型，另有 OpenRouter 469）+ 15 组配对总览（Spearman ρ）+ 逐模型名次对照（Δ名次）；导出 CSV。OpenRouter 首期不配对 |
+| 🔍 模型查询 | 输入模型名（1738 个模型，支持模糊匹配）→ 上榜次数、前 3/前 10 次数、平均名次、逐榜表现；**支持双模型对比**（名次差 + 逐榜并排） |
+| ℹ️ 数据总览 | 数据规模统计、8 个分组分布、各能力维度冠军速览、数据源清单、未取数来源、口径与可比性、更新记录 |
 
 其他细节：深链（`#tab=cap&id=arena_text_overall` / `#tab=cross`）、快捷键（`1`–`6` 切页 / `/` 聚焦筛选 / `U` 打开更新）、
 筛选状态本地记忆、点击任意模型名进入该模型画像。界面截图见 `ui/preview/`。
@@ -78,16 +82,17 @@ docker compose up -d
 
 界面右上角「🔄 一键更新数据」：
 
-1. 弹窗选择要重拉的分组（默认 = LMArena + HF 官方基准 + **LLM Stats**，约 2–5 分钟）；
+1. 弹窗选择要重拉的分组（默认 = LMArena + HF 官方基准 + **LLM Stats** + **OpenRouter**，约 2–5 分钟）；
 2. 显示逐步进度与实时日志（拉取 → 重建报告 → 重建派工表 → 重建五大任务榜 → 重建界面数据）；
 3. 完成后自动刷新页面。
 
 命令行等价方式：
 
 ```powershell
-uv run refresh_data.py                    # 快速更新（LMArena + 官方基准 + LLM Stats）
+uv run refresh_data.py                    # 快速更新（LMArena + 官方基准 + LLM Stats + OpenRouter）
 uv run refresh_data.py --all              # 全部可自动重拉的分组（含代码/MTEB，较慢）
 uv run refresh_data.py --groups llmstats  # 只更新 LLM Stats
+uv run refresh_data.py --groups openrouter # 只更新 OpenRouter（目录 + AA 指数 + Design Arena）
 uv run refresh_data.py --no-fetch         # 只重建派生文件（不联网）
 ```
 
@@ -114,18 +119,20 @@ llm-rankings/
 │   ├── fetch_lmarena.py       #   LMArena 全部 22 个 config → arena-text / arena-media
 │   ├── collect_code_bench.py  #   代码与软件工程榜
 │   ├── build_misc.py          #   嵌入/检索与其他专项（MTEB / TabArena / VBench 等）
-│   └── fetch_llmstats.py      #   ★LLM Stats：16 综合榜 + 20 基准榜（REST / MCP 双传输）
-├── 模型能力排行榜-Top30.md     # 主报告（285 张表 / 7537 条）
+│   ├── fetch_llmstats.py      #   ★LLM Stats：30 综合榜 + 40 基准榜（REST / MCP 双传输）
+│   └── fetch_openrouter.py    #   ★OpenRouter：价格目录 + AA 3 指数 + Design Arena 各榜（公开目录，免 key）
+├── 模型能力排行榜-Top30.md     # 主报告（317 张表 / 8784 条）
 ├── 任务派工速查表.md           # 派工速查（40 场景）
 ├── 五大任务Top10.md           # 五大任务合成榜
 ├── build_report.py            # 报告 + CSV 生成（含双源对照章节）
 ├── build_routing.py           # 派工速查表生成
 ├── build_task_matrix.py       # 五大任务 Top10 生成
-├── fetch_official_bench.py    # 重拉 HF 58 官方基准榜
-├── verify_sample.py           # 独立抽样校验
+├── fetch_official_bench.py    # 重拉 HF 官方基准榜（按 eval_results 自动发现）
+├── verify_sample.py           # 独立抽样校验（区分转录错误 vs 上游漂移）
+├── source_registry.py         # ★数据源单一注册表（分组清单唯一真源，ADR-001）
 ├── inventory.py / family_analysis.py / find_deepseek.py
-├── raw/                       # 溯源层：7 组原始提取数据（13 个文件，勿手改）
-├── csv/                       # 286 个 CSV（主报告的机器可读版）
+├── raw/                       # 溯源层：8 组原始提取数据（14 个文件，勿手改）
+├── csv/                       # 318 个 CSV（主报告的机器可读版）
 └── archive/                   # 中间产物归档（可整体删除）
     ├── teammate-scripts/      #   各组原始提取/校验脚本
     ├── _work/                 #   API 原始 payload、parquet 缓存、组内汇编脚本
@@ -147,7 +154,8 @@ llm-rankings/
 | 四、语音识别与合成 | 3 | 90 | ASR 英文主榜、ASR 多语言榜、TTS 英文主榜 |
 | 五、嵌入检索与其他专项 | 5 | 150 | MTEB 英文均值、MTEB Retrieval、TabArena（表格）、OpenNLI、VBench（文生视频） |
 | **六、LLM Stats 第二数据源** | **70** | **2003** | **30 张跨榜 TrueSkill 综合榜**（代码/数学/推理/通用/对话/长上下文/指令遵循/写作/Agent/工具调用/视觉/多模态/语音/金融/法律/医疗 + 科学/知识/安全/检索/空间推理/视频/生物/物理/结构化输出/创造力/经济学/图像转文字/视觉定位/前端开发）+ **40 张单基准实测榜**（SWE-Bench 全家族/Terminal-Bench 2.0-2.1/DeepSWE/LiveCodeBench/HumanEval/Aider-Polyglot/SciCode/GPQA/SuperGPQA/MMLU/MMLU-Pro/MMLU-Redux/AIME 2024-2026/HLE/SimpleQA/IFEval/LiveBench/MMMU/MMMU-Pro/CharXiv-R/DocVQA 族/**BFCL v4 函数调用**/MCP Atlas/Toolathlon/tau2-retail/telecom/tau3-banking/OSWorld/Arena-Hard v2/ARC-AGI v2/AA-LCR/BrowseComp/**Finance Agent v2**） |
-| **合计** | **285** | **7537** | 速览覆盖 27+ 个维度 + 官方基准 52 榜 + LLM Stats 70 榜；双源可对照模型 150 个 |
+| **七、OpenRouter 第三数据源** | **32** | **1247** | **1 张价格目录**（469 个模型全量，按输入价升序；8 个路由模型 `pricing=-1` 哨兵无固定单价，score 置空不编名次）+ **3 张 Artificial Analysis 指数榜**（智能/编码/Agent，Top 30）+ **28 张 Design Arena 榜**（website/codecategories/gamedev/uicomponent/dataviz/3d/svg/asciiart + agents 系列，组合门槛 ≥5 模型）。价格表**越低越好**，其余越高越好 |
+| **合计** | **317** | **8784** | 速览覆盖 28 个维度 + 官方基准 52 榜 + LLM Stats 70 榜 + OpenRouter 32 榜；双源可对照模型 150 个 |
 
 ## 5. 可复现（命令行）
 
@@ -156,7 +164,7 @@ uv run refresh_data.py                     # 一键更新：重拉数据 + 重�
 uv run build_ui_data.py                    # raw/*.json → ui/data.js（界面数据）
 uv run build_report.py                     # 从 raw/*.json 重新生成报告 + CSV
 uv run build_report.py --check             # 只校验（schema/行数/空值/rank 连续性）
-uv run fetch_official_bench.py             # 重新拉取 HF 58 官方基准榜（写入 raw/official-bench.json）
+uv run fetch_official_bench.py             # 重新拉取 HF 官方基准榜（写入 raw/official-bench.json）
 uv run fetchers/fetch_lmarena.py           # 重新拉取 LMArena 22 个 config（arena-text/media）
 uv run fetchers/collect_code_bench.py      # 重新拉取代码榜
 uv run fetchers/build_misc.py              # 重新拉取嵌入/检索/其他专项（MTEB 全量，较慢）
@@ -165,9 +173,13 @@ uv run fetchers/fetch_llmstats.py --resume # 断点续跑：复用当日已抓�
 uv run fetchers/fetch_llmstats.py --transport mcp   # 分类榜改走 MCP 端点（基准榜回退 REST）
 uv run fetchers/fetch_llmstats.py --verify-mcp      # MCP 与 REST 前 5 名逐行比对
 uv run fetchers/fetch_llmstats.py --dry-run         # 只看取数计划，不联网
+uv run fetchers/fetch_openrouter.py         # ★重新拉取 OpenRouter（32 张表，秒级，免 key 可跑）
+uv run fetchers/fetch_openrouter.py --dry-run  # 只看端点计划，不联网
 uv run build_routing.py                    # 重新生成《任务派工速查表》
 uv run inventory.py                        # 打印各表清单与榜首
-uv run verify_sample.py                    # 独立抽样校验（换一条取数路径回比源站）
+uv run verify_sample.py                    # 独立抽样校验（换一条取数路径回比源站；区分漂移与转录错误）
+uv run verify_sample.py --selftest         # 校验判别逻辑本身（离线，6 个合成用例）
+uv run source_registry.py                  # 数据源注册表自检（组清单 vs raw 落盘）
 uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分析
 ```
 
@@ -191,16 +203,17 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 | 分组 | 可一键更新 | 脚本 | 说明 |
 |---|---|---|---|
 | LMArena（文本/多模态） | ✅ | `fetchers/fetch_lmarena.py` | 22 个 config 的 parquet，约 1–3 分钟 |
-| HF 官方基准 | ✅ | `fetch_official_bench.py` | 58 个官方榜，约 1–2 分钟 |
+| HF 官方基准 | ✅ | `fetch_official_bench.py` | HF 全部官方榜，约 1–2 分钟 |
 | 代码与软件工程 | ✅ | `fetchers/collect_code_bench.py` | SWE-Arena / BigCodeBench / 红帽榜等 |
 | 嵌入检索与其他专项 | ✅ | `fetchers/build_misc.py` | MTEB 全量较慢（数分钟） |
 | **LLM Stats** | ✅ | `fetchers/fetch_llmstats.py` | 70 张表（30 综合 + 40 基准），约 2 分钟；需 `LLMSTAT_API_KEY`；额度紧张可 `--resume` 分批 |
+| **OpenRouter** | ✅ | `fetchers/fetch_openrouter.py` | 32 张表（1 价格目录 + 3 AA 指数 + 28 Design Arena）；目录公开免 key，`OPENROUTER_API_KEY` 仅用于健康检查 |
 | 语音识别与合成 | ❌ 快照保留 | — | 官方 Space 仅提供 Gradio 端点、无静态数据文件，暂未做自动重拉；界面与报告中保留 2026-11-07 快照并标注日期 |
 
 ## 6. 质量保证（已执行）
 
-1. **Schema 校验**：251 张表全部具备 `category_id/category_name/source_name/source_url/metric/as_of/rows`，row 具备 `rank/model`。
-2. **独立抽样回比**：用**另一条取数路径**（datasets-server `/rows`，而提取时用 parquet）重新拉取 9 张表（覆盖文本、Agent、视觉、视觉风格控制、网页开发、文生图、视频编辑），**逐行比对 rank/模型/分数 → 9/9 完全一致**。
+1. **Schema 校验**：317 张表全部具备 `category_id/category_name/source_name/source_url/metric/as_of/rows`，row 具备 `rank/model`。
+2. **独立抽样回比（2026-11-11 改造，审计 M3）**：用**另一条取数路径**（datasets-server `/rows`，而提取时用 parquet）重新拉取 9 张表（覆盖文本、Agent、视觉、视觉风格控制、网页开发、文生图、视频编辑）。旧版要求「逐字节完全一致」，对**实时榜**永远 9/9 FAIL（分差 0.05–2 Elo 属正常刷新，无法与转录错误区分）。现改为**分流判定**：模型名不在源侧板上 / 分数差超容差（前提：快照 ≤ `--fresh-hours`）→ **FAIL（STRUCT）**；位次变化、模型进出前 N、分数小幅变动 → **DRIFT（不判失败，仅报告）**。判别逻辑有 6 个离线合成用例自证（`--selftest`）。
 3. **空值/名次一致性**：发现并修正了一处「空比较假通过」（校验脚本自身缺陷）；发现 `asr_multilingual` 23 行无官方名次，已在报告中与有名次的行**物理分离**并标注。
 4. **数值合理性**：拦截了 MTEB 聚合中「速度任务吞吐量污染均值」的真实数据 bug（曾使 Top1 达到 9278.96，修正后为 bge-m3 77.75）。
 5. **机器可判定的风险标记**：数据日期距今 >180 天的榜单自动打 **⚠️ 陈旧** 标记（当前 10 张）；无分数行自动分离并告警。
@@ -219,6 +232,7 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 - **能力维度缺口**：HF 侧「函数调用/工具使用」无含分数的官方榜（BFCL 分数在站外）——**已由 LLM Stats 的 BFCL v4 / tau2 / tau3 补齐**。
 - **语音组暂不支持自动更新**：见 §5 表格说明。
 - **跨源匹配是启发式的**：模型名归一化后匹配，同名不同版本可能误配；双源对照页给出原始名次与分数可人工核对。
+- **OpenRouter 的口径边界**（第三数据源）：① 它的 Artificial Analysis / Design Arena 是**第三方评测经 OpenRouter 目录聚合**，不是 OpenRouter 自评测，与 HF / LLM Stats 不可横向比较；② OpenRouter **没有官方排名 API**（`/api/v1/rankings` 实测 404），价格表的 `rank` 是**本项目按输入价升序**编的位次（notes/metric 已明示），Design Arena 的 `rank` 才来自源方字段；③ 源方 Design Arena `rank` **有并列**（同一名次多个模型），本表 `rank` 为 1..N 位次、源方原始名次保留在 `extra.source_rank`；④ 目录把 `:batch` / `:free` 端点作为独立 id，同一模型可能出现多条（同分），按 ADR 如实收录、不发明合并规则；⑤ 首期不进「双源对照」配对。
 
 ## 8. 数据来源
 
@@ -231,18 +245,23 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
   - 取数口径：`/rankings`（TrueSkill 综合榜）+ `/scores`（单基准实测榜），每表标注 `as_of` 与传输方式
   - 凭据：`LLMSTAT_API_KEY`（`sk_ze_` 前缀），真源在 AI-settings 的 `secrets/secrets.env`；本项目不保存明文
 
+- **OpenRouter**（第七组）：
+  - 官网 / 目录 API：https://openrouter.ai/api/v1/models （公开，免 key）
+  - 第三方评测来源：Artificial Analysis（三指数）与 Design Arena（Elo / win_rate / rank），经 OpenRouter 目录 `benchmarks` 字段聚合转发
+  - 凭据：`OPENROUTER_API_KEY` 仅用于 `GET /api/v1/auth/key` 刷新前健康检查；真源在 AI-settings 的 `secrets/secrets.env`，本项目不保存明文，任何输出只出现「来源 + 长度」
+
 > HF 部分全部为 Hugging Face 站内公开数据，未使用任何私有令牌；`raw/` 与 `csv/` 保留完整溯源链。
 > LLM Stats 部分经 API key 访问（Community 免费档），额度与调用方式见 §5。
 
 ## 9. 版本控制与回滚（2026-11-11 起）
 
-本项目已初始化 Git（`main` 分支），基线提交打了标签 **`v2.0.0`**（双数据源版）。
+本项目已初始化 Git（`main` 分支）。标签：**`v2.0.0`**（双数据源版）、**`v2.1.0`**（多源重构前的冻结基线，含审计与 ADR 文档）。
 
 ```powershell
 git log --oneline --decorate        # 查看历史
 git diff                            # 查看未提交改动
 git checkout -- <file>              # 回滚单个文件
-git reset --hard v2.0.0             # 整体回到双数据源基线
+git reset --hard v2.1.0             # 回到多源重构前的冻结基线（`v2.0.0` 为更早的双数据源版）
 git clean -fd                       # 清理未跟踪的新文件（谨慎）
 ```
 
@@ -250,7 +269,7 @@ git clean -fd                       # 清理未跟踪的新文件（谨慎）
 
 | 入库 | 不入库（可再生成 / 可删除） |
 |---|---|
-| 全部源码、Docker/Compose、README、`.gitignore`/`.gitattributes` | `csv/`（286 个 CSV，可由 `raw/` 重建） |
+| 全部源码、Docker/Compose、README、`.gitignore`/`.gitattributes` | `csv/`（318 个 CSV，可由 `raw/` 重建） |
 | `raw/` 全部原始数据与快照（溯源层，数据变更即产生 diff） | `ui/data.js`、`ui/data.json`（`build_ui_data.py` 生成） |
 | 三份 Markdown 交付物（报告 / 派工表 / 五大任务榜） | `archive/`（归档区，可整体删除） |
 | `ui/index.html`、`ui/serve_ui.py`、`ui/preview/*.png` | `__pycache__/`、日志、`.env` 等 |

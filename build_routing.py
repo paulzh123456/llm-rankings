@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -125,14 +126,28 @@ def esc(s, limit: int = 60) -> str:
     return s if len(s) <= limit else s[:limit] + "…"
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="重建任务派工速查表")
+    ap.add_argument("--stamp", default=None,
+                    help="生成时间戳（ISO）；默认取 raw/ 最新 generated_at（M4：不拉数据则不推进）")
+    a = ap.parse_args(argv)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from source_registry import latest_raw_stamp, parse_stamp
+    stamp = parse_stamp(a.stamp) if a.stamp else latest_raw_stamp()
+    if a.stamp and stamp is None:
+        print(f"错误：--stamp 无法解析（{a.stamp}）", file=sys.stderr)
+        return 2
+    stamp = stamp or datetime.now().astimezone()
+
     tables = fam_lookup()
     lines = [
         "# 任务派工速查表：什么任务该派给哪个模型",
         "",
-        f"> 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}（UTC+8）。"
-        "数字直取各榜原始数据（与主报告同源）：前 6 组来自 Hugging Face，"
-        "带 `LLM Stats` 字样的行来自 LLM Stats 第二数据源。"
+        f"> 生成时间：{stamp.strftime('%Y-%m-%d %H:%M')}（UTC+8）。"
+        "数字直取各榜原始数据（与主报告同源）：第〇～五章来自 Hugging Face，"
+        "带 `LLM Stats` 字样的行来自 LLM Stats 第二数据源，"
+        "带 `OpenRouter` 字样的行来自 OpenRouter 第三数据源（第三方口径）。"
         "**每个『首选』只在该榜口径内成立**；信号性质一列告诉你这个口径有多硬。",
         "",
         "## 使用规则（先读这个）",

@@ -37,16 +37,22 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent          # llm-rankings/ui
 ROOT = HERE.parent                              # llm-rankings
-APP_VERSION = "2.0.0"
-ALLOWED_GROUPS = {"lmarena", "official", "code", "misc", "audio", "llmstats"}
+APP_VERSION = "2.1.0"
+
+# 分组白名单与取数步骤名来自注册表（唯一真源，ADR-001 §3.1）；本文件不再手写分组清单
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from source_registry import (  # noqa: E402
+    default_groups as registry_default_groups,
+    fetch_step_names,
+    ui_allowed_groups,
+)
+
+ALLOWED_GROUPS = ui_allowed_groups()
+DEFAULT_UPDATE_GROUPS = registry_default_groups()
 
 STEP_NAMES = {
-    "fetch:lmarena": "拉取 LMArena 榜单（22 个 config）",
-    "fetch:official": "拉取 HF 官方基准（58 个官方榜）",
-    "fetch:code": "拉取代码与软件工程榜",
-    "fetch:misc": "拉取嵌入/检索与其他专项",
-    "fetch:audio": "拉取语音榜（暂无自动脚本）",
-    "fetch:llmstats": "拉取 LLM Stats（16 综合榜 + 20 基准榜）",
+    **fetch_step_names(),
     "rebuild:report": "重建主报告与 CSV",
     "rebuild:routing": "重建派工速查表",
     "rebuild:task-matrix": "重建五大任务 Top10",
@@ -243,12 +249,12 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:  # noqa: BLE001
             self._json({"error": "请求体不是合法 JSON"}, 400)
             return
-        groups = payload.get("groups") or ["lmarena", "official", "llmstats"]
+        groups = payload.get("groups") or list(DEFAULT_UPDATE_GROUPS)
         if isinstance(groups, str):
             groups = [g.strip() for g in groups.split(",") if g.strip()]
         groups = [g for g in groups if g in ALLOWED_GROUPS]
         if not groups:
-            self._json({"error": "没有合法的数据分组（可选：lmarena / official / llmstats / code / misc）"}, 400)
+            self._json({"error": "没有合法的数据分组（可选：" + " / ".join(sorted(ALLOWED_GROUPS)) + "）"}, 400)
             return
         with _lock:
             if _job["running"]:

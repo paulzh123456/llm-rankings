@@ -12,6 +12,11 @@
 用法：
   uv run llm-rankings/build_report.py            # 生成报告 + CSV
   uv run llm-rankings/build_report.py --check    # 只校验，不写文件
+  uv run llm-rankings/build_report.py --stamp 2026-11-11T18:00:00+08:00   # 指定汇总时间戳
+
+分组清单来自 `source_registry.py`（唯一真源，ADR-001 §3.1），本文件不再手写分组。
+时间戳（审计 M4）：不给 `--stamp` 时用 `raw/` 里最新的 `generated_at`，因此不拉数据时
+重复重建是逐字节幂等的；只有真正拉取过（refresh_data 传 --stamp）才推进到「现在」。
 """
 
 from __future__ import annotations
@@ -28,18 +33,17 @@ RAW = HERE / "raw"
 CSV_DIR = HERE / "csv"
 REPORT = HERE / "模型能力排行榜-Top30.md"
 
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+from source_registry import (  # noqa: E402
+    latest_raw_stamp, parse_stamp, report_group_order, report_title as registry_title,
+    source_notes, vendors,
+)
+
 TZ = timezone(timedelta(hours=8))
 
-# 组的展示顺序与中文标题
-GROUP_ORDER = [
-    ("official-bench", "〇、HF 官方基准实测榜（58 官方基准 · eval_results 实测 · 含数学/知识/Agent/文档）"),
-    ("arena-text", "一、文本对话与知识推理（LMArena 人类偏好）"),
-    ("arena-media", "二、多模态理解与图像/视频生成（LMArena + 视觉榜）"),
-    ("code-bench", "三、代码与软件工程能力"),
-    ("audio-bench", "四、语音识别与语音合成"),
-    ("misc-bench", "五、嵌入检索、工具调用与其他专项能力"),
-    ("llm-stats", "六、LLM Stats 第二数据源（16 张跨榜综合榜 + 20 张单基准实测榜）"),
-]
+# 组的展示顺序与中文标题（来自注册表，禁止在此手写分组）
+GROUP_ORDER = report_group_order()
 
 # 跨源对照配对（与 build_ui_data.py 的 CROSS_PAIRS 保持一致）
 CROSS_PAIRS = [
@@ -304,6 +308,8 @@ HEADLINES: list[tuple[str, str]] = [
     ("llmstats_bench_browsecomp", "LLM Stats · BrowseComp（联网检索客观分）"),
     ("llmstats_bench_ifeval", "LLM Stats · IFEval（指令遵循客观分）"),
     ("llmstats_bench_osworld_verified", "LLM Stats · OSWorld（GUI Agent）"),
+    # OpenRouter 第三数据源（第三方口径聚合；价格表是「越低越好」，不适合放速览前三）
+    ("openrouter_aa_intelligence", "OpenRouter 聚合 · Artificial Analysis 智能指数"),
 ]
 
 
@@ -411,9 +417,13 @@ def build_crosssource(tables: list[dict]) -> str:
     out = ["## 双源对照：Hugging Face × LLM Stats", "",
            "> 两个独立数据源在同一基准上的名次一致性。**ρ 越接近 1 越一致**；"
            "ρ 低通常来自口径不同（人类偏好 vs 跨榜综合）或版本差异，不代表谁错。",
-           "> 模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。", "",
-           "| 对照基准 | HF 模型数 | LLM Stats 模型数 | 共同模型 | Spearman ρ | 数据日期（HF / LS） |",
-           "|---|---:|---:|---:|---:|---|"]
+           "> 模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。", ""]
+    if any(k.startswith("openrouter_") for k in by_id):
+        out += ["> **第三数据源（OpenRouter）首期不纳入本对照**（ADR-001 §4）：它带来的"
+                "Artificial Analysis / Design Arena 属另一套第三方口径，与 HF 侧没有"
+                "「同一基准」可配对；其榜单见「七、」章节，价格目录亦不参与名次对照。", ""]
+    out += ["| 对照基准 | HF 模型数 | LLM Stats 模型数 | 共同模型 | Spearman ρ | 数据日期（HF / LS） |",
+            "|---|---:|---:|---:|---:|---|"]
     out.extend(rows_md)
     out.append("")
     out.extend(detail_md)
@@ -421,16 +431,16 @@ def build_crosssource(tables: list[dict]) -> str:
 
 
 def _group_title(gid: str, default: str, tables: list[dict]) -> str:
-    """分组标题；llm-stats 的章节名随表数动态生成，避免手改数字。"""
-    if gid == "llm-stats":
-        n_rank = sum(1 for t in tables if str(t.get("category_id")).startswith("llmstats_rank_"))
-        n_bench = sum(1 for t in tables if str(t.get("category_id")).startswith("llmstats_bench_"))
-        return f"六、LLM Stats 第二数据源（{n_rank} 张跨榜综合榜 + {n_bench} 张单基准实测榜）"
-    return default
+    """分组章节标题 —— 交给注册表按 raw/ 实况生成（M2 根治法：不再手写「N 张表」）。"""
+    return registry_title(gid, tables)
 
 
-def build_report(tables: list[dict], failed: list[dict], warnings: list[str]) -> str:
-    now = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
+CN_COUNT = {1: "单", 2: "双", 3: "三", 4: "四", 5: "五"}
+
+
+def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
+                 stamp: datetime | None = None) -> str:
+    now = (stamp or latest_raw_stamp() or datetime.now(TZ)).astimezone(TZ)
     by_group: dict[str, list[dict]] = {}
     for t in tables:
         by_group.setdefault(t["_group"], []).append(t)
@@ -438,17 +448,25 @@ def build_report(tables: list[dict], failed: list[dict], warnings: list[str]) ->
     total_tables = len(tables)
     total_rows = sum(len(t["_rows"]) for t in tables)
 
+    # 数据源名称与数量按 raw/ 实况生成：加源后标题自动从「双数据源」变「三数据源」
+    vs = vendors(by_group.keys())
+    src_suffix = f"{CN_COUNT.get(len(vs), str(len(vs)))}数据源"
+
     out: list[str] = []
-    out.append("# 大模型能力分类排行榜（Top 30）· HF + LLM Stats 双数据源")
+    out.append(f"# 大模型能力分类排行榜（Top 30）· {' + '.join(vs)} {src_suffix}")
     out.append("")
-    out.append(f"> 汇总生成时间：**{now}（UTC+8）**　|　共 **{total_tables}** 张榜单、**{total_rows}** 条模型条目")
+    out.append(f"> 汇总生成时间：**{now.strftime('%Y-%m-%d %H:%M')}（UTC+8）**　|　"
+               f"共 **{total_tables}** 张榜单、**{total_rows}** 条模型条目")
     out.append("")
     out.append("## 说明（必读）")
     out.append("")
+    notes = source_notes(by_group.keys())
+    circled = "①②③④⑤⑥⑦⑧⑨"
+    src_desc = "".join(f"{circled[i] if i < len(circled) else '(' + str(i + 1) + ')'} {v}：{note}；"
+                       for i, (v, note) in enumerate(notes)).rstrip("；")
     out.append(
-        "1. **数据来自两个独立数据源**：① Hugging Face 站内的官方/权威榜单（Space 或配套 dataset，第〇～五章）；"
-        "② LLM Stats（https://llm-stats.com，第六章，经 MCP/Stats API 获取）。"
-        "两源口径独立，可互相交叉验证（见「双源对照」章节）。"
+        f"1. **数据来自 {len(notes)} 个独立数据源**：{src_desc}。"
+        "各源口径独立，可互相交叉验证（见「双源对照」章节）。"
     )
     out.append(
         "2. **排名一律采用榜单自身的 rank/行序**，未按分数自行重排；不同榜单之间**不可横向比较**"
@@ -563,7 +581,14 @@ def write_csvs(tables: list[dict]) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="只校验，不写文件")
+    ap.add_argument("--stamp", default=None,
+                    help="汇总时间戳（ISO）；默认取 raw/ 里最新的 generated_at（M4：不拉数据则不推进）")
     a = ap.parse_args(argv)
+
+    stamp = parse_stamp(a.stamp) if a.stamp else latest_raw_stamp()
+    if a.stamp and stamp is None:
+        print(f"错误：--stamp 无法解析（{a.stamp}）", file=sys.stderr)
+        return 2
 
     tables, warnings, failed = load_tables()
     print(f"读到 {len(tables)} 张表 / {sum(len(t['_rows']) for t in tables)} 条记录；"
@@ -572,7 +597,7 @@ def main(argv: list[str] | None = None) -> int:
         print("  ! " + w)
     if a.check:
         return 0
-    REPORT.write_text(build_report(tables, failed, warnings), encoding="utf-8")
+    REPORT.write_text(build_report(tables, failed, warnings, stamp), encoding="utf-8")
     n = write_csvs(tables)
     print(f"已写 {REPORT}")
     print(f"已写 {n} 个 CSV（位于 {CSV_DIR}）")
