@@ -439,6 +439,7 @@ var S = {
   routeSignal: "all",
   modelA: "",
   modelB: "",
+  readonly: false,
   serverOk: null,
   updMode: null,
   updTimer: null,
@@ -799,13 +800,25 @@ function setSrv(ok, detail) {
   dot.className = "srv " + (ok ? "on" : "off");
   dot.title = ok ? "本地更新服务在线" + (detail ? "：" + detail : "") : "本地更新服务未启动（静态模式，更新按钮将提示启动方法）";
 }
+/* 云端公开只读：隐藏一键更新入口，本地默认模式保持原行为 */
+function applyReadonly(ro) {
+  S.readonly = !!ro;
+  var btn = $("btnUpdate");
+  if (btn) btn.style.display = ro ? "none" : "";
+  var dot = $("srvDot");
+  if (dot && ro) dot.title = "公开只读模式：数据更新已关闭";
+}
 function checkServer() {
   if (location.protocol === "file:") { setSrv(false, "file:// 静态打开"); return; }
   var ctl = window.AbortController ? new AbortController() : null;
   var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 2500);
-  fetch("/api/ping", { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+  fetch("api/ping", { cache: "no-store", signal: ctl ? ctl.signal : undefined })
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .then(function (j) { clearTimeout(timer); setSrv(true, j && j.version ? "v" + j.version : ""); })
+    .then(function (j) {
+      clearTimeout(timer);
+      setSrv(true, j && j.version ? "v" + j.version : "");
+      applyReadonly(j && j.readonly);
+    })
     .catch(function () { clearTimeout(timer); setSrv(false); });
 }
 
@@ -1944,6 +1957,7 @@ function renderAbout() {
  * 一键更新
  * ============================================================ */
 function openUpdate() {
+  if (S.readonly) { toast("公开只读模式：数据更新已关闭"); return; }
   $("updateMask").hidden = false;
   if (S.updMode === null) detectServer();
   else renderUpdateBody();
@@ -1956,12 +1970,28 @@ function detectServer() {
   $("updateBody").innerHTML = '<div class="upd-status warn">⏳ 正在检测本地更新服务…</div>';
   $("btnStartUpdate").disabled = true;
   if (location.protocol === "file:") { S.updMode = "static"; renderUpdateBody(); return; }
-  fetch("/api/ping", { cache: "no-store" })
+  fetch("api/ping", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .then(function (j) { S.updMode = "server"; setSrv(true); renderUpdateBody(j); })
+    .then(function (j) {
+      if (j && j.readonly) {
+        applyReadonly(true);
+        closeUpdate();
+        toast("公开只读模式：数据更新已关闭");
+        return;
+      }
+      S.updMode = "server";
+      setSrv(true);
+      renderUpdateBody(j);
+    })
     .catch(function () { S.updMode = "static"; setSrv(false); renderUpdateBody(); });
 }
 function renderUpdateBody(ping) {
+  if (S.readonly) {
+    $("btnStartUpdate").disabled = true;
+    $("updateHint").textContent = "公开只读模式：数据更新已关闭。";
+    $("updateBody").innerHTML = '<div class="upd-status warn">🔒 当前为公开只读模式，数据更新能力已关闭。</div>';
+    return;
+  }
   if (S.updMode === "server") {
     $("btnStartUpdate").disabled = false;
     $("updateHint").textContent = "更新会重新拉取所选榜单数据，然后重建报告 / 派工表 / 界面数据。";
@@ -2017,7 +2047,7 @@ function startUpdate() {
   if (!groups.length) { toast("请至少选择一个数据分组"); return; }
   $("btnStartUpdate").disabled = true;
   $("updProgress").innerHTML = '<div class="upd-status warn">⏳ 正在启动更新…</div>';
-  fetch("/api/update", {
+  fetch("api/update", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ groups: groups })
@@ -2038,7 +2068,7 @@ function startUpdate() {
 function pollStatus() {
   if (S.updTimer) clearInterval(S.updTimer);
   var tick = function () {
-    fetch("/api/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (st) {
+    fetch("api/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (st) {
       renderProgress(st);
       if (!st.running) {
         clearInterval(S.updTimer); S.updTimer = null;
@@ -2090,7 +2120,8 @@ function boot() {
     $("btnCancelUpdate").addEventListener("click", closeUpdate);
     $("btnStartUpdate").addEventListener("click", startUpdate);
     $("btnHelp").addEventListener("click", function () {
-      toast("快捷键：1-6 切换标签 · / 聚焦筛选 · U 打开更新");
+      toast(S.readonly ? "快捷键：1-6 切换标签 · / 聚焦筛选"
+        : "快捷键：1-6 切换标签 · / 聚焦筛选 · U 打开更新");
     });
     $("updateMask").addEventListener("click", function (e) {
       if (e.target === this) closeUpdate();
