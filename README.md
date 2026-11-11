@@ -233,3 +233,26 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 
 > HF 部分全部为 Hugging Face 站内公开数据，未使用任何私有令牌；`raw/` 与 `csv/` 保留完整溯源链。
 > LLM Stats 部分经 API key 访问（Community 免费档），额度与调用方式见 §5。
+
+## 9. 版本控制与回滚（2026-11-11 起）
+
+本项目已初始化 Git（`main` 分支），基线提交打了标签 **`v2.0.0`**（双数据源版）。
+
+```powershell
+git log --oneline --decorate        # 查看历史
+git diff                            # 查看未提交改动
+git checkout -- <file>              # 回滚单个文件
+git reset --hard v2.0.0             # 整体回到双数据源基线
+git clean -fd                       # 清理未跟踪的新文件（谨慎）
+```
+
+**入库范围**（`.gitignore` 已配置）：
+
+| 入库 | 不入库（可再生成 / 可删除） |
+|---|---|
+| 全部源码、Docker/Compose、README、`.gitignore`/`.gitattributes` | `csv/`（286 个 CSV，可由 `raw/` 重建） |
+| `raw/` 全部原始数据与快照（溯源层，数据变更即产生 diff） | `ui/data.js`、`ui/data.json`（`build_ui_data.py` 生成） |
+| 三份 Markdown 交付物（报告 / 派工表 / 五大任务榜） | `archive/`（归档区，可整体删除） |
+| `ui/index.html`、`ui/serve_ui.py`、`ui/preview/*.png` | `__pycache__/`、日志、`.env` 等 |
+
+> 建议每次改完数据管线后 `git add -A && git commit -m "..."`；重新拉数据前先提交，便于对比与回滚。
