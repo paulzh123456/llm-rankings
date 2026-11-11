@@ -207,6 +207,20 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
 .step .dt{color:var(--muted)}
 .log{background:#0f172a;color:#cbd5e1;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.5;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin-top:10px}
 
+/* ---------- 时间窗口选择器 ---------- */
+.win-picker{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;min-width:0}
+.win-label{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.win-chips{display:flex;gap:4px;flex-wrap:wrap}
+.win-chip{border:1px solid var(--line);background:#fff;color:#475569;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5}
+.win-chip:hover{border-color:#c7cbe0;background:#fafaff}
+.win-chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.win-custom{width:70px;border:1px solid var(--line);border-radius:8px;padding:3px 7px;font-size:12px;background:#fff;color:var(--ink)}
+.win-custom:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+.win-summary{flex-basis:100%;font-size:11.5px;color:var(--muted);margin-top:-2px}
+.win-summary b{color:#334155}
+details.fold{margin-top:12px;border:1px dashed #dbe1ee;border-radius:10px;padding:8px 12px;background:#fbfdff}
+details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
+
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;
   padding:9px 16px;border-radius:999px;font-size:13px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -218,6 +232,7 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
   .topbar .actions{margin-left:0;width:100%;justify-content:flex-end}
   .brand-text h1{white-space:normal;flex-wrap:wrap}
   .tabs{top:auto;position:static}
+  .win-picker{margin-left:0;width:100%;justify-content:flex-start}
   .bar-row{grid-template-columns:22px minmax(0,1fr) 56px}
 }
 </style>
@@ -246,6 +261,12 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
   <button class="tab" data-tab="cross">🔀 双源对照</button>
   <button class="tab" data-tab="model">🔍 模型查询</button>
   <button class="tab" data-tab="about">ℹ️ 数据总览</button>
+  <div class="win-picker" id="winPicker" title="时间窗口：有效数据基础只包含窗口期内更新过的榜单（表级 as_of）">
+    <span class="win-label">🗓 时间窗口</span>
+    <div class="win-chips" id="winChips"></div>
+    <input class="win-custom" id="winCustom" type="number" min="1" max="36" step="1" placeholder="自定义" title="自定义月数（1–36）" aria-label="自定义时间窗口（月）">
+  </div>
+  <div class="win-summary" id="winSummary" aria-live="polite"></div>
 </nav>
 
 <main>
@@ -312,7 +333,7 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
       </div>
     </div>
     <div class="card">
-      <div class="card-head"><h3>🧭 37 个任务场景 → 首选模型</h3>
+      <div class="card-head"><h3 id="routeTitle">🧭 任务场景 → 首选模型</h3>
         <div class="actions"><button class="btn sm" id="btnExportRoute">⬇ 导出 CSV</button></div>
       </div>
       <div class="muted small" style="margin:6px 0 10px">
@@ -408,6 +429,7 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
 var D = null;
 var S = {
   tab: "cap",
+  win: 3,
   capGroup: "arena-text",
   capTable: "arena_text_overall",
   capQuery: "",
@@ -584,6 +606,159 @@ function rankedRows(t) { return t.rows.filter(function (r) { return r.s != null;
 function nullRows(t) { return t.rows.filter(function (r) { return r.s == null; }); }
 function dateFmt(s) { return s ? String(s) : "—"; }
 
+/* ---------------- 时间窗口（有效数据基础，ADR-002） ----------------
+ * 窗口 = 表级 as_of 过滤的派生视图：raw/csv 全量不动，UI 只决定「哪些表参与视图」。
+ * 状态单例：S.win（"all" 或 1–36 月）↔ #win= 深链 ↔ localStorage["hfui.win"]。
+ */
+var WIN = null;
+
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function normDay(s) {
+  if (!s) return null;
+  var m = String(s).trim().replace(/\//g, "-").match(/^(\d{4})-(\d{1,2})-(\d{2})/);
+  if (!m) return null;
+  return m[1] + "-" + pad2(parseInt(m[2], 10)) + "-" + m[3];
+}
+function winLimits() {
+  var w = D && D.meta && D.meta.window;
+  return { min: (w && w.min_months) || 1, max: (w && w.max_months) || 36 };
+}
+function readSavedWin() {
+  try {
+    var v = localStorage.getItem("hfui.win");
+    if (v === "all") return "all";
+    var n = parseInt(v, 10);
+    var lim = winLimits();
+    if (n >= lim.min && n <= lim.max) return n;
+  } catch (e) { /* 忽略 */ }
+  return null;
+}
+function winFromHash() {
+  var m = (location.hash || "").match(/[#&]win=([^&]+)/);
+  if (!m) return null;
+  var v = decodeURIComponent(m[1]);
+  if (v === "all") return "all";
+  var n = parseInt(v, 10);
+  var lim = winLimits();
+  return (n >= lim.min && n <= lim.max) ? n : null;
+}
+function defaultWinMonths() {
+  var w = D && D.meta && D.meta.window;
+  var m = w ? w.default_months : 3;
+  return (m === 0 || m === "all") ? "all" : (m || 3);
+}
+function winLabel(months) {
+  months = (months == null) ? S.win : months;
+  return months === "all" ? "全部" : months + " 个月";
+}
+function computeWindow(months) {
+  var today = new Date();
+  var todayStr = today.getFullYear() + "-" + pad2(today.getMonth() + 1) + "-" + pad2(today.getDate());
+  var cutoffStr = null;
+  if (months !== "all") {
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    d.setMonth(d.getMonth() - months);
+    cutoffStr = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  var inIds = {}, outIds = {}, noDate = 0;
+  D.tables.forEach(function (t) {
+    if (months === "all") { inIds[t.id] = 1; return; }
+    var day = normDay(t.as_of);
+    if (!day) { outIds[t.id] = 1; noDate++; return; }
+    if (day >= cutoffStr && day <= todayStr) inIds[t.id] = 1; else outIds[t.id] = 1;
+  });
+  return { months: months, cutoff: cutoffStr, today: todayStr,
+           inIds: inIds, outIds: outIds, noDate: noDate,
+           nIn: Object.keys(inIds).length, nOut: Object.keys(outIds).length,
+           nTotal: D.tables.length, nRowsIn: 0 };
+}
+function recomputeWindow() {
+  WIN = computeWindow(S.win);
+  var rows = 0;
+  D.tables.forEach(function (t) { if (WIN.inIds[t.id]) rows += t.n; });
+  WIN.nRowsIn = rows;
+  return WIN;
+}
+function inWin(t) { return !!(t && WIN && WIN.inIds[t.id]); }
+function winTables() { return D.tables.filter(inWin); }
+function staleInfo(t) {
+  var day = normDay(t.as_of);
+  if (!day) return { stale: false, days: null };
+  var days = Math.floor((Date.now() - new Date(day + "T00:00:00").getTime()) / 86400000);
+  return { stale: days > 180, days: days };
+}
+function updateWinUI() {
+  var chips = $("winChips");
+  if (!chips) return;
+  var opts = (D && D.meta && D.meta.window && D.meta.window.options) || [1, 3, 6, 12, "all"];
+  chips.innerHTML = opts.map(function (o) {
+    var v = (o === "all") ? "all" : Number(o);
+    var lab = (v === "all") ? "全部" : v + " 个月";
+    return '<button type="button" class="win-chip' + (S.win === v ? " active" : "") +
+      '" data-win="' + v + '">' + lab + "</button>";
+  }).join("");
+  var custom = $("winCustom");
+  if (custom) {
+    var customValue = (S.win !== "all" && opts.map(String).indexOf(String(S.win)) < 0) ? String(S.win) : "";
+    custom.value = customValue;
+  }
+  var st = WIN || recomputeWindow();
+  var parts = ["有效基础 <b>" + st.nIn + "/" + st.nTotal + "</b> 张榜 · <b>" +
+               st.nRowsIn.toLocaleString() + "</b> 条 · 窗口 <b>" + winLabel() + "</b>"];
+  if (S.win !== "all") {
+    parts.push("窗口外 <b>" + st.nOut + "</b> 张" + (st.noDate ? "（含无日期 " + st.noDate + " 张）" : ""));
+  }
+  $("winSummary").innerHTML = parts.join("　|　") +
+    "　<span style='color:#94a3b8'>按各榜数据日期 as_of 表级过滤；切「全部」可查看全量</span>";
+}
+function setWin(months, opts) {
+  opts = opts || {};
+  S.win = months;
+  recomputeWindow();
+  updateWinUI();
+  try { localStorage.setItem("hfui.win", String(months)); } catch (e) { /* 忽略 */ }
+  if (!opts.noHash) updateHash();
+  if (!opts.noRender && D) { fillCapGroupSelect(); rerenderAll(); }
+}
+function initWinBar() {
+  var saved = readSavedWin();
+  var hashWin = winFromHash();
+  S.win = (hashWin != null) ? hashWin : (saved != null ? saved : defaultWinMonths());
+  recomputeWindow();
+  updateWinUI();
+  var chips = $("winChips");
+  if (chips) {
+    chips.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-win]") : null;
+      if (!btn) return;
+      var v = btn.getAttribute("data-win");
+      setWin(v === "all" ? "all" : parseInt(v, 10));
+    });
+  }
+  var custom = $("winCustom");
+  if (custom) {
+    var lim = winLimits();
+    custom.min = String(lim.min);
+    custom.max = String(lim.max);
+    custom.addEventListener("change", function () {
+      var n = parseInt(this.value, 10);
+      if (!(n >= lim.min && n <= lim.max)) { toast("自定义窗口需为 " + lim.min + "–" + lim.max + " 个月"); updateWinUI(); return; }
+      setWin(n);
+    });
+    custom.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); this.blur(); }
+    });
+  }
+}
+function rerenderAll() {
+  if (S.tab === "cap") { fillCapTableSelect(); renderCapDetail(); }
+  else if (S.tab === "task") renderTaskDetail();
+  else if (S.tab === "route") renderRouteTable();
+  else if (S.tab === "cross") renderCross();
+  else if (S.tab === "model") renderModelView();
+  else if (S.tab === "about") renderAbout();
+}
+
 /* ---------------- 数据加载 ---------------- */
 function loadData(cb) {
   var s = document.createElement("script");
@@ -609,9 +784,9 @@ function initMeta() {
   var st = D.meta.stats;
   var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 16) : "—";
   $("metaLine").innerHTML =
-    "共 <b>" + st.n_tables + "</b> 张榜 · <b>" + st.n_rows + "</b> 条条目 · <b>" + st.n_models +
+    "全量 <b>" + st.n_tables + "</b> 张榜 · <b>" + st.n_rows + "</b> 条条目 · <b>" + st.n_models +
     "</b> 个模型　|　界面数据生成：" + esc(gen) +
-    (st.stale_tables ? "　|　⚠️ 陈旧榜 " + st.stale_tables : "") +
+    (st.stale_tables ? "　|　⚠️ 陈旧榜 " + st.stale_tables + "（构建期）" : "") +
     (st.n_failed ? "　|　未取数/跳过 " + st.n_failed : "");
   $("metaLine").title = "数据日期范围：" + dateFmt(st.date_min) + " ~ " + dateFmt(st.date_max);
   var hasOr = groupList().some(function (g) { return g.id === "openrouter"; });
@@ -643,7 +818,7 @@ function switchTab(tab, silent) {
   Array.prototype.forEach.call(document.querySelectorAll(".panel"), function (p) {
     p.hidden = p.id !== "panel-" + tab;
   });
-  if (tab === "cap") renderCapDetail();
+  if (tab === "cap") { fillCapTableSelect(); renderCapDetail(); }
   if (tab === "task") renderTaskDetail();
   if (tab === "route") renderRouteTable();
   if (tab === "cross") renderCross();
@@ -653,6 +828,7 @@ function switchTab(tab, silent) {
 }
 function updateHash() {
   var h = "#tab=" + S.tab;
+  h += "&win=" + (S.win === "all" ? "all" : S.win);
   if (S.tab === "cap" && S.capTable) h += "&id=" + encodeURIComponent(S.capTable);
   if (S.tab === "task" && S.taskId) h += "&id=" + encodeURIComponent(S.taskId);
   if (S.tab === "model" && S.modelA) h += "&id=" + encodeURIComponent(S.modelA);
@@ -667,6 +843,17 @@ function parseHash() {
     params[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join("=") || "");
   });
   if (params.tab && ["cap", "task", "route", "cross", "model", "about"].indexOf(params.tab) >= 0) S.tab = params.tab;
+  if (params.win) {
+    var w = (params.win === "all") ? "all" : parseInt(params.win, 10);
+    var lim = winLimits();
+    if (w === "all" || (w >= lim.min && w <= lim.max)) {
+      S.win = w;
+      recomputeWindow();
+      updateWinUI();
+      if ($("capGroup") && $("capGroup").options.length) fillCapGroupSelect();
+      try { localStorage.setItem("hfui.win", String(w)); } catch (e) { /* 忽略 */ }
+    }
+  }
   if (params.id) {
     if (S.tab === "cap") {
       var t = tableByAnyId(params.id);
@@ -701,7 +888,9 @@ function saveCapState() {
   } catch (e) { /* 忽略 */ }
 }
 function capGroupTables() {
-  return D.tables.filter(function (t) { return S.capGroup === "all" || t.group === S.capGroup; });
+  return D.tables.filter(function (t) {
+    return (S.capGroup === "all" || t.group === S.capGroup) && inWin(t);
+  });
 }
 function capFilteredTables() {
   var q = S.capQuery.toLowerCase();
@@ -709,6 +898,21 @@ function capFilteredTables() {
     if (!q) return true;
     return (t.name + " " + t.id + " " + t.metric).toLowerCase().indexOf(q) >= 0;
   });
+}
+function fillCapGroupSelect() {
+  var g = $("capGroup");
+  var groups = groupList();
+  var gids = groups.map(function (gr) { return gr.id; });
+  var opts = ['<option value="all">全部（' + winTables().length + " 榜）</option>"];
+  groups.forEach(function (gr) {
+    var nWin = D.tables.filter(function (t) { return t.group === gr.id && inWin(t); }).length;
+    var nAll = groupTables(gr.id);
+    opts.push('<option value="' + esc(gr.id) + '">' + esc(gr.title) + "（" + nWin + " 榜" +
+      (nWin < nAll ? " / 全量 " + nAll : "") + "）</option>");
+  });
+  g.innerHTML = opts.join("");
+  if (S.capGroup !== "all" && gids.indexOf(S.capGroup) < 0) S.capGroup = gids[0] || "all";
+  g.value = S.capGroup;
 }
 function initCap() {
   var groups = groupList();
@@ -723,13 +927,8 @@ function initCap() {
     }
   } catch (e) { /* 忽略 */ }
   if (S.capGroup !== "all" && gids.indexOf(S.capGroup) < 0) S.capGroup = gids[0] || "all";
+  fillCapGroupSelect();
   var g = $("capGroup");
-  var opts = ['<option value="all">全部（' + D.tables.length + " 榜）</option>"];
-  groups.forEach(function (gr) {
-    opts.push('<option value="' + esc(gr.id) + '">' + esc(gr.title) + "（" + groupTables(gr.id) + " 榜）</option>");
-  });
-  g.innerHTML = opts.join("");
-  g.value = S.capGroup;
   g.addEventListener("change", function () {
     S.capGroup = g.value;
     S.capQuery = ""; $("capQuery").value = "";
@@ -749,7 +948,8 @@ function initCap() {
     saveCapState();
   });
   $("capTopN").addEventListener("change", function () {
-    S.capTopN = parseInt(this.value, 10) || 30;
+    var v = parseInt(this.value, 10);
+    S.capTopN = isNaN(v) ? 30 : v;   /* 0 = 全部，不能被 || 30 吞掉 */
     renderCapDetail();
     saveCapState();
   });
@@ -763,11 +963,9 @@ function initCap() {
 function fillCapTableSelect() {
   var sel = $("capTable");
   var list = capFilteredTables();
-  if (!list.length) {
-    sel.innerHTML = '<option value="">（无匹配榜单）</option>';
-    S.capTable = "";
-    return;
-  }
+  var cur = S.capTable ? tableById(S.capTable) : null;
+  /* 深链可能指向窗口外的榜：保留它并显示「窗口外」横幅，而不是静默跳到别的榜 */
+  var curOut = !!(cur && !inWin(cur) && (S.capGroup === "all" || cur.group === S.capGroup) && !S.capQuery);
   var byGroup = {};
   list.forEach(function (t) {
     (byGroup[t.group] = byGroup[t.group] || []).push(t);
@@ -775,16 +973,26 @@ function fillCapTableSelect() {
   var html = [];
   groupList().forEach(function (gr) {
     var ts = byGroup[gr.id];
-    if (!ts) return;
+    var showOut = curOut && cur.group === gr.id;
+    if (!ts && !showOut) return;
     html.push('<optgroup label="' + esc(gr.title) + '">');
-    ts.forEach(function (t) {
+    if (ts) ts.forEach(function (t) {
       html.push('<option value="' + esc(t.id) + '">' + esc(t.name) + "（" + t.n + " 条）</option>");
     });
+    if (showOut) {
+      html.push('<option value="' + esc(cur.id) + '">' + esc(cur.name) + "（窗口外 · " + esc(dateFmt(cur.as_of)) + "）</option>");
+    }
     html.push("</optgroup>");
   });
+  if (!html.length) {
+    sel.innerHTML = '<option value="">（当前窗口内无匹配榜单）</option>';
+    S.capTable = "";
+    return;
+  }
   sel.innerHTML = html.join("");
   var exists = list.some(function (t) { return t.id === S.capTable; });
-  if (!exists) S.capTable = list[0].id;
+  if (curOut) { sel.value = cur.id; return; }
+  if (!exists) S.capTable = list.length ? list[0].id : "";
   sel.value = S.capTable;
 }
 function ciBadge(t) {
@@ -805,22 +1013,49 @@ function barWidth(score, min, max, lower) {
   good = Math.max(0, Math.min(1, good));
   return 12 + 88 * good;
 }
+function renderCapOutOfWindow(t) {
+  var si = staleInfo(t);
+  $("capInfo").innerHTML =
+    '<div class="card"><div class="card-head"><div><h2>' + esc(t.name) + "</h2>" +
+    '<div class="badges">' + groupBadge(t.group) +
+    '<span class="badge warn">窗口外</span>' +
+    '<span class="badge">数据日期 ' + esc(dateFmt(t.as_of)) + "</span>" +
+    (si.stale ? '<span class="badge warn">⚠️ 陈旧 ' + si.days + " 天</span>" : "") +
+    "</div></div></div>" +
+    '<div class="warnbox" style="margin-top:10px">该榜在当前窗口（' + esc(winLabel()) +
+    "）之外，<b>不参与有效基础与任何统计</b>。" +
+    '<button class="btn sm" id="btnWinShowAll" style="margin-left:10px">切到「全部」查看</button></div></div>';
+  $("capChart").innerHTML = "";
+  $("capTableBody").innerHTML = "";
+  $("capNotes").innerHTML = "";
+  $("chartHint").textContent = "";
+  $("capTableTitle").textContent = "🏆 榜单明细";
+  $("capTableCard").hidden = true;
+  var b = $("btnWinShowAll");
+  if (b) b.addEventListener("click", function () { setWin("all"); });
+}
 function renderCapDetail() {
   var t = S.capTable ? tableById(S.capTable) : null;
   if (!t) {
-    $("capInfo").innerHTML = '<div class="card empty">没有可显示的榜单</div>';
+    $("capInfo").innerHTML = '<div class="card empty">当前窗口内没有可显示的榜单（窗口 ' +
+      esc(winLabel()) + "；窗口外 " + (WIN ? WIN.nOut : 0) + " 张，可切「全部」查看）</div>";
     $("capChart").innerHTML = ""; $("capTableBody").innerHTML = ""; $("capNotes").innerHTML = "";
+    $("capTableCard").hidden = true;
     return;
   }
+  if (!inWin(t)) { renderCapOutOfWindow(t); return; }
+  $("capTableCard").hidden = false;
   var rr = rankedRows(t);
   var ur = nullRows(t);
   var ci = ciBadge(t);
+  var si = staleInfo(t);
 
   /* 信息卡 */
   var badges = [groupBadge(t.group),
     '<span class="badge">' + t.n + " 条</span>",
-    '<span class="badge">数据日期 ' + esc(dateFmt(t.as_of)) + "</span>"];
-  if (t.stale) badges.push('<span class="badge warn">⚠️ 陈旧 ' + (t.stale_days != null ? t.stale_days + " 天" : "") + "</span>");
+    '<span class="badge">数据日期 ' + esc(dateFmt(t.as_of)) + "</span>",
+    '<span class="badge info">窗口 ' + esc(winLabel()) + "</span>"];
+  if (si.stale) badges.push('<span class="badge warn">⚠️ 陈旧 ' + (si.days != null ? si.days + " 天" : "") + "</span>");
   if (t.lower) badges.push('<span class="badge info">↓ 越低越好</span>');
   if (ci) badges.push(ci);
   var noteHtml = t.notes ? mdLite(t.notes) : "—";
@@ -860,7 +1095,7 @@ function renderCapDetail() {
   var tips = [];
   if (t.lower) tips.push('<div class="note" style="margin-bottom:8px">本榜<b>分数越低越好</b>（如 WER / 单价类指标），条形图已按该方向归一化。</div>');
   if (/目录/.test(t.metric || "")) tips.push('<div class="note" style="margin-bottom:8px">本表的<b>名次是按单价升序生成的目录序号</b>（源方没有价格榜），不是源方排名：它只回答「谁更便宜」，<b>不代表能力高低</b>；能力请看同组的 AA 指数 / Design Arena 榜。</div>');
-  if (t.stale) tips.push('<div class="warnbox" style="margin-bottom:8px">⚠️ 该榜数据日期为 <b>' + esc(dateFmt(t.as_of)) + "</b>，距今 " + (t.stale_days != null ? t.stale_days : ">180") + " 天，疑似已停更，引用请谨慎。</div>");
+  if (si.stale) tips.push('<div class="warnbox" style="margin-bottom:8px">⚠️ 该榜数据日期为 <b>' + esc(dateFmt(t.as_of)) + "</b>，距今 " + (si.days != null ? si.days : ">180") + " 天，疑似已停更，引用请谨慎。</div>");
   if (ci) tips.push('<div class="note" style="margin-bottom:8px">' + ci + "</div>");
   if (rr.length < 30) tips.push('<div class="note" style="margin-bottom:8px">该榜可排名模型 <b>' + rr.length + "</b> 个（不足 30），已全量收录" + (t.notes && t.notes.indexOf("去重") >= 0 ? "；本表已按模型名去重（同一模型在 LLM Stats 可能有多个版本条目）" : "") + "。</div>");
   if (ur.length) tips.push('<div class="note" style="margin-bottom:8px">另有 <b>' + ur.length + '</b> 行没有可用分数（源方未给出该指标，或像 OpenRouter 的动态定价模型），已单独列出，<b>不参与图表与排名</b>。</div>');
@@ -868,10 +1103,11 @@ function renderCapDetail() {
   tips.push('<div class="small muted" style="margin-top:8px">💡 点击任意模型名 → 查看它在全部榜上的表现；按 <code class="inline">/</code> 聚焦筛选框。</div>');
   $("capNotes").innerHTML = tips.join("");
 
-  /* 完整表 */
-  $("capTableTitle").textContent = "🏆 完整榜单（" + rr.length + " 条排名" + (ur.length ? " + " + ur.length + " 条无分数" : "") + "）";
+  /* 榜单明细（表格与图表共用「显示条数」，避免价格目录 469 行全量渲染） */
+  $("capTableTitle").textContent = "🏆 榜单明细（显示 " + shown.length + " / 共 " + rr.length + " 条排名" +
+    (ur.length ? " + " + ur.length + " 条无分数" : "") + "）";
   var head = "<thead><tr><th class='num'>#</th><th>模型</th><th>机构</th><th class='num'>分数</th><th>相对</th><th>附加信息</th></tr></thead>";
-  var body = rr.map(function (r) {
+  var body = shown.map(function (r) {
     var w = barWidth(r.s, min, max, t.lower);
     return "<tr class='r" + (r.r != null && r.r <= 3 ? r.r : "") + "'>" +
       "<td class='num rank-cell'>" + (r.r != null ? r.r : "") + "</td>" +
@@ -891,7 +1127,11 @@ function renderCapDetail() {
           "<td class='org'>" + esc(r.o || "—") + "</td><td>" + extraChips(r.x) + "</td></tr>";
       }).join("") + "</tbody></table></div></div>";
   }
-  $("capTableBody").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" + extraTable;
+  var truncNote = (S.capTopN !== 0 && rr.length > shown.length)
+    ? "<div class='small muted' style='margin-top:8px'>仅显示前 " + shown.length +
+      " 条（由上方「显示条数」控制）；完整 " + rr.length + " 条请用「导出 CSV」。</div>"
+    : "";
+  $("capTableBody").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" + truncNote + extraTable;
   Array.prototype.forEach.call($("capTableBody").querySelectorAll("[data-model]"), function (el) {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
   });
@@ -954,20 +1194,91 @@ function initTask() {
 function currentTask() {
   return D.tasks.filter(function (t) { return t.id === S.taskId; })[0] || D.tasks[0];
 }
+function windowTaskView(t) {
+  var boards = [], winBoards = [];
+  t.boards.forEach(function (b) {
+    var tb = tableById(b.id);
+    var ok = !!(b.ok && tb);
+    var item = { id: b.id, label: b.label, name: b.name, as_of: b.as_of,
+                 ok: ok, inWin: ok && inWin(tb), table: tb };
+    boards.push(item);
+    if (item.inWin) winBoards.push(item);
+  });
+  var agg = {};
+  winBoards.forEach(function (b) {
+    rankedRows(b.table).slice(0, 10).forEach(function (r) {
+      if (r.r == null) return;
+      var item = agg[r.m] || (agg[r.m] = { model: r.m, org: r.o, ranks: [], ev: [] });
+      item.ranks.push(r.r);
+      item.ev.push({ b: b.id, label: b.label, rank: r.r });
+    });
+  });
+  var multi = Object.keys(agg).map(function (k) { return agg[k]; })
+    .filter(function (v) { return v.ev.length >= 2; });
+  multi.forEach(function (v) {
+    v.avg = Math.round(v.ranks.reduce(function (s, x) { return s + x; }, 0) / v.ranks.length * 100) / 100;
+    v.n = v.ev.length;
+  });
+  multi.sort(function (a, b) {
+    return a.avg - b.avg || b.n - a.n ||
+      (String(a.model) < String(b.model) ? -1 : (String(a.model) > String(b.model) ? 1 : 0));
+  });
+  multi.slice(0, 10).forEach(function (v, i) { v.rank = i + 1; });
+  var single = Object.keys(agg).map(function (k) { return agg[k]; })
+    .filter(function (v) { return v.ev.length === 1 && (v.ev[0].rank || 99) <= 3; });
+  single.sort(function (a, b) {
+    return (a.ev[0].rank - b.ev[0].rank) ||
+      (String(a.model) < String(b.model) ? -1 : (String(a.model) > String(b.model) ? 1 : 0));
+  });
+  single.forEach(function (v) { v.avg = null; v.n = 1; });
+  var extras = (t.extras || []).filter(function (ex) {
+    var tb = tableById(ex.board);
+    return tb && inWin(tb);
+  });
+  return { boards: boards, winBoards: winBoards, top: multi.slice(0, 10),
+           single: single.slice(0, 8), extras: extras, nBoards: winBoards.length };
+}
+function taskBoardList(boards) {
+  return boards.map(function (b) {
+    var status = !b.ok ? '<span class="badge err">未收录</span>'
+      : (b.inWin ? '<span class="badge ok">窗口内</span>' : '<span class="badge warn">窗口外</span>');
+    return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eef0f6">' +
+      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(b.label) + "</span>" +
+      "<div class='small muted' style='margin-top:2px'>" + esc(b.name) + "</div></div>" +
+      status + "<span class='small muted'>" + esc(dateFmt(b.as_of)) + "</span></div>";
+  }).join("") || '<div class="muted">无可用榜单</div>';
+}
+function bindTaskBoards() {
+  Array.prototype.forEach.call($("taskBoards").querySelectorAll("[data-board]"), function (el) {
+    el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
+  });
+}
 function renderTaskDetail() {
   var t = currentTask();
   if (!t) return;
-  var boards = t.boards.filter(function (b) { return b.ok; });
+  var vt = windowTaskView(t);
+  var top = vt.top;
   $("taskInfo").innerHTML =
     '<div class="card"><h2>' + esc(t.title) + "</h2>" +
     '<div class="badges"><span class="badge info">' + esc(t.caliber) + "</span>" +
-    '<span class="badge">合成榜 ' + t.n_boards + " 张</span>" +
-    '<span class="badge">达标模型 ' + t.top.length + " 个</span>" +
-    (t.top.length ? '<span class="badge">门槛：至少 2 张榜的 Top10</span>' : "") +
+    '<span class="badge">窗口内合成榜 ' + vt.nBoards + " / 全量 " + t.n_boards + " 张</span>" +
+    '<span class="badge">窗口 ' + esc(winLabel()) + "</span>" +
+    '<span class="badge">达标模型 ' + top.length + " 个</span>" +
+    (top.length ? '<span class="badge">门槛：至少 2 张榜的 Top10</span>' : "") +
     "</div>" +
-    '<div class="small muted" style="margin-top:8px">综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。</div></div>';
+    '<div class="small muted" style="margin-top:8px">综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。窗口内榜单为客户端重算（口径同 build_task_matrix）。</div></div>';
 
-  var top = t.top;
+  if (vt.nBoards < 2) {
+    $("taskChart").innerHTML = '<div class="warnbox">⚠️ 窗口内证据不足：该任务在窗口（' + esc(winLabel()) +
+      "）内只有 <b>" + vt.nBoards + "</b> 张可用榜（至少需要 2 张）。可切换「全部」查看全量口径。</div>";
+    $("taskBoards").innerHTML = taskBoardList(vt.boards);
+    bindTaskBoards();
+    $("taskTable").innerHTML = "";
+    $("taskSingleCard").hidden = true;
+    $("taskExtras").innerHTML = "";
+    return;
+  }
+
   var maxAvg = top.length ? Math.max.apply(null, top.map(function (m) { return m.avg; })) : 1;
   var minAvg = top.length ? Math.min.apply(null, top.map(function (m) { return m.avg; })) : 0;
   $("taskChart").innerHTML = top.map(function (m) {
@@ -983,15 +1294,8 @@ function renderTaskDetail() {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
   });
 
-  $("taskBoards").innerHTML = boards.map(function (b) {
-    return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eef0f6">' +
-      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(b.label) + "</span>" +
-      "<div class='small muted' style='margin-top:2px'>" + esc(b.name) + "</div></div>" +
-      "<span class='small muted'>" + esc(dateFmt(b.as_of)) + "</span></div>";
-  }).join("") || '<div class="muted">无可用榜单</div>';
-  Array.prototype.forEach.call($("taskBoards").querySelectorAll("[data-board]"), function (el) {
-    el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
-  });
+  $("taskBoards").innerHTML = taskBoardList(vt.boards);
+  bindTaskBoards();
 
   var head = "<thead><tr><th class='num'>#</th><th>模型</th><th class='num'>平均名次</th><th class='num'>入选榜数</th><th>各榜证据（榜#名次，可点击）</th></tr></thead>";
   var body = top.map(function (m) {
@@ -1014,9 +1318,9 @@ function renderTaskDetail() {
   });
 
   /* 单榜突出 */
-  if (t.single.length) {
+  if (vt.single.length) {
     $("taskSingleCard").hidden = false;
-    $("taskSingle").innerHTML = "<div style='display:flex;flex-wrap:wrap;gap:8px'>" + t.single.map(function (s) {
+    $("taskSingle").innerHTML = "<div style='display:flex;flex-wrap:wrap;gap:8px'>" + vt.single.map(function (s) {
       var e = s.ev[0];
       return "<span class='chip' style='padding:4px 9px;font-size:12px'>" +
         "<span class='model-link' data-model='" + esc(s.model) + "'>" + esc(s.model) + "</span>" +
@@ -1029,8 +1333,8 @@ function renderTaskDetail() {
     $("taskSingleCard").hidden = true;
   }
 
-  /* 补充证据 */
-  $("taskExtras").innerHTML = (t.extras || []).map(function (ex) {
+  /* 补充证据（窗口外补充榜不展示） */
+  $("taskExtras").innerHTML = vt.extras.map(function (ex) {
     return '<div class="card"><h3>📎 补充证据 · ' + esc(ex.label) + " <span class='small muted'>（" + esc(dateFmt(ex.as_of)) + "）</span></h3>" +
       "<div class='chart'>" + ex.top.map(function (x, i) {
         return "<div class='bar-row clickable' data-model='" + esc(x.model) + "'>" +
@@ -1047,12 +1351,13 @@ function renderTaskDetail() {
 function exportTaskCsv() {
   var t = currentTask();
   if (!t) return;
+  var vt = windowTaskView(t);
   var lines = ["rank,model,organization,avg_rank,n_boards,evidence"];
-  t.top.forEach(function (m) {
+  vt.top.forEach(function (m) {
     lines.push([m.rank, q(m.model), q(m.org || ""), m.avg, m.n,
       q(m.ev.map(function (e) { return e.label + "#" + e.rank; }).join(" | "))].join(","));
   });
-  download("task-" + t.id + "-top10.csv", lines.join("\r\n"));
+  download("task-" + t.id + "-top10" + (S.win === "all" ? "" : "-win" + S.win + "m") + ".csv", lines.join("\r\n"));
 }
 
 /* ============================================================
@@ -1082,12 +1387,12 @@ function initRoute() {
   }, 140));
   $("btnExportRoute").addEventListener("click", function () {
     var lines = ["task,board,signal,top1,top2,top3,as_of,note"];
-    filteredRoutes().forEach(function (r) {
+    routeWindowSplit(filteredRoutes()).win.forEach(function (r) {
       var top = (r.top || []).map(function (x) { return x.model + " (" + fmtScore(x.score) + ")"; });
       lines.push([q(r.task), q(r.board_label || r.board_id), q(r.signal),
         q(top[0] || ""), q(top[1] || ""), q(top[2] || ""), q(r.as_of || ""), q(r.note || "")].join(","));
     });
-    download("task-routing.csv", lines.join("\r\n"));
+    download("task-routing" + (S.win === "all" ? "" : "-win" + S.win + "m") + ".csv", lines.join("\r\n"));
   });
   renderRouteTable();
 }
@@ -1099,28 +1404,56 @@ function filteredRoutes() {
     return (r.task + " " + (r.board_name || "") + " " + (r.note || "") + " " + r.signal).toLowerCase().indexOf(q) >= 0;
   });
 }
+function routeWindowSplit(list) {
+  var win = [], out = [], missing = [];
+  list.forEach(function (r) {
+    if (!r.ok) { missing.push(r); return; }
+    var tb = tableById(r.board_id);
+    if (tb && inWin(tb)) win.push(r); else out.push(r);
+  });
+  return { win: win, out: out, missing: missing };
+}
+function routeRowHtml(r) {
+  if (!r.ok) {
+    return "<tr><td>" + esc(r.task) + "</td><td colspan='5' class='muted'>—（未收录）</td></tr>";
+  }
+  var top = r.top || [];
+  var t1 = top[0] ? "<span class='model-link' data-model='" + esc(top[0].model) + "'>" + esc(top[0].model) + "</span> <span class='muted'>(" + fmtScore(top[0].score) + ")</span>" : "—";
+  var rest = top.slice(1).map(function (x) {
+    return "<span class='model-link' data-model='" + esc(x.model) + "'>" + esc(x.model) + "</span> <span class='muted'>(" + fmtScore(x.score) + ")</span>";
+  }).join("；") || "—";
+  var ci = r.ci === "overlap" ? ' <span class="badge warn" title="与第2名CI重叠">⚠️ CI重叠</span>'
+    : (r.ci === "separate" ? ' <span class="badge ok" title="与第2名CI分离">✓ 显著</span>' : "");
+  var tb = tableById(r.board_id);
+  var si = tb ? staleInfo(tb) : { stale: false };
+  var dt = esc(dateFmt(r.as_of)) + (si.stale ? ' <span class="badge warn">陈旧</span>' : "");
+  return "<tr><td><b>" + esc(r.task) + "</b><div class='small muted'>" + esc(r.board_label || "") + "</div></td>" +
+    "<td>" + t1 + ci + "</td><td>" + rest + "</td><td class='nowrap'>" + dt + "</td>" +
+    "<td><span class='badge'>" + esc(r.signal) + "</span></td>" +
+    "<td class='small muted' style='max-width:280px'>" + esc(r.note || "") + "</td></tr>";
+}
 function renderRouteTable() {
   var list = filteredRoutes();
+  var split = routeWindowSplit(list);
+  var rt = $("routeTitle");
+  if (rt) rt.textContent = "🧭 " + D.routes.length + " 个任务场景 → 首选模型（窗口内 " + split.win.length + "）";
   var head = "<thead><tr><th>任务场景</th><th>🥇 首选（分数）</th><th>第 2 / 第 3</th><th>数据日期</th><th>信号性质</th><th>备注</th></tr></thead>";
-  var body = list.map(function (r) {
-    if (!r.ok) {
-      return "<tr><td>" + esc(r.task) + "</td><td colspan='5' class='muted'>—（未收录）</td></tr>";
-    }
-    var top = r.top || [];
-    var t1 = top[0] ? "<span class='model-link' data-model='" + esc(top[0].model) + "'>" + esc(top[0].model) + "</span> <span class='muted'>(" + fmtScore(top[0].score) + ")</span>" : "—";
-    var rest = top.slice(1).map(function (x) {
-      return "<span class='model-link' data-model='" + esc(x.model) + "'>" + esc(x.model) + "</span> <span class='muted'>(" + fmtScore(x.score) + ")</span>";
-    }).join("；") || "—";
-    var ci = r.ci === "overlap" ? ' <span class="badge warn" title="与第2名CI重叠">⚠️ CI重叠</span>'
-      : (r.ci === "separate" ? ' <span class="badge ok" title="与第2名CI分离">✓ 显著</span>' : "");
-    var dt = esc(dateFmt(r.as_of)) + (r.stale ? ' <span class="badge warn">陈旧</span>' : "");
-    return "<tr><td><b>" + esc(r.task) + "</b><div class='small muted'>" + esc(r.board_label || "") + "</div></td>" +
-      "<td>" + t1 + ci + "</td><td>" + rest + "</td><td class='nowrap'>" + dt + "</td>" +
-      "<td><span class='badge'>" + esc(r.signal) + "</span></td>" +
-      "<td class='small muted' style='max-width:280px'>" + esc(r.note || "") + "</td></tr>";
-  }).join("");
+  var main = split.win.concat(split.missing);
+  var body = main.map(routeRowHtml).join("");
+  var outHtml = "";
+  if (split.out.length) {
+    outHtml = "<details class='fold'><summary>窗口外的 " + split.out.length +
+      " 条派工（含数据日期，默认收起）</summary>" +
+      "<div class='scroll-x' style='margin-top:8px'><table class='data'><thead><tr><th>任务场景</th><th>引用榜单</th><th>数据日期</th><th>信号性质</th></tr></thead><tbody>" +
+      split.out.map(function (r) {
+        return "<tr><td>" + esc(r.task) + "</td><td class='small muted'>" + esc(r.board_label || r.board_id) +
+          "</td><td class='nowrap'>" + esc(dateFmt(r.as_of)) + "</td><td><span class='badge'>" + esc(r.signal) + "</span></td></tr>";
+      }).join("") + "</tbody></table></div></details>";
+  }
   $("routeTable").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" +
-    "<div class='small muted' style='margin-top:8px'>共 " + list.length + " 个场景" + (list.length !== D.routes.length ? "（已筛选，全部 " + D.routes.length + "）" : "") + "</div>";
+    "<div class='small muted' style='margin-top:8px'>窗口内 <b>" + split.win.length + "</b> / " + D.routes.length +
+    " 个场景（窗口 " + esc(winLabel()) + "）" +
+    (list.length !== D.routes.length ? "；已筛选，当前命中 " + list.length : "") + "</div>" + outHtml;
   Array.prototype.forEach.call($("routeTable").querySelectorAll("[data-model]"), function (el) {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
   });
@@ -1129,11 +1462,22 @@ function renderRouteTable() {
 /* ============================================================
  * ④ 模型查询
  * ============================================================ */
+function normModel(name) {
+  var s = String(name || "").trim().toLowerCase();
+  if (s.indexOf("/") >= 0) s = s.split("/").pop();
+  s = s.replace(/\(.*?\)/g, "");
+  return s.replace(/[^a-z0-9]+/g, "");
+}
 function modelHits(name) {
-  var hits = [];
+  var key = normModel(name), hits = [], seen = {};
+  if (!key) return hits;
   D.tables.forEach(function (t) {
     t.rows.forEach(function (r) {
-      if (r.m === name) hits.push({ t: t, r: r });
+      if (!r.m) return;
+      if (r.m === name || normModel(r.m) === key) {
+        var k = t.id + "|" + r.m;
+        if (!seen[k]) { seen[k] = 1; hits.push({ t: t, r: r }); }
+      }
     });
   });
   hits.sort(function (a, b) {
@@ -1163,10 +1507,13 @@ function initModel() {
 }
 function fuzzyModels(q) {
   if (!q) return [];
-  var ql = q.toLowerCase(), out = [];
+  var ql = q.toLowerCase(), qn = normModel(q), out = [], seen = {};
   D.tables.forEach(function (t) {
     t.rows.forEach(function (r) {
-      if (r.m && r.m.toLowerCase().indexOf(ql) >= 0 && out.indexOf(r.m) < 0) out.push(r.m);
+      if (!r.m) return;
+      if (r.m.toLowerCase().indexOf(ql) >= 0 || (qn && normModel(r.m).indexOf(qn) >= 0)) {
+        if (!seen[r.m]) { seen[r.m] = 1; out.push(r.m); }
+      }
     });
   });
   return out.slice(0, 30);
@@ -1175,16 +1522,16 @@ function renderModelView() {
   var box = $("modelProfile");
   var a = S.modelA;
   if (!a) {
-    box.innerHTML = '<div class="card empty">输入模型名（支持模糊匹配）后查看它在全部 ' + D.meta.stats.n_tables + " 张榜上的表现。</div>";
+    box.innerHTML = '<div class="card empty">输入模型名（支持模糊与跨源归一化匹配，如 gemini-4-carbon）后查看它在窗口内榜单上的表现。当前窗口：' + esc(winLabel()) + "。</div>";
     return;
   }
-  var hits = modelHits(a);
-  if (!hits.length) {
+  var allHits = modelHits(a);
+  if (!allHits.length) {
     var cand = fuzzyModels(a);
     box.innerHTML = '<div class="card"><h3>未找到模型「' + esc(a) + "」</h3>" +
       (cand.length ? "<div class='muted small' style='margin-bottom:8px'>你是不是想找：</div><div>" +
         cand.map(function (m) { return "<span class='chip ev' data-pick='" + esc(m) + "'>" + esc(m) + "</span>"; }).join("") + "</div>"
-        : "<div class='muted small'>换个关键词试试（区分大小写不敏感，支持部分匹配）。</div>") + "</div>";
+        : "<div class='muted small'>换个关键词试试（不区分大小写，支持部分匹配与 org/model 归一化）。</div>") + "</div>";
     Array.prototype.forEach.call(box.querySelectorAll("[data-pick]"), function (el) {
       el.addEventListener("click", function () {
         S.modelA = this.getAttribute("data-pick");
@@ -1194,6 +1541,17 @@ function renderModelView() {
     });
     return;
   }
+  var hits = allHits.filter(function (h) { return inWin(h.t); });
+  var outHits = allHits.filter(function (h) { return !inWin(h.t); });
+  if (!hits.length) {
+    box.innerHTML = '<div class="card"><h3>' + esc(a) + "</h3>" +
+      '<div class="warnbox">该模型在窗口（' + esc(winLabel()) + "）内无上榜；窗口外有 <b>" + outHits.length +
+      "</b> 次上榜。" +
+      '<button class="btn sm" id="btnModelWinAll" style="margin-left:10px">切到「全部」查看</button></div></div>';
+    var b0 = $("btnModelWinAll");
+    if (b0) b0.addEventListener("click", function () { setWin("all"); });
+    return;
+  }
   var ranked = hits.filter(function (h) { return h.r.r != null; });
   var top3 = ranked.filter(function (h) { return h.r.r <= 3; }).length;
   var top10 = ranked.filter(function (h) { return h.r.r <= 10; }).length;
@@ -1201,20 +1559,26 @@ function renderModelView() {
   var orgs = {};
   hits.forEach(function (h) { if (h.r.o) orgs[h.r.o] = (orgs[h.r.o] || 0) + 1; });
   var best = ranked.length ? ranked[0] : null;
+  var names = {};
+  hits.forEach(function (h) { names[h.r.m] = 1; });
+  var nameList = Object.keys(names);
 
   var b = S.modelB;
-  var bHits = b ? modelHits(b) : [];
+  var bHits = b ? modelHits(b).filter(function (h) { return inWin(h.t); }) : [];
   var bMap = {};
   bHits.forEach(function (h) { bMap[h.t.id] = h.r; });
 
   var html = '<div class="card"><div class="card-head">' +
     "<div><h2>" + esc(a) + "</h2><div class='badges'>" +
     Object.keys(orgs).slice(0, 3).map(function (o) { return "<span class='badge'>" + esc(o) + "</span>"; }).join("") +
-    '<span class="badge info">上榜 ' + hits.length + " 次</span>" +
+    '<span class="badge info">窗口内上榜 ' + hits.length + " 次</span>" +
+    '<span class="badge">窗口 ' + esc(winLabel()) + "</span>" +
     '<span class="badge">前 3 名 ' + top3 + " 次</span>" +
     '<span class="badge">前 10 名 ' + top10 + " 次</span>" +
     (avg != null ? '<span class="badge">平均名次 ' + avg.toFixed(2) + "</span>" : "") +
     (best ? '<span class="badge ok">最佳：' + esc(best.t.name) + " #" + best.r.r + "</span>" : "") +
+    (outHits.length ? '<span class="badge warn">窗口外上榜 ' + outHits.length + " 次</span>" : "") +
+    (nameList.length > 1 ? '<span class="badge" title="按归一化名匹配到的原始 id 数">名称变体 ' + nameList.length + "</span>" : "") +
     "</div></div></div>";
   html += "<div class='scroll-x'><table class='data'><thead><tr><th>榜单</th><th>分组</th><th class='num'>名次</th>" +
     "<th class='num'>分数</th>" + (b ? "<th class='num'>B 名次</th><th class='num'>差值</th>" : "") +
@@ -1227,6 +1591,7 @@ function renderModelView() {
       var vals = rr.map(function (x) { return x.s; });
       w = barWidth(r.s, Math.min.apply(null, vals), Math.max.apply(null, vals), t.lower);
     }
+    var si = staleInfo(t);
     var bRow = b ? bMap[t.id] : undefined;
     var bCell = "", deltaCell = "";
     if (b) {
@@ -1244,11 +1609,16 @@ function renderModelView() {
       "<td>" + groupBadge(t.group) + "</td>" +
       "<td class='num rank-cell'>" + (r.r != null ? r.r : "—") + "</td>" +
       "<td class='num score'>" + fmtScore(r.s) + "</td>" + bCell + deltaCell +
-      "<td class='small muted nowrap'>" + esc(dateFmt(t.as_of)) + (t.stale ? " ⚠️" : "") + "</td>" +
+      "<td class='small muted nowrap'>" + esc(dateFmt(t.as_of)) + (si.stale ? " ⚠️" : "") + "</td>" +
       "<td><div class='tiny-bar'><i style='width:" + w.toFixed(1) + "%'></i></div></td></tr>";
   });
   html += "</tbody></table></div>";
-  html += "<div class='small muted' style='margin-top:8px'>点击榜单名可跳转到该榜详情" + (b ? "；差值 = B 名次 − A 名次（正数表示 A 更好）" : "") + "</div></div>";
+  if (nameList.length > 1) {
+    html += "<div class='small muted' style='margin-top:6px'>按归一化模型名匹配到 " + nameList.length + " 个原始名称：" +
+      nameList.slice(0, 6).map(esc).join(" / ") + (nameList.length > 6 ? " …" : "") + "</div>";
+  }
+  html += "<div class='small muted' style='margin-top:8px'>点击榜单名可跳转到该榜详情" + (b ? "；差值 = B 名次 − A 名次（正数表示 A 更好）" : "") +
+    (outHits.length ? "；另有 " + outHits.length + " 次上榜在窗口外（切「全部」查看）" : "") + "</div></div>";
   box.innerHTML = html;
   Array.prototype.forEach.call(box.querySelectorAll("[data-board]"), function (el) {
     el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
@@ -1286,14 +1656,21 @@ function gotoBoard(boardId) {
 function crossData() {
   return (D && D.crosssource) ? D.crosssource : { pairs: [], coverage: {} };
 }
-function orSummary() {
-  var tables = 0, models = {};
-  D.tables.forEach(function (t) {
-    if (t.group !== "openrouter") return;
-    tables++;
-    t.rows.forEach(function (r) { if (r.m) models[r.m] = 1; });
+function windowCoverage() {
+  var hf = {}, ls = {}, or = {};
+  winTables().forEach(function (t) {
+    var bucket = (t.group === "llm-stats") ? ls : (t.group === "openrouter" ? or : hf);
+    t.rows.forEach(function (r) { if (r.m) bucket[normModel(r.m)] = 1; });
   });
-  return { tables: tables, models: Object.keys(models).length };
+  var both = 0, hfOnly = 0, lsOnly = 0;
+  Object.keys(hf).forEach(function (k) { if (ls[k]) both++; else hfOnly++; });
+  Object.keys(ls).forEach(function (k) { if (!hf[k]) lsOnly++; });
+  return {
+    hf: Object.keys(hf).length, ls: Object.keys(ls).length,
+    both: both, hfOnly: hfOnly, lsOnly: lsOnly,
+    orTables: D.tables.filter(function (t) { return t.group === "openrouter" && inWin(t); }).length,
+    orModels: Object.keys(or).length
+  };
 }
 function rhoBadge(rho) {
   if (rho == null) return '<span class="badge">样本不足</span>';
@@ -1303,52 +1680,62 @@ function rhoBadge(rho) {
 }
 function renderCross() {
   var cs = crossData();
-  var c = cs.coverage || {};
-  var ors = orSummary();
+  var cov = windowCoverage();
   $("crossCoverage").innerHTML = [
-    ["HF 模型数", c.hf_models != null ? c.hf_models : "—", "Hugging Face 6 组数据源"],
-    ["LLM Stats 模型数", c.ls_models != null ? c.ls_models : "—", "LLM Stats 第 7 组数据源"],
-    ["两源都覆盖", c.both != null ? c.both : "—", "可直接对照的模型"],
-    ["仅 HF", c.hf_only != null ? c.hf_only : "—", "LLM Stats 未收录"],
-    ["仅 LLM Stats", c.ls_only != null ? c.ls_only : "—", "HF 未收录"],
-    ["OpenRouter 模型数", ors.tables ? ors.models : "—", "第 8 组；首期不参与配对"]
+    ["窗口内 HF 模型数", cov.hf, "Hugging Face 6 组 · 当前窗口"],
+    ["窗口内 LLM Stats 模型数", cov.ls, "LLM Stats 第 7 组 · 当前窗口"],
+    ["两源都覆盖", cov.both, "可直接对照的模型"],
+    ["仅 HF", cov.hfOnly, "LLM Stats 未收录"],
+    ["仅 LLM Stats", cov.lsOnly, "HF 未收录"],
+    ["窗口内 OpenRouter 模型数", cov.orTables ? cov.orModels : "—", "第 8 组；首期不参与配对"]
   ].map(function (x) {
     return "<div class='stat'><div class='k'>" + x[0] + "</div><div class='v'>" + esc(x[1]) +
       "</div><div class='d'>" + x[2] + "</div></div>";
   }).join("");
 
-  $("crossScopeNote").innerHTML =
-    "<b>覆盖范围（明确降级）：</b>本页的配对、Spearman ρ 与逐模型对照<b>只覆盖 Hugging Face × LLM Stats</b>。" +
-    (ors.tables
-      ? "OpenRouter（本版第 8 组，共 <b>" + ors.tables + "</b> 张表 / <b>" + ors.models + "</b> 个模型）<b>首期不参与配对</b>：" +
-        "它是「价格 × 能力 × Arena Elo」的目录型数据源，其 AA 指数 / Design Arena 属第三方聚合口径，" +
-        "跨源配对需先解决模型名对齐与口径映射；当前只在「能力排行 / 模型查询 / 数据总览」中展示。"
-      : "OpenRouter（第 8 组）当前<b>没有数据</b>：接入后运行 <code class='inline'>uv run refresh_data.py --groups openrouter</code> 再重建本页，即可看到它的榜单（配对仍不参与）。");
-
-  var pairs = cs.pairs || [];
-  $("crossPairsTitle").textContent = "📋 配对总览（" + pairs.length + " 组 · HF × LLM Stats）";
-  var rows = pairs.map(function (p) {
-    if (!p.ok) {
-      return "<tr><td>" + esc(p.label) + "</td><td colspan='5' class='muted small'>榜单缺失</td></tr>";
-    }
-    return "<tr class='clickable' data-pair='" + esc(p.ls) + "'>" +
-      "<td>" + esc(p.label) + "</td>" +
-      "<td class='num'>" + p.n_hf + "</td><td class='num'>" + p.n_ls + "</td>" +
-      "<td class='num'><b>" + p.n_matched + "</b></td>" +
-      "<td>" + rhoBadge(p.spearman) + "</td>" +
-      "<td class='small muted'>" + esc(p.hf_as_of || "—") + " / " + esc(p.ls_as_of || "—") + "</td></tr>";
-  }).join("");
-  $("crossPairs").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr>" +
-    "<th>对照基准</th><th class='num'>HF 模型</th><th class='num'>LS 模型</th><th class='num'>匹配</th>" +
-    "<th>一致性</th><th>数据日期（HF / LS）</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
-  Array.prototype.forEach.call($("crossPairs").querySelectorAll("[data-pair]"), function (el) {
-    el.addEventListener("click", function () {
-      $("crossPairSel").value = this.getAttribute("data-pair");
-      renderCrossDetail();
-    });
+  var allPairs = cs.pairs || [];
+  var inPairs = [], outPairs = [];
+  allPairs.forEach(function (p) {
+    if (!p.ok) { outPairs.push(p); return; }
+    var h = tableById(p.hf), l = tableById(p.ls);
+    if (h && l && inWin(h) && inWin(l)) inPairs.push(p); else outPairs.push(p);
   });
 
-  var usable = pairs.filter(function (p) { return p.ok && p.n_matched > 0; });
+  $("crossScopeNote").innerHTML =
+    "<b>覆盖范围（明确降级）：</b>本页的配对、Spearman ρ 与逐模型对照<b>只覆盖 Hugging Face × LLM Stats</b>。" +
+    "当前窗口 <b>" + esc(winLabel()) + "</b>：窗口内 <b>" + inPairs.length + " / " + allPairs.length + "</b> 组配对可用" +
+    (outPairs.length ? "（窗口外 " + outPairs.length + " 组已隐藏）" : "") + "。" +
+    (cov.orTables
+      ? "OpenRouter（本版第 8 组，窗口内 <b>" + cov.orTables + "</b> 张表 / <b>" + cov.orModels + "</b> 个模型）<b>首期不参与配对</b>：" +
+        "它是「价格 × 能力 × Arena Elo」的目录型数据源，其 AA 指数 / Design Arena 属第三方聚合口径，" +
+        "跨源配对需先解决模型名对齐与口径映射；当前只在「能力排行 / 模型查询 / 数据总览」中展示。"
+      : "OpenRouter（第 8 组）在当前窗口内<b>没有数据</b>：接入后运行 <code class='inline'>uv run refresh_data.py --groups openrouter</code> 再重建本页，即可看到它的榜单（配对仍不参与）。");
+
+  $("crossPairsTitle").textContent = "📋 配对总览（窗口内 " + inPairs.length + " / " + allPairs.length + " 组 · HF × LLM Stats）";
+  if (!inPairs.length) {
+    $("crossPairs").innerHTML = '<div class="empty">窗口内无对照：当前窗口（' + esc(winLabel()) +
+      "）下没有双板都在窗口内的配对，切「全部」查看全量。</div>";
+  } else {
+    var rows = inPairs.map(function (p) {
+      return "<tr class='clickable' data-pair='" + esc(p.ls) + "'>" +
+        "<td>" + esc(p.label) + "</td>" +
+        "<td class='num'>" + p.n_hf + "</td><td class='num'>" + p.n_ls + "</td>" +
+        "<td class='num'><b>" + p.n_matched + "</b></td>" +
+        "<td>" + rhoBadge(p.spearman) + "</td>" +
+        "<td class='small muted'>" + esc(p.hf_as_of || "—") + " / " + esc(p.ls_as_of || "—") + "</td></tr>";
+    }).join("");
+    $("crossPairs").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr>" +
+      "<th>对照基准</th><th class='num'>HF 模型</th><th class='num'>LS 模型</th><th class='num'>匹配</th>" +
+      "<th>一致性</th><th>数据日期（HF / LS）</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+    Array.prototype.forEach.call($("crossPairs").querySelectorAll("[data-pair]"), function (el) {
+      el.addEventListener("click", function () {
+        $("crossPairSel").value = this.getAttribute("data-pair");
+        renderCrossDetail();
+      });
+    });
+  }
+
+  var usable = inPairs.filter(function (p) { return p.n_matched > 0; });
   $("crossPairSel").innerHTML = usable.map(function (p) {
     return "<option value='" + esc(p.ls) + "'>" + esc(p.label) + "（" + p.n_matched + " 个模型可对照）</option>";
   }).join("") || "<option value=''>无可对照数据</option>";
@@ -1356,8 +1743,9 @@ function renderCross() {
 
   $("crossNotes").innerHTML = [
     "<b>为什么要双源：</b>单一数据源无法自证。两个独立来源在同一基准上给出高度一致的名次（ρ≥0.9，如 SWE-Bench Pro、MMLU-Pro、GPQA），说明该基准的结果稳健；名次差异大的地方，通常来自<b>口径不同</b>（HF 侧是人类盲测偏好，LLM Stats 侧是跨榜 TrueSkill 综合）或<b>版本/快照不同</b>。",
-    "<br><b>LLM Stats 的边界：</b>① 覆盖 <b>" + (c.ls_models != null ? c.ls_models : "—") +
-    "</b> 个模型，小于 HF 的 <b>" + (c.hf_models != null ? c.hf_models : "—") + "</b> 个；② 单基准分数在 LLM Stats 侧全部标注为<b>自报未审计</b>（is_self_reported=true / verified=false）；③ 综合榜是 TrueSkill 跨榜聚合，<b>不能</b>与单基准分数直接比数值；④ 同一模型在 LLM Stats 可能有多个版本条目，本管线已按模型名去重（保留最优分）。",
+    "<br><b>LLM Stats 的边界：</b>① 窗口内覆盖 <b>" + cov.ls +
+    "</b> 个模型，小于 HF 的 <b>" + cov.hf + "</b> 个；② 单基准分数在 LLM Stats 侧全部标注为<b>自报未审计</b>（is_self_reported=true / verified=false）；③ 综合榜是 TrueSkill 跨榜聚合，<b>不能</b>与单基准分数直接比数值；④ 同一模型在 LLM Stats 可能有多个版本条目，本管线已按模型名去重（保留最优分）。",
+    "<br><b>窗口口径：</b>本页只统计<b>当前窗口（" + esc(winLabel()) + "）内</b>的榜单；窗口外的表不参与覆盖度与配对（上方「窗口外 N 组」会提示差额），切「全部」查看全量口径。",
     "<br><b>匹配口径：</b>模型名去掉 owner 前缀（如 <code class='inline'>moonshotai/</code>）、括号后缀（如 <code class='inline'>(xHigh)</code>）、大小写与符号后比较。同名但实际不同版本的模型可能被误配，逐模型对照页可直接核对原始名次与分数。",
     "<br><b>OpenRouter 为什么不在对照里：</b>① 它的分数来自 Artificial Analysis / Design Arena 的<b>第三方聚合</b>，与 HF 官方榜、LLM Stats 自报分不同基准、不同量纲，找不到可直接对齐的基准 id；" +
     "② 它的模型主键是 <code class='inline'>org/model</code>（含 <code class='inline'>:free</code> 变体），与另两源命名体系差异更大，直接归一化匹配会产生大量假配对。" +
@@ -1369,7 +1757,7 @@ function renderCrossDetail() {
   var sel = $("crossPairSel") ? $("crossPairSel").value : "";
   var p = (cs.pairs || []).filter(function (x) { return x.ls === sel; })[0];
   if (!p || !p.n_matched) {
-    $("crossDetail").innerHTML = "<div class='empty'>该对照基准下没有可匹配的模型（两源模型命名或覆盖范围不同）。</div>";
+    $("crossDetail").innerHTML = "<div class='empty'>该对照基准下没有可匹配的模型（两源模型命名/覆盖不同，或该配对已不在当前窗口内）。</div>";
     return;
   }
   var body = p.matched.map(function (m) {
@@ -1394,6 +1782,8 @@ function exportCross() {
   var lines = ["pair,hf_board,ls_board,model,organization,hf_rank,hf_score,ls_rank,ls_score,delta"];
   (cs.pairs || []).forEach(function (p) {
     if (!p.ok) return;
+    var h = tableById(p.hf), l = tableById(p.ls);
+    if (!h || !l || !inWin(h) || !inWin(l)) return;
     p.matched.forEach(function (m) {
       lines.push([p.label, p.hf, p.ls, m.model, m.org, m.hf_rank, m.hf_score, m.ls_rank, m.ls_score, m.delta]
         .map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","));
@@ -1402,7 +1792,7 @@ function exportCross() {
   var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "双源对照.csv";
+  a.download = "双源对照" + (S.win === "all" ? "" : "-窗口" + S.win + "月") + ".csv";
   a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
 }
@@ -1412,10 +1802,43 @@ function initCross() {
   var s = $("crossPairSel"); if (s) s.addEventListener("change", renderCrossDetail);
 }
 
+function windowStats() {
+  var ts = winTables();
+  var models = {}, sources = {}, groups = {}, dates = [], staleN = 0;
+  ts.forEach(function (t) {
+    if (staleInfo(t).stale) staleN++;
+    var nd = normDay(t.as_of);
+    if (nd) dates.push(nd);
+    sources[(t.source || "") + "|" + (t.url || "")] = 1;
+    var g = groups[t.group] || (groups[t.group] = { n_tables: 0, n_rows: 0, models: {} });
+    g.n_tables++;
+    g.n_rows += t.n;
+    t.rows.forEach(function (r) {
+      if (!r.m) return;
+      models[r.m] = 1;
+      g.models[r.m] = 1;
+    });
+  });
+  dates.sort();
+  var by_group = groupList().filter(function (gr) { return groups[gr.id]; }).map(function (gr) {
+    var g = groups[gr.id];
+    return { id: gr.id, title: gr.title, short: gr.short, n_tables: g.n_tables,
+             n_rows: g.n_rows, n_models: Object.keys(g.models).length };
+  });
+  return {
+    n_tables: ts.length,
+    n_rows: ts.reduce(function (s, t) { return s + t.n; }, 0),
+    n_models: Object.keys(models).length,
+    n_sources: Object.keys(sources).length,
+    n_stale: staleN,
+    date_min: dates[0] || null,
+    date_max: dates[dates.length - 1] || null,
+    by_group: by_group
+  };
+}
 function renderAbout() {
-  var st = D.meta.stats;
-  var groups = groupList();
-  var nonEmpty = groups.filter(function (g) { return groupTables(g.id) > 0; });
+  var st = windowStats();
+  var nonEmpty = st.by_group;
   var labels = [];
   nonEmpty.forEach(function (g) {
     var lab = g.id === "openrouter" ? "OpenRouter" : (g.id === "llm-stats" ? "LLM Stats" : "HF");
@@ -1424,18 +1847,19 @@ function renderAbout() {
   var cnNum = ["", "单", "双", "三", "四", "五"];
   var srcCaption = labels.join(" + ") + (labels.length > 1 ? " " + cnNum[labels.length] + "源" : " 单源");
   $("aboutStats").innerHTML = [
-    ["榜单总数", st.n_tables, nonEmpty.length + " 个数据分组"],
-    ["模型条目", st.n_rows, "全部榜单合计"],
+    ["有效基础", st.n_tables + " / " + WIN.nTotal, "张榜 · 窗口 " + winLabel() + "（按 as_of 表级过滤）"],
+    ["模型条目", st.n_rows, "有效基础内合计"],
     ["不同模型", st.n_models, "按模型名去重"],
     ["数据来源", st.n_sources, srcCaption],
     ["数据日期", st.date_max || "—", "范围 " + (st.date_min || "—") + " ~ " + (st.date_max || "—")],
-    ["⚠️ 陈旧榜", st.stale_tables, "距今天 >180 天"],
-    ["未取数 / 跳过", st.n_failed, "见下方清单"]
+    ["⚠️ 陈旧榜", st.n_stale, "距今天 >180 天（视图期重算）"],
+    ["窗口外", WIN.nOut, "含无日期 " + WIN.noDate + " 张；切「全部」查看"],
+    ["未取数 / 跳过", D.meta.stats.n_failed, "见下方清单"]
   ].map(function (x) {
     return "<div class='stat'><div class='k'>" + x[0] + "</div><div class='v'>" + esc(x[1]) + "</div><div class='d'>" + x[2] + "</div></div>";
   }).join("");
 
-  var maxRows = Math.max.apply(null, st.by_group.map(function (g) { return g.n_rows; }));
+  var maxRows = Math.max.apply(null, st.by_group.map(function (g) { return g.n_rows; }).concat([1]));
   $("aboutGroups").innerHTML = "<div class='chart'>" + st.by_group.map(function (g) {
     var w = 12 + 88 * (g.n_rows / maxRows);
     return "<div class='bar-row clickable' data-group='" + esc(g.id) + "'>" +
@@ -1457,10 +1881,16 @@ function renderAbout() {
   });
 
   $("aboutHeadlines").innerHTML = D.headlines.map(function (h) {
-    if (!h.ok) return "<div class='headline-card'><div class='lbl'>" + esc(h.label) + "</div><div class='win muted'>未收录</div></div>";
+    var tb = h.ok ? tableById(h.board) : null;
+    if (!h.ok || !tb) return "<div class='headline-card'><div class='lbl'>" + esc(h.label) + "</div><div class='win muted'>未收录</div></div>";
+    if (!inWin(tb)) {
+      return "<div class='headline-card' data-board='" + esc(h.board) + "'><div class='lbl'>" + esc(h.label) +
+        '</div><div class="win muted">窗口外（' + esc(dateFmt(h.as_of)) + "）</div></div>";
+    }
+    var si = staleInfo(tb);
     var t1 = h.top[0];
     return "<div class='headline-card' data-board='" + esc(h.board) + "'>" +
-      "<div class='lbl'>" + esc(h.label) + (h.stale ? ' <span class="badge warn">陈旧</span>' : "") + "</div>" +
+      "<div class='lbl'>" + esc(h.label) + (si.stale ? ' <span class="badge warn">陈旧</span>' : "") + "</div>" +
       "<div class='win'>" + esc(t1.model) + "</div>" +
       "<div class='sc'>" + fmtScore(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
   }).join("");
@@ -1469,7 +1899,7 @@ function renderAbout() {
   });
 
   var src = {};
-  D.tables.forEach(function (t) {
+  winTables().forEach(function (t) {
     var k = (t.source || "") + "|" + (t.url || "");
     var o = src[k] || (src[k] = { name: t.source || "—", url: t.url || "", tables: 0, rows: 0 });
     o.tables++; o.rows += t.n;
@@ -1492,13 +1922,20 @@ function renderAbout() {
       }).join("") + "</tbody></table></div>";
   }
 
-  $("aboutMethod").innerHTML = METHOD_TEXT;
+  var windowNote = "<br>⑨ <b>时间窗口（有效数据基础）</b>：当前窗口 <b>" + esc(winLabel()) + "</b>" +
+    (WIN.cutoff ? "（截止 " + esc(WIN.cutoff) + "）" : "（不过滤）") +
+    "；有效基础 <b>" + WIN.nIn + "/" + WIN.nTotal + "</b> 张榜、<b>" + WIN.nRowsIn + "</b> 条；窗口外 <b>" + WIN.nOut +
+    "</b> 张" + (WIN.noDate ? "（其中无日期 " + WIN.noDate + " 张）" : "") + "。" +
+    "窗口只过滤<b>展示与统计</b>，不删除 raw/csv 全量数据；切换「全部」可查看全量口径。" +
+    "OpenRouter 组 as_of=目录抓取日（源方无逐榜日期），其「刷新即新鲜」为已知口径限制。";
+  $("aboutMethod").innerHTML = METHOD_TEXT + windowNote;
 
   var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 19) : "—";
   var groupsHtml = groupList().map(function (g) {
     return "<tr><td>" + esc(g.title) + "</td><td class='mono small'>" + esc(g.generated_at ? g.generated_at.replace("T", " ").slice(0, 19) : "—") + "</td></tr>";
   }).join("");
   $("aboutUpdates").innerHTML = "<div class='kv'><span class='k'>界面数据生成</span><span class='mono'>" + esc(gen) + "</span>" +
+    "<span class='k'>当前窗口</span><span>" + esc(winLabel()) + "（有效基础 " + WIN.nIn + "/" + WIN.nTotal + " 张榜 · " + WIN.nRowsIn + " 条）</span>" +
     "<span class='k'>更新方式</span><span>运行 <code class='inline'>uv run refresh_data.py</code> 或启动本地服务后点击右上角「一键更新数据」</span></div>" +
     "<div class='scroll-x' style='margin-top:10px'><table class='data'><thead><tr><th>数据分组</th><th>原始数据生成时间</th></tr></thead><tbody>" + groupsHtml + "</tbody></table></div>";
 }
@@ -1638,6 +2075,7 @@ function boot() {
   loadData(function (data) {
     if (!data) { showLoadError(); return; }
     D = data;
+    initWinBar();
     initMeta();
     initCap();
     initTask();
@@ -1659,6 +2097,7 @@ function boot() {
     });
     bindKeys();
     parseHash();
+    window.addEventListener("hashchange", function () { parseHash(); });
     checkServer();
   });
 }
