@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# 浏览器/调试
+.playwright-mcp/
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── 生成物（可由 raw/ 重新生成，不进版本库，避免每次更新产生巨量 diff）──
+csv/
+ui/data.js
+ui/data.json
+
+# ── 归档区（README 明确「可整体删除」）──
+archive/
+
+# ── 机密（本项目不保存任何 key；防止误提交）──
+.env
+.env.*
+*.key
+secrets.env

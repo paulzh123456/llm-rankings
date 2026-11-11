@@ -1,0 +1,31 @@
+services:
+  ui:
+    build: .
+    image: llm-rankings-ui:latest
+    container_name: llm-rankings-ui
+    ports:
+      # 只发布到宿主机回环地址：外网/局域网均无法访问（与原生模式的 127.0.0.1 安全边界一致）
+      - "127.0.0.1:8765:8765"
+    volumes:
+      # 工作区整体挂载为容器 /app：容器内「一键更新」写回的 raw/ csv/ ui/data.js
+      # 就是宿主机上的真实文件（报告/派工表/界面数据三处自动同步）
+      - .:/app
+      # uv 依赖缓存跨容器重建保留，避免每次更新重新下载 pandas/pyarrow
+      - uv-cache:/root/.cache/uv
+    environment:
+      - TZ=Asia/Shanghai
+      # LLM Stats 取数需要 API key：从宿主机同名环境变量透传（不落盘、不写进任何配置文件）。
+      # 未设置时 llmstats 组会告警并保留旧快照，其余分组不受影响。
+      # Windows 一次性用法（只影响当前 powershell 进程）：
+      #   $env:LLMSTAT_API_KEY = ((Get-Content "$HOME\.dsh\.env" | Select-String '^LLMSTAT_API_KEY=').Line -split '=',2)[1]
+      - LLMSTAT_API_KEY=${LLMSTAT_API_KEY:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8765/api/ping', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  uv-cache:

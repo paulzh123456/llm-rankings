@@ -1,0 +1,310 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""llm-rankings 可视化界面的本地服务：静态托管 ui/ + 一键更新 API。
+
+用法：
+  uv run ui/serve_ui.py                 # 启动服务并打印地址（默认 127.0.0.1:8765）
+  uv run ui/serve_ui.py --port 9000     # 指定端口
+  uv run ui/serve_ui.py --open          # 启动后自动打开浏览器
+
+安全边界（刻意做窄）：
+  * 只绑定 127.0.0.1（不对外网暴露）；
+  * 只允许 Host 为 127.0.0.1/localhost 的请求（防 DNS rebinding）；
+  * POST /api/update 只接受白名单分组，且只执行本项目固定的数据管线命令，
+    不执行任意用户输入。
+
+API：
+  GET  /api/ping     → {"ok":true,"app":...,"version":...,"last_update":...}
+  GET  /api/status   → {"running":bool,"ok":bool|null,"steps":[...],"log":[...]}
+  POST /api/update   ← {"groups":["lmarena","official"]} → 启动后台更新
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import webbrowser
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent          # llm-rankings/ui
+ROOT = HERE.parent                              # llm-rankings
+APP_VERSION = "2.0.0"
+ALLOWED_GROUPS = {"lmarena", "official", "code", "misc", "audio", "llmstats"}
+
+STEP_NAMES = {
+    "fetch:lmarena": "拉取 LMArena 榜单（22 个 config）",
+    "fetch:official": "拉取 HF 官方基准（58 个官方榜）",
+    "fetch:code": "拉取代码与软件工程榜",
+    "fetch:misc": "拉取嵌入/检索与其他专项",
+    "fetch:audio": "拉取语音榜（暂无自动脚本）",
+    "fetch:llmstats": "拉取 LLM Stats（16 综合榜 + 20 基准榜）",
+    "rebuild:report": "重建主报告与 CSV",
+    "rebuild:routing": "重建派工速查表",
+    "rebuild:task-matrix": "重建五大任务 Top10",
+    "rebuild:ui": "重建界面数据 data.js",
+}
+
+_lock = threading.Lock()
+_job: dict = {
+    "running": False,
+    "ok": None,
+    "error": None,
+    "started_at": None,
+    "finished_at": None,
+    "steps": [],
+    "log": [],
+}
+
+
+def _now() -> str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _reset_steps(groups: list[str]) -> list[dict]:
+    steps = []
+    for g in groups:
+        sid = f"fetch:{g}"
+        steps.append({"id": sid, "name": STEP_NAMES.get(sid, sid), "status": "pending", "detail": ""})
+    for sid in ("rebuild:report", "rebuild:routing", "rebuild:task-matrix", "rebuild:ui"):
+        steps.append({"id": sid, "name": STEP_NAMES[sid], "status": "pending", "detail": ""})
+    return steps
+
+
+def _set_step(steps: list[dict], sid: str, status: str, detail: str) -> None:
+    for s in steps:
+        if s["id"] == sid:
+            s["status"] = status
+            if detail:
+                s["detail"] = detail
+            return
+    steps.append({"id": sid, "name": STEP_NAMES.get(sid, sid), "status": status, "detail": detail})
+
+
+def _run_update(groups: list[str]) -> None:
+    """后台线程：跑 refresh_data.py，解析 [step] 行更新进度。"""
+    global _job
+    cmd = [uv_exe(), "run", str(ROOT / "refresh_data.py"), "--groups", ",".join(groups)]
+    env = {"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            cwd=str(ROOT),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+            env={**__import__("os").environ, **env},
+        )
+    except Exception as exc:  # noqa: BLE001
+        with _lock:
+            _job["running"] = False
+            _job["ok"] = False
+            _job["error"] = f"无法启动更新进程：{exc}"
+            _job["finished_at"] = _now()
+            _job["log"].append(f"❌ {exc}")
+        return
+
+    assert proc.stdout is not None
+    for raw in proc.stdout:
+        line = raw.rstrip("\n")
+        with _lock:
+            _job["log"].append(line)
+            if len(_job["log"]) > 500:
+                del _job["log"][: len(_job["log"]) - 500]
+            if line.startswith("[step]"):
+                parts = [p.strip() for p in line[len("[step]"):].split("|")]
+                if len(parts) >= 2:
+                    _set_step(_job["steps"], parts[0], parts[1],
+                              " | ".join(parts[2:]) if len(parts) > 2 else "")
+    code = proc.wait()
+    with _lock:
+        _job["running"] = False
+        _job["ok"] = code == 0
+        _job["error"] = None if code == 0 else f"刷新脚本退出码 {code}"
+        _job["finished_at"] = _now()
+        _job["log"].append(f"== 结束（退出码 {code}）==")
+
+
+def uv_exe() -> str:
+    return shutil.which("uv") or "uv"
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = f"llm-rankings-ui/{APP_VERSION}"
+
+    # ---------- helpers ----------
+    def _host_ok(self) -> bool:
+        host = (self.headers.get("Host") or "").split(":")[0].lower()
+        return host in ("127.0.0.1", "localhost", "[::1]")
+
+    def _json(self, obj, code: int = 200) -> None:
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _file(self, path: Path) -> None:
+        if not path.is_file():
+            self.send_error(404, "Not Found")
+            return
+        ctype = {
+            ".html": "text/html; charset=utf-8",
+            ".js": "application/javascript; charset=utf-8",
+            ".json": "application/json; charset=utf-8",
+            ".css": "text/css; charset=utf-8",
+            ".svg": "image/svg+xml",
+            ".png": "image/png",
+            ".ico": "image/x-icon",
+        }.get(path.suffix.lower(), "application/octet-stream")
+        data = path.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store, max-age=0")
+        self.end_headers()
+        self.wfile.write(data)
+
+    # ---------- routes ----------
+    def do_GET(self) -> None:  # noqa: N802
+        if not self._host_ok():
+            self.send_error(403, "Forbidden host")
+            return
+        path = self.path.split("?")[0]
+        if path == "/api/ping":
+            self._json({
+                "ok": True,
+                "app": "llm-rankings-ui",
+                "version": APP_VERSION,
+                "pid": __import__("os").getpid(),
+                "last_update": _job.get("finished_at"),
+                "data_js": (HERE / "data.js").stat().st_mtime_ns if (HERE / "data.js").exists() else None,
+            })
+            return
+        if path == "/api/status":
+            with _lock:
+                self._json({
+                    "running": _job["running"],
+                    "ok": _job["ok"],
+                    "error": _job["error"],
+                    "started_at": _job["started_at"],
+                    "finished_at": _job["finished_at"],
+                    "steps": list(_job["steps"]),
+                    "log": list(_job["log"][-120:]),
+                })
+            return
+        if path in ("/", "/index.html"):
+            self._file(HERE / "index.html")
+            return
+        # 只允许 ui/ 目录内的静态文件
+        rel = path.lstrip("/").replace("\\", "/")
+        target = (HERE / rel).resolve()
+        try:
+            target.relative_to(HERE.resolve())
+        except ValueError:
+            self.send_error(403, "Forbidden path")
+            return
+        self._file(target)
+
+    def do_POST(self) -> None:  # noqa: N802
+        global _job
+        if not self._host_ok():
+            self.send_error(403, "Forbidden host")
+            return
+        # 简单的 CSRF 防护：要求 JSON Content-Type；若带 Origin，必须同源
+        origin = self.headers.get("Origin")
+        if origin:
+            ok_origin = origin.startswith("http://127.0.0.1:") or origin.startswith("http://localhost:")
+            if not ok_origin:
+                self._json({"error": "拒绝跨源请求"}, 403)
+                return
+        if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+            self._json({"error": "需要 application/json"}, 415)
+            return
+        if self.path.split("?")[0] != "/api/update":
+            self.send_error(404, "Not Found")
+            return
+        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            payload = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+        except Exception:  # noqa: BLE001
+            self._json({"error": "请求体不是合法 JSON"}, 400)
+            return
+        groups = payload.get("groups") or ["lmarena", "official", "llmstats"]
+        if isinstance(groups, str):
+            groups = [g.strip() for g in groups.split(",") if g.strip()]
+        groups = [g for g in groups if g in ALLOWED_GROUPS]
+        if not groups:
+            self._json({"error": "没有合法的数据分组（可选：lmarena / official / llmstats / code / misc）"}, 400)
+            return
+        with _lock:
+            if _job["running"]:
+                self._json({"error": "已有更新任务在运行，请等待完成", "running": True}, 409)
+                return
+            _job.update({
+                "running": True,
+                "ok": None,
+                "error": None,
+                "started_at": _now(),
+                "finished_at": None,
+                "steps": _reset_steps(groups),
+                "log": [f"== 开始更新（分组：{', '.join(groups)}）=="],
+            })
+        threading.Thread(target=_run_update, args=(groups,), daemon=True).start()
+        self._json({"started": True, "groups": groups})
+
+    def log_message(self, fmt: str, *args) -> None:  # 精简访问日志
+        sys.stderr.write("[%s] %s\n" % (time.strftime("%H:%M:%S"), fmt % args))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="llm-rankings 可视化界面本地服务")
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--host", default="127.0.0.1",
+                    help="监听地址；Docker 内运行用 0.0.0.0（对外仍由端口映射 + Host 校验限制）")
+    ap.add_argument("--open", action="store_true", help="启动后自动打开浏览器")
+    args = ap.parse_args()
+
+    if not (HERE / "index.html").exists():
+        print(f"错误：找不到 {HERE / 'index.html'}", file=sys.stderr)
+        return 1
+    if not (HERE / "data.js").exists():
+        print("提示：ui/data.js 不存在，先运行 `uv run build_ui_data.py` 生成界面数据。",
+              file=sys.stderr)
+
+    httpd = ThreadingHTTPServer((args.host, args.port), Handler)
+    shown_host = "127.0.0.1" if args.host in ("0.0.0.0", "::") else args.host
+    url = f"http://{shown_host}:{args.port}/"
+    print("=" * 66)
+    print("  大模型能力排行榜 · 可视化控制台")
+    print(f"  地址：{url}" + ("（Docker 容器内）" if args.host != "127.0.0.1" else ""))
+    print(f"  根目录：{ROOT}")
+    print("  一键更新：页面右上角按钮（或命令行 uv run refresh_data.py）")
+    print("  停止服务：Ctrl+C")
+    print("=" * 66)
+    if args.open:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\n已停止。")
+    finally:
+        httpd.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ELLM%3C/text%3E%3C/svg%3E">
+<title>大模型能力排行榜 · 可视化控制台</title>
+<style>
+:root{
+  --bg:#f5f6fa; --card:#fff; --ink:#1c2033; --muted:#6b7280; --line:#e5e7ef;
+  --primary:#4f46e5; --primary-2:#7c3aed; --ok:#059669; --warn:#b45309; --err:#dc2626;
+  --gold:#f59e0b; --silver:#94a3b8; --bronze:#c2703f;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;color:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;
+  padding:12px 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:40px;height:40px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;
+  font-weight:800;letter-spacing:.5px;box-shadow:0 4px 12px rgba(79,70,229,.35);
+}
+.brand-text{min-width:0}
+.brand-text h1{margin:0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pill{
+  font-size:11px;font-weight:700;color:#4c1d95;background:#ede9fe;
+  border:1px solid #ddd6fe;border-radius:999px;padding:1px 8px;letter-spacing:.3px;
+}
+.sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.srv{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:inline-block;transition:.2s}
+.srv.on{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.15)}
+.srv.off{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+.btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:8px 14px;border-radius:10px;font-weight:600;transition:.15s;white-space:nowrap;
+}
+.btn:hover{border-color:#c7cbe0;background:#fafaff}
+.btn.primary{
+  border:none;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  box-shadow:0 4px 14px rgba(79,70,229,.3);
+}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-size:18px;padding:4px 8px}
+.btn.sm{padding:4px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap;position:sticky;top:65px;z-index:25;background:linear-gradient(var(--bg) 70%,rgba(245,246,250,0))}
+.tab{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  padding:8px 14px;border-radius:999px;font-weight:600;transition:.15s;
+}
+.tab:hover{color:var(--ink);background:#eceef7}
+.tab.active{background:#fff;color:var(--primary);border-color:var(--line);box-shadow:var(--shadow)}
+
+main{padding:14px 22px 60px;max-width:1560px;margin:0 auto}
+.panel[hidden]{display:none}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0;font-size:17px;font-weight:700}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:700;color:#374151}
+.card-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.card-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace}
+.grid-2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+@media (max-width:1080px){.grid-2{grid-template-columns:1fr}}
+
+/* ---------- filters ---------- */
+.filters{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+.field.grow{flex:1;min-width:260px}
+.field select,.field input{
+  border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;
+  font-size:13px;font-weight:500;color:var(--ink);outline:none;min-width:120px;
+}
+.field select:focus,.field input:focus{border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+.field.grow select{width:100%}
+
+/* ---------- badges & chips ---------- */
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;
+  border-radius:999px;padding:2px 9px;border:1px solid var(--line);background:#f8fafc;color:#475569;white-space:nowrap}
+.badge.g-official-bench{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.badge.g-arena-text{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.badge.g-arena-media{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.badge.g-code-bench{background:#fef3c7;border-color:#fde68a;color:#92400e}
+.badge.g-audio-bench{background:#fdf2f8;border-color:#fbcfe8;color:#9d174d}
+.badge.g-misc-bench{background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6}
+.badge.g-llm-stats{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.badge.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.badge.ok{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.badge.info{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.badge.err{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.chip{display:inline-block;font-size:11px;color:#475569;background:#f3f4f6;border:1px solid #e5e7eb;
+  border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0;white-space:nowrap}
+.chip.ev{background:#eef2ff;border-color:#c7d2fe;color:#3730a3;cursor:pointer}
+.chip.ev:hover{background:#e0e7ff}
+
+/* ---------- charts ---------- */
+.chart{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:26px minmax(0,1fr) 64px;align-items:center;gap:10px}
+.bar-rank{font-weight:800;font-size:12px;color:#94a3b8;text-align:right}
+.bar-row.top1 .bar-rank{color:var(--gold)}
+.bar-row.top2 .bar-rank{color:var(--silver)}
+.bar-row.top3 .bar-rank{color:var(--bronze)}
+.bar-main{position:relative;background:#f1f3f9;border-radius:8px;height:30px;overflow:hidden;display:flex;align-items:center}
+.bar-fill{position:absolute;inset:0 auto 0 0;border-radius:8px;
+  background:linear-gradient(90deg,#6366f1,#a78bfa);opacity:.9}
+.bar-row.top1 .bar-fill{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.bar-row.top2 .bar-fill{background:linear-gradient(90deg,#64748b,#94a3b8)}
+.bar-row.top3 .bar-fill{background:linear-gradient(90deg,#b45309,#d97706)}
+.bar-label{position:relative;z-index:1;padding:0 10px;font-size:12.5px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#111827}
+.bar-val{font-variant-numeric:tabular-nums;font-weight:700;font-size:12.5px;text-align:right;color:#111827}
+.bar-row.clickable{cursor:pointer}
+.bar-row.clickable:hover .bar-main{outline:2px solid #c7d2fe}
+
+/* ---------- tables ---------- */
+.scroll-x{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+table.data{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+table.data th,table.data td{padding:9px 12px;border-bottom:1px solid #eef0f6;text-align:left;vertical-align:middle}
+table.data thead th{
+  position:sticky;top:0;background:#f8f9fd;font-size:12px;color:#475569;
+  font-weight:700;white-space:nowrap;z-index:1;border-bottom:1px solid var(--line)
+}
+table.data tbody tr:hover{background:#fafbff}
+table.data tbody tr:last-child td{border-bottom:none}
+table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums}
+.rank-cell{font-weight:800;color:#64748b;font-variant-numeric:tabular-nums}
+tr.r1 .rank-cell{color:var(--gold)}
+tr.r2 .rank-cell{color:var(--silver)}
+tr.r3 .rank-cell{color:var(--bronze)}
+.model-link{font-weight:600;color:#1e293b;cursor:pointer}
+.model-link:hover{color:var(--primary);text-decoration:underline}
+.org{color:#64748b;font-size:12px}
+.score{font-weight:700;font-variant-numeric:tabular-nums}
+.tiny-bar{height:6px;border-radius:4px;background:#eef2ff;min-width:70px;position:relative;overflow:hidden}
+.tiny-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#818cf8,#a78bfa);border-radius:4px}
+td.nowrap,th.nowrap{white-space:nowrap}
+
+/* ---------- stat cards ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:linear-gradient(180deg,#fff,#fbfbff);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:600}
+.stat .v{font-size:24px;font-weight:800;margin-top:2px;letter-spacing:-.5px}
+.stat .d{font-size:11px;color:#94a3b8;margin-top:2px}
+
+/* ---------- misc blocks ---------- */
+.note{background:#f8fafc;border:1px dashed #dbe1ee;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#475569}
+.note b{color:#334155}
+.kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 10px;font-size:12.5px;margin-top:10px}
+.kv .k{color:var(--muted);font-weight:600}
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#92400e}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+code.inline{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;font-size:12px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;font-size:12.5px;overflow:auto}
+.headline-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s}
+.headline-card:hover{border-color:#c7d2fe;box-shadow:var(--shadow);transform:translateY(-1px)}
+.headline-card .lbl{font-size:12px;color:var(--muted);font-weight:600}
+.headline-card .win{font-size:13.5px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.headline-card .sc{font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
+
+/* ---------- modal ---------- */
+.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);z-index:60;display:grid;place-items:center;padding:20px}
+.modal-mask[hidden]{display:none}
+.modal{background:#fff;border-radius:16px;width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(15,23,42,.3)}
+.modal-head{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal-head h3{margin:0;font-size:16px}
+.modal-head .x{margin-left:auto;border:none;background:transparent;font-size:22px;color:#94a3b8;line-height:1}
+.modal-body{padding:18px 20px;overflow:auto}
+.modal-foot{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.modal-foot .muted{margin-right:auto}
+.upd-status{display:flex;align-items:center;gap:8px;border-radius:10px;padding:10px 12px;font-weight:600;font-size:13px;margin-bottom:14px}
+.upd-status.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857}
+.upd-status.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.upd-groups{display:flex;flex-direction:column;gap:8px;margin:8px 0 14px}
+.upd-groups label{display:flex;align-items:center;gap:8px;font-size:13px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.upd-groups label:hover{background:#fafaff}
+.upd-groups label.disabled{opacity:.55;cursor:not-allowed}
+.steps{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.step{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.step .ic{width:18px;text-align:center}
+.step .nm{font-weight:600;min-width:120px}
+.step .dt{color:var(--muted)}
+.log{background:#0f172a;color:#cbd5e1;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.5;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin-top:10px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;
+  padding:9px 16px;border-radius:999px;font-size:13px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  .topbar{flex-wrap:wrap}
+  .topbar .actions{margin-left:0;width:100%;justify-content:flex-end}
+  .tabs{top:auto;position:static}
+  .bar-row{grid-template-columns:22px minmax(0,1fr) 56px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">LLM</div>
+    <div class="brand-text">
+      <h1>大模型能力排行榜<span class="pill">TOP 30</span><span class="pill" style="color:#9a3412;background:#fff7ed;border-color:#fed7aa">HF + LLM Stats</span></h1>
+      <div class="sub" id="metaLine">正在加载数据…</div>
+    </div>
+  </div>
+  <div class="actions">
+    <span class="srv" id="srvDot" title="本地更新服务：检测中…"></span>
+    <button class="btn ghost" id="btnHelp" title="使用说明">?</button>
+    <button class="btn primary" id="btnUpdate">🔄 一键更新数据</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="cap">📊 能力排行 Top30</button>
+  <button class="tab" data-tab="task">🎯 任务执行 Top10</button>
+  <button class="tab" data-tab="route">🧭 派工速查</button>
+  <button class="tab" data-tab="cross">🔀 双源对照</button>
+  <button class="tab" data-tab="model">🔍 模型查询</button>
+  <button class="tab" data-tab="about">ℹ️ 数据总览</button>
+</nav>
+
+<main>
+  <section class="panel" id="panel-cap">
+    <div class="card filters">
+      <label class="field"><span>① 选择分组</span><select id="capGroup"></select></label>
+      <label class="field grow"><span>② 选择榜单</span><select id="capTable"></select></label>
+      <label class="field"><span>快速筛选榜单</span><input id="capQuery" placeholder="如：中文 / coding / OCR / 数学" autocomplete="off"></label>
+      <label class="field"><span>显示条数</span>
+        <select id="capTopN">
+          <option value="10">Top 10</option>
+          <option value="30" selected>Top 30</option>
+          <option value="0">全部</option>
+        </select>
+      </label>
+    </div>
+    <div id="capInfo"></div>
+    <div class="grid-2">
+      <div class="card"><h3>📈 名次条形图 <span class="muted small" id="chartHint"></span></h3><div class="chart" id="capChart"></div></div>
+      <div class="card"><h3>📝 榜单口径与提示</h3><div id="capNotes"></div></div>
+    </div>
+    <div class="card" id="capTableCard">
+      <div class="card-head"><h3 id="capTableTitle">🏆 完整榜单</h3>
+        <div class="actions">
+          <button class="btn sm" id="btnExport">⬇ 导出 CSV</button>
+          <button class="btn sm" id="btnCopyLink">🔗 复制直链</button>
+        </div>
+      </div>
+      <div id="capTableBody"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-task" hidden>
+    <div class="card filters">
+      <label class="field grow"><span>① 选择任务</span><select id="taskSel"></select></label>
+      <div class="field" style="align-self:center">
+        <span class="muted small">合成方法：每榜取 Top10 切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选</span>
+      </div>
+    </div>
+    <div id="taskInfo"></div>
+    <div class="grid-2">
+      <div class="card"><h3>📈 综合名次条形图（越短越好）</h3><div class="chart" id="taskChart"></div></div>
+      <div class="card"><h3>🧩 合成用的榜单</h3><div id="taskBoards"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>🏆 任务执行 Top10</h3>
+        <div class="actions"><button class="btn sm" id="btnExportTask">⬇ 导出 CSV</button></div>
+      </div>
+      <div id="taskTable"></div>
+    </div>
+    <div class="card" id="taskSingleCard" hidden>
+      <h3>⚠️ 单榜突出、未达「≥2 榜」门槛</h3>
+      <div class="muted small" style="margin-bottom:8px">这些模型只在 1 张榜进入 Top10（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。</div>
+      <div id="taskSingle"></div>
+    </div>
+    <div id="taskExtras"></div>
+  </section>
+
+  <section class="panel" id="panel-route" hidden>
+    <div class="card filters">
+      <label class="field grow"><span>🔎 搜索任务场景</span><input id="routeQuery" placeholder="如：数学 / 代码 / OCR / 语音 / Agent" autocomplete="off"></label>
+      <div class="field"><span>信号性质</span>
+        <div id="routeSignal" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>🧭 37 个任务场景 → 首选模型</h3>
+        <div class="actions"><button class="btn sm" id="btnExportRoute">⬇ 导出 CSV</button></div>
+      </div>
+      <div class="muted small" style="margin:6px 0 10px">
+        规则：任务有客观对错 → 只看「客观」口径；任务主观（要好用）→ 才用「偏好」口径。
+        与第 2 名 CI 重叠的「第一」不具统计显著性（表中已标注）。
+      </div>
+      <div id="routeTable"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-cross" hidden>
+    <div class="card">
+      <div class="card-head"><h2>🔀 双源对照：Hugging Face × LLM Stats</h2></div>
+      <div class="muted small" style="margin-top:6px">
+        同一份数据用两个独立数据源交叉验证：<b>同基准</b>下名次高度一致 → 数据可信；
+        口径不同（人类偏好 vs 跨榜综合）时名次差异 → 说明选择哪个榜取决于你的决策场景。
+        模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。
+      </div>
+      <div class="stat-grid" id="crossCoverage" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>📋 配对总览（11 组）</h3>
+        <div class="actions"><button class="btn sm" id="btnExportCross">⬇ 导出 CSV</button></div>
+      </div>
+      <div class="muted small" style="margin-bottom:8px">
+        <b>Spearman ρ</b> = 两源名次的秩相关系数（越接近 1 越一致；样本 &lt;3 不计算）。
+        <b>Δ名次</b> = HF 名次 − LLM Stats 名次（正数 = LLM Stats 排得更靠前）。
+      </div>
+      <div id="crossPairs"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>🔬 逐模型名次对照</h3>
+        <label class="field" style="margin-left:auto;min-width:320px"><span>选择对照基准</span>
+          <select id="crossPairSel"></select></label>
+      </div>
+      <div id="crossDetail"></div>
+    </div>
+
+    <div class="card">
+      <h3>🧭 覆盖度说明</h3>
+      <div id="crossNotes" class="note" style="font-size:13px;line-height:1.75"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-model" hidden>
+    <div class="card filters">
+      <label class="field grow"><span>🔍 模型 A</span><input id="modelA" list="modelList" placeholder="输入模型名，如 Gemini 4 Carbon (High)" autocomplete="off"></label>
+      <label class="field grow"><span>🔍 对比模型 B（可选）</span><input id="modelB" list="modelList" placeholder="输入第二个模型名进行对比" autocomplete="off"></label>
+      <datalist id="modelList"></datalist>
+      <button class="btn" id="btnModelClear">清空</button>
+    </div>
+    <div id="modelProfile"><div class="card empty">输入模型名（支持模糊匹配）后查看它在全部榜单上的表现。</div></div>
+  </section>
+
+  <section class="panel" id="panel-about" hidden>
+    <div class="card"><h3>📦 数据规模</h3><div class="stat-grid" id="aboutStats"></div></div>
+    <div class="card"><h3>🧱 分组分布</h3><div id="aboutGroups"></div></div>
+    <div class="card"><h3>🏁 各能力维度冠军速览</h3>
+      <div class="muted small" style="margin-bottom:10px">每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。</div>
+      <div class="grid-3" id="aboutHeadlines"></div>
+    </div>
+    <div class="card"><h3>🔗 数据源清单</h3><div id="aboutSources"></div></div>
+    <div class="card" id="aboutFailedCard"><h3>🚫 未取数的来源</h3><div id="aboutFailed"></div></div>
+    <div class="card"><h3>📐 口径与可比性（必读）</h3><div id="aboutMethod" class="note" style="font-size:13px;line-height:1.75"></div></div>
+    <div class="card"><h3>🕒 更新记录</h3><div id="aboutUpdates"></div></div>
+  </section>
+</main>
+
+<div class="modal-mask" id="updateMask" hidden>
+  <div class="modal">
+    <div class="modal-head"><h3>🔄 一键更新数据</h3><button class="x" id="btnCloseModal" title="关闭">×</button></div>
+    <div class="modal-body" id="updateBody"></div>
+    <div class="modal-foot">
+      <span class="muted small" id="updateHint"></span>
+      <button class="btn ghost" id="btnCancelUpdate">关闭</button>
+      <button class="btn primary" id="btnStartUpdate" disabled>开始更新</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+"use strict";
+/* ============================================================
+ * 大模型能力排行榜 · 可视化控制台（单文件，零外部依赖）
+ * 数据来自 data.js（由 build_ui_data.py 从 raw/*.json 生成）
+ * ============================================================ */
+
+var D = null;
+var S = {
+  tab: "cap",
+  capGroup: "arena-text",
+  capTable: "arena_text_overall",
+  capQuery: "",
+  capTopN: 30,
+  taskId: null,
+  routeQuery: "",
+  routeSignal: "all",
+  modelA: "",
+  modelB: "",
+  serverOk: null,
+  updMode: null,
+  updTimer: null,
+  updSteps: []
+};
+
+var EXTRA_LABELS = {
+  votes: "投票数", license: "许可", score_ci: "95% CI", variance: "方差",
+  sessions: "会话数", observations: "观测数", cost_per_task_p50_usd: "$中位/任务",
+  output_tokens_per_task_p50: "输出token/任务", verified: "已验证",
+  external_source: "外部来源", params: "参数量", source_rank: "原始名次",
+  benchmark: "基准", harness: "脚手架", model_is_oss: "开源",
+  mean_cost_usd_per_task: "$均值/任务", n_tasks: "任务数", n_errors: "错误数",
+  pass4: "pass@4", dist: "分布", ci_lower: "CI下限", ci_upper: "CI上限",
+  win_rate: "胜率", bradley_terry: "BT分", size_b: "参数量(B)", setting: "设置",
+  prefill: "prefill", rtfx: "RTFx", n_languages: "语言数", utmos_en: "UTMOS",
+  coverage: "覆盖度", combined_board_rank: "合并榜名次", voice_cloning: "声音克隆",
+  batch_inference: "批量推理", average_rtfx: "平均RTFx", rank_delta: "名次变化",
+  elo_95ci: "95%CI", type: "类型", arch: "架构", source: "来源",
+  quality_score: "质量分", semantic_score: "语义分", certification: "认证",
+  date: "日期", scope: "范围", "Eval Date": "评测日期", "Param (B)": "参数(B)",
+  "Language Model": "语言模型", "Vision Model": "视觉模型"
+};
+
+var METHOD_TEXT = [
+  "<b>不同榜单之间不能横向比较</b>，因为指标口径、评测集、时间点都不同：",
+  "<br>① <b>LMArena 系列</b>（text / vision / webdev / search / document / 图像视频生成）：指标为 Arena Score（投票对战胜率拟合值，Bradley-Terry）；",
+  "2025-05-16 起 text/vision 默认启用风格控制（style control），因此 <code class='inline'>text</code> 与 <code class='inline'>text_style_control</code> 是两条口径不同的榜；2025-07-23 起加入频次重加权。",
+  "<br>② <b>LMArena Agent Arena</b>：改用 IPS 分数（τ̂）并给出 95% CI 与观测数，与 Arena Score <b>不同量纲</b>。",
+  "<br>③ <b>代码类榜</b>（SWE-bench / SWE-Arena / terminal-bench / BigCodeBench 等）：指标为任务解决率、pass@1 或 Elo，评测环境（是否给 agent 脚手架、是否联网）各不相同。",
+  "<br>④ <b>语音 ASR</b>：指标为 WER（越低越好）；TTS、MTEB 嵌入、VBench 视频各用自身主指标。",
+  "<br>⑤ <b>HF 官方基准榜（第〇组）</b>：数据来自各模型仓库<b>自报</b>的 <code class='inline'>.eval_results</code> 文件，由 HF 自动聚合、<b>未经第三方审计</b>；",
+  "覆盖广但可能有选择性提交，与第三方独立实测（如红帽榜）名次可能不一致。",
+  "<br>⑥ <b>停更榜单</b>：数据日期距今超过 180 天的榜会自动打「⚠️ 陈旧」标记，其日期即最后更新日。",
+  "<br>⑦ <b>LLM Stats 第二数据源（第六组）</b>：<b>综合榜</b>为 TrueSkill 保守评分（跨多个基准聚合，方法 trueskill），" +
+  "与任何单基准分数<b>不同量纲</b>，不可直接比较数值；<b>单基准榜</b>为 LLM Stats 收录的实测/自报分数（0–1 归一化后以百分比展示），" +
+  "全部标注 <code class='inline'>is_self_reported=true / verified=false</code>，与 HF 官方榜同属自报口径、未经独立审计。" +
+  "两源交叉验证见「🔀 双源对照」页（同基准 Spearman ρ 多数 ≥0.9）。"
+].join("");
+
+/* ---------------- 基础工具 ---------------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function fmtScore(v) {
+  if (v == null || v === "") return "—";
+  if (typeof v !== "number") return esc(v);
+  var s = v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+  return s === "" ? "0" : s;
+}
+function fmtNum(v) {
+  if (typeof v !== "number") return esc(v);
+  if (Math.abs(v) >= 100000) return v.toExponential(2);
+  return String(v);
+}
+function fmtParam(n) {
+  if (typeof n !== "number") return esc(n);
+  if (n >= 1e9) return (n / 1e9).toFixed(1) + "B";
+  if (n >= 1e6) return (n / 1e6).toFixed(0) + "M";
+  return String(n);
+}
+function debounce(fn, ms) {
+  var t = null;
+  return function () {
+    var self = this, args = arguments;
+    clearTimeout(t);
+    t = setTimeout(function () { fn.apply(self, args); }, ms);
+  };
+}
+function toast(msg) {
+  var el = $("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(el._t);
+  el._t = setTimeout(function () { el.hidden = true; }, 2200);
+}
+function copyText(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { toast(okMsg || "已复制"); },
+      function () { fallbackCopy(txt, okMsg); });
+  } else fallbackCopy(txt, okMsg);
+}
+function fallbackCopy(txt, okMsg) {
+  var ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast(okMsg || "已复制"); }
+  catch (e) { toast("复制失败，请手动复制"); }
+  document.body.removeChild(ta);
+}
+function groupTitle(gid) {
+  var g = D.meta.groups.filter(function (x) { return x.id === gid; })[0];
+  return g ? g.title : gid;
+}
+function groupShort(gid) {
+  var g = D.meta.groups.filter(function (x) { return x.id === gid; })[0];
+  return g ? g.short : gid;
+}
+function groupBadge(gid) {
+  return '<span class="badge g-' + esc(gid) + '">' + esc(groupShort(gid)) + "</span>";
+}
+function tableById(id) {
+  for (var i = 0; i < D.tables.length; i++) if (D.tables[i].id === id) return D.tables[i];
+  return null;
+}
+function tableByAnyId(id) {
+  var t = tableById(id);
+  if (t) return t;
+  for (var i = 0; i < D.tables.length; i++) {
+    var tid = D.tables[i].id;
+    if (tid.replace(/^official_/, "") === id || tid.replace(/^arena_/, "") === id) return D.tables[i];
+  }
+  return null;
+}
+function rankedRows(t) { return t.rows.filter(function (r) { return r.s != null; }); }
+function nullRows(t) { return t.rows.filter(function (r) { return r.s == null; }); }
+function dateFmt(s) { return s ? String(s) : "—"; }
+
+/* ---------------- 数据加载 ---------------- */
+function loadData(cb) {
+  var s = document.createElement("script");
+  s.src = "data.js?v=" + Date.now();
+  s.onload = function () { cb(window.__LLM_DATA__ || null); };
+  s.onerror = function () { cb(null); };
+  document.head.appendChild(s);
+}
+function showLoadError() {
+  $("metaLine").textContent = "数据加载失败";
+  document.querySelector("main").innerHTML =
+    '<div class="card empty">' +
+    "<h3>⚠️ 未找到数据文件 ui/data.js</h3>" +
+    "<p>请先运行以下命令生成界面数据：</p>" +
+    '<pre class="code">uv run build_ui_data.py</pre>' +
+    "<p>或者启动本地服务（推荐，可支持一键更新）：</p>" +
+    '<pre class="code">uv run ui/serve_ui.py</pre>' +
+    "</div>";
+}
+
+/* ---------------- 元信息 / 服务状态 ---------------- */
+function initMeta() {
+  var st = D.meta.stats;
+  var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 16) : "—";
+  $("metaLine").innerHTML =
+    "共 <b>" + st.n_tables + "</b> 张榜 · <b>" + st.n_rows + "</b> 条条目 · <b>" + st.n_models +
+    "</b> 个模型　|　界面数据生成：" + esc(gen) +
+    (st.stale_tables ? "　|　⚠️ 陈旧榜 " + st.stale_tables : "") +
+    (st.n_failed ? "　|　未取数来源 " + st.n_failed : "");
+  $("metaLine").title = "数据日期范围：" + dateFmt(st.date_min) + " ~ " + dateFmt(st.date_max);
+}
+function setSrv(ok, detail) {
+  S.serverOk = ok;
+  var dot = $("srvDot");
+  dot.className = "srv " + (ok ? "on" : "off");
+  dot.title = ok ? "本地更新服务在线" + (detail ? "：" + detail : "") : "本地更新服务未启动（静态模式，更新按钮将提示启动方法）";
+}
+function checkServer() {
+  if (location.protocol === "file:") { setSrv(false, "file:// 静态打开"); return; }
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 2500);
+  fetch("/api/ping", { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function (j) { clearTimeout(timer); setSrv(true, j && j.version ? "v" + j.version : ""); })
+    .catch(function () { clearTimeout(timer); setSrv(false); });
+}
+
+/* ---------------- Tab 切换 / 深链 ---------------- */
+function switchTab(tab, silent) {
+  S.tab = tab;
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".panel"), function (p) {
+    p.hidden = p.id !== "panel-" + tab;
+  });
+  if (tab === "cap") renderCapDetail();
+  if (tab === "task") renderTaskDetail();
+  if (tab === "route") renderRouteTable();
+  if (tab === "cross") renderCross();
+  if (tab === "model") renderModelView();
+  if (tab === "about") renderAbout();
+  if (!silent) updateHash();
+}
+function updateHash() {
+  var h = "#tab=" + S.tab;
+  if (S.tab === "cap" && S.capTable) h += "&id=" + encodeURIComponent(S.capTable);
+  if (S.tab === "task" && S.taskId) h += "&id=" + encodeURIComponent(S.taskId);
+  if (S.tab === "model" && S.modelA) h += "&id=" + encodeURIComponent(S.modelA);
+  history.replaceState(null, "", h);
+}
+function parseHash() {
+  var h = (location.hash || "").replace(/^#/, "");
+  if (!h) return;
+  var params = {};
+  h.split("&").forEach(function (kv) {
+    var p = kv.split("=");
+    params[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join("=") || "");
+  });
+  if (params.tab && ["cap", "task", "route", "cross", "model", "about"].indexOf(params.tab) >= 0) S.tab = params.tab;
+  if (params.id) {
+    if (S.tab === "cap") {
+      var t = tableByAnyId(params.id);
+      if (t) { S.capGroup = t.group; S.capTable = t.id; $("capGroup").value = t.group; fillCapTableSelect(); }
+    } else if (S.tab === "task") {
+      if (D.tasks.some(function (x) { return x.id === params.id; })) S.taskId = params.id;
+    } else if (S.tab === "model") {
+      S.modelA = params.id;
+      $("modelA").value = params.id;
+    }
+  }
+  switchTab(S.tab, true);
+}
+function bindKeys() {
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    var map = { "1": "cap", "2": "task", "3": "route", "4": "cross", "5": "model", "6": "about" };
+    if (map[e.key]) { switchTab(map[e.key]); return; }
+    if (e.key === "/") { e.preventDefault(); switchTab("cap"); $("capQuery").focus(); }
+    if (e.key === "u" || e.key === "U") openUpdate();
+  });
+}
+
+/* ============================================================
+ * ① 能力排行 Top30
+ * ============================================================ */
+function saveCapState() {
+  try {
+    localStorage.setItem("hfui.cap", JSON.stringify({
+      group: S.capGroup, table: S.capTable, topN: S.capTopN
+    }));
+  } catch (e) { /* 忽略 */ }
+}
+function capGroupTables() {
+  return D.tables.filter(function (t) { return S.capGroup === "all" || t.group === S.capGroup; });
+}
+function capFilteredTables() {
+  var q = S.capQuery.toLowerCase();
+  return capGroupTables().filter(function (t) {
+    if (!q) return true;
+    return (t.name + " " + t.id + " " + t.metric).toLowerCase().indexOf(q) >= 0;
+  });
+}
+function initCap() {
+  /* 恢复上次的筛选状态 */
+  try {
+    var saved = JSON.parse(localStorage.getItem("hfui.cap") || "null");
+    if (saved) {
+      if (saved.group) S.capGroup = saved.group;
+      if (saved.table && tableById(saved.table)) S.capTable = saved.table;
+      if (typeof saved.topN === "number") { S.capTopN = saved.topN; $("capTopN").value = String(saved.topN); }
+    }
+  } catch (e) { /* 忽略 */ }
+  var g = $("capGroup");
+  var opts = ['<option value="all">全部（' + D.tables.length + " 榜）</option>"];
+  D.meta.groups.forEach(function (gr) {
+    var n = D.tables.filter(function (t) { return t.group === gr.id; }).length;
+    opts.push('<option value="' + esc(gr.id) + '">' + esc(gr.title) + "（" + n + " 榜）</option>");
+  });
+  g.innerHTML = opts.join("");
+  g.value = S.capGroup;
+  g.addEventListener("change", function () {
+    S.capGroup = g.value;
+    S.capQuery = ""; $("capQuery").value = "";
+    fillCapTableSelect();
+    renderCapDetail();
+    saveCapState();
+  });
+  $("capQuery").addEventListener("input", debounce(function () {
+    S.capQuery = this.value.trim();
+    fillCapTableSelect();
+    renderCapDetail();
+  }, 160));
+  $("capTable").addEventListener("change", function () {
+    S.capTable = this.value;
+    renderCapDetail();
+    updateHash();
+    saveCapState();
+  });
+  $("capTopN").addEventListener("change", function () {
+    S.capTopN = parseInt(this.value, 10) || 30;
+    renderCapDetail();
+    saveCapState();
+  });
+  $("btnExport").addEventListener("click", exportCapCsv);
+  $("btnCopyLink").addEventListener("click", function () {
+    copyText(location.href, "直链已复制");
+  });
+  fillCapTableSelect();
+  renderCapDetail();
+}
+function fillCapTableSelect() {
+  var sel = $("capTable");
+  var list = capFilteredTables();
+  if (!list.length) {
+    sel.innerHTML = '<option value="">（无匹配榜单）</option>';
+    S.capTable = "";
+    return;
+  }
+  var byGroup = {};
+  list.forEach(function (t) {
+    (byGroup[t.group] = byGroup[t.group] || []).push(t);
+  });
+  var html = [];
+  D.meta.groups.forEach(function (gr) {
+    var ts = byGroup[gr.id];
+    if (!ts) return;
+    html.push('<optgroup label="' + esc(gr.title) + '">');
+    ts.forEach(function (t) {
+      html.push('<option value="' + esc(t.id) + '">' + esc(t.name) + "（" + t.n + " 条）</option>");
+    });
+    html.push("</optgroup>");
+  });
+  sel.innerHTML = html.join("");
+  var exists = list.some(function (t) { return t.id === S.capTable; });
+  if (!exists) S.capTable = list[0].id;
+  sel.value = S.capTable;
+}
+function ciBadge(t) {
+  var rr = rankedRows(t);
+  if (rr.length < 2) return "";
+  var a = rr[0].x || {}, b = rr[1].x || {};
+  var ca = a.score_ci, cb = b.score_ci;
+  if (!(Array.isArray(ca) && Array.isArray(cb) && ca.length === 2 && cb.length === 2)) return "";
+  if (ca[0] == null || ca[1] == null || cb[0] == null || cb[1] == null) return "";
+  var overlap = !(ca[1] < cb[0] || cb[1] < ca[0]);
+  return overlap
+    ? '<span class="badge warn" title="榜首 95% CI 与第 2 名重叠，谁第一不具统计显著性">⚠️ 榜首与第2名 CI 重叠</span>'
+    : '<span class="badge ok" title="榜首 95% CI 与第 2 名分离，第一显著">✓ 榜首与第2名 CI 分离</span>';
+}
+function barWidth(score, min, max, lower) {
+  if (max === min) return 100;
+  var good = lower ? (max - score) / (max - min) : (score - min) / (max - min);
+  good = Math.max(0, Math.min(1, good));
+  return 12 + 88 * good;
+}
+function renderCapDetail() {
+  var t = S.capTable ? tableById(S.capTable) : null;
+  if (!t) {
+    $("capInfo").innerHTML = '<div class="card empty">没有可显示的榜单</div>';
+    $("capChart").innerHTML = ""; $("capTableBody").innerHTML = ""; $("capNotes").innerHTML = "";
+    return;
+  }
+  var rr = rankedRows(t);
+  var ur = nullRows(t);
+  var ci = ciBadge(t);
+
+  /* 信息卡 */
+  var badges = [groupBadge(t.group),
+    '<span class="badge">' + t.n + " 条</span>",
+    '<span class="badge">数据日期 ' + esc(dateFmt(t.as_of)) + "</span>"];
+  if (t.stale) badges.push('<span class="badge warn">⚠️ 陈旧 ' + (t.stale_days != null ? t.stale_days + " 天" : "") + "</span>");
+  if (t.lower) badges.push('<span class="badge info">↓ 越低越好</span>');
+  if (ci) badges.push(ci);
+  var noteHtml = t.notes ? esc(t.notes) : "—";
+  $("capInfo").innerHTML =
+    '<div class="card"><div class="card-head">' +
+    "<div><h2>" + esc(t.name) + "</h2><div class=\"badges\">" + badges.join("") + "</div></div>" +
+    '<div class="actions">' +
+    (t.url ? '<a class="btn sm" href="' + esc(t.url) + '" target="_blank" rel="noopener">打开来源 ↗</a>' : "") +
+    "</div></div>" +
+    '<div class="kv">' +
+    '<span class="k">指标</span><span>' + esc(t.metric || "—") + "</span>" +
+    '<span class="k">来源</span><span>' + (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.source) + "</a>" : esc(t.source)) + "</span>" +
+    '<span class="k">榜单 ID</span><span class="mono">' + esc(t.id) + "</span>" +
+    "</div></div>";
+
+  /* 条形图 */
+  var shown = S.capTopN === 0 ? rr : rr.slice(0, S.capTopN);
+  $("chartHint").textContent = "（" + shown.length + " 条" + (t.lower ? "，条形越长 = 分数越低 = 越好" : "，条形越长 = 分数越高") + "）";
+  var vals = rr.map(function (r) { return r.s; });
+  var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  $("capChart").innerHTML = shown.map(function (r, i) {
+    var w = barWidth(r.s, min, max, t.lower);
+    var cls = "bar-row clickable" + (r.r <= 3 ? " top" + r.r : "");
+    return '<div class="' + cls + '" data-model="' + esc(r.m) + '">' +
+      '<div class="bar-rank">' + (r.r != null ? r.r : i + 1) + "</div>" +
+      '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div>' +
+      '<div class="bar-label">' + esc(r.m) + "</div></div>" +
+      '<div class="bar-val">' + fmtScore(r.s) + "</div></div>";
+  }).join("") || '<div class="empty">无可排名的行</div>';
+  Array.prototype.forEach.call($("capChart").querySelectorAll("[data-model]"), function (row) {
+    row.addEventListener("click", function () {
+      openModel(this.getAttribute("data-model"));
+    });
+  });
+
+  /* 口径提示卡 */
+  var tips = [];
+  if (t.lower) tips.push('<div class="note" style="margin-bottom:8px">本榜<b>分数越低越好</b>（如 WER 类指标），条形图已按该方向归一化。</div>');
+  if (t.stale) tips.push('<div class="warnbox" style="margin-bottom:8px">⚠️ 该榜数据日期为 <b>' + esc(dateFmt(t.as_of)) + "</b>，距今 " + (t.stale_days != null ? t.stale_days : ">180") + " 天，疑似已停更，引用请谨慎。</div>");
+  if (ci) tips.push('<div class="note" style="margin-bottom:8px">' + ci + "</div>");
+  if (rr.length < 30) tips.push('<div class="note" style="margin-bottom:8px">该榜可排名模型 <b>' + rr.length + "</b> 个（不足 30），已全量收录" + (t.notes && t.notes.indexOf("去重") >= 0 ? "；本表已按模型名去重（同一模型在 LLM Stats 可能有多个版本条目）" : "") + "。</div>");
+  if (ur.length) tips.push('<div class="note" style="margin-bottom:8px">另有 <b>' + ur.length + '</b> 行在来源榜单上无指标/无名次，已单独列出，<b>不构成排名</b>。</div>');
+  tips.push('<div class="small muted" style="margin-top:10px">完整说明：<br>' + noteHtml + "</div>");
+  tips.push('<div class="small muted" style="margin-top:8px">💡 点击任意模型名 → 查看它在全部榜上的表现；按 <code class="inline">/</code> 聚焦筛选框。</div>');
+  $("capNotes").innerHTML = tips.join("");
+
+  /* 完整表 */
+  $("capTableTitle").textContent = "🏆 完整榜单（" + rr.length + " 条排名" + (ur.length ? " + " + ur.length + " 条未排名" : "") + "）";
+  var head = "<thead><tr><th class='num'>#</th><th>模型</th><th>机构</th><th class='num'>分数</th><th>相对</th><th>附加信息</th></tr></thead>";
+  var body = rr.map(function (r) {
+    var w = barWidth(r.s, min, max, t.lower);
+    return "<tr class='r" + (r.r != null && r.r <= 3 ? r.r : "") + "'>" +
+      "<td class='num rank-cell'>" + (r.r != null ? r.r : "") + "</td>" +
+      "<td><span class='model-link' data-model='" + esc(r.m) + "'>" + esc(r.m) + "</span></td>" +
+      "<td class='org'>" + esc(r.o || "—") + "</td>" +
+      "<td class='num score'>" + fmtScore(r.s) + "</td>" +
+      "<td><div class='tiny-bar'><i style='width:" + w.toFixed(1) + "%'></i></div></td>" +
+      "<td>" + extraChips(r.x) + "</td></tr>";
+  }).join("");
+  var extraTable = "";
+  if (ur.length) {
+    extraTable = "<div style='margin-top:14px'><h3 style='margin-bottom:6px'>⚠️ 无指标 / 无名次（不构成排名）</h3>" +
+      "<div class='scroll-x'><table class='data'><thead><tr><th>模型</th><th>机构</th><th>附加信息</th></tr></thead><tbody>" +
+      ur.map(function (r) {
+        return "<tr><td><span class='model-link' data-model='" + esc(r.m) + "'>" + esc(r.m) + "</span></td>" +
+          "<td class='org'>" + esc(r.o || "—") + "</td><td>" + extraChips(r.x) + "</td></tr>";
+      }).join("") + "</tbody></table></div></div>";
+  }
+  $("capTableBody").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" + extraTable;
+  Array.prototype.forEach.call($("capTableBody").querySelectorAll("[data-model]"), function (el) {
+    el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
+  });
+}
+function extraChips(x) {
+  if (!x) return "";
+  var out = [], keys = Object.keys(x);
+  for (var i = 0; i < keys.length && out.length < 7; i++) {
+    var k = keys[i], v = x[k];
+    if (v == null || v === "") continue;
+    var lab = EXTRA_LABELS[k] || k;
+    var val;
+    if (Array.isArray(v)) val = v.map(function (a) { return a == null ? "?" : fmtScore(a); }).join(" ~ ");
+    else if (typeof v === "boolean") val = v ? "✓" : "✗";
+    else if (typeof v === "number") val = (k === "params") ? fmtParam(v) : fmtScore(v);
+    else val = String(v);
+    if (val.length > 42) val = val.slice(0, 42) + "…";
+    out.push('<span class="chip" title="' + esc(k) + '">' + esc(lab) + " " + esc(val) + "</span>");
+  }
+  if (keys.length > out.length) out.push('<span class="chip">+' + (keys.length - out.length) + " 项</span>");
+  return out.join("");
+}
+function exportCapCsv() {
+  var t = S.capTable ? tableById(S.capTable) : null;
+  if (!t) return;
+  var lines = ["rank,model,organization,score,extra"];
+  t.rows.forEach(function (r) {
+    lines.push([r.r == null ? "" : r.r, q(r.m), q(r.o || ""), r.s == null ? "" : r.s, q(JSON.stringify(r.x || {}))].join(","));
+  });
+  download((t.id || "table") + ".csv", lines.join("\r\n"));
+}
+function q(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+function download(name, text) {
+  var blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 300);
+}
+
+/* ============================================================
+ * ② 任务执行 Top10
+ * ============================================================ */
+function initTask() {
+  if (!S.taskId && D.tasks.length) S.taskId = D.tasks[0].id;
+  var sel = $("taskSel");
+  sel.innerHTML = D.tasks.map(function (t) {
+    return '<option value="' + esc(t.id) + '">' + esc(t.title) + "</option>";
+  }).join("");
+  sel.value = S.taskId;
+  sel.addEventListener("change", function () { S.taskId = sel.value; renderTaskDetail(); updateHash(); });
+  $("btnExportTask").addEventListener("click", exportTaskCsv);
+  renderTaskDetail();
+}
+function currentTask() {
+  return D.tasks.filter(function (t) { return t.id === S.taskId; })[0] || D.tasks[0];
+}
+function renderTaskDetail() {
+  var t = currentTask();
+  if (!t) return;
+  var boards = t.boards.filter(function (b) { return b.ok; });
+  $("taskInfo").innerHTML =
+    '<div class="card"><h2>' + esc(t.title) + "</h2>" +
+    '<div class="badges"><span class="badge info">' + esc(t.caliber) + "</span>" +
+    '<span class="badge">合成榜 ' + t.n_boards + " 张</span>" +
+    '<span class="badge">达标模型 ' + t.top.length + " 个</span>" +
+    (t.top.length ? '<span class="badge">门槛：至少 2 张榜的 Top10</span>' : "") +
+    "</div>" +
+    '<div class="small muted" style="margin-top:8px">综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。</div></div>';
+
+  var top = t.top;
+  var maxAvg = top.length ? Math.max.apply(null, top.map(function (m) { return m.avg; })) : 1;
+  var minAvg = top.length ? Math.min.apply(null, top.map(function (m) { return m.avg; })) : 0;
+  $("taskChart").innerHTML = top.map(function (m) {
+    var good = maxAvg === minAvg ? 1 : (maxAvg - m.avg) / (maxAvg - minAvg);
+    var w = 12 + 88 * Math.max(0, Math.min(1, good));
+    return '<div class="bar-row clickable' + (m.rank <= 3 ? " top" + m.rank : "") + '" data-model="' + esc(m.model) + '">' +
+      '<div class="bar-rank">' + m.rank + "</div>" +
+      '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div>' +
+      '<div class="bar-label">' + esc(m.model) + "</div></div>" +
+      '<div class="bar-val">' + m.avg.toFixed(2) + "</div></div>";
+  }).join("") || '<div class="empty">没有达到「≥2 榜」门槛的模型</div>';
+  Array.prototype.forEach.call($("taskChart").querySelectorAll("[data-model]"), function (el) {
+    el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
+  });
+
+  $("taskBoards").innerHTML = boards.map(function (b) {
+    return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eef0f6">' +
+      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(b.label) + "</span>" +
+      "<div class='small muted' style='margin-top:2px'>" + esc(b.name) + "</div></div>" +
+      "<span class='small muted'>" + esc(dateFmt(b.as_of)) + "</span></div>";
+  }).join("") || '<div class="muted">无可用榜单</div>';
+  Array.prototype.forEach.call($("taskBoards").querySelectorAll("[data-board]"), function (el) {
+    el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
+  });
+
+  var head = "<thead><tr><th class='num'>#</th><th>模型</th><th class='num'>平均名次</th><th class='num'>入选榜数</th><th>各榜证据（榜#名次，可点击）</th></tr></thead>";
+  var body = top.map(function (m) {
+    return "<tr class='r" + (m.rank <= 3 ? m.rank : "") + "'>" +
+      "<td class='num rank-cell'>" + m.rank + "</td>" +
+      "<td><span class='model-link' data-model='" + esc(m.model) + "'>" + esc(m.model) + "</span>" +
+      (m.org ? "<div class='org'>" + esc(m.org) + "</div>" : "") + "</td>" +
+      "<td class='num score'>" + m.avg.toFixed(2) + "</td>" +
+      "<td class='num'>" + m.n + "</td>" +
+      "<td>" + m.ev.map(function (e) {
+        return "<span class='chip ev' data-board='" + esc(e.b) + "'>" + esc(e.label) + "#" + e.rank + "</span>";
+      }).join("") + "</td></tr>";
+  }).join("");
+  $("taskTable").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>";
+  Array.prototype.forEach.call($("taskTable").querySelectorAll("[data-model]"), function (el) {
+    el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
+  });
+  Array.prototype.forEach.call($("taskTable").querySelectorAll("[data-board]"), function (el) {
+    el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
+  });
+
+  /* 单榜突出 */
+  if (t.single.length) {
+    $("taskSingleCard").hidden = false;
+    $("taskSingle").innerHTML = "<div style='display:flex;flex-wrap:wrap;gap:8px'>" + t.single.map(function (s) {
+      var e = s.ev[0];
+      return "<span class='chip' style='padding:4px 9px;font-size:12px'>" +
+        "<span class='model-link' data-model='" + esc(s.model) + "'>" + esc(s.model) + "</span>" +
+        " <span class='muted'>· " + esc(e.label) + "#" + e.rank + "</span></span>";
+    }).join("") + "</div>";
+    Array.prototype.forEach.call($("taskSingle").querySelectorAll("[data-model]"), function (el) {
+      el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
+    });
+  } else {
+    $("taskSingleCard").hidden = true;
+  }
+
+  /* 补充证据 */
+  $("taskExtras").innerHTML = (t.extras || []).map(function (ex) {
+    return '<div class="card"><h3>📎 补充证据 · ' + esc(ex.label) + " <span class='small muted'>（" + esc(dateFmt(ex.as_of)) + "）</span></h3>" +
+      "<div class='chart'>" + ex.top.map(function (x, i) {
+        return "<div class='bar-row clickable' data-model='" + esc(x.model) + "'>" +
+          "<div class='bar-rank'>" + (i + 1) + "</div>" +
+          "<div class='bar-main' style='background:#f8fafc'><div class='bar-label'>" + esc(x.model) + "</div></div>" +
+          "<div class='bar-val'>" + fmtScore(x.score) + "</div></div>";
+      }).join("") + "</div>" +
+      "<div class='small muted' style='margin-top:6px'>该榜为「补充证据」，<b>不参与合成</b>（跨命名体系，口径不同）。</div></div>";
+  }).join("");
+  Array.prototype.forEach.call($("taskExtras").querySelectorAll("[data-model]"), function (el) {
+    el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
+  });
+}
+function exportTaskCsv() {
+  var t = currentTask();
+  if (!t) return;
+  var lines = ["rank,model,organization,avg_rank,n_boards,evidence"];
+  t.top.forEach(function (m) {
+    lines.push([m.rank, q(m.model), q(m.org || ""), m.avg, m.n,
+      q(m.ev.map(function (e) { return e.label + "#" + e.rank; }).join(" | "))].join(","));
+  });
+  download("task-" + t.id + "-top10.csv", lines.join("\r\n"));
+}
+
+/* ============================================================
+ * ③ 派工速查
+ * ============================================================ */
+function initRoute() {
+  var sigs = ["all"];
+  D.routes.forEach(function (r) {
+    var k = r.signal.split("·")[0];
+    if (sigs.indexOf(k) < 0) sigs.push(k);
+  });
+  $("routeSignal").innerHTML = sigs.map(function (s) {
+    var label = s === "all" ? "全部" : s;
+    var active = S.routeSignal === s ? "btn primary sm" : "btn sm";
+    return '<button class="' + active + '" data-sig="' + esc(s) + '">' + esc(label) + "</button>";
+  }).join("");
+  Array.prototype.forEach.call($("routeSignal").querySelectorAll("[data-sig]"), function (b) {
+    b.addEventListener("click", function () {
+      S.routeSignal = this.getAttribute("data-sig");
+      initRoute();
+      renderRouteTable();
+    });
+  });
+  $("routeQuery").addEventListener("input", debounce(function () {
+    S.routeQuery = this.value.trim();
+    renderRouteTable();
+  }, 140));
+  $("btnExportRoute").addEventListener("click", function () {
+    var lines = ["task,board,signal,top1,top2,top3,as_of,note"];
+    filteredRoutes().forEach(function (r) {
+      var top = (r.top || []).map(function (x) { return x.model + " (" + fmtScore(x.score) + ")"; });
+      lines.push([q(r.task), q(r.board_label || r.board_id), q(r.signal),
+        q(top[0] || ""), q(top[1] || ""), q(top[2] || ""), q(r.as_of || ""), q(r.note || "")].join(","));
+    });
+    download("task-routing.csv", lines.join("\r\n"));
+  });
+  renderRouteTable();
+}
+function filteredRoutes() {
+  var q = S.routeQuery.toLowerCase();
+  return D.routes.filter(function (r) {
+    if (S.routeSignal !== "all" && r.signal.indexOf(S.routeSignal) !== 0) return false;
+    if (!q) return true;
+    return (r.task + " " + (r.board_name || "") + " " + (r.note || "") + " " + r.signal).toLowerCase().indexOf(q) >= 0;
+  });
+}
+function renderRouteTable() {
+  var list = filteredRoutes();
+  var head = "<thead><tr><th>任务场景</th><th>🥇 首选（分数）</th><th>第 2 / 第 3</th><th>数据日期</th><th>信号性质</th><th>备注</th></tr></thead>";
+  var body = list.map(function (r) {
+    if (!r.ok) {
+      return "<tr><td>" + esc(r.task) + "</td><td colspan='5' class='muted'>—（未收录）</td></tr>";
+    }
+    var top = r.top || [];
+    var t1 = top[0] ? "<span class='model-link' data-model='" + esc(top[0].model) + "'>" + esc(top[0].model) + "</span> <span class='muted'>(" + fmtScore(top[0].score) + ")</span>" : "—";
+    var rest = top.slice(1).map(function (x) {
+      return "<span class='model-link' data-model='" + esc(x.model) + "'>" + esc(x.model) + "</span> <span class='muted'>(" + fmtScore(x.score) + ")</span>";
+    }).join("；") || "—";
+    var ci = r.ci === "overlap" ? ' <span class="badge warn" title="与第2名CI重叠">⚠️ CI重叠</span>'
+      : (r.ci === "separate" ? ' <span class="badge ok" title="与第2名CI分离">✓ 显著</span>' : "");
+    var dt = esc(dateFmt(r.as_of)) + (r.stale ? ' <span class="badge warn">陈旧</span>' : "");
+    return "<tr><td><b>" + esc(r.task) + "</b><div class='small muted'>" + esc(r.board_label || "") + "</div></td>" +
+      "<td>" + t1 + ci + "</td><td>" + rest + "</td><td class='nowrap'>" + dt + "</td>" +
+      "<td><span class='badge'>" + esc(r.signal) + "</span></td>" +
+      "<td class='small muted' style='max-width:280px'>" + esc(r.note || "") + "</td></tr>";
+  }).join("");
+  $("routeTable").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" +
+    "<div class='small muted' style='margin-top:8px'>共 " + list.length + " 个场景" + (list.length !== D.routes.length ? "（已筛选，全部 " + D.routes.length + "）" : "") + "</div>";
+  Array.prototype.forEach.call($("routeTable").querySelectorAll("[data-model]"), function (el) {
+    el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
+  });
+}
+
+/* ============================================================
+ * ④ 模型查询
+ * ============================================================ */
+function modelHits(name) {
+  var hits = [];
+  D.tables.forEach(function (t) {
+    t.rows.forEach(function (r) {
+      if (r.m === name) hits.push({ t: t, r: r });
+    });
+  });
+  hits.sort(function (a, b) {
+    var ra = a.r.r == null ? 999 : a.r.r, rb = b.r.r == null ? 999 : b.r.r;
+    if (ra !== rb) return ra - rb;
+    return a.t.id < b.t.id ? -1 : 1;
+  });
+  return hits;
+}
+function initModel() {
+  var names = {};
+  D.tables.forEach(function (t) {
+    t.rows.forEach(function (r) { if (r.m) names[r.m] = (names[r.m] || 0) + 1; });
+  });
+  var list = Object.keys(names).sort();
+  $("modelList").innerHTML = list.map(function (n) {
+    return '<option value="' + esc(n) + '">' + names[n] + " 张榜</option>";
+  }).join("");
+  $("modelA").addEventListener("input", debounce(function () { S.modelA = this.value.trim(); renderModelView(); }, 180));
+  $("modelB").addEventListener("input", debounce(function () { S.modelB = this.value.trim(); renderModelView(); }, 180));
+  $("btnModelClear").addEventListener("click", function () {
+    S.modelA = ""; S.modelB = "";
+    $("modelA").value = ""; $("modelB").value = "";
+    renderModelView(); updateHash();
+  });
+  renderModelView();
+}
+function fuzzyModels(q) {
+  if (!q) return [];
+  var ql = q.toLowerCase(), out = [];
+  D.tables.forEach(function (t) {
+    t.rows.forEach(function (r) {
+      if (r.m && r.m.toLowerCase().indexOf(ql) >= 0 && out.indexOf(r.m) < 0) out.push(r.m);
+    });
+  });
+  return out.slice(0, 30);
+}
+function renderModelView() {
+  var box = $("modelProfile");
+  var a = S.modelA;
+  if (!a) {
+    box.innerHTML = '<div class="card empty">输入模型名（支持模糊匹配）后查看它在全部 ' + D.meta.stats.n_tables + " 张榜上的表现。</div>";
+    return;
+  }
+  var hits = modelHits(a);
+  if (!hits.length) {
+    var cand = fuzzyModels(a);
+    box.innerHTML = '<div class="card"><h3>未找到模型「' + esc(a) + "」</h3>" +
+      (cand.length ? "<div class='muted small' style='margin-bottom:8px'>你是不是想找：</div><div>" +
+        cand.map(function (m) { return "<span class='chip ev' data-pick='" + esc(m) + "'>" + esc(m) + "</span>"; }).join("") + "</div>"
+        : "<div class='muted small'>换个关键词试试（区分大小写不敏感，支持部分匹配）。</div>") + "</div>";
+    Array.prototype.forEach.call(box.querySelectorAll("[data-pick]"), function (el) {
+      el.addEventListener("click", function () {
+        S.modelA = this.getAttribute("data-pick");
+        $("modelA").value = S.modelA;
+        renderModelView(); updateHash();
+      });
+    });
+    return;
+  }
+  var ranked = hits.filter(function (h) { return h.r.r != null; });
+  var top3 = ranked.filter(function (h) { return h.r.r <= 3; }).length;
+  var top10 = ranked.filter(function (h) { return h.r.r <= 10; }).length;
+  var avg = ranked.length ? ranked.reduce(function (s, h) { return s + h.r.r; }, 0) / ranked.length : null;
+  var orgs = {};
+  hits.forEach(function (h) { if (h.r.o) orgs[h.r.o] = (orgs[h.r.o] || 0) + 1; });
+  var best = ranked.length ? ranked[0] : null;
+
+  var b = S.modelB;
+  var bHits = b ? modelHits(b) : [];
+  var bMap = {};
+  bHits.forEach(function (h) { bMap[h.t.id] = h.r; });
+
+  var html = '<div class="card"><div class="card-head">' +
+    "<div><h2>" + esc(a) + "</h2><div class='badges'>" +
+    Object.keys(orgs).slice(0, 3).map(function (o) { return "<span class='badge'>" + esc(o) + "</span>"; }).join("") +
+    '<span class="badge info">上榜 ' + hits.length + " 次</span>" +
+    '<span class="badge">前 3 名 ' + top3 + " 次</span>" +
+    '<span class="badge">前 10 名 ' + top10 + " 次</span>" +
+    (avg != null ? '<span class="badge">平均名次 ' + avg.toFixed(2) + "</span>" : "") +
+    (best ? '<span class="badge ok">最佳：' + esc(best.t.name) + " #" + best.r.r + "</span>" : "") +
+    "</div></div></div>";
+  html += "<div class='scroll-x'><table class='data'><thead><tr><th>榜单</th><th>分组</th><th class='num'>名次</th>" +
+    "<th class='num'>分数</th>" + (b ? "<th class='num'>B 名次</th><th class='num'>差值</th>" : "") +
+    "<th>数据日期</th><th>相对</th></tr></thead><tbody>";
+  hits.forEach(function (h) {
+    var t = h.t, r = h.r;
+    var w = 0;
+    var rr = rankedRows(t);
+    if (r.s != null && rr.length > 1) {
+      var vals = rr.map(function (x) { return x.s; });
+      w = barWidth(r.s, Math.min.apply(null, vals), Math.max.apply(null, vals), t.lower);
+    }
+    var bRow = b ? bMap[t.id] : undefined;
+    var bCell = "", deltaCell = "";
+    if (b) {
+      if (bRow && bRow.r != null && r.r != null) {
+        var d = bRow.r - r.r;
+        bCell = "<td class='num'>" + bRow.r + "</td>";
+        deltaCell = "<td class='num' style='color:" + (d > 0 ? "#059669" : (d < 0 ? "#dc2626" : "#64748b")) + "'>" + (d > 0 ? "+" + d : d) + "</td>";
+      } else if (bRow) {
+        bCell = "<td class='num muted'>—</td><td class='num muted'>—</td>";
+      } else {
+        bCell = "<td class='num muted'>未上榜</td><td class='num muted'>—</td>";
+      }
+    }
+    html += "<tr><td><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(t.name) + "</span></td>" +
+      "<td>" + groupBadge(t.group) + "</td>" +
+      "<td class='num rank-cell'>" + (r.r != null ? r.r : "—") + "</td>" +
+      "<td class='num score'>" + fmtScore(r.s) + "</td>" + bCell + deltaCell +
+      "<td class='small muted nowrap'>" + esc(dateFmt(t.as_of)) + (t.stale ? " ⚠️" : "") + "</td>" +
+      "<td><div class='tiny-bar'><i style='width:" + w.toFixed(1) + "%'></i></div></td></tr>";
+  });
+  html += "</tbody></table></div>";
+  html += "<div class='small muted' style='margin-top:8px'>点击榜单名可跳转到该榜详情" + (b ? "；差值 = B 名次 − A 名次（正数表示 A 更好）" : "") + "</div></div>";
+  box.innerHTML = html;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-board]"), function (el) {
+    el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
+  });
+}
+function openModel(name) {
+  S.modelA = name;
+  $("modelA").value = name;
+  switchTab("model");
+  renderModelView();
+  updateHash();
+}
+function gotoBoard(boardId) {
+  var t = tableByAnyId(boardId);
+  if (!t) { toast("未找到该榜单"); return; }
+  S.capGroup = t.group;
+  S.capTable = t.id;
+  S.capQuery = "";
+  $("capGroup").value = t.group;
+  $("capQuery").value = "";
+  fillCapTableSelect();
+  switchTab("cap");
+  renderCapDetail();
+  updateHash();
+  saveCapState();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ============================================================
+ * ⑤ 数据总览
+ * ============================================================ */
+/* ============================================================
+ * ④ 双源对照（HF × LLM Stats）
+ * ============================================================ */
+function crossData() {
+  return (D && D.crosssource) ? D.crosssource : { pairs: [], coverage: {} };
+}
+function rhoBadge(rho) {
+  if (rho == null) return '<span class="badge">样本不足</span>';
+  var cls = rho >= 0.9 ? "ok" : (rho >= 0.6 ? "info" : "warn");
+  var txt = rho >= 0.9 ? "高度一致" : (rho >= 0.6 ? "基本一致" : "口径差异大");
+  return '<span class="badge ' + cls + '">ρ=' + rho.toFixed(3) + " · " + txt + "</span>";
+}
+function renderCross() {
+  var cs = crossData();
+  var c = cs.coverage || {};
+  $("crossCoverage").innerHTML = [
+    ["HF 模型数", c.hf_models != null ? c.hf_models : "—", "Hugging Face 6 组数据源"],
+    ["LLM Stats 模型数", c.ls_models != null ? c.ls_models : "—", "LLM Stats 7 组数据源"],
+    ["两源都覆盖", c.both != null ? c.both : "—", "可直接对照的模型"],
+    ["仅 HF", c.hf_only != null ? c.hf_only : "—", "LLM Stats 未收录"],
+    ["仅 LLM Stats", c.ls_only != null ? c.ls_only : "—", "HF 未收录"]
+  ].map(function (x) {
+    return "<div class='stat'><div class='k'>" + x[0] + "</div><div class='v'>" + esc(x[1]) +
+      "</div><div class='d'>" + x[2] + "</div></div>";
+  }).join("");
+
+  var pairs = cs.pairs || [];
+  var rows = pairs.map(function (p) {
+    if (!p.ok) {
+      return "<tr><td>" + esc(p.label) + "</td><td colspan='5' class='muted small'>榜单缺失</td></tr>";
+    }
+    return "<tr class='clickable' data-pair='" + esc(p.ls) + "'>" +
+      "<td>" + esc(p.label) + "</td>" +
+      "<td class='num'>" + p.n_hf + "</td><td class='num'>" + p.n_ls + "</td>" +
+      "<td class='num'><b>" + p.n_matched + "</b></td>" +
+      "<td>" + rhoBadge(p.spearman) + "</td>" +
+      "<td class='small muted'>" + esc(p.hf_as_of || "—") + " / " + esc(p.ls_as_of || "—") + "</td></tr>";
+  }).join("");
+  $("crossPairs").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr>" +
+    "<th>对照基准</th><th class='num'>HF 模型</th><th class='num'>LS 模型</th><th class='num'>匹配</th>" +
+    "<th>一致性</th><th>数据日期（HF / LS）</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+  Array.prototype.forEach.call($("crossPairs").querySelectorAll("[data-pair]"), function (el) {
+    el.addEventListener("click", function () {
+      $("crossPairSel").value = this.getAttribute("data-pair");
+      renderCrossDetail();
+    });
+  });
+
+  var usable = pairs.filter(function (p) { return p.ok && p.n_matched > 0; });
+  $("crossPairSel").innerHTML = usable.map(function (p) {
+    return "<option value='" + esc(p.ls) + "'>" + esc(p.label) + "（" + p.n_matched + " 个模型可对照）</option>";
+  }).join("") || "<option value=''>无可对照数据</option>";
+  renderCrossDetail();
+
+  $("crossNotes").innerHTML = [
+    "<b>为什么要双源：</b>单一数据源无法自证。两个独立来源在同一基准上给出高度一致的名次（ρ≥0.9，如 SWE-Bench Pro、MMLU-Pro、GPQA），说明该基准的结果稳健；名次差异大的地方，通常来自<b>口径不同</b>（HF 侧是人类盲测偏好，LLM Stats 侧是跨榜 TrueSkill 综合）或<b>版本/快照不同</b>。",
+    "<br><b>LLM Stats 的边界：</b>① 267 个模型，覆盖远小于 HF 的 861 个；② 单基准分数在 LLM Stats 侧全部标注为<b>自报未审计</b>（is_self_reported=true / verified=false）；③ 综合榜是 TrueSkill 跨榜聚合，<b>不能</b>与单基准分数直接比数值；④ 同一模型在 LLM Stats 可能有多个版本条目，本管线已按模型名去重（保留最优分）。",
+    "<br><b>匹配口径：</b>模型名去掉 owner 前缀（如 <code class='inline'>moonshotai/</code>）、括号后缀（如 <code class='inline'>(xHigh)</code>）、大小写与符号后比较。同名但实际不同版本的模型可能被误配，逐模型对照页可直接核对原始名次与分数。"
+  ].join("");
+}
+function renderCrossDetail() {
+  var cs = crossData();
+  var sel = $("crossPairSel") ? $("crossPairSel").value : "";
+  var p = (cs.pairs || []).filter(function (x) { return x.ls === sel; })[0];
+  if (!p || !p.n_matched) {
+    $("crossDetail").innerHTML = "<div class='empty'>该对照基准下没有可匹配的模型（两源模型命名或覆盖范围不同）。</div>";
+    return;
+  }
+  var body = p.matched.map(function (m) {
+    var d = m.delta;
+    var cls = d === 0 ? "" : (d > 0 ? "ok" : "warn");
+    var arrow = d === 0 ? "＝" : (d > 0 ? "▲" + d : "▼" + Math.abs(d));
+    return "<tr><td>" + esc(m.model) + "</td><td>" + esc(m.org || "—") + "</td>" +
+      "<td class='num'>" + m.hf_rank + "</td><td class='num'>" + fmtScore(m.hf_score) + "</td>" +
+      "<td class='num'>" + m.ls_rank + "</td><td class='num'>" + fmtScore(m.ls_score) + "</td>" +
+      "<td class='num'><span class='badge " + cls + "'>" + arrow + "</span></td></tr>";
+  }).join("");
+  $("crossDetail").innerHTML =
+    "<div class='muted small' style='margin-bottom:8px'>" +
+    "<b>" + esc(p.hf_name) + "</b>（HF，日期 " + esc(p.hf_as_of || "—") + "） ↔ <b>" + esc(p.ls_name) +
+    "</b>（LLM Stats，日期 " + esc(p.ls_as_of || "—") + "）　" + rhoBadge(p.spearman) + "</div>" +
+    "<div class='scroll-x'><table class='data'><thead><tr><th>模型</th><th>组织</th>" +
+    "<th class='num'>HF 名次</th><th class='num'>HF 分数</th><th class='num'>LS 名次</th>" +
+    "<th class='num'>LS 分数</th><th class='num'>Δ</th></tr></thead><tbody>" + body + "</tbody></table></div>";
+}
+function exportCross() {
+  var cs = crossData();
+  var lines = ["pair,hf_board,ls_board,model,organization,hf_rank,hf_score,ls_rank,ls_score,delta"];
+  (cs.pairs || []).forEach(function (p) {
+    if (!p.ok) return;
+    p.matched.forEach(function (m) {
+      lines.push([p.label, p.hf, p.ls, m.model, m.org, m.hf_rank, m.hf_score, m.ls_rank, m.ls_score, m.delta]
+        .map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","));
+    });
+  });
+  var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "双源对照.csv";
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+}
+
+function initCross() {
+  var b = $("btnExportCross"); if (b) b.addEventListener("click", exportCross);
+  var s = $("crossPairSel"); if (s) s.addEventListener("change", renderCrossDetail);
+}
+
+function renderAbout() {
+  var st = D.meta.stats;
+  $("aboutStats").innerHTML = [
+    ["榜单总数", st.n_tables, (D.meta.groups || []).length + " 个数据分组"],
+    ["模型条目", st.n_rows, "全部榜单合计"],
+    ["不同模型", st.n_models, "按模型名去重"],
+    ["数据来源", st.n_sources, "HF + LLM Stats 双数据源"],
+    ["数据日期范围", (st.date_min || "—") + " ~ " + (st.date_max || "—"), "各榜自身更新日期"],
+    ["⚠️ 陈旧榜", st.stale_tables, "距今天 >180 天"],
+    ["未取数来源", st.n_failed, "见下方清单"]
+  ].map(function (x) {
+    return "<div class='stat'><div class='k'>" + x[0] + "</div><div class='v'>" + esc(x[1]) + "</div><div class='d'>" + x[2] + "</div></div>";
+  }).join("");
+
+  var maxRows = Math.max.apply(null, st.by_group.map(function (g) { return g.n_rows; }));
+  $("aboutGroups").innerHTML = "<div class='chart'>" + st.by_group.map(function (g) {
+    var w = 12 + 88 * (g.n_rows / maxRows);
+    return "<div class='bar-row clickable' data-group='" + esc(g.id) + "'>" +
+      "<div class='bar-rank' style='width:auto'>" + esc(g.short) + "</div>" +
+      "<div class='bar-main'><div class='bar-fill' style='width:" + w.toFixed(1) + "%'></div>" +
+      "<div class='bar-label'>" + esc(g.title) + "</div></div>" +
+      "<div class='bar-val'>" + g.n_tables + " 榜 / " + g.n_rows + " 条</div></div>";
+  }).join("") + "</div>";
+  Array.prototype.forEach.call($("aboutGroups").querySelectorAll("[data-group]"), function (el) {
+    el.addEventListener("click", function () {
+      S.capGroup = this.getAttribute("data-group");
+      $("capGroup").value = S.capGroup;
+      S.capQuery = ""; $("capQuery").value = "";
+      fillCapTableSelect();
+      switchTab("cap");
+      renderCapDetail();
+      updateHash();
+    });
+  });
+
+  $("aboutHeadlines").innerHTML = D.headlines.map(function (h) {
+    if (!h.ok) return "<div class='headline-card'><div class='lbl'>" + esc(h.label) + "</div><div class='win muted'>未收录</div></div>";
+    var t1 = h.top[0];
+    return "<div class='headline-card' data-board='" + esc(h.board) + "'>" +
+      "<div class='lbl'>" + esc(h.label) + (h.stale ? ' <span class="badge warn">陈旧</span>' : "") + "</div>" +
+      "<div class='win'>" + esc(t1.model) + "</div>" +
+      "<div class='sc'>" + fmtScore(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
+  }).join("");
+  Array.prototype.forEach.call($("aboutHeadlines").querySelectorAll("[data-board]"), function (el) {
+    el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
+  });
+
+  var src = {};
+  D.tables.forEach(function (t) {
+    var k = (t.source || "") + "|" + (t.url || "");
+    var o = src[k] || (src[k] = { name: t.source || "—", url: t.url || "", tables: 0, rows: 0 });
+    o.tables++; o.rows += t.n;
+  });
+  var srcList = Object.keys(src).map(function (k) { return src[k]; }).sort(function (a, b) { return b.rows - a.rows; });
+  $("aboutSources").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>来源</th><th class='num'>表数</th><th class='num'>条目</th><th>链接</th></tr></thead><tbody>" +
+    srcList.map(function (s) {
+      return "<tr><td>" + esc(s.name) + "</td><td class='num'>" + s.tables + "</td><td class='num'>" + s.rows + "</td>" +
+        "<td class='small'>" + (s.url ? "<a href='" + esc(s.url) + "' target='_blank' rel='noopener'>" + esc(s.url.replace("https://", "")) + "</a>" : "—") + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
+
+  var failed = D.meta.failed_sources || [];
+  $("aboutFailedCard").hidden = !failed.length;
+  if (failed.length) {
+    $("aboutFailed").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>分组</th><th>来源</th><th>链接</th><th>原因</th></tr></thead><tbody>" +
+      failed.map(function (f) {
+        return "<tr><td>" + groupBadge(f.group) + "</td><td>" + esc(f.name) + "</td>" +
+          "<td class='small'>" + (f.url ? "<a href='" + esc(f.url) + "' target='_blank' rel='noopener'>链接</a>" : "—") + "</td>" +
+          "<td class='small muted'>" + esc(f.reason) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+
+  $("aboutMethod").innerHTML = METHOD_TEXT;
+
+  var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 19) : "—";
+  var groupsHtml = (D.meta.groups || []).map(function (g) {
+    return "<tr><td>" + esc(g.title) + "</td><td class='mono small'>" + esc(g.generated_at ? g.generated_at.replace("T", " ").slice(0, 19) : "—") + "</td></tr>";
+  }).join("");
+  $("aboutUpdates").innerHTML = "<div class='kv'><span class='k'>界面数据生成</span><span class='mono'>" + esc(gen) + "</span>" +
+    "<span class='k'>更新方式</span><span>运行 <code class='inline'>uv run refresh_data.py</code> 或启动本地服务后点击右上角「一键更新数据」</span></div>" +
+    "<div class='scroll-x' style='margin-top:10px'><table class='data'><thead><tr><th>数据分组</th><th>原始数据生成时间</th></tr></thead><tbody>" + groupsHtml + "</tbody></table></div>";
+}
+
+/* ============================================================
+ * 一键更新
+ * ============================================================ */
+function openUpdate() {
+  $("updateMask").hidden = false;
+  if (S.updMode === null) detectServer();
+  else renderUpdateBody();
+}
+function closeUpdate() {
+  $("updateMask").hidden = true;
+  if (S.updTimer) { clearInterval(S.updTimer); S.updTimer = null; }
+}
+function detectServer() {
+  $("updateBody").innerHTML = '<div class="upd-status warn">⏳ 正在检测本地更新服务…</div>';
+  $("btnStartUpdate").disabled = true;
+  if (location.protocol === "file:") { S.updMode = "static"; renderUpdateBody(); return; }
+  fetch("/api/ping", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function (j) { S.updMode = "server"; setSrv(true); renderUpdateBody(j); })
+    .catch(function () { S.updMode = "static"; setSrv(false); renderUpdateBody(); });
+}
+function renderUpdateBody(ping) {
+  if (S.updMode === "server") {
+    $("btnStartUpdate").disabled = false;
+    $("updateHint").textContent = "更新会重新拉取所选榜单数据，然后重建报告 / 派工表 / 界面数据。";
+    $("updateBody").innerHTML =
+      '<div class="upd-status ok">✅ 本地更新服务在线' + (ping && ping.version ? "（v" + esc(ping.version) + "）" : "") +
+      (ping && ping.last_update ? "　上次更新：" + esc(ping.last_update) : "") + "</div>" +
+      '<div class="muted small">选择要重新拉取的数据分组（默认 = 快速更新：LMArena + HF 官方基准 + LLM Stats）：</div>' +
+      '<div class="upd-groups" id="updGroups">' +
+      '<label><input type="checkbox" value="lmarena" checked> LMArena 榜单（文本 / 视觉 / 图像视频生成，约 1–3 分钟）</label>' +
+      '<label><input type="checkbox" value="official" checked> HF 官方基准（58 个官方榜，约 1–2 分钟）</label>' +
+      '<label><input type="checkbox" value="llmstats" checked> LLM Stats（16 张综合榜 + 20 张基准榜，约 1–2 分钟，消耗 API 额度）</label>' +
+      '<label><input type="checkbox" value="code"> 代码与软件工程榜（较慢）</label>' +
+      '<label><input type="checkbox" value="misc"> 嵌入 / 检索与其他专项（MTEB 全量，较慢）</label>' +
+      '<label class="disabled"><input type="checkbox" disabled> 语音榜（暂无自动重拉脚本，保留当前快照）</label>' +
+      "</div>" +
+      '<div id="updProgress"></div>' +
+      '<div class="small muted" style="margin-top:10px">更新期间页面会显示实时进度；完成后自动刷新。数据管线：raw/*.json → 报告 / 派工表 / 五大任务榜 / 界面数据。</div>';
+  } else {
+    $("btnStartUpdate").disabled = true;
+    $("updateHint").textContent = "静态模式（file:// 或未启动服务）无法直接运行更新脚本。";
+    $("updateBody").innerHTML =
+      '<div class="upd-status warn">⚠️ 当前是静态打开方式，浏览器无法直接运行数据更新脚本。</div>' +
+      "<p>启动本地更新服务后即可使用「一键更新」（服务只监听 127.0.0.1，仅执行本项目的数据管线）：</p>" +
+      '<pre class="code">cd llm-rankings\nuv run ui/serve_ui.py</pre>' +
+      "<p>然后打开 <b>http://127.0.0.1:8765</b>，点击右上角「🔄 一键更新数据」。</p>" +
+      '<p class="small muted">也可以直接命令行更新（等价于按钮）：</p>' +
+      '<pre class="code">uv run refresh_data.py            # 快速更新（LMArena + 官方基准）\nuv run refresh_data.py --all      # 全部可自动重拉的分组</pre>' +
+      '<div style="margin-top:12px;display:flex;gap:8px">' +
+      '<button class="btn" id="btnCopyCmd">📋 复制启动命令</button>' +
+      '<button class="btn" id="btnRecheck">🔄 重新检测服务</button>' +
+      '<button class="btn" id="btnReload">↻ 重新加载数据</button></div>';
+    var cmd = "cd llm-rankings\nuv run ui/serve_ui.py";
+    var bc = $("btnCopyCmd"); if (bc) bc.addEventListener("click", function () { copyText(cmd, "命令已复制"); });
+    var br = $("btnRecheck"); if (br) br.addEventListener("click", function () { S.updMode = null; detectServer(); });
+    var bl = $("btnReload"); if (bl) bl.addEventListener("click", function () { location.reload(); });
+  }
+}
+function startUpdate() {
+  var groups = [];
+  var box = $("updGroups");
+  if (box) {
+    Array.prototype.forEach.call(box.querySelectorAll("input[type=checkbox]:checked"), function (cb) {
+      groups.push(cb.value);
+    });
+  }
+  if (!groups.length) { toast("请至少选择一个数据分组"); return; }
+  $("btnStartUpdate").disabled = true;
+  $("updProgress").innerHTML = '<div class="upd-status warn">⏳ 正在启动更新…</div>';
+  fetch("/api/update", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ groups: groups })
+  }).then(function (r) {
+    return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+  }).then(function (res) {
+    if (!res.ok) {
+      $("updProgress").innerHTML = '<div class="upd-status warn">⚠️ ' + esc(res.j && res.j.error ? res.j.error : "更新请求被拒绝") + "</div>";
+      $("btnStartUpdate").disabled = false;
+      return;
+    }
+    pollStatus();
+  }).catch(function (e) {
+    $("updProgress").innerHTML = '<div class="upd-status warn">⚠️ 无法连接更新服务：' + esc(String(e)) + "</div>";
+    $("btnStartUpdate").disabled = false;
+  });
+}
+function pollStatus() {
+  if (S.updTimer) clearInterval(S.updTimer);
+  var tick = function () {
+    fetch("/api/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (st) {
+      renderProgress(st);
+      if (!st.running) {
+        clearInterval(S.updTimer); S.updTimer = null;
+        if (st.ok) {
+          $("updProgress").innerHTML += '<div class="upd-status ok">✅ 更新完成，正在刷新页面…</div>';
+          setTimeout(function () { location.reload(); }, 1400);
+        } else {
+          $("btnStartUpdate").disabled = false;
+          $("updProgress").innerHTML += '<div class="upd-status warn">⚠️ 更新结束但存在失败步骤，请查看日志。</div>';
+        }
+      }
+    }).catch(function () { /* 忽略瞬时错误 */ });
+  };
+  tick();
+  S.updTimer = setInterval(tick, 1000);
+}
+function renderProgress(st) {
+  var icons = { pending: "○", running: "⏳", ok: "✅", warn: "⚠️", err: "❌" };
+  var steps = (st.steps || []).map(function (s) {
+    return "<div class='step'><span class='ic'>" + (icons[s.status] || "•") + "</span>" +
+      "<span class='nm'>" + esc(s.name) + "</span>" +
+      "<span class='dt'>" + esc(s.detail || "") + "</span></div>";
+  }).join("");
+  var log = (st.log || []).slice(-40).join("\n");
+  $("updProgress").innerHTML =
+    '<div class="steps">' + (steps || "<div class='muted small'>等待开始…</div>") + "</div>" +
+    (log ? '<div class="log">' + esc(log) + "</div>" : "");
+}
+
+/* ============================================================
+ * 启动
+ * ============================================================ */
+function boot() {
+  loadData(function (data) {
+    if (!data) { showLoadError(); return; }
+    D = data;
+    initMeta();
+    initCap();
+    initTask();
+    initRoute();
+    initCross();
+    initModel();
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+      b.addEventListener("click", function () { switchTab(this.getAttribute("data-tab")); });
+    });
+    $("btnUpdate").addEventListener("click", openUpdate);
+    $("btnCloseModal").addEventListener("click", closeUpdate);
+    $("btnCancelUpdate").addEventListener("click", closeUpdate);
+    $("btnStartUpdate").addEventListener("click", startUpdate);
+    $("btnHelp").addEventListener("click", function () {
+      toast("快捷键：1-6 切换标签 · / 聚焦筛选 · U 打开更新");
+    });
+    $("updateMask").addEventListener("click", function (e) {
+      if (e.target === this) closeUpdate();
+    });
+    bindKeys();
+    parseHash();
+    checkServer();
+  });
+}
+boot();
+</script>
+</body>
+</html>

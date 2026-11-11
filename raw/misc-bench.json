@@ -1,0 +1,1898 @@
+{
+  "group": "misc-bench",
+  "generated_at": "2026-11-08T18:30:46+08:00",
+  "tables": [
+    {
+      "category_id": "mteb_eng_mean",
+      "category_name": "文本嵌入/检索（MTEB 英文任务均值）",
+      "source_name": "MTEB / MMTEB Leaderboard",
+      "source_url": "https://huggingface.co/datasets/mteb/results",
+      "metric": "Mean task score (0-100)",
+      "as_of": "2026-11-07",
+      "notes": "聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1014 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。",
+      "rows": [
+        {
+          "rank": 1,
+          "model": "BAAI/bge-m3",
+          "organization": "BAAI",
+          "score": 77.75,
+          "extra": {
+            "n_tasks": 216,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 2,
+          "model": "infly/inf-retriever-v1",
+          "organization": "infly",
+          "score": 67.74,
+          "extra": {
+            "n_tasks": 109,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 3,
+          "model": "DataScience-UIBK/uibk-embedding-v1",
+          "organization": "DataScience-UIBK",
+          "score": 67.69,
+          "extra": {
+            "n_tasks": 107,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 4,
+          "model": "jinaai/jina-embeddings-v4",
+          "organization": "jinaai",
+          "score": 65.85,
+          "extra": {
+            "n_tasks": 138,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 5,
+          "model": "KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5",
+          "organization": "KaLM-Embedding",
+          "score": 65.44,
+          "extra": {
+            "n_tasks": 107,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 6,
+          "model": "BAAI/bge-small-en",
+          "organization": "BAAI",
+          "score": 63.12,
+          "extra": {
+            "n_tasks": 117,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 7,
+          "model": "LCO-Embedding/LCO-Embedding-Omni-7B",
+          "organization": "LCO-Embedding",
+          "score": 62.27,
+          "extra": {
+            "n_tasks": 370,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 8,
+          "model": "microsoft/harrier-oss-v1-0.6b",
+          "organization": "microsoft",
+          "score": 62.16,
+          "extra": {
+            "n_tasks": 143,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 9,
+          "model": "mongodb/voyage-multimodal-3",
+          "organization": "mongodb",
+          "score": 61.38,
+          "extra": {
+            "n_tasks": 166,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 10,
+          "model": "dnotitia/DNA-VL-STEER-2B",
+          "organization": "dnotitia",
+          "score": 60.75,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 11,
+          "model": "ibm-granite/granite-embedding-english-r2",
+          "organization": "ibm-granite",
+          "score": 60.74,
+          "extra": {
+            "n_tasks": 121,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 12,
+          "model": "LCO-Embedding/LCO-Embedding-Omni-3B",
+          "organization": "LCO-Embedding",
+          "score": 60.39,
+          "extra": {
+            "n_tasks": 369,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 13,
+          "model": "openai/text-embedding-ada-002",
+          "organization": "openai",
+          "score": 59.64,
+          "extra": {
+            "n_tasks": 108,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 14,
+          "model": "microsoft/harrier-oss-v1-270m",
+          "organization": "microsoft",
+          "score": 59.48,
+          "extra": {
+            "n_tasks": 138,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 15,
+          "model": "BAAI/bge-large-en",
+          "organization": "BAAI",
+          "score": 59.18,
+          "extra": {
+            "n_tasks": 143,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 16,
+          "model": "infly/inf-retriever-v1-1.5b",
+          "organization": "infly",
+          "score": 59.12,
+          "extra": {
+            "n_tasks": 111,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 17,
+          "model": "ibm-granite/granite-embedding-small-english-r2",
+          "organization": "ibm-granite",
+          "score": 58.76,
+          "extra": {
+            "n_tasks": 125,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 18,
+          "model": "Qwen/Qwen3-VL-Embedding-2B",
+          "organization": "Qwen",
+          "score": 58.76,
+          "extra": {
+            "n_tasks": 130,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 19,
+          "model": "Haon-Chen/e5-omni-7B",
+          "organization": "Haon-Chen",
+          "score": 58.43,
+          "extra": {
+            "n_tasks": 299,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 20,
+          "model": "BAAI/bge-base-en",
+          "organization": "BAAI",
+          "score": 57.83,
+          "extra": {
+            "n_tasks": 135,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 21,
+          "model": "QuanSun/EVA02-CLIP-bigE-14-plus",
+          "organization": "QuanSun",
+          "score": 56.08,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 22,
+          "model": "laion/CLIP-ViT-bigG-14-laion2B-39B-b160k",
+          "organization": "laion",
+          "score": 56.07,
+          "extra": {
+            "n_tasks": 136,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 23,
+          "model": "Alibaba-NLP/gte-base-en-v1.5",
+          "organization": "Alibaba-NLP",
+          "score": 55.93,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 24,
+          "model": "Qwen/Qwen3-Embedding-8B",
+          "organization": "Qwen",
+          "score": 55.48,
+          "extra": {
+            "n_tasks": 239,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 25,
+          "model": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+          "organization": "laion",
+          "score": 55.28,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 26,
+          "model": "laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+          "organization": "laion",
+          "score": 55.17,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 27,
+          "model": "QuanSun/EVA02-CLIP-bigE-14",
+          "organization": "QuanSun",
+          "score": 55.06,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 28,
+          "model": "google/siglip-large-patch16-256",
+          "organization": "google",
+          "score": 55.02,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 29,
+          "model": "laion/CLIP-ViT-g-14-laion2B-s34B-b88K",
+          "organization": "laion",
+          "score": 54.9,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 30,
+          "model": "encord-team/ebind-audio-vision",
+          "organization": "encord-team",
+          "score": 54.36,
+          "extra": {
+            "n_tasks": 182,
+            "scope": "eng-Latn tasks"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "mteb_retrieval_mean",
+      "category_name": "文本检索（MTEB Retrieval 任务均值）",
+      "source_name": "MTEB / MMTEB Leaderboard",
+      "source_url": "https://huggingface.co/datasets/mteb/results",
+      "metric": "Mean retrieval score (0-100)",
+      "as_of": "2026-11-07",
+      "notes": "聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 465 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。",
+      "rows": [
+        {
+          "rank": 1,
+          "model": "google/gemini-embedding-001",
+          "organization": "google",
+          "score": 86.45,
+          "extra": {
+            "n_tasks": 40,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 2,
+          "model": "tencent/KaLM-Embedding-Gemma3-12B-2511",
+          "organization": "tencent",
+          "score": 85.88,
+          "extra": {
+            "n_tasks": 21,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 3,
+          "model": "Octen/Octen-Embedding-8B",
+          "organization": "Octen",
+          "score": 85.6,
+          "extra": {
+            "n_tasks": 31,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 4,
+          "model": "nvidia/llama-embed-nemotron-8b",
+          "organization": "nvidia",
+          "score": 83.99,
+          "extra": {
+            "n_tasks": 23,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 5,
+          "model": "Qwen/Qwen3-Embedding-8B",
+          "organization": "Qwen",
+          "score": 82.11,
+          "extra": {
+            "n_tasks": 113,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 6,
+          "model": "mongodb/voyage-3-large",
+          "organization": "mongodb",
+          "score": 80.13,
+          "extra": {
+            "n_tasks": 21,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 7,
+          "model": "codefuse-ai/F2LLM-v2-14B",
+          "organization": "codefuse-ai",
+          "score": 77.79,
+          "extra": {
+            "n_tasks": 138,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 8,
+          "model": "Qwen/Qwen3-Embedding-4B",
+          "organization": "Qwen",
+          "score": 77.42,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 9,
+          "model": "google/embeddinggemma-2",
+          "organization": "google",
+          "score": 77.41,
+          "extra": {
+            "n_tasks": 48,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 10,
+          "model": "codefuse-ai/F2LLM-v2-8B",
+          "organization": "codefuse-ai",
+          "score": 76.92,
+          "extra": {
+            "n_tasks": 138,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 11,
+          "model": "mongodb/voyage-multilingual-2",
+          "organization": "mongodb",
+          "score": 76.26,
+          "extra": {
+            "n_tasks": 23,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 12,
+          "model": "ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1",
+          "organization": "ICT-TIME-and-Querit",
+          "score": 76.24,
+          "extra": {
+            "n_tasks": 45,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 13,
+          "model": "mongodb/voyage-3",
+          "organization": "mongodb",
+          "score": 75.98,
+          "extra": {
+            "n_tasks": 46,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 14,
+          "model": "mongodb/voyage-3.5",
+          "organization": "mongodb",
+          "score": 75.35,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 15,
+          "model": "codefuse-ai/F2LLM-v2-4B",
+          "organization": "codefuse-ai",
+          "score": 75.21,
+          "extra": {
+            "n_tasks": 138,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 16,
+          "model": "BidirLM/BidirLM-1B-Embedding",
+          "organization": "BidirLM",
+          "score": 75.05,
+          "extra": {
+            "n_tasks": 23,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 17,
+          "model": "jinaai/jina-embeddings-v5-text-small",
+          "organization": "jinaai",
+          "score": 74.81,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 18,
+          "model": "ai-sage/Giga-Embeddings-instruct-10B-A1.8B-0826",
+          "organization": "ai-sage",
+          "score": 74.79,
+          "extra": {
+            "n_tasks": 23,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 19,
+          "model": "ICT-TIME-and-Querit/BOOM_4B_v1",
+          "organization": "ICT-TIME-and-Querit",
+          "score": 74.48,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 20,
+          "model": "Cohere/Cohere-embed-multilingual-v3.0",
+          "organization": "Cohere",
+          "score": 74.15,
+          "extra": {
+            "n_tasks": 66,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 21,
+          "model": "BidirLM/BidirLM-1.7B-Embedding",
+          "organization": "BidirLM",
+          "score": 74.02,
+          "extra": {
+            "n_tasks": 23,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 22,
+          "model": "jinaai/jina-embeddings-v5-text-nano",
+          "organization": "jinaai",
+          "score": 73.61,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 23,
+          "model": "lightonai/GTE-ModernColBERT-v1",
+          "organization": "lightonai",
+          "score": 73.31,
+          "extra": {
+            "n_tasks": 20,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 24,
+          "model": "lightonai/mLateOn",
+          "organization": "lightonai",
+          "score": 73.3,
+          "extra": {
+            "n_tasks": 21,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 25,
+          "model": "Lajavaness/bilingual-embedding-large",
+          "organization": "Lajavaness",
+          "score": 73.13,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 26,
+          "model": "microsoft/harrier-oss-v1-0.6b",
+          "organization": "microsoft",
+          "score": 73.13,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 27,
+          "model": "codefuse-ai/F2LLM-v2-1.7B",
+          "organization": "codefuse-ai",
+          "score": 72.52,
+          "extra": {
+            "n_tasks": 138,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 28,
+          "model": "intfloat/multilingual-e5-large-instruct",
+          "organization": "intfloat",
+          "score": 72.51,
+          "extra": {
+            "n_tasks": 118,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 29,
+          "model": "OrdalieTech/Solon-embeddings-large-0.1",
+          "organization": "OrdalieTech",
+          "score": 72.28,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 30,
+          "model": "infly/inf-retriever-v1",
+          "organization": "infly",
+          "score": 72.02,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "tabarena_elo",
+      "category_name": "表格机器学习（TabArena Elo）",
+      "source_name": "TabArena Leaderboard",
+      "source_url": "https://huggingface.co/spaces/TabArena/leaderboard",
+      "metric": "Elo (pairwise rating)",
+      "as_of": "2026-11-06",
+      "notes": "来源：Space 仓库内公开 CSV data/entrants_models/imputation_yes/splits_all/tasks_all/datasets_all/website_leaderboard.csv（Space lastModified 2026-11-06，现役榜）。口径：entrants=models（仅基础模型，不含 open/llm/api 组合池），imputation=yes，splits=all，tasks=all，datasets=all。排名按 Elo 降序自行编号（榜单自身另有 Rank 列，该列含义为平均排名而非本表顺序）。Elo 是对参与模型两两比较得出的评分，因此不同 entrants 池不可直接横向比较。",
+      "rows": [
+        {
+          "rank": 1,
+          "model": "Kumo-Tabular (default)",
+          "organization": "NVIDIA",
+          "score": 1938.0,
+          "extra": {
+            "elo_95ci": "+139/-91",
+            "improvability_pct": 4.56,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 2,
+          "model": "LimiX-2 (default)",
+          "organization": "Stable AI & Tsinghua University",
+          "score": 1928.0,
+          "extra": {
+            "elo_95ci": "+116/-73",
+            "improvability_pct": 3.47,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 3,
+          "model": "Kumo-Tabular-Medium (default)",
+          "organization": "NVIDIA",
+          "score": 1879.0,
+          "extra": {
+            "elo_95ci": "+94/-71",
+            "improvability_pct": 6.047,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 4,
+          "model": "TabPFN-3.5 (default)",
+          "organization": "Prior Labs",
+          "score": 1842.0,
+          "extra": {
+            "elo_95ci": "+87/-59",
+            "improvability_pct": 7.681,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 5,
+          "model": "Kumo-Tabular-Small (default)",
+          "organization": "NVIDIA",
+          "score": 1779.0,
+          "extra": {
+            "elo_95ci": "+68/-52",
+            "improvability_pct": 9.03,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 6,
+          "model": "TabFM (default)",
+          "organization": "Google Research",
+          "score": 1769.0,
+          "extra": {
+            "elo_95ci": "+95/-93",
+            "improvability_pct": 6.697,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 7,
+          "model": "Causilo (default)",
+          "organization": "Nums AI",
+          "score": 1763.0,
+          "extra": {
+            "elo_95ci": "+70/-45",
+            "improvability_pct": 9.198,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 8,
+          "model": "TabPFN-3.5-Fast (default)",
+          "organization": "Prior Labs",
+          "score": 1758.0,
+          "extra": {
+            "elo_95ci": "+79/-52",
+            "improvability_pct": 9.084,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 9,
+          "model": "Mitra-v2 (default)",
+          "organization": "Amazon",
+          "score": 1748.0,
+          "extra": {
+            "elo_95ci": "+83/-63",
+            "improvability_pct": 8.489,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 10,
+          "model": "EXAONE-Tabular (default)",
+          "organization": "LG AI Research",
+          "score": 1730.0,
+          "extra": {
+            "elo_95ci": "+61/-45",
+            "improvability_pct": 9.788,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 11,
+          "model": "TabAbax (default)",
+          "organization": "TabAbax",
+          "score": 1658.0,
+          "extra": {
+            "elo_95ci": "+71/-56",
+            "improvability_pct": 11.263,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 12,
+          "model": "TabPFN-3 (default)",
+          "organization": "Prior Labs",
+          "score": 1617.0,
+          "extra": {
+            "elo_95ci": "+56/-45",
+            "improvability_pct": 11.816,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 13,
+          "model": "Xiaomi-TabLDM (default)",
+          "organization": "Xiaomi",
+          "score": 1578.0,
+          "extra": {
+            "elo_95ci": "+56/-54",
+            "improvability_pct": 12.297,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 14,
+          "model": "TabPFN-2.6 (default)",
+          "organization": "Prior Labs",
+          "score": 1572.0,
+          "extra": {
+            "elo_95ci": "+48/-36",
+            "improvability_pct": 13.079,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 15,
+          "model": "RealTabPFN-2.5 (tuned + ensembled)",
+          "organization": "Prior Labs",
+          "score": 1556.0,
+          "extra": {
+            "elo_95ci": "+53/-42",
+            "improvability_pct": 12.8,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 16,
+          "model": "TabICLv2 (default)",
+          "organization": "Inria",
+          "score": 1556.0,
+          "extra": {
+            "elo_95ci": "+53/-50",
+            "improvability_pct": 12.571,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 17,
+          "model": "Seldon (default)",
+          "organization": "Neuralk-AI",
+          "score": 1550.0,
+          "extra": {
+            "elo_95ci": "+117/-117",
+            "improvability_pct": 9.35,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 18,
+          "model": "RealTabPFN-2.5 (tuned)",
+          "organization": "Prior Labs",
+          "score": 1523.0,
+          "extra": {
+            "elo_95ci": "+48/-41",
+            "improvability_pct": 13.468,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 19,
+          "model": "Seldon-Mini (default)",
+          "organization": "Neuralk-AI",
+          "score": 1517.0,
+          "extra": {
+            "elo_95ci": "+94/-105",
+            "improvability_pct": 12.195,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 20,
+          "model": "TabDPT-1.3 (default)",
+          "organization": "Layer 6 AI",
+          "score": 1512.0,
+          "extra": {
+            "elo_95ci": "+57/-40",
+            "improvability_pct": 14.304,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 21,
+          "model": "TabM-A (tuned + ensembled)",
+          "organization": "Yandex Research",
+          "score": 1508.0,
+          "extra": {
+            "elo_95ci": "+34/-30",
+            "improvability_pct": 14.852,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 22,
+          "model": "RealTabPFN-2.5 (default)",
+          "organization": "Prior Labs",
+          "score": 1495.0,
+          "extra": {
+            "elo_95ci": "+48/-38",
+            "improvability_pct": 14.027,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 23,
+          "model": "FTFM (default)",
+          "organization": "University of Technology Nuremberg",
+          "score": 1480.0,
+          "extra": {
+            "elo_95ci": "+91/-95",
+            "improvability_pct": 13.466,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 24,
+          "model": "RealMLP (tuned + ensembled)",
+          "organization": "University of Stuttgart & Inria",
+          "score": 1473.0,
+          "extra": {
+            "elo_95ci": "+43/-42",
+            "improvability_pct": 15.158,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 25,
+          "model": "TabDPT-Turbo (default)",
+          "organization": "Layer 6 AI",
+          "score": 1430.0,
+          "extra": {
+            "elo_95ci": "+49/-44",
+            "improvability_pct": 16.175,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 26,
+          "model": "TabDPT (tuned + ensembled)",
+          "organization": "Layer 6 AI",
+          "score": 1428.0,
+          "extra": {
+            "elo_95ci": "+52/-46",
+            "improvability_pct": 16.029,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 27,
+          "model": "TabM (tuned + ensembled)",
+          "organization": "Yandex Research",
+          "score": 1421.0,
+          "extra": {
+            "elo_95ci": "+42/-36",
+            "improvability_pct": 16.279,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 28,
+          "model": "MLP-A (tuned + ensembled)",
+          "organization": "Yandex Research",
+          "score": 1421.0,
+          "extra": {
+            "elo_95ci": "+32/-31",
+            "improvability_pct": 16.403,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 29,
+          "model": "TabM-A (tuned)",
+          "organization": "Yandex Research",
+          "score": 1413.0,
+          "extra": {
+            "elo_95ci": "+37/-32",
+            "improvability_pct": 16.462,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 30,
+          "model": "LightGBM (tuned + ensembled)",
+          "organization": "Microsoft",
+          "score": 1407.0,
+          "extra": {
+            "elo_95ci": "+27/-26",
+            "improvability_pct": 17.195,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "opennli_overall",
+      "category_name": "自然语言推理 NLI（OpenNLI 综合 skill 分）",
+      "source_name": "OpenNLI Leaderboard",
+      "source_url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard",
+      "metric": "Skill score (calibrated, 0-100)",
+      "as_of": "2026-11-06",
+      "notes": "来源：静态 Space 的 data/board.json（edition 0.2.7，updated=2026-11-06，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 52 个模型，本表收录前 30 个。",
+      "rows": [
+        {
+          "rank": 1,
+          "model": "AbsoluteZero-nli-4b",
+          "organization": "dleemiller",
+          "score": 83.72,
+          "extra": {
+            "arch": "Qwen3.5",
+            "params_approx": 4205766656,
+            "dataset_mean": 83.94,
+            "nli": 84.24,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 2,
+          "model": "finecat-nli-v2-xl",
+          "organization": "dleemiller",
+          "score": 82.63,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 1031269123,
+            "dataset_mean": 82.78,
+            "nli": 83.07,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 3,
+          "model": "finecat-nli-ultra-l",
+          "organization": "dleemiller",
+          "score": 82.13,
+          "extra": {
+            "arch": "UltraBERT",
+            "params_approx": 377540611,
+            "dataset_mean": 82.3,
+            "nli": 82.27,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 4,
+          "model": "finecat-nli-dbv3-l",
+          "organization": "dleemiller",
+          "score": 81.99,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 435064835,
+            "dataset_mean": 82.12,
+            "nli": 83.9,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 5,
+          "model": "finecat-nli-v2-l",
+          "organization": "dleemiller",
+          "score": 81.82,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 395834371,
+            "dataset_mean": 82.0,
+            "nli": 81.88,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 6,
+          "model": "finecat-nli-ultra-m",
+          "organization": "dleemiller",
+          "score": 79.6,
+          "extra": {
+            "arch": "UltraBERT",
+            "params_approx": 151034883,
+            "dataset_mean": 79.74,
+            "nli": 79.08,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 7,
+          "model": "finecat-nli-v2-m",
+          "organization": "dleemiller",
+          "score": 79.42,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 149607171,
+            "dataset_mean": 79.63,
+            "nli": 78.36,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 8,
+          "model": "finecat-nli-dbv3-m",
+          "organization": "dleemiller",
+          "score": 79.38,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 184424451,
+            "dataset_mean": 79.53,
+            "nli": 80.47,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 9,
+          "model": "pplx-decider-flash-v1.2",
+          "organization": "perplexity-ai",
+          "score": 77.79,
+          "extra": {
+            "arch": "Qwen3.5",
+            "params_approx": 4539265536,
+            "dataset_mean": 77.89,
+            "nli": 79.08,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 10,
+          "model": "d3-mini",
+          "organization": "vllm-sr",
+          "score": 77.71,
+          "extra": {
+            "arch": "Qwen3.5",
+            "params_approx": 4539265536,
+            "dataset_mean": 77.55,
+            "nli": 79.42,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 11,
+          "model": "finecat-nli-v2-s",
+          "organization": "dleemiller",
+          "score": 76.93,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 68408835,
+            "dataset_mean": 77.14,
+            "nli": 75.7,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 12,
+          "model": "finecat-nli-dbv3-s",
+          "organization": "dleemiller",
+          "score": 76.64,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 70831107,
+            "dataset_mean": 76.79,
+            "nli": 76.97,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 13,
+          "model": "finecat-nli-l",
+          "organization": "dleemiller",
+          "score": 72.94,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 395834371,
+            "dataset_mean": 73.13,
+            "nli": 77.64,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 14,
+          "model": "deberta-base-long-nli",
+          "organization": "tasksource",
+          "score": 72.84,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 184424451,
+            "dataset_mean": 72.61,
+            "nli": 75.83,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 15,
+          "model": "ModernBERT-large-nli",
+          "organization": "tasksource",
+          "score": 72.52,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 395834371,
+            "dataset_mean": 72.49,
+            "nli": 75.11,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 16,
+          "model": "finecat-nli-v2-xs",
+          "organization": "dleemiller",
+          "score": 72.33,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 32032131,
+            "dataset_mean": 72.61,
+            "nli": 71.34,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 17,
+          "model": "d1-3B",
+          "organization": "LiquidAI",
+          "score": 70.4,
+          "extra": {
+            "arch": "LFM2.5",
+            "params_approx": 3123483888,
+            "dataset_mean": 70.84,
+            "nli": 74.67,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 18,
+          "model": "finecat-nli-v2-xxs",
+          "organization": "dleemiller",
+          "score": 68.84,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 16864003,
+            "dataset_mean": 69.21,
+            "nli": 66.8,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 19,
+          "model": "ModernCE-large-nli",
+          "organization": "dleemiller",
+          "score": 67.84,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 395834371,
+            "dataset_mean": 68.28,
+            "nli": 72.43,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 20,
+          "model": "finecat-nli-m",
+          "organization": "dleemiller",
+          "score": 67.79,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 149607171,
+            "dataset_mean": 68.04,
+            "nli": 73.69,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 21,
+          "model": "UltraBERT-150M-nli",
+          "organization": "tasksource",
+          "score": 67.68,
+          "extra": {
+            "arch": "UltraBERT",
+            "params_approx": 151034883,
+            "dataset_mean": 67.33,
+            "nli": 75.35,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 22,
+          "model": "DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+          "organization": "MoritzLaurer",
+          "score": 67.67,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 435065347,
+            "dataset_mean": 67.89,
+            "nli": 79.54,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 23,
+          "model": "ModernBERT-base-nli",
+          "organization": "tasksource",
+          "score": 67.23,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 149607171,
+            "dataset_mean": 67.34,
+            "nli": 71.3,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 24,
+          "model": "deberta-small-long-nli",
+          "organization": "tasksource",
+          "score": 64.72,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 141897219,
+            "dataset_mean": 64.67,
+            "nli": 69.79,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 25,
+          "model": "deberta-v3-large-tasksource-nli",
+          "organization": "sileod",
+          "score": 63.44,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 435065347,
+            "dataset_mean": 63.52,
+            "nli": 76.12,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 26,
+          "model": "albert-xxlarge-v2-snli_mnli_fever_anli_R1_R2_R3-nli",
+          "organization": "ynie",
+          "score": 62.76,
+          "extra": {
+            "arch": "ALBERT",
+            "params_approx": 222607875,
+            "dataset_mean": 63.16,
+            "nli": 74.35,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 27,
+          "model": "ModernCE-base-nli",
+          "organization": "dleemiller",
+          "score": 62.73,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 149607171,
+            "dataset_mean": 63.2,
+            "nli": 68.35,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 28,
+          "model": "deberta-v3-base-tasksource-nli",
+          "organization": "sileod",
+          "score": 62.13,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 184424963,
+            "dataset_mean": 62.4,
+            "nli": 73.22,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 29,
+          "model": "DeBERTa-v3-base-mnli-fever-anli",
+          "organization": "MoritzLaurer",
+          "score": 61.61,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 184424963,
+            "dataset_mean": 62.11,
+            "nli": 72.73,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 30,
+          "model": "deberta-v3-xsmall-tasksource-nli",
+          "organization": "sileod",
+          "score": 61.42,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 70831107,
+            "dataset_mean": 61.38,
+            "nli": 67.91,
+            "source": "run"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "vbench_t2v_total",
+      "category_name": "视频生成（VBench 文生视频总分）",
+      "source_name": "VBench Leaderboard",
+      "source_url": "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard",
+      "metric": "Total Score (%)",
+      "as_of": "2026-10-19",
+      "notes": "来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-10-19。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 30 行（榜单全表 74 行）。",
+      "rows": [
+        {
+          "rank": 1,
+          "model": "HiDream-O1-Video",
+          "organization": "HiDream.ai",
+          "score": 89.74,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "HiDream.ai",
+            "evaluated_by": "VBench Team",
+            "date": "2026-08-07",
+            "quality_score": "89.43%",
+            "semantic_score": "90.99%"
+          }
+        },
+        {
+          "rank": 2,
+          "model": "Vivy-R-Vision-3B",
+          "organization": "User Upload",
+          "score": 89.69,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "User Upload",
+            "evaluated_by": "VBench Team",
+            "date": "2026-10-19",
+            "quality_score": "89.37%",
+            "semantic_score": "90.98%"
+          }
+        },
+        {
+          "rank": 3,
+          "model": "IPOW",
+          "organization": "IPOW",
+          "score": 88.26,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "IPOW",
+            "evaluated_by": "VBench Team",
+            "date": "2025-08-06",
+            "quality_score": "87.83%",
+            "semantic_score": "90.01%"
+          }
+        },
+        {
+          "rank": 4,
+          "model": "Vidu Q1 (2025-04-17)",
+          "organization": "ShengShu Team",
+          "score": 87.41,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "ShengShu Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-04-21",
+            "quality_score": "87.28%",
+            "semantic_score": "87.94%"
+          }
+        },
+        {
+          "rank": 5,
+          "model": "IPOC (2025-04-14)",
+          "organization": "IPOC Team",
+          "score": 86.57,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "IPOC Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-04-14",
+            "quality_score": "87.00%",
+            "semantic_score": "84.84%"
+          }
+        },
+        {
+          "rank": 6,
+          "model": "JT3.5",
+          "organization": "JiuTianCV",
+          "score": 86.47,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "JiuTianCV",
+            "evaluated_by": "VBench Team",
+            "date": "2025-07-30",
+            "quality_score": "87.04%",
+            "semantic_score": "84.19%"
+          }
+        },
+        {
+          "rank": 7,
+          "model": "Wan2.1 (2025-02-24)",
+          "organization": "Wan Team",
+          "score": 86.22,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "Wan Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-02-24",
+            "quality_score": "86.67%",
+            "semantic_score": "84.44%"
+          }
+        },
+        {
+          "rank": 8,
+          "model": "IPOC",
+          "organization": "IPOC Team",
+          "score": 85.71,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "IPOC Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-02-28",
+            "quality_score": "86.12%",
+            "semantic_score": "84.09%"
+          }
+        },
+        {
+          "rank": 9,
+          "model": "MiracleVision V5",
+          "organization": "MVV Team",
+          "score": 85.23,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "MVV Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-01-21",
+            "quality_score": "86.68%",
+            "semantic_score": "79.43%"
+          }
+        },
+        {
+          "rank": 10,
+          "model": "Veo 3",
+          "organization": "VBench Team",
+          "score": 85.06,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-08-06",
+            "quality_score": "85.70%",
+            "semantic_score": "82.49%"
+          }
+        },
+        {
+          "rank": 11,
+          "model": "LanDiff",
+          "organization": "LanDiff Team",
+          "score": 84.87,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "LanDiff Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-08-06",
+            "quality_score": "85.41%",
+            "semantic_score": "82.72%"
+          }
+        },
+        {
+          "rank": 12,
+          "model": "Wan2.1",
+          "organization": "Wan Team",
+          "score": 84.7,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "Wan Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-01-08",
+            "quality_score": "85.64%",
+            "semantic_score": "80.95%"
+          }
+        },
+        {
+          "rank": 13,
+          "model": "Open-Sora-2.0 (2025-03-18)",
+          "organization": "Open-Sora Team",
+          "score": 84.34,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "Open-Sora Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-03-31",
+            "quality_score": "85.40%",
+            "semantic_score": "80.12%"
+          }
+        },
+        {
+          "rank": 14,
+          "model": "Sora",
+          "organization": "VBench Team",
+          "score": 84.28,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-01-14",
+            "quality_score": "85.51%",
+            "semantic_score": "79.35%"
+          }
+        },
+        {
+          "rank": 15,
+          "model": "CausVid(2025-01-02 5s)",
+          "organization": "CausVid Team",
+          "score": 84.27,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "CausVid Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-01-02",
+            "quality_score": "85.65%",
+            "semantic_score": "78.75%"
+          }
+        },
+        {
+          "rank": 16,
+          "model": "Wan2.1-T2V-1.3B",
+          "organization": "Wan Team",
+          "score": 84.26,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "Wan Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-03-13",
+            "quality_score": "85.30%",
+            "semantic_score": "80.09%"
+          }
+        },
+        {
+          "rank": 17,
+          "model": "Wan2.2-T2V-A14B (Qwen prompt-optimized)",
+          "organization": "VBench Team",
+          "score": 84.23,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2026-02-18",
+            "quality_score": "85.42%",
+            "semantic_score": "79.50%"
+          }
+        },
+        {
+          "rank": 18,
+          "model": "CausVid",
+          "organization": "CausVid Team",
+          "score": 83.88,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "CausVid Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-12-07",
+            "quality_score": "85.21%",
+            "semantic_score": "78.57%"
+          }
+        },
+        {
+          "rank": 19,
+          "model": "Wan2.1-T2V-14B",
+          "organization": "VBench Team",
+          "score": 83.69,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-07-25",
+            "quality_score": "85.59%",
+            "semantic_score": "76.11%"
+          }
+        },
+        {
+          "rank": 20,
+          "model": "Luma",
+          "organization": "VBench Team",
+          "score": 83.61,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-01-14",
+            "quality_score": "83.47%",
+            "semantic_score": "84.17%"
+          }
+        },
+        {
+          "rank": 21,
+          "model": "Hunyuan Video (2025-05-22)",
+          "organization": "VBench Team",
+          "score": 83.43,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-05-22",
+            "quality_score": "85.07%",
+            "semantic_score": "76.88%"
+          }
+        },
+        {
+          "rank": 22,
+          "model": "EasyAnimateV5.1",
+          "organization": "EasyAnimate Team",
+          "score": 83.42,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "EasyAnimate Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-01-22",
+            "quality_score": "85.03%",
+            "semantic_score": "77.01%"
+          }
+        },
+        {
+          "rank": 23,
+          "model": "MiniMax-Video-01",
+          "organization": "VBench Team",
+          "score": 83.41,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-10-01",
+            "quality_score": "84.85%",
+            "semantic_score": "77.65%"
+          }
+        },
+        {
+          "rank": 24,
+          "model": "Kling 1.6",
+          "organization": "VBench Team",
+          "score": 83.4,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-05-08",
+            "quality_score": "85.00%",
+            "semantic_score": "76.99%"
+          }
+        },
+        {
+          "rank": 25,
+          "model": "STIV (Apple)",
+          "organization": "Apple Team",
+          "score": 83.35,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "Apple Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-12-19",
+            "quality_score": "84.80%",
+            "semantic_score": "77.57%"
+          }
+        },
+        {
+          "rank": 26,
+          "model": "Wan2.1-T2V-1.3B (2025-05-03)",
+          "organization": "VBench Team",
+          "score": 83.31,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-05-03",
+            "quality_score": "85.23%",
+            "semantic_score": "75.65%"
+          }
+        },
+        {
+          "rank": 27,
+          "model": "AccVideo",
+          "organization": "AccVideo Team",
+          "score": 83.28,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "AccVideo Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-03-31",
+            "quality_score": "84.58%",
+            "semantic_score": "78.06%"
+          }
+        },
+        {
+          "rank": 28,
+          "model": "HunyuanVideo (Open-Source Version)",
+          "organization": "VBench Team",
+          "score": 83.24,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-12-16",
+            "quality_score": "85.09%",
+            "semantic_score": "75.82%"
+          }
+        },
+        {
+          "rank": 29,
+          "model": "Wan2.2-T2V-A14B (w/o prompt-optimized)",
+          "organization": "VBench Team",
+          "score": 82.61,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2026-02-18",
+            "quality_score": "85.03%",
+            "semantic_score": "72.92%"
+          }
+        },
+        {
+          "rank": 30,
+          "model": "Gen-3 (2024-07)",
+          "organization": "VBench Team",
+          "score": 82.32,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-07-25",
+            "quality_score": "84.11%",
+            "semantic_score": "75.17%"
+          }
+        }
+      ]
+    }
+  ],
+  "failed_sources": [
+    {
+      "name": "VBench Leaderboard (T2V Quality 子榜)",
+      "url": "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard",
+      "reason": "该子榜仅 10 行（不足 30），且无 Date 列，内容为 Sora/Gen-2/Pika/LaVie 等 2023–2024 年早期模型，属历史遗留子表，不构成可交付 Top30，故未单独出表。"
+    },
+    {
+      "name": "Berkeley Function Calling Leaderboard (BFCL) 排行榜数据",
+      "url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+      "reason": "该 HF dataset 只含**测试题目**（BFCL_v3_*.json、possible_answer/、multi_turn_func_doc/ 等），不含任何模型的得分/排名字段；datasets-server /splits 返回 500，/info 亦 500。榜单得分数据托管在 gorilla.cs.berkeley.edu 网页（非 HF 数据集），本任务只取 HF 公开数据，故记为取不到。"
+    },
+    {
+      "name": "GAIA Leaderboard",
+      "url": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+      "reason": "Gradio /gradio_api/info 可用，但端点只有 /refresh、/add_new_eval、/_check_login_status；README 标注 hf_oauth: true（需登录态），排行榜表格通过需鉴权的读取路径加载，公开无 token 调用取不到榜单行数据。另：Space lastModified 2026-05-03。"
+    },
+    {
+      "name": "galileo-ai/agent-leaderboard (Agent 能力)",
+      "url": "https://huggingface.co/datasets/galileo-ai/agent-leaderboard",
+      "reason": "该 dataset 的 15 个 config 全部是**评测题目集**（conversation/tools/n_turns 等字段，无分数列），并非排行榜得分表；无法据此产出 Top30 排名。"
+    },
+    {
+      "name": "hf-vision/object_detection_leaderboard（目标检测）",
+      "url": "https://huggingface.co/spaces/hf-vision/object_detection_leaderboard",
+      "reason": "Gradio 端点仅 /request_model（用于提交模型请求），无返回排行榜数据的端点；榜单表格是页面内嵌的静态 HTML，/info 与 /gradio_api/info 均无对应数据端点。另：Space lastModified 2024-07-16，已停更。"
+    },
+    {
+      "name": "Real-TSF/TIME-leaderboard（时序预测）",
+      "url": "https://huggingface.co/spaces/Real-TSF/TIME-leaderboard",
+      "reason": "Space 为 Docker SDK，公开域名 time-benchmark-time-1-0-leaderboard.hf.space 与 real-tsf-time-1-0-leaderboard.hf.space 的 /、/info、/gradio_api/info 均返回 404，无公开取数入口。"
+    },
+    {
+      "name": "vbench_leaderboard_submission (VBench 原始 CSV 数据)",
+      "url": "https://huggingface.co/datasets/Vchitect/vbench_leaderboard_submission",
+      "reason": "该 dataset 需鉴权（API 与 resolve 路径均返回 401 Unauthorized），无私有 token 无法下载。已改用同内容的公开 Gradio 端点 /run/get_baseline_df 取数（本表数据即来自该端点）。"
+    }
+  ]
+}

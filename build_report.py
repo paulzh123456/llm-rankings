@@ -1,0 +1,583 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""把 llm-rankings/raw/*.json 汇总成最终交付物（Markdown 报告 + CSV）。
+
+设计原则：
+  * 报告中的每一个数字都必须直接来自 raw JSON，脚本不做任何人工转录/推算。
+  * 校验失败（缺字段、rank 不连续、行数不足）只**告警**并原样输出，绝不静默改数。
+  * 支持部分数据（teammate 未交付的组直接跳过，并在报告里标注缺失）。
+
+用法：
+  uv run llm-rankings/build_report.py            # 生成报告 + CSV
+  uv run llm-rankings/build_report.py --check    # 只校验，不写文件
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RAW = HERE / "raw"
+CSV_DIR = HERE / "csv"
+REPORT = HERE / "模型能力排行榜-Top30.md"
+
+TZ = timezone(timedelta(hours=8))
+
+# 组的展示顺序与中文标题
+GROUP_ORDER = [
+    ("official-bench", "〇、HF 官方基准实测榜（58 官方基准 · eval_results 实测 · 含数学/知识/Agent/文档）"),
+    ("arena-text", "一、文本对话与知识推理（LMArena 人类偏好）"),
+    ("arena-media", "二、多模态理解与图像/视频生成（LMArena + 视觉榜）"),
+    ("code-bench", "三、代码与软件工程能力"),
+    ("audio-bench", "四、语音识别与语音合成"),
+    ("misc-bench", "五、嵌入检索、工具调用与其他专项能力"),
+    ("llm-stats", "六、LLM Stats 第二数据源（16 张跨榜综合榜 + 20 张单基准实测榜）"),
+]
+
+# 跨源对照配对（与 build_ui_data.py 的 CROSS_PAIRS 保持一致）
+CROSS_PAIRS = [
+    ("official_swe-bench-swe-bench-verified", "llmstats_bench_swe_bench_verified", "SWE-Bench Verified"),
+    ("official_scaleai-swe-bench-pro", "llmstats_bench_swe_bench_pro", "SWE-Bench Pro"),
+    ("official_swe-bench-swe-bench-multilingual", "llmstats_bench_swe_bench_multilingual", "SWE-Bench Multilingual"),
+    ("official_harborframework-terminal-bench-2-1", "llmstats_bench_terminal_bench_2_1", "Terminal-Bench 2.1"),
+    ("official_datacurve-deep-swe", "llmstats_bench_deepswe_1_1", "DeepSWE（同族）"),
+    ("official_idavidrein-gpqa", "llmstats_bench_gpqa", "GPQA"),
+    ("official_tiger-lab-mmlu-pro", "llmstats_bench_mmlu_pro", "MMLU-Pro"),
+    ("official_cais-hle", "llmstats_bench_humanity_s_last_exam", "Humanity's Last Exam"),
+    ("official_matharena-aime-2026", "llmstats_bench_aime_2026", "AIME 2026"),
+    ("official_mmmu-mmmu-pro", "llmstats_bench_mmmu_pro", "MMMU-Pro"),
+    ("arena_text_coding", "llmstats_rank_code", "编程能力（偏好 vs 综合，口径不同）"),
+    # 2026-11-11 扩充配对的同基准榜
+    ("official_hkust-nlp-toolathlon", "llmstats_bench_toolathlon", "Toolathlon（工具编排）"),
+    ("official_harborframework-terminal-bench-2-0", "llmstats_bench_terminal_bench_2", "Terminal-Bench 2.0"),
+    ("official_likaixin-screenspot-pro", "llmstats_bench_screenspot_pro", "ScreenSpot Pro（GUI 定位）"),
+    ("official_openai-gsm8k", "llmstats_bench_gsm8k", "GSM8K"),
+]
+
+REQUIRED_TABLE_KEYS = ["category_id", "category_name", "source_name", "source_url", "metric", "rows"]
+REQUIRED_ROW_KEYS = ["rank", "model"]
+
+
+def load_tables() -> tuple[list[dict], list[str], list[dict]]:
+    """读 raw/*.json → (tables, warnings, failed_sources)。"""
+    tables: list[dict] = []
+    warnings: list[str] = []
+    failed: list[dict] = []
+
+    if not RAW.is_dir():
+        return tables, [f"目录不存在: {RAW}"], failed
+
+    for path in sorted(RAW.glob("*.json")):
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"{path.name}: JSON 解析失败 → {exc}")
+            continue
+        group = doc.get("group") or path.stem
+        for fs in doc.get("failed_sources") or []:
+            failed.append({"group": group, **fs})
+        for tbl in doc.get("tables") or []:
+            tbl = dict(tbl)
+            tbl["_group"] = group
+            tbl["_file"] = path.name
+            # 校验
+            for k in REQUIRED_TABLE_KEYS:
+                if k not in tbl or tbl[k] in (None, ""):
+                    warnings.append(f"{path.name}/{tbl.get('category_id')}: 缺字段 {k}")
+            rows = tbl.get("rows") or []
+            if not rows:
+                warnings.append(f"{path.name}/{tbl.get('category_id')}: rows 为空")
+            for i, r in enumerate(rows, 1):
+                for k in REQUIRED_ROW_KEYS:
+                    if r.get(k) in (None, ""):
+                        warnings.append(f"{path.name}/{tbl.get('category_id')} 第{i}行: 缺 {k}")
+            ranks = [r.get("rank") for r in rows]
+            if ranks and ranks != list(range(1, len(ranks) + 1)):
+                warnings.append(
+                    f"{path.name}/{tbl.get('category_id')}: rank 非 1..N 连续"
+                    f"（前5个={ranks[:5]}，共{len(ranks)}行）"
+                )
+            if len(rows) < 30:
+                warnings.append(
+                    f"{path.name}/{tbl.get('category_id')}: 仅 {len(rows)} 行（<30）"
+                )
+            # 空值分数：排行榜里出现 null 分数说明该行"无名次/无指标"，
+            # 若占了相当比例，读者会误以为它被排名 → 必须显式告警
+            n_null = sum(1 for r in rows if r.get("score") is None)
+            if n_null:
+                warnings.append(
+                    f"{path.name}/{tbl.get('category_id')}: {n_null}/{len(rows)} 行 score 为空"
+                    f"（该行在来源榜单上无指标名次，请核对是否应保留）"
+                )
+            tbl["_rows"] = rows
+            tables.append(tbl)
+    return tables, warnings, failed
+
+
+def fmt_score(v) -> str:
+    if v is None:
+        return "—"
+    if isinstance(v, (int, float)):
+        s = f"{v:.4f}".rstrip("0").rstrip(".")
+        return s if s else "0"
+    return str(v)
+
+
+def md_escape(s) -> str:
+    return str(s).replace("|", "\\|").replace("\n", " ").strip()
+
+
+def parse_as_of(v) -> "datetime | None":
+    """解析 as_of（各来源格式不一：2026-11-06 / 2025/04/16 / 2026-11-07T… / 2026-11-07）。"""
+    if not v:
+        return None
+    s = str(v).strip().replace("/", "-")
+    for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d", "%Y-%m", "%Y"):
+        try:
+            return datetime.strptime(s[:len(datetime.now().strftime(fmt))], fmt)
+        except ValueError:
+            continue
+    try:
+        return datetime.fromisoformat(s)
+    except ValueError:
+        return None
+
+
+def freshness_note(as_of) -> str:
+    """数据新鲜度：超过 180 天未更新 → 打陈旧标记（机器判定，不靠人工注释）。"""
+    d = parse_as_of(as_of)
+    if d is None:
+        return ""
+    age = (datetime.now() - d).days
+    if age > 180:
+        return f"　|　**⚠️ 陈旧**（距今 {age} 天，该榜疑似已停更）"
+    return ""
+
+
+def table_to_markdown(tbl: dict, note_extra_limit: int = 3) -> str:
+    rows = tbl["_rows"]
+    out: list[str] = []
+    out.append(f"### {tbl.get('category_name') or tbl.get('category_id')}")
+    out.append("")
+    n_null = sum(1 for r in rows if r.get("score") is None)
+    out.append(
+        f"- **指标**：{md_escape(tbl.get('metric') or '—')}　|　"
+        f"**数据日期**：{md_escape(tbl.get('as_of') or '未标注')}"
+        f"{freshness_note(tbl.get('as_of'))}　|　"
+        f"**来源**：[{md_escape(tbl.get('source_name'))}]({tbl.get('source_url')})"
+    )
+    if n_null:
+        out.append(
+            f"- **⚠️ 注意**：本表有 **{n_null}/{len(rows)}** 行在来源榜单上**无指标/无名次**，"
+            f"已与有名次的行分开列出（下方第二张表不构成排名）"
+        )
+    notes = tbl.get("notes")
+    if notes:
+        out.append(f"- **口径/说明**：{md_escape(notes)}")
+    out.append("")
+
+    ranked = [r for r in rows if r.get("score") is not None]
+    unranked = [r for r in rows if r.get("score") is None]
+
+    def _extra(r: dict) -> str:
+        extra = r.get("extra") or {}
+        if isinstance(extra, dict):
+            items = list(extra.items())[:note_extra_limit]
+            return "；".join(f"{k}={v}" for k, v in items if v not in (None, ""))
+        return str(extra)
+
+    out.append("| # | 模型 | 机构 | 分数 | 备注 |")
+    out.append("|---:|---|---|---:|---|")
+    for r in ranked:
+        out.append(
+            f"| {r.get('rank')} | {md_escape(r.get('model'))} | "
+            f"{md_escape(r.get('organization') or '—')} | {fmt_score(r.get('score'))} | "
+            f"{md_escape(_extra(r) or '—')} |"
+        )
+    out.append("")
+
+    if unranked:
+        out.append(
+            f"**以下 {len(unranked)} 行在来源榜单上无均值/无名次**"
+            f"（仅按来源的覆盖度等次序列出，**不构成排名**，请勿当作第 {len(ranked)+1} 名之后的名次）："
+        )
+        out.append("")
+        out.append("| 模型 | 机构 | 分数 | 备注 |")
+        out.append("|---|---|---|---|")
+        for r in unranked:
+            out.append(
+                f"| {md_escape(r.get('model'))} | "
+                f"{md_escape(r.get('organization') or '—')} | — | "
+                f"{md_escape(_extra(r) or '—')} |"
+            )
+        out.append("")
+    return "\n".join(out)
+
+
+def build_source_overview(tables: list[dict]) -> str:
+    """按来源聚合：来源 → 表数/条数/数据日期范围。数据驱动，不写死。"""
+    agg: dict[tuple, dict] = {}
+    for t in tables:
+        key = (t.get("source_name"), t.get("source_url"))
+        d = agg.setdefault(key, {"n_tables": 0, "n_rows": 0, "dates": set()})
+        d["n_tables"] += 1
+        d["n_rows"] += len(t["_rows"])
+        if t.get("as_of"):
+            d["dates"].add(str(t["as_of"]))
+    out = ["## 数据源总览", "", "| 来源 | 表数 | 条目数 | 数据日期 | 链接 |", "|---|---:|---:|---|---|"]
+    for (name, url), d in sorted(agg.items(), key=lambda kv: -kv[1]["n_rows"]):
+        dates = sorted(d["dates"])
+        span = "—" if not dates else (dates[0] if len(dates) == 1 else f"{dates[0]} ~ {dates[-1]}")
+        out.append(f"| {md_escape(name)} | {d['n_tables']} | {d['n_rows']} | {span} | {url} |")
+    out.append("")
+    return "\n".join(out)
+
+
+METHODOLOGY = """## 口径与可比性（重要）
+
+不同榜单之间**不能横向比较**，原因如下（均来自各榜单官方说明）：
+
+- **LMArena 系列（text / vision / webdev / search / document / 图像视频生成）**：指标为 Arena Score（投票对战胜率拟合值），
+  2024-01-09 起由 Elo 改为 Bradley-Terry 模型；2025-05-16 起 text/vision 默认启用风格控制（style control）；
+  2025-07-23 起加入频次重加权；Search 与 Webdev 分榜分别自 2025-08-07、2025-11-12 起有数据。
+  因此 **`text` 与 `text_style_control` 是两条口径不同的榜**，本报告分别列出，请勿混看。
+- **LMArena Agent Arena（agent 系列）**：改用 **IPS 分数（τ̂）** 而非 Bradley-Terry，并给出 95% 置信区间与观测数，
+  与上面的 Arena Score **不同量纲**；Agent Arena 数据自 2026-06-04 起。
+- **代码类榜（SWE-rebench / SWE-Arena / terminal-bench / BigCodeBench 等）**：指标为任务解决率、pass@1 或 Elo，
+  评测集与运行环境（是否给 agent 脚手架、是否联网）各不相同，分数不可跨榜比较。
+- **语音 ASR**：指标为 WER（越低越好）；**语音 TTS** 与 **MTEB 嵌入**、**VBench 视频**、**目标检测** 等各用自身主指标。
+- **停更榜单**：HF 上仍有部分 2024–2025 年停更的榜（如旧版 Open LLM Leaderboard 结果集已失效）。
+  本报告对每个来源都标注「数据日期」，凡明显滞后的会在对应表下注明，请按需取舍。
+- **HF 官方基准榜（第〇组）的口径**：数据来自各模型仓库**自报**的 `.eval_results` 评估文件，
+  由 HF 自动聚合，**未经第三方审计**（条目级 `verified` 标志与评估协议摘录见 extra）。
+  自报榜覆盖广（含最新模型）但可能有选择性提交；第三方独立实测（如第三组 Red Hat 榜）可信度更高
+  但覆盖少。**两者名次可能不一致**（如 SWE-bench Verified：自报榜第一 Ornith-1.5-397B 86%，
+  而红帽独立实测第一 Qwen3.8-27B 94%），引用时请注意口径。
+
+"""
+
+
+# 速览：每个能力维度挑一张代表榜，展示前三名（数值直取该表 rows，不做任何加工）
+HEADLINES: list[tuple[str, str]] = [
+    ("arena_text_overall", "文本对话 · 综合"),
+    ("arena_text_style_control_overall", "文本对话 · 综合（风格控制）"),
+    ("arena_text_coding", "文本 · 编程"),
+    ("arena_text_math", "文本 · 数学"),
+    ("arena_text_chinese", "文本 · 中文"),
+    ("arena_text_hard_prompts", "文本 · 难题(Hard Prompts)"),
+    ("arena_text_instruction_following", "文本 · 指令遵循"),
+    ("arena_text_multi_turn", "文本 · 多轮对话"),
+    ("arena_agent", "Agent 能力（IPS 分）"),
+    ("arena_search_overall", "搜索/联网"),
+    ("arena_document_overall", "文档处理"),
+    ("arena_webdev_overall", "网页开发"),
+    ("arena_vision_overall", "视觉理解 · 综合"),
+    ("arena_vision_ocr", "视觉 · OCR"),
+    ("arena_image_edit_overall", "图像编辑"),
+    ("arena_text_to_image_overall", "文生图"),
+    ("arena_text_to_video_overall", "文生视频"),
+    ("arena_image_to_video_overall", "图生视频"),
+    ("asr_en_main", "语音识别（英文主榜，WER 越低越好）"),
+    ("tts_en_main", "语音合成"),
+    ("mteb_eng_mean", "文本嵌入（MTEB 英文均值）"),
+    ("mteb_retrieval_mean", "文本检索（MTEB Retrieval）"),
+    ("rh_swe_bench_verified", "代码 · SWE-Bench Verified"),
+    ("swe_arena_agent", "代码 · SWE-Arena Agent"),
+    ("vbench_t2v_total", "视频生成质量（VBench T2V）"),
+    ("tabarena_elo", "表格 ML（TabArena）"),
+    ("opennli_overall", "自然语言推理（NLI）"),
+    # LLM Stats 第二数据源（跨榜综合 / 补 HF 缺口）
+    ("llmstats_rank_code", "LLM Stats 综合 · 代码与软件工程"),
+    ("llmstats_rank_math", "LLM Stats 综合 · 数学"),
+    ("llmstats_rank_reasoning", "LLM Stats 综合 · 推理"),
+    ("llmstats_rank_agents", "LLM Stats 综合 · Agent"),
+    ("llmstats_bench_bfcl_v4", "LLM Stats · BFCL v4（函数调用，补 HF 缺口）"),
+    ("llmstats_bench_tau3_banking", "LLM Stats · tau3-bench 金融工具调用"),
+    ("llmstats_bench_finance_agent_v2", "LLM Stats · Finance Agent v2（金融 Agent）"),
+    ("llmstats_bench_browsecomp", "LLM Stats · BrowseComp（联网检索客观分）"),
+    ("llmstats_bench_ifeval", "LLM Stats · IFEval（指令遵循客观分）"),
+    ("llmstats_bench_osworld_verified", "LLM Stats · OSWorld（GUI Agent）"),
+]
+
+
+def build_headlines(tables: list[dict]) -> str:
+    by_id = {t.get("category_id"): t for t in tables}
+    out = ["## 核心结论速览（各能力维度前三名）", "",
+           "> 每行对应一张榜单，**分数口径各不相同，行与行之间不可比较**；完整 Top 30 见下文各章节。", "",
+           "| 能力维度 | 第 1 名 | 第 2 名 | 第 3 名 | 数据日期 |", "|---|---|---|---|---|"]
+    used = 0
+    for cid, label in HEADLINES:
+        t = by_id.get(cid)
+        if not t or not t["_rows"]:
+            out.append(f"| {label} | — | — | — | 未收录 |")
+            continue
+        used += 1
+        cells = []
+        for r in t["_rows"][:3]:
+            cells.append(f"{md_escape(r.get('model'))} ({fmt_score(r.get('score'))})")
+        while len(cells) < 3:
+            cells.append("—")
+        out.append(f"| {label} | " + " | ".join(cells) + f" | {t.get('as_of') or '—'} |")
+    out.append("")
+    out.append(f"（速览覆盖 {used}/{len(HEADLINES)} 个维度；未收录的维度见「附录 A」或下文各章节。）")
+    out.append("")
+    return "\n".join(out)
+
+
+def _norm_model(name) -> str:
+    import re
+    s = str(name or "").strip().lower()
+    if "/" in s:
+        s = s.rsplit("/", 1)[-1]
+    s = re.sub(r"\(.*?\)", "", s)
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def _spearman(xs: list[float], ys: list[float]):
+    n = len(xs)
+    if n < 3:
+        return None
+
+    def ranks(vals):
+        order = sorted(range(n), key=lambda i: vals[i])
+        rk = [0.0] * n
+        i = 0
+        while i < n:
+            j = i
+            while j + 1 < n and vals[order[j + 1]] == vals[order[i]]:
+                j += 1
+            avg = (i + j) / 2 + 1
+            for k in range(i, j + 1):
+                rk[order[k]] = avg
+            i = j + 1
+        return rk
+
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / n, sum(ry) / n
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    dx = sum((a - mx) ** 2 for a in rx) ** 0.5
+    dy = sum((b - my) ** 2 for b in ry) ** 0.5
+    if dx == 0 or dy == 0:
+        return None
+    return round(num / (dx * dy), 3)
+
+
+def build_crosssource(tables: list[dict]) -> str:
+    """双源对照章节：同一基准下两个数据源的模型名次是否一致。"""
+    by_id = {t.get("category_id"): t for t in tables}
+    rows_md = []
+    detail_md = []
+    for hf_id, ls_id, label in CROSS_PAIRS:
+        h, l = by_id.get(hf_id), by_id.get(ls_id)
+        if not h or not l:
+            continue
+        hmap = {_norm_model(r.get("model")): r for r in h["_rows"] if r.get("rank")}
+        lmap = {_norm_model(r.get("model")): r for r in l["_rows"] if r.get("rank")}
+        matched = []
+        for k in hmap.keys() & lmap.keys():
+            hr, lr = hmap[k], lmap[k]
+            matched.append((hr, lr))
+        matched.sort(key=lambda x: x[0]["rank"])
+        rho = _spearman([a["rank"] for a, _ in matched], [b["rank"] for _, b in matched])
+        rows_md.append(
+            f"| {label} | {len(hmap)} | {len(lmap)} | {len(matched)} | "
+            f"{'—' if rho is None else f'{rho:.3f}'} | {h.get('as_of') or '—'} / {l.get('as_of') or '—'} |"
+        )
+        if matched:
+            lines = [f"### {label}", "",
+                     f"- HF 榜：{h.get('category_name')}（{len(hmap)} 个模型，{h.get('as_of') or '—'}）",
+                     f"- LLM Stats 榜：{l.get('category_name')}（{len(lmap)} 个模型，{l.get('as_of') or '—'}）",
+                     f"- 共同模型：{len(matched)} 个；Spearman ρ = "
+                     f"{'—' if rho is None else f'{rho:.3f}'}", "",
+                     "| 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |",
+                     "|---|---:|---:|---:|---:|---:|"]
+            for hr, lr in matched:
+                lines.append(
+                    f"| {md_escape(hr.get('model'))} | {hr['rank']} | {fmt_score(hr.get('score'))} | "
+                    f"{lr['rank']} | {fmt_score(lr.get('score'))} | {hr['rank'] - lr['rank']:+d} |"
+                )
+            lines.append("")
+            detail_md.append("\n".join(lines))
+
+    if not rows_md:
+        return ""
+    out = ["## 双源对照：Hugging Face × LLM Stats", "",
+           "> 两个独立数据源在同一基准上的名次一致性。**ρ 越接近 1 越一致**；"
+           "ρ 低通常来自口径不同（人类偏好 vs 跨榜综合）或版本差异，不代表谁错。",
+           "> 模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。", "",
+           "| 对照基准 | HF 模型数 | LLM Stats 模型数 | 共同模型 | Spearman ρ | 数据日期（HF / LS） |",
+           "|---|---:|---:|---:|---:|---|"]
+    out.extend(rows_md)
+    out.append("")
+    out.extend(detail_md)
+    return "\n".join(out)
+
+
+def _group_title(gid: str, default: str, tables: list[dict]) -> str:
+    """分组标题；llm-stats 的章节名随表数动态生成，避免手改数字。"""
+    if gid == "llm-stats":
+        n_rank = sum(1 for t in tables if str(t.get("category_id")).startswith("llmstats_rank_"))
+        n_bench = sum(1 for t in tables if str(t.get("category_id")).startswith("llmstats_bench_"))
+        return f"六、LLM Stats 第二数据源（{n_rank} 张跨榜综合榜 + {n_bench} 张单基准实测榜）"
+    return default
+
+
+def build_report(tables: list[dict], failed: list[dict], warnings: list[str]) -> str:
+    now = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
+    by_group: dict[str, list[dict]] = {}
+    for t in tables:
+        by_group.setdefault(t["_group"], []).append(t)
+
+    total_tables = len(tables)
+    total_rows = sum(len(t["_rows"]) for t in tables)
+
+    out: list[str] = []
+    out.append("# 大模型能力分类排行榜（Top 30）· HF + LLM Stats 双数据源")
+    out.append("")
+    out.append(f"> 汇总生成时间：**{now}（UTC+8）**　|　共 **{total_tables}** 张榜单、**{total_rows}** 条模型条目")
+    out.append("")
+    out.append("## 说明（必读）")
+    out.append("")
+    out.append(
+        "1. **数据来自两个独立数据源**：① Hugging Face 站内的官方/权威榜单（Space 或配套 dataset，第〇～五章）；"
+        "② LLM Stats（https://llm-stats.com，第六章，经 MCP/Stats API 获取）。"
+        "两源口径独立，可互相交叉验证（见「双源对照」章节）。"
+    )
+    out.append(
+        "2. **排名一律采用榜单自身的 rank/行序**，未按分数自行重排；不同榜单之间**不可横向比较**"
+        "（指标口径、评测集、时间点都不同）。"
+    )
+    out.append(
+        "3. 分数列保留榜单原始数值（未做单位换算）；`—` 表示来源未提供该字段。"
+    )
+    out.append(
+        "4. 每类榜单取前 30 名；**原始榜单不足 30 个模型的**，全量收录并在该表「口径/说明」中写明实际数量。"
+    )
+    out.append(
+        "5. 部分榜单已停更（HF 上仍可访问但不再更新），其「数据日期」即为最后更新日，请谨慎引用。"
+    )
+    out.append("")
+
+    out.append(build_source_overview(tables))
+    out.append(METHODOLOGY)
+    out.append(build_headlines(tables))
+    cross = build_crosssource(tables)
+    if cross:
+        out.append(cross)
+
+    # 目录
+    out.append("## 目录")
+    out.append("")
+    for gid, title in GROUP_ORDER:
+        tbls = by_group.get(gid) or []
+        if not tbls:
+            continue
+        title = _group_title(gid, title, tbls)
+        anchor = title.replace(" ", "-")
+        out.append(f"- **{title}**（{len(tbls)} 张表）")
+        for t in tbls:
+            name = t.get("category_name") or t.get("category_id")
+            out.append(f"  - {name}（{len(t['_rows'])} 条）")
+    missing = [gid for gid, _ in GROUP_ORDER if gid not in by_group]
+    if missing:
+        out.append(f"- ⚠️ 未交付分组：{', '.join(missing)}")
+    out.append("")
+
+    for gid, title in GROUP_ORDER:
+        tbls = by_group.get(gid)
+        if not tbls:
+            continue
+        title = _group_title(gid, title, tbls)
+        out.append(f"## {title}")
+        out.append("")
+        for t in tbls:
+            out.append(table_to_markdown(t))
+            out.append("---")
+            out.append("")
+
+    # 未收录来源
+    if failed:
+        out.append("## 附录 A：未能取数的来源")
+        out.append("")
+        out.append("| 分组 | 来源 | 链接 | 原因 |")
+        out.append("|---|---|---|---|")
+        for f in failed:
+            out.append(
+                f"| {md_escape(f.get('group'))} | {md_escape(f.get('name'))} | "
+                f"{f.get('url') or '—'} | {md_escape(f.get('reason'))} |"
+            )
+        out.append("")
+
+    # 数据质量
+    if warnings:
+        out.append("## 附录 B：数据校验告警（原样保留，未修正）")
+        out.append("")
+        for w in warnings:
+            out.append(f"- {w}")
+        out.append("")
+
+    return "\n".join(out)
+
+
+def write_csvs(tables: list[dict]) -> int:
+    CSV_DIR.mkdir(parents=True, exist_ok=True)
+    n = 0
+    combined = CSV_DIR / "all-rankings.csv"
+    with combined.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(
+            ["group", "category_id", "category_name", "rank", "model", "organization",
+             "score", "metric", "source_name", "source_url", "as_of", "notes"]
+        )
+        for t in tables:
+            for r in t["_rows"]:
+                w.writerow([
+                    t["_group"], t.get("category_id"), t.get("category_name"), r.get("rank"),
+                    r.get("model"), r.get("organization"), r.get("score"), t.get("metric"),
+                    t.get("source_name"), t.get("source_url"), t.get("as_of"), t.get("notes"),
+                ])
+        n += 1
+    for t in tables:
+        cid = str(t.get("category_id") or "unnamed")
+        safe = "".join(c if (c.isalnum() or c in "-_") else "_" for c in cid)
+        path = CSV_DIR / f"{t['_group']}__{safe}.csv"
+        with path.open("w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["rank", "model", "organization", "score", "extra"])
+            for r in t["_rows"]:
+                w.writerow([
+                    r.get("rank"), r.get("model"), r.get("organization"), r.get("score"),
+                    json.dumps(r.get("extra") or {}, ensure_ascii=False),
+                ])
+        n += 1
+    return n
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="只校验，不写文件")
+    a = ap.parse_args(argv)
+
+    tables, warnings, failed = load_tables()
+    print(f"读到 {len(tables)} 张表 / {sum(len(t['_rows']) for t in tables)} 条记录；"
+          f"告警 {len(warnings)} 条；未取数来源 {len(failed)} 个")
+    for w in warnings:
+        print("  ! " + w)
+    if a.check:
+        return 0
+    REPORT.write_text(build_report(tables, failed, warnings), encoding="utf-8")
+    n = write_csvs(tables)
+    print(f"已写 {REPORT}")
+    print(f"已写 {n} 个 CSV（位于 {CSV_DIR}）")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
