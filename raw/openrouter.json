@@ -1,6 +1,6 @@
 {
  "group": "openrouter",
- "generated_at": "2026-11-11T18:15:49+08:00",
+ "generated_at": "2026-11-11T18:49:03+08:00",
  "source": "OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）",
  "transport": {
   "mode": "rest",
@@ -306,6 +306,19 @@
     },
     {
      "rank": 22,
+     "model": "openai/gpt-oss-20b",
+     "organization": "openai",
+     "score": 0.018,
+     "extra": {
+      "completion_price": 0.09,
+      "context_length": 131072,
+      "modalities": "text,text",
+      "free": false,
+      "knowledge_cutoff": "2024-06-30"
+     }
+    },
+    {
+     "rank": 23,
      "model": "meta-llama/llama-3.1-8b-instruct",
      "organization": "meta-llama",
      "score": 0.02,
@@ -318,7 +331,7 @@
      }
     },
     {
-     "rank": 23,
+     "rank": 24,
      "model": "inclusionai/ling-3.0-flash",
      "organization": "inclusionai",
      "score": 0.021,
@@ -331,7 +344,7 @@
      }
     },
     {
-     "rank": 24,
+     "rank": 25,
      "model": "openai/gpt-oss-20b:batch",
      "organization": "openai",
      "score": 0.024,
@@ -344,7 +357,7 @@
      }
     },
     {
-     "rank": 25,
+     "rank": 26,
      "model": "nex-agi/nex-n2.5-mini",
      "organization": "nex-agi",
      "score": 0.025,
@@ -357,7 +370,7 @@
      }
     },
     {
-     "rank": 26,
+     "rank": 27,
      "model": "openai/gpt-5-nano:batch",
      "organization": "openai",
      "score": 0.025,
@@ -370,7 +383,7 @@
      }
     },
     {
-     "rank": 27,
+     "rank": 28,
      "model": "meta-llama/llama-3.2-1b-instruct",
      "organization": "meta-llama",
      "score": 0.027,
@@ -383,7 +396,7 @@
      }
     },
     {
-     "rank": 28,
+     "rank": 29,
      "model": "mistralai/mistral-nemo",
      "organization": "mistralai",
      "score": 0.029,
@@ -396,7 +409,7 @@
      }
     },
     {
-     "rank": 29,
+     "rank": 30,
      "model": "openai/gpt-oss-120b:batch",
      "organization": "openai",
      "score": 0.0296,
@@ -409,7 +422,7 @@
      }
     },
     {
-     "rank": 30,
+     "rank": 31,
      "model": "inference-net/schematron-v2-turbo",
      "organization": "inference-net",
      "score": 0.03,
@@ -419,19 +432,6 @@
       "modalities": "text,text",
       "free": false,
       "knowledge_cutoff": null
-     }
-    },
-    {
-     "rank": 31,
-     "model": "openai/gpt-oss-20b",
-     "organization": "openai",
-     "score": 0.03,
-     "extra": {
-      "completion_price": 0.13,
-      "context_length": 131072,
-      "modalities": "text,text",
-      "free": false,
-      "knowledge_cutoff": "2024-06-30"
      }
     },
     {

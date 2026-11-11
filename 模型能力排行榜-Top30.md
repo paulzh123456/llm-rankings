@@ -1,6 +1,6 @@
 # 大模型能力分类排行榜（Top 30）· HF + LLM Stats + OpenRouter 三数据源
 
-> 汇总生成时间：**2026-11-11 18:15（UTC+8）**　|　共 **317** 张榜单、**8784** 条模型条目
+> 汇总生成时间：**2026-11-11 18:49（UTC+8）**　|　共 **317** 张榜单、**8784** 条模型条目
 
 ## 说明（必读）
 
@@ -11198,16 +11198,16 @@
 | 19 | z-ai/glm-5.2 | z-ai | 0.007 | completion_price=6.8；context_length=1048576；modalities=text,text |
 | 20 | deepseek/deepseek-v4.1-flash-1017:batch | deepseek | 0.011 | completion_price=0.2；context_length=1048576；modalities=text,image,text |
 | 21 | inclusionai/ling-3.0-tiny | inclusionai | 0.015 | completion_price=0.045；context_length=262144；modalities=text,text |
-| 22 | meta-llama/llama-3.1-8b-instruct | meta-llama | 0.02 | completion_price=0.04；context_length=131072；modalities=text,text |
-| 23 | inclusionai/ling-3.0-flash | inclusionai | 0.021 | completion_price=0.063；context_length=262144；modalities=text,text |
-| 24 | openai/gpt-oss-20b:batch | openai | 0.024 | completion_price=0.112；context_length=131072；modalities=text,text |
-| 25 | nex-agi/nex-n2.5-mini | nex-agi | 0.025 | completion_price=0.1；context_length=262144；modalities=text,image,text |
-| 26 | openai/gpt-5-nano:batch | openai | 0.025 | completion_price=0.2；context_length=400000；modalities=text,image,file,text |
-| 27 | meta-llama/llama-3.2-1b-instruct | meta-llama | 0.027 | completion_price=0.201；context_length=60000；modalities=text,text |
-| 28 | mistralai/mistral-nemo | mistralai | 0.029 | completion_price=0.03；context_length=131072；modalities=text,text |
-| 29 | openai/gpt-oss-120b:batch | openai | 0.0296 | completion_price=0.136；context_length=131072；modalities=text,text |
-| 30 | inference-net/schematron-v2-turbo | inference-net | 0.03 | completion_price=0.15；context_length=128000；modalities=text,text |
-| 31 | openai/gpt-oss-20b | openai | 0.03 | completion_price=0.13；context_length=131072；modalities=text,text |
+| 22 | openai/gpt-oss-20b | openai | 0.018 | completion_price=0.09；context_length=131072；modalities=text,text |
+| 23 | meta-llama/llama-3.1-8b-instruct | meta-llama | 0.02 | completion_price=0.04；context_length=131072；modalities=text,text |
+| 24 | inclusionai/ling-3.0-flash | inclusionai | 0.021 | completion_price=0.063；context_length=262144；modalities=text,text |
+| 25 | openai/gpt-oss-20b:batch | openai | 0.024 | completion_price=0.112；context_length=131072；modalities=text,text |
+| 26 | nex-agi/nex-n2.5-mini | nex-agi | 0.025 | completion_price=0.1；context_length=262144；modalities=text,image,text |
+| 27 | openai/gpt-5-nano:batch | openai | 0.025 | completion_price=0.2；context_length=400000；modalities=text,image,file,text |
+| 28 | meta-llama/llama-3.2-1b-instruct | meta-llama | 0.027 | completion_price=0.201；context_length=60000；modalities=text,text |
+| 29 | mistralai/mistral-nemo | mistralai | 0.029 | completion_price=0.03；context_length=131072；modalities=text,text |
+| 30 | openai/gpt-oss-120b:batch | openai | 0.0296 | completion_price=0.136；context_length=131072；modalities=text,text |
+| 31 | inference-net/schematron-v2-turbo | inference-net | 0.03 | completion_price=0.15；context_length=128000；modalities=text,text |
 | 32 | qwen/qwen3.7-flash | qwen | 0.03 | completion_price=0.13；context_length=1000000；modalities=text,image,video,text |
 | 33 | amazon/nova-micro-v1 | amazon | 0.035 | completion_price=0.14；context_length=128000；modalities=text,text |
 | 34 | cohere/command-r7b-12-2024 | cohere | 0.0375 | completion_price=0.15；context_length=128000；modalities=text,text |

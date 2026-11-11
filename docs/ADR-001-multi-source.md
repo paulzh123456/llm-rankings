@@ -179,4 +179,14 @@ SOURCES = [
 
 ---
 
+## 8. 实现期勘误（2026-11-11，Architect 确认）
+
+实现阶段（阶段 2，commit `f4eee62`）发现原设计两处与实测不符，Backend 按项目既有约定处理，架构侧核验数据后**确认采纳**，本节为正式修订：
+
+1. **Design Arena 源方 `rank` 存在并列**（实测 `models/website`：rank 序列 1,2,3,3,4,4,5,6,6…，并列来自 `:batch` 等变体共享名次）。原 §3.2「实测存在且为榜内唯一名次」表述有误。修订：C 类表 `rank` = 按源方 rank 升序的位次 1..N（并列时按 model id 稳定排序），源方原始名次原样存 `extra.source_rank`，notes 记录「N 行对应 M 个不同源方名次」——与 `fetch_official_bench.py`/`collect_code_bench.py` 的既有 `source_rank` 约定一致。**排序仍完全由源方 rank 决定，响应顺序零参与**（B4 红线未破）。
+   - 核验证据：`raw/openrouter.json` `openrouter_design_arena_models_website` 前 12 行 rank/source_rank 逐行对照（3,3 / 4,4 / 6,6 成对出现，source_rank 原样保留）。
+2. **8 个路由模型的 `pricing.prompt = -1` 是「动态计价」哨兵**（`openrouter/auto`、`fusion`、`nvidia/switchyard` 等），非价格。原 §3.2 字段映射未预见。修订：这类模型 score 置空（null）、排表末尾、`extra.dynamic_pricing=true`，notes 说明不为其编造价格名次。
+   - 核验证据：`openrouter_price_catalog` 末 8 行 rank 462–469、score=null、dyn=True；正价排序不受污染。
+3. **`extra.modalities` 连接展示**：输入+输出模态逗号拼接（如文本模型 `text,text`）——本期接受（不引入推算），可选优化「`in→out`」记入 backlog，非阻塞。
+
 *本 ADR 基于的 OpenRouter 实测记录见 `docs/AUDIT-2026-11-11.md` §4（探测日期 2026-11-11；端点行为可能演进，实现阶段以 fetcher 实跑为准）。*
