@@ -1,0 +1,32 @@
+# llm-rankings UI — 云端只读部署（服务器端使用）
+#
+# 约定：
+#   * 本文件只用于云端服务器；不要在此 `--build`（服务器 Docker Hub 不可达）。
+#   * 镜像由本机 build → save → scp → load 送达，`LLM_RANKINGS_IMAGE` 指定不可变 tag。
+#   * 公开面只读：PUBLIC_READONLY=1；不注入任何数据源 key；不挂载宿主工作区。
+#
+# 启动：docker compose -f docker-compose.cloud.yml up -d --force-recreate
+services:
+  ui:
+    image: ${LLM_RANKINGS_IMAGE:?set LLM_RANKINGS_IMAGE to an immutable image tag}
+    container_name: llm-rankings-ui
+    ports:
+      # 只发布到宿主机回环：公网入口只走 Tailscale Funnel（/llm-rankings/）
+      - "127.0.0.1:8765:8765"
+    environment:
+      - TZ=Asia/Shanghai
+      - PUBLIC_READONLY=1
+      # 显式包含回环地址，供容器 healthcheck 使用
+      - PUBLIC_HOSTS=algom.pogona-great.ts.net,127.0.0.1,localhost,::1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8765/api/ping', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

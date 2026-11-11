@@ -1,0 +1,196 @@
+# llm-rankings UI 云端 Docker 部署记录（Stage 2）
+
+- 日期：2026-11-11 23:35–23:51 CST
+- 目标服务器：`100.113.37.25`（Tailscale `algom`，Ubuntu 24.04.4 LTS）
+- 部署提交：`b8f31c69ccfa488d73cd6edb4828c581b8ac0b18`（`b8f31c6`，含 Backend `5c64d4e` + Frontend `b8f31c6`）
+- 云端镜像：`llm-rankings-ui:cloud-20261111-b8f31c6`
+- 云端目录：`/opt/llm-rankings/`（`docker-compose.yml` + `.env`，无源码挂载、无 key env）
+- 公开入口：`https://algom.pogona-great.ts.net/llm-rankings/`
+- 部署方式：本机 `docker build` → `docker save` → `scp` → 服务器 `docker load` → `docker compose up -d --force-recreate`（服务器未执行 `--build`）
+
+## 1. 构建
+
+```powershell
+cd D:\Donald\AI-projects\AI-workspace\llm-rankings
+git rev-parse HEAD
+# b8f31c69ccfa488d73cd6edb4828c581b8ac0b18
+docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261111-b8f31c6 .
+# build_exit=0
+```
+
+构建结果（关键输出）：
+
+```text
+naming to docker.io/library/llm-rankings-ui:cloud-20261111-b8f31c6 done
+build_exit=0
+```
+
+## 2. 打包与校验
+
+```powershell
+docker save llm-rankings-ui:cloud-20261111-b8f31c6 -o .deploy-tmp\llm-rankings-ui-cloud-20261111-b8f31c6.tar
+Get-FileHash ... -Algorithm SHA256
+```
+
+实测输出：
+
+```text
+save_ok size_mb=148.24 sha256=EED10D5C5AED11C180262E999FF4880633584EF73D911FFF75A8131D67701B83
+```
+
+服务器侧：
+
+```bash
+sha256sum /tmp/llm-rankings-ui-cloud-20261111-b8f31c6.tar
+# eed10d5c5aed11c180262e999ff4880633584ef73d911fff75a8131d67701b83  /tmp/llm-rankings-ui-cloud-20261111-b8f31c6.tar
+stat -c 'tar_bytes=%s' /tmp/llm-rankings-ui-cloud-20261111-b8f31c6.tar
+# tar_bytes=155439104
+```
+
+SHA256 与本机一致。
+
+## 3. 传输
+
+```powershell
+scp -o BatchMode=yes -o ConnectTimeout=10 `
+  .deploy-tmp\llm-rankings-ui-cloud-20261111-b8f31c6.tar `
+  TencentCloud:/tmp/llm-rankings-ui-cloud-20261111-b8f31c6.tar
+```
+
+实测输出：`scp_exit=0`（后台任务完成，服务器 tar 155,439,104 字节，与本机一致）。
+
+传输耗时参考：20MB 测试 77.81s（约 0.26MB/s），148.2MB 实际约 10 分钟；部署窗口已预留。
+
+## 4. 服务器加载与启动
+
+```bash
+ssh ubuntu@100.113.37.25
+cd /opt/llm-rankings
+docker load -i /tmp/llm-rankings-ui-cloud-20261111-b8f31c6.tar
+# Loaded image: llm-rankings-ui:cloud-20261111-b8f31c6
+docker images llm-rankings-ui --format '{{.Repository}}:{{.Tag}} | {{.ID}} | {{.Size}}'
+# llm-rankings-ui:cloud-20261111-b8f31c6 | 79d4cb8a4ecd | 636MB
+docker compose up -d --force-recreate
+# Network llm-rankings_default Created
+# Container llm-rankings-ui Created/Started
+```
+
+`docker compose ps`：
+
+```text
+NAME              IMAGE                                    COMMAND                   SERVICE   CREATED          STATUS                    PORTS
+llm-rankings-ui   llm-rankings-ui:cloud-20261111-b8f31c6   "uv run ui/serve_ui.…"   ui        57 seconds ago   Up 56 seconds (healthy)   127.0.0.1:8765->8765/tcp
+```
+
+`docker inspect`：
+
+```text
+image=sha256:79d4cb8a4ecda1018fc501d67e52dfcf0b8b2f4ed1f34d8c934f8e37595b82fd status=running health=healthy
+```
+
+健康等待：`health=running/healthy after 2s`。
+
+## 5. 容器内自检与端口
+
+```bash
+curl -fsS http://127.0.0.1:8765/api/ping
+# {"ok": true, "app": "llm-rankings-ui", "version": "2.1.0", "readonly": true}
+docker exec llm-rankings-ui uv run source_registry.py
+# 8 组 / raw 合计表数：318（已登记组 318）
+ss -ltn | grep -E ':(8765|8787)\b'
+# LISTEN 127.0.0.1:8765
+# LISTEN 127.0.0.1:8787
+```
+
+## 6. Funnel 配置（只追加子路径，未动根路径）
+
+变更前备份：`/opt/llm-rankings/tailscale-serve-before-20261111-2334.json`。
+
+```bash
+sudo tailscale funnel --bg --yes --set-path /llm-rankings http://127.0.0.1:8765
+```
+
+变更后 `tailscale funnel status`：
+
+```text
+# Funnel on:
+#     - https://algom.pogona-great.ts.net
+
+https://algom.pogona-great.ts.net (Funnel on)
+|-- /             proxy http://127.0.0.1:8787
+|-- /llm-rankings proxy http://127.0.0.1:8765
+```
+
+根 `/` 仍指向 tmeet-ui `127.0.0.1:8787`，未改 tmeet 配置。
+
+## 7. 公网验收（本机实测，2026-11-11 23:51 CST）
+
+| 检查 | 命令/URL | 结果 |
+|---|---|---|
+| Funnel 根仍为 tmeet | `curl https://algom.pogona-great.ts.net/` | **200**，0.746s，页面含 `tmeet/腾讯会议` 标记，410,618 bytes |
+| llm 页面 | `curl https://algom.pogona-great.ts.net/llm-rankings/` | **200**，112,693 bytes，含「有效数据基础」 |
+| 无尾斜杠 | `curl https://algom.pogona-great.ts.net/llm-rankings` | **200** |
+| `/api/ping` | 同上路径 `/api/ping` | **200**，`{"ok":true,"app":"llm-rankings-ui","version":"2.1.0","readonly":true}` |
+| `/api/status` | 同上 | **404** |
+| `POST /api/update`（无 Origin） | 同上 | **404** |
+| `data.js` | 同上 | **200** |
+| `serve_ui.py` | 同上 | **404** |
+| `README.md` | 同上 | **404** |
+| `preview/01-capability-top30.png` | 同上 | **200** |
+
+容器日志同时记录：`public-readonly: blocked POST /api/update` → `POST /api/update HTTP/1.1 404`。
+
+## 8. 本地服务回归
+
+```text
+llm-rankings-ui | Up 3 hours (healthy) | 127.0.0.1:8765->8765/tcp
+```
+
+本地 8765 容器未受云端部署影响；本机 `/api/ping` 实测仍返回原有非只读字段：
+
+```json
+{"ok": true, "app": "llm-rankings-ui", "version": "2.1.0", "pid": 9, "last_update": null, "data_js": 1794407455716772400}
+```
+
+## 9. 镜像面检查
+
+- 云端容器 `docker inspect llm-rankings-ui` 的 `Config.Env`：`TZ=Asia/Shanghai`、`PUBLIC_READONLY=1`、`PUBLIC_HOSTS=algom.pogona-great.ts.net,127.0.0.1,localhost,::1` + 基础 Python 环境变量；**无 `LLMSTAT_API_KEY` / `LLMSTAT_API_KEY1` / OpenRouter key**。
+- 云端容器 `Mounts`：`[]`（无 bind mount、无卷）。
+- 镜像内 `find /app -maxdepth 3 \( -name '.env' -o -name '*.key' -o -name 'secrets.env' \) -print` → `scan_done`（0 个文件）。
+- 镜像 `636MB`；`.dockerignore` 已排除 `csv/`、`archive/`、`.env*`、`secrets.env`、`*.key`。
+- 说明：基础 `python:3.12-slim` 自带的 `GPG_KEY` 是官方镜像的公开签名公钥（非数据源凭据、非本项目 secret），不属于密钥注入。
+
+## 10. 回滚
+
+### 10.1 应用回滚
+
+```bash
+cd /opt/llm-rankings
+# 将 .env 的 LLM_RANKINGS_IMAGE 改回上一稳定 tag（本机/服务器需已 docker load 对应 tag）
+docker compose up -d --force-recreate
+curl -fsS http://127.0.0.1:8765/api/ping
+```
+
+### 10.2 Funnel 回滚（只摘子路径）
+
+```bash
+sudo tailscale serve --set-path /llm-rankings off
+sudo tailscale funnel status     # 期望只剩 / → 127.0.0.1:8787
+curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
+```
+
+禁止 `tailscale funnel reset`（会清掉 tmeet-ui 根入口）。
+
+## 11. 未验证/已知限制
+
+- 公网浏览器真实渲染（Playwright 截图）由 QA 在阶段 3 验收；本记录仅含 curl HTTP 结果。
+- 服务器重启后自启：compose `restart: unless-stopped`，未做整机重启演练（标「未验证」）。
+- Funnel 大陆直连可能 000（tmeet-UI §15 实测限制），当前从本机/境外网络访问正常。
+
+## 12. 交付判断
+
+- 云端容器：`llm-rankings-ui` **healthy**，`127.0.0.1:8765`。
+- 公开入口：`https://algom.pogona-great.ts.net/llm-rankings/` **200**，只读模式生效（update/status 404，ping readonly）。
+- tmeet-ui 根入口：仍 **200**，未受影响。
+- 本地服务：`127.0.0.1:8765` healthy，未受影响。
+- 结论：**Stage 2 实际部署完成，可进入阶段 3 安全评审。**
