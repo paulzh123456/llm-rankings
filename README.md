@@ -101,6 +101,20 @@ uv run refresh_data.py --window-months 6  # 一键更新 + 用 6 个月窗口重
 安全边界：本地服务只绑定 `127.0.0.1`、校验 Host 与 Origin、只接受白名单分组，
 只执行本项目固定的数据管线命令，不执行任意输入。
 
+### 云端公开只读模式（`PUBLIC_READONLY` / `PUBLIC_HOSTS`）
+
+云端部署把服务以「匿名只读」形态公开（Tailscale Funnel 子路径）。**两个变量都不设置时，
+行为与本节其余部分逐项一致**，本地一键更新完全不受影响（改造的回归红线）。
+
+| 变量 | 作用 |
+|---|---|
+| `PUBLIC_READONLY=1` | ① `POST /api/update`、`GET /api/status` 一律返回 **404**（不广播端点存在，POST 会在容器日志留一行取证）；② `/api/ping` 精简为 `{ok, app, version, readonly: true}`（去 `pid`/`data_js` mtime）；③ 静态文件转**正向白名单**：仅 `index.html`、`data.js`、`data.json`、`preview/` 下的 `*.png`，其余路径一律 404（不区分 403，避免探测信息）；④ 响应追加 `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer` |
+| `PUBLIC_HOSTS=h1,h2` | 逗号分隔，**追加**进 Host 白名单（默认回环 `127.0.0.1`/`localhost`/`::1`）。Funnel 会把自身域名作为 `Host` 转发进来，不加入会被 403 |
+
+启动横幅会打印「模式：公开只读 / 本地」与最终 Host 白名单。
+云端 compose 与之配套：**不挂 bind mount、不透传任何 key env**，容器内取数永不运行
+（数据更新 = 本地生成 → 发布新镜像）；`.dockerignore` 已排除 `.env`、`.env.*`、`*.key`、`secrets.env`、`archive/`、`csv/`，防止机密误入镜像。
+
 ## 3. 目录结构与处置说明
 
 ```

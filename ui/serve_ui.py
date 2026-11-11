@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -39,6 +40,31 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent          # llm-rankings/ui
 ROOT = HERE.parent                              # llm-rankings
 APP_VERSION = "2.1.0"
+
+
+# ── 公开只读模式（云端部署；docs/DEPLOY-CLOUD-plan.md §3.3）──────────────────
+# 两个环境变量都**不设置**时 = 本地默认行为，与改造前逐项一致（Architect 回归红线）。
+#   PUBLIC_READONLY=1  → 下线 /api/update、/api/status，ping 精简，静态转正向白名单
+#   PUBLIC_HOSTS=host1,host2 → 追加进 Host 白名单（Funnel 会转发自己的域名作 Host）
+def _env_flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+PUBLIC_READONLY = _env_flag("PUBLIC_READONLY")
+PUBLIC_HOSTS = [h.strip().lower()
+                for h in os.environ.get("PUBLIC_HOSTS", "").split(",") if h.strip()]
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+ALLOWED_HOSTS = set(LOOPBACK_HOSTS) | set(PUBLIC_HOSTS)
+
+# 公开面静态文件**正向白名单**：只放行只读浏览必需的三个文件 + preview 截图
+PUBLIC_STATIC_FILES = {"index.html", "data.js", "data.json"}
+PUBLIC_STATIC_PREFIX = "preview/"
+
+
+def _public_static_allowed(rel: str) -> bool:
+    if rel in PUBLIC_STATIC_FILES:
+        return True
+    return rel.startswith(PUBLIC_STATIC_PREFIX) and rel.lower().endswith(".png")
 
 # 分组白名单与取数步骤名来自注册表（唯一真源，ADR-001 §3.1）；本文件不再手写分组清单
 if str(ROOT) not in sys.path:
@@ -161,7 +187,13 @@ class Handler(BaseHTTPRequestHandler):
             host = urllib.parse.urlsplit("//" + raw).hostname or ""
         except ValueError:
             return False
-        return host.lower() in ("127.0.0.1", "localhost", "::1")
+        return host.lower() in ALLOWED_HOSTS
+
+    def _security_headers(self) -> None:
+        """公开模式追加的安全响应头（§3.3；CSP 不做，因 index.html 内联脚本）。"""
+        if PUBLIC_READONLY:
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
 
     def _json(self, obj, code: int = 200) -> None:
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -169,6 +201,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self._security_headers()
         self.end_headers()
         self.wfile.write(body)
 
@@ -190,6 +223,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store, max-age=0")
+        self._security_headers()
         self.end_headers()
         self.wfile.write(data)
 
@@ -200,16 +234,26 @@ class Handler(BaseHTTPRequestHandler):
             return
         path = self.path.split("?")[0]
         if path == "/api/ping":
-            self._json({
-                "ok": True,
-                "app": "llm-rankings-ui",
-                "version": APP_VERSION,
-                "pid": __import__("os").getpid(),
-                "last_update": _job.get("finished_at"),
-                "data_js": (HERE / "data.js").stat().st_mtime_ns if (HERE / "data.js").exists() else None,
-            })
+            if PUBLIC_READONLY:
+                # 公开面精简：不暴露 pid / 文件 mtime / 更新时间，只声明只读能力
+                self._json({"ok": True, "app": "llm-rankings-ui",
+                            "version": APP_VERSION, "readonly": True})
+            else:
+                self._json({
+                    "ok": True,
+                    "app": "llm-rankings-ui",
+                    "version": APP_VERSION,
+                    "pid": os.getpid(),
+                    "last_update": _job.get("finished_at"),
+                    "data_js": (HERE / "data.js").stat().st_mtime_ns
+                                if (HERE / "data.js").exists() else None,
+                })
             return
         if path == "/api/status":
+            if PUBLIC_READONLY:
+                # 公开模式不广播该端点（返回 404 而非 403，避免暴露其存在）
+                self.send_error(404, "Not Found")
+                return
             with _lock:
                 self._json({
                     "running": _job["running"],
@@ -230,9 +274,17 @@ class Handler(BaseHTTPRequestHandler):
         if target.suffix.lower() in (".py", ".pyc", ".pyo"):
             self.send_error(404, "Not Found")
             return
+        inside = True
         try:
             target.relative_to(HERE.resolve())
         except ValueError:
+            inside = False
+        if PUBLIC_READONLY:
+            # 正向白名单：白名单外/越界一律 404（不区分 403，避免探测信息）
+            if not inside or not _public_static_allowed(rel):
+                self.send_error(404, "Not Found")
+                return
+        elif not inside:
             self.send_error(403, "Forbidden path")
             return
         self._file(target)
@@ -241,6 +293,12 @@ class Handler(BaseHTTPRequestHandler):
         global _job
         if not self._host_ok():
             self.send_error(403, "Forbidden host")
+            return
+        if PUBLIC_READONLY:
+            # 公开模式：一键更新端点不存在（匿名不可触发取数/写盘）。留一行取证日志。
+            sys.stderr.write(f"[{time.strftime('%H:%M:%S')}] public-readonly: "
+                             f"blocked POST {self.path}\n")
+            self.send_error(404, "Not Found")
             return
         # 简单的 CSRF 防护：要求 JSON Content-Type；若带 Origin，必须同源
         origin = self.headers.get("Origin")
@@ -310,7 +368,12 @@ def main() -> int:
     print("  大模型能力排行榜 · 可视化控制台")
     print(f"  地址：{url}" + ("（Docker 容器内）" if args.host != "127.0.0.1" else ""))
     print(f"  根目录：{ROOT}")
-    print("  一键更新：页面右上角按钮（或命令行 uv run refresh_data.py）")
+    if PUBLIC_READONLY:
+        print("  模式：**公开只读**（PUBLIC_READONLY=1）—— 已下线 /api/update 与 /api/status")
+        print(f"  Host 白名单：{', '.join(sorted(ALLOWED_HOSTS))}")
+    else:
+        print("  模式：本地（可一键更新）")
+        print("  一键更新：页面右上角按钮（或命令行 uv run refresh_data.py）")
     print("  停止服务：Ctrl+C")
     print("=" * 66)
     if args.open:

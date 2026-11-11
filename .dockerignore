@@ -3,3 +3,13 @@ __pycache__/
 .playwright-mcp/
 .git/
 .archive-tmp/
+
+# ── 机密：任何形态的密钥文件都不得进镜像（P7，docs/DEPLOY-CLOUD-plan.md §3.6）──
+.env
+.env.*
+*.key
+secrets.env
+
+# ── 不进镜像的体积/取证目录（csv 可再生；archive 是探测脚本，含 secrets 路径约定）──
+archive/
+csv/
