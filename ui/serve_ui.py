@@ -175,6 +175,7 @@ def uv_exe() -> str:
 
 class Handler(BaseHTTPRequestHandler):
     server_version = f"llm-rankings-ui/{APP_VERSION}"
+    sys_version = ""            # Nit：Server 头不再附带 Python 版本号
 
     # ---------- helpers ----------
     def _host_ok(self) -> bool:
@@ -190,7 +191,11 @@ class Handler(BaseHTTPRequestHandler):
         return host.lower() in ALLOWED_HOSTS
 
     def _security_headers(self) -> None:
-        """公开模式追加的安全响应头（§3.3；CSP 不做，因 index.html 内联脚本）。"""
+        """安全响应头：X-Frame-Options 两种模式都发（Chief 2026-11-11 决策，Minor②）。
+
+        公开模式额外追加 nosniff / no-referrer（§3.3）；CSP 不做，因 index.html 内联脚本。
+        """
+        self.send_header("X-Frame-Options", "DENY")        # Minor②：防 iframe 嵌套
         if PUBLIC_READONLY:
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
