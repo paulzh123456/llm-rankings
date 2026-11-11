@@ -41,7 +41,7 @@ TZ_NAME = "UTC+8"
 if str(HERE) not in sys.path:                   # 允许直接 `uv run refresh_data.py`
     sys.path.insert(0, str(HERE))
 from source_registry import default_groups as registry_default_groups  # noqa: E402
-from source_registry import fetch_units, resolve_fetch_keys  # noqa: E402
+from source_registry import fetch_units, parse_window_spec, resolve_fetch_keys  # noqa: E402
 
 # 取数计划来自注册表（唯一真源）：**按取数单元去重**。
 # 一个 fetcher 可能产出多个分组（LMArena 出 arena-text + arena-media），
@@ -50,13 +50,14 @@ FETCH_UNITS = fetch_units()
 UNIT_BY_KEY = {u.key: u for u in FETCH_UNITS}
 DEFAULT_GROUPS = registry_default_groups()
 
-# (step-id, 说明, 脚本, 超时, 是否接受 --stamp)
-# 只有真正拉取过数据才把时间戳推进（M4）；build_task_matrix 不含时间戳，故不需要。
+# (step-id, 说明, 脚本, 超时, 支持的参数集)
+#   stamp  = 接受 --stamp（只有真正拉取过才推进时间戳，M4）
+#   window = 接受 --window-months（ADR-002 有效数据基础窗口）
 REBUILD = [
-    ("rebuild:report", "重建主报告与 CSV", "build_report.py", 600, True),
-    ("rebuild:routing", "重建派工速查表", "build_routing.py", 300, True),
-    ("rebuild:task-matrix", "重建五大任务 Top10", "build_task_matrix.py", 300, False),
-    ("rebuild:ui", "重建界面数据 data.js", "build_ui_data.py", 300, True),
+    ("rebuild:report", "重建主报告与 CSV", "build_report.py", 600, {"stamp", "window"}),
+    ("rebuild:routing", "重建派工速查表", "build_routing.py", 300, {"stamp", "window"}),
+    ("rebuild:task-matrix", "重建五大任务 Top10", "build_task_matrix.py", 300, {"window"}),
+    ("rebuild:ui", "重建界面数据 data.js", "build_ui_data.py", 300, {"stamp"}),
 ]
 
 
@@ -119,7 +120,16 @@ def main(argv: list[str] | None = None) -> int:
                     help=f"逗号分隔，取数单元：{','.join(UNIT_BY_KEY)}（也接受分组 id 作别名）")
     ap.add_argument("--all", action="store_true", help="全部可自动重拉的分组")
     ap.add_argument("--no-fetch", action="store_true", help="跳过取数，只重建派生文件")
+    ap.add_argument("--window-months", default="3",
+                    help="有效数据基础窗口（月，默认 3；0 或 all = 全部）。"
+                         "只影响 md 报告/派工表/五大任务表的生成口径，raw/csv/data.js 始终全量")
     args = ap.parse_args(argv)
+
+    try:
+        window_months = parse_window_spec(args.window_months)
+    except ValueError:
+        print(f"错误：--window-months 非法（{args.window_months!r}）", file=sys.stderr)
+        return 2
 
     if args.all:
         groups = [u.key for u in FETCH_UNITS if u.fetcher]
@@ -158,14 +168,17 @@ def main(argv: list[str] | None = None) -> int:
 
     # M4：时间戳只在真正拉取成功后推进；--no-fetch 沿用 raw/ 最新 generated_at（各脚本自行解析）
     stamp_args = ["--stamp", stamp_now()] if fetched_any else []
+    window_args = ["--window-months", str(window_months)]
     if fetched_any:
         print(f"本次有取数成功 → 重建时间戳推进到 {stamp_args[1]}")
     else:
         print("本次未取数成功 → 重建沿用 raw/ 最新 generated_at（产物幂等）")
 
-    for sid, label, rel, timeout, wants_stamp in REBUILD:
+    for sid, label, rel, timeout, supported in REBUILD:
         emit(sid, "running", label)
-        ok, detail = run_script(rel, timeout, stamp_args if wants_stamp else None)
+        extra = (stamp_args if "stamp" in supported else []) + \
+                (window_args if "window" in supported else [])
+        ok, detail = run_script(rel, timeout, extra or None)
         emit(sid, "ok" if ok else "err", detail)
         results["rebuild"][sid] = {"ok": ok, "detail": detail}
         if not ok:

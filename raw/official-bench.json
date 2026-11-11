@@ -1,6 +1,6 @@
 {
  "group": "official-bench",
- "generated_at": "2026-11-08T18:26:52+08:00",
+ "generated_at": "2026-11-11T20:30:45+08:00",
  "tables": [
   {
    "category_id": "official_artpark-iisc-vaani-benchmark-v1-0",
@@ -8,7 +8,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0",
    "metric": "分数（越低越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 11 条提交 / 11 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -173,8 +173,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/Delores-Lin/MDPBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
-   "notes": "榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-11-11",
+   "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -192,11 +192,25 @@
     },
     {
      "rank": 2,
+     "model": "Qwen/Qwen3.5-397B-A17B",
+     "organization": "Qwen",
+     "score": 83.6,
+     "extra": {
+      "source_rank": 2,
+      "verified": false,
+      "external_source": true,
+      "params": 403397928944,
+      "eval_file": ".eval_results/mdpbench.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 3,
      "model": "moonshotai/Kimi-K3",
      "organization": "Moonshot AI",
      "score": 83.6,
      "extra": {
-      "source_rank": 2,
+      "source_rank": 3,
       "verified": false,
       "external_source": true,
       "params": 2779931837184,
@@ -205,12 +219,12 @@
      }
     },
     {
-     "rank": 3,
+     "rank": 4,
      "model": "dots-studio/dots.mocr",
      "organization": "dots studio",
      "score": 80.5,
      "extra": {
-      "source_rank": 3,
+      "source_rank": 4,
       "verified": false,
       "external_source": true,
       "params": 3039179264,
@@ -219,12 +233,26 @@
      }
     },
     {
-     "rank": 4,
+     "rank": 5,
+     "model": "Qwen/Qwen3.8-Flash-Next",
+     "organization": "Qwen",
+     "score": 80.5,
+     "extra": {
+      "source_rank": 5,
+      "verified": false,
+      "external_source": true,
+      "params": 179999981459,
+      "eval_file": ".eval_results/mdpbench.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 6,
      "model": "datalab-to/chandra-ocr-2",
      "organization": "Datalab",
      "score": 79.7,
      "extra": {
-      "source_rank": 4,
+      "source_rank": 6,
       "verified": false,
       "external_source": true,
       "params": 5295564288,
@@ -233,12 +261,12 @@
      }
     },
     {
-     "rank": 5,
+     "rank": 7,
      "model": "PaddlePaddle/PaddleOCR-VL-1.6",
      "organization": "PaddlePaddle",
      "score": 78.9,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 7,
       "verified": false,
       "external_source": true,
       "params": 958588736,
@@ -247,12 +275,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 8,
      "model": "PaddlePaddle/PaddleOCR-VL-1.5",
      "organization": "PaddlePaddle",
      "score": 78.3,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 8,
       "verified": false,
       "external_source": true,
       "params": 958588736,
@@ -261,12 +289,12 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 9,
      "model": "moonshotai/Kimi-K2.5",
      "organization": "Moonshot AI",
      "score": 77.5,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 9,
       "verified": false,
       "external_source": true,
       "params": 1026879376368,
@@ -275,12 +303,12 @@
      }
     },
     {
-     "rank": 8,
+     "rank": 10,
      "model": "dots-studio/dots.ocr",
      "organization": "dots studio",
      "score": 76.5,
      "extra": {
-      "source_rank": 8,
+      "source_rank": 10,
       "verified": false,
       "external_source": true,
       "params": 3039179264,
@@ -289,12 +317,12 @@
      }
     },
     {
-     "rank": 9,
+     "rank": 11,
      "model": "opendatalab/MinerU2.5-Pro-2605-1.2B",
      "organization": "OpenDataLab",
      "score": 71,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 11,
       "verified": false,
       "external_source": true,
       "params": 1156026624,
@@ -303,12 +331,12 @@
      }
     },
     {
-     "rank": 10,
+     "rank": 12,
      "model": "Qwen/Qwen3-VL-8B-Instruct",
      "organization": "Qwen",
      "score": 68.3,
      "extra": {
-      "source_rank": 10,
+      "source_rank": 12,
       "verified": false,
       "external_source": true,
       "params": 8767123696,
@@ -317,12 +345,12 @@
      }
     },
     {
-     "rank": 11,
+     "rank": 13,
      "model": "tencent/HunyuanOCR",
      "organization": "Tencent",
      "score": 68.3,
      "extra": {
-      "source_rank": 11,
+      "source_rank": 13,
       "verified": false,
       "external_source": true,
       "params": 1119925744,
@@ -331,12 +359,12 @@
      }
     },
     {
-     "rank": 12,
+     "rank": 14,
      "model": "zai-org/GLM-OCR",
      "organization": "Z.ai",
      "score": 67.3,
      "extra": {
-      "source_rank": 12,
+      "source_rank": 14,
       "verified": false,
       "external_source": true,
       "params": 1325258240,
@@ -345,12 +373,12 @@
      }
     },
     {
-     "rank": 13,
+     "rank": 15,
      "model": "lightonai/LightOnOCR-2-1B",
      "organization": "LightOn AI",
      "score": 63.9,
      "extra": {
-      "source_rank": 13,
+      "source_rank": 15,
       "verified": false,
       "external_source": true,
       "params": 1005647872,
@@ -359,12 +387,12 @@
      }
     },
     {
-     "rank": 14,
+     "rank": 16,
      "model": "tiiuae/Falcon-OCR",
      "organization": "Technology Innovation Institute",
      "score": 56.3,
      "extra": {
-      "source_rank": 14,
+      "source_rank": 16,
       "verified": false,
       "external_source": true,
       "params": 269944416,
@@ -373,12 +401,12 @@
      }
     },
     {
-     "rank": 15,
+     "rank": 17,
      "model": "deepseek-ai/DeepSeek-OCR",
      "organization": "DeepSeek",
      "score": 51.8,
      "extra": {
-      "source_rank": 15,
+      "source_rank": 17,
       "verified": false,
       "external_source": true,
       "params": 3336106240,
@@ -387,12 +415,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 18,
      "model": "opendatalab/MinerU2.5-2509-1.2B",
      "organization": "OpenDataLab",
      "score": 46.3,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 18,
       "verified": false,
       "external_source": true,
       "params": 1156026624,
@@ -408,7 +436,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/FutureMa/EvasionBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 5 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -489,7 +517,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/Idavidrein/gpqa",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 123 条提交 / 105 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -920,7 +948,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -1057,7 +1085,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/InternScience/ResearchClawBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 7 条提交 / 7 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -1166,7 +1194,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/LEXam-Benchmark/LEXam",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -1317,7 +1345,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/LiquidAI/ifstruct-v1.0",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 6 条提交 / 6 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -1412,7 +1440,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/LocalLLaMA/typed-decisions",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -1544,12 +1572,443 @@
    ]
   },
   {
+   "category_id": "official_mbzuai-longshot-bench",
+   "category_name": "综合/其他·MBZUAI/longshot-bench",
+   "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
+   "source_url": "https://huggingface.co/datasets/MBZUAI/longshot-bench",
+   "metric": "分数（越高越好）",
+   "as_of": "2026-11-11",
+   "notes": "榜上共 67 条提交 / 67 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "rows": [
+    {
+     "rank": 1,
+     "model": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
+     "organization": "Qwen",
+     "score": 64.2,
+     "extra": {
+      "source_rank": 1,
+      "verified": false,
+      "external_source": true,
+      "params": 31719205488,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: V+A."
+     }
+    },
+    {
+     "rank": 2,
+     "model": "mistralai/Voxtral-Mini-3B-2507",
+     "organization": "Mistral",
+     "score": 49.61,
+     "extra": {
+      "source_rank": 2,
+      "verified": false,
+      "external_source": true,
+      "params": 4676271104,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Audio."
+     }
+    },
+    {
+     "rank": 3,
+     "model": "mistralai/Voxtral-Small-24B-2507",
+     "organization": "Mistral",
+     "score": 48.56,
+     "extra": {
+      "source_rank": 3,
+      "verified": false,
+      "external_source": true,
+      "params": 24261800960,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Audio."
+     }
+    },
+    {
+     "rank": 4,
+     "model": "Qwen/Qwen3-VL-235B-A22B-Thinking",
+     "organization": "Qwen",
+     "score": 47.59,
+     "extra": {
+      "source_rank": 4,
+      "verified": false,
+      "external_source": true,
+      "params": 235670022896,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 5,
+     "model": "Qwen/Qwen3-VL-32B-Thinking",
+     "organization": "Qwen",
+     "score": 46.72,
+     "extra": {
+      "source_rank": 5,
+      "verified": false,
+      "external_source": true,
+      "params": 33357390064,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 6,
+     "model": "zlab-princeton/Vero-Qwen3I-8B",
+     "organization": "zlab-princeton",
+     "score": 46.18,
+     "extra": {
+      "source_rank": 6,
+      "verified": false,
+      "external_source": true,
+      "params": 8767123696,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 7,
+     "model": "moonshotai/Kimi-K2.6",
+     "organization": "Moonshot AI",
+     "score": 45.07,
+     "extra": {
+      "source_rank": 7,
+      "verified": false,
+      "external_source": true,
+      "params": 1026879376368,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 8,
+     "model": "Qwen/Qwen3-VL-30B-A3B-Thinking",
+     "organization": "Qwen",
+     "score": 43.71,
+     "extra": {
+      "source_rank": 8,
+      "verified": false,
+      "external_source": true,
+      "params": 31070754032,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 9,
+     "model": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+     "organization": "Qwen",
+     "score": 42.58,
+     "extra": {
+      "source_rank": 9,
+      "verified": false,
+      "external_source": true,
+      "params": 235670022896,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 10,
+     "model": "Qwen/Qwen3-VL-8B-Thinking",
+     "organization": "Qwen",
+     "score": 42.18,
+     "extra": {
+      "source_rank": 10,
+      "verified": false,
+      "external_source": true,
+      "params": 8767123696,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 11,
+     "model": "google/gemma-3-27b-it",
+     "organization": "Google",
+     "score": 41.97,
+     "extra": {
+      "source_rank": 11,
+      "verified": false,
+      "external_source": true,
+      "params": 27432406640,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Frames."
+     }
+    },
+    {
+     "rank": 12,
+     "model": "internlm/Intern-S1-mini",
+     "organization": "Intern Large Models",
+     "score": 41.45,
+     "extra": {
+      "source_rank": 12,
+      "verified": false,
+      "external_source": true,
+      "params": 8538804224,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 13,
+     "model": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+     "organization": "NVIDIA",
+     "score": 41.22,
+     "extra": {
+      "source_rank": 13,
+      "verified": false,
+      "external_source": true,
+      "params": 33015632214,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: V+A."
+     }
+    },
+    {
+     "rank": 14,
+     "model": "Qwen/Qwen3-VL-32B-Instruct",
+     "organization": "Qwen",
+     "score": 40.59,
+     "extra": {
+      "source_rank": 14,
+      "verified": false,
+      "external_source": true,
+      "params": 33357390064,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 15,
+     "model": "google/gemma-3-12b-it",
+     "organization": "Google",
+     "score": 40.1,
+     "extra": {
+      "source_rank": 15,
+      "verified": false,
+      "external_source": true,
+      "params": 12187325040,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Frames."
+     }
+    },
+    {
+     "rank": 16,
+     "model": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+     "organization": "Qwen",
+     "score": 38.89,
+     "extra": {
+      "source_rank": 16,
+      "verified": false,
+      "external_source": true,
+      "params": 35259818545,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: V+A."
+     }
+    },
+    {
+     "rank": 17,
+     "model": "google/gemma-4-31B-it",
+     "organization": "Google",
+     "score": 38.87,
+     "extra": {
+      "source_rank": 17,
+      "verified": false,
+      "external_source": true,
+      "params": 31273088876,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Frames."
+     }
+    },
+    {
+     "rank": 18,
+     "model": "stepfun-ai/Step3-VL-10B",
+     "organization": "StepFun",
+     "score": 38.67,
+     "extra": {
+      "source_rank": 18,
+      "verified": false,
+      "external_source": true,
+      "params": 10171750144,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 19,
+     "model": "zai-org/GLM-4.5V",
+     "organization": "Z.ai",
+     "score": 37.77,
+     "extra": {
+      "source_rank": 19,
+      "verified": false,
+      "external_source": true,
+      "params": 107710933120,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 20,
+     "model": "Qwen/Qwen3-VL-4B-Thinking",
+     "organization": "Qwen",
+     "score": 37.74,
+     "extra": {
+      "source_rank": 20,
+      "verified": false,
+      "external_source": true,
+      "params": 4437815808,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 21,
+     "model": "Qwen/Qwen2.5-VL-32B-Instruct",
+     "organization": "Qwen",
+     "score": 36.13,
+     "extra": {
+      "source_rank": 21,
+      "verified": false,
+      "external_source": true,
+      "params": 33452718336,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 22,
+     "model": "google/gemma-3-4b-it",
+     "organization": "Google",
+     "score": 35.8,
+     "extra": {
+      "source_rank": 22,
+      "verified": false,
+      "external_source": true,
+      "params": 4300079472,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Frames."
+     }
+    },
+    {
+     "rank": 23,
+     "model": "google/gemma-4-26B-A4B-it",
+     "organization": "Google",
+     "score": 34.76,
+     "extra": {
+      "source_rank": 23,
+      "verified": false,
+      "external_source": true,
+      "params": 25805936206,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Frames."
+     }
+    },
+    {
+     "rank": 24,
+     "model": "Qwen/Qwen3-VL-8B-Instruct",
+     "organization": "Qwen",
+     "score": 34.47,
+     "extra": {
+      "source_rank": 24,
+      "verified": false,
+      "external_source": true,
+      "params": 8767123696,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 25,
+     "model": "zai-org/GLM-4.6V-Flash",
+     "organization": "Z.ai",
+     "score": 33.82,
+     "extra": {
+      "source_rank": 25,
+      "verified": false,
+      "external_source": true,
+      "params": 10292777472,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 26,
+     "model": "ATH-MaaS/Ovis2.6-30B-A3B",
+     "organization": "ATH-MaaS",
+     "score": 32.85,
+     "extra": {
+      "source_rank": 26,
+      "verified": false,
+      "external_source": true,
+      "params": 31381977320,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 27,
+     "model": "Qwen/Qwen3.6-27B",
+     "organization": "Qwen",
+     "score": 32.81,
+     "extra": {
+      "source_rank": 27,
+      "verified": false,
+      "external_source": true,
+      "params": 27781427952,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 28,
+     "model": "Qwen/Qwen2.5-VL-72B-Instruct",
+     "organization": "Qwen",
+     "score": 32.28,
+     "extra": {
+      "source_rank": 28,
+      "verified": false,
+      "external_source": true,
+      "params": 73410777344,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 29,
+     "model": "Qwen/Qwen3.6-35B-A3B",
+     "organization": "Qwen",
+     "score": 31.86,
+     "extra": {
+      "source_rank": 29,
+      "verified": false,
+      "external_source": true,
+      "params": 35951822704,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    },
+    {
+     "rank": 30,
+     "model": "Qwen/Qwen3.5-27B",
+     "organization": "Qwen",
+     "score": 31.83,
+     "extra": {
+      "source_rank": 30,
+      "verified": false,
+      "external_source": true,
+      "params": 27781427952,
+      "eval_file": ".eval_results/longshotbench.yaml",
+      "eval_notes": "Rubric-weighted score (0-100), LLM judge Qwen3-14B; model input: Video."
+     }
+    }
+   ]
+  },
+  {
    "category_id": "official_mme-benchmarks-video-mme-v2",
    "category_name": "视觉与视频·MME-Benchmarks/Video-MME-v2",
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 7 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -1630,7 +2089,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MMMU/MMMU_Pro",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 14 条提交 / 13 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -1823,7 +2282,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MathArena/aime_2026",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 39 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -2254,7 +2713,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MathArena/hmmt_feb_2026",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 25 条提交 / 25 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -2615,7 +3074,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -2878,7 +3337,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 34 条提交 / 34 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -3309,7 +3768,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 78 条提交 / 68 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -3740,7 +4199,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 55 条提交 / 55 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -4171,7 +4630,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 163 条提交 / 163 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -4602,7 +5061,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/VCLab-PolyU/OmniCompass",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 26 条提交 / 26 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -4977,7 +5436,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -5002,7 +5461,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/actava/chi-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 3 条提交 / 3 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -5055,7 +5514,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/agents-last-exam/agents-last-exam",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 10 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -5192,7 +5651,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 24 条提交 / 24 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -5539,7 +5998,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/benchflow/skillsbench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -5718,7 +6177,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/cais/hle",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 103 条提交 / 70 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -6149,7 +6608,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/claw-eval/Claw-Eval",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 22 条提交 / 21 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -6454,7 +6913,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/collinear-ai/cwe-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -6521,7 +6980,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/collinear-ai/yc-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -6672,7 +7131,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/crosbylegal/RedlineBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 15 条提交 / 15 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -6893,7 +7352,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/datacurve/deep-swe",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 33 条提交 / 33 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -7324,8 +7783,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/facebook/mmi",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
-   "notes": "榜上共 5 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-11-11",
+   "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -7343,11 +7802,25 @@
     },
     {
      "rank": 2,
+     "model": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+     "organization": "NVIDIA",
+     "score": 13.67,
+     "extra": {
+      "source_rank": 2,
+      "verified": false,
+      "external_source": true,
+      "params": 33015632214,
+      "eval_file": ".eval_results/mmi.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 3,
      "model": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
      "organization": "Qwen",
      "score": 13.54,
      "extra": {
-      "source_rank": 2,
+      "source_rank": 3,
       "verified": false,
       "external_source": true,
       "params": 35259818545,
@@ -7356,12 +7829,26 @@
      }
     },
     {
-     "rank": 3,
+     "rank": 4,
+     "model": "thinkingmachines/Inkling-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 12.93,
+     "extra": {
+      "source_rank": 4,
+      "verified": false,
+      "external_source": true,
+      "params": 265956439090,
+      "eval_file": ".eval_results/mmi.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 5,
      "model": "meta-models/Muse-Glimmer-30B",
      "organization": "Meta Inc.",
      "score": 11.58,
      "extra": {
-      "source_rank": 3,
+      "source_rank": 5,
       "verified": false,
       "external_source": true,
       "params": 29776626688,
@@ -7370,12 +7857,12 @@
      }
     },
     {
-     "rank": 4,
+     "rank": 6,
      "model": "Qwen/Qwen3.8-27B",
      "organization": "Qwen",
      "score": 11.46,
      "extra": {
-      "source_rank": 4,
+      "source_rank": 6,
       "verified": false,
       "external_source": true,
       "params": 27781427952,
@@ -7384,12 +7871,40 @@
      }
     },
     {
-     "rank": 5,
+     "rank": 7,
+     "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+     "organization": "NVIDIA",
+     "score": 11.2,
+     "extra": {
+      "source_rank": 7,
+      "verified": false,
+      "external_source": true,
+      "params": 124453395976,
+      "eval_file": ".eval_results/mmi.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 8,
+     "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16",
+     "organization": "NVIDIA",
+     "score": 8.01,
+     "extra": {
+      "source_rank": 8,
+      "verified": false,
+      "external_source": true,
+      "params": 124453395974,
+      "eval_file": ".eval_results/mmi.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 9,
      "model": "microsoft/Phi-4-multimodal-instruct",
      "organization": "Microsoft",
      "score": 7.47,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 9,
       "verified": false,
       "external_source": true,
       "params": 5574460384,
@@ -7405,7 +7920,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/google/physical-engineerings-last-exam",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 7 条提交 / 7 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -7514,7 +8029,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -7749,7 +8264,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 44 条提交 / 42 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -8180,7 +8695,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench-2.1",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 44 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -8611,7 +9126,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench-science",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -8748,7 +9263,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harness-hub/safeagents-judge-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -8787,7 +9302,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
    "metric": "分数（越低越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 65 条提交 / 65 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -9218,7 +9733,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/hkust-nlp/Toolathlon",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -9481,7 +9996,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/hongzhuyi/VDEBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -9716,7 +10231,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/internlm/WildClawBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 52 条提交 / 23 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -10049,7 +10564,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/joelniklaus/LEXam-hard",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -10228,7 +10743,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 31 条提交 / 31 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -10659,7 +11174,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/llamaindex/ExtractBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -10838,7 +11353,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/llamaindex/ParseBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 34 条提交 / 34 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -11269,7 +11784,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/meituan-longcat/WBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 8 条提交 / 8 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -11392,7 +11907,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/mercor/APEX-v1-extended",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -11431,7 +11946,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/mercor/apex-agents",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 14 条提交 / 14 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -11638,7 +12153,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/mteb/BRIGHT",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -11677,7 +12192,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/mteb/arguana",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -11744,7 +12259,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/multimodalart/decision-index-leaderboard",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -11769,7 +12284,7 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/openai/gsm8k",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-08",
+   "as_of": "2026-11-11",
    "notes": "榜上共 28 条提交 / 28 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -12171,6 +12686,11 @@
   {
    "name": "ChrisHayduk/nanofold-public",
    "url": "https://huggingface.co/api/datasets/ChrisHayduk/nanofold-public/leaderboard",
+   "reason": "排行榜为空（尚无 .eval_results 条目）"
+  },
+  {
+   "name": "KeepaceAI/MoveBench",
+   "url": "https://huggingface.co/api/datasets/KeepaceAI/MoveBench/leaderboard",
    "reason": "排行榜为空（尚无 .eval_results 条目）"
   },
   {

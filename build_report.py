@@ -36,7 +36,8 @@ REPORT = HERE / "模型能力排行榜-Top30.md"
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 from source_registry import (  # noqa: E402
-    latest_raw_stamp, parse_stamp, report_group_order, report_title as registry_title,
+    WINDOW_DEFAULT_MONTHS, in_window, latest_raw_stamp, months_ago, normalize_as_of,
+    parse_stamp, report_group_order, report_title as registry_title,
     source_notes, vendors,
 )
 
@@ -74,6 +75,7 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
     tables: list[dict] = []
     warnings: list[str] = []
     failed: list[dict] = []
+    short_tables: list[str] = []      # b8：<30 行的小榜聚合用
 
     if not RAW.is_dir():
         return tables, [f"目录不存在: {RAW}"], failed
@@ -91,6 +93,9 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
             tbl = dict(tbl)
             tbl["_group"] = group
             tbl["_file"] = path.name
+            # b7：as_of 统一归一化为 ISO（openvlm `2025/04/16` → `2025-04-16`），
+            # 否则斜杠格式永远解析失败、永远进不了任何时间窗口。
+            tbl["as_of"] = normalize_as_of(tbl.get("as_of"))
             # 校验
             for k in REQUIRED_TABLE_KEYS:
                 if k not in tbl or tbl[k] in (None, ""):
@@ -109,9 +114,8 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
                     f"（前5个={ranks[:5]}，共{len(ranks)}行）"
                 )
             if len(rows) < 30:
-                warnings.append(
-                    f"{path.name}/{tbl.get('category_id')}: 仅 {len(rows)} 行（<30）"
-                )
+                # b8：不足 30 行是**正常现象**（真实小榜），逐表告警会淹没真问题 → 汇总成一行
+                short_tables.append(f"{tbl.get('category_id')}({len(rows)})")
             # 空值分数：排行榜里出现 null 分数说明该行"无名次/无指标"，
             # 若占了相当比例，读者会误以为它被排名 → 必须显式告警
             n_null = sum(1 for r in rows if r.get("score") is None)
@@ -122,6 +126,12 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
                 )
             tbl["_rows"] = rows
             tables.append(tbl)
+    if short_tables:
+        shown = "、".join(short_tables[:12])
+        more = f" 等 {len(short_tables)} 张" if len(short_tables) > 12 else ""
+        warnings.append(
+            f"共 {len(short_tables)} 张真实小榜不足 30 行（均按全量收录，非截断）：{shown}{more}"
+        )
     return tables, warnings, failed
 
 
@@ -154,18 +164,23 @@ def parse_as_of(v) -> "datetime | None":
         return None
 
 
-def freshness_note(as_of) -> str:
-    """数据新鲜度：超过 180 天未更新 → 打陈旧标记（机器判定，不靠人工注释）。"""
+def freshness_note(as_of, today: "datetime | None" = None) -> str:
+    """数据新鲜度：超过 180 天未更新 → 打陈旧标记（机器判定，不靠人工注释）。
+
+    `today` 传构建锚定日（stamp 的日期），保证不拉数据时重复重建逐字节幂等（M4）。
+    """
     d = parse_as_of(as_of)
     if d is None:
         return ""
-    age = (datetime.now() - d).days
+    ref = (today.date() if isinstance(today, datetime) else today) or datetime.now().date()
+    age = (ref - d.date()).days
     if age > 180:
         return f"　|　**⚠️ 陈旧**（距今 {age} 天，该榜疑似已停更）"
     return ""
 
 
-def table_to_markdown(tbl: dict, note_extra_limit: int = 3) -> str:
+def table_to_markdown(tbl: dict, note_extra_limit: int = 3,
+                      today: "datetime | None" = None) -> str:
     rows = tbl["_rows"]
     out: list[str] = []
     out.append(f"### {tbl.get('category_name') or tbl.get('category_id')}")
@@ -174,7 +189,7 @@ def table_to_markdown(tbl: dict, note_extra_limit: int = 3) -> str:
     out.append(
         f"- **指标**：{md_escape(tbl.get('metric') or '—')}　|　"
         f"**数据日期**：{md_escape(tbl.get('as_of') or '未标注')}"
-        f"{freshness_note(tbl.get('as_of'))}　|　"
+        f"{freshness_note(tbl.get('as_of'), today)}　|　"
         f"**来源**：[{md_escape(tbl.get('source_name'))}]({tbl.get('source_url')})"
     )
     if n_null:
@@ -439,24 +454,37 @@ CN_COUNT = {1: "单", 2: "双", 3: "三", 4: "四", 5: "五"}
 
 
 def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
-                 stamp: datetime | None = None) -> str:
+                 stamp: datetime | None = None, window_months: int = WINDOW_DEFAULT_MONTHS) -> str:
     now = (stamp or latest_raw_stamp() or datetime.now(TZ)).astimezone(TZ)
+    today = now.date()
+
+    # ── 时间窗口（ADR-002）：表级 as_of；窗口外的表**不删除**，进附录 ──
+    cutoff = months_ago(today, window_months) if window_months else None
+    in_win = [t for t in tables if in_window(t.get("as_of"), cutoff)]
+    out_win = [t for t in tables if not in_window(t.get("as_of"), cutoff)]
+    all_tables, all_rows = len(tables), sum(len(t["_rows"]) for t in tables)
+
     by_group: dict[str, list[dict]] = {}
-    for t in tables:
+    for t in in_win:
         by_group.setdefault(t["_group"], []).append(t)
 
-    total_tables = len(tables)
-    total_rows = sum(len(t["_rows"]) for t in tables)
+    total_tables = len(in_win)
+    total_rows = sum(len(t["_rows"]) for t in in_win)
 
     # 数据源名称与数量按 raw/ 实况生成：加源后标题自动从「双数据源」变「三数据源」
     vs = vendors(by_group.keys())
     src_suffix = f"{CN_COUNT.get(len(vs), str(len(vs)))}数据源"
+    win_txt = ("全部数据（不过滤）" if cutoff is None
+               else f"最近 {window_months} 个月（截止 {cutoff.isoformat()}）")
 
     out: list[str] = []
     out.append(f"# 大模型能力分类排行榜（Top 30）· {' + '.join(vs)} {src_suffix}")
     out.append("")
     out.append(f"> 汇总生成时间：**{now.strftime('%Y-%m-%d %H:%M')}（UTC+8）**　|　"
                f"共 **{total_tables}** 张榜单、**{total_rows}** 条模型条目")
+    out.append(f"> **有效数据基础：{win_txt}**　|　"
+               f"全量库 **{all_tables}** 张 / **{all_rows}** 条；窗口外 **{len(out_win)}** 张"
+               f"（见附录 C，未删除、可切「全部」找回）")
     out.append("")
     out.append("## 说明（必读）")
     out.append("")
@@ -481,12 +509,17 @@ def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
     out.append(
         "5. 部分榜单已停更（HF 上仍可访问但不再更新），其「数据日期」即为最后更新日，请谨慎引用。"
     )
+    out.append(
+        f"6. **时间窗口（有效数据基础）**：本报告按**表级 `as_of`** 只呈现{win_txt}内更新过的榜单；"
+        f"窗口外的 {len(out_win)} 张表不参与任何统计与排序，但**未被删除**——逐张列在附录 C，"
+        "用 `--window-months 0`（或 `all`）可生成全量口径报告。窗口是派生视图，raw/ 与 csv/ 始终全量。"
+    )
     out.append("")
 
-    out.append(build_source_overview(tables))
+    out.append(build_source_overview(in_win))
     out.append(METHODOLOGY)
-    out.append(build_headlines(tables))
-    cross = build_crosssource(tables)
+    out.append(build_headlines(in_win))
+    cross = build_crosssource(in_win)
     if cross:
         out.append(cross)
 
@@ -516,7 +549,7 @@ def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
         out.append(f"## {title}")
         out.append("")
         for t in tbls:
-            out.append(table_to_markdown(t))
+            out.append(table_to_markdown(t, today=now))
             out.append("---")
             out.append("")
 
@@ -530,6 +563,23 @@ def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
             out.append(
                 f"| {md_escape(f.get('group'))} | {md_escape(f.get('name'))} | "
                 f"{f.get('url') or '—'} | {md_escape(f.get('reason'))} |"
+            )
+        out.append("")
+
+    # 窗口外榜单（ADR-002：不删除、逐张列出）
+    if out_win:
+        out.append(f"## 附录 C：窗口外榜单（{len(out_win)} 张，未删除）")
+        out.append("")
+        out.append(f"> 当前窗口：{win_txt}。以下表的 `as_of` 早于窗口起点（或无日期/不可解析），"
+                   "已从正文、统计与对照中移出；用 `--window-months 0` 可查看全量。")
+        out.append("")
+        out.append("| 分组 | category_id | 榜单名 | 数据日期 | 行数 |")
+        out.append("|---|---|---|---:|---:|")
+        for t in sorted(out_win, key=lambda x: (x["_group"], str(x.get("as_of") or ""))):
+            out.append(
+                f"| {md_escape(t['_group'])} | `{md_escape(t.get('category_id'))}` | "
+                f"{md_escape(t.get('category_name'))} | {t.get('as_of') or '—（无日期）'} | "
+                f"{len(t['_rows'])} |"
             )
         out.append("")
 
@@ -583,7 +633,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="只校验，不写文件")
     ap.add_argument("--stamp", default=None,
                     help="汇总时间戳（ISO）；默认取 raw/ 里最新的 generated_at（M4：不拉数据则不推进）")
+    ap.add_argument("--window-months", default=str(WINDOW_DEFAULT_MONTHS),
+                    help=f"有效数据基础窗口（月，默认 {WINDOW_DEFAULT_MONTHS}；0 或 all = 全部）")
     a = ap.parse_args(argv)
+
+    ws = str(a.window_months).strip().lower()
+    if ws in ("all", "0", ""):
+        window_months = 0
+    else:
+        try:
+            window_months = int(ws)
+        except ValueError:
+            print(f"错误：--window-months 需要整数或 all（收到 {a.window_months!r}）", file=sys.stderr)
+            return 2
+        if window_months < 0:
+            print("错误：--window-months 不能为负", file=sys.stderr)
+            return 2
 
     stamp = parse_stamp(a.stamp) if a.stamp else latest_raw_stamp()
     if a.stamp and stamp is None:
@@ -597,7 +662,8 @@ def main(argv: list[str] | None = None) -> int:
         print("  ! " + w)
     if a.check:
         return 0
-    REPORT.write_text(build_report(tables, failed, warnings, stamp), encoding="utf-8")
+    REPORT.write_text(build_report(tables, failed, warnings, stamp, window_months),
+                      encoding="utf-8")
     n = write_csvs(tables)
     print(f"已写 {REPORT}")
     print(f"已写 {n} 个 CSV（位于 {CSV_DIR}）")

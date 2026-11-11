@@ -14,13 +14,23 @@
 
 from __future__ import annotations
 
+import argparse
 import json
+import sys
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "五大任务Top10.md"
 TOP = 10
+
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+from source_registry import (  # noqa: E402
+    WINDOW_DEFAULT_MONTHS, in_window, latest_raw_stamp, months_ago,
+    parse_stamp, parse_window_spec,
+)
 
 TASKS: list[tuple[str, str, list[str]]] = [
     ("1）写英文简历（正式英文写作 + 严格遵循格式要求）",
@@ -81,21 +91,54 @@ def load() -> dict[str, dict]:
     return out
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="重建五大任务 Top10")
+    ap.add_argument("--stamp", default=None,
+                    help="构建锚定时间（ISO）；默认取 raw/ 最新 generated_at（M4 幂等）")
+    ap.add_argument("--window-months", default=str(WINDOW_DEFAULT_MONTHS),
+                    help=f"有效数据基础窗口（月，默认 {WINDOW_DEFAULT_MONTHS}；0 或 all = 全部）")
+    a = ap.parse_args(argv)
+    try:
+        window_months = parse_window_spec(a.window_months)
+    except ValueError:
+        print(f"错误：--window-months 非法（{a.window_months!r}）", file=sys.stderr)
+        return 2
+    stamp = parse_stamp(a.stamp) if a.stamp else latest_raw_stamp()
+    stamp = stamp or datetime.now().astimezone()
+    today = stamp.date()
+    cutoff = months_ago(today, window_months) if window_months else None
+
     tables = load()
+    win_txt = ("全部数据（不过滤）" if cutoff is None
+               else f"最近 {window_months} 个月（截止 {cutoff.isoformat()}）")
+
     lines = ["# 五大实际任务 · Top10 模型", "",
-             f"> 数据窗口：2026-11-04 ~ 11-07（HF 各榜最新期）。合成方法：每榜取 Top10 切片，"
-             "模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选。", ""]
+             f"> **有效数据基础：{win_txt}**。合成方法：每榜取 Top10 切片，"
+             "模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选。"
+             "窗口外的榜不参与合成，任务因此少榜时显式提示（不静默降级）。", ""]
     missing = []
+    used_dates: list[str] = []
+    out_of_window: list[tuple[str, str, str]] = []   # (task, cid, as_of)
+
     for task, nature, cids in TASKS:
         for cid in cids:
             if cid not in tables:
                 missing.append(cid)
-        agg: dict[str, dict] = defaultdict(lambda: {"ranks": [], "evid": []})
+        win_cids = []
         for cid in cids:
             t = tables.get(cid)
             if not t:
                 continue
+            if in_window(t.get("as_of"), cutoff):
+                win_cids.append(cid)
+                if t.get("as_of"):
+                    used_dates.append(str(t["as_of"]))
+            else:
+                out_of_window.append((task, cid, t.get("as_of") or "无日期"))
+
+        agg: dict[str, dict] = defaultdict(lambda: {"ranks": [], "evid": []})
+        for cid in win_cids:
+            t = tables.get(cid)
             for r in (t.get("rows") or [])[:TOP]:
                 m = r["model"]
                 agg[m]["ranks"].append(r["rank"])
@@ -104,16 +147,25 @@ def main() -> int:
                      for m, d in agg.items() if len(d["ranks"]) >= 2]
         qualified.sort(key=lambda x: (x[1], -x[2]))
 
-        lines += [f"## {task}", "", f"**口径**：{nature}　|　**合成榜**：{len(cids)} 张 "
+        lines += [f"## {task}", "",
+                  f"**口径**：{nature}　|　**窗口内合成榜**：{len(win_cids)}/{len(cids)} 张"
                   f"（全部 Top10 切片）", ""]
+        if len(win_cids) < 2:
+            miss_txt = "、".join(f"`{c}`" for c in cids if c not in win_cids) or "—"
+            lines += [f"**⚠️ 窗口内证据不足**：{len(win_cids)} 张榜在窗口内，低于「≥2 榜」合成门槛；"
+                      f"窗口外的榜：{miss_txt}。切到更长的窗口或「全部」可恢复合成。", ""]
+            lines.append("---")
+            lines.append("")
+            continue
         if not qualified:
             lines += ["（无模型满足 ≥2 榜入选条件）", ""]
+            lines.append("---")
+            lines.append("")
             continue
         lines += ["| # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |", "|---:|---|---:|---:|---|"]
         for i, (m, avg, k, evid) in enumerate(qualified[:TOP], 1):
             lines.append(f"| {i} | {m} | {avg:.1f} | {k} | {' · '.join(evid)} |")
         lines.append("")
-        # 单榜突出但未达 ≥2 榜门槛的模型（含同模型不同仓库名后缀被拆开的情况）
         singles = [(m, min(d["ranks"]), d["evid"]) for m, d in agg.items()
                    if len(d["ranks"]) == 1 and min(d["ranks"]) <= 3]
         if singles:
@@ -128,7 +180,7 @@ def main() -> int:
             parts = []
             for cid, label in sup:
                 t = tables.get(cid)
-                if not t:
+                if not t or not in_window(t.get("as_of"), cutoff):
                     continue
                 tops = "；".join(f"{r['model']}（{r['score'] if r['score'] is not None else '—'}）"
                                  for r in (t.get("rows") or [])[:3])
@@ -138,10 +190,20 @@ def main() -> int:
         lines.append("---")
         lines.append("")
 
+    if used_dates:
+        lines.insert(3, f"> 引用的榜数据日期范围：{min(used_dates)} ~ {max(used_dates)}。")
+        lines.insert(4, "")
+    if out_of_window:
+        lines += ["## 附录：窗口外、未参与合成的榜", "",
+                  f"> 当前窗口：{win_txt}。这些榜被移出合成但未删除。", "",
+                  "| 任务 | category_id | 数据日期 |", "|---|---|---|"]
+        for task, cid, as_of in out_of_window:
+            lines.append(f"| {task} | `{cid}` | {as_of} |")
+        lines.append("")
     if missing:
         lines += ["## ⚠️ 未找到的 category_id（脚本配置错误，需修正）"] + [f"- {m}" for m in missing]
     OUT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"已写 {OUT}")
+    print(f"已写 {OUT}（窗口 {win_txt}）")
     if missing:
         print("缺失：", missing)
         return 1

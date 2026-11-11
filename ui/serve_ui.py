@@ -30,6 +30,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.parse
 import webbrowser
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -151,8 +152,16 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- helpers ----------
     def _host_ok(self) -> bool:
-        host = (self.headers.get("Host") or "").split(":")[0].lower()
-        return host in ("127.0.0.1", "localhost", "[::1]")
+        """只接受本机 Host。b5：用 urlsplit 解析，正确处理 IPv6 `[::1]:8765`。
+
+        旧实现 `split(":")[0]` 对 `[::1]:8765` 得到 `[`，白名单里的 `[::1]` 永不命中。
+        """
+        raw = (self.headers.get("Host") or "").strip()
+        try:
+            host = urllib.parse.urlsplit("//" + raw).hostname or ""
+        except ValueError:
+            return False
+        return host.lower() in ("127.0.0.1", "localhost", "::1")
 
     def _json(self, obj, code: int = 200) -> None:
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -215,9 +224,12 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             self._file(HERE / "index.html")
             return
-        # 只允许 ui/ 目录内的静态文件
+        # 只允许 ui/ 目录内的静态文件；b5：源码/字节码一律 404（不暴露 .py）
         rel = path.lstrip("/").replace("\\", "/")
         target = (HERE / rel).resolve()
+        if target.suffix.lower() in (".py", ".pyc", ".pyo"):
+            self.send_error(404, "Not Found")
+            return
         try:
             target.relative_to(HERE.resolve())
         except ValueError:

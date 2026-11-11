@@ -1,7 +1,7 @@
 # misc-bench — 嵌入/检索与其他专项能力榜单 Top 30
 
 - group: `misc-bench`
-- 生成时间: 2026-11-08T18:30:46+08:00
+- 生成时间: 2026-11-11T20:33:13+08:00
 - 数据表数: 5；失败来源数: 7
 
 ## 总览
@@ -11,7 +11,7 @@
 | 1 | `mteb_eng_mean` | 文本嵌入/检索（MTEB 英文任务均值） | [MTEB / MMTEB Leaderboard](https://huggingface.co/datasets/mteb/results) | Mean task score (0-100) | 2026-11-07 | 30 |
 | 2 | `mteb_retrieval_mean` | 文本检索（MTEB Retrieval 任务均值） | [MTEB / MMTEB Leaderboard](https://huggingface.co/datasets/mteb/results) | Mean retrieval score (0-100) | 2026-11-07 | 30 |
 | 3 | `tabarena_elo` | 表格机器学习（TabArena Elo） | [TabArena Leaderboard](https://huggingface.co/spaces/TabArena/leaderboard) | Elo (pairwise rating) | 2026-11-06 | 30 |
-| 4 | `opennli_overall` | 自然语言推理 NLI（OpenNLI 综合 skill 分） | [OpenNLI Leaderboard](https://huggingface.co/spaces/dleemiller/open-nli-leaderboard) | Skill score (calibrated, 0-100) | 2026-11-06 | 30 |
+| 4 | `opennli_overall` | 自然语言推理 NLI（OpenNLI 综合 skill 分） | [OpenNLI Leaderboard](https://huggingface.co/spaces/dleemiller/open-nli-leaderboard) | Skill score (calibrated, 0-100) | 2026-11-09 | 30 |
 | 5 | `vbench_t2v_total` | 视频生成（VBench 文生视频总分） | [VBench Leaderboard](https://huggingface.co/spaces/Vchitect/VBench_Leaderboard) | Total Score (%) | 2026-10-19 | 30 |
 
 ## 1. 文本嵌入/检索（MTEB 英文任务均值）
@@ -21,40 +21,40 @@
 - **指标**: Mean task score (0-100)
 - **数据日期 (as_of)**: 2026-11-07
 - **行数**: 30
-- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1014 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。
+- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1016 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | BAAI/bge-m3 | BAAI | 77.75 | n_tasks=216; scope=eng-Latn tasks |
-| 2 | infly/inf-retriever-v1 | infly | 67.74 | n_tasks=109; scope=eng-Latn tasks |
-| 3 | DataScience-UIBK/uibk-embedding-v1 | DataScience-UIBK | 67.69 | n_tasks=107; scope=eng-Latn tasks |
-| 4 | jinaai/jina-embeddings-v4 | jinaai | 65.85 | n_tasks=138; scope=eng-Latn tasks |
-| 5 | KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5 | KaLM-Embedding | 65.44 | n_tasks=107; scope=eng-Latn tasks |
-| 6 | BAAI/bge-small-en | BAAI | 63.12 | n_tasks=117; scope=eng-Latn tasks |
-| 7 | LCO-Embedding/LCO-Embedding-Omni-7B | LCO-Embedding | 62.27 | n_tasks=370; scope=eng-Latn tasks |
-| 8 | microsoft/harrier-oss-v1-0.6b | microsoft | 62.16 | n_tasks=143; scope=eng-Latn tasks |
-| 9 | mongodb/voyage-multimodal-3 | mongodb | 61.38 | n_tasks=166; scope=eng-Latn tasks |
-| 10 | dnotitia/DNA-VL-STEER-2B | dnotitia | 60.75 | n_tasks=132; scope=eng-Latn tasks |
-| 11 | ibm-granite/granite-embedding-english-r2 | ibm-granite | 60.74 | n_tasks=121; scope=eng-Latn tasks |
-| 12 | LCO-Embedding/LCO-Embedding-Omni-3B | LCO-Embedding | 60.39 | n_tasks=369; scope=eng-Latn tasks |
-| 13 | openai/text-embedding-ada-002 | openai | 59.64 | n_tasks=108; scope=eng-Latn tasks |
-| 14 | microsoft/harrier-oss-v1-270m | microsoft | 59.48 | n_tasks=138; scope=eng-Latn tasks |
-| 15 | BAAI/bge-large-en | BAAI | 59.18 | n_tasks=143; scope=eng-Latn tasks |
-| 16 | infly/inf-retriever-v1-1.5b | infly | 59.12 | n_tasks=111; scope=eng-Latn tasks |
-| 17 | ibm-granite/granite-embedding-small-english-r2 | ibm-granite | 58.76 | n_tasks=125; scope=eng-Latn tasks |
-| 18 | Qwen/Qwen3-VL-Embedding-2B | Qwen | 58.76 | n_tasks=130; scope=eng-Latn tasks |
-| 19 | Haon-Chen/e5-omni-7B | Haon-Chen | 58.43 | n_tasks=299; scope=eng-Latn tasks |
-| 20 | BAAI/bge-base-en | BAAI | 57.83 | n_tasks=135; scope=eng-Latn tasks |
-| 21 | QuanSun/EVA02-CLIP-bigE-14-plus | QuanSun | 56.08 | n_tasks=132; scope=eng-Latn tasks |
-| 22 | laion/CLIP-ViT-bigG-14-laion2B-39B-b160k | laion | 56.07 | n_tasks=136; scope=eng-Latn tasks |
-| 23 | Alibaba-NLP/gte-base-en-v1.5 | Alibaba-NLP | 55.93 | n_tasks=105; scope=eng-Latn tasks |
-| 24 | Qwen/Qwen3-Embedding-8B | Qwen | 55.48 | n_tasks=239; scope=eng-Latn tasks |
-| 25 | laion/CLIP-ViT-H-14-laion2B-s32B-b79K | laion | 55.28 | n_tasks=132; scope=eng-Latn tasks |
-| 26 | laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K | laion | 55.17 | n_tasks=132; scope=eng-Latn tasks |
+| 2 | codefuse-ai/F2LLM-1.7B | codefuse-ai | 69.79 | n_tasks=105; scope=eng-Latn tasks |
+| 3 | infly/inf-retriever-v1 | infly | 67.74 | n_tasks=109; scope=eng-Latn tasks |
+| 4 | DataScience-UIBK/uibk-embedding-v1 | DataScience-UIBK | 67.69 | n_tasks=107; scope=eng-Latn tasks |
+| 5 | jinaai/jina-embeddings-v4 | jinaai | 65.85 | n_tasks=138; scope=eng-Latn tasks |
+| 6 | dnotitia/DNA-VL-STEER-2B | dnotitia | 63.27 | n_tasks=173; scope=eng-Latn tasks |
+| 7 | BAAI/bge-small-en | BAAI | 63.12 | n_tasks=117; scope=eng-Latn tasks |
+| 8 | microsoft/harrier-oss-v1-0.6b | microsoft | 62.3 | n_tasks=171; scope=eng-Latn tasks |
+| 9 | LCO-Embedding/LCO-Embedding-Omni-7B | LCO-Embedding | 62.27 | n_tasks=370; scope=eng-Latn tasks |
+| 10 | mongodb/voyage-multimodal-3 | mongodb | 61.38 | n_tasks=166; scope=eng-Latn tasks |
+| 11 | KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5 | KaLM-Embedding | 61.24 | n_tasks=199; scope=eng-Latn tasks |
+| 12 | ibm-granite/granite-embedding-english-r2 | ibm-granite | 60.74 | n_tasks=121; scope=eng-Latn tasks |
+| 13 | LCO-Embedding/LCO-Embedding-Omni-3B | LCO-Embedding | 60.39 | n_tasks=369; scope=eng-Latn tasks |
+| 14 | openai/text-embedding-ada-002 | openai | 59.64 | n_tasks=108; scope=eng-Latn tasks |
+| 15 | microsoft/harrier-oss-v1-270m | microsoft | 59.23 | n_tasks=243; scope=eng-Latn tasks |
+| 16 | BAAI/bge-large-en | BAAI | 59.18 | n_tasks=143; scope=eng-Latn tasks |
+| 17 | infly/inf-retriever-v1-1.5b | infly | 59.12 | n_tasks=111; scope=eng-Latn tasks |
+| 18 | ibm-granite/granite-embedding-small-english-r2 | ibm-granite | 58.76 | n_tasks=125; scope=eng-Latn tasks |
+| 19 | Qwen/Qwen3-VL-Embedding-2B | Qwen | 58.76 | n_tasks=130; scope=eng-Latn tasks |
+| 20 | Haon-Chen/e5-omni-7B | Haon-Chen | 58.43 | n_tasks=299; scope=eng-Latn tasks |
+| 21 | BAAI/bge-base-en | BAAI | 57.83 | n_tasks=135; scope=eng-Latn tasks |
+| 22 | infgrad/Jasper-Token-Compression-600M | infgrad | 57.71 | n_tasks=183; scope=eng-Latn tasks |
+| 23 | IEITYuan/Yuan-embedding-2.0-en | IEITYuan | 57.09 | n_tasks=183; scope=eng-Latn tasks |
+| 24 | QuanSun/EVA02-CLIP-bigE-14-plus | QuanSun | 56.08 | n_tasks=132; scope=eng-Latn tasks |
+| 25 | Alibaba-NLP/gte-base-en-v1.5 | Alibaba-NLP | 55.93 | n_tasks=105; scope=eng-Latn tasks |
+| 26 | Qwen/Qwen3-Embedding-8B | Qwen | 55.3 | n_tasks=264; scope=eng-Latn tasks |
 | 27 | QuanSun/EVA02-CLIP-bigE-14 | QuanSun | 55.06 | n_tasks=132; scope=eng-Latn tasks |
-| 28 | google/siglip-large-patch16-256 | google | 55.02 | n_tasks=132; scope=eng-Latn tasks |
-| 29 | laion/CLIP-ViT-g-14-laion2B-s34B-b88K | laion | 54.9 | n_tasks=132; scope=eng-Latn tasks |
-| 30 | encord-team/ebind-audio-vision | encord-team | 54.36 | n_tasks=182; scope=eng-Latn tasks |
+| 28 | google/siglip-so400m-patch14-384 | google | 54.73 | n_tasks=181; scope=eng-Latn tasks |
+| 29 | encord-team/ebind-audio-vision | encord-team | 54.36 | n_tasks=182; scope=eng-Latn tasks |
+| 30 | intfloat/multilingual-e5-large-instruct | intfloat | 54.33 | n_tasks=380; scope=eng-Latn tasks |
 
 ## 2. 文本检索（MTEB Retrieval 任务均值）
 
@@ -63,7 +63,7 @@
 - **指标**: Mean retrieval score (0-100)
 - **数据日期 (as_of)**: 2026-11-07
 - **行数**: 30
-- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 465 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。
+- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 467 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -71,32 +71,32 @@
 | 2 | tencent/KaLM-Embedding-Gemma3-12B-2511 | tencent | 85.88 | n_tasks=21; scope=Retrieval tasks (all languages) |
 | 3 | Octen/Octen-Embedding-8B | Octen | 85.6 | n_tasks=31; scope=Retrieval tasks (all languages) |
 | 4 | nvidia/llama-embed-nemotron-8b | nvidia | 83.99 | n_tasks=23; scope=Retrieval tasks (all languages) |
-| 5 | Qwen/Qwen3-Embedding-8B | Qwen | 82.11 | n_tasks=113; scope=Retrieval tasks (all languages) |
+| 5 | Qwen/Qwen3-Embedding-8B | Qwen | 80.71 | n_tasks=126; scope=Retrieval tasks (all languages) |
 | 6 | mongodb/voyage-3-large | mongodb | 80.13 | n_tasks=21; scope=Retrieval tasks (all languages) |
 | 7 | codefuse-ai/F2LLM-v2-14B | codefuse-ai | 77.79 | n_tasks=138; scope=Retrieval tasks (all languages) |
-| 8 | Qwen/Qwen3-Embedding-4B | Qwen | 77.42 | n_tasks=105; scope=Retrieval tasks (all languages) |
-| 9 | google/embeddinggemma-2 | google | 77.41 | n_tasks=48; scope=Retrieval tasks (all languages) |
-| 10 | codefuse-ai/F2LLM-v2-8B | codefuse-ai | 76.92 | n_tasks=138; scope=Retrieval tasks (all languages) |
-| 11 | mongodb/voyage-multilingual-2 | mongodb | 76.26 | n_tasks=23; scope=Retrieval tasks (all languages) |
-| 12 | ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1 | ICT-TIME-and-Querit | 76.24 | n_tasks=45; scope=Retrieval tasks (all languages) |
-| 13 | mongodb/voyage-3 | mongodb | 75.98 | n_tasks=46; scope=Retrieval tasks (all languages) |
-| 14 | mongodb/voyage-3.5 | mongodb | 75.35 | n_tasks=28; scope=Retrieval tasks (all languages) |
-| 15 | codefuse-ai/F2LLM-v2-4B | codefuse-ai | 75.21 | n_tasks=138; scope=Retrieval tasks (all languages) |
-| 16 | BidirLM/BidirLM-1B-Embedding | BidirLM | 75.05 | n_tasks=23; scope=Retrieval tasks (all languages) |
-| 17 | jinaai/jina-embeddings-v5-text-small | jinaai | 74.81 | n_tasks=105; scope=Retrieval tasks (all languages) |
-| 18 | ai-sage/Giga-Embeddings-instruct-10B-A1.8B-0826 | ai-sage | 74.79 | n_tasks=23; scope=Retrieval tasks (all languages) |
-| 19 | ICT-TIME-and-Querit/BOOM_4B_v1 | ICT-TIME-and-Querit | 74.48 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 20 | Cohere/Cohere-embed-multilingual-v3.0 | Cohere | 74.15 | n_tasks=66; scope=Retrieval tasks (all languages) |
-| 21 | BidirLM/BidirLM-1.7B-Embedding | BidirLM | 74.02 | n_tasks=23; scope=Retrieval tasks (all languages) |
-| 22 | jinaai/jina-embeddings-v5-text-nano | jinaai | 73.61 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 23 | lightonai/GTE-ModernColBERT-v1 | lightonai | 73.31 | n_tasks=20; scope=Retrieval tasks (all languages) |
-| 24 | lightonai/mLateOn | lightonai | 73.3 | n_tasks=21; scope=Retrieval tasks (all languages) |
-| 25 | Lajavaness/bilingual-embedding-large | Lajavaness | 73.13 | n_tasks=63; scope=Retrieval tasks (all languages) |
-| 26 | microsoft/harrier-oss-v1-0.6b | microsoft | 73.13 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 27 | codefuse-ai/F2LLM-v2-1.7B | codefuse-ai | 72.52 | n_tasks=138; scope=Retrieval tasks (all languages) |
-| 28 | intfloat/multilingual-e5-large-instruct | intfloat | 72.51 | n_tasks=118; scope=Retrieval tasks (all languages) |
-| 29 | OrdalieTech/Solon-embeddings-large-0.1 | OrdalieTech | 72.28 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 30 | infly/inf-retriever-v1 | infly | 72.02 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 8 | google/embeddinggemma-2 | google | 77.41 | n_tasks=48; scope=Retrieval tasks (all languages) |
+| 9 | tencent/EVIE-8B | tencent | 77.08 | n_tasks=64; scope=Retrieval tasks (all languages) |
+| 10 | codefuse-ai/F2LLM-v2-8B | codefuse-ai | 76.82 | n_tasks=139; scope=Retrieval tasks (all languages) |
+| 11 | tencent/EVIE-4.5B | tencent | 76.72 | n_tasks=64; scope=Retrieval tasks (all languages) |
+| 12 | webAI-Official/webAI-ColVec1.1-8b | webAI-Official | 76.34 | n_tasks=64; scope=Retrieval tasks (all languages) |
+| 13 | mongodb/voyage-multilingual-2 | mongodb | 76.26 | n_tasks=23; scope=Retrieval tasks (all languages) |
+| 14 | ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1 | ICT-TIME-and-Querit | 76.24 | n_tasks=45; scope=Retrieval tasks (all languages) |
+| 15 | Qwen/Qwen3-Embedding-4B | Qwen | 76.18 | n_tasks=126; scope=Retrieval tasks (all languages) |
+| 16 | mongodb/voyage-3 | mongodb | 75.98 | n_tasks=46; scope=Retrieval tasks (all languages) |
+| 17 | mongodb/voyage-3.5 | mongodb | 75.35 | n_tasks=28; scope=Retrieval tasks (all languages) |
+| 18 | codefuse-ai/F2LLM-v2-4B | codefuse-ai | 75.12 | n_tasks=139; scope=Retrieval tasks (all languages) |
+| 19 | BidirLM/BidirLM-1B-Embedding | BidirLM | 75.05 | n_tasks=23; scope=Retrieval tasks (all languages) |
+| 20 | vultr/VultronRetrieverPrime-Qwen3.5-8B | vultr | 74.87 | n_tasks=64; scope=Retrieval tasks (all languages) |
+| 21 | jinaai/jina-embeddings-v5-text-small | jinaai | 74.85 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 22 | vultr/VultronRetrieverCore-Qwen3.5-4.5B | vultr | 74.61 | n_tasks=63; scope=Retrieval tasks (all languages) |
+| 23 | ICT-TIME-and-Querit/BOOM_4B_v1 | ICT-TIME-and-Querit | 74.48 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 24 | ai-sage/Giga-Embeddings-instruct-10B-A1.8B-0826 | ai-sage | 74.47 | n_tasks=53; scope=Retrieval tasks (all languages) |
+| 25 | Cohere/Cohere-embed-multilingual-v3.0 | Cohere | 74.15 | n_tasks=66; scope=Retrieval tasks (all languages) |
+| 26 | webAI-Official/webAI-ColVec1.1-4b | webAI-Official | 74.12 | n_tasks=64; scope=Retrieval tasks (all languages) |
+| 27 | BidirLM/BidirLM-1.7B-Embedding | BidirLM | 74.02 | n_tasks=23; scope=Retrieval tasks (all languages) |
+| 28 | DataScience-UIBK/Argus-Colqwen3.5-9b-v0 | DataScience-UIBK | 73.78 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 29 | DataScience-UIBK/Argus-Colqwen3.5-9b-v0-bf16 | DataScience-UIBK | 73.77 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 30 | DataScience-UIBK/Argus-Colqwen3.5-4b-v0 | DataScience-UIBK | 73.75 | n_tasks=62; scope=Retrieval tasks (all languages) |
 
 ## 3. 表格机器学习（TabArena Elo）
 
@@ -109,78 +109,78 @@
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Kumo-Tabular (default) | NVIDIA | 1938.0 | elo_95ci=+139/-91; improvability_pct=4.56; type=Foundation Model; hardware=GPU; verified=True |
-| 2 | LimiX-2 (default) | Stable AI & Tsinghua University | 1928.0 | elo_95ci=+116/-73; improvability_pct=3.47; type=Foundation Model; hardware=GPU; verified=True |
-| 3 | Kumo-Tabular-Medium (default) | NVIDIA | 1879.0 | elo_95ci=+94/-71; improvability_pct=6.047; type=Foundation Model; hardware=GPU; verified=True |
-| 4 | TabPFN-3.5 (default) | Prior Labs | 1842.0 | elo_95ci=+87/-59; improvability_pct=7.681; type=Foundation Model; hardware=GPU; verified=True |
-| 5 | Kumo-Tabular-Small (default) | NVIDIA | 1779.0 | elo_95ci=+68/-52; improvability_pct=9.03; type=Foundation Model; hardware=GPU; verified=True |
-| 6 | TabFM (default) | Google Research | 1769.0 | elo_95ci=+95/-93; improvability_pct=6.697; type=Foundation Model; hardware=GPU; verified=True |
-| 7 | Causilo (default) | Nums AI | 1763.0 | elo_95ci=+70/-45; improvability_pct=9.198; type=Foundation Model; hardware=GPU; verified=True |
-| 8 | TabPFN-3.5-Fast (default) | Prior Labs | 1758.0 | elo_95ci=+79/-52; improvability_pct=9.084; type=Foundation Model; hardware=GPU; verified=True |
-| 9 | Mitra-v2 (default) | Amazon | 1748.0 | elo_95ci=+83/-63; improvability_pct=8.489; type=Foundation Model; hardware=GPU; verified=True |
-| 10 | EXAONE-Tabular (default) | LG AI Research | 1730.0 | elo_95ci=+61/-45; improvability_pct=9.788; type=Foundation Model; hardware=GPU; verified=True |
-| 11 | TabAbax (default) | TabAbax | 1658.0 | elo_95ci=+71/-56; improvability_pct=11.263; type=Foundation Model; hardware=GPU; verified=True |
-| 12 | TabPFN-3 (default) | Prior Labs | 1617.0 | elo_95ci=+56/-45; improvability_pct=11.816; type=Foundation Model; hardware=GPU; verified=True |
-| 13 | Xiaomi-TabLDM (default) | Xiaomi | 1578.0 | elo_95ci=+56/-54; improvability_pct=12.297; type=Foundation Model; hardware=GPU; verified=True |
-| 14 | TabPFN-2.6 (default) | Prior Labs | 1572.0 | elo_95ci=+48/-36; improvability_pct=13.079; type=Foundation Model; hardware=GPU; verified=True |
-| 15 | RealTabPFN-2.5 (tuned + ensembled) | Prior Labs | 1556.0 | elo_95ci=+53/-42; improvability_pct=12.8; type=Foundation Model; hardware=GPU; verified=True |
-| 16 | TabICLv2 (default) | Inria | 1556.0 | elo_95ci=+53/-50; improvability_pct=12.571; type=Foundation Model; hardware=GPU; verified=True |
-| 17 | Seldon (default) | Neuralk-AI | 1550.0 | elo_95ci=+117/-117; improvability_pct=9.35; type=Foundation Model; hardware=GPU; verified=True |
-| 18 | RealTabPFN-2.5 (tuned) | Prior Labs | 1523.0 | elo_95ci=+48/-41; improvability_pct=13.468; type=Foundation Model; hardware=GPU; verified=True |
-| 19 | Seldon-Mini (default) | Neuralk-AI | 1517.0 | elo_95ci=+94/-105; improvability_pct=12.195; type=Foundation Model; hardware=GPU; verified=True |
-| 20 | TabDPT-1.3 (default) | Layer 6 AI | 1512.0 | elo_95ci=+57/-40; improvability_pct=14.304; type=Foundation Model; hardware=GPU; verified=True |
-| 21 | TabM-A (tuned + ensembled) | Yandex Research | 1508.0 | elo_95ci=+34/-30; improvability_pct=14.852; type=Neural Network; hardware=GPU; verified=True |
-| 22 | RealTabPFN-2.5 (default) | Prior Labs | 1495.0 | elo_95ci=+48/-38; improvability_pct=14.027; type=Foundation Model; hardware=GPU; verified=True |
-| 23 | FTFM (default) | University of Technology Nuremberg | 1480.0 | elo_95ci=+91/-95; improvability_pct=13.466; type=Foundation Model; hardware=GPU; verified=True |
-| 24 | RealMLP (tuned + ensembled) | University of Stuttgart & Inria | 1473.0 | elo_95ci=+43/-42; improvability_pct=15.158; type=Neural Network; hardware=GPU; verified=True |
-| 25 | TabDPT-Turbo (default) | Layer 6 AI | 1430.0 | elo_95ci=+49/-44; improvability_pct=16.175; type=Foundation Model; hardware=GPU |
-| 26 | TabDPT (tuned + ensembled) | Layer 6 AI | 1428.0 | elo_95ci=+52/-46; improvability_pct=16.029; type=Foundation Model; hardware=GPU; verified=True |
-| 27 | TabM (tuned + ensembled) | Yandex Research | 1421.0 | elo_95ci=+42/-36; improvability_pct=16.279; type=Neural Network; hardware=GPU; verified=True |
-| 28 | MLP-A (tuned + ensembled) | Yandex Research | 1421.0 | elo_95ci=+32/-31; improvability_pct=16.403; type=Neural Network; hardware=GPU; verified=True |
-| 29 | TabM-A (tuned) | Yandex Research | 1413.0 | elo_95ci=+37/-32; improvability_pct=16.462; type=Neural Network; hardware=GPU; verified=True |
-| 30 | LightGBM (tuned + ensembled) | Microsoft | 1407.0 | elo_95ci=+27/-26; improvability_pct=17.195; type=Tree-based; hardware=CPU; verified=True |
+| 1 | Kumo-Tabular (default) | NVIDIA | 1971.0 | elo_95ci=+160/-99; improvability_pct=4.57; type=Foundation Model; hardware=GPU; verified=True |
+| 2 | LimiX-2 (default) | Stable AI & Tsinghua University | 1959.0 | elo_95ci=+130/-83; improvability_pct=3.479; type=Foundation Model; hardware=GPU; verified=True |
+| 3 | Kumo-Tabular-Medium (default) | NVIDIA | 1909.0 | elo_95ci=+107/-76; improvability_pct=6.057; type=Foundation Model; hardware=GPU; verified=True |
+| 4 | Seldon (default) | Neuralk-AI | 1903.0 | elo_95ci=+154/-100; improvability_pct=5.437; type=Foundation Model; hardware=GPU; verified=True |
+| 5 | TabPFN-3.5 (default) | Prior Labs | 1868.0 | elo_95ci=+98/-65; improvability_pct=7.691; type=Foundation Model; hardware=GPU; verified=True |
+| 6 | Seldon-Mini (default) | Neuralk-AI | 1819.0 | elo_95ci=+86/-65; improvability_pct=8.39; type=Foundation Model; hardware=GPU; verified=True |
+| 7 | Kumo-Tabular-Small (default) | NVIDIA | 1803.0 | elo_95ci=+79/-55; improvability_pct=9.04; type=Foundation Model; hardware=GPU; verified=True |
+| 8 | TabFM (default) | Google Research | 1790.0 | elo_95ci=+100/-98; improvability_pct=6.706; type=Foundation Model; hardware=GPU; verified=True |
+| 9 | Causilo (default) | Nums AI | 1786.0 | elo_95ci=+80/-49; improvability_pct=9.207; type=Foundation Model; hardware=GPU; verified=True |
+| 10 | TabPFN-3.5-Fast (default) | Prior Labs | 1780.0 | elo_95ci=+87/-55; improvability_pct=9.094; type=Foundation Model; hardware=GPU; verified=True |
+| 11 | Mitra-v2 (default) | Amazon | 1769.0 | elo_95ci=+93/-67; improvability_pct=8.499; type=Foundation Model; hardware=GPU; verified=True |
+| 12 | EXAONE-Tabular (default) | LG AI Research | 1748.0 | elo_95ci=+69/-49; improvability_pct=9.798; type=Foundation Model; hardware=GPU; verified=True |
+| 13 | TabAbax (default) | TabAbax | 1674.0 | elo_95ci=+73/-59; improvability_pct=11.272; type=Foundation Model; hardware=GPU; verified=True |
+| 14 | TabPFN-3 (default) | Prior Labs | 1631.0 | elo_95ci=+60/-47; improvability_pct=11.825; type=Foundation Model; hardware=GPU; verified=True |
+| 15 | Xiaomi-TabLDM (default) | Xiaomi | 1590.0 | elo_95ci=+58/-55; improvability_pct=12.306; type=Foundation Model; hardware=GPU; verified=True |
+| 16 | TabPFN-2.6 (default) | Prior Labs | 1583.0 | elo_95ci=+50/-38; improvability_pct=13.089; type=Foundation Model; hardware=GPU; verified=True |
+| 17 | TabICLv2 (default) | Inria | 1568.0 | elo_95ci=+54/-51; improvability_pct=12.58; type=Foundation Model; hardware=GPU; verified=True |
+| 18 | RealTabPFN-2.5 (tuned + ensembled) | Prior Labs | 1567.0 | elo_95ci=+55/-44; improvability_pct=12.809; type=Foundation Model; hardware=GPU; verified=True |
+| 19 | TabH2O (default) | H2O.ai | 1566.0 | elo_95ci=+51/-52; improvability_pct=13.213; type=Foundation Model; hardware=GPU; verified=True |
+| 20 | RealTabPFN-2.5 (tuned) | Prior Labs | 1533.0 | elo_95ci=+50/-42; improvability_pct=13.477; type=Foundation Model; hardware=GPU; verified=True |
+| 21 | TabDPT-1.3 (default) | Layer 6 AI | 1522.0 | elo_95ci=+59/-39; improvability_pct=14.313; type=Foundation Model; hardware=GPU; verified=True |
+| 22 | TabM-A (tuned + ensembled) | Yandex Research | 1517.0 | elo_95ci=+35/-30; improvability_pct=14.862; type=Neural Network; hardware=GPU; verified=True |
+| 23 | RealTabPFN-2.5 (default) | Prior Labs | 1504.0 | elo_95ci=+49/-39; improvability_pct=14.036; type=Foundation Model; hardware=GPU; verified=True |
+| 24 | FTFM (default) | University of Technology Nuremberg | 1492.0 | elo_95ci=+94/-99; improvability_pct=13.473; type=Foundation Model; hardware=GPU; verified=True |
+| 25 | RealMLP (tuned + ensembled) | University of Stuttgart & Inria | 1481.0 | elo_95ci=+41/-42; improvability_pct=15.168; type=Neural Network; hardware=GPU; verified=True |
+| 26 | TabDPT-Turbo (default) | Layer 6 AI | 1437.0 | elo_95ci=+50/-42; improvability_pct=16.184; type=Foundation Model; hardware=GPU |
+| 27 | TabDPT (tuned + ensembled) | Layer 6 AI | 1435.0 | elo_95ci=+52/-46; improvability_pct=16.039; type=Foundation Model; hardware=GPU; verified=True |
+| 28 | TabM (tuned + ensembled) | Yandex Research | 1427.0 | elo_95ci=+43/-35; improvability_pct=16.289; type=Neural Network; hardware=GPU; verified=True |
+| 29 | MLP-A (tuned + ensembled) | Yandex Research | 1427.0 | elo_95ci=+32/-30; improvability_pct=16.413; type=Neural Network; hardware=GPU; verified=True |
+| 30 | LightPFN (default) | — | 1426.0 | elo_95ci=+49/-53; improvability_pct=16.243; type=Foundation Model; hardware=GPU; verified=True |
 
 ## 4. 自然语言推理 NLI（OpenNLI 综合 skill 分）
 
 - **category_id**: `opennli_overall`
 - **来源**: [OpenNLI Leaderboard](https://huggingface.co/spaces/dleemiller/open-nli-leaderboard)
 - **指标**: Skill score (calibrated, 0-100)
-- **数据日期 (as_of)**: 2026-11-06
+- **数据日期 (as_of)**: 2026-11-09
 - **行数**: 30
-- **口径说明**: 来源：静态 Space 的 data/board.json（edition 0.2.7，updated=2026-11-06，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 52 个模型，本表收录前 30 个。
+- **口径说明**: 来源：静态 Space 的 data/board.json（edition 0.2.8，updated=2026-11-09，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 53 个模型，本表收录前 30 个。
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | AbsoluteZero-nli-4b | dleemiller | 83.72 | arch=Qwen3.5; params_approx=4205766656; dataset_mean=83.94; nli=84.24; source=run |
 | 2 | finecat-nli-v2-xl | dleemiller | 82.63 | arch=ModernBERT; params_approx=1031269123; dataset_mean=82.78; nli=83.07; source=run |
-| 3 | finecat-nli-ultra-l | dleemiller | 82.13 | arch=UltraBERT; params_approx=377540611; dataset_mean=82.3; nli=82.27; source=run |
-| 4 | finecat-nli-dbv3-l | dleemiller | 81.99 | arch=DeBERTa-v3; params_approx=435064835; dataset_mean=82.12; nli=83.9; source=run |
-| 5 | finecat-nli-v2-l | dleemiller | 81.82 | arch=ModernBERT; params_approx=395834371; dataset_mean=82.0; nli=81.88; source=run |
-| 6 | finecat-nli-ultra-m | dleemiller | 79.6 | arch=UltraBERT; params_approx=151034883; dataset_mean=79.74; nli=79.08; source=run |
-| 7 | finecat-nli-v2-m | dleemiller | 79.42 | arch=ModernBERT; params_approx=149607171; dataset_mean=79.63; nli=78.36; source=run |
-| 8 | finecat-nli-dbv3-m | dleemiller | 79.38 | arch=DeBERTa-v3; params_approx=184424451; dataset_mean=79.53; nli=80.47; source=run |
-| 9 | pplx-decider-flash-v1.2 | perplexity-ai | 77.79 | arch=Qwen3.5; params_approx=4539265536; dataset_mean=77.89; nli=79.08; source=run |
-| 10 | d3-mini | vllm-sr | 77.71 | arch=Qwen3.5; params_approx=4539265536; dataset_mean=77.55; nli=79.42; source=run |
-| 11 | finecat-nli-v2-s | dleemiller | 76.93 | arch=ModernBERT; params_approx=68408835; dataset_mean=77.14; nli=75.7; source=run |
-| 12 | finecat-nli-dbv3-s | dleemiller | 76.64 | arch=DeBERTa-v3; params_approx=70831107; dataset_mean=76.79; nli=76.97; source=run |
-| 13 | finecat-nli-l | dleemiller | 72.94 | arch=ModernBERT; params_approx=395834371; dataset_mean=73.13; nli=77.64; source=run |
-| 14 | deberta-base-long-nli | tasksource | 72.84 | arch=DeBERTa-v3; params_approx=184424451; dataset_mean=72.61; nli=75.83; source=run |
-| 15 | ModernBERT-large-nli | tasksource | 72.52 | arch=ModernBERT; params_approx=395834371; dataset_mean=72.49; nli=75.11; source=run |
-| 16 | finecat-nli-v2-xs | dleemiller | 72.33 | arch=ModernBERT; params_approx=32032131; dataset_mean=72.61; nli=71.34; source=run |
-| 17 | d1-3B | LiquidAI | 70.4 | arch=LFM2.5; params_approx=3123483888; dataset_mean=70.84; nli=74.67; source=run |
-| 18 | finecat-nli-v2-xxs | dleemiller | 68.84 | arch=ModernBERT; params_approx=16864003; dataset_mean=69.21; nli=66.8; source=run |
-| 19 | ModernCE-large-nli | dleemiller | 67.84 | arch=ModernBERT; params_approx=395834371; dataset_mean=68.28; nli=72.43; source=run |
-| 20 | finecat-nli-m | dleemiller | 67.79 | arch=ModernBERT; params_approx=149607171; dataset_mean=68.04; nli=73.69; source=run |
-| 21 | UltraBERT-150M-nli | tasksource | 67.68 | arch=UltraBERT; params_approx=151034883; dataset_mean=67.33; nli=75.35; source=run |
-| 22 | DeBERTa-v3-large-mnli-fever-anli-ling-wanli | MoritzLaurer | 67.67 | arch=DeBERTa-v3; params_approx=435065347; dataset_mean=67.89; nli=79.54; source=run |
-| 23 | ModernBERT-base-nli | tasksource | 67.23 | arch=ModernBERT; params_approx=149607171; dataset_mean=67.34; nli=71.3; source=run |
-| 24 | deberta-small-long-nli | tasksource | 64.72 | arch=DeBERTa-v3; params_approx=141897219; dataset_mean=64.67; nli=69.79; source=run |
-| 25 | deberta-v3-large-tasksource-nli | sileod | 63.44 | arch=DeBERTa-v3; params_approx=435065347; dataset_mean=63.52; nli=76.12; source=run |
-| 26 | albert-xxlarge-v2-snli_mnli_fever_anli_R1_R2_R3-nli | ynie | 62.76 | arch=ALBERT; params_approx=222607875; dataset_mean=63.16; nli=74.35; source=run |
-| 27 | ModernCE-base-nli | dleemiller | 62.73 | arch=ModernBERT; params_approx=149607171; dataset_mean=63.2; nli=68.35; source=run |
-| 28 | deberta-v3-base-tasksource-nli | sileod | 62.13 | arch=DeBERTa-v3; params_approx=184424963; dataset_mean=62.4; nli=73.22; source=run |
-| 29 | DeBERTa-v3-base-mnli-fever-anli | MoritzLaurer | 61.61 | arch=DeBERTa-v3; params_approx=184424963; dataset_mean=62.11; nli=72.73; source=run |
-| 30 | deberta-v3-xsmall-tasksource-nli | sileod | 61.42 | arch=DeBERTa-v3; params_approx=70831107; dataset_mean=61.38; nli=67.91; source=run |
+| 3 | AbsoluteZero-nli-2b | dleemiller | 82.62 | arch=Qwen3.5; params_approx=1881837376; dataset_mean=82.86; nli=82.46; source=run |
+| 4 | finecat-nli-ultra-l | dleemiller | 82.13 | arch=UltraBERT; params_approx=377540611; dataset_mean=82.3; nli=82.27; source=run |
+| 5 | finecat-nli-dbv3-l | dleemiller | 81.99 | arch=DeBERTa-v3; params_approx=435064835; dataset_mean=82.12; nli=83.9; source=run |
+| 6 | finecat-nli-v2-l | dleemiller | 81.82 | arch=ModernBERT; params_approx=395834371; dataset_mean=82.0; nli=81.88; source=run |
+| 7 | finecat-nli-ultra-m | dleemiller | 79.6 | arch=UltraBERT; params_approx=151034883; dataset_mean=79.74; nli=79.08; source=run |
+| 8 | finecat-nli-v2-m | dleemiller | 79.42 | arch=ModernBERT; params_approx=149607171; dataset_mean=79.63; nli=78.36; source=run |
+| 9 | finecat-nli-dbv3-m | dleemiller | 79.38 | arch=DeBERTa-v3; params_approx=184424451; dataset_mean=79.53; nli=80.47; source=run |
+| 10 | pplx-decider-flash-v1.2 | perplexity-ai | 77.79 | arch=Qwen3.5; params_approx=4539265536; dataset_mean=77.89; nli=79.08; source=run |
+| 11 | d3-mini | vllm-sr | 77.71 | arch=Qwen3.5; params_approx=4539265536; dataset_mean=77.55; nli=79.42; source=run |
+| 12 | finecat-nli-v2-s | dleemiller | 76.93 | arch=ModernBERT; params_approx=68408835; dataset_mean=77.14; nli=75.7; source=run |
+| 13 | finecat-nli-dbv3-s | dleemiller | 76.64 | arch=DeBERTa-v3; params_approx=70831107; dataset_mean=76.79; nli=76.97; source=run |
+| 14 | finecat-nli-l | dleemiller | 72.94 | arch=ModernBERT; params_approx=395834371; dataset_mean=73.13; nli=77.64; source=run |
+| 15 | deberta-base-long-nli | tasksource | 72.84 | arch=DeBERTa-v3; params_approx=184424451; dataset_mean=72.61; nli=75.83; source=run |
+| 16 | ModernBERT-large-nli | tasksource | 72.52 | arch=ModernBERT; params_approx=395834371; dataset_mean=72.49; nli=75.11; source=run |
+| 17 | finecat-nli-v2-xs | dleemiller | 72.33 | arch=ModernBERT; params_approx=32032131; dataset_mean=72.61; nli=71.34; source=run |
+| 18 | d1-3B | LiquidAI | 70.4 | arch=LFM2.5; params_approx=3123483888; dataset_mean=70.84; nli=74.67; source=run |
+| 19 | finecat-nli-v2-xxs | dleemiller | 68.84 | arch=ModernBERT; params_approx=16864003; dataset_mean=69.21; nli=66.8; source=run |
+| 20 | ModernCE-large-nli | dleemiller | 67.84 | arch=ModernBERT; params_approx=395834371; dataset_mean=68.28; nli=72.43; source=run |
+| 21 | finecat-nli-m | dleemiller | 67.8 | arch=ModernBERT; params_approx=149607171; dataset_mean=68.04; nli=73.69; source=run |
+| 22 | UltraBERT-150M-nli | tasksource | 67.68 | arch=UltraBERT; params_approx=151034883; dataset_mean=67.33; nli=75.35; source=run |
+| 23 | DeBERTa-v3-large-mnli-fever-anli-ling-wanli | MoritzLaurer | 67.67 | arch=DeBERTa-v3; params_approx=435065347; dataset_mean=67.89; nli=79.54; source=run |
+| 24 | ModernBERT-base-nli | tasksource | 67.23 | arch=ModernBERT; params_approx=149607171; dataset_mean=67.34; nli=71.3; source=run |
+| 25 | deberta-small-long-nli | tasksource | 64.72 | arch=DeBERTa-v3; params_approx=141897219; dataset_mean=64.67; nli=69.79; source=run |
+| 26 | deberta-v3-large-tasksource-nli | sileod | 63.44 | arch=DeBERTa-v3; params_approx=435065347; dataset_mean=63.52; nli=76.12; source=run |
+| 27 | albert-xxlarge-v2-snli_mnli_fever_anli_R1_R2_R3-nli | ynie | 62.76 | arch=ALBERT; params_approx=222607875; dataset_mean=63.16; nli=74.35; source=run |
+| 28 | ModernCE-base-nli | dleemiller | 62.73 | arch=ModernBERT; params_approx=149607171; dataset_mean=63.2; nli=68.35; source=run |
+| 29 | deberta-v3-base-tasksource-nli | sileod | 62.13 | arch=DeBERTa-v3; params_approx=184424963; dataset_mean=62.4; nli=73.22; source=run |
+| 30 | DeBERTa-v3-base-mnli-fever-anli | MoritzLaurer | 61.61 | arch=DeBERTa-v3; params_approx=184424963; dataset_mean=62.11; nli=72.73; source=run |
 
 ## 5. 视频生成（VBench 文生视频总分）
 

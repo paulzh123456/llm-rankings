@@ -38,8 +38,10 @@
 凭据解析顺序（绝不打印 key）
 ---------------------------
   1) 环境变量 `OPENROUTER_API_KEY`
-  2) `~/.dsh/.env`
-  3) `<项目>/../../AI-settings/secrets/secrets.env`（AI-settings 唯一明文真源）
+  2) `<项目>/../../AI-settings/secrets/secrets.env`（AI-settings 唯一明文真源）
+
+  本项目**不再读取 `~/.dsh/.env`**（b4：那是 LLM Stats 的历史兼容路径，
+  与本任务的规则「只从 secrets.env 或环境变量读取」不符）。
 
 用法
 ----
@@ -113,13 +115,6 @@ def resolve_key() -> tuple[str | None, str]:
     if env:
         return env, "环境变量 OPENROUTER_API_KEY"
 
-    home_env = Path.home() / ".dsh" / ".env"
-    if home_env.is_file():
-        m = re.search(r"^\s*OPENROUTER_API_KEY\s*=\s*(\S+)\s*$",
-                      home_env.read_text(encoding="utf-8", errors="replace"), re.M)
-        if m:
-            return m.group(1).strip().strip('"\''), "~/.dsh/.env"
-
     secrets = ROOT.parent.parent / "AI-settings" / "secrets" / "secrets.env"
     if secrets.is_file():
         m = re.search(r"^\s*OPENROUTER_API_KEY\s*=\s*(\S+)\s*$",
@@ -127,7 +122,7 @@ def resolve_key() -> tuple[str | None, str]:
         if m:
             return m.group(1).strip().strip('"\''), "AI-settings/secrets/secrets.env"
 
-    return None, "未找到（OPENROUTER_API_KEY / ~/.dsh/.env / AI-settings）"
+    return None, "未找到（OPENROUTER_API_KEY 环境变量 / AI-settings/secrets/secrets.env）"
 
 
 # ────────────────────────────────────────────────────────────── HTTP
@@ -213,10 +208,42 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9_]+", "_", str(s).strip().lower()).strip("_") or "unnamed"
 
 
+_VARIANT_SUFFIX_RE = re.compile(r":(free|batch)$")
+
+
+def base_slug(model_id) -> str:
+    """去掉 `:free` / `:batch` 端点后缀 → 模型 base slug（b3 去重键）。"""
+    return _VARIANT_SUFFIX_RE.sub("", str(model_id or ""))
+
+
+def variant_pref(m: dict) -> int:
+    """变体优选级：无后缀 0 > `:free` 1 > `:batch` 2（同 slug 只留一个）。"""
+    mid = str(m.get("id") or "")
+    if not _VARIANT_SUFFIX_RE.search(mid):
+        return 0
+    return 1 if mid.endswith(":free") else 2
+
+
 def modalities(m: dict) -> str | None:
+    """输入/输出模态 → `in→out` 可读格式（b2）。
+
+    旧实现把两组直接逗号拼接，文本模型会显示 `text,text`（读者无法区分输入/输出）。
+    新格式：`text→text` 在相同值时去重为 `text`；不同时如 `image+text→text`。
+    """
     arch = m.get("architecture") or {}
-    parts = list(arch.get("input_modalities") or []) + list(arch.get("output_modalities") or [])
-    return ",".join(str(p) for p in parts) if parts else None
+    ins = [str(x) for x in (arch.get("input_modalities") or [])]
+    outs = [str(x) for x in (arch.get("output_modalities") or [])]
+    if not ins and not outs:
+        return None
+    i = "+".join(dict.fromkeys(ins))
+    o = "+".join(dict.fromkeys(outs))
+    if i == o:
+        return i or o
+    if not i:
+        return f"→{o}"
+    if not o:
+        return i
+    return f"{i}→{o}"
 
 
 def base_extra(m: dict) -> dict:
@@ -310,6 +337,17 @@ def build_aa_tables(models: list[dict], as_of: str, top: int) -> list[dict]:
     for key, mid, zh in AA_INDEXES:
         scored = [(m, aa_of(m).get(key)) for m in models]
         scored = [(m, v) for m, v in scored if isinstance(v, (int, float))]
+        n_raw = len(scored)
+        # b3：按 base slug 去重（`:batch` / `:free` 是同一模型的另一个端点，分数相同，
+        # 不去重会让同一模型占掉两个名次）。保留：无后缀 > :free > :batch；同优先级取高分。
+        best: dict[str, tuple[dict, float]] = {}
+        for m, v in scored:
+            b = base_slug(m.get("id"))
+            cur = best.get(b)
+            if cur is None or (variant_pref(m), -float(v)) < (variant_pref(cur[0]), -float(cur[1])):
+                best[b] = (m, v)
+        scored = list(best.values())
+        n_after = len(scored)
         scored.sort(key=lambda mv: (-float(mv[1]), str(mv[0].get("id") or "")))
         picked = scored[:top]
         rows = []
@@ -331,8 +369,9 @@ def build_aa_tables(models: list[dict], as_of: str, top: int) -> list[dict]:
             source_url=SITE,
             metric=f"Artificial Analysis {zh}（越高越好）",
             as_of=as_of,
-            notes=(f"OpenRouter 目录中带 `benchmarks.artificial_analysis.{key}` 的模型 "
-                   f"{len(scored)} 个，按该指数降序取前 {len(picked)} 名。"
+            notes=(f"OpenRouter 目录中带 `benchmarks.artificial_analysis.{key}` 的条目 "
+                   f"{n_raw} 条，**按 base slug 去重 `:batch`/`:free` 变体后 {n_after} 个模型**"
+                   f"（移除 {n_raw - n_after} 个变体），按该指数降序取前 {len(picked)} 名。"
                    "**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数"
                    "降序排列的位次（声明过的排序键），同分按 model id 字典序。"
                    "**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，"
@@ -357,13 +396,24 @@ def build_da_tables(models: list[dict], as_of: str, top: int
 
     tables: list[dict] = []
     skipped: list[dict] = []
-    for (arena, cat), items in sorted(combos.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-        n_models = len(items)
+    for (arena, cat), raw_items in sorted(combos.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        # b3：同一模型可能以 base / `:batch` / `:free` 多个端点重复出现（同分），
+        # 按 base slug 去重后再判门槛与名次，否则同一模型会占多个名次。
+        best: dict[str, tuple[dict, dict]] = {}
+        for m, d in raw_items:
+            b = base_slug(m.get("id"))
+            cur = best.get(b)
+            if cur is None or (variant_pref(m), d.get("rank") or 9 ** 9) < \
+                    (variant_pref(cur[0]), cur[1].get("rank") or 9 ** 9):
+                best[b] = (m, d)
+        items = list(best.values())
+        n_raw, n_models = len(raw_items), len(items)
         if n_models < DA_MIN_MODELS:
             skipped.append({
                 "name": f"Design Arena {arena}/{cat}",
                 "url": SITE,
-                "reason": f"目录中仅 {n_models} 个模型（<{DA_MIN_MODELS} 门槛，不成榜）",
+                "reason": (f"去重后仅 {n_models} 个模型（原始 {n_raw} 条含变体，"
+                           f"<{DA_MIN_MODELS} 门槛，不成榜）"),
             })
             continue
         # 源方 rank 升序（并列时按 model id 稳定排序）→ 位次 1..N
@@ -400,8 +450,9 @@ def build_da_tables(models: list[dict], as_of: str, top: int
             metric="Design Arena Elo（第三方竞技场评分，越高越好）",
             as_of=as_of,
             notes=("OpenRouter 目录聚合的 Design Arena 榜；"
-                   f"该组合在目录中共覆盖 {n_models} 个模型，本表按源方 `rank` 升序取前 "
-                   f"{len(picked)} 名（不足则全量）。"
+                   f"该组合在目录共 {n_raw} 条（含 `:batch`/`:free` 变体），"
+                   f"**按 base slug 去重后 {n_models} 个模型**（移除 {n_raw - n_models} 个变体），"
+                   f"本表按源方 `rank` 升序取前 {len(picked)} 名（不足则全量）。"
                    + tie_note +
                    "**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，"
                    "与本报告其余榜单不可横向比较。"

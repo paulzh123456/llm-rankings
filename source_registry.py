@@ -23,9 +23,9 @@ extra 白名单 / 动态标题」收敛到一处，四个消费方只准从本�
 
 消费方（4 个）
 --------------
-    refresh_data.py     → fetchers(), default_groups()
+    refresh_data.py     → fetch_units(), default_groups(), resolve_fetch_keys()
     ui/serve_ui.py      → ui_allowed_groups(), fetch_step_names()
-    build_report.py     → report_group_order(), report_title()
+    build_report.py     → report_group_order(), report_title(), in_window()/months_ago()
     build_ui_data.py    → ui_group_order(), extra_keep()
 
 自检
@@ -38,9 +38,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent          # llm-rankings/
@@ -311,11 +312,6 @@ def extra_keep() -> dict[str, set[str]]:
     return out
 
 
-def fetchers() -> dict[str, tuple[str | None, str, int]]:
-    """group-id → (脚本相对路径, 说明, 超时)。注意：同一 fetcher 可能服务多个分组包。"""
-    return {s.id: (s.fetcher, s.fetch_label, s.timeout) for s in SOURCES}
-
-
 @dataclass(frozen=True)
 class FetchUnit:
     """一个**取数单元** = 一次脚本执行，可能产出多个分组（LMArena 出 2 组）。"""
@@ -423,6 +419,91 @@ def report_title(group_id: str, tables: list[dict] | None = None) -> str:
     if spec.dynamic_title and fn is not None:
         return fn(tables or [])
     return spec.report_title
+
+
+# ────────────────────────────────────────────────────────────── 时间窗口（ADR-002）
+# 窗口是**派生视图**：raw/ 与 csv/ 永远全量；只有 build_* 的输出和 UI 视图按窗口过滤。
+WINDOW_DEFAULT_MONTHS = 3
+WINDOW_OPTIONS = [1, 3, 6, 12, "all"]
+WINDOW_MIN_MONTHS = 1
+WINDOW_MAX_MONTHS = 36
+
+
+def normalize_as_of(v) -> str | None:
+    """as_of 归一化为 ISO 日期 `YYYY-MM-DD`（审计 b7，构建层公共入口）。
+
+    实测问题：`openvlm_leaderboard_main` 的 as_of 是 `2025/04/16`（斜杠），
+    旧 `parse_date` 按 `-` 切分 → 永远判「无日期」→ 永远进不了任何窗口。
+    这里只做**格式归一**（不改语义）：斜杠→连字符、带时间的截到日期；
+    月粒度/年级度等无法归一的值原样返回，交由下游按「不可精确到日」处理。
+    """
+    if v is None or str(v).strip() == "":
+        return None
+    s = str(v).strip()
+    m = re.match(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})", s)
+    if m:
+        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    return s
+
+
+def parse_iso_date(v) -> "date | None":
+    """as_of → date；容忍斜杠格式。解析不了（含月/年粒度）返回 None。"""
+    if not v:
+        return None
+    s = str(v).strip().replace("/", "-")[:10]
+    try:
+        return datetime.strptime(s, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def months_ago(anchor: "date", months: int) -> "date":
+    """日历月减法（ADR-002 §2.1）：往前推 N 个日历月，月末溢出时夹到目标月末。"""
+    if months <= 0:
+        return date.min
+    y, m = anchor.year, anchor.month - months
+    while m <= 0:
+        m += 12
+        y -= 1
+    nm_y, nm_m = (y + 1, 1) if m == 12 else (y, m + 1)
+    last_day = (date(nm_y, nm_m, 1) - timedelta(days=1)).day
+    return date(y, m, min(anchor.day, last_day))
+
+
+def in_window(as_of, cutoff: "date | None") -> bool:
+    """表是否在窗口内。cutoff=None → 全部（不过滤）；无日期/不可解析 → 一律视为窗外（保守）。"""
+    if cutoff is None:
+        return True
+    d = parse_iso_date(as_of)
+    return d is not None and d >= cutoff
+
+
+def parse_window_spec(v) -> int:
+    """解析 --window-months 取值：整数月；`all` / `0` → 0（不过滤）。非法抛 ValueError。"""
+    s = str(v).strip().lower()
+    if s in ("all", "0", ""):
+        return 0
+    n = int(s)
+    if n < 0:
+        raise ValueError("窗口月数不能为负")
+    return n
+
+
+def window_meta(cutoff: "date | None" = None) -> dict:
+    """给 UI 的窗口声明（ADR-002 §2.3：meta.window）。"""
+    return {
+        "default_months": WINDOW_DEFAULT_MONTHS,
+        "options": list(WINDOW_OPTIONS),
+        "min_months": WINDOW_MIN_MONTHS,
+        "max_months": WINDOW_MAX_MONTHS,
+        "basis": "table-level as_of",
+        "note": ("窗口是派生视图：raw/、csv/ 与 data.js 的 tables[] 始终是全量，"
+                 "过滤在构建期（报告）与视图期（UI）完成，可随时切『全部』回退。"
+                 "openrouter 组的 as_of=目录抓取日（源方无逐榜日期），该组"
+                 "『刷新即新鲜』属已知口径限制；无日期/不可解析日期的表在窗口内"
+                 "一律剔除并计数。"),
+        "default_cutoff": cutoff.isoformat() if cutoff else None,
+    }
 
 
 # ────────────────────────────────────────────────────────────── 时间戳（M4）

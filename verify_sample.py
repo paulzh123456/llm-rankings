@@ -88,7 +88,7 @@ def fetch_rows(config: str, split: str = "latest", offset: int = 0, length: int 
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code}"
             # datasets-server 免费额度限流很紧；429 必须真等，短退避只会一路 429
-            wait = 30 * (i + 1) if e.code == 429 else 3 * (i + 1)
+            wait = 30 * (i + 1) if e.code in (429, 503, 504) else 3 * (i + 1)
             ra = (e.headers or {}).get("Retry-After") if e.headers else None
             if ra and str(ra).isdigit():
                 wait = max(wait, int(ra))
@@ -132,24 +132,28 @@ def analyse(mine: list[dict], src_pool: list[dict], want: int, tol: float,
     对一份隔了几十小时的实时榜快照，"模型不在板上""分数差 35 Elo" 都可能是上游变化
     而不是转录错误，此时只能报「需人工复核」，不能判红。
     """
+    # 同榜匹配必须用**精确模型名**（仅去首尾空白）。
+    # 不能用 build_ui_data 的 norm_model（会去掉括号里的变体档位）：
+    # "Claude Opus 5 (High)" 与 "(Max)" 归一化后都是 `claudeopus5`，
+    # 会把 High 的分数拿去比 Max 的行 —— 实测造成 -4~-71 Elo 的假 FAIL。
     pool_by_name: dict[str, dict] = {}
     for r in src_pool:
-        k = norm_model(r.get("model_name"))
+        k = norm(r.get("model_name"))
         if k:
             pool_by_name.setdefault(k, r)
     src_top = sorted(src_pool, key=lambda r: r.get("rank") or 0)[:want]
 
     mine_top = sorted(mine, key=lambda r: r.get("rank") or 0)[:want]
-    mine_names = {norm_model(r.get("model")) for r in mine_top if r.get("model")}
+    mine_names = {norm(r.get("model")) for r in mine_top if r.get("model")}
 
     # ── 候选 STRUCT ①：我方模型名在源侧板上不存在（转录错误 或 上游已下榜）
     unknown = [r for r in mine_top
-               if norm_model(r.get("model")) not in pool_by_name]
+               if norm(r.get("model")) not in pool_by_name]
 
     # ── 分数差：同模型两侧都有的，比对分数
     shared = []
     for r in mine_top:
-        k = norm_model(r.get("model"))
+        k = norm(r.get("model"))
         s = pool_by_name.get(k)
         if s is None:
             continue
@@ -166,11 +170,11 @@ def analyse(mine: list[dict], src_pool: list[dict], want: int, tol: float,
 
     # ── DRIFT：位次变化 / 模型进出前 N / 分数变动
     rank_moved = [s for s in shared if s["mine_rank"] != s["src_rank"]]
-    src_top_names = {norm_model(r.get("model_name")) for r in src_top}
+    src_top_names = {norm(r.get("model_name")) for r in src_top}
     entered = [s["model"] for s in shared if s["model"] and
-               norm_model(s["model"]) not in src_top_names]
+               norm(s["model"]) not in src_top_names]
     dropped = [r.get("model_name") for r in src_top
-               if norm_model(r.get("model_name")) not in mine_names]
+               if norm(r.get("model_name")) not in mine_names]
     tiny = [s for s in shared if s["delta"] not in (None, 0)]
 
     # 行数不匹配：strict 下算 STRUCT；漂移模式下只当信息（实时榜可能多出并列行）
@@ -265,9 +269,14 @@ def selftest() -> int:
          2.0, False, True),
         ("模型不存在(陈旧)=DRIFT", rows([("A", 1000.0), ("B", 990.0), ("Z", 970.0)]), src, 3,
          2.0, False, False),
+        # 回归：同家族不同档位（High/Max）不得因「去括号归一化」而互相匹配（真实 bug）
+        ("变体档位不串行(High/Max)",
+         rows([("X (High)", 1000.0), ("X (Max)", 990.0)]),
+         [{"rank": 1, "model_name": "X (High)", "rating": 1000.0},
+          {"rank": 2, "model_name": "X (Max)", "rating": 990.0}], 2, 2.0, False, True),
     ]
     expect = [("PASS", True), ("DRIFT", True), ("FAIL", False), ("DRIFT", True),
-              ("FAIL", False), ("DRIFT", True)]
+              ("FAIL", False), ("DRIFT", True), ("PASS", True)]
     print("离线自检（合成数据，验证判别逻辑）：")
     bad = 0
     for (name, mine, s, want, tol, strict, hard), (exp_verdict, exp_ok) in zip(cases, expect):
@@ -329,16 +338,23 @@ def main(argv: list[str] | None = None) -> int:
         # 不能只看前 N —— 否则「因漂移掉出前 N」会被误判成转录错误。
         if config not in cache:
             rows: list[dict] = []
-            for off in range(0, MAX_ROWS, 100):
-                page = fetch_rows(config, offset=off, length=100)
-                rows += page
-                got = sum(1 for r in rows if r.get("category") == category)
-                if a.verbose:
-                    print(f"      {config}: 已取 {len(rows)} 行"
-                          f"（本 category {got}/{max_pool}）", flush=True)
-                if got >= max_pool or len(page) < 100 or len(rows) >= MAX_ROWS:
-                    break
-                time.sleep(2.0)  # 温和限速，避免 HF 429
+            try:
+                for off in range(0, MAX_ROWS, 100):
+                    page = fetch_rows(config, offset=off, length=100)
+                    rows += page
+                    got = sum(1 for r in rows if r.get("category") == category)
+                    if a.verbose:
+                        print(f"      {config}: 已取 {len(rows)} 行"
+                              f"（本 category {got}/{max_pool}）", flush=True)
+                    if got >= max_pool or len(page) < 100 or len(rows) >= MAX_ROWS:
+                        break
+                    time.sleep(2.0)  # 温和限速，避免 HF 429
+            except RuntimeError as exc:
+                # 上游不可用（503/429 打满）不该让整轮崩掉 —— 记 UNAVAILABLE 继续下一张
+                print(f"[UNAVAILABLE] {group}:{config}/{category} → 源侧取数失败：{exc}")
+                n_unver += 1
+                cache[config] = []          # 本轮不再重试同一 config
+                continue
             cache[config] = rows
         src_pool = [r for r in cache[config] if r.get("category") == category]
 

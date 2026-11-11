@@ -1,10 +1,12 @@
 # 五大实际任务 · Top10 模型
 
-> 数据窗口：2026-11-04 ~ 11-07（HF 各榜最新期）。合成方法：每榜取 Top10 切片，模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选。
+> **有效数据基础：最近 3 个月（截止 2026-08-11）**。合成方法：每榜取 Top10 切片，模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选。窗口外的榜不参与合成，任务因此少榜时显式提示（不静默降级）。
+> 引用的榜数据日期范围：2026-11-09 ~ 2026-11-11。
+
 
 ## 1）写英文简历（正式英文写作 + 严格遵循格式要求）
 
-**口径**：偏好口径（LMArena 英文切片；无简历类客观榜）　|　**合成榜**：4 张 （全部 Top10 切片）
+**口径**：偏好口径（LMArena 英文切片；无简历类客观榜）　|　**窗口内合成榜**：4/4 张（全部 Top10 切片）
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -12,43 +14,43 @@
 | 2 | Gemini 4 Argon (High) | 2.0 | 4 | text_english#2 · text_style_control_english#1 · text_factuality_english#3 · text_instruction_following#2 |
 | 3 | Claude Opus 5.5 (High) | 2.8 | 4 | text_english#3 · text_style_control_english#4 · text_factuality_english#1 · text_instruction_following#3 |
 | 4 | Muse Wonder (Max) | 4.0 | 3 | text_english#5 · text_style_control_english#3 · text_factuality_english#4 |
-| 5 | Claude Opus 4.6 (High) | 4.8 | 4 | text_english#4 · text_style_control_english#5 · text_factuality_english#5 · text_instruction_following#5 |
-| 6 | Claude Fable 5.1 (Max) | 6.2 | 4 | text_english#6 · text_style_control_english#9 · text_factuality_english#6 · text_instruction_following#4 |
-| 7 | Claude Opus 5 (Max) | 7.3 | 3 | text_english#7 · text_factuality_english#9 · text_instruction_following#6 |
+| 5 | Claude Opus 4.6 (High) | 4.5 | 4 | text_english#4 · text_style_control_english#5 · text_factuality_english#5 · text_instruction_following#4 |
+| 6 | Claude Fable 5.1 (Max) | 6.8 | 4 | text_english#6 · text_style_control_english#10 · text_factuality_english#6 · text_instruction_following#5 |
+| 7 | Claude Opus 5 (Max) | 7.7 | 3 | text_english#7 · text_factuality_english#10 · text_instruction_following#6 |
 | 8 | Claude Opus 4.6 | 7.8 | 4 | text_english#8 · text_style_control_english#8 · text_factuality_english#7 · text_instruction_following#8 |
-| 9 | Claude Opus 5 (High) | 8.0 | 2 | text_english#9 · text_instruction_following#7 |
-| 10 | Claude Fable 5 (High) | 8.3 | 3 | text_style_control_english#6 · text_factuality_english#10 · text_instruction_following#9 |
+| 9 | Claude Fable 5 (High) | 8.0 | 3 | text_style_control_english#6 · text_factuality_english#9 · text_instruction_following#9 |
+| 10 | MiMo-V2.6-Pro | 8.5 | 2 | text_english#9 · text_factuality_english#8 |
 
 **补充证据（跨命名体系，不作合成）**：
-- **英文主切片** 前三：Gemini 4 Carbon (High)（1531.5920982020752）；Gemini 4 Argon (High)（1529.3808860555475）；Claude Opus 5.5 (High)（1521.323888791146）
+- **英文主切片** 前三：Gemini 4 Carbon (High)（1530.831704478223）；Gemini 4 Argon (High)（1529.0920709801771）；Claude Opus 5.5 (High)（1520.6949926429081）
 
 ---
 
 ## 2）写中文报告（中文长文写作 + 事实性）
 
-**口径**：偏好口径（LMArena 中文切片 + 长查询；无中文写作客观榜）　|　**合成榜**：4 张 （全部 Top10 切片）
+**口径**：偏好口径（LMArena 中文切片 + 长查询；无中文写作客观榜）　|　**窗口内合成榜**：4/4 张（全部 Top10 切片）
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
 | 1 | Gemini 4 Carbon (High) | 1.0 | 3 | text_chinese#1 · text_style_control_chinese#1 · text_longer_query#1 |
 | 2 | Gemini 4 Argon (High) | 1.8 | 4 | text_chinese#2 · text_style_control_chinese#2 · text_factuality_chinese#1 · text_longer_query#2 |
-| 3 | Claude Opus 5.5 (High) | 3.0 | 4 | text_chinese#4 · text_style_control_chinese#3 · text_factuality_chinese#2 · text_longer_query#3 |
+| 3 | Claude Opus 5.5 (High) | 3.2 | 4 | text_chinese#4 · text_style_control_chinese#3 · text_factuality_chinese#3 · text_longer_query#3 |
 | 4 | Claude Fable 5.1 (Max) | 3.8 | 4 | text_chinese#3 · text_style_control_chinese#4 · text_factuality_chinese#4 · text_longer_query#4 |
-| 5 | Claude Opus 5 (Max) | 5.5 | 4 | text_chinese#5 · text_style_control_chinese#8 · text_factuality_chinese#3 · text_longer_query#6 |
-| 6 | Claude Opus 4.6 (High) | 6.0 | 4 | text_chinese#8 · text_style_control_chinese#6 · text_factuality_chinese#5 · text_longer_query#5 |
-| 7 | Claude Opus 5 (High) | 6.8 | 4 | text_chinese#6 · text_style_control_chinese#7 · text_factuality_chinese#6 · text_longer_query#8 |
-| 8 | Claude Fable 5 (High) | 7.0 | 3 | text_style_control_chinese#5 · text_factuality_chinese#7 · text_longer_query#9 |
-| 9 | Claude Opus 4.6 | 8.3 | 3 | text_chinese#10 · text_factuality_chinese#8 · text_longer_query#7 |
+| 5 | Claude Opus 5 (Max) | 5.2 | 4 | text_chinese#5 · text_style_control_chinese#8 · text_factuality_chinese#2 · text_longer_query#6 |
+| 6 | Claude Opus 5 (High) | 6.5 | 4 | text_chinese#6 · text_style_control_chinese#6 · text_factuality_chinese#6 · text_longer_query#8 |
+| 7 | Claude Opus 4.6 (High) | 6.5 | 4 | text_chinese#9 · text_style_control_chinese#7 · text_factuality_chinese#5 · text_longer_query#5 |
+| 8 | Claude Fable 5 (High) | 7.3 | 3 | text_style_control_chinese#5 · text_factuality_chinese#8 · text_longer_query#9 |
+| 9 | Claude Opus 4.6 | 8.5 | 4 | text_chinese#10 · text_style_control_chinese#10 · text_factuality_chinese#7 · text_longer_query#7 |
 | 10 | Gemini 3.8 Flash (High) | 8.5 | 2 | text_chinese#7 · text_longer_query#10 |
 
 **补充证据（跨命名体系，不作合成）**：
-- **中文主切片** 前三：Gemini 4 Carbon (High)（1618.8486861721397）；Gemini 4 Argon (High)（1602.5182601266515）；Claude Fable 5.1 (Max)（1582.689055481293）
+- **中文主切片** 前三：Gemini 4 Carbon (High)（1614.0814790836253）；Gemini 4 Argon (High)（1606.0243012583273）；Claude Fable 5.1 (Max)（1580.4362581439757）
 
 ---
 
 ## 3）全网搜集资料并整理为结构化数据
 
-**口径**：客观为主（抽取/工具编排官方榜）+ 搜索偏好补充　|　**合成榜**：3 张 （全部 Top10 切片）
+**口径**：客观为主（抽取/工具编排官方榜）+ 搜索偏好补充　|　**窗口内合成榜**：3/3 张（全部 Top10 切片）
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -65,15 +67,15 @@
 - mindlab-research/Macaron-V1.1（hkust-nlp-toolathlon#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **Search Arena 偏好** 前三：Qwen3.8-Max（1259.7195724552687）；GPT-5.6 Sol (xHigh)（1258.5049354119033）；Claude Opus 4.6 (Search)（1251.8326586917497）
-- **Search 事实性偏好** 前三：GPT-5.6 Sol (xHigh)（1249.4328202092577）；GPT-5.5 (Search)（1247.4212203340683）；Qwen3.8-Max（1240.529731782623）
-- **Agent 真实会话 IPS** 前三：Claude Opus 5.5 (Max)（0.20144840119751856）；Gemini 4 Carbon (High)（0.16716595213257168）；Claude Sonnet 5.5 (Max)（0.15423674759515776）
+- **Search Arena 偏好** 前三：Qwen3.8-Max（1259.7846063797126）；GPT-5.6 Sol (xHigh)（1257.8409818653483）；Claude Opus 4.6 (Search)（1251.67354288363）
+- **Search 事实性偏好** 前三：GPT-5.6 Sol (xHigh)（1249.491486193739）；GPT-5.5 (Search)（1246.2946904524906）；Qwen3.8-Max（1242.921628040891）
+- **Agent 真实会话 IPS** 前三：Claude Opus 5.5 (Max)（0.1995562589597002）；Gemini 4 Carbon (High)（0.1663061302907077）；Claude Sonnet 5.5 (Max)（0.15994371740491212）
 
 ---
 
 ## 4）金融数据建模与量化分析
 
-**口径**：客观为主（数学竞赛 + 决策校准 + 代码）+ 金融行业偏好切片补充　|　**合成榜**：4 张 （全部 Top10 切片）
+**口径**：客观为主（数学竞赛 + 决策校准 + 代码）+ 金融行业偏好切片补充　|　**窗口内合成榜**：4/4 张（全部 Top10 切片）
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -94,14 +96,14 @@
 - FINAL-Bench/Darwin-27B-ZTC（localllama-typed-decisions#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **行业·商业/金融偏好切片** 前三：Gemini 4 Carbon (High)（1521.6540607306245）；Gemini 4 Argon (High)（1521.013698327323）；Claude Opus 5 (Max)（1498.3849092271878）
+- **行业·商业/金融偏好切片** 前三：Gemini 4 Argon (High)（1520.26516889654）；Gemini 4 Carbon (High)（1519.4439476584816）；Claude Opus 5 (Max)（1498.8545507926867）
 - **综合知识 MMLU-Pro** 前三：internlm/Intern-S2-Preview-397B（89.75）；FINAL-Bench/Darwin-180B-RSI（88.12）；MiniMaxAI/MiniMax-M2.1（88）
 
 ---
 
 ## 5）长程任务的协调编排
 
-**口径**：客观为主（长程/终端/Agent 官方榜族）+ 真实会话 IPS 补充　|　**合成榜**：6 张 （全部 Top10 切片）
+**口径**：客观为主（长程/终端/Agent 官方榜族）+ 真实会话 IPS 补充　|　**窗口内合成榜**：6/6 张（全部 Top10 切片）
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -122,7 +124,7 @@
 - mindlab-research/Macaron-V1.1（hkust-nlp-toolathlon#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **Agent 真实会话 IPS** 前三：Claude Opus 5.5 (Max)（0.20144840119751856）；Gemini 4 Carbon (High)（0.16716595213257168）；Claude Sonnet 5.5 (Max)（0.15423674759515776）
+- **Agent 真实会话 IPS** 前三：Claude Opus 5.5 (Max)（0.1995562589597002）；Gemini 4 Carbon (High)（0.1663061302907077）；Claude Sonnet 5.5 (Max)（0.15994371740491212）
 - **TB 2.0（上一代）** 前三：mindlab-research/Macaron-V1-Venti（87.6）；zai-org/GLM-5.1（69）；INCModel3/GLM-5.1-MXFP4-Mixed-CT-AutoRound（69）
 
 ---

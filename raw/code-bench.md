@@ -1,6 +1,6 @@
 # 代码 / 软件工程 / 终端 Agent 能力榜单 Top 30
 
-- 生成时间：2026-11-08T18:28:57+08:00
+- 生成时间：2026-11-11T20:31:29+08:00
 - 数据组：`code-bench`
 - 表格数：10；取数失败来源数：2
 
@@ -327,23 +327,24 @@
 
 - 来源：[CWE-bench Leaderboard](https://huggingface.co/spaces/collinear-ai/cwe-bench-leaderboard)
 - 指标：pass@1 (%) — 单次尝试修复率（pass@4 见 extra）
-- 数据日期（as_of）：2026-11-03
-- 行数：11
-- 说明：来源为静态 Space 仓库内 results.json（benchmark=CWE-bench v2 (public 100)，tasks=100，rollouts_per_task=4，updated=2026-11-03）。**该榜上就只有 11 个模型**（results.json 的 models 数组共 11 项，已逐条核对，非分页遗漏），不足 30 个，故为全量收录；rank 由本脚本按 pass1 降序编号（源数据未给 rank 字段）。**命名提示**：这是『用大模型修复 CWE 安全漏洞』的评测，属于 AI 安全/代码安全能力，不是通用代码生成能力，引用时请勿与 SWE-bench/代码生成榜混为一谈。organization 源数据未提供，记为 null。
+- 数据日期（as_of）：2026-11-11
+- 行数：12
+- 说明：来源为静态 Space 仓库内 results.json（benchmark=CWE-bench v2 (public 100)，tasks=100，rollouts_per_task=4，updated=2026-11-11）。**该榜上就只有 12 个模型**（results.json 的 models 数组共 12 项，已逐条核对，非分页遗漏），不足 30 个，故为全量收录；rank 由本脚本按 pass1 降序编号（源数据未给 rank 字段）。**命名提示**：这是『用大模型修复 CWE 安全漏洞』的评测，属于 AI 安全/代码安全能力，不是通用代码生成能力，引用时请勿与 SWE-bench/代码生成榜混为一谈。organization 源数据未提供，记为 null。
 
 | # | 模型 / Agent | 机构 | 分数 | 备注 |
 |---|---|---|---|---|
-| 1 | Gemini 4 Argon |  | 67.75 | pass4=81.0；cost_usd=3.92；rollouts=400 |
-| 2 | Claude Opus 5.5 |  | 67.25 | pass4=78.0；cost_usd=1.83；rollouts=400 |
-| 3 | Muse Wonder |  | 64.75 | pass4=79.0；cost_usd=2.54；rollouts=400 |
-| 4 | GPT-6 Astra |  | 63.75 | pass4=70.0；cost_usd=3.86；rollouts=400 |
-| 5 | DeepSeek V4.1 Flash (1017) |  | 57.0 | pass4=72.0；cost_usd=0.04；rollouts=400 |
-| 6 | Grok 4.7 |  | 55.5 | pass4=74.0；cost_usd=2.86；rollouts=400 |
-| 7 | Hy4 Preview |  | 52.0 | pass4=68.0；cost_usd=0.42；rollouts=400 |
-| 8 | Mistral Large 4 |  | 46.25 | pass4=59.0；cost_usd=0.36；rollouts=400 |
-| 9 | Qwen 3.8 Max (0902) |  | 45.0 | pass4=62.0；cost_usd=2.05；rollouts=400 |
-| 10 | GLM 5.3 |  | 44.0 | pass4=65.0；cost_usd=0.6；rollouts=400 |
-| 11 | Kimi K3.1 Pro |  | 41.5 | pass4=63.0；cost_usd=0.92；rollouts=400 |
+| 1 | Claude Fable 5.2 |  | 78.5 | pass4=87.0；cost_usd=7.73；rollouts=400 |
+| 2 | Gemini 4 Argon |  | 67.75 | pass4=81.0；cost_usd=3.92；rollouts=400 |
+| 3 | Claude Opus 5.5 |  | 67.25 | pass4=78.0；cost_usd=1.83；rollouts=400 |
+| 4 | Muse Wonder |  | 64.75 | pass4=79.0；cost_usd=2.54；rollouts=400 |
+| 5 | GPT-6 Astra |  | 63.75 | pass4=70.0；cost_usd=3.86；rollouts=400 |
+| 6 | DeepSeek V4.1 Flash (1017) |  | 57.0 | pass4=72.0；cost_usd=0.04；rollouts=400 |
+| 7 | Grok 4.7 |  | 55.5 | pass4=74.0；cost_usd=2.86；rollouts=400 |
+| 8 | Hy4 Preview |  | 52.0 | pass4=68.0；cost_usd=0.42；rollouts=400 |
+| 9 | Mistral Large 4 |  | 46.25 | pass4=59.0；cost_usd=0.36；rollouts=400 |
+| 10 | Qwen 3.8 Max (0902) |  | 45.0 | pass4=62.0；cost_usd=2.05；rollouts=400 |
+| 11 | GLM 5.3 |  | 44.0 | pass4=65.0；cost_usd=0.6；rollouts=400 |
+| 12 | Kimi K3.1 Pro |  | 41.5 | pass4=63.0；cost_usd=0.92；rollouts=400 |
 
 ## 候选来源核实结果
 
