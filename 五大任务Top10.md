@@ -1,6 +1,6 @@
 # 五大实际任务 · Top10 模型
 
-> **有效数据基础：最近 3 个月（截止 2026-08-11）**。合成方法：每榜取 Top10 切片，模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选。窗口外的榜不参与合成，任务因此少榜时显式提示（不静默降级）。
+> **有效数据基础：最近 3 个月（截止 2026-08-11）**。合成方法：每榜取 Top10 切片，模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选；并列时依次按「入选榜数↓、模型名字典序」决胜。窗口外的榜不参与合成，任务因此少榜时显式提示（不静默降级）。
 > 引用的榜数据日期范围：2026-11-09 ~ 2026-11-11。
 
 
@@ -19,10 +19,10 @@
 | 7 | Claude Opus 5 (Max) | 7.7 | 3 | text_english#7 · text_factuality_english#10 · text_instruction_following#6 |
 | 8 | Claude Opus 4.6 | 7.8 | 4 | text_english#8 · text_style_control_english#8 · text_factuality_english#7 · text_instruction_following#8 |
 | 9 | Claude Fable 5 (High) | 8.0 | 3 | text_style_control_english#6 · text_factuality_english#9 · text_instruction_following#9 |
-| 10 | MiMo-V2.6-Pro | 8.5 | 2 | text_english#9 · text_factuality_english#8 |
+| 10 | Claude Opus 4.7 (High) | 8.5 | 2 | text_style_control_english#7 · text_instruction_following#10 |
 
 **补充证据（跨命名体系，不作合成）**：
-- **英文主切片** 前三：Gemini 4 Carbon (High)（1530.831704478223）；Gemini 4 Argon (High)（1529.0920709801771）；Claude Opus 5.5 (High)（1520.6949926429081）
+- **英文主切片 前三**：Gemini 4 Carbon (High)（1530.831704478223）；Gemini 4 Argon (High)（1529.0920709801771）；Claude Opus 5.5 (High)（1520.6949926429081）
 
 ---
 
@@ -37,14 +37,14 @@
 | 3 | Claude Opus 5.5 (High) | 3.2 | 4 | text_chinese#4 · text_style_control_chinese#3 · text_factuality_chinese#3 · text_longer_query#3 |
 | 4 | Claude Fable 5.1 (Max) | 3.8 | 4 | text_chinese#3 · text_style_control_chinese#4 · text_factuality_chinese#4 · text_longer_query#4 |
 | 5 | Claude Opus 5 (Max) | 5.2 | 4 | text_chinese#5 · text_style_control_chinese#8 · text_factuality_chinese#2 · text_longer_query#6 |
-| 6 | Claude Opus 5 (High) | 6.5 | 4 | text_chinese#6 · text_style_control_chinese#6 · text_factuality_chinese#6 · text_longer_query#8 |
-| 7 | Claude Opus 4.6 (High) | 6.5 | 4 | text_chinese#9 · text_style_control_chinese#7 · text_factuality_chinese#5 · text_longer_query#5 |
+| 6 | Claude Opus 4.6 (High) | 6.5 | 4 | text_chinese#9 · text_style_control_chinese#7 · text_factuality_chinese#5 · text_longer_query#5 |
+| 7 | Claude Opus 5 (High) | 6.5 | 4 | text_chinese#6 · text_style_control_chinese#6 · text_factuality_chinese#6 · text_longer_query#8 |
 | 8 | Claude Fable 5 (High) | 7.3 | 3 | text_style_control_chinese#5 · text_factuality_chinese#8 · text_longer_query#9 |
 | 9 | Claude Opus 4.6 | 8.5 | 4 | text_chinese#10 · text_style_control_chinese#10 · text_factuality_chinese#7 · text_longer_query#7 |
-| 10 | Gemini 3.8 Flash (High) | 8.5 | 2 | text_chinese#7 · text_longer_query#10 |
+| 10 | Gemini 3.7 Flash (High) | 8.5 | 2 | text_chinese#8 · text_style_control_chinese#9 |
 
 **补充证据（跨命名体系，不作合成）**：
-- **中文主切片** 前三：Gemini 4 Carbon (High)（1614.0814790836253）；Gemini 4 Argon (High)（1606.0243012583273）；Claude Fable 5.1 (Max)（1580.4362581439757）
+- **中文主切片 前三**：Gemini 4 Carbon (High)（1614.0814790836253）；Gemini 4 Argon (High)（1606.0243012583273）；Claude Fable 5.1 (Max)（1580.4362581439757）
 
 ---
 
@@ -60,16 +60,16 @@
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - FINAL-Bench/Darwin-180B-RSI-R3（llamaindex-extractbench#1）
-- XiaomiMiMo/MiMo-V2.6-Pro-RL（hkust-nlp-toolathlon#1）
 - PaddlePaddle/PaddleOCR-VL-1.6（paddlepaddle-real5-omnidocbench#1）
+- XiaomiMiMo/MiMo-V2.6-Pro-RL（hkust-nlp-toolathlon#1）
 - PaddlePaddle/PaddleOCR-VL-1.5（paddlepaddle-real5-omnidocbench#2）
 - Qwen/Qwen3.8-27B（llamaindex-extractbench#3）
 - mindlab-research/Macaron-V1.1（hkust-nlp-toolathlon#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **Search Arena 偏好** 前三：Qwen3.8-Max（1259.7846063797126）；GPT-5.6 Sol (xHigh)（1257.8409818653483）；Claude Opus 4.6 (Search)（1251.67354288363）
-- **Search 事实性偏好** 前三：GPT-5.6 Sol (xHigh)（1249.491486193739）；GPT-5.5 (Search)（1246.2946904524906）；Qwen3.8-Max（1242.921628040891）
-- **Agent 真实会话 IPS** 前三：Claude Opus 5.5 (Max)（0.1995562589597002）；Gemini 4 Carbon (High)（0.1663061302907077）；Claude Sonnet 5.5 (Max)（0.15994371740491212）
+- **Search Arena 偏好 前三**：Qwen3.8-Max（1259.7846063797126）；GPT-5.6 Sol (xHigh)（1257.8409818653483）；Claude Opus 4.6 (Search)（1251.67354288363）
+- **Search 事实性偏好 前三**：GPT-5.6 Sol (xHigh)（1249.491486193739）；GPT-5.5 (Search)（1246.2946904524906）；Qwen3.8-Max（1242.921628040891）
+- **Agent 真实会话 IPS 前三**：Claude Opus 5.5 (Max)（0.1995562589597002）；Gemini 4 Carbon (High)（0.1663061302907077）；Claude Sonnet 5.5 (Max)（0.15994371740491212）
 
 ---
 
@@ -88,16 +88,17 @@
 | 7 | moonshotai/Kimi-K2.5 | 9.0 | 2 | matharena-aime-2026#9 · matharena-hmmt-feb-2026#9 |
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- deepseek-ai/DeepSeek-V4.1-Flash（matharena-aime-2026#1）
 - FINAL-Bench/Darwin-27B-ZTC-v5（localllama-typed-decisions#1）
+- deepseek-ai/DeepSeek-V4.1-Flash（matharena-aime-2026#1）
 - ornith-ai/Ornith-1.5-397B（swe-bench-swe-bench-verified#1）
 - FINAL-Bench/Darwin-27B-RSI-Decision（localllama-typed-decisions#2）
 - mindlab-research/Macaron-V1-Venti（swe-bench-swe-bench-verified#2）
 - FINAL-Bench/Darwin-27B-ZTC（localllama-typed-decisions#3）
+- mindlab-research/Macaron-V1-Coding-Venti（swe-bench-swe-bench-verified#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **行业·商业/金融偏好切片** 前三：Gemini 4 Argon (High)（1520.26516889654）；Gemini 4 Carbon (High)（1519.4439476584816）；Claude Opus 5 (Max)（1498.8545507926867）
-- **综合知识 MMLU-Pro** 前三：internlm/Intern-S2-Preview-397B（89.75）；FINAL-Bench/Darwin-180B-RSI（88.12）；MiniMaxAI/MiniMax-M2.1（88）
+- **行业·商业/金融偏好切片 前三**：Gemini 4 Argon (High)（1520.26516889654）；Gemini 4 Carbon (High)（1519.4439476584816）；Claude Opus 5 (Max)（1498.8545507926867）
+- **综合知识 MMLU-Pro 前三**：internlm/Intern-S2-Preview-397B（89.75）；FINAL-Bench/Darwin-180B-RSI（88.12）；MiniMaxAI/MiniMax-M2.1（88）
 
 ---
 
@@ -124,7 +125,7 @@
 - mindlab-research/Macaron-V1.1（hkust-nlp-toolathlon#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **Agent 真实会话 IPS** 前三：Claude Opus 5.5 (Max)（0.1995562589597002）；Gemini 4 Carbon (High)（0.1663061302907077）；Claude Sonnet 5.5 (Max)（0.15994371740491212）
-- **TB 2.0（上一代）** 前三：mindlab-research/Macaron-V1-Venti（87.6）；zai-org/GLM-5.1（69）；INCModel3/GLM-5.1-MXFP4-Mixed-CT-AutoRound（69）
+- **Agent 真实会话 IPS 前三**：Claude Opus 5.5 (Max)（0.1995562589597002）；Gemini 4 Carbon (High)（0.1663061302907077）；Claude Sonnet 5.5 (Max)（0.15994371740491212）
+- **TB 2.0（上一代）前三**：mindlab-research/Macaron-V1-Venti（87.6）；zai-org/GLM-5.1（69）；INCModel3/GLM-5.1-MXFP4-Mixed-CT-AutoRound（69）
 
 ---

@@ -48,6 +48,7 @@ from source_registry import (  # noqa: E402
     months_ago, normalize_as_of, parse_stamp, ui_group_order, window_meta,
 )
 from task_routes import ROUTES as ROUTES_SINGLE_SOURCE  # noqa: E402  （派工场景唯一真源）
+from task_defs import TASKS as TASK_DEFS, compute_task, assert_ui_tasks_consistent  # noqa: E402  （任务定义唯一真源）
 
 TZ = timezone(timedelta(hours=8))
 
@@ -198,85 +199,7 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
     }
 
 # 五大任务定义（板块 category_id 与原始《五大任务Top10.md》完全一致）
-TASK_DEFS = [
-    {
-        "id": "resume-en",
-        "title": "写英文简历（正式英文写作 + 严格遵循格式要求）",
-        "caliber": "偏好口径（LMArena 英文切片；无简历类客观榜）",
-        "boards": [
-            ("arena_text_english", "text_english"),
-            ("arena_text_style_control_english", "text_style_control_english"),
-            ("arena_text_factuality_english", "text_factuality_english"),
-            ("arena_text_instruction_following", "text_instruction_following"),
-        ],
-        "extras": [
-            ("英文主切片 前三", "arena_text_english"),
-        ],
-    },
-    {
-        "id": "report-zh",
-        "title": "写中文报告（中文长文写作 + 事实性）",
-        "caliber": "偏好口径（LMArena 中文切片 + 长查询；无中文写作客观榜）",
-        "boards": [
-            ("arena_text_chinese", "text_chinese"),
-            ("arena_text_style_control_chinese", "text_style_control_chinese"),
-            ("arena_text_factuality_chinese", "text_factuality_chinese"),
-            ("arena_text_longer_query", "text_longer_query"),
-        ],
-        "extras": [
-            ("中文主切片 前三", "arena_text_chinese"),
-        ],
-    },
-    {
-        "id": "research-collect",
-        "title": "全网搜集资料并整理为结构化数据",
-        "caliber": "客观为主（抽取/工具编排官方榜）+ 搜索偏好补充",
-        "boards": [
-            ("official_llamaindex-extractbench", "llamaindex-extractbench"),
-            ("official_hkust-nlp-toolathlon", "hkust-nlp-toolathlon"),
-            ("official_paddlepaddle-real5-omnidocbench", "paddlepaddle-real5-omnidocbench"),
-        ],
-        "extras": [
-            ("Search Arena 偏好 前三", "arena_search_overall"),
-            ("Search 事实性偏好 前三", "arena_search_factuality_overall"),
-            ("Agent 真实会话 IPS 前三", "arena_agent"),
-        ],
-    },
-    {
-        "id": "quant-finance",
-        "title": "金融数据建模与量化分析",
-        "caliber": "客观为主（数学竞赛 + 决策校准 + 代码）+ 金融行业偏好切片补充",
-        "boards": [
-            ("official_matharena-aime-2026", "matharena-aime-2026"),
-            ("official_matharena-hmmt-feb-2026", "matharena-hmmt-feb-2026"),
-            ("official_localllama-typed-decisions", "localllama-typed-decisions"),
-            ("official_swe-bench-swe-bench-verified", "swe-bench-swe-bench-verified"),
-        ],
-        "extras": [
-            ("行业·商业/金融偏好切片 前三",
-             "arena_text_industry_business_and_management_and_financial_operations"),
-            ("综合知识 MMLU-Pro 前三", "official_tiger-lab-mmlu-pro"),
-        ],
-    },
-    {
-        "id": "long-horizon",
-        "title": "长程任务的协调编排",
-        "caliber": "客观为主（长程/终端/Agent 官方榜族）+ 真实会话 IPS 补充",
-        "boards": [
-            ("official_intelligencelab-long-horizon-terminal-bench",
-             "intelligencelab-long-horizon-terminal-bench"),
-            ("official_mercor-apex-agents", "mercor-apex-agents"),
-            ("official_agents-last-exam-agents-last-exam", "agents-last-exam-agents-last-exam"),
-            ("official_harborframework-terminal-bench-2-1", "harborframework-terminal-bench-2-1"),
-            ("official_internlm-wildclawbench", "internlm-wildclawbench"),
-            ("official_hkust-nlp-toolathlon", "hkust-nlp-toolathlon"),
-        ],
-        "extras": [
-            ("Agent 真实会话 IPS 前三", "arena_agent"),
-            ("TB 2.0（上一代）前三", "official_harborframework-terminal-bench-2-0"),
-        ],
-    },
-]
+# 五大任务定义 —— **单一真源在 `task_defs.py`**（QA Minor①：此处曾手抄一份、并列决胜与 md 不一致）
 
 # 40 场景派工 —— **单一真源在 `task_routes.py`**（审计 b1：此处曾手抄 37 条、漏 3 条 LLM Stats 行）
 ROUTES = ROUTES_SINGLE_SOURCE
@@ -472,41 +395,22 @@ def ci_state(rows: list[dict]) -> str:
 
 
 def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
+    """五大任务 Top10 —— 算法与《五大任务Top10.md》共用 `task_defs.compute_task`。
+
+    data.js 里存的是**全量口径**（不按窗口裁），窗口过滤由前端在视图期重算；
+    两边用同一排序键（avg↑, n↓, 模型名字典序），因此窗口相同时结果逐项一致。
+    """
     out = []
-    for d in TASK_DEFS:
+    for task in TASK_DEFS:
+        res = compute_task(tables_by_id, task)
         boards = []
-        for cid, label in d["boards"]:
+        for cid, label in task["boards"]:
             t = tables_by_id.get(cid)
             boards.append({"id": cid, "label": label, "ok": bool(t),
                            "name": t["name"] if t else cid,
                            "as_of": t["as_of"] if t else None})
-        # 每榜取 Top10 切片
-        agg: dict[str, dict] = {}
-        for cid, label in d["boards"]:
-            t = tables_by_id.get(cid)
-            if not t:
-                continue
-            for row in [r for r in t["rows"] if r.get("s") is not None][:10]:
-                key = row["m"]
-                item = agg.setdefault(key, {"model": key, "org": row.get("o"),
-                                            "ranks": [], "ev": []})
-                item["ranks"].append(row["r"])
-                item["ev"].append({"b": cid, "label": label, "rank": row["r"]})
-        multi = [v for v in agg.values() if len(v["ev"]) >= 2]
-        for v in multi:
-            v["avg"] = round(sum(v["ranks"]) / len(v["ranks"]), 2)
-            v["n"] = len(v["ev"])
-        multi.sort(key=lambda v: (v["avg"], -v["n"], str(v["model"])))
-        # 「单榜突出」：只在 1 张榜出现、且该榜名次 <= 3（与 build_task_matrix.py 口径一致）
-        single = [v for v in agg.values() if len(v["ev"]) == 1 and (v["ev"][0]["rank"] or 99) <= 3]
-        single.sort(key=lambda v: (v["ev"][0]["rank"], str(v["model"])))
-        for i, v in enumerate(multi[:10], 1):
-            v["rank"] = i
-        for v in single:
-            v["avg"] = None
-            v["n"] = 1
         extras = []
-        for label, cid in d["extras"]:
+        for label, cid in task["extras"]:
             t = tables_by_id.get(cid)
             if not t:
                 continue
@@ -519,12 +423,12 @@ def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
                         for r in [x for x in t["rows"] if x.get("s") is not None][:3]],
             })
         out.append({
-            "id": d["id"],
-            "title": d["title"],
-            "caliber": d["caliber"],
+            "id": res["id"],
+            "title": res["title"],
+            "caliber": res["caliber"],
             "boards": boards,
-            "top": multi[:10],
-            "single": single[:8],
+            "top": res["top"],
+            "single": res["single"],
             "extras": extras,
             "n_boards": len([b for b in boards if b["ok"]]),
         })
@@ -648,6 +552,9 @@ def main(argv: list[str] | None = None) -> int:
         "headlines": build_headlines(by_id),
         "crosssource": build_crosssource(by_id),
     }
+    # 构建期断言：data.js 的 tasks 必须与「同一真源重算」逐项一致（QA Minor①）
+    assert_ui_tasks_consistent(data["tasks"], by_id)
+
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     OUT_JS.write_text(
         "/* 自动生成：uv run build_ui_data.py —— 请勿手工编辑 */\n"

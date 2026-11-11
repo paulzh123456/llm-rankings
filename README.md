@@ -133,6 +133,7 @@ llm-rankings/
 ├── verify_sample.py           # 独立抽样校验（区分转录错误 vs 上游漂移）
 ├── source_registry.py         # ★数据源单一注册表（分组清单唯一真源，ADR-001；含窗口日期工具 ADR-002）
 ├── task_routes.py             # ★派工 ROUTES 单一真源（40 场景，build_routing / build_ui_data 共用）
+├── task_defs.py               # ★五大任务定义 + Top10 合成单一真源（md 与 UI 共用，含一致性断言）
 ├── inventory.py / family_analysis.py / find_deepseek.py
 ├── raw/                       # 溯源层：8 组原始提取数据（14 个文件，勿手改）
 ├── csv/                       # 318 个 CSV（主报告的机器可读版）
@@ -171,6 +172,7 @@ uv run build_report.py --window-months 3    # 有效数据基础=最近 3 个月
 uv run build_report.py --window-months 0    # 全量口径（不过滤，318 表）
 uv run build_routing.py --window-months 3    # 派工表按引用榜 as_of 过滤，窗口外行进附录
 uv run build_task_matrix.py --window-months 3  # 五大任务 Top10 只在窗口内榜合成
+uv run task_defs.py --verify               # 校验《五大任务Top10.md》↔ data.json ↔ 重算 Top10 逐项一致
 uv run fetch_official_bench.py             # 重新拉取 HF 官方基准榜（写入 raw/official-bench.json）
 uv run fetchers/fetch_lmarena.py           # 重新拉取 LMArena 22 个 config（arena-text/media）
 uv run fetchers/collect_code_bench.py      # 重新拉取代码榜
