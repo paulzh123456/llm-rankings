@@ -261,6 +261,7 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
     `key_slot_used`、`fallback{triggered,from,to,reason}`、`requests_by_slot`、`key_error` —— 均**不含 key 本体**，
     QA/运维可据此证明回退是否真的发生。
   - `uv run fetchers/fetch_llmstats.py --probe-keys`：只读探测两个槽位状态（HTTP/错误码），不写任何文件。
+  - **取证口径**：上述 `transport` 取证字段仅在**成功产出新快照**时落盘；若取数整体失败（如备用槽位 403），raw 保留旧快照不改写，此时以 `--probe-keys` 输出与运行日志为准（`refresh_data` 只回显子进程末 12 行，完整日志请直接跑 fetcher）。
 
 - **OpenRouter**（第七组）：
   - 官网 / 目录 API：https://openrouter.ai/api/v1/models （公开，免 key）
