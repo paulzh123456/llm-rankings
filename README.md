@@ -3,6 +3,9 @@
 本目录是「从 Hugging Face、LLM Stats 与 OpenRouter 获取大模型各能力分类排名（每类 Top 30）」任务的完整交付物，
 并提供**可视化界面**（下拉筛选 + 多源对照 + 一键更新）。
 
+> **取数口径**：`raw/` 与 `csv/` 保存源方**全量**榜单（抓取器默认不限行数），**不是** Top30 切片；
+> 报告与界面默认每榜展示 **Top30**，界面另有「Top10 / Top30 / 全部」选择器可看全量。窗口过滤按表级 `as_of`。
+
 > **2026-11-11 起为三数据源**：原有 6 组数据全部来自 Hugging Face；第 7 组来自 **LLM Stats**
 > （经 MCP / Stats API 获取）；第 8 组来自 **OpenRouter**（模型目录 + 其聚合的 Artificial Analysis / Design Arena 第三方评测）。
 > HF 与 LLM Stats 在界面与报告中提供**同基准交叉验证**（多源对照 B 区）；OpenRouter 在**多源对照 C 区并列展示**（价格 / AA 三指数 / 上下文 / 各源榜数），因量纲不同**不与 HF / LLM Stats 计算 Spearman ρ**。
