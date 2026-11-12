@@ -99,6 +99,7 @@ input,select{font:inherit;color:inherit}
 
 /* ---------- 多模型对比（转置表：行=指标、列=模型） ---------- */
 .cmp-t th.rh{text-align:left;font-weight:600;color:#475569;white-space:nowrap;background:#fbfcff;position:sticky;left:0;z-index:1}
+.cmp-t thead th.rh{text-align:center}
 .cmp-t th.mh{text-align:center;font-size:12px;line-height:1.4;vertical-align:bottom;min-width:104px}
 .cmp-t tr.grp td{background:#f3f5fb;color:#4f46e5;font-weight:700;font-size:11.5px;letter-spacing:.3px;padding:5px 10px;text-align:left}
 .cmp-t td.num{font-variant-numeric:tabular-nums}
@@ -3249,6 +3250,13 @@ function normModel(name) {
   s = stripDateSuffix(s);
   return s.replace(/[^a-z0-9]+/g, "");
 }
+/* 展示用模型名：去掉厂商前缀 `MiniMaxAI/`，模型名本体（含 `(Max)` / `(High)` 与
+   `o1 (OpenAI)` 这类括号后缀）原样保留；只影响显示，不影响归一化 key 与匹配。 */
+function displayModelName(name) {
+  var s = String(name || "").trim();
+  var i = s.indexOf("/");
+  return i >= 0 ? s.slice(i + 1) : s;
+}
 /* ---------- 模型查询 / N 模型对比 ----------
    数据全部来自构建层的 D.meta.model_stats（口径已统一：上榜=不同榜、价格目录不计入能力统计、
    厂商按跨源 org 多数票），前端不再自行扫表统计，避免与 Python 归一化再次漂移。 */
@@ -3364,7 +3372,7 @@ function renderModelChips(models) {
     '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
     models.map(function (m, i) {
       return '<span class="chip ev" data-rm="' + esc(m.k) + '" title="' + T("model.chipRemove") + '">' +
-        (i + 1) + ". " + esc(m.n) + " ×</span>";
+        (i + 1) + ". " + esc(displayModelName(m.n)) + " ×</span>";
     }).join("") + "</div></div>";
   Array.prototype.forEach.call(box.querySelectorAll("[data-rm]"), function (el) {
     el.addEventListener("click", function () {
@@ -3425,14 +3433,30 @@ function renderModelView() {
   function grpRow(key) {
     return "<tr class='grp'><td colspan='" + (st.length + 1) + "'>" + T(key) + "</td></tr>";
   }
-  function priceAt(p, i) {
-    if (!Array.isArray(p) || p[i] == null) return { t: "—", muted: true };
-    if (p[i] === 0) return { t: T("model.free") };
-    return { t: fmtPrice(p[i]) };
-  }
   function aaAt(m, i) {
     var v = (m && Array.isArray(m.aa)) ? m.aa[i] : null;
     return v == null ? { t: "—", muted: true } : { t: fmtScore(v) };
+  }
+  /* 价格行：同一行内统一小数位（取该行非零值需要的最大位数，封顶 8 位），
+     避免同一行出现「5 / 0.047 / 2.28」这种位数不齐的观感；0 显示「免费」。 */
+  function priceRowCells(key, idx) {
+    var vals = st.map(function (x) {
+      var p = x.m.p;
+      return (Array.isArray(p) && p[idx] != null) ? p[idx] : null;
+    });
+    var dec = 0;
+    vals.forEach(function (v) {
+      if (v == null || v === 0) return;
+      var s = fmtPrice(v);
+      var d = s.indexOf(".") >= 0 ? s.length - s.indexOf(".") - 1 : 0;
+      if (d > dec) dec = d;
+    });
+    dec = Math.min(dec, 8);
+    return "<tr><th class='rh'>" + T(key) + "</th>" + vals.map(function (v) {
+      if (v == null) return cellOf("—", true);
+      if (v === 0) return cellOf(T("model.free"));
+      return cellOf(v.toFixed(dec));
+    }).join("") + "</tr>";
   }
   function bestOf(s, src) {
     var best = null;
@@ -3452,13 +3476,14 @@ function renderModelView() {
     st.map(function (x) {
       /* 列头不做成 model-link：点它会重置为单模型，容易误触丢失当前对比 */
       return "<th class='mh'><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
-        esc(x.m.n) + "</th>";
+        esc(displayModelName(x.m.n)) + "</th>";
     }).join("") + "</tr></thead>";
 
   var cmpBody = "";
   cmpBody += grpRow("model.gCover");
   cmpBody += rowOf(T("model.colVendor"), function (x) {
-    return "<td><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
+    /* 厂商行同样右对齐（与其它数据行一致），色点保留在文字前 */
+    return "<td class='num'><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
       esc(vendorLabel(x.m.v || "other")) + "</td>";
   });
   cmpBody += rowOf(T("model.rBoardsWin"), function (x) { return cellOf(x.s.n, !x.s.n); });
@@ -3494,14 +3519,8 @@ function renderModelView() {
   });
 
   cmpBody += grpRow("model.gPrice");
-  cmpBody += rowOf(T("model.rPriceIn"), function (x) {
-    var c = priceAt(x.m.p, 0);
-    return cellOf(c.t, c.muted);
-  });
-  cmpBody += rowOf(T("model.rPriceOut"), function (x) {
-    var c = priceAt(x.m.p, 1);
-    return cellOf(c.t, c.muted);
-  });
+  cmpBody += priceRowCells("model.rPriceIn", 0);
+  cmpBody += priceRowCells("model.rPriceOut", 1);
   cmpBody += rowOf(T("model.colCtx"), function (x) {
     return (x.m.c == null) ? cellOf("—", true) : cellOf(fmtCtx(x.m.c));
   });
@@ -3526,7 +3545,7 @@ function renderModelView() {
       html += '<div class="muted">' + T("model.commonNone") + "</div>";
     } else {
       html += '<div class="scroll-x"><table class="data"><thead><tr><th>' + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th>" +
-        st.map(function (x) { return "<th class='num'>" + esc(x.m.n) + "</th>"; }).join("") +
+        st.map(function (x) { return "<th class='num'>" + esc(displayModelName(x.m.n)) + "</th>"; }).join("") +
         "<th class='num'>" + T("model.colSpread") + "</th></tr></thead><tbody>";
       common.forEach(function (id) {
         var t = tableById(id);
