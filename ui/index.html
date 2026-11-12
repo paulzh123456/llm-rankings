@@ -596,6 +596,8 @@ var I18N = {
     "task.winBadge": "窗口 {w}",
     "task.qualified": "达标模型 {n} 个",
     "task.qualifiedFew": "达标模型仅 {n} 个（满额 {max}）",
+    "task.strengthBadge": "{s}",
+    "task.boardsEffective": "实际参与 {n} 张",
     "task.threshold": "门槛：至少 2 张榜的 Top10",
     "task.methodNote": "综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。窗口内榜单为客户端重算（口径同 build_task_matrix）。",
     "task.notEnough": "⚠️ 窗口内证据不足：该任务在窗口（{w}）内只有 <b>{n}</b> 张可用榜（至少需要 2 张）。可切换「全部」查看全量口径。",
@@ -771,7 +773,7 @@ var I18N = {
     "update.gCode": "代码与软件工程榜（{n} 张，较慢）",
     "update.gMisc": "嵌入 / 检索与其他专项（{n} 张，MTEB 全量，较慢）",
     "update.gAudio": "语音榜（暂无自动重拉脚本，保留当前快照）",
-    "update.pipelineNote": "更新期间页面会显示实时进度；完成后自动刷新。数据管线：raw/*.json → 报告 / 派工表 / 五大任务榜 / 界面数据。",
+    "update.pipelineNote": "更新期间页面会显示实时进度；完成后自动刷新。数据管线：raw/*.json → 报告 / 派工表 / 任务场景榜 / 界面数据。",
     "update.staticHint": "静态模式（file:// 或未启动服务）无法直接运行更新脚本。",
     "update.staticBody": "⚠️ 当前是静态打开方式，浏览器无法直接运行数据更新脚本。",
     "update.staticP1": "启动本地更新服务后即可使用「一键更新」（服务只监听 127.0.0.1，仅执行本项目的数据管线）：",
@@ -978,6 +980,8 @@ var I18N = {
     "task.winBadge": "window {w}",
     "task.qualified": "{n} qualifying models",
     "task.qualifiedFew": "only {n} qualifying models (max {max})",
+    "task.strengthBadge": "evidence: {s}",
+    "task.boardsEffective": "{n} boards contribute",
     "task.threshold": "Threshold: Top10 on at least 2 boards",
     "task.methodNote": "Combined score = average rank across the relevant boards (lower is better); sorted by average rank, ties broken by more boards. In-window boards are recomputed client-side (same definition as build_task_matrix).",
     "task.notEnough": "⚠️ Not enough evidence in window: this task has only <b>{n}</b> usable boards in the window ({w}), at least 2 are needed. Switch to “All” for the full basis.",
@@ -1153,7 +1157,7 @@ var I18N = {
     "update.gCode": "Code and software engineering ({n} boards, slower)",
     "update.gMisc": "Embeddings / retrieval and others ({n} boards, full MTEB, slower)",
     "update.gAudio": "Speech boards (no automated refresh script yet; current snapshot kept)",
-    "update.pipelineNote": "Progress is shown live during the update and the page reloads when it finishes. Pipeline: raw/*.json → reports / routing table / task boards / UI data.",
+    "update.pipelineNote": "Progress is shown live during the update and the page reloads when it finishes. Pipeline: raw/*.json → reports / routing table / task leaderboard / UI data.",
     "update.staticHint": "Static mode (file:// or no service) cannot run the update script.",
     "update.staticBody": "⚠️ The page was opened statically, so the browser cannot run the data update script.",
     "update.staticP1": "Start the local update service to use “Refresh data” (it listens on 127.0.0.1 only and runs just this project's pipeline):",
@@ -1626,10 +1630,29 @@ function groupShort(gid) {
   if (LANG === "en" && (!v || v === (g && g.short))) v = (GROUP_EN_FALLBACK[gid] || {}).short || gid;
   return v || gid;
 }
+/* 枚举码类字段（caliber/strength/domain）：zh 是 base_zh，en 是 base_en */
+function biField(o, base) {
+  if (!o) return "";
+  if (LANG === "en") return o[base + "_en"] || o[base + "_zh"] || "";
+  return o[base + "_zh"] || o[base] || "";
+}
 function boardName(t) { return (t ? enField(t, "name") : "") || ""; }
 function boardMetric(t) { return (t ? enField(t, "metric") : "") || ""; }
 function taskTitle(t) { return (t ? enField(t, "title") : "") || ""; }
-function taskCaliber(t) { return (t ? enField(t, "caliber") : "") || ""; }
+function taskCaliber(t) { return biField(t, "caliber"); }
+function taskStrength(t) { return biField(t, "strength"); }
+function taskDomain(t) { return biField(t, "domain"); }
+/* 实际参与榜数：收录了模型（hits>0）的榜才算真参与 */
+function boardHits(t, b) {
+  if (b && typeof b.hits === "number") return b.hits;
+  var id = b && b.id;
+  var ev = {};
+  ((t && t.top) || []).forEach(function (m) { (m.ev || []).forEach(function (e) { if (e.b === id) ev[id] = 1; }); });
+  return ev[id] ? 1 : 0;
+}
+function effectiveBoards(t, list) {
+  return (list || (t && t.boards) || []).filter(function (b) { return b.ok !== false && boardHits(t, b) > 0; }).length;
+}
 function signalLabel(s) {
   if (LANG !== "en" || !s) return s;
   /* signal 形如「客观·官方基准实测」：按 · 分段查映射表 */
@@ -1644,6 +1667,25 @@ function signalLabel(s) {
   }).join(" · ");
 }
 function labelOf(o, base) { return (o ? enField(o, base || "label") : "") || ""; }
+function boardSource(t) { return (t ? (enField(t, "source") || t.source || "") : ""); }
+function routeTask(r) { return LANG === "en" ? (r.task_en || r.task || "") : (r.task || ""); }
+function routeSignal(r) { return LANG === "en" ? (r.signal_en || signalLabel(r.signal)) : r.signal; }
+function headlineLabel(h) {
+  if (LANG !== "en") return h.label || "";
+  if (h.label_en) return h.label_en;
+  var tb = tableById(h.board);
+  return (tb && tb.name_en) || h.board_name || h.label || "";
+}
+function pairLabel(p) {
+  if (LANG !== "en") return p.label || "";
+  return p.label_en || p.hf_name_en || p.label || "";
+}
+function pairSide(p, side) {
+  if (LANG !== "en") return side === "hf" ? p.hf_name : p.ls_name;
+  return (side === "hf" ? (p.hf_name_en || tableNameEn(p.hf) || p.hf_name)
+                        : (p.ls_name_en || tableNameEn(p.ls) || p.ls_name));
+}
+function tableNameEn(id) { var t = tableById(id); return t ? t.name_en || "" : ""; }
 /* ev 精简为 {b, r} 时，按 board id 从当前任务的 boards[] 反查名字 */
 function boardDisplay(b) {
   if (!b) return "";
@@ -2225,7 +2267,7 @@ function techDetailsHtml(t) {
     '<div class="kv">' +
     '<span class="k">' + T("cap.metric") + "</span><span>" + (boardMetric(t) ? mdLite(boardMetric(t)) : "—") + "</span>" +
     '<span class="k">' + T("cap.source") + "</span><span>" +
-    (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.source) + "</a>" : esc(t.source)) + "</span>" +
+    (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(boardSource(t)) + "</a>" : esc(boardSource(t))) + "</span>" +
     '<span class="k">' + T("cap.tableId") + '</span><span class="mono">' + esc(t.id) + "</span>" +
     "</div>" +
     (LANG === "en" ? "" : '<div style="margin-top:8px">' + (t.notes ? mdLite(t.notes) : "—") + "</div>") +
@@ -2401,7 +2443,7 @@ function fillTaskSelect() {
   var list = D.tasks.filter(function (t) { return taskMatch(t, q); });
   var cats = [], byCat = {};
   list.forEach(function (t) {
-    var c = t.category ? enField(t, "category") : "";
+    var c = taskDomain(t);
     if (!byCat[c]) { byCat[c] = []; cats.push(c); }
     byCat[c].push(t);
   });
@@ -2502,7 +2544,11 @@ function renderTaskDetail() {
   $("taskInfo").innerHTML =
     '<div class="card"><h2>' + esc(taskTitle(t)) + "</h2>" +
     '<div class="badges"><span class="badge info">' + esc(taskCaliber(t)) + "</span>" +
+    (taskStrength(t) ? '<span class="badge">' + T("task.strengthBadge", { s: esc(taskStrength(t)) }) + "</span>" : "") +
     '<span class="badge">' + T("task.boardsBadge", { a: vt.nBoards, b: t.n_boards }) + "</span>" +
+    (effectiveBoards(t, vt.boards) < vt.nBoards
+      ? '<span class="badge warn">' + T("task.boardsEffective", { n: effectiveBoards(t, vt.boards) }) + "</span>"
+      : '<span class="badge ok">' + T("task.boardsEffective", { n: effectiveBoards(t, vt.boards) }) + "</span>") +
     '<span class="badge">' + T("task.winBadge", { w: esc(winLabel()) }) + "</span>" +
     '<span class="badge">' + T(top.length < TASK_TOP_N ? "task.qualifiedFew" : "task.qualified", { n: top.length, max: TASK_TOP_N }) + "</span>" +
     (top.length ? '<span class="badge">' + T("task.threshold") + "</span>" : "") +
@@ -2617,7 +2663,7 @@ function renderRouteSignals() {
   var el = $("routeSignal");
   if (!el) return;
   el.innerHTML = routeSignals().map(function (s) {
-    var label = s === "all" ? T("common.all") : s;
+    var label = s === "all" ? T("common.all") : signalLabel(s);
     var active = S.routeSignal === s ? "btn primary sm" : "btn sm";
     return '<button class="' + active + '" data-sig="' + esc(s) + '">' + esc(label) + "</button>";
   }).join("");
@@ -2681,10 +2727,10 @@ function routeRowHtml(r) {
     : (r.ci === "separate" ? ' <span class="badge ok" title="' + T("route.ciSepTitle") + '">' + T("route.ciSep") + '</span>' : "");
   var si = tb ? staleInfo(tb) : { stale: false };
   var dt = esc(dateFmt(r.as_of)) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "");
-  return "<tr><td><b>" + esc(r.task) + "</b><div class='small muted'>" + esc(r.board_label || "") + "</div></td>" +
+  return "<tr><td><b>" + esc(routeTask(r)) + "</b><div class='small muted'>" + esc(LANG === "en" ? (r.board_name_en || r.board_name || "") : (r.board_name || r.board_label || "")) + "</div></td>" +
     "<td>" + t1 + ci + "</td><td>" + rest + "</td><td class='nowrap'>" + dt + "</td>" +
-    "<td><span class='badge'>" + esc(signalLabel(r.signal)) + "</span></td>" +
-    "<td class='small muted' style='max-width:280px'>" + esc(r.note || "") + "</td></tr>";
+    "<td><span class='badge'>" + esc(routeSignal(r)) + "</span></td>" +
+    "<td class='small muted' style='max-width:280px'>" + (LANG === "en" ? esc(r.note_en || "") : esc(r.note || "")) + "</td></tr>";
 }
 function renderRouteTable() {
   renderRouteSignals();
@@ -2700,8 +2746,8 @@ function renderRouteTable() {
     outHtml = "<details class='fold'><summary>" + T("route.outFold", { n: split.out.length }) + "</summary>" +
       "<div class='scroll-x' style='margin-top:8px'><table class='data'><thead><tr><th>" + T("route.colTask") + "</th><th>" + T("route.colBoard") + "</th><th>" + T("route.colDate") + "</th><th>" + T("route.colSignal") + "</th></tr></thead><tbody>" +
       split.out.map(function (r) {
-        return "<tr><td>" + esc(r.task) + "</td><td class='small muted'>" + esc(r.board_label || r.board_id) +
-          "</td><td class='nowrap'>" + esc(dateFmt(r.as_of)) + "</td><td><span class='badge'>" + esc(signalLabel(r.signal)) + "</span></td></tr>";
+        return "<tr><td>" + esc(routeTask(r)) + "</td><td class='small muted'>" + esc(LANG === "en" ? (r.board_name_en || r.board_label || r.board_id) : (r.board_label || r.board_id)) +
+          "</td><td class='nowrap'>" + esc(dateFmt(r.as_of)) + "</td><td><span class='badge'>" + esc(routeSignal(r)) + "</span></td></tr>";
       }).join("") + "</tbody></table></div></details>";
   }
   $("routeTable").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" +
@@ -2968,7 +3014,7 @@ function renderCross() {
   } else {
     var rows = inPairs.map(function (p) {
       return "<tr class='clickable' data-pair='" + esc(p.ls) + "'>" +
-        "<td>" + esc(p.label) + "</td>" +
+        "<td>" + esc(pairLabel(p)) + "</td>" +
         "<td class='num'>" + p.n_hf + "</td><td class='num'>" + p.n_ls + "</td>" +
         "<td class='num'><b>" + p.n_matched + "</b></td>" +
         "<td>" + rhoBadge(p.spearman) + "</td>" +
@@ -2987,7 +3033,7 @@ function renderCross() {
 
   var usable = inPairs.filter(function (p) { return p.n_matched > 0; });
   $("crossPairSel").innerHTML = usable.map(function (p) {
-    return "<option value='" + esc(p.ls) + "'>" + esc(p.label) + " " + T("cross.optMatched", { n: p.n_matched }) + "</option>";
+    return "<option value='" + esc(p.ls) + "'>" + esc(pairLabel(p)) + " " + T("cross.optMatched", { n: p.n_matched }) + "</option>";
   }).join("") || "<option value=''>" + T("cross.optNone") + "</option>";
   renderCrossDetail();
 
@@ -3014,8 +3060,8 @@ function renderCrossDetail() {
   }).join("");
   $("crossDetail").innerHTML =
     "<div class='muted small' style='margin-bottom:8px'>" +
-    T("cross.detailHead", { hf: esc(p.hf_name), hfDate: esc(p.hf_as_of || "—"),
-      ls: esc(p.ls_name), lsDate: esc(p.ls_as_of || "—") }) + " " + rhoBadge(p.spearman) + "</div>" +
+    T("cross.detailHead", { hf: esc(pairSide(p, "hf")), hfDate: esc(p.hf_as_of || "—"),
+      ls: esc(pairSide(p, "ls")), lsDate: esc(p.ls_as_of || "—") }) + " " + rhoBadge(p.spearman) + "</div>" +
     "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("cross.colModel") + "</th><th>" + T("cross.colOrg") + "</th>" +
     "<th class='num'>" + T("cross.colHfRank") + "</th><th class='num'>" + T("cross.colHfScore") + "</th><th class='num'>" + T("cross.colLsRank") + "</th>" +
     "<th class='num'>" + T("cross.colLsScore") + "</th><th class='num'>Δ</th></tr></thead><tbody>" + body + "</tbody></table></div>";
@@ -3126,13 +3172,13 @@ function renderAbout() {
     var tb = h.ok ? tableById(h.board) : null;
     if (!h.ok || !tb) return "<div class='headline-card'><div class='lbl'>" + esc(labelOf(h)) + "</div><div class='win muted'>" + T("about.notIncluded") + "</div></div>";
     if (!inWin(tb)) {
-      return "<div class='headline-card' data-board='" + esc(h.board) + "'><div class='lbl'>" + esc(labelOf(h)) +
+      return "<div class='headline-card' data-board='" + esc(h.board) + "'><div class='lbl'>" + esc(headlineLabel(h)) +
         '</div><div class="win muted">' + T("about.headOut", { d: esc(dateFmt(h.as_of)) }) + "</div></div>";
     }
     var si = staleInfo(tb);
     var t1 = h.top[0];
     return "<div class='headline-card' data-board='" + esc(h.board) + "'>" +
-      "<div class='lbl'>" + esc(labelOf(h)) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "") + "</div>" +
+      "<div class='lbl'>" + esc(headlineLabel(h)) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "") + "</div>" +
       "<div class='win'>" + esc(t1.model) + "</div>" +
       "<div class='sc'>" + scoreFormatter(tb)(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
   }).join("");
@@ -3143,24 +3189,27 @@ function renderAbout() {
   var src = {};
   winTables().forEach(function (t) {
     var k = (t.source || "") + "|" + (t.url || "");
-    var o = src[k] || (src[k] = { name: t.source || "—", url: t.url || "", tables: 0, rows: 0 });
+    var o = src[k] || (src[k] = { name: t.source || "—", name_en: t.source_en || "", url: t.url || "", tables: 0, rows: 0 });
     o.tables++; o.rows += t.n;
   });
   var srcList = Object.keys(src).map(function (k) { return src[k]; }).sort(function (a, b) { return b.rows - a.rows; });
   $("aboutSources").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("about.colSource") + "</th><th class='num'>" + T("about.colTables") + "</th><th class='num'>" + T("about.colRows") + "</th><th>" + T("about.colLink") + "</th></tr></thead><tbody>" +
     srcList.map(function (s) {
-      return "<tr><td>" + esc(s.name) + "</td><td class='num'>" + s.tables + "</td><td class='num'>" + s.rows + "</td>" +
+      return "<tr><td>" + esc(LANG === "en" ? (s.name_en || s.name) : s.name) + "</td><td class='num'>" + s.tables + "</td><td class='num'>" + s.rows + "</td>" +
         "<td class='small'>" + (s.url ? "<a href='" + esc(s.url) + "' target='_blank' rel='noopener'>" + esc(s.url.replace("https://", "")) + "</a>" : "—") + "</td></tr>";
     }).join("") + "</tbody></table></div>";
 
   var failed = D.meta.failed_sources || [];
   $("aboutFailedCard").hidden = !failed.length;
   if (failed.length) {
-    $("aboutFailed").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("about.colGroup") + "</th><th>" + T("about.colSource") + "</th><th>" + T("about.colLink") + "</th><th>" + T("about.colReason") + "</th></tr></thead><tbody>" +
+    /* 原因整段是中文说明：EN 模式不展示该列（逐条机翻技术原因易失真），中文模式完整保留 */
+  var showReason = (LANG !== "en");
+  $("aboutFailed").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("about.colGroup") + "</th><th>" + T("about.colSource") + "</th><th>" + T("about.colLink") + "</th>" +
+      (showReason ? "<th>" + T("about.colReason") + "</th>" : "") + "</tr></thead><tbody>" +
       failed.map(function (f) {
         return "<tr><td>" + groupBadge(f.group) + "</td><td>" + esc(labelOf(f, "name")) + "</td>" +
           "<td class='small'>" + (f.url ? "<a href='" + esc(f.url) + "' target='_blank' rel='noopener'>" + T("about.link") + "</a>" : "—") + "</td>" +
-          "<td class='small muted'>" + esc(f.reason) + "</td></tr>";
+          (showReason ? "<td class='small muted'>" + esc(f.reason) + "</td>" : "") + "</tr>";
       }).join("") + "</tbody></table></div>";
   }
 
