@@ -81,56 +81,56 @@ DOMAIN_LABELS: dict[str, tuple[str, str]] = {
 # ────────────────────────────────────────────── 唯一真源：50 场景 TSV（Architect 定稿）
 CATALOG_TSV = """\
 id	zh	en	domain	caliber	strength	boards	extras
-writing-en	英文写作	English Writing	writing	preference	medium	arena_text_english,arena_text_style_control_english,arena_text_factuality_english,arena_text_instruction_following,llmstats_rank_writing	-
-writing-zh	中文写作	Chinese Writing	writing	preference	medium	arena_text_chinese,arena_text_style_control_chinese,arena_text_factuality_chinese,arena_text_longer_query	-
-creative-writing	创意写作	Creative Writing	writing	preference	medium	arena_text_creative_writing,arena_text_style_control_creative_writing,arena_text_factuality_creative_writing,llmstats_rank_creativity	-
-long-form	长文写作与长查询	Long-form Writing & Long Queries	writing	preference	medium	arena_text_longer_query,arena_text_style_control_longer_query,arena_text_factuality_longer_query,llmstats_bench_aa_lcr,llmstats_rank_long_context	-
-instruction-following	指令遵循	Instruction Following	writing	mixed	strong	arena_text_instruction_following,arena_text_style_control_instruction_following,arena_text_factuality_instruction_following,llmstats_bench_ifeval,llmstats_rank_instruction_following,official_liquidai-ifstruct-v1-0	-
+writing-en	英文写作	English Writing	writing	preference	strong	arena_text_english,arena_text_style_control_english,arena_text_factuality_english,arena_text_instruction_following	-
+writing-zh	中文写作	Chinese Writing	writing	preference	strong	arena_text_chinese,arena_text_style_control_chinese,arena_text_factuality_chinese,arena_text_longer_query	-
+creative-writing	创意写作	Creative Writing	writing	preference	medium	arena_text_creative_writing,arena_text_style_control_creative_writing,arena_text_factuality_creative_writing	-
+long-form	长文写作与长查询	Long-form Writing & Long Queries	writing	preference	strong	arena_text_longer_query,arena_text_style_control_longer_query,arena_text_factuality_longer_query,llmstats_bench_aa_lcr,llmstats_rank_long_context	-
+instruction-following	指令遵循	Instruction Following	writing	mixed	strong	arena_text_instruction_following,arena_text_style_control_instruction_following,arena_text_factuality_instruction_following,llmstats_bench_ifeval,llmstats_rank_instruction_following	-
 factuality	事实性与纠错	Factuality & Error Correction	writing	mixed	strong	arena_text_factuality_overall,arena_text_factuality_english,arena_search_factuality_overall,llmstats_bench_simpleqa,arena_text_factuality_hard_prompts_english	-
 multilingual-writing	多语言写作	Multilingual Writing	language	preference	strong	arena_text_non_english,arena_text_english,arena_text_chinese,arena_text_french,arena_text_german,arena_text_spanish,arena_text_japanese,arena_text_korean	-
 multilingual-qa	多语言问答	Multilingual Q&A	language	mixed	strong	arena_text_factuality_non_english,arena_text_factuality_french,arena_text_factuality_german,arena_text_factuality_japanese,arena_text_factuality_korean,arena_text_factuality_spanish,arena_text_factuality_russian	-
-east-asian-langs	日韩语言任务	Japanese & Korean Language Tasks	language	preference	medium	arena_text_japanese,arena_text_korean,arena_text_style_control_japanese,arena_text_style_control_korean,arena_text_factuality_japanese,arena_text_factuality_korean	-
+east-asian-langs	日韩语言任务	Japanese & Korean Language Tasks	language	preference	strong	arena_text_japanese,arena_text_korean,arena_text_style_control_japanese,arena_text_style_control_korean,arena_text_factuality_japanese,arena_text_factuality_korean	-
 european-langs	欧洲语言任务	European Language Tasks	language	preference	strong	arena_text_french,arena_text_german,arena_text_spanish,arena_text_russian,arena_text_polish,arena_text_style_control_french,arena_text_style_control_german,arena_text_style_control_spanish	-
 web-search	联网检索与研究	Web Search & Research	research	mixed	strong	arena_search_overall,arena_search_style_control_overall,arena_search_factuality_overall,llmstats_rank_search,llmstats_bench_browsecomp	-
 deep-research	复杂浏览与深度研究	Complex Browsing & Deep Research	research	mixed	strong	llmstats_bench_browsecomp,arena_search_factuality_overall,official_hkust-nlp-toolathlon,llmstats_rank_search,official_agents-last-exam-agents-last-exam	-
-document-qa	文档问答与信息抽取	Document Q&A & Extraction	research	objective	strong	official_llamaindex-extractbench,official_llamaindex-parsebench,arena_document_overall,official_allenai-olmocr-bench,official_paddlepaddle-real5-omnidocbench	-
+document-qa	文档问答与信息抽取	Document Q&A & Extraction	research	objective	strong	official_llamaindex-extractbench,official_llamaindex-parsebench,official_allenai-olmocr-bench,official_paddlepaddle-real5-omnidocbench	-
 knowledge-qa	百科知识问答	General Knowledge Q&A	research	objective	strong	official_tiger-lab-mmlu-pro,llmstats_bench_mmlu_pro,official_cais-hle,llmstats_bench_humanity_s_last_exam,llmstats_rank_knowledge,llmstats_bench_mmlu	-
-code-generation	通用代码生成	General Code Generation	code	mixed	strong	llmstats_bench_humaneval,llmstats_bench_livecodebench_v6,llmstats_rank_code,arena_text_coding,arena_text_style_control_coding	-
+code-generation	通用代码生成	General Code Generation	code	mixed	medium	llmstats_rank_code,arena_text_coding,arena_text_style_control_coding	-
 code-fix	代码修复与缺陷解决	Bug Fixing & Issue Resolution	code	objective	strong	official_swe-bench-swe-bench-verified,llmstats_bench_swe_bench_verified,official_swe-bench-swe-bench-multilingual,llmstats_bench_swe_bench_multilingual,official_scaleai-swe-bench-pro,llmstats_bench_swe_bench_pro	-
 code-agent	编程与终端 Agent	Coding & Terminal Agents	code	objective	strong	official_datacurve-deep-swe,llmstats_bench_deepswe_1_1,official_harborframework-terminal-bench-2-1,llmstats_bench_terminal_bench_2_1,llmstats_rank_agents	-
-polyglot-code	多语言代码编辑	Polyglot Code Editing	code	objective	medium	llmstats_bench_aider_polyglot,llmstats_bench_swe_bench_multilingual,official_swe-bench-swe-bench-multilingual,rh_swe_bench_verified,cwe_bench_v2,llmstats_rank_code,llmstats_bench_humaneval	-
-code-security	安全编码与漏洞修复	Secure Coding & Vulnerability Fixing	code	objective	medium	official_collinear-ai-cwe-bench,cwe_bench_v2,official_futurema-evasionbench,official_harness-hub-safeagents-judge-bench,llmstats_rank_safety,llmstats_rank_code	-
-frontend-web	前端与网页开发	Frontend & Web Development	code	mixed	strong	arena_webdev_overall,arena_webdev_webdev_react,arena_webdev_webdev_html,llmstats_rank_frontend_development,openrouter_design_arena_models_website	-
-scientific-code	科研与科学计算代码	Scientific & Research Code	code	objective	medium	llmstats_bench_scicode,official_google-physical-engineerings-last-exam,llmstats_rank_science,llmstats_rank_physics,official_harborframework-terminal-bench-science,official_internscience-researchclawbench	-
+polyglot-code	多语言代码编辑	Polyglot Code Editing	code	objective	strong	llmstats_bench_aider_polyglot,llmstats_bench_swe_bench_multilingual,rh_swe_bench_verified,cwe_bench_v2,llmstats_rank_code,llmstats_bench_humaneval	-
+code-security	安全编码与漏洞修复	Secure Coding & Vulnerability Fixing	code	objective	medium	cwe_bench_v2,llmstats_rank_safety,llmstats_rank_code	-
+frontend-web	前端与网页开发	Frontend & Web Development	code	mixed	strong	arena_webdev_overall,arena_webdev_webdev_react,arena_webdev_webdev_html,llmstats_rank_frontend_development	-
+scientific-code	科研与科学计算代码	Scientific & Research Code	code	objective	strong	llmstats_bench_scicode,official_google-physical-engineerings-last-exam,llmstats_rank_science,llmstats_rank_physics,official_internscience-researchclawbench	-
 math-competition	竞赛数学	Competition Math	math	objective	strong	official_matharena-aime-2026,official_matharena-hmmt-feb-2026,llmstats_bench_aime_2026,llmstats_bench_math,llmstats_rank_math,llmstats_bench_aime_2025	-
-math-basic	基础数学应用	Elementary Math Applications	math	mixed	medium	official_openai-gsm8k,llmstats_bench_gsm8k,arena_text_math,arena_text_factuality_math	-
+math-basic	基础数学应用	Elementary Math Applications	math	mixed	medium	llmstats_bench_gsm8k,arena_text_math,arena_text_factuality_math	-
 science-reasoning	科学推理	Scientific Reasoning	math	objective	strong	official_idavidrein-gpqa,llmstats_bench_gpqa,llmstats_bench_supergpqa,official_cais-hle,llmstats_rank_reasoning,official_google-physical-engineerings-last-exam	-
-abstract-reasoning	抽象与空间推理	Abstract & Spatial Reasoning	math	objective	medium	llmstats_bench_arc_agi_v2,llmstats_bench_livebench,llmstats_rank_spatial_reasoning,official_mbzuai-longshot-bench	-
-general-reasoning	通用推理	General Reasoning	math	mixed	medium	llmstats_rank_reasoning,llmstats_rank_general,llmstats_bench_livebench,arena_text_hard_prompts,arena_text_expert	-
-tabular-analysis	表格数据分析	Tabular Data Analysis	data	mixed	medium	tabarena_elo,official_localllama-typed-decisions,llmstats_rank_structured_output,llmstats_rank_reasoning,llmstats_rank_general	-
-data-viz	数据可视化	Data Visualization	data	mixed	medium	openrouter_design_arena_models_dataviz,openrouter_design_arena_models_svg,arena_vision_diagram,arena_webdev_webdev	-
-retrieval-rag	检索增强与语义召回	Retrieval & Semantic Search	data	objective	medium	mteb_eng_mean,mteb_retrieval_mean,official_mteb-bright,official_mteb-arguana,llmstats_rank_search,llmstats_bench_browsecomp	-
-finance-quant	金融建模与量化分析	Financial Modeling & Quant Analysis	industry	mixed	strong	official_matharena-aime-2026,llmstats_bench_finance_agent_v2,llmstats_rank_finance,arena_text_industry_business_and_management_and_financial_operations,official_localllama-typed-decisions,llmstats_bench_tau3_banking,llmstats_rank_math,llmstats_bench_math,llmstats_rank_economics,llmstats_bench_gsm8k	-
-legal	法律文书与合规	Legal Drafting & Compliance	industry	mixed	strong	arena_text_industry_legal_and_government,arena_text_factuality_industry_legal_and_government,official_joelniklaus-lexam-hard,official_lexam-benchmark-lexam,official_crosbylegal-redlinebench,llmstats_rank_legal	-
-healthcare	医疗健康咨询	Healthcare & Medical Q&A	industry	mixed	medium	arena_text_industry_medicine_and_healthcare,arena_text_factuality_industry_medicine_and_healthcare,llmstats_rank_healthcare,llmstats_rank_biology	-
-education	教学与作业辅导	Tutoring & Homework Help	industry	mixed	medium	arena_vision_homework,arena_vision_style_control_homework,official_tiger-lab-mmlu-pro,llmstats_bench_mmlu_pro,arena_vision_diagram	-
-science-research	科研辅助	Research Assistance	industry	objective	medium	official_internscience-researchclawbench,official_google-physical-engineerings-last-exam,llmstats_rank_science,llmstats_rank_physics,llmstats_bench_scicode	-
-business-ops	商业分析与运营	Business Analysis & Operations	industry	preference	medium	arena_text_industry_business_and_management_and_financial_operations,arena_text_factuality_industry_business_and_management_and_financial_operations,llmstats_rank_economics,official_multimodalart-decision-index-leaderboard	-
-meeting-notes	会议纪要与摘要	Meeting Notes & Summarization	office	mixed	medium	arena_document_overall,arena_document_style_control_overall,arena_search_factuality_overall,official_llamaindex-parsebench	-
-slides	演示文稿生成	Presentation Generation	office	preference	medium	openrouter_design_arena_agents_pptxslides,openrouter_design_arena_agents_htmlslides,openrouter_design_arena_agents_agenticslides,openrouter_design_arena_agents_python_pptxslides,openrouter_design_arena_agents_agentichtmlslides	-
-spreadsheets	电子表格与办公自动化	Spreadsheets & Office Automation	office	preference	medium	openrouter_design_arena_agents_spreadsheet,openrouter_design_arena_agents_pdf,openrouter_design_arena_agents_pptxslides,openrouter_design_arena_agents_webapps	-
-pdf-workflow	PDF 与表单处理	PDF & Form Processing	office	objective	medium	openrouter_design_arena_agents_pdf,official_allenai-olmocr-bench,official_paddlepaddle-real5-omnidocbench,official_delores-lin-mdpbench	-
-tool-calling	函数调用与工具使用	Function Calling & Tool Use	agent	objective	strong	llmstats_bench_bfcl_v4,llmstats_rank_tool_calling,llmstats_bench_mcp_atlas,official_hkust-nlp-toolathlon,llmstats_bench_toolathlon	-
-computer-use	GUI 与计算机操作 Agent	GUI & Computer-use Agents	agent	objective	medium	llmstats_bench_osworld_verified,official_likaixin-screenspot-pro,llmstats_bench_screenspot_pro,arena_webdev_overall,llmstats_rank_agents,official_meituan-longcat-wbench	-
+abstract-reasoning	抽象与空间推理	Abstract & Spatial Reasoning	math	objective	medium	llmstats_bench_arc_agi_v2,llmstats_bench_livebench,llmstats_rank_spatial_reasoning	-
+general-reasoning	通用推理	General Reasoning	math	mixed	strong	llmstats_rank_reasoning,llmstats_rank_general,llmstats_bench_livebench,arena_text_hard_prompts,arena_text_expert	-
+tabular-analysis	表格数据分析	Tabular Data Analysis	data	mixed	medium	llmstats_rank_structured_output,llmstats_rank_reasoning,llmstats_rank_general	-
+data-viz	数据可视化	Data Visualization	data	mixed	strong	openrouter_design_arena_models_dataviz,openrouter_design_arena_models_svg,arena_vision_diagram,arena_webdev_webdev	-
+retrieval-rag	检索增强与语义召回	Retrieval & Semantic Search	data	objective	strong	mteb_eng_mean,mteb_retrieval_mean,official_mteb-bright,official_mteb-arguana,llmstats_rank_search,llmstats_bench_browsecomp	-
+finance-quant	金融建模与量化分析	Financial Modeling & Quant Analysis	industry	mixed	strong	llmstats_bench_finance_agent_v2,llmstats_rank_finance,arena_text_industry_business_and_management_and_financial_operations,llmstats_bench_tau3_banking,llmstats_rank_math,llmstats_bench_math,llmstats_rank_economics,llmstats_bench_gsm8k	-
+legal	法律文书与合规	Legal Drafting & Compliance	industry	mixed	strong	arena_text_industry_legal_and_government,arena_text_factuality_industry_legal_and_government,official_joelniklaus-lexam-hard,official_lexam-benchmark-lexam,official_crosbylegal-redlinebench	-
+healthcare	医疗健康咨询	Healthcare & Medical Q&A	industry	mixed	strong	arena_text_industry_medicine_and_healthcare,arena_text_factuality_industry_medicine_and_healthcare,llmstats_rank_healthcare,llmstats_rank_biology	-
+education	教学与作业辅导	Tutoring & Homework Help	industry	mixed	strong	arena_vision_homework,arena_vision_style_control_homework,llmstats_bench_mmlu_pro,arena_vision_diagram	-
+science-research	科研辅助	Research Assistance	industry	objective	strong	official_internscience-researchclawbench,official_google-physical-engineerings-last-exam,llmstats_rank_science,llmstats_rank_physics,llmstats_bench_scicode	-
+business-ops	商业分析与运营	Business Analysis & Operations	industry	preference	medium	arena_text_industry_business_and_management_and_financial_operations,arena_text_factuality_industry_business_and_management_and_financial_operations,arena_text_style_control_industry_business_and_management_and_financial_operations	-
+meeting-notes	会议纪要与摘要	Meeting Notes & Summarization	office	mixed	medium	arena_document_overall,arena_document_style_control_overall,arena_search_factuality_overall	-
+slides	演示文稿生成	Presentation Generation	office	preference	strong	openrouter_design_arena_agents_pptxslides,openrouter_design_arena_agents_htmlslides,openrouter_design_arena_agents_agenticslides,openrouter_design_arena_agents_python_pptxslides,openrouter_design_arena_agents_agentichtmlslides	-
+spreadsheets	电子表格与办公自动化	Spreadsheets & Office Automation	office	preference	strong	openrouter_design_arena_agents_spreadsheet,openrouter_design_arena_agents_pdf,openrouter_design_arena_agents_pptxslides,openrouter_design_arena_agents_webapps	-
+pdf-workflow	PDF 与表单处理	PDF & Form Processing	office	objective	medium	official_allenai-olmocr-bench,official_paddlepaddle-real5-omnidocbench,official_delores-lin-mdpbench	-
+tool-calling	函数调用与工具使用	Function Calling & Tool Use	agent	objective	strong	llmstats_bench_bfcl_v4,llmstats_rank_tool_calling,llmstats_bench_mcp_atlas,llmstats_bench_toolathlon	-
+computer-use	GUI 与计算机操作 Agent	GUI & Computer-use Agents	agent	objective	strong	llmstats_bench_osworld_verified,llmstats_bench_screenspot_pro,arena_webdev_overall,llmstats_rank_agents	-
 terminal-agent	终端与系统操作	Terminal & System Operations	agent	objective	strong	official_harborframework-terminal-bench-2-1,official_harborframework-terminal-bench-2-0,official_harborframework-terminal-bench,official_harborframework-terminal-bench-science,llmstats_bench_terminal_bench_2_1,llmstats_bench_terminal_bench_2,official_intelligencelab-long-horizon-terminal-bench,llmstats_rank_agents	-
-long-horizon	长程任务协调编排	Long-horizon Orchestration	agent	mixed	strong	official_intelligencelab-long-horizon-terminal-bench,official_mercor-apex-agents,official_agents-last-exam-agents-last-exam,official_harborframework-terminal-bench-2-1,official_internlm-wildclawbench,official_hkust-nlp-toolathlon,llmstats_rank_agents	-
-customer-service	客服与对话 Agent	Customer Service Agents	agent	mixed	medium	llmstats_bench_tau2_retail,llmstats_bench_tau2_telecom,llmstats_bench_tau3_banking,arena_agent_steerability,arena_agent_praise_complaint	-
-vision-understanding	图像理解与 VQA	Image Understanding & VQA	multimodal	mixed	strong	arena_vision_overall,arena_vision_style_control_overall,llmstats_rank_vision,official_mmmu-mmmu-pro,llmstats_bench_mmmu_pro	-
-ocr-doc	OCR 与图表解析	OCR & Diagram Parsing	multimodal	mixed	strong	arena_vision_ocr,arena_vision_style_control_ocr,official_allenai-olmocr-bench,llmstats_bench_charxiv_r,arena_vision_diagram	-
-image-generation	文生图	Text-to-Image Generation	multimodal	preference	medium	arena_text_to_image_overall,arena_text_to_image_photorealistic,arena_text_to_image_art,arena_text_to_image_commercial_design,arena_text_to_image_cartoon	-
-image-edit	图像编辑	Image Editing	multimodal	preference	medium	arena_image_edit_overall,arena_image_edit_agentic,arena_image_edit_multi_image_edit,arena_image_edit_multi_image_edit_agentic	-
-video	视频生成与理解	Video Generation & Understanding	multimodal	mixed	medium	arena_text_to_video_overall,arena_image_to_video_overall,arena_video_edit_overall,official_mme-benchmarks-video-mme-v2,llmstats_rank_video,vbench_t2v_total	-
-speech	语音识别与理解	Speech Recognition & Understanding	audio	objective	medium	asr_en_main,asr_multilingual,official_hf-audio-open-asr-leaderboard,official_artpark-iisc-vaani-benchmark-v1-0,tts_en_main,llmstats_rank_audio	-
+long-horizon	长程任务协调编排	Long-horizon Orchestration	agent	mixed	strong	official_intelligencelab-long-horizon-terminal-bench,official_mercor-apex-agents,official_agents-last-exam-agents-last-exam,official_harborframework-terminal-bench-2-1,official_internlm-wildclawbench,official_hkust-nlp-toolathlon	-
+customer-service	客服与对话 Agent	Customer Service Agents	agent	mixed	strong	llmstats_bench_tau2_retail,llmstats_bench_tau2_telecom,llmstats_bench_tau3_banking,arena_agent_steerability,arena_agent_praise_complaint	-
+vision-understanding	图像理解与 VQA	Image Understanding & VQA	multimodal	mixed	strong	arena_vision_overall,arena_vision_style_control_overall,llmstats_rank_vision,llmstats_bench_mmmu_pro	-
+ocr-doc	OCR 与图表解析	OCR & Diagram Parsing	multimodal	mixed	strong	arena_vision_ocr,arena_vision_style_control_ocr,llmstats_bench_charxiv_r,arena_vision_diagram	-
+image-generation	文生图	Text-to-Image Generation	multimodal	preference	strong	arena_text_to_image_overall,arena_text_to_image_photorealistic,arena_text_to_image_art,arena_text_to_image_commercial_design,arena_text_to_image_cartoon	-
+image-edit	图像编辑	Image Editing	multimodal	preference	strong	arena_image_edit_overall,arena_image_edit_agentic,arena_image_edit_multi_image_edit,arena_image_edit_multi_image_edit_agentic	-
+video	视频生成与理解	Video Generation & Understanding	multimodal	mixed	strong	arena_text_to_video_overall,arena_image_to_video_overall,arena_video_edit_overall,vbench_t2v_total	-
+speech	语音识别与理解	Speech Recognition & Understanding	audio	objective	strong	asr_en_main,asr_multilingual,official_hf-audio-open-asr-leaderboard,official_artpark-iisc-vaani-benchmark-v1-0,tts_en_main	-
 """
 
 
@@ -162,19 +162,21 @@ def parse_catalog(tsv: str = CATALOG_TSV) -> list[dict]:
 TASKS: list[dict] = parse_catalog()
 
 
-def derive_strength(n_effective: int, has_objective: bool) -> str:
-    """按目录 §1.5 由**实际参与**的榜数派生证据强度（不信任声明值）。
+def derive_strength(n_effective: int) -> str:
+    """按**实际参与**的榜数派生证据强度（Architect 定稿口径 A，2026-11-12）。
 
-    规则（Architect §1.5）：strong = ≥4 榜且含客观实测；medium = 3 榜，或全偏好但 ≥4 榜；
-    weak = 2–3 榜且无客观榜。`n_effective` 必须是「真有模型进入合成结果」的榜数，
-    否则就会重演「在册不参与 → 强度虚高」。
+    ≥4 张 → strong；3 张 → medium；≤2 张 → weak。
+    口径（客观 / 偏好 / 混合）由 `caliber` 字段独立承载，不再参与强度判定
+    —— 早期版本把「含客观实测」塞进 strong 条件，会让纯偏好场景被系统性低估。
+
+    `n_effective` 必须是「真有模型进入合成结果」的榜数，否则会重演
+    「在册不参与 → 强度虚高」。
     """
-    if n_effective >= 4 and has_objective:
+    if n_effective >= 4:
         return "strong"
-    if n_effective >= 3 or (n_effective >= 4 and not has_objective):
+    if n_effective == 3:
         return "medium"
     return "weak"
-
 
 def sync_catalog_from_doc() -> int:
     """把 docs/TASK-CATALOG-v2.md 的 ```tsv 块写回内嵌 CATALOG_TSV（唯一真源迁移用）。"""
@@ -284,8 +286,7 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
         "strength_en": _label(STRENGTH_LABELS, task["strength"], 1),
         # 按「实参与榜数」派生的强度：与目录声明值不一致即为数据质量问题（见 md 附录）
         "strength_derived": derive_strength(
-            len(used) - len([c for c, n in hits.items() if n == 0]),
-            task["caliber"] in ("objective", "mixed")),
+            len(used) - len([c for c, n in hits.items() if n == 0])),
         "strength_basis": len(used) - len([c for c, n in hits.items() if n == 0]),
         "domain": task["domain"],
         "domain_zh": domain_zh(task["domain"]),

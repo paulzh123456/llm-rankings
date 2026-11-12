@@ -143,7 +143,8 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
     for hf_id, ls_id, label in CROSS_PAIRS:
         h, l = by_id.get(hf_id), by_id.get(ls_id)
         if not h or not l:
-            pairs.append({"label": label, "hf": hf_id, "ls": ls_id, "ok": False,
+            pairs.append({"label": label, "label_en": EN.pair_label_en(label),
+                          "hf": hf_id, "ls": ls_id, "ok": False,
                           "n_matched": 0, "matched": []})
             continue
         hmap = {_norm_model(r["m"]): r for r in h["rows"] if r.get("m")}
@@ -167,8 +168,10 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
         matched.sort(key=lambda x: (abs(x["delta"]), x["model"]))
         rho = _spearman([m["hf_rank"] for m in matched], [m["ls_rank"] for m in matched])
         pairs.append({
-            "label": label, "hf": hf_id, "ls": ls_id, "ok": True,
-            "hf_name": h["name"], "ls_name": l["name"],
+            "label": label, "label_en": EN.pair_label_en(label),
+            "hf": hf_id, "ls": ls_id, "ok": True,
+            "hf_name": h["name"], "hf_name_en": EN.name_en(hf_id, h["name"]),
+            "ls_name": l["name"], "ls_name_en": EN.name_en(ls_id, l["name"]),
             "hf_as_of": h["as_of"], "ls_as_of": l["as_of"],
             "n_hf": len(hmap), "n_ls": len(lmap), "n_matched": len(matched),
             "spearman": rho, "matched": matched,
@@ -340,6 +343,7 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
                 "metric": t.get("metric") or "",
                 "metric_en": EN.metric_en(t.get("metric")),
                 "source": t.get("source_name") or "",
+                "source_en": EN.source_en(t.get("source_name")),
                 "url": t.get("source_url") or "",
                 "as_of": as_of,
                 "notes": t.get("notes") or "",
@@ -460,12 +464,14 @@ def build_routes(tables_by_id: dict[str, dict]) -> list[dict]:
     for task, cid, signal, note in ROUTES:
         t = tables_by_id.get(cid)
         if not t:
-            out.append({"task": task, "board_id": cid, "signal": signal, "note": note,
-                        "ok": False})
+            out.append({"task": task, "task_en": EN.route_task_en(task),
+                        "board_id": cid, "signal": signal, "signal_en": EN.signal_en(signal),
+                        "note": note, "ok": False})
             continue
         ranked = [r for r in t["rows"] if r.get("s") is not None]
         out.append({
             "task": task,
+            "task_en": EN.route_task_en(task),
             "board_id": t["id"],
             "board_label": board_label(t["id"]),
             "board_name": t["name"],
@@ -562,6 +568,7 @@ def assert_en_fields(data: dict) -> None:
     for t in data["tables"]:
         need(t.get("name_en"), f"table[{t.get('id')}].name_en")
         need(t.get("metric_en"), f"table[{t.get('id')}].metric_en")
+        need(t.get("source_en"), f"table[{t.get('id')}].source_en")
     for task in data["tasks"]:
         need(task.get("title_en"), f"task[{task.get('id')}].title_en")
         need(task.get("caliber_en"), f"task[{task.get('id')}].caliber_en")
@@ -573,6 +580,12 @@ def assert_en_fields(data: dict) -> None:
             need(e.get("label_en"), f"task[{task.get('id')}].extra[{e.get('board')}].label_en")
     for r in data["routes"]:
         need(r.get("signal_en"), f"route[{r.get('board_id')}].signal_en")
+        need(r.get("task_en"), f"route[{r.get('board_id')}].task_en")
+    for pb in (data.get("crosssource") or {}).get("pairs") or []:
+        need(pb.get("label_en"), f"pair[{pb.get('hf')}].label_en")
+        if pb.get("ok"):
+            need(pb.get("hf_name_en"), f"pair[{pb.get('hf')}].hf_name_en")
+            need(pb.get("ls_name_en"), f"pair[{pb.get('ls')}].ls_name_en")
     if bad:
         raise SystemExit("[EN 断言失败] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:15]))
     print(f"  ✓ EN 字段断言通过：{len(data['tables'])} 表 / {len(data['tasks'])} 任务 / "

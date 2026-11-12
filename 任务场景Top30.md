@@ -6,7 +6,7 @@
 
 ## 1）英文写作
 
-**域**：写作　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：写作　|　**口径**：偏好口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -40,16 +40,11 @@
 | 28 | Muse Spark 1.1 | 24.5 | 2 | text_english#26 · text_style_control_english#23 |
 | 29 | GPT-5.6 Sol (xHigh) | 24.7 | 3 | text_style_control_english#25 · text_factuality_english#29 · text_instruction_following#20 |
 | 30 | Claude Opus 4.8 (High) | 25.5 | 2 | text_style_control_english#26 · text_instruction_following#25 |
-**⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- Qwen3-235B-A22B-Thinking-2507（llmstats_rank_writing#1）
-- Qwen3 235B A22B（llmstats_rank_writing#2）
-- Qwen3-235B-A22B-Instruct-2507（llmstats_rank_writing#3）
-
 ---
 
 ## 2）中文写作
 
-**域**：写作　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
+**域**：写作　|　**口径**：偏好口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -87,7 +82,7 @@
 
 ## 3）创意写作
 
-**域**：写作　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张（有效 3 张）　|　每榜取 Top30 切片
+**域**：写作　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -122,16 +117,11 @@
 | 29 | Muse Spark | 27.0 | 2 | text_creative_writing#27 · text_style_control_creative_writing#27 |
 **达标模型**：29 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
-**⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- Qwen3-235B-A22B-Thinking-2507（llmstats_rank_creativity#1）
-- Qwen3 235B A22B（llmstats_rank_creativity#2）
-- Qwen3-235B-A22B-Instruct-2507（llmstats_rank_creativity#3）
-
 ---
 
 ## 4）长文写作与长查询
 
-**域**：写作　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
+**域**：写作　|　**口径**：偏好口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -174,7 +164,7 @@
 
 ## 5）指令遵循
 
-**域**：写作　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：6/6 张（有效 5 张）　|　每榜取 Top30 切片
+**域**：写作　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -209,11 +199,8 @@
 | 29 | Nova Pro | 18.0 | 2 | llmstats_bench_ifeval#12 · llmstats_rank_instruction_following#24 |
 | 30 | Kimi K3 (Max) | 19.7 | 3 | text_instruction_following#19 · text_style_control_instruction_following#16 · text_factuality_instruction_following#24 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- FINAL-Bench/Darwin-180B-RSI（liquidai-ifstruct-v1-0#1）
 - Qwen3.8 Max（llmstats_rank_instruction_following#1）
 - Inkling-Small（llmstats_rank_instruction_following#2）
-- InternScience/Agents-A1（liquidai-ifstruct-v1-0#2）
-- openai/gpt-oss-20b（liquidai-ifstruct-v1-0#3）
 
 ---
 
@@ -342,7 +329,7 @@
 
 ## 9）日韩语言任务
 
-**域**：语言　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：6/6 张　|　每榜取 Top30 切片
+**域**：语言　|　**口径**：偏好口径　|　**证据强度**：证据强　|　**窗口内合成榜**：6/6 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -504,7 +491,7 @@
 
 ## 13）文档问答与信息抽取
 
-**域**：研究检索　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：研究检索　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -535,11 +522,11 @@
 **达标模型**：24 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- Claude Fable 5.1 (Max)（arena_document_overall#1）
 - FINAL-Bench/Darwin-180B-RSI-R3（llamaindex-extractbench#1）
 - KDLAI/KDL-Frontier-Parser-nano-v2（llamaindex-parsebench#1）
 - SoMarkAI/OXR-1.0（allenai-olmocr-bench#1）
-- Claude Opus 5 (High)（arena_document_overall#2）
+- Qwen/Qwen3.8-Flash-Next（llamaindex-extractbench#2）
+- nvidia/Nemotron-3.5-Parse（llamaindex-parsebench#2）
 
 ---
 
@@ -577,7 +564,7 @@
 
 ## 15）通用代码生成
 
-**域**：编程　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张（有效 3 张）　|　每榜取 Top30 切片
+**域**：编程　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -609,10 +596,8 @@
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Fable 5.2（llmstats_rank_code#1）
-- MiniCPM-SALA（llmstats_bench_humaneval#1）
-- Qwen3.8 Flash（llmstats_bench_livecodebench_v6#1）
 - Claude Opus 5.5（llmstats_rank_code#2）
-- Kimi K2 0905（llmstats_bench_humaneval#2）
+- Claude Sonnet 5.5（llmstats_rank_code#3）
 
 ---
 
@@ -707,7 +692,7 @@
 
 ## 18）多语言代码编辑
 
-**域**：编程　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：7/7 张（有效 6 张）　|　每榜取 Top30 切片
+**域**：编程　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：6/6 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -737,16 +722,16 @@
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - MiniCPM-SALA（llmstats_bench_humaneval#1）
-- inclusionAI/Ling-3.1-flash（swe-bench-swe-bench-multilingual#1）
 - Gemini 2.5 Pro Preview 06-05（llmstats_bench_aider_polyglot#2）
 - Kimi K2 0905（llmstats_bench_humaneval#2）
-- tencent/Hy4-preview（swe-bench-swe-bench-multilingual#2）
+- Claude 3.5 Sonnet（llmstats_bench_humaneval#3）
+- o3（llmstats_bench_aider_polyglot#3）
 
 ---
 
 ## 19）安全编码与漏洞修复
 
-**域**：编程　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：6/6 张（有效 3 张）　|　每榜取 Top30 切片
+**域**：编程　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -772,17 +757,13 @@
 **达标模型**：19 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- deepseek-ai/DeepSeek-V4.1-Flash-1017（collinear-ai-cwe-bench#1）
-- vllm-sr/d3-ultra（harness-hub-safeagents-judge-bench#1）
-- zai-org/GLM-4.7（futurema-evasionbench#1）
-- Qwen/Qwen3-Coder-480B-A35B-Instruct（futurema-evasionbench#2）
-- tencent/Hy4-preview（collinear-ai-cwe-bench#2）
+- Claude Sonnet 5.5（llmstats_rank_code#3）
 
 ---
 
 ## 20）前端与网页开发
 
-**域**：编程　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：编程　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -818,16 +799,14 @@
 | 30 | DeepSeek-V4.1-Flash-20260910 (Max) | 29.5 | 2 | webdev_overall#30 · webdev_webdev_html#29 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Fable 5（llmstats_rank_frontend_development#1）
-- meta/muse-wonder（openrouter_design_arena_models_website#1）
 - Claude Mythos Preview（llmstats_rank_frontend_development#2）
-- meta/muse-spark-1.3（openrouter_design_arena_models_website#2）
 - Ember-1（llmstats_rank_frontend_development#3）
 
 ---
 
 ## 21）科研与科学计算代码
 
-**域**：编程　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：6/6 张（有效 5 张）　|　每榜取 Top30 切片
+**域**：编程　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -857,10 +836,10 @@
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Mythos 5.2（llmstats_rank_science#1）
-- moonshotai/Kimi-K3.1-Pro（harborframework-terminal-bench-science#1）
 - deepseek-ai/DeepSeek-V4.1-Flash（google-physical-engineerings-last-exam#2）
-- deepseek-ai/DeepSeek-V4.1-Flash-1017（harborframework-terminal-bench-science#2）
 - zai-org/GLM-5.1（internscience-researchclawbench#2）
+- Qwen/Qwen3-Coder-480B-A35B-Instruct（google-physical-engineerings-last-exam#3）
+- moonshotai/Kimi-K2.6（internscience-researchclawbench#3）
 
 ---
 
@@ -910,7 +889,7 @@
 
 ## 23）基础数学应用
 
-**域**：数学推理　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张（有效 3 张）　|　每榜取 Top30 切片
+**域**：数学推理　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -941,10 +920,7 @@
 **达标模型**：24 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- XiaomiMiMo/MiMo-V2.5-Pro（openai-gsm8k#1）
 - Kimi K2 Instruct（llmstats_bench_gsm8k#2）
-- meta-llama/Llama-3.1-405B（openai-gsm8k#2）
-- inclusionAI/LLaDA2.0-flash（openai-gsm8k#3）
 - o1（llmstats_bench_gsm8k#3）
 
 ---
@@ -995,7 +971,7 @@
 
 ## 25）抽象与空间推理
 
-**域**：数学推理　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张（有效 3 张）　|　每榜取 Top30 切片
+**域**：数学推理　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1018,17 +994,15 @@
 **达标模型**：16 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- Qwen/Qwen3-Omni-30B-A3B-Thinking（mbzuai-longshot-bench#1）
 - o3-mini（llmstats_bench_livebench#1）
 - Qwen3.8 Max（llmstats_rank_spatial_reasoning#2）
-- mistralai/Voxtral-Mini-3B-2507（mbzuai-longshot-bench#2）
 - Qwen3.8-Flash-Next（llmstats_rank_spatial_reasoning#3）
 
 ---
 
 ## 26）通用推理
 
-**域**：数学推理　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
+**域**：数学推理　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1070,7 +1044,7 @@
 
 ## 27）表格数据分析
 
-**域**：数据　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张（有效 3 张）　|　每榜取 Top30 切片
+**域**：数据　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1101,17 +1075,15 @@
 **达标模型**：24 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- FINAL-Bench/Darwin-27B-ZTC-v5（localllama-typed-decisions#1）
-- Kumo-Tabular (default)（tabarena_elo#1）
 - LFM3-1.7B（llmstats_rank_structured_output#1）
-- FINAL-Bench/Darwin-27B-RSI-Decision（localllama-typed-decisions#2）
-- LimiX-2 (default)（tabarena_elo#2）
+- Qwen3.6 Plus（llmstats_rank_structured_output#2）
+- Qwen3.7-Plus（llmstats_rank_structured_output#3）
 
 ---
 
 ## 28）数据可视化
 
-**域**：数据　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
+**域**：数据　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1155,7 +1127,7 @@
 
 ## 29）检索增强与语义召回
 
-**域**：数据　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：6/6 张　|　每榜取 Top30 切片
+**域**：数据　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：6/6 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1200,7 +1172,7 @@
 
 ## 30）金融建模与量化分析
 
-**域**：行业　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：10/10 张（有效 8 张）　|　每榜取 Top30 切片
+**域**：行业　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：8/8 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1236,16 +1208,16 @@
 | 30 | Muse Spark 1.1 | 15.8 | 4 | llmstats_bench_finance_agent_v2#3 · llmstats_rank_finance#25 · text_industry_business_and_management_and_financial_operations#22 · llmstats_rank_math#13 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Mythos Preview（llmstats_rank_math#1）
-- FINAL-Bench/Darwin-27B-ZTC-v5（localllama-typed-decisions#1）
 - Gemini 4 Argon (High)（arena_text_industry_business_and_management_and_financial_operations#1）
-- deepseek-ai/DeepSeek-V4.1-Flash（matharena-aime-2026#1）
 - o3-mini（llmstats_bench_math#1）
+- Claude Fable 5.2（llmstats_rank_math#2）
+- Gemini 4 Carbon (High)（arena_text_industry_business_and_management_and_financial_operations#2）
 
 ---
 
 ## 31）法律文书与合规
 
-**域**：行业　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：6/6 张（有效 5 张）　|　每榜取 Top30 切片
+**域**：行业　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1278,17 +1250,17 @@
 **达标模型**：26 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- Qwen3.7 Max（llmstats_rank_legal#1）
 - crosbylegal/gemini-4-argon（crosbylegal-redlinebench#1）
 - Gemini 4 Carbon (High)（arena_text_industry_legal_and_government#2）
-- Qwen3.7-Plus（llmstats_rank_legal#2）
 - crosbylegal/claude-opus-5（crosbylegal-redlinebench#2）
+- deepseek-ai/DeepSeek-R1（lexam-benchmark-lexam#2）
+- thinkingmachines/Inkling（joelniklaus-lexam-hard#2）
 
 ---
 
 ## 32）医疗健康咨询
 
-**域**：行业　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
+**域**：行业　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1332,7 +1304,7 @@
 
 ## 33）教学与作业辅导
 
-**域**：行业　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：行业　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1368,16 +1340,14 @@
 | 30 | Claude Sonnet 4.6 | 28.5 | 2 | vision_homework#27 · vision_diagram#30 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Sakana Namazu（llmstats_bench_mmlu_pro#1）
-- internlm/Intern-S2-Preview-397B（tiger-lab-mmlu-pro#1）
-- FINAL-Bench/Darwin-180B-RSI（tiger-lab-mmlu-pro#2）
 - Qwen3.7 Max（llmstats_bench_mmlu_pro#2）
-- MiniMaxAI/MiniMax-M2.1（tiger-lab-mmlu-pro#3）
+- Qwen3.7-Plus（llmstats_bench_mmlu_pro#3）
 
 ---
 
 ## 34）科研辅助
 
-**域**：行业　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
+**域**：行业　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1416,49 +1386,45 @@
 
 ## 35）商业分析与运营
 
-**域**：行业　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张（有效 2 张）　|　每榜取 Top30 切片
+**域**：行业　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
-| 1 | Gemini 4 Argon (High) | 1.0 | 2 | text_industry_business_and_management_and_financial_operations#1 · text_factuality_industry_business_and_management_and_financial_operations#1 |
-| 2 | Claude Opus 4.6 (High) | 4.5 | 2 | text_industry_business_and_management_and_financial_operations#4 · text_factuality_industry_business_and_management_and_financial_operations#5 |
-| 3 | Claude Fable 5.1 (Max) | 5.5 | 2 | text_industry_business_and_management_and_financial_operations#7 · text_factuality_industry_business_and_management_and_financial_operations#4 |
-| 4 | Claude Opus 5 (Max) | 5.5 | 2 | text_industry_business_and_management_and_financial_operations#3 · text_factuality_industry_business_and_management_and_financial_operations#8 |
-| 5 | Muse Wonder (Max) | 6.0 | 2 | text_industry_business_and_management_and_financial_operations#10 · text_factuality_industry_business_and_management_and_financial_operations#2 |
-| 6 | Claude Opus 5.5 (High) | 7.0 | 2 | text_industry_business_and_management_and_financial_operations#8 · text_factuality_industry_business_and_management_and_financial_operations#6 |
-| 7 | Claude Opus 4.6 | 8.0 | 2 | text_industry_business_and_management_and_financial_operations#6 · text_factuality_industry_business_and_management_and_financial_operations#10 |
-| 8 | Claude Opus 5 (High) | 9.5 | 2 | text_industry_business_and_management_and_financial_operations#5 · text_factuality_industry_business_and_management_and_financial_operations#14 |
-| 9 | Claude Opus 4.7 (High) | 11.0 | 2 | text_industry_business_and_management_and_financial_operations#9 · text_factuality_industry_business_and_management_and_financial_operations#13 |
-| 10 | GPT-5.4 (High) | 11.0 | 2 | text_industry_business_and_management_and_financial_operations#19 · text_factuality_industry_business_and_management_and_financial_operations#3 |
-| 11 | Muse Spark 1.2 (xHigh) | 11.5 | 2 | text_industry_business_and_management_and_financial_operations#11 · text_factuality_industry_business_and_management_and_financial_operations#12 |
-| 12 | GPT-5.5 (High) | 12.0 | 2 | text_industry_business_and_management_and_financial_operations#17 · text_factuality_industry_business_and_management_and_financial_operations#7 |
-| 13 | Claude Fable 5 (High) | 13.5 | 2 | text_industry_business_and_management_and_financial_operations#16 · text_factuality_industry_business_and_management_and_financial_operations#11 |
-| 14 | Muse Spark 1.3 (Max) | 13.5 | 2 | text_industry_business_and_management_and_financial_operations#12 · text_factuality_industry_business_and_management_and_financial_operations#15 |
-| 15 | GPT-5.5 | 15.0 | 2 | text_industry_business_and_management_and_financial_operations#21 · text_factuality_industry_business_and_management_and_financial_operations#9 |
-| 16 | Qwen3.8-Max | 17.0 | 2 | text_industry_business_and_management_and_financial_operations#14 · text_factuality_industry_business_and_management_and_financial_operations#20 |
-| 17 | Claude Opus 4.7 | 18.0 | 2 | text_industry_business_and_management_and_financial_operations#18 · text_factuality_industry_business_and_management_and_financial_operations#18 |
-| 18 | Gemini 3.7 Flash (High) | 18.0 | 2 | text_industry_business_and_management_and_financial_operations#15 · text_factuality_industry_business_and_management_and_financial_operations#21 |
-| 19 | Gemini 3.8 Flash (High) | 20.5 | 2 | text_industry_business_and_management_and_financial_operations#13 · text_factuality_industry_business_and_management_and_financial_operations#28 |
-| 20 | Kimi K3 (Max) | 23.0 | 2 | text_industry_business_and_management_and_financial_operations#23 · text_factuality_industry_business_and_management_and_financial_operations#23 |
-| 21 | DeepSeek-V4.1-Flash-20260910 (Max) | 23.5 | 2 | text_industry_business_and_management_and_financial_operations#30 · text_factuality_industry_business_and_management_and_financial_operations#17 |
-| 22 | Qwen3.5-Max-Preview | 24.0 | 2 | text_industry_business_and_management_and_financial_operations#29 · text_factuality_industry_business_and_management_and_financial_operations#19 |
-| 23 | Gemini 3.5 Flash (High) | 25.5 | 2 | text_industry_business_and_management_and_financial_operations#26 · text_factuality_industry_business_and_management_and_financial_operations#25 |
-| 24 | MiMo-V2.6-Pro | 25.5 | 2 | text_industry_business_and_management_and_financial_operations#25 · text_factuality_industry_business_and_management_and_financial_operations#26 |
-| 25 | Gemini 3.6 Flash (High) | 27.5 | 2 | text_industry_business_and_management_and_financial_operations#28 · text_factuality_industry_business_and_management_and_financial_operations#27 |
-**达标模型**：25 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
-
-**⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- FINAL-Bench/Darwin-27B-ZTC（multimodalart-decision-index-leaderboard#1）
-- Qwen3.7 Max（llmstats_rank_economics#1）
-- Gemini 4 Carbon (High)（arena_text_industry_business_and_management_and_financial_operations#2）
-- Qwen3.6 Plus（llmstats_rank_economics#2）
-- Qwen3.7-Plus（llmstats_rank_economics#3）
-
+| 1 | Gemini 4 Argon (High) | 1.0 | 3 | text_industry_business_and_management_and_financial_operations#1 · text_factuality_industry_business_and_management_and_financial_operations#1 · text_style_control_industry_business_and_management_and_financial_operations#1 |
+| 2 | Gemini 4 Carbon (High) | 2.0 | 2 | text_industry_business_and_management_and_financial_operations#2 · text_style_control_industry_business_and_management_and_financial_operations#2 |
+| 3 | Muse Wonder (Max) | 5.3 | 3 | text_industry_business_and_management_and_financial_operations#10 · text_factuality_industry_business_and_management_and_financial_operations#2 · text_style_control_industry_business_and_management_and_financial_operations#4 |
+| 4 | Claude Opus 4.6 (High) | 5.7 | 3 | text_industry_business_and_management_and_financial_operations#4 · text_factuality_industry_business_and_management_and_financial_operations#5 · text_style_control_industry_business_and_management_and_financial_operations#8 |
+| 5 | Claude Opus 4.6 | 8.3 | 3 | text_industry_business_and_management_and_financial_operations#6 · text_factuality_industry_business_and_management_and_financial_operations#10 · text_style_control_industry_business_and_management_and_financial_operations#9 |
+| 6 | Claude Opus 4.7 (High) | 8.3 | 3 | text_industry_business_and_management_and_financial_operations#9 · text_factuality_industry_business_and_management_and_financial_operations#13 · text_style_control_industry_business_and_management_and_financial_operations#3 |
+| 7 | Claude Opus 5.5 (High) | 8.7 | 3 | text_industry_business_and_management_and_financial_operations#8 · text_factuality_industry_business_and_management_and_financial_operations#6 · text_style_control_industry_business_and_management_and_financial_operations#12 |
+| 8 | Claude Fable 5.1 (Max) | 9.0 | 3 | text_industry_business_and_management_and_financial_operations#7 · text_factuality_industry_business_and_management_and_financial_operations#4 · text_style_control_industry_business_and_management_and_financial_operations#16 |
+| 9 | Muse Spark 1.2 (xHigh) | 9.3 | 3 | text_industry_business_and_management_and_financial_operations#11 · text_factuality_industry_business_and_management_and_financial_operations#12 · text_style_control_industry_business_and_management_and_financial_operations#5 |
+| 10 | Claude Fable 5 (High) | 11.0 | 3 | text_industry_business_and_management_and_financial_operations#16 · text_factuality_industry_business_and_management_and_financial_operations#11 · text_style_control_industry_business_and_management_and_financial_operations#6 |
+| 11 | Muse Spark 1.3 (Max) | 12.3 | 3 | text_industry_business_and_management_and_financial_operations#12 · text_factuality_industry_business_and_management_and_financial_operations#15 · text_style_control_industry_business_and_management_and_financial_operations#10 |
+| 12 | Claude Opus 5 (Max) | 12.7 | 3 | text_industry_business_and_management_and_financial_operations#3 · text_factuality_industry_business_and_management_and_financial_operations#8 · text_style_control_industry_business_and_management_and_financial_operations#27 |
+| 13 | GPT-5.5 (High) | 12.7 | 3 | text_industry_business_and_management_and_financial_operations#17 · text_factuality_industry_business_and_management_and_financial_operations#7 · text_style_control_industry_business_and_management_and_financial_operations#14 |
+| 14 | Claude Opus 5 (High) | 14.0 | 3 | text_industry_business_and_management_and_financial_operations#5 · text_factuality_industry_business_and_management_and_financial_operations#14 · text_style_control_industry_business_and_management_and_financial_operations#23 |
+| 15 | Kimi K3.1 Pro (Max) | 15.5 | 2 | text_industry_business_and_management_and_financial_operations#24 · text_style_control_industry_business_and_management_and_financial_operations#7 |
+| 16 | Claude Opus 4.7 | 15.7 | 3 | text_industry_business_and_management_and_financial_operations#18 · text_factuality_industry_business_and_management_and_financial_operations#18 · text_style_control_industry_business_and_management_and_financial_operations#11 |
+| 17 | GPT-5.4 (High) | 17.0 | 3 | text_industry_business_and_management_and_financial_operations#19 · text_factuality_industry_business_and_management_and_financial_operations#3 · text_style_control_industry_business_and_management_and_financial_operations#29 |
+| 18 | Muse Spark 1.1 | 17.5 | 2 | text_industry_business_and_management_and_financial_operations#22 · text_style_control_industry_business_and_management_and_financial_operations#13 |
+| 19 | GPT-5.5 | 18.3 | 3 | text_industry_business_and_management_and_financial_operations#21 · text_factuality_industry_business_and_management_and_financial_operations#9 · text_style_control_industry_business_and_management_and_financial_operations#25 |
+| 20 | Gemini 3.7 Flash (High) | 19.0 | 3 | text_industry_business_and_management_and_financial_operations#15 · text_factuality_industry_business_and_management_and_financial_operations#21 · text_style_control_industry_business_and_management_and_financial_operations#21 |
+| 21 | Qwen3.8-Max | 19.3 | 3 | text_industry_business_and_management_and_financial_operations#14 · text_factuality_industry_business_and_management_and_financial_operations#20 · text_style_control_industry_business_and_management_and_financial_operations#24 |
+| 22 | Gemini 3.8 Flash (High) | 20.3 | 3 | text_industry_business_and_management_and_financial_operations#13 · text_factuality_industry_business_and_management_and_financial_operations#28 · text_style_control_industry_business_and_management_and_financial_operations#20 |
+| 23 | Claude Opus 4.8 (High) | 20.5 | 2 | text_factuality_industry_business_and_management_and_financial_operations#24 · text_style_control_industry_business_and_management_and_financial_operations#17 |
+| 24 | GPT-5.6 Sol (xHigh) | 20.5 | 2 | text_factuality_industry_business_and_management_and_financial_operations#22 · text_style_control_industry_business_and_management_and_financial_operations#19 |
+| 25 | Kimi K3 (Max) | 21.3 | 3 | text_industry_business_and_management_and_financial_operations#23 · text_factuality_industry_business_and_management_and_financial_operations#23 · text_style_control_industry_business_and_management_and_financial_operations#18 |
+| 26 | DeepSeek-V4.1-Flash-20260910 (Max) | 23.5 | 2 | text_industry_business_and_management_and_financial_operations#30 · text_factuality_industry_business_and_management_and_financial_operations#17 |
+| 27 | Qwen3.5-Max-Preview | 24.0 | 2 | text_industry_business_and_management_and_financial_operations#29 · text_factuality_industry_business_and_management_and_financial_operations#19 |
+| 28 | Gemini 3.5 Flash (High) | 25.5 | 2 | text_industry_business_and_management_and_financial_operations#26 · text_factuality_industry_business_and_management_and_financial_operations#25 |
+| 29 | MiMo-V2.6-Pro | 25.5 | 2 | text_industry_business_and_management_and_financial_operations#25 · text_factuality_industry_business_and_management_and_financial_operations#26 |
+| 30 | Gemini 3.6 Flash (High) | 27.5 | 2 | text_industry_business_and_management_and_financial_operations#28 · text_factuality_industry_business_and_management_and_financial_operations#27 |
 ---
 
 ## 36）会议纪要与摘要
 
-**域**：办公　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张（有效 3 张）　|　每榜取 Top30 切片
+**域**：办公　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1493,17 +1459,14 @@
 **达标模型**：28 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- KDLAI/KDL-Frontier-Parser-nano-v2（llamaindex-parsebench#1）
 - GPT-5.5 (Search)（arena_search_factuality_overall#2）
-- nvidia/Nemotron-3.5-Parse（llamaindex-parsebench#2）
 - Qwen3.8-Max（arena_search_factuality_overall#3）
-- lightonai/LightOnOCR-3-4B（llamaindex-parsebench#3）
 
 ---
 
 ## 37）演示文稿生成
 
-**域**：办公　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
+**域**：办公　|　**口径**：偏好口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1541,7 +1504,7 @@
 
 ## 38）电子表格与办公自动化
 
-**域**：办公　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
+**域**：办公　|　**口径**：偏好口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1581,7 +1544,7 @@
 
 ## 39）PDF 与表单处理
 
-**域**：办公　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张（有效 3 张）　|　每榜取 Top30 切片
+**域**：办公　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：3/3 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1603,15 +1566,15 @@
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - FINAL-Bench/Darwin-180B-RSI（delores-lin-mdpbench#1）
 - SoMarkAI/OXR-1.0（allenai-olmocr-bench#1）
-- anthropic/claude-fable-5.2（openrouter_design_arena_agents_pdf#1）
 - Qwen/Qwen3.5-397B-A17B（delores-lin-mdpbench#2）
-- anthropic/claude-opus-5.5（openrouter_design_arena_agents_pdf#2）
+- infly/Infinity-Parser2-Pro（allenai-olmocr-bench#2）
+- moonshotai/Kimi-K3（delores-lin-mdpbench#3）
 
 ---
 
 ## 40）函数调用与工具使用
 
-**域**：智能体　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：智能体　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1644,15 +1607,15 @@
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Mythos 5.2（llmstats_rank_tool_calling#1）
 - Muse Spark Open（llmstats_bench_mcp_atlas#1）
-- XiaomiMiMo/MiMo-V2.6-Pro-RL（hkust-nlp-toolathlon#1）
 - Claude Fable 5.2（llmstats_rank_tool_calling#2）
 - Ling 3.0 Flash（llmstats_bench_bfcl_v4#2）
+- Claude Sonnet 5.5（llmstats_rank_tool_calling#3）
 
 ---
 
 ## 41）GUI 与计算机操作 Agent
 
-**域**：智能体　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：6/6 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：智能体　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1674,9 +1637,9 @@
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Fable 5.2（llmstats_rank_agents#1）
 - Claude Fable 5.2 (xHigh)（arena_webdev_overall#1）
-- beipo-ai/NorthCUA-Pro（likaixin-screenspot-pro#1）
-- robbyant/lingbot-world-fast（meituan-longcat-wbench#1）
 - Claude Mythos 5.2（llmstats_rank_agents#2）
+- Claude Opus 5.5 (Max)（arena_webdev_overall#2）
+- Claude Opus 5.5（llmstats_rank_agents#3）
 
 ---
 
@@ -1727,7 +1690,7 @@
 
 ## 43）长程任务协调编排
 
-**域**：智能体　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：7/7 张（有效 6 张）　|　每榜取 Top30 切片
+**域**：智能体　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：6/6 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1763,17 +1726,15 @@
 **达标模型**：29 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- Claude Fable 5.2（llmstats_rank_agents#1）
 - deepseek-ai/DeepSeek-V4.1-Flash（harborframework-terminal-bench-2-1#1）
-- Claude Mythos 5.2（llmstats_rank_agents#2）
 - deepseek-ai/DeepSeek-V4.1-Flash-1017（agents-last-exam-agents-last-exam#2）
-- Claude Opus 5.5（llmstats_rank_agents#3）
+- mindlab-research/Macaron-V1.1（hkust-nlp-toolathlon#3）
 
 ---
 
 ## 44）客服与对话 Agent
 
-**域**：智能体　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
+**域**：智能体　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1816,7 +1777,7 @@
 
 ## 45）图像理解与 VQA
 
-**域**：多模态　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：多模态　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1852,16 +1813,15 @@
 | 30 | Claude Opus 4.8 | 22.7 | 3 | vision_overall#28 · vision_style_control_overall#30 · llmstats_rank_vision#10 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Fable 5.2（llmstats_rank_vision#1）
-- moonshotai/Kimi-K3.1-Pro（mmmu-mmmu-pro#1）
 - Claude Opus 5.5（llmstats_rank_vision#2）
-- FINAL-Bench/Darwin-180B-RSI（mmmu-mmmu-pro#2）
 - Claude Fable 5.1（llmstats_rank_vision#3）
+- Gemini 3.5 Flash（llmstats_bench_mmmu_pro#3）
 
 ---
 
 ## 46）OCR 与图表解析
 
-**域**：多模态　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：多模态　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1897,16 +1857,13 @@
 | 30 | GPT-5.6 Sol (xHigh) | 24.0 | 2 | vision_style_control_ocr#20 · vision_diagram#28 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Mythos Preview（llmstats_bench_charxiv_r#1）
-- SoMarkAI/OXR-1.0（allenai-olmocr-bench#1）
 - Kimi K3（llmstats_bench_charxiv_r#2）
-- infly/Infinity-Parser2-Pro（allenai-olmocr-bench#2）
-- ProKope-AI/ProKope-4B-Eagle-Eye（allenai-olmocr-bench#3）
 
 ---
 
 ## 47）文生图
 
-**域**：多模态　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
+**域**：多模态　|　**口径**：偏好口径　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1944,7 +1901,7 @@
 
 ## 48）图像编辑
 
-**域**：多模态　|　**口径**：偏好口径　|　**证据强度**：证据中　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
+**域**：多模态　|　**口径**：偏好口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -1986,7 +1943,7 @@
 
 ## 49）视频生成与理解
 
-**域**：多模态　|　**口径**：混合口径　|　**证据强度**：证据中　|　**窗口内合成榜**：6/6 张（有效 4 张）　|　每榜取 Top30 切片
+**域**：多模态　|　**口径**：混合口径　|　**证据强度**：证据强　|　**窗口内合成榜**：4/4 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -2017,16 +1974,14 @@
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - HiDream-O1-Video（vbench_t2v_total#1）
-- MiniMaxAI/MiniMax-M3（mme-benchmarks-video-mme-v2#1）
-- Seed 2.1 Pro（llmstats_rank_video#1）
-- Qwen3.5-122B-A10B（llmstats_rank_video#2）
 - Vivy-R-Vision-3B（vbench_t2v_total#2）
+- IPOW（vbench_t2v_total#3）
 
 ---
 
 ## 50）语音识别与理解
 
-**域**：语音　|　**口径**：客观实测　|　**证据强度**：证据中　|　**窗口内合成榜**：6/6 张（有效 5 张）　|　每榜取 Top30 切片
+**域**：语音　|　**口径**：客观实测　|　**证据强度**：证据强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -2051,50 +2006,10 @@
 **达标模型**：18 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
-- Qwen3.8 Omni Flash（llmstats_rank_audio#1）
 - gnani/gnani（artpark-iisc-vaani-benchmark-v1-0#1）
 - inclusionAI/Ming-3.0-tts-0.5B（tts_en_main#1）
 - zoom/scribe_v2.1_pro（asr_en_main#1）
-- Nova 2 Omni（llmstats_rank_audio#2）
+- OpenMOSS-Team/MOSS-Transcribe-preview-2B（hf-audio-open-asr-leaderboard#2）
+- OtterAI/speech-v3.1（asr_en_main#2）
 
 ---
-
-## 附录：无贡献主榜
-
-> 共 **33** 张榜随场景列出，但**对合成结果贡献 0 个模型**。原因：合成按模型名精确匹配，HF `org/model`、LLM Stats 裸名、OpenRouter 小写 slug 三族命名互不相交。这些榜不影响名次，只是让上方「窗口内合成榜」的**有效榜数**少于标注总数；换更长窗口无法改善（属命名族问题，非新鲜度问题）。
-
-| 场景 | 无贡献榜 |
-|---|---|
-| 1）英文写作 | `llmstats_rank_writing` |
-| 3）创意写作 | `llmstats_rank_creativity` |
-| 5）指令遵循 | `official_liquidai-ifstruct-v1-0` |
-| 13）文档问答与信息抽取 | `arena_document_overall` |
-| 15）通用代码生成 | `llmstats_bench_humaneval` |
-| 15）通用代码生成 | `llmstats_bench_livecodebench_v6` |
-| 18）多语言代码编辑 | `official_swe-bench-swe-bench-multilingual` |
-| 19）安全编码与漏洞修复 | `official_collinear-ai-cwe-bench` |
-| 19）安全编码与漏洞修复 | `official_futurema-evasionbench` |
-| 19）安全编码与漏洞修复 | `official_harness-hub-safeagents-judge-bench` |
-| 20）前端与网页开发 | `openrouter_design_arena_models_website` |
-| 21）科研与科学计算代码 | `official_harborframework-terminal-bench-science` |
-| 23）基础数学应用 | `official_openai-gsm8k` |
-| 25）抽象与空间推理 | `official_mbzuai-longshot-bench` |
-| 27）表格数据分析 | `tabarena_elo` |
-| 27）表格数据分析 | `official_localllama-typed-decisions` |
-| 30）金融建模与量化分析 | `official_matharena-aime-2026` |
-| 30）金融建模与量化分析 | `official_localllama-typed-decisions` |
-| 31）法律文书与合规 | `llmstats_rank_legal` |
-| 33）教学与作业辅导 | `official_tiger-lab-mmlu-pro` |
-| 35）商业分析与运营 | `llmstats_rank_economics` |
-| 35）商业分析与运营 | `official_multimodalart-decision-index-leaderboard` |
-| 36）会议纪要与摘要 | `official_llamaindex-parsebench` |
-| 39）PDF 与表单处理 | `openrouter_design_arena_agents_pdf` |
-| 40）函数调用与工具使用 | `official_hkust-nlp-toolathlon` |
-| 41）GUI 与计算机操作 Agent | `official_likaixin-screenspot-pro` |
-| 41）GUI 与计算机操作 Agent | `official_meituan-longcat-wbench` |
-| 43）长程任务协调编排 | `llmstats_rank_agents` |
-| 45）图像理解与 VQA | `official_mmmu-mmmu-pro` |
-| 46）OCR 与图表解析 | `official_allenai-olmocr-bench` |
-| 49）视频生成与理解 | `official_mme-benchmarks-video-mme-v2` |
-| 49）视频生成与理解 | `llmstats_rank_video` |
-| 50）语音识别与理解 | `llmstats_rank_audio` |

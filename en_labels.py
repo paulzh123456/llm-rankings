@@ -362,3 +362,110 @@ def name_en(cid: str, name: str | None) -> str:
 
 def has_cjk(text: str | None) -> bool:
     return bool(CJK_RX.search(text or ""))
+
+
+# ── 5. 数据源名（20 个里 4 个含中文，其余原文即英文）────────────────────────
+SOURCE_EN: dict[str, str] = {
+    "HF 官方基准排行榜（eval_results 自动聚合）":
+        "HF Official Benchmarks (auto-aggregated eval_results)",
+    "LLM Stats（TrueSkill 跨基准综合）": "LLM Stats (TrueSkill cross-benchmark)",
+    "LLM Stats（单基准实测）": "LLM Stats (single-benchmark measured)",
+    "OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）":
+        "OpenRouter model catalog (incl. aggregated Artificial Analysis / Design Arena)",
+}
+
+
+def source_en(source: str | None) -> str:
+    """数据源英文名：已登记用登记值；本身无中文则原样返回。"""
+    s = (source or "").strip()
+    if not s:
+        return ""
+    if s in SOURCE_EN:
+        return SOURCE_EN[s]
+    return s if not CJK_RX.search(s) else _replace_segments(s)
+
+
+# ── 6. 双源对照的配对标签（15 组里 4 个含中文）──────────────────────────────
+PAIR_LABEL_EN: dict[str, str] = {
+    'SWE-Bench Verified（同基准，双源口径对比）': 'SWE-Bench Verified (same benchmark; two sources)',
+    'SWE-Bench Pro（同基准）': 'SWE-Bench Pro (same benchmark)',
+    'SWE-Bench Multilingual（同基准）': 'SWE-Bench Multilingual (same benchmark)',
+    'Terminal-Bench 2.1（同基准）': 'Terminal-Bench 2.1 (same benchmark)',
+    'DeepSWE 同族（版本略有差异）': 'DeepSWE (same family; slightly different versions)',
+    'GPQA（同基准）': 'GPQA (same benchmark)',
+    'MMLU-Pro（同基准）': 'MMLU-Pro (same benchmark)',
+    "Humanity's Last Exam（同基准）": "Humanity's Last Exam (same benchmark)",
+    'AIME 2026（同赛事）': 'AIME 2026 (same contest)',
+    'MMMU-Pro（同基准）': 'MMMU-Pro (same benchmark)',
+    '编程能力：HF 人类偏好 vs LLM Stats 跨榜综合（口径不同，看方向一致性）': 'Coding: HF human preference vs LLM Stats cross-board combined (different calibers; compare direction only)',
+    'Toolathlon（工具编排，同基准）': 'Toolathlon (tool orchestration; same benchmark)',
+    'Terminal-Bench 2.0（同基准）': 'Terminal-Bench 2.0 (same benchmark)',
+    'ScreenSpot Pro（GUI 定位，同基准）': 'ScreenSpot Pro (GUI grounding; same benchmark)',
+    'GSM8K（同基准）': 'GSM8K (same benchmark)',
+}
+
+
+def pair_label_en(label: str | None) -> str:
+    lab = (label or "").strip()
+    if not lab:
+        return ""
+    if lab in PAIR_LABEL_EN:
+        return PAIR_LABEL_EN[lab]
+    return lab if not CJK_RX.search(lab) else _replace_segments(lab)
+
+
+# ── 7. 派工速查表的 40 个场景名 ────────────────────────────────────────────
+TASK_ROUTE_EN: dict[str, str] = {
+    "GUI 屏幕定位（电脑操作 Agent）": "GUI grounding (computer-use agent)",
+    "OCR / 图表理解": "OCR / chart understanding",
+    "SWE-bench Pro（复杂工程）": "SWE-bench Pro (complex engineering)",
+    "中文任务": "Chinese-language tasks",
+    "人类终极考试（HLE 前沿知识）": "Humanity's Last Exam (HLE, frontier knowledge)",
+    "修真实 GitHub issue / 改现有代码库": "Fix real GitHub issues / edit existing repos",
+    "函数调用 / 工具使用（BFCL v4）": "Function calling / tool use (BFCL v4)",
+    "图像编辑": "Image editing",
+    "图片/图表/文档的视觉理解": "Visual understanding of images / charts / documents",
+    "基础数学应用题（GSM8K）": "Elementary math word problems (GSM8K)",
+    "多步 Agent：工具调用与任务完成": "Multi-step agent: tool use & task completion",
+    "多语言代码库修复": "Multilingual repo repair",
+    "多语言文档解析": "Multilingual document parsing",
+    "安全漏洞修复": "Security vulnerability fixing",
+    "数学竞赛（AIME 2026）": "Math competition (AIME 2026)",
+    "数学竞赛（HMMT Feb 2026）": "Math competition (HMMT Feb 2026)",
+    "文本嵌入（聚类/分类/语义相似）":
+        "Text embeddings (clustering / classification / similarity)",
+    "文本检索（RAG 召回）": "Text retrieval (RAG recall)",
+    "文档解析（PDF→Markdown）": "Document parsing (PDF → Markdown)",
+    "文生图": "Text-to-image",
+    "文生视频（质量）": "Text-to-video (quality)",
+    "日常对话 / 写作 / 头脑风暴（要『好用』）":
+        "Everyday chat / writing / brainstorming (helpfulness)",
+    "终端 Agent（Terminal-Bench 2.1）": "Terminal agent (Terminal-Bench 2.1)",
+    "综合学科知识（MMLU-Pro）": "General academic knowledge (MMLU-Pro)",
+    "编程能力（跨榜综合，看整体实力）": "Coding (cross-board combined, overall strength)",
+    "网页开发（可运行网页）": "Web development (runnable pages)",
+    "联网搜索问答": "Web-search question answering",
+    "自然语言推理/判断": "Natural language inference / judgment",
+    "行业文本：医疗健康": "Industry text: healthcare",
+    "行业文本：商业/金融": "Industry text: business / finance",
+    "行业文本：法律与政府": "Industry text: law & government",
+    "行业文本：软件/IT": "Industry text: software / IT",
+    "表格数据建模": "Tabular data modeling",
+    "视频理解": "Video understanding",
+    "语音合成（英文）": "Text-to-speech (English)",
+    "语音转文字（英文）": "Speech-to-text (English)",
+    "金融域工具调用 Agent（tau3-banking）": "Finance tool-use agent (tau3-banking)",
+    "长文档问答 / 处理": "Long-document Q&A / processing",
+    "长程软件工程（DeepSWE）": "Long-horizon software engineering (DeepSWE)",
+    "高难科学问答（GPQA Diamond）": "Hard science Q&A (GPQA Diamond)",
+}
+
+
+def route_task_en(task: str | None) -> str:
+    t = (task or "").strip()
+    if not t:
+        return ""
+    if t in TASK_ROUTE_EN:
+        return TASK_ROUTE_EN[t]
+    return t if not CJK_RX.search(t) else _replace_segments(t)
+
