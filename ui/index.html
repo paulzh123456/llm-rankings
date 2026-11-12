@@ -3263,12 +3263,33 @@ function normModel(name) {
   s = stripDateSuffix(s);
   return s.replace(/[^a-z0-9]+/g, "");
 }
-/* 展示用模型名：去掉厂商前缀 `MiniMaxAI/`，模型名本体（含 `(Max)` / `(High)` 与
-   `o1 (OpenAI)` 这类括号后缀）原样保留；只影响显示，不影响归一化 key 与匹配。 */
+/* 括号里是不是「纯日期/版本快照」：2024 / 20250514 / 2402 / 2024-12-17 / 12-2024 / 2024-12 / 12-17。
+   只认这些形态，(Max)/(High)/(14B Instruct)/(OpenAI) 一律不算。 */
+function isDateishParen(t) {
+  var x = String(t || "").trim();
+  if (/^(19|20)\d{2}$/.test(x)) return true;                      /* 年份 2024 */
+  if (/^\d{8}$/.test(x)) return /^(19|20)\d{6}$/.test(x);         /* YYYYMMDD */
+  if (/^\d{6}$/.test(x)) return /^(19|20)\d{2}(0[1-9]|1[0-2])$/.test(x); /* YYYYMM（202506） */
+  if (/^\d{4}$/.test(x)) return isDateSuffix4(x);                 /* YYMM / MMDD */
+  if (/^\d{2}[-_/]\d{2}[-_/]\d{4}$/.test(x)) return true;         /* DD-MM-YYYY */
+  if (/^\d{4}[-_/]\d{2}[-_/]\d{2}$/.test(x)) return true;         /* YYYY-MM-DD */
+  if (/^\d{2}[-_/]\d{4}$/.test(x)) return true;                   /* MM-YYYY */
+  if (/^\d{4}[-_/]\d{2}$/.test(x)) return true;                   /* YYYY-MM */
+  if (/^\d{2}[-_/]\d{2}$/.test(x)) return true;                   /* MM-DD */
+  return false;
+}
+/* 展示用模型名：去厂商前缀 `MiniMaxAI/`；再去掉尾部的纯日期/版本括号（`(2402)`、`(2024-12-17)`）。
+   模型名本体、`(Max)/(High)` 推理档、`o1 (OpenAI)` 这类厂商括注都保留；只影响显示，不改 key 与匹配。 */
 function displayModelName(name) {
   var s = String(name || "").trim();
   var i = s.indexOf("/");
-  return i >= 0 ? s.slice(i + 1) : s;
+  if (i >= 0) s = s.slice(i + 1);
+  for (var n = 0; n < 2; n++) {                                   /* 最多剥两层，如 (Max) (2402) 之外的连续日期 */
+    s = s.replace(/\s*[\(\[]([^()\[\]]{1,14})[\)\]]\s*$/, function (m, inner) {
+      return isDateishParen(inner) ? "" : m;
+    });
+  }
+  return s.trim();
 }
 /* ---------- 模型查询 / N 模型对比 ----------
    数据全部来自构建层的 D.meta.model_stats（口径已统一：上榜=不同榜、价格目录不计入能力统计、
