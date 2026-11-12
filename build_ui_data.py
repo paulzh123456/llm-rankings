@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -100,11 +101,17 @@ CROSS_PAIRS = [
 
 
 def _norm_model(name) -> str:
-    """模型名归一化：去 owner 前缀 / 括号 / 非字母数字，用于跨源匹配。"""
+    """模型名归一化：去 owner 前缀 / 括号 / **端点变体** / 非字母数字，用于跨源匹配。
+
+    端点变体指 OpenRouter 的 `:free` / `:batch` 等后缀（实测 98 条 slug 带冒号）——
+    折叠后同一模型才在 HF / LLM Stats / OpenRouter 三族共用一把钥匙。
+    实测 HF / LLM Stats 侧含冒号的行 0 条，因此既有 15 组配对结果不变。
+    """
     import re as _re
     s = str(name or "").strip().lower()
     if "/" in s:
         s = s.rsplit("/", 1)[-1]
+    s = _re.sub(r":.*$", "", s)          # 端点变体 :free / :batch
     s = _re.sub(r"\(.*?\)", "", s)
     return _re.sub(r"[^a-z0-9]+", "", s)
 
@@ -137,6 +144,173 @@ def _spearman(xs: list[float], ys: list[float]) -> float | None:
     if dx == 0 or dy == 0:
         return None
     return round(num / (dx * dy), 3)
+
+
+
+def build_multisource(by_id: dict[str, dict]) -> dict:
+    """多源覆盖度 + 「同一模型跨源表现」属性表（Architect 设计 §4）。
+
+    三源模型名族不互通（HF `org/model`、LLM Stats 裸名、OpenRouter 小写 slug），
+    因此全部按 `_norm_model` 归一化后匹配；**未匹配 ≠ 该源没有该模型**，
+    页面需展示 `raw_names` 供人工核对。这里只做并列属性，不算相关、不合成排名。
+    """
+    fam_of = lambda tid: ("openrouter" if str(tid).startswith("openrouter_") else  # noqa: E731
+                          "llmstats" if str(tid).startswith("llmstats_") else "hf")
+
+    per: dict[str, dict[str, dict]] = {"hf": {}, "llmstats": {}, "openrouter": {}}
+    slugs: set[str] = set()
+    for tid, t in by_id.items():
+        f = fam_of(tid)
+        for r in t["rows"]:
+            raw = r.get("m") or ""
+            k = _norm_model(raw)
+            if not k:
+                continue
+            e = per[f].setdefault(k, {"raw": set(), "org": set(), "tables": set()})
+            e["raw"].add(raw)
+            if r.get("o"):
+                e["org"].add(r["o"])
+            # table_index() 给 official_*/arena_* 额外注册了去前缀别名（同一张表多个 key），
+            # 榜数必须按**真实 id** 去重，否则会近乎翻倍（gpt6luna 24 vs 11）。
+            e["tables"].add(t.get("id") or tid)
+            if f == "openrouter":
+                slugs.add(raw)
+
+    hf, ls, orr = per["hf"], per["llmstats"], per["openrouter"]
+    ks, kls, kor = set(hf), set(ls), set(orr)
+
+    # OpenRouter 侧属性（价格 / 上下文 / AA 三指数）
+    or_attr: dict[str, dict] = {}
+    price = by_id.get("openrouter_price_catalog")
+    if price:
+        for r in price["rows"]:
+            k = _norm_model(r.get("m"))
+            if not k:
+                continue
+            x = r.get("x") or {}
+            d = or_attr.setdefault(k, {})
+            if isinstance(r.get("s"), (int, float)):
+                d["price_input"] = r["s"]
+            if isinstance(x.get("completion_price"), (int, float)):
+                d["price_output"] = x["completion_price"]
+            if isinstance(x.get("context_length"), (int, float)):
+                d["context_length"] = int(x["context_length"])
+    for cid, key in (("openrouter_aa_intelligence", "aa_intelligence"),
+                     ("openrouter_aa_coding", "aa_coding"),
+                     ("openrouter_aa_agentic", "aa_agentic")):
+        t = by_id.get(cid)
+        if not t:
+            continue
+        for r in t["rows"]:
+            k = _norm_model(r.get("m"))
+            if not k:
+                continue
+            x = r.get("x") or {}
+            val = x.get(key)
+            if isinstance(val, (int, float)):
+                or_attr.setdefault(k, {})[key] = val
+
+    def display(k: str) -> str:
+        for src, e in (("hf", hf), ("llmstats", ls), ("openrouter", orr)):
+            if k in e:
+                return sorted(e[k]["raw"])[0]
+        return k
+
+    def vendor(k: str) -> str:
+        """跨源 organization 多数票 → vendor id；无 org 时按模型名前缀兜底。
+
+        不按字典序取第一个：实测 Claude Opus 5 有 217 行 `anthropic` + 1 行 `Crosby`，
+        字典序会取到 `Crosby`。也**不裁决**跨源 org 冲突，只取多数（架构设计 §4）。
+        """
+        tally: dict[str, int] = {}
+        for src in ("hf", "llmstats", "openrouter"):
+            e = per[src].get(k)
+            if e:
+                for o in e["org"]:
+                    v = norm_vendor(o)
+                    if v:
+                        tally[v] = tally.get(v, 0) + 1
+        if tally:
+            return sorted(tally.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        m = display(k).lower()
+        for pre, v in VENDOR_PREFIX_RULES:
+            if m.startswith(pre):
+                return v
+        return "other"
+
+    models = []
+    for k in ks | kls | kor:
+        srcs = [s for s, e in (("hf", hf), ("llmstats", ls), ("openrouter", orr)) if k in e]
+        if len(srcs) < 2:
+            continue
+        a = or_attr.get(k) or {}
+        models.append({
+            "model": display(k),
+            "vendor": vendor(k),
+            "sources": srcs,
+            "n_sources": len(srcs),
+            "hf_boards": len(hf[k]["tables"]) if k in hf else 0,
+            "ls_boards": len(ls[k]["tables"]) if k in ls else 0,
+            "or_boards": len(orr[k]["tables"]) if k in orr else 0,
+            "aa_intelligence": a.get("aa_intelligence"),
+            "aa_coding": a.get("aa_coding"),
+            "aa_agentic": a.get("aa_agentic"),
+            "price_input": a.get("price_input"),
+            "price_output": a.get("price_output"),
+            "context_length": a.get("context_length"),
+            "raw_names": {
+                "hf": sorted(hf[k]["raw"]) if k in hf else [],
+                "ls": sorted(ls[k]["raw"]) if k in ls else [],
+                "or": sorted(orr[k]["raw"]) if k in orr else [],
+            },
+            # 同一基础模型可能因推理档/日期版本在同一源里有多个原始名（如 (Low)/(Max)/(Medium)）。
+            # `*_boards` 是**并集**（按不同表 id 去重），变体数在这里显式给出，避免
+            # 「3 个变体各上 1 张榜」被读成「3 张不同的榜」（QA 2026-11-12 提出）。
+            "variants": {
+                "hf": len(hf[k]["raw"]) if k in hf else 0,
+                "ls": len(ls[k]["raw"]) if k in ls else 0,
+                "or": len(orr[k]["raw"]) if k in orr else 0,
+            },
+        })
+    # 并列属性表：按「源数↓、HF 榜数↓、名字」排（不表示谁更强）
+    models.sort(key=lambda m: (-m["n_sources"], -m["hf_boards"], m["model"].lower()))
+
+    coverage = {
+        "hf_models": len(ks),
+        "ls_models": len(kls),
+        "or_models": len(kor),
+        "or_slugs": len(slugs),
+        "hf_ls": len(ks & kls),
+        "hf_or": len(ks & kor),
+        "ls_or": len(kls & kor),
+        "all_three": len(ks & kls & kor),
+        "any_two": len([k for k in ks | kls | kor
+                        if sum(1 for e in (hf, ls, orr) if k in e) >= 2]),
+        "hf_only": len(ks - kls - kor),
+        "ls_only": len(kls - ks - kor),
+        "or_only": len(kor - ks - kls),
+        # 启发式匹配：别把「没配上」读成「该源没有这个模型」
+        "normalization": "剥离 owner 前缀 / 括号 / 端点变体(:free,:batch) / 非字母数字",
+        "normalization_en": ("strips owner prefix / parentheses / endpoint variants "
+                             "(:free, :batch) / non-alphanumerics"),
+    }
+    return {
+        "coverage": coverage,
+        "models": models,
+        "notes": {
+            "zh": ("三源模型名格式不互通（HF `org/model`、LLM Stats 裸名、OpenRouter 小写 slug），"
+                   "跨源匹配为启发式归一化：**未匹配 ≠ 该源没有该模型**，可展开原始名人工核对。"
+                   "本页只做并列属性，不合成排名；只有 HF×LLM Stats 的同基准配对才计算 Spearman，"
+                   "Artificial Analysis 指数与 Design Arena 与 HF/LS 基准不同量纲，不参与相关计算。"),
+            "en": ("Model names differ per source (HF `org/model`, LLM Stats bare names, "
+                   "OpenRouter lowercase slugs); cross-source matching is heuristic — "
+                   "**an unmatched name does not mean the source lacks the model**; raw names are "
+                   "shown for manual checks. This view lists attributes side by side, it does not "
+                   "combine rankings. Spearman is computed only for same-benchmark HF x LLM Stats "
+                   "pairs; Artificial Analysis and Design Arena use different scales and are not "
+                   "correlated with HF/LS benchmarks."),
+        },
+    }
 
 
 def build_crosssource(by_id: dict[str, dict]) -> dict:
@@ -183,26 +357,13 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
     def _is_openrouter(tid) -> bool:
         return str(tid).startswith("openrouter_")
 
-    hf_models = {_norm_model(r["m"]) for t in by_id.values()
-                 if not str(t["id"]).startswith("llmstats_") and not _is_openrouter(t["id"])
-                 for r in t["rows"]}
-    ls_models = {_norm_model(r["m"]) for t in by_id.values()
-                 if str(t["id"]).startswith("llmstats_") for r in t["rows"]}
-    or_models = {_norm_model(r["m"]) for t in by_id.values()
-                 if _is_openrouter(t["id"]) for r in t["rows"]}
+    ms = build_multisource(by_id)
     return {
         "pairs": pairs,
-        "note": ("OpenRouter 第三数据源首期不纳入本对照（ADR-001 §4）：其 Artificial "
-                 "Analysis / Design Arena 属另一套第三方口径，与 HF 侧无「同一基准」可配对；"
-                 "其覆盖率见 coverage.or_models。"),
-        "coverage": {
-            "hf_models": len(hf_models),
-            "ls_models": len(ls_models),
-            "both": len(hf_models & ls_models),
-            "hf_only": len(hf_models - ls_models),
-            "ls_only": len(ls_models - hf_models),
-            "or_models": len(or_models),
-        },
+        "note": ms["notes"]["zh"],
+        "note_en": ms["notes"]["en"],
+        "coverage": ms["coverage"],
+        "models": ms["models"],
     }
 
 # 任务场景定义（50 场景，板块 category_id 与《任务场景Top30.md》完全一致）
@@ -408,6 +569,82 @@ def ci_state(rows: list[dict]) -> str:
     return "overlap" if not (ca[1] < cb[0] or cb[1] < ca[0]) else "separate"
 
 
+# ── 公司归一化（同公司同色的数据侧契约，见 docs/QA/R5）──────────────────────
+# 用户要求「同一公司的不同模型同一展示格式」。原始 `organization` 不可直接用：
+# 308 种写法里有 26 组仅大小写差异、还有 qwen/alibaba、moonshot/moonshotai 这类同公司别名，
+# 另有 227 行 organization 为空。这里产出归一化映射，前端按
+# `vendor = of_org[row.o] || 前缀匹配(row.m) || "other"` 取色即可全页一致。
+VENDOR_ALIASES = {
+    "qwen": "alibaba", "alibaba-cloud": "alibaba", "alibaba-qwen": "alibaba",
+    "moonshot": "moonshotai", "z-ai": "zai", "x-ai": "xai",
+    "google-deepmind": "google", "deepmind": "google",
+    "meta-llama": "meta", "01-ai": "01ai",
+    "mistral-ai": "mistral", "mistralai": "mistral",
+    "bytedance-seed": "bytedance", "tencent-hunyuan": "tencent",
+    "hugging-face": "huggingface", "nvidia-ai": "nvidia", "microsoft-ai": "microsoft",
+    "zai-org": "zai", "z.ai": "zai", "intern-large-models": "internlm",
+    "kling": "kuaishou", "minimax-ai": "minimax", "z-ai-org": "zai",
+}
+
+VENDOR_LABELS = {
+    "anthropic": "Anthropic", "openai": "OpenAI", "google": "Google", "meta": "Meta",
+    "deepseek": "DeepSeek", "alibaba": "Alibaba", "moonshotai": "Moonshot AI", "zai": "Z.ai",
+    "xai": "xAI", "mistral": "Mistral", "bytedance": "ByteDance", "xiaomi": "Xiaomi",
+    "tencent": "Tencent", "baidu": "Baidu", "nvidia": "NVIDIA", "cohere": "Cohere",
+    "microsoft": "Microsoft", "amazon": "Amazon", "ibm": "IBM", "samsung": "Samsung",
+    "naver": "Naver", "upstage": "Upstage", "minimax": "MiniMax", "stepfun": "StepFun",
+    "sensetime": "SenseTime", "baichuan": "Baichuan", "01ai": "01.AI", "ai21": "AI21 Labs",
+    "allenai": "Allen AI", "bigcode": "BigCode", "eleutherai": "EleutherAI",
+    "huggingface": "Hugging Face", "liquid": "Liquid AI", "internlm": "InternLM",
+    "openbmb": "OpenBMB", "opengvlab": "OpenGVLab", "zhipu": "Zhipu",
+    "thudm": "Tsinghua THUDM", "sber": "Sber", "kuaishou": "Kuaishou",
+    "shengshu": "Shengshu", "pixverse": "PixVerse", "other": "Other",
+}
+
+# 模型名前缀兜底（保序，先匹配先赢；小写）——覆盖 organization 为空的行
+VENDOR_PREFIX_RULES: list[tuple[str, str]] = [
+    ("claude", "anthropic"), ("gemini", "google"), ("gemma", "google"),
+    ("gpt", "openai"), ("chatgpt", "openai"), ("davinci", "openai"),
+    ("llama", "meta"), ("qwen", "alibaba"), ("wan", "alibaba"), ("ovis", "alibaba"),
+    ("deepseek", "deepseek"), ("kimi", "moonshotai"), ("glm", "zai"),
+    ("mistral", "mistral"), ("mixtral", "mistral"), ("grok", "xai"),
+    ("command", "cohere"), ("phi-", "microsoft"), ("nemotron", "nvidia"),
+    ("olmo", "allenai"), ("yi-", "01ai"), ("internlm", "internlm"),
+    ("internvl", "opengvlab"), ("minicpm", "openbmb"), ("minimax", "minimax"),
+    ("hunyuan", "tencent"), ("ernie", "baidu"), ("doubao", "bytedance"),
+    ("seedance", "bytedance"), ("seed", "bytedance"), ("step-", "stepfun"),
+    ("baichuan", "baichuan"), ("solar", "upstage"), ("exaone", "lg"),
+    ("seallm", "sea"), ("amazon", "amazon"), ("nova-", "amazon"),
+    ("granite", "ibm"), ("jamba", "ai21"), ("sonar", "perplexity"),
+    ("pplx", "perplexity"), ("kling", "kuaishou"), ("vidu", "shengshu"),
+    ("pixverse", "pixverse"),
+]
+
+
+def norm_vendor(org: str | None) -> str:
+    """organization → vendor id（小写、空白/下划线归一为连字符、合并同公司别名）。"""
+    v = re.sub(r"[\s_]+", "-", (org or "").strip().lower())
+    v = re.sub(r"-{2,}", "-", v).strip("-")
+    return VENDOR_ALIASES.get(v, v) if v else ""
+
+
+def build_vendors(tables: list[dict]) -> dict:
+    """meta.vendors：of_org（原始写法→vendor）/ by_model_prefix / labels。"""
+    of_org: dict[str, str] = {}
+    for t in tables:
+        for r in t.get("rows") or []:
+            # 兼容 raw 层（organization）与 data.js 层（o）
+            o = (r.get("organization") or r.get("o") or "").strip()
+            if o:
+                of_org[o] = norm_vendor(o)
+    return {
+        "of_org": dict(sorted(of_org.items())),
+        "by_model_prefix": [[p, v] for p, v in VENDOR_PREFIX_RULES],
+        "labels": VENDOR_LABELS,
+    }
+
+
+
 def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
     """任务场景 Top30 —— 算法与《任务场景Top30.md》共用 `task_defs.compute_task`。
 
@@ -587,7 +824,11 @@ def assert_en_fields(data: dict) -> None:
     for r in data["routes"]:
         need(r.get("signal_en"), f"route[{r.get('board_id')}].signal_en")
         need(r.get("task_en"), f"route[{r.get('board_id')}].task_en")
-    for pb in (data.get("crosssource") or {}).get("pairs") or []:
+    cs = data.get("crosssource") or {}
+    need(cs.get("note_en"), "crosssource.note_en")
+    need((cs.get("coverage") or {}).get("normalization_en"),
+         "crosssource.coverage.normalization_en")
+    for pb in cs.get("pairs") or []:
         need(pb.get("label_en"), f"pair[{pb.get('hf')}].label_en")
         if pb.get("ok"):
             need(pb.get("hf_name_en"), f"pair[{pb.get('hf')}].hf_name_en")
@@ -625,6 +866,7 @@ def main(argv: list[str] | None = None) -> int:
                        for gid, title, short in GROUP_ORDER],
             # 前端兜底用的 signal 译名表（14 组合 + 4 基类）
             "signal_labels": dict(EN.SIGNAL_EN),
+            "vendors": build_vendors(tables),
             "window": window_meta(months_ago(stamp.date(), WINDOW_DEFAULT_MONTHS)),
             "stats": build_stats(tables, failed),
             "failed_sources": failed,

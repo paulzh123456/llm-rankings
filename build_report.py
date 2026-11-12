@@ -383,6 +383,7 @@ def _norm_model(name) -> str:
     s = str(name or "").strip().lower()
     if "/" in s:
         s = s.rsplit("/", 1)[-1]
+    s = re.sub(r":.*$", "", s)          # 端点变体 :free / :batch（与 build_ui_data 同口径）
     s = re.sub(r"\(.*?\)", "", s)
     return re.sub(r"[^a-z0-9]+", "", s)
 
@@ -416,7 +417,31 @@ def _spearman(xs: list[float], ys: list[float]):
     return round(num / (dx * dy), 3)
 
 
-def build_crosssource(tables: list[dict]) -> str:
+
+def _multisource_coverage(tables: list[dict]) -> dict:
+    """三源模型覆盖度（归一化口径与 build_ui_data._norm_model 一致）。"""
+    fam = lambda cid: ("openrouter" if str(cid).startswith("openrouter_") else  # noqa: E731
+                       "llmstats" if str(cid).startswith("llmstats_") else "hf")
+    sets: dict[str, set] = {"hf": set(), "llmstats": set(), "openrouter": set()}
+    slugs: set[str] = set()
+    for t in tables:
+        f = fam(t.get("category_id"))
+        for r in t["_rows"]:
+            m = r.get("model")
+            if not m:
+                continue
+            sets[f].add(_norm_model(m))
+            if f == "openrouter":
+                slugs.add(str(m))
+    hf, ls, orr = sets["hf"], sets["llmstats"], sets["openrouter"]
+    return {
+        "hf": len(hf), "ls": len(ls), "or": len(orr), "or_slugs": len(slugs),
+        "hf_ls": len(hf & ls), "hf_or": len(hf & orr), "ls_or": len(ls & orr),
+        "all_three": len(hf & ls & orr),
+    }
+
+
+def build_crosssource(tables: list[dict], all_tables: list[dict] | None = None) -> str:
     """双源对照章节：同一基准下两个数据源的模型名次是否一致。"""
     by_id = {t.get("category_id"): t for t in tables}
     rows_md = []
@@ -456,14 +481,24 @@ def build_crosssource(tables: list[dict]) -> str:
 
     if not rows_md:
         return ""
-    out = ["## 双源对照：Hugging Face × LLM Stats", "",
+    # 覆盖度用**全量**表（与界面 多源对照 页同口径）；配对表仍受时间窗口约束
+    cov = _multisource_coverage(all_tables if all_tables is not None else tables)
+    out = ["## 多源对照：Hugging Face × LLM Stats × OpenRouter", "",
+           f"> **三源覆盖度（全量口径，不受上方时间窗口约束）**："
+           f"HF **{cov['hf']}** 个模型 / LLM Stats **{cov['ls']}** 个 / "
+           f"OpenRouter **{cov['or']}** 个模型（{cov['or_slugs']} 条目录条目）。"
+           f"两源共有 HF∩LS **{cov['hf_ls']}**、HF∩OR **{cov['hf_or']}**、LS∩OR **{cov['ls_or']}**、"
+           f"三源共同 **{cov['all_three']}** 个。",
+           ">",
+           "> **本章只对「同一基准」的 HF × LLM Stats 配对计算 ρ**（下表 15 组）。"
+           "OpenRouter 侧是 Artificial Analysis 三指数 + Design Arena + 价格目录，"
+           "与 HF 侧没有同一基准可配对——跨基准算 ρ 属伪结论，故不纳入；"
+           "跨源并列属性见界面「多源对照」页（同一模型在三源的表现并列展示，不合成排名）。"
+           "**模型名匹配是启发式归一化，未匹配 ≠ 该源没有该模型。**", "",
            "> 两个独立数据源在同一基准上的名次一致性。**ρ 越接近 1 越一致**；"
            "ρ 低通常来自口径不同（人类偏好 vs 跨榜综合）或版本差异，不代表谁错。",
            "> 模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。", ""]
-    if any(k.startswith("openrouter_") for k in by_id):
-        out += ["> **第三数据源（OpenRouter）首期不纳入本对照**（ADR-001 §4）：它带来的"
-                "Artificial Analysis / Design Arena 属另一套第三方口径，与 HF 侧没有"
-                "「同一基准」可配对；其榜单见「七、」章节，价格目录亦不参与名次对照。", ""]
+
     out += ["| 对照基准 | HF 模型数 | LLM Stats 模型数 | 共同模型 | Spearman ρ | 数据日期（HF / LS） |",
             "|---|---:|---:|---:|---:|---|"]
     out.extend(rows_md)
@@ -557,7 +592,7 @@ def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
     out.append(build_source_overview(in_win))
     out.append(METHODOLOGY)
     out.append(build_headlines(in_win))
-    cross = build_crosssource(in_win)
+    cross = build_crosssource(in_win, all_tables=tables)
     if cross:
         out.append(cross)
 
