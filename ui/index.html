@@ -233,8 +233,16 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
 .win-chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
 .win-custom{width:70px;border:1px solid var(--line);border-radius:8px;padding:3px 7px;font-size:12px;background:#fff;color:var(--ink)}
 .win-custom:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
-.win-summary{flex-basis:100%;font-size:11.5px;color:var(--muted);margin-top:-2px}
+.win-summary{flex-basis:100%;width:100%;text-align:right;font-size:11.5px;color:var(--muted);margin-top:2px}
 .win-summary b{color:#334155}
+/* 筛选场景：输入框（可过滤）+ 下拉（可直接选）并列，两者都能看见 */
+.filter-combo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filter-combo input{flex:1 1 220px;min-width:0}
+.filter-combo select{flex:0 1 260px;min-width:180px}
+/* 分组分布：标签列定宽 → 条形起点对齐、数值单行，不再两端拥挤中间空阔 */
+.group-dist .bar-row{grid-template-columns:104px minmax(0,1fr) 104px}
+.group-dist .bar-rank{width:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:12px;color:#475569}
+.group-dist .bar-val{white-space:nowrap;font-size:11.5px}
 details.fold{margin-top:12px;border:1px dashed #dbe1ee;border-radius:10px;padding:8px 12px;background:#fbfdff}
 details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
 
@@ -314,8 +322,8 @@ details.tech .kv{margin-top:0}
     <span class="win-label" data-i18n="win.label">🗓 时间窗口</span>
     <div class="win-chips" id="winChips"></div>
     <input class="win-custom" id="winCustom" type="number" min="1" max="36" step="1" data-i18n-ph="win.custom" placeholder="自定义" data-i18n-title="win.customTitle" title="自定义月数（1–36）" aria-label="自定义时间窗口（月）">
+    <div class="win-summary" id="winSummary" aria-live="polite"></div>
   </div>
-  <div class="win-summary" id="winSummary" aria-live="polite"></div>
 </nav>
 
 <main>
@@ -350,13 +358,18 @@ details.tech .kv{margin-top:0}
 
   <section class="panel" id="panel-task" hidden>
     <div class="card filters">
-      <label class="field grow"><span data-i18n="task.filter">筛选场景</span><input id="taskQuery" data-i18n-ph="task.filterPh" placeholder="如：写作 / 代码 / 数学 / 翻译" autocomplete="off"></label>
-      <label class="field grow"><span data-i18n="task.pick">① 选择任务</span><select id="taskSel"></select></label>
+      <div class="field grow">
+        <span data-i18n="task.filter">筛选场景</span>
+        <div class="filter-combo">
+          <input id="taskQuery" data-i18n-ph="task.filterPh" placeholder="如：写作 / 代码 / 数学 / 翻译" autocomplete="off" data-i18n-title="task.filterTitle" title="输入关键词过滤右侧下拉菜单">
+          <select id="taskSel" data-i18n-title="task.pickTitle" title="从下拉菜单直接选择场景"></select>
+        </div>
+      </div>
     </div>
-    <div id="taskInfo"></div>
+    <div class="cap-head" id="taskInfo"></div>
     <div class="grid-2">
       <div class="card"><h3 data-i18n="task.chartTitle">📈 综合名次条形图（越短越好）</h3><div class="chart" id="taskChart"></div></div>
-      <div class="card"><h3>💡 <span data-i18n="task.explainTitle">这个任务在说什么？</span></h3><div id="taskNotes"></div></div>
+      <div class="card"><h3>💡 <span data-i18n="task.explainTitle">这个榜单在说什么？</span></h3><div id="taskNotes"></div></div>
     </div>
     <div class="card">
       <div class="card-head"><h3 data-i18n="task.tableTitle">🏆 任务执行 Top30</h3>
@@ -599,8 +612,14 @@ var I18N = {
     "task.pick": "① 选择任务",
     "task.method": "每张对口榜取<b>前 30 名</b>作为切片，同一张榜里同名模型只算最好的一次成绩；把各榜的名次取平均，就是模型的综合分。",
     "task.chartTitle": "📈 综合名次条形图（越短越好）",
-    "task.boardsTitle": "🧩 合成用的榜单",
-    "task.explainTitle": "这个任务在说什么？",
+    "task.boardsTitle": "🧩 这些榜各测什么？",
+    "task.explainTitle": "这个榜单在说什么？",
+    "task.exBoardWhat": "测什么：",
+    "task.exBoardLower": "越低越好",
+    "task.exBoardFrom": "来源：",
+    "task.hintClickBoard": "💡 点榜名 → 跳到该榜明细（条形图 + 完整榜单），与能力排行页同一张表。",
+    "task.filterTitle": "输入关键词过滤右侧下拉菜单",
+    "task.pickTitle": "也可以直接从下拉菜单选择场景",
     "task.exWhat": "综合分怎么算？",
     "task.exHow": "名次怎么排？",
     "task.exGate": "入选门槛",
@@ -1035,8 +1054,14 @@ var I18N = {
     "task.pick": "① Task",
     "task.method": "Each relevant board contributes its <b>top 30</b>; if one board lists the same model twice, only its best rank counts. A model's combined score is the average of its ranks across those boards.",
     "task.chartTitle": "📈 Combined rank bar chart (shorter is better)",
-    "task.boardsTitle": "🧩 Boards used",
-    "task.explainTitle": "What does this task mean?",
+    "task.boardsTitle": "🧩 What each board measures",
+    "task.explainTitle": "What do these leaderboards mean?",
+    "task.exBoardWhat": "Measures: ",
+    "task.exBoardLower": "lower is better",
+    "task.exBoardFrom": "Source: ",
+    "task.hintClickBoard": "💡 Click a board name to open its detail (chart + full table), the same view as the Capability tab.",
+    "task.filterTitle": "Type to filter the dropdown on the right",
+    "task.pickTitle": "Or pick a scenario straight from the dropdown",
     "task.exWhat": "How is the combined score computed?",
     "task.exHow": "How are models ranked?",
     "task.exGate": "Entry threshold",
@@ -2019,13 +2044,11 @@ function updateWinUI() {
     custom.value = customValue;
   }
   var st = WIN || recomputeWindow();
-  var parts = [T("win.summary", { in: st.nIn, total: st.nTotal,
-    rows: st.nRowsIn.toLocaleString(), win: winLabel() })];
-  if (S.win !== "all") {
-    parts.push(T("win.out", { n: st.nOut }) +
-      (st.noDate ? T("win.outNoDate", { n: st.noDate }) : ""));
-  }
-  $("winSummary").innerHTML = parts.join("　·　");
+  /* 精简：只报有效基础与窗口；「窗口外 N 张」不再出现在这里（窗口外的提示留在榜单页内） */
+  $("winSummary").innerHTML = T("win.summary", {
+    in: st.nIn, total: st.nTotal,
+    rows: st.nRowsIn.toLocaleString(), win: winLabel()
+  });
   $("winSummary").title = T("win.summaryTitle");
 }
 function setWin(months, opts) {
@@ -2634,6 +2657,7 @@ function taskMatch(t, q) {
 function fillTaskSelect() {
   var sel = $("taskSel");
   if (!sel) return;
+  sel.setAttribute("aria-label", T("task.filter"));
   var q = (S.taskQuery || "").toLowerCase();
   var list = D.tasks.filter(function (t) { return taskMatch(t, q); });
   var cats = [], byCat = {};
@@ -2733,16 +2757,7 @@ function windowTaskView(t) {
   return { boards: boards, winBoards: winBoards, top: multi.slice(0, TASK_TOP_N),
            single: single.slice(0, SINGLE_NOTE_N), extras: extras, nBoards: winBoards.length };
 }
-function taskBoardList(boards) {
-  return boards.map(function (b) {
-    var status = !b.ok ? '<span class="badge err">' + T("task.notIncluded") + '</span>'
-      : (b.inWin ? '<span class="badge ok">' + T("task.inWin") + '</span>' : '<span class="badge warn">' + T("task.outWin") + '</span>');
-    return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eef0f6">' +
-      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(boardDisplay(b)) + "</span></div>" +
-      status + "<span class='small muted'>" + esc(dateFmt(b.as_of)) + "</span></div>";
-  }).join("") || '<div class="muted">' + T("task.noBoards") + "</div>";
-}
-/* 任务说明框：顺序 = 怎么算 → 排序口径 → 门槛 → 合成用的榜单 → 技术细节（折叠） */
+/* 任务说明框：与能力榜说明框同构 —— 徽标条（原页头徽标移入）+ 通俗解释 + 逐榜说明 + 技术细节 */
 function renderTaskNotes(t, vt) {
   var eff = effectiveBoards(t, vt.boards);
   function item(q, a) {
@@ -2751,23 +2766,49 @@ function renderTaskNotes(t, vt) {
   var gate = vt.nBoards < 2
     ? T("task.gateFail", { n: vt.nBoards, w: esc(winLabel()) })
     : T("task.gateOk", { n: vt.nBoards, eff: eff, max: TASK_TOP_N });
-  var boards = taskBoardList(vt.boards);
-  var meta =
+  /* 页头不再放徽标：口径 / 强度 / 合成榜数 / 达标数全部收进说明框顶部（与能力榜同一套 .ex-meta） */
+  var meta = ['<span class="badge info">' + esc(taskCaliber(t)) + "</span>"];
+  if (taskStrength(t)) meta.push('<span class="badge">' + T("task.strengthBadge", { s: esc(taskStrength(t)) }) + "</span>");
+  meta.push('<span class="badge">' + T("task.boardsBadge", { a: vt.nBoards, b: t.n_boards }) + "</span>");
+  if (eff < vt.nBoards) meta.push('<span class="badge warn">' + T("task.boardsEffective", { n: eff }) + "</span>");
+  meta.push('<span class="badge">' + T(vt.top.length < TASK_TOP_N ? "task.qualifiedFew" : "task.qualified", { n: vt.top.length, max: TASK_TOP_N }) + "</span>");
+
+  /* 逐榜说明：解释左侧图表与表格实际用到的每一张榜 —— 测什么、怎么看、谁给的、哪天的 */
+  var boardItems = vt.boards.map(function (b) {
+    var tb = b.table || {};
+    var metric = LANG === "en" ? (tb.metric_en || tb.metric || "") : (tb.metric || tb.metric_en || "");
+    var bits = [];
+    if (metric) bits.push(T("task.exBoardWhat") + mdLite(metric));
+    if (tb.lower) bits.push(T("task.exBoardLower"));
+    if (tb.source) bits.push(T("task.exBoardFrom") + esc(boardSource(tb)));
+    var status = !b.ok
+      ? '<span class="badge err">' + T("task.notIncluded") + "</span>"
+      : (b.inWin ? '<span class="badge ok">' + T("task.inWin") + "</span>"
+                 : '<span class="badge warn">' + T("task.outWin") + "</span>");
+    return '<div style="padding:8px 0;border-bottom:1px dashed #eef0f6">' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+      "<span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(boardDisplay(b.table || b)) + "</span>" + status +
+      '<span class="small muted">' + esc(dateFmt(b.as_of)) + "</span></div>" +
+      (bits.length ? '<div class="small muted" style="line-height:1.65;margin-top:4px">' + bits.join("　·　") + "</div>" : "") +
+      "</div>";
+  }).join("") || '<div class="muted">' + T("task.noBoards") + "</div>";
+
+  var techKv =
     '<div class="kv">' +
     '<span class="k">' + T("task.metaId") + '</span><span class="mono">' + esc(t.id) + "</span>" +
     '<span class="k">' + T("task.metaDomain") + "</span><span>" + esc(taskDomain(t)) + "</span>" +
-    '<span class="k">' + T("task.metaCaliber") + "</span><span>" + esc(taskCaliber(t)) + "</span>" +
-    '<span class="k">' + T("task.metaStrength") + "</span><span>" + esc(taskStrength(t)) + "</span>" +
     "</div>";
   $("taskNotes").innerHTML =
     '<div class="explain">' +
+    '<div class="ex-meta">' + meta.join("") + "</div>" +
     item(T("task.exWhat"), T("task.method")) +
     item(T("task.exHow"), T("task.methodNote")) +
     item(T("task.exGate"), gate) +
     "</div>" +
-    '<div style="margin-top:12px"><div class="ex-q" style="font-size:12px;font-weight:700;color:#4f46e5;margin-bottom:6px">' +
-    T("task.boardsTitle") + "</div>" + boards + "</div>" +
-    '<details class="tech"><summary>' + T("cap.techSummary") + '</summary><div class="tech-body">' + meta + "</div></details>";
+    '<div style="margin-top:12px"><div class="ex-q" style="font-size:12px;font-weight:700;color:#4f46e5;margin-bottom:2px">' +
+    T("task.boardsTitle") + "</div>" + boardItems + "</div>" +
+    '<div class="small muted" style="margin-top:8px">' + T("task.hintClickBoard") + "</div>" +
+    '<details class="tech"><summary>' + T("cap.techSummary") + '</summary><div class="tech-body">' + techKv + "</div></details>";
 }
 function bindTaskBoards() {
   Array.prototype.forEach.call($("taskNotes").querySelectorAll("[data-board]"), function (el) {
@@ -2779,18 +2820,9 @@ function renderTaskDetail() {
   if (!t) return;
   var vt = windowTaskView(t);
   var top = vt.top;
-  /* 顶部只留状态徽标；口径/方法/门槛/榜单清单统一进「这个任务在说什么？」，不重复展示。
-     门槛、当前窗口在说明框与右上角窗口选择器里已有，这里不再放一圈同名徽标。 */
-  var effBadge = effectiveBoards(t, vt.boards);
-  $("taskInfo").innerHTML =
-    '<div class="card"><h2>' + esc(taskTitle(t)) + "</h2>" +
-    '<div class="badges"><span class="badge info">' + esc(taskCaliber(t)) + "</span>" +
-    (taskStrength(t) ? '<span class="badge">' + T("task.strengthBadge", { s: esc(taskStrength(t)) }) + "</span>" : "") +
-    '<span class="badge">' + T("task.boardsBadge", { a: vt.nBoards, b: t.n_boards }) + "</span>" +
-    /* 只有在「收录了模型的榜」少于合成榜数时才提示差额，否则与上一枚徽标同义 */
-    (effBadge < vt.nBoards ? '<span class="badge warn">' + T("task.boardsEffective", { n: effBadge }) + "</span>" : "") +
-    '<span class="badge">' + T(top.length < TASK_TOP_N ? "task.qualifiedFew" : "task.qualified", { n: top.length, max: TASK_TOP_N }) + "</span>" +
-    "</div></div>";
+  /* 页头只留场景标题；口径/强度/合成榜数/达标数等徽标统一进右侧「这个榜单在说什么？」，
+     与能力榜的做法一致，两处不重复展示。 */
+  $("taskInfo").innerHTML = '<h2>' + esc(taskTitle(t)) + "</h2>";
 
   renderTaskNotes(t, vt);
   if (vt.nBoards < 2) {
@@ -3544,10 +3576,10 @@ function renderAbout() {
   }).join("");
 
   var maxRows = Math.max.apply(null, st.by_group.map(function (g) { return g.n_rows; }).concat([1]));
-  $("aboutGroups").innerHTML = "<div class='chart'>" + st.by_group.map(function (g) {
+  $("aboutGroups").innerHTML = "<div class='chart group-dist'>" + st.by_group.map(function (g) {
     var w = 12 + 88 * (g.n_rows / maxRows);
-    return "<div class='bar-row clickable' data-group='" + esc(g.id) + "'>" +
-      "<div class='bar-rank' style='width:auto'>" + esc(groupShort(g.id)) + "</div>" +
+    return "<div class='bar-row clickable' data-group='" + esc(g.id) + "' title='" + esc(groupTitle(g.id)) + "'>" +
+      "<div class='bar-rank' title='" + esc(groupShort(g.id)) + "'>" + esc(groupShort(g.id)) + "</div>" +
       "<div class='bar-main'><div class='bar-fill' style='width:" + w.toFixed(1) + "%'></div>" +
       "<div class='bar-label'>" + esc(groupTitle(g.id)) + "</div></div>" +
       "<div class='bar-val'>" + T("about.groupBar", { t: g.n_tables, r: g.n_rows }) + "</div></div>";
