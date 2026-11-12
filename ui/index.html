@@ -1246,6 +1246,7 @@ var I18N = {
 
 var D = null;
 var TASK_TOP_N = 30;   /* 任务执行榜展示条数（每榜仍取 Top10 切片合成） */
+var SINGLE_NOTE_N = 5;  /* 「单榜突出」附注上限（Chief 决策：≤5 条） */
 var S = {
   tab: "cap",
   win: 3,
@@ -2476,7 +2477,7 @@ function windowTaskView(t) {
     return tb && inWin(tb);
   });
   return { boards: boards, winBoards: winBoards, top: multi.slice(0, TASK_TOP_N),
-           single: single.slice(0, 8), extras: extras, nBoards: winBoards.length };
+           single: single.slice(0, SINGLE_NOTE_N), extras: extras, nBoards: winBoards.length };
 }
 function taskBoardList(boards) {
   return boards.map(function (b) {
