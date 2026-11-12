@@ -244,6 +244,15 @@ details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#4755
 details.tech{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 details.tech summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
 details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:1.7}
+details.tech .kv{margin-top:0}
+/* 榜单区标题行（原「信息卡」删除后，只保留榜名与来源链接） */
+.cap-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 2px 10px}
+.cap-head h2{margin:0;font-size:17px;font-weight:700}
+.cap-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.explain .ex-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+/* 语言切换 */
+.lang-sel{border:1px solid var(--line);background:#fff;color:#475569;border-radius:10px;padding:6px 8px;font-size:12.5px;font-weight:600}
+.lang-sel:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
 
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;
@@ -270,7 +279,7 @@ details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:
     <div class="brand-text">
       <h1>
         <span class="brand-name">AlgoM</span>
-        <span class="brand-title">大模型能力排行榜</span>
+        <span class="brand-title" data-i18n="app.title">大模型能力排行榜</span>
         <span class="info-wrap">
           <button class="info-btn" id="metaInfoBtn" type="button" title="数据概览"
                   aria-label="数据概览" aria-haspopup="dialog" aria-expanded="false" aria-controls="metaInfoPop">ⓘ</button>
@@ -281,23 +290,27 @@ details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:
     </div>
   </div>
   <div class="actions">
-    <span class="srv" id="srvDot" title="本地更新服务：检测中…"></span>
-    <button class="btn ghost" id="btnHelp" title="使用说明">?</button>
-    <button class="btn primary" id="btnUpdate">🔄 一键更新数据</button>
+    <select class="lang-sel" id="langSel" aria-label="Language / 语言" title="Language / 语言">
+      <option value="zh">中文</option>
+      <option value="en">English</option>
+    </select>
+    <span class="srv" id="srvDot" data-i18n-title="srv.checking" title="本地更新服务：检测中…"></span>
+    <button class="btn ghost" id="btnHelp" data-i18n-title="help.title" title="使用说明">?</button>
+    <button class="btn primary" id="btnUpdate">🔄 <span data-i18n="top.update">一键更新数据</span></button>
   </div>
 </header>
 
 <nav class="tabs" id="tabs">
-  <button class="tab active" data-tab="cap">📊 能力排行 Top30</button>
-  <button class="tab" data-tab="task">🎯 任务执行 Top10</button>
-  <button class="tab" data-tab="route">🧭 派工速查</button>
-  <button class="tab" data-tab="cross">🔀 双源对照</button>
-  <button class="tab" data-tab="model">🔍 模型查询</button>
-  <button class="tab" data-tab="about">ℹ️ 数据总览</button>
-  <div class="win-picker" id="winPicker" title="时间窗口：有效数据基础只包含窗口期内更新过的榜单（表级 as_of）">
-    <span class="win-label">🗓 时间窗口</span>
+  <button class="tab active" data-tab="cap" data-i18n="tab.cap">📊 能力排行 Top30</button>
+  <button class="tab" data-tab="task" data-i18n="tab.task">🎯 任务执行 Top10</button>
+  <button class="tab" data-tab="route" data-i18n="tab.route">🧭 派工速查</button>
+  <button class="tab" data-tab="cross" data-i18n="tab.cross">🔀 双源对照</button>
+  <button class="tab" data-tab="model" data-i18n="tab.model">🔍 模型查询</button>
+  <button class="tab" data-tab="about" data-i18n="tab.about">ℹ️ 数据总览</button>
+  <div class="win-picker" id="winPicker" data-i18n-title="win.pickerTitle" title="时间窗口：有效数据基础只包含窗口期内更新过的榜单（表级 as_of）">
+    <span class="win-label" data-i18n="win.label">🗓 时间窗口</span>
     <div class="win-chips" id="winChips"></div>
-    <input class="win-custom" id="winCustom" type="number" min="1" max="36" step="1" placeholder="自定义" title="自定义月数（1–36）" aria-label="自定义时间窗口（月）">
+    <input class="win-custom" id="winCustom" type="number" min="1" max="36" step="1" data-i18n-ph="win.custom" placeholder="自定义" data-i18n-title="win.customTitle" title="自定义月数（1–36）" aria-label="自定义时间窗口（月）">
   </div>
   <div class="win-summary" id="winSummary" aria-live="polite"></div>
 </nav>
@@ -305,27 +318,27 @@ details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:
 <main>
   <section class="panel" id="panel-cap">
     <div class="card filters">
-      <label class="field"><span>① 选择分组</span><select id="capGroup"></select></label>
-      <label class="field grow"><span>② 选择榜单</span><select id="capTable"></select></label>
-      <label class="field"><span>快速筛选榜单</span><input id="capQuery" placeholder="如：中文 / coding / OCR / 数学" autocomplete="off"></label>
-      <label class="field"><span>显示条数</span>
+      <label class="field"><span data-i18n="cap.group">① 选择分组</span><select id="capGroup"></select></label>
+      <label class="field grow"><span data-i18n="cap.table">② 选择榜单</span><select id="capTable"></select></label>
+      <label class="field"><span data-i18n="cap.query">快速筛选榜单</span><input id="capQuery" data-i18n-ph="cap.queryPh" placeholder="如：中文 / coding / OCR / 数学" autocomplete="off"></label>
+      <label class="field"><span data-i18n="cap.topN">显示条数</span>
         <select id="capTopN">
           <option value="10">Top 10</option>
           <option value="30" selected>Top 30</option>
-          <option value="0">全部</option>
+          <option value="0" data-i18n="common.all">全部</option>
         </select>
       </label>
     </div>
-    <div id="capInfo"></div>
+    <div class="cap-head" id="capHead"></div>
     <div class="grid-2">
-      <div class="card"><h3>📈 名次条形图 <span class="muted small" id="chartHint"></span></h3><div class="chart" id="capChart"></div></div>
-      <div class="card"><h3>💡 这个榜单在说什么？<span class="muted small" style="font-weight:500">（通俗解释）</span></h3><div id="capNotes"></div></div>
+      <div class="card"><h3>📈 <span data-i18n="cap.chart">名次条形图</span> <span class="muted small" id="chartHint"></span></h3><div class="chart" id="capChart"></div></div>
+      <div class="card"><h3>💡 <span data-i18n="cap.explainTitle">这个榜单在说什么？</span></h3><div id="capNotes"></div></div>
     </div>
     <div class="card" id="capTableCard">
-      <div class="card-head"><h3 id="capTableTitle">🏆 完整榜单</h3>
+      <div class="card-head"><h3>🏆 <span id="capTableTitle" data-i18n="cap.tableTitle">完整榜单</span></h3>
         <div class="actions">
-          <button class="btn sm" id="btnExport">⬇ 导出 CSV</button>
-          <button class="btn sm" id="btnCopyLink">🔗 复制直链</button>
+          <button class="btn sm" id="btnExport">⬇ <span data-i18n="cap.export">导出 CSV</span></button>
+          <button class="btn sm" id="btnCopyLink">🔗 <span data-i18n="cap.copyLink">复制直链</span></button>
         </div>
       </div>
       <div id="capTableBody"></div>
@@ -334,25 +347,25 @@ details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:
 
   <section class="panel" id="panel-task" hidden>
     <div class="card filters">
-      <label class="field grow"><span>① 选择任务</span><select id="taskSel"></select></label>
+      <label class="field grow"><span data-i18n="task.pick">① 选择任务</span><select id="taskSel"></select></label>
       <div class="field" style="align-self:center">
-        <span class="muted small">合成方法：每榜取 Top10 切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选</span>
+        <span class="muted small" data-i18n-html="task.method">合成方法：每榜取 Top10 切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选</span>
       </div>
     </div>
     <div id="taskInfo"></div>
     <div class="grid-2">
-      <div class="card"><h3>📈 综合名次条形图（越短越好）</h3><div class="chart" id="taskChart"></div></div>
-      <div class="card"><h3>🧩 合成用的榜单</h3><div id="taskBoards"></div></div>
+      <div class="card"><h3 data-i18n="task.chartTitle">📈 综合名次条形图（越短越好）</h3><div class="chart" id="taskChart"></div></div>
+      <div class="card"><h3 data-i18n="task.boardsTitle">🧩 合成用的榜单</h3><div id="taskBoards"></div></div>
     </div>
     <div class="card">
-      <div class="card-head"><h3>🏆 任务执行 Top10</h3>
-        <div class="actions"><button class="btn sm" id="btnExportTask">⬇ 导出 CSV</button></div>
+      <div class="card-head"><h3 data-i18n="task.tableTitle">🏆 任务执行 Top10</h3>
+        <div class="actions"><button class="btn sm" id="btnExportTask">⬇ <span data-i18n="cap.export">导出 CSV</span></button></div>
       </div>
       <div id="taskTable"></div>
     </div>
     <div class="card" id="taskSingleCard" hidden>
-      <h3>⚠️ 单榜突出、未达「≥2 榜」门槛</h3>
-      <div class="muted small" style="margin-bottom:8px">这些模型只在 1 张榜进入 Top10（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。</div>
+      <h3 data-i18n="task.singleTitle">⚠️ 单榜突出、未达「≥2 榜」门槛</h3>
+      <div class="muted small" style="margin-bottom:8px" data-i18n="task.singleNote">这些模型只在 1 张榜进入 Top10（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。</div>
       <div id="taskSingle"></div>
     </div>
     <div id="taskExtras"></div>
@@ -360,16 +373,16 @@ details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:
 
   <section class="panel" id="panel-route" hidden>
     <div class="card filters">
-      <label class="field grow"><span>🔎 搜索任务场景</span><input id="routeQuery" placeholder="如：数学 / 代码 / OCR / 语音 / Agent" autocomplete="off"></label>
-      <div class="field"><span>信号性质</span>
+      <label class="field grow"><span data-i18n="route.search">🔎 搜索任务场景</span><input id="routeQuery" data-i18n-ph="route.searchPh" placeholder="如：数学 / 代码 / OCR / 语音 / Agent" autocomplete="off"></label>
+      <div class="field"><span data-i18n="route.signal">信号性质</span>
         <div id="routeSignal" style="display:flex;gap:6px;flex-wrap:wrap"></div>
       </div>
     </div>
     <div class="card">
-      <div class="card-head"><h3 id="routeTitle">🧭 任务场景 → 首选模型</h3>
-        <div class="actions"><button class="btn sm" id="btnExportRoute">⬇ 导出 CSV</button></div>
+      <div class="card-head"><h3 id="routeTitle">🧭 <span data-i18n="route.title">任务场景 → 首选模型</span></h3>
+        <div class="actions"><button class="btn sm" id="btnExportRoute">⬇ <span data-i18n="cap.export">导出 CSV</span></button></div>
       </div>
-      <div class="muted small" style="margin:6px 0 10px">
+      <div class="muted small" style="margin:6px 0 10px" data-i18n-html="route.rule">
         规则：任务有客观对错 → 只看「客观」口径；任务主观（要好用）→ 才用「偏好」口径。
         与第 2 名 CI 重叠的「第一」不具统计显著性（表中已标注）。
       </div>
@@ -379,8 +392,8 @@ details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:
 
   <section class="panel" id="panel-cross" hidden>
     <div class="card">
-      <div class="card-head"><h2>🔀 双源对照：Hugging Face × LLM Stats</h2></div>
-      <div class="muted small" style="margin-top:6px">
+      <div class="card-head"><h2 data-i18n="cross.title">🔀 双源对照：Hugging Face × LLM Stats</h2></div>
+      <div class="muted small" style="margin-top:6px" data-i18n-html="cross.intro">
         同一份数据用两个独立数据源交叉验证：<b>同基准</b>下名次高度一致 → 数据可信；
         口径不同（人类偏好 vs 跨榜综合）时名次差异 → 说明选择哪个榜取决于你的决策场景。
         模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。
@@ -390,10 +403,10 @@ details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:
     </div>
 
     <div class="card">
-      <div class="card-head"><h3 id="crossPairsTitle">📋 配对总览</h3>
-        <div class="actions"><button class="btn sm" id="btnExportCross">⬇ 导出 CSV</button></div>
+      <div class="card-head"><h3 id="crossPairsTitle">📋 <span data-i18n="cross.pairsTitle">配对总览</span></h3>
+        <div class="actions"><button class="btn sm" id="btnExportCross">⬇ <span data-i18n="cap.export">导出 CSV</span></button></div>
       </div>
-      <div class="muted small" style="margin-bottom:8px">
+      <div class="muted small" style="margin-bottom:8px" data-i18n-html="cross.rhoNote">
         <b>Spearman ρ</b> = 两源名次的秩相关系数（越接近 1 越一致；样本 &lt;3 不计算）。
         <b>Δ名次</b> = HF 名次 − LLM Stats 名次（正数 = LLM Stats 排得更靠前）。
       </div>
@@ -401,56 +414,819 @@ details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:
     </div>
 
     <div class="card">
-      <div class="card-head"><h3>🔬 逐模型名次对照</h3>
-        <label class="field" style="margin-left:auto;min-width:320px"><span>选择对照基准</span>
+      <div class="card-head"><h3 data-i18n="cross.detailTitle">🔬 逐模型名次对照</h3>
+        <label class="field" style="margin-left:auto;min-width:320px"><span data-i18n="cross.pick">选择对照基准</span>
           <select id="crossPairSel"></select></label>
       </div>
       <div id="crossDetail"></div>
     </div>
 
     <div class="card">
-      <h3>🧭 覆盖度说明</h3>
+      <h3 data-i18n="cross.notesTitle">🧭 覆盖度说明</h3>
       <div id="crossNotes" class="note" style="font-size:13px;line-height:1.75"></div>
     </div>
   </section>
 
   <section class="panel" id="panel-model" hidden>
     <div class="card filters">
-      <label class="field grow"><span>🔍 模型 A</span><input id="modelA" list="modelList" placeholder="输入模型名，如 Gemini 4 Carbon (High)" autocomplete="off"></label>
-      <label class="field grow"><span>🔍 对比模型 B（可选）</span><input id="modelB" list="modelList" placeholder="输入第二个模型名进行对比" autocomplete="off"></label>
+      <label class="field grow"><span data-i18n="model.a">🔍 模型 A</span><input id="modelA" list="modelList" data-i18n-ph="model.aPh" placeholder="输入模型名，如 Gemini 4 Carbon (High)" autocomplete="off"></label>
+      <label class="field grow"><span data-i18n="model.b">🔍 对比模型 B（可选）</span><input id="modelB" list="modelList" data-i18n-ph="model.bPh" placeholder="输入第二个模型名进行对比" autocomplete="off"></label>
       <datalist id="modelList"></datalist>
-      <button class="btn" id="btnModelClear">清空</button>
+      <button class="btn" id="btnModelClear" data-i18n="model.clear">清空</button>
     </div>
-    <div id="modelProfile"><div class="card empty">输入模型名（支持模糊匹配）后查看它在全部榜单上的表现。</div></div>
+    <div id="modelProfile"><div class="card empty" data-i18n="model.empty">输入模型名（支持模糊匹配）后查看它在全部榜单上的表现。</div></div>
   </section>
 
   <section class="panel" id="panel-about" hidden>
-    <div class="card"><h3>📦 数据规模</h3><div class="stat-grid" id="aboutStats"></div></div>
-    <div class="card"><h3>🧱 分组分布</h3><div id="aboutGroups"></div></div>
-    <div class="card"><h3>🏁 各能力维度冠军速览</h3>
-      <div class="muted small" style="margin-bottom:10px">每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。</div>
+    <div class="card"><h3 data-i18n="about.statsTitle">📦 数据规模</h3><div class="stat-grid" id="aboutStats"></div></div>
+    <div class="card"><h3 data-i18n="about.groupsTitle">🧱 分组分布</h3><div id="aboutGroups"></div></div>
+    <div class="card"><h3 data-i18n="about.headlinesTitle">🏁 各能力维度冠军速览</h3>
+      <div class="muted small" style="margin-bottom:10px" data-i18n-html="about.headlinesNote">每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。</div>
       <div class="grid-3" id="aboutHeadlines"></div>
     </div>
-    <div class="card"><h3>🔗 数据源清单</h3><div id="aboutSources"></div></div>
-    <div class="card" id="aboutFailedCard"><h3>🚫 未取数 / 跳过的来源</h3><div id="aboutFailed"></div></div>
-    <div class="card"><h3>📐 口径与可比性（必读）</h3><div id="aboutMethod" class="note" style="font-size:13px;line-height:1.75"></div></div>
-    <div class="card"><h3>🕒 更新记录</h3><div id="aboutUpdates"></div></div>
+    <div class="card"><h3 data-i18n="about.sourcesTitle">🔗 数据源清单</h3><div id="aboutSources"></div></div>
+    <div class="card" id="aboutFailedCard"><h3 data-i18n="about.failedTitle">🚫 未取数 / 跳过的来源</h3><div id="aboutFailed"></div></div>
+    <div class="card"><h3 data-i18n="about.methodTitle">📐 口径与可比性（必读）</h3><div id="aboutMethod" class="note" style="font-size:13px;line-height:1.75"></div></div>
+    <div class="card"><h3 data-i18n="about.updatesTitle">🕒 更新记录</h3><div id="aboutUpdates"></div></div>
   </section>
 </main>
 
 <div class="modal-mask" id="updateMask" hidden>
   <div class="modal">
-    <div class="modal-head"><h3>🔄 一键更新数据</h3><button class="x" id="btnCloseModal" title="关闭">×</button></div>
+    <div class="modal-head"><h3 data-i18n="top.updateTitle">🔄 一键更新数据</h3><button class="x" id="btnCloseModal" data-i18n-title="common.close" title="关闭">×</button></div>
     <div class="modal-body" id="updateBody"></div>
     <div class="modal-foot">
       <span class="muted small" id="updateHint"></span>
-      <button class="btn ghost" id="btnCancelUpdate">关闭</button>
-      <button class="btn primary" id="btnStartUpdate" disabled>开始更新</button>
+      <button class="btn ghost" id="btnCancelUpdate" data-i18n="common.close">关闭</button>
+      <button class="btn primary" id="btnStartUpdate" disabled data-i18n="update.start">开始更新</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
+
+<!-- ============ i18n 字典表（唯一真源：界面 chrome 的中英文案） ============ -->
+<script>
+var I18N = {
+  zh: {
+    "app.title": "大模型能力排行榜",
+    "top.update": "一键更新数据",
+    "top.updateTitle": "🔄 一键更新数据",
+    "tab.cap": "📊 能力排行 Top30",
+    "tab.task": "🎯 任务执行 Top10",
+    "tab.route": "🧭 派工速查",
+    "tab.cross": "🔀 双源对照",
+    "tab.model": "🔍 模型查询",
+    "tab.about": "ℹ️ 数据总览",
+    "common.all": "全部",
+    "common.close": "关闭",
+    "common.copy": "已复制",
+    "srv.checking": "本地更新服务：检测中…",
+    "srv.online": "本地更新服务在线{d}",
+    "srv.offline": "本地更新服务未启动（静态模式，更新按钮将提示启动方法）",
+    "srv.fileMode": "file:// 静态打开",
+    "srv.readonly": "公开只读模式：数据更新已关闭",
+    "help.title": "使用说明",
+    "help.keys": "快捷键：1-6 切换标签 · / 聚焦筛选 · U 打开更新",
+    "help.keysReadonly": "快捷键：1-6 切换标签 · / 聚焦筛选",
+    "win.label": "🗓 时间窗口",
+    "win.custom": "自定义",
+    "win.customTitle": "自定义月数（1–36）",
+    "win.pickerTitle": "时间窗口：有效数据基础只包含窗口期内更新过的榜单（表级 as_of）",
+    "win.all": "全部",
+    "win.months": "{n} 个月",
+    "win.monthOne": "1 个月",
+    "win.summary": "有效基础 <b>{in}/{total}</b> 张榜 · <b>{rows}</b> 条 · 窗口 <b>{win}</b>",
+    "win.out": "窗口外 <b>{n}</b> 张",
+    "win.outNoDate": "（含无日期 {n} 张）",
+    "win.summaryTitle": "按各榜数据日期 as_of 做表级过滤；无日期表在窗口内剔除并计数。切「全部」查看全量数据。",
+    "win.customInvalid": "自定义窗口需为 {min}–{max} 个月",
+    "load.failed": "数据加载失败",
+    "load.missingTitle": "⚠️ 未找到数据文件 ui/data.js",
+    "load.missingRun": "请先运行以下命令生成界面数据：",
+    "load.missingServe": "或者启动本地服务（推荐，可支持一键更新）：",
+    "meta.title": "数据概览",
+    "meta.tables": "全量榜单",
+    "meta.tablesVal": "<b>{t}</b> 张 · <b>{r}</b> 条 · <b>{m}</b> 个模型",
+    "meta.sources": "数据来源",
+    "meta.src3": "HF + LLM Stats + OpenRouter（三数据源）",
+    "meta.src2": "HF + LLM Stats（双数据源）",
+    "meta.date": "数据日期",
+    "meta.generated": "界面生成",
+    "meta.stale": "陈旧榜",
+    "meta.staleVal": "{n} 张（距构建日 &gt;180 天）",
+    "meta.failed": "未取数/跳过",
+    "meta.failedVal": "{n} 个",
+    "meta.foot": "时间窗口只影响视图：默认 3 个月，可在标签栏切换；切「全部」查看全量数据。",
+    "meta.genLine": "数据生成：{gen}",
+    "meta.genLineTitle": "数据日期范围：{min} ~ {max}",
+    "cap.group": "① 选择分组",
+    "cap.table": "② 选择榜单",
+    "cap.query": "快速筛选榜单",
+    "cap.queryPh": "如：中文 / coding / OCR / 数学",
+    "cap.topN": "显示条数",
+    "cap.groupAll": "全部（{n} 榜）",
+    "cap.groupOpt": "（{n} 榜",
+    "cap.groupOptAll": " / 全量 {n}",
+    "cap.groupClose": "）",
+    "cap.optCount": "（{n} 条）",
+    "cap.optOut": "（窗口外 · {d}）",
+    "cap.noMatch": "（当前窗口内无匹配榜单）",
+    "cap.linkCopied": "直链已复制",
+    "cap.openSource": "打开来源",
+    "cap.ciOverlap": "⚠️ 榜首与第2名 CI 重叠",
+    "cap.ciOverlapTitle": "榜首 95% CI 与第 2 名重叠，谁第一不具统计显著性",
+    "cap.ciSep": "✓ 榜首与第2名 CI 分离",
+    "cap.ciSepTitle": "榜首 95% CI 与第 2 名分离，第一显著",
+    "cap.outOfWindow": "该榜在当前窗口（{win}）之外，<b>不参与有效基础与任何统计</b>。",
+    "cap.showAll": "切到「全部」查看",
+    "cap.dataDate": "数据日期 {d}",
+    "cap.staleBadge": "⚠️ 陈旧 {d} 天",
+    "cap.lowerBetter": "↓ 越低越好",
+    "cap.chart": "名次条形图",
+    "cap.explainTitle": "这个榜单在说什么？",
+    "cap.tableTitle": "完整榜单",
+    "cap.export": "导出 CSV",
+    "cap.copyLink": "复制直链",
+    "cap.metric": "指标",
+    "cap.source": "来源",
+    "cap.tableId": "榜单 ID",
+    "cap.techSummary": "技术口径与原始说明（展开）",
+    "cap.exWhat": "这张榜在测什么？",
+    "cap.exHow": "数字怎么看？",
+    "cap.exRead": "能说明什么？",
+    "cap.hintClickModel": "💡 点击任意模型名 → 查看它在全部榜上的表现；按 <code class=\"inline\">/</code> 聚焦筛选框。",
+    "cap.chartHint": "（条形越长 = 分数越高）",
+    "cap.chartHintLower": "（条形越长 = 分数越低 = 越好）",
+    "cap.noRankable": "无可排名的行",
+    "cap.lowerTip": "本榜<b>分数越低越好</b>（如 WER 类指标），条形图已按该方向归一化。",
+    "cap.staleTip": "⚠️ 该榜数据日期为 <b>{d}</b>，距今 {n} 天，疑似已停更，引用请谨慎。",
+    "cap.fewRows": "该榜可排名模型 <b>{n}</b> 个（不足 30），已全量收录",
+    "cap.fewRowsDedup": "；本表已按模型名去重（同一模型在 LLM Stats 可能有多个版本条目）",
+    "cap.nullRows": "另有 <b>{n}</b> 行没有可用分数（源方未给出该指标，或像 OpenRouter 的动态定价模型），已单独列出，<b>不参与图表与排名</b>。",
+    "cap.nullTitle": "⚠️ 无可用分数（不参与排名）",
+    "cap.nullRankTitle": "源方/目录顺序中的位置，无分数不参与图表",
+    "cap.tableTitleCount": "🏆 榜单明细（显示 {shown} / 共 {total} 条排名{nulls}）",
+    "cap.tableTitleNulls": " + {n} 条无分数",
+    "cap.colModel": "模型",
+    "cap.colOrg": "机构",
+    "cap.colScore": "分数",
+    "cap.colRel": "相对",
+    "cap.colExtra": "附加信息",
+    "cap.truncNote": "仅显示前 {shown} 条（由上方「显示条数」控制）；完整 {total} 条请用「导出 CSV」。",
+    "cap.moreChips": "+{n} 项",
+    "cap.noneInWindow": "当前窗口内没有可显示的榜单（窗口 {win}；窗口外 {n} 张，可切「全部」查看）",
+    "price.free": "免费",
+    "task.pick": "① 选择任务",
+    "task.method": "合成方法：每榜取 Top10 切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选",
+    "task.chartTitle": "📈 综合名次条形图（越短越好）",
+    "task.boardsTitle": "🧩 合成用的榜单",
+    "task.tableTitle": "🏆 任务执行 Top10",
+    "task.singleTitle": "⚠️ 单榜突出、未达「≥2 榜」门槛",
+    "task.singleNote": "这些模型只在 1 张榜进入 Top10（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。",
+    "task.notIncluded": "未收录",
+    "task.inWin": "窗口内",
+    "task.outWin": "窗口外",
+    "task.noBoards": "无可用榜单",
+    "task.boardsBadge": "窗口内合成榜 {a} / 全量 {b} 张",
+    "task.winBadge": "窗口 {w}",
+    "task.qualified": "达标模型 {n} 个",
+    "task.threshold": "门槛：至少 2 张榜的 Top10",
+    "task.methodNote": "综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。窗口内榜单为客户端重算（口径同 build_task_matrix）。",
+    "task.notEnough": "⚠️ 窗口内证据不足：该任务在窗口（{w}）内只有 <b>{n}</b> 张可用榜（至少需要 2 张）。可切换「全部」查看全量口径。",
+    "task.noneQualified": "没有达到「≥2 榜」门槛的模型",
+    "task.colModel": "模型",
+    "task.colAvg": "平均名次",
+    "task.colN": "入选榜数",
+    "task.colEv": "各榜证据（榜#名次，可点击）",
+    "task.extraTitle": "补充证据 · {label}",
+    "task.extraDate": "（{d}）",
+    "task.extraNote": "该榜为「补充证据」，<b>不参与合成</b>（跨命名体系，口径不同）。",
+    "route.search": "🔎 搜索任务场景",
+    "route.searchPh": "如：数学 / 代码 / OCR / 语音 / Agent",
+    "route.signal": "信号性质",
+    "route.title": "任务场景 → 首选模型",
+    "route.rule": "规则：任务有客观对错 → 只看「客观」口径；任务主观（要好用）→ 才用「偏好」口径。与第 2 名 CI 重叠的「第一」不具统计显著性（表中已标注）。",
+    "route.notIncluded": "—（未收录）",
+    "route.ciOverlap": "⚠️ CI重叠",
+    "route.ciOverlapTitle": "与第2名CI重叠",
+    "route.ciSep": "✓ 显著",
+    "route.ciSepTitle": "与第2名CI分离",
+    "route.stale": "陈旧",
+    "route.titleCount": "🧭 {total} 个任务场景 → 首选模型（窗口内 {inWin}）",
+    "route.colTask": "任务场景",
+    "route.colTop1": "🥇 首选（分数）",
+    "route.colRest": "第 2 / 第 3",
+    "route.colDate": "数据日期",
+    "route.colSignal": "信号性质",
+    "route.colNote": "备注",
+    "route.colBoard": "引用榜单",
+    "route.outFold": "窗口外的 {n} 条派工（含数据日期，默认收起）",
+    "route.foot": "窗口内 <b>{inWin}</b> / {total} 个场景（窗口 {win}）",
+    "route.footFiltered": "；已筛选，当前命中 {n}",
+    "model.a": "🔍 模型 A",
+    "model.aPh": "输入模型名，如 Gemini 4 Carbon (High)",
+    "model.b": "🔍 对比模型 B（可选）",
+    "model.bPh": "输入第二个模型名进行对比",
+    "model.clear": "清空",
+    "model.empty": "输入模型名（支持模糊匹配）后查看它在全部榜单上的表现。",
+    "model.nBoards": "{n} 张榜",
+    "model.emptyWindow": "输入模型名（支持模糊与跨源归一化匹配，如 gemini-4-carbon）后查看它在窗口内榜单上的表现。当前窗口：{w}。",
+    "model.notFound": "未找到模型「{name}」",
+    "model.didYouMean": "你是不是想找：",
+    "model.tryOther": "换个关键词试试（不区分大小写，支持部分匹配与 org/model 归一化）。",
+    "model.noneInWindow": "该模型在窗口（{w}）内无上榜；窗口外有 <b>{n}</b> 次上榜。",
+    "model.hitsInWin": "窗口内上榜 {n} 次",
+    "model.top3": "前 3 名 {n} 次",
+    "model.top10": "前 10 名 {n} 次",
+    "model.avgRank": "平均名次",
+    "model.best": "最佳：{name} #{rank}",
+    "model.hitsOutWin": "窗口外上榜 {n} 次",
+    "model.variants": "名称变体 {n}",
+    "model.variantsTitle": "按归一化名匹配到的原始 id 数",
+    "model.colTable": "榜单",
+    "model.colGroup": "分组",
+    "model.colRank": "名次",
+    "model.colScore": "分数",
+    "model.colBRank": "B 名次",
+    "model.colDelta": "差值",
+    "model.colDate": "数据日期",
+    "model.colRel": "相对",
+    "model.notRanked": "未上榜",
+    "model.variantsNote": "按归一化模型名匹配到 {n} 个原始名称：",
+    "model.tip": "点击榜单名可跳转到该榜详情",
+    "model.tipDelta": "；差值 = B 名次 − A 名次（正数表示 A 更好）",
+    "model.tipOutWin": "；另有 {n} 次上榜在窗口外（切「全部」查看）",
+    "cross.title": "🔀 双源对照：Hugging Face × LLM Stats",
+    "cross.intro": "同一份数据用两个独立数据源交叉验证：<b>同基准</b>下名次高度一致 → 数据可信；口径不同（人类偏好 vs 跨榜综合）时名次差异 → 说明选择哪个榜取决于你的决策场景。模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。",
+    "cross.pairsTitle": "配对总览",
+    "cross.rhoNote": "<b>Spearman ρ</b> = 两源名次的秩相关系数（越接近 1 越一致；样本 &lt;3 不计算）。<b>Δ名次</b> = HF 名次 − LLM Stats 名次（正数 = LLM Stats 排得更靠前）。",
+    "cross.detailTitle": "🔬 逐模型名次对照",
+    "cross.pick": "选择对照基准",
+    "cross.notesTitle": "🧭 覆盖度说明",
+    "cross.rhoLowN": "样本不足",
+    "cross.rhoHigh": "高度一致",
+    "cross.rhoMid": "基本一致",
+    "cross.rhoDiff": "口径差异大",
+    "cross.covHf": "窗口内 HF 模型数",
+    "cross.covHfD": "Hugging Face 6 组 · 当前窗口",
+    "cross.covLs": "窗口内 LLM Stats 模型数",
+    "cross.covLsD": "LLM Stats 第 7 组 · 当前窗口",
+    "cross.covBoth": "两源都覆盖",
+    "cross.covBothD": "可直接对照的模型",
+    "cross.covHfOnly": "仅 HF",
+    "cross.covHfOnlyD": "LLM Stats 未收录",
+    "cross.covLsOnly": "仅 LLM Stats",
+    "cross.covLsOnlyD": "HF 未收录",
+    "cross.covOr": "窗口内 OpenRouter 模型数",
+    "cross.covOrD": "第 8 组；首期不参与配对",
+    "cross.scope": "<b>覆盖范围（明确降级）：</b>本页的配对、Spearman ρ 与逐模型对照<b>只覆盖 Hugging Face × LLM Stats</b>。当前窗口 <b>{win}</b>：窗口内 <b>{inWin} / {total}</b> 组配对可用{out}。",
+    "cross.scopeOut": "（窗口外 {n} 组已隐藏）",
+    "cross.scopeOr": "OpenRouter（本版第 8 组，窗口内 <b>{tables}</b> 张表 / <b>{models}</b> 个模型）<b>首期不参与配对</b>：它是「价格 × 能力 × Arena Elo」的目录型数据源，其 AA 指数 / Design Arena 属第三方聚合口径，跨源配对需先解决模型名对齐与口径映射；当前只在「能力排行 / 模型查询 / 数据总览」中展示。",
+    "cross.scopeOrNone": "OpenRouter（第 8 组）在当前窗口内<b>没有数据</b>：接入后运行 <code class=\"inline\">uv run refresh_data.py --groups openrouter</code> 再重建本页，即可看到它的榜单（配对仍不参与）。",
+    "cross.pairsTitleCount": "配对总览（窗口内 {inWin} / {total} 组 · HF × LLM Stats）",
+    "cross.noPairs": "窗口内无对照：当前窗口（{win}）下没有双板都在窗口内的配对，切「全部」查看全量。",
+    "cross.colPair": "对照基准",
+    "cross.colHf": "HF 模型",
+    "cross.colLs": "LS 模型",
+    "cross.colMatched": "匹配",
+    "cross.colAgree": "一致性",
+    "cross.colDates": "数据日期（HF / LS）",
+    "cross.optMatched": "（{n} 个模型可对照）",
+    "cross.optNone": "无可对照数据",
+    "cross.detailEmpty": "该对照基准下没有可匹配的模型（两源模型命名/覆盖不同，或该配对已不在当前窗口内）。",
+    "cross.detailHead": "<b>{hf}</b>（HF，日期 {hfDate}） ↔ <b>{ls}</b>（LLM Stats，日期 {lsDate}）",
+    "cross.colModel": "模型",
+    "cross.colOrg": "组织",
+    "cross.colHfRank": "HF 名次",
+    "cross.colHfScore": "HF 分数",
+    "cross.colLsRank": "LS 名次",
+    "cross.colLsScore": "LS 分数",
+    "cross.notes": "<b>为什么要双源：</b>单一数据源无法自证。两个独立来源在同一基准上给出高度一致的名次（ρ≥0.9，如 SWE-Bench Pro、MMLU-Pro、GPQA），说明该基准的结果稳健；名次差异大的地方，通常来自<b>口径不同</b>（HF 侧是人类盲测偏好，LLM Stats 侧是跨榜 TrueSkill 综合）或<b>版本/快照不同</b>。<br><b>LLM Stats 的边界：</b>① 窗口内覆盖 <b>{ls}</b> 个模型，小于 HF 的 <b>{hf}</b> 个；② 单基准分数在 LLM Stats 侧全部标注为<b>自报未审计</b>（is_self_reported=true / verified=false）；③ 综合榜是 TrueSkill 跨榜聚合，<b>不能</b>与单基准分数直接比数值；④ 同一模型在 LLM Stats 可能有多个版本条目，本管线已按模型名去重（保留最优分）。<br><b>窗口口径：</b>本页只统计<b>当前窗口（{win}）内</b>的榜单；窗口外的表不参与覆盖度与配对（上方「窗口外 N 组」会提示差额），切「全部」查看全量口径。<br><b>匹配口径：</b>模型名去掉 owner 前缀（如 <code class=\"inline\">moonshotai/</code>）、括号后缀（如 <code class=\"inline\">(xHigh)</code>）、大小写与符号后比较。同名但实际不同版本的模型可能被误配，逐模型对照页可直接核对原始名次与分数。<br><b>OpenRouter 为什么不在对照里：</b>① 它的分数来自 Artificial Analysis / Design Arena 的<b>第三方聚合</b>，与 HF 官方榜、LLM Stats 自报分不同基准、不同量纲，找不到可直接对齐的基准 id；② 它的模型主键是 <code class=\"inline\">org/model</code>（含 <code class=\"inline\">:free</code> 变体），与另两源命名体系差异更大，直接归一化匹配会产生大量假配对。首期先保证「不误配」：只并列展示，不做配对；待模型名映射与口径对齐方案确定后再扩为多源对照。",
+    "about.statsTitle": "📦 数据规模",
+    "about.groupsTitle": "🧱 分组分布",
+    "about.headlinesTitle": "🏁 各能力维度冠军速览",
+    "about.headlinesNote": "每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。",
+    "about.sourcesTitle": "🔗 数据源清单",
+    "about.failedTitle": "🚫 未取数 / 跳过的来源",
+    "about.methodTitle": "📐 口径与可比性（必读）",
+    "about.updatesTitle": "🕒 更新记录",
+    "about.srcMulti": " {n} 源",
+    "about.srcSingle": " 单源",
+    "about.stBase": "有效基础",
+    "about.stBaseD": "张榜 · 窗口 {w}（按 as_of 表级过滤）",
+    "about.stRows": "模型条目",
+    "about.stRowsD": "有效基础内合计",
+    "about.stModels": "不同模型",
+    "about.stModelsD": "按模型名去重",
+    "about.stSources": "数据来源",
+    "about.stDate": "数据日期",
+    "about.stDateD": "范围 {min} ~ {max}",
+    "about.stStale": "⚠️ 陈旧榜",
+    "about.stStaleD": "距今天 >180 天（视图期重算）",
+    "about.stOut": "窗口外",
+    "about.stOutD": "含无日期 {n} 张；切「全部」查看",
+    "about.stFailed": "未取数 / 跳过",
+    "about.stFailedD": "见下方清单",
+    "about.groupBar": "{t} 榜 / {r} 条",
+    "about.notIncluded": "未收录",
+    "about.headOut": "窗口外（{d}）",
+    "about.colSource": "来源",
+    "about.colTables": "表数",
+    "about.colRows": "条目",
+    "about.colLink": "链接",
+    "about.colGroup": "分组",
+    "about.colReason": "原因",
+    "about.link": "链接",
+    "about.windowNote": "<br>⑨ <b>时间窗口（有效数据基础）</b>：当前窗口 <b>{win}</b>{cutoff}；有效基础 <b>{inWin}/{total}</b> 张榜、<b>{rows}</b> 条；窗口外 <b>{out}</b> 张{noDate}。窗口只过滤<b>展示与统计</b>，不删除 raw/csv 全量数据；切换「全部」可查看全量口径。OpenRouter 组 as_of=目录抓取日（源方无逐榜日期），其「刷新即新鲜」为已知口径限制。",
+    "about.windowCutoff": "（截止 {d}）",
+    "about.windowNoCutoff": "（不过滤）",
+    "about.windowNoDate": "（其中无日期 {n} 张）",
+    "about.updGenerated": "界面数据生成",
+    "about.updWindow": "当前窗口",
+    "about.updWindowVal": "{w}（有效基础 {inWin}/{total} 张榜 · {rows} 条）",
+    "about.updHow": "更新方式",
+    "about.updHowVal": "运行 <code class=\"inline\">uv run refresh_data.py</code> 或启动本地服务后点击右上角「一键更新数据」",
+    "about.colGenAt": "原始数据生成时间",
+    "update.start": "开始更新",
+    "update.checking": "⏳ 正在检测本地更新服务…",
+    "update.readonly": "公开只读模式：数据更新已关闭",
+    "update.readonlyHint": "公开只读模式：数据更新已关闭。",
+    "update.readonlyBody": "🔒 当前为公开只读模式，数据更新能力已关闭。",
+    "update.hint": "更新会重新拉取所选榜单数据，然后重建报告 / 派工表 / 界面数据。",
+    "update.online": "✅ 本地更新服务在线{ver}{last}",
+    "update.ver": "（v{v}）",
+    "update.last": "　上次更新：{d}",
+    "update.pickHint": "选择要重新拉取的数据分组（默认 = 快速更新：LMArena + HF 官方基准 + LLM Stats + OpenRouter）：",
+    "update.gLmarena": "LMArena 榜单（文本 / 视觉 / 图像视频生成，{n} 张，约 1–3 分钟）",
+    "update.gOfficial": "HF 官方基准（{n} 个官方榜，约 1–2 分钟）",
+    "update.gLlmstats": "LLM Stats（{n} 张榜单，约 1–2 分钟，消耗 API 额度）",
+    "update.gOpenrouter": "OpenRouter 第三数据源（{n}价格目录 + AA 指数 + Design Arena，约 10 秒）",
+    "update.gOpenrouterN": "{n} 张表：",
+    "update.gCode": "代码与软件工程榜（{n} 张，较慢）",
+    "update.gMisc": "嵌入 / 检索与其他专项（{n} 张，MTEB 全量，较慢）",
+    "update.gAudio": "语音榜（暂无自动重拉脚本，保留当前快照）",
+    "update.pipelineNote": "更新期间页面会显示实时进度；完成后自动刷新。数据管线：raw/*.json → 报告 / 派工表 / 五大任务榜 / 界面数据。",
+    "update.staticHint": "静态模式（file:// 或未启动服务）无法直接运行更新脚本。",
+    "update.staticBody": "⚠️ 当前是静态打开方式，浏览器无法直接运行数据更新脚本。",
+    "update.staticP1": "启动本地更新服务后即可使用「一键更新」（服务只监听 127.0.0.1，仅执行本项目的数据管线）：",
+    "update.staticP2": "然后打开 <b>http://127.0.0.1:8765</b>，点击右上角「🔄 一键更新数据」。",
+    "update.staticP3": "也可以直接命令行更新（等价于按钮）：",
+    "update.cmdQuick": "快速更新（LMArena + 官方基准 + LLM Stats + OpenRouter）",
+    "update.cmdAll": "全部可自动重拉的分组",
+    "update.copyCmd": "📋 复制启动命令",
+    "update.recheck": "🔄 重新检测服务",
+    "update.reload": "↻ 重新加载数据",
+    "update.cmdCopied": "命令已复制",
+    "update.pickRequired": "请至少选择一个数据分组",
+    "update.starting": "⏳ 正在启动更新…",
+    "update.rejected": "更新请求被拒绝",
+    "update.connFail": "⚠️ 无法连接更新服务：{e}",
+    "update.done": "✅ 更新完成，正在刷新页面…",
+    "update.doneWithErrors": "⚠️ 更新结束但存在失败步骤，请查看日志。",
+    "update.waiting": "等待开始…",
+    "ex.price.what": "这不是能力榜，而是价格表：列出每个模型每 100 万 tokens 的输入价和输出价（美元）。",
+    "ex.price.how": "按输入价从低到高排；0 表示免费模型，条形越长代表越便宜。",
+    "ex.price.read": "用来做预算和性价比筛选：先圈出能力够用的模型，再在同类里挑便宜的。价格低不等于能力强。",
+    "ex.price.caveat": "表里的「名次」是本项目按价格排的目录序号，不是官方排名；动态定价的模型没有固定单价，单独放在末尾。",
+    "ex.aa.what": "这是第三方评测机构 Artificial Analysis 汇总多个公开基准算出的能力指数（智能 / 编程 / Agentic 三张）。",
+    "ex.aa.how": "指数越高越好；三张指数分别看综合能力、代码能力和多步工具使用，不能相加。",
+    "ex.aa.read": "适合快速判断「综合强不强」；同一指数下 1–2 分的差距通常不算明显。",
+    "ex.aa.caveat": "指数是第三方聚合口径，不是 OpenRouter 自测；基准更新后分数会变化。",
+    "ex.design.what": "让人分别给两个模型同一个设计/网页任务，再由真实用户看结果投票，按胜负算成 Elo 分。",
+    "ex.design.how": "Elo 越高越受欢迎；1300 左右通常是第一梯队，相差 10–20 分才有比较明显的区别。",
+    "ex.design.read": "适合挑前端/UI 生成、设计稿能力；它看的是呈现和可用性，不等于后端逻辑一定正确。",
+    "ex.design.caveat": "源方名次有并列，表里的 # 是整理后的位次；同一场景的不同语言/框架会分成多张榜。",
+    "ex.agent.what": "这是 Agent（能调用工具、多步完成任务）的真实会话评测，用 IPS 分数衡量任务完成与过程质量。",
+    "ex.agent.how": "IPS 越高越好；它是 0–1 量级的分数，差 0.05 通常就有实际意义。",
+    "ex.agent.read": "适合挑「会自己查资料、调工具、把事做完」的模型；和聊天偏好分不是同一把尺子。",
+    "ex.agent.caveat": "真实会话的任务集与难度会影响分数；不同 Agent 榜单的任务不同，不能跨榜直接比。",
+    "ex.official.what": "这是模型在公开考试/基准上的成绩，比如数学竞赛题、代码修复、科学知识问答；分数通常是答对率或任务通过率。",
+    "ex.official.how": "分越高越好；不同榜的题目不同，只能在同一张榜里比名次，不能拿 A 榜的 80 分去比 B 榜的 70 分。",
+    "ex.official.read": "适合判断某类任务「行不行」；分数接近时优先看名次，不要把零点几分的差距当成真实差距。",
+    "ex.official.caveat": "多为模型方自行提交的成绩，未经第三方独立审计，可能有选择性提交；新模型多，但可信度低于独立实测。",
+    "ex.lsRank.what": "把许多公开基准的结果放在一起，用 TrueSkill 算法算出的综合实力分，类似棋手的等级分。",
+    "ex.lsRank.how": "分越高综合实力越强；名次是跨榜比较后的位置，和单个考试的百分制不能直接换算。",
+    "ex.lsRank.read": "适合快速看整体强弱；如果只关心写代码、数学等具体能力，要回到对应单榜看。",
+    "ex.lsRank.caveat": "综合分取决于收了哪些基准、怎么加权；收录的模型数量也少于 HF。",
+    "ex.lsBench.what": "这是 LLM Stats 收录的单个基准成绩，很多已换算成 0–100 的百分比，方便横向看。",
+    "ex.lsBench.how": "分越高越好；不同榜的题目与难度不同，不要跨榜直接比分数。",
+    "ex.lsBench.read": "适合补充 HF 没覆盖的基准；同一模型在多张榜都靠前，说明能力更稳。",
+    "ex.lsBench.caveat": "该源多数成绩标注为自报/未独立验证，且不同榜的评测时间可能不同。",
+    "ex.code.what": "让模型在真实代码仓库里修 bug、补测试或写程序，按任务是否通过来打分（解决率、pass@1 等），部分榜用对战 Elo。",
+    "ex.code.how": "解决率/pass 越高越好，Elo 越高代表相对越强；优先看名次，不要过度解读小分差。",
+    "ex.code.read": "直接对应「能不能干活」；同时留意评测有没有给脚手架、是否允许联网，条件不同结果会差很多。",
+    "ex.code.caveat": "自报成绩和独立实测可能不一致；同一模型在不同评测框架下分数不能直接比。",
+    "ex.audio.what": "语音识别（ASR）看把语音转成文字的错误率 WER，越低越好；语音合成（TTS）看自然度（如 UTMOS）和速度，越高越好。",
+    "ex.audio.how": "ASR 看 WER 越小越好；TTS 看音质分越高越自然，RTFx 看合成速度。",
+    "ex.audio.read": "选语音产品时优先看目标语言和场景的 WER；音质评分与人耳感受不完全一致。",
+    "ex.audio.caveat": "测试集、口音和噪声条件不同，跨榜比较要谨慎。",
+    "ex.mteb.what": "文本嵌入模型把文字变成向量，用于搜索、聚类、分类；MTEB 是这类模型的综合考试。",
+    "ex.mteb.how": "平均分越高，通用嵌入能力越强；检索（Retrieval）子项对 RAG 最相关。",
+    "ex.mteb.read": "做 RAG 优先看 Retrieval；做分类/聚类看对应子项。对话模型强不代表嵌入模型强，这是两类模型。",
+    "ex.mteb.caveat": "不同语言/领域子集差别很大，榜上的平均分不一定代表你的语料效果。",
+    "ex.tabarena.what": "表格数据（类似 Excel 的结构化数据）上的机器学习任务对战评分（Elo）。",
+    "ex.tabarena.how": "Elo 越高，在表格预测任务上相对越强。",
+    "ex.tabarena.read": "适合表格建模和自动机器学习选型；不能外推到文本、图像或代码任务。",
+    "ex.tabarena.caveat": "任务集合与预处理方式会影响排名。",
+    "ex.vbench.what": "文生视频的自动评测总分，从画面质量、运动、语义一致性等多个维度打分。",
+    "ex.vbench.how": "总分越高整体越好；可以展开子项看具体短板。",
+    "ex.vbench.read": "适合比较视频生成质量；和人类观感（偏好榜）可能不一致。",
+    "ex.vbench.caveat": "自动指标与真实观感有差距，重要场景建议人工抽看。",
+    "ex.arena.what": "把同一个问题交给两个模型回答，让真实用户在不知道模型身份的情况下投票选更好的一个，再把胜负关系换算成分数（Arena Score）。",
+    "ex.arena.how": "分数越高说明越多人觉得它好；名次越靠前越受欢迎。相邻名次差几分通常不算明显，差 10 分以上才比较稳定。",
+    "ex.arena.read": "反映「人觉得好不好用」，适合选聊天、写作、多模态体验；人类偏好不等同于事实准确率或代码能否跑通，专业任务还要看客观榜。",
+    "ex.arena.caveat": "风格控制版已尽量剔除「回答更长/格式更花哨」带来的偏好；不同时期的数据不能直接混比。",
+    "ex.generic.what": "这张榜用「{metric}」衡量模型在某类任务上的表现。",
+    "ex.generic.howHigher": "分数越高越好；名次越靠前越强。",
+    "ex.generic.howLower": "分数越低越好；名次越靠前越强。",
+    "ex.generic.read": "先确认它测的任务和你的用途一致，再在同一张榜内比较；不同榜之间不要直接比绝对分。",
+    "ex.generic.caveat": "评测题目、时间和方式不同，名次只适合作为选型参考。",
+    "ex.generic.how": "分数越高越好；名次越靠前越强。",
+    "common.copyFail": "复制失败，请手动复制",
+    "common.boardNotFound": "未找到该榜单"
+  },
+  en: {
+    "app.title": "LLM Capability Leaderboard",
+    "top.update": "Refresh data",
+    "top.updateTitle": "🔄 Refresh data",
+    "tab.cap": "📊 Capability Top30",
+    "tab.task": "🎯 Task Performance Top10",
+    "tab.route": "🧭 Task Routing",
+    "tab.cross": "🔀 Cross-source",
+    "tab.model": "🔍 Model Lookup",
+    "tab.about": "ℹ️ Data Overview",
+    "common.all": "All",
+    "common.close": "Close",
+    "common.copy": "Copied",
+    "srv.checking": "Local update service: checking…",
+    "srv.online": "Local update service online{d}",
+    "srv.offline": "Local update service not running (static mode; the update button will show how to start it)",
+    "srv.fileMode": "opened via file://",
+    "srv.readonly": "Public read-only mode: data updates are disabled",
+    "help.title": "Help",
+    "help.keys": "Shortcuts: 1-6 switch tabs · / focus filter · U open update",
+    "help.keysReadonly": "Shortcuts: 1-6 switch tabs · / focus filter",
+    "win.label": "🗓 Time window",
+    "win.custom": "Custom",
+    "win.customTitle": "Custom months (1–36)",
+    "win.pickerTitle": "Time window: the effective basis only includes leaderboards updated within the window (table-level as_of)",
+    "win.all": "All",
+    "win.months": "{n} months",
+    "win.monthOne": "1 month",
+    "win.summary": "Effective basis <b>{in}/{total}</b> boards · <b>{rows}</b> rows · window <b>{win}</b>",
+    "win.out": "<b>{n}</b> outside window",
+    "win.outNoDate": " (incl. {n} undated)",
+    "win.summaryTitle": "Filtered at table level by each board's as_of date; undated boards are excluded and counted. Pick “All” for the full dataset.",
+    "win.customInvalid": "Custom window must be {min}–{max} months",
+    "load.failed": "Failed to load data",
+    "load.missingTitle": "⚠️ Data file ui/data.js not found",
+    "load.missingRun": "Generate the UI data first:",
+    "load.missingServe": "Or start the local server (recommended; enables one-click updates):",
+    "meta.title": "Data overview",
+    "meta.tables": "All leaderboards",
+    "meta.tablesVal": "<b>{t}</b> boards · <b>{r}</b> rows · <b>{m}</b> models",
+    "meta.sources": "Sources",
+    "meta.src3": "HF + LLM Stats + OpenRouter (three sources)",
+    "meta.src2": "HF + LLM Stats (two sources)",
+    "meta.date": "Data dates",
+    "meta.generated": "UI generated",
+    "meta.stale": "Stale boards",
+    "meta.staleVal": "{n} (more than 180 days old)",
+    "meta.failed": "Not fetched / skipped",
+    "meta.failedVal": "{n}",
+    "meta.foot": "The time window only affects the view: default 3 months, switchable in the tab bar; pick “All” for the full dataset.",
+    "meta.genLine": "Data generated: {gen}",
+    "meta.genLineTitle": "Data date range: {min} ~ {max}",
+    "cap.group": "① Group",
+    "cap.table": "② Board",
+    "cap.query": "Quick filter",
+    "cap.queryPh": "e.g. Chinese / coding / OCR / math",
+    "cap.topN": "Rows shown",
+    "cap.groupAll": "All ({n} boards)",
+    "cap.groupOpt": "({n} boards",
+    "cap.groupOptAll": " / {n} total",
+    "cap.groupClose": ")",
+    "cap.optCount": "({n} rows)",
+    "cap.optOut": "(outside window · {d})",
+    "cap.noMatch": "(no board matches in the current window)",
+    "cap.linkCopied": "Link copied",
+    "cap.openSource": "Open source",
+    "cap.ciOverlap": "⚠️ #1 and #2 CI overlap",
+    "cap.ciOverlapTitle": "The top-1 95% CI overlaps #2, so the lead is not statistically significant",
+    "cap.ciSep": "✓ #1 and #2 CI separate",
+    "cap.ciSepTitle": "The top-1 95% CI is separated from #2: a significant lead",
+    "cap.outOfWindow": "This board is outside the current window ({win}) and <b>does not count toward the effective basis or any statistic</b>.",
+    "cap.showAll": "Switch to “All”",
+    "cap.dataDate": "Data date {d}",
+    "cap.staleBadge": "⚠️ stale {d} days",
+    "cap.lowerBetter": "↓ lower is better",
+    "cap.chart": "Rank bar chart",
+    "cap.explainTitle": "What does this leaderboard mean?",
+    "cap.tableTitle": "Full leaderboard",
+    "cap.export": "Export CSV",
+    "cap.copyLink": "Copy link",
+    "cap.metric": "Metric",
+    "cap.source": "Source",
+    "cap.tableId": "Board ID",
+    "cap.techSummary": "Technical definition and original notes (expand)",
+    "cap.exWhat": "What does it measure?",
+    "cap.exHow": "How to read the numbers",
+    "cap.exRead": "What it tells you",
+    "cap.hintClickModel": "💡 Click any model name to see how it does across all boards; press <code class=\"inline\">/</code> to focus the filter.",
+    "cap.chartHint": "(longer bar = higher score)",
+    "cap.chartHintLower": "(longer bar = lower score = better)",
+    "cap.noRankable": "No rankable rows",
+    "cap.lowerTip": "On this board <b>lower is better</b> (e.g. WER-type metrics); the chart is normalised accordingly.",
+    "cap.staleTip": "⚠️ This board's data date is <b>{d}</b>, {n} days old, likely no longer updated. Cite with care.",
+    "cap.fewRows": "Only <b>{n}</b> models are rankable here (fewer than 30); all are included",
+    "cap.fewRowsDedup": "; rows are de-duplicated by model name (LLM Stats may carry several versions of one model)",
+    "cap.nullRows": "<b>{n}</b> rows have no usable score (the source omits the metric, or they are dynamically priced OpenRouter models); they are listed separately and <b>excluded from the chart and ranks</b>.",
+    "cap.nullTitle": "⚠️ No usable score (not ranked)",
+    "cap.nullRankTitle": "Position in the source/catalog order; no score, not charted",
+    "cap.tableTitleCount": "🏆 Leaderboard detail (showing {shown} of {total} ranked rows{nulls})",
+    "cap.tableTitleNulls": " + {n} unscored",
+    "cap.colModel": "Model",
+    "cap.colOrg": "Organization",
+    "cap.colScore": "Score",
+    "cap.colRel": "Relative",
+    "cap.colExtra": "Details",
+    "cap.truncNote": "Showing the first {shown} rows (set by “Rows shown”); use “Export CSV” for all {total}.",
+    "cap.moreChips": "+{n} more",
+    "cap.noneInWindow": "No board to show in the current window ({win}); {n} outside the window — switch to “All” to see them).",
+    "price.free": "Free",
+    "task.pick": "① Task",
+    "task.method": "How it is combined: take each board's Top10 → a model's combined score is the average of its ranks across the relevant boards; <b>at least 2 boards</b> are required",
+    "task.chartTitle": "📈 Combined rank bar chart (shorter is better)",
+    "task.boardsTitle": "🧩 Boards used",
+    "task.tableTitle": "🏆 Task performance Top10",
+    "task.singleTitle": "⚠️ Standout on a single board (below the ≥2-board threshold)",
+    "task.singleNote": "These models reach the Top10 on only one board (they may have submitted just that board, or one model is split across repository names), so they are not combined — shown for reference only.",
+    "task.notIncluded": "Not included",
+    "task.inWin": "In window",
+    "task.outWin": "Outside window",
+    "task.noBoards": "No boards available",
+    "task.boardsBadge": "{a} of {b} boards in window",
+    "task.winBadge": "window {w}",
+    "task.qualified": "{n} qualifying models",
+    "task.threshold": "Threshold: Top10 on at least 2 boards",
+    "task.methodNote": "Combined score = average rank across the relevant boards (lower is better); sorted by average rank, ties broken by more boards. In-window boards are recomputed client-side (same definition as build_task_matrix).",
+    "task.notEnough": "⚠️ Not enough evidence in window: this task has only <b>{n}</b> usable boards in the window ({w}), at least 2 are needed. Switch to “All” for the full basis.",
+    "task.noneQualified": "No model reaches the ≥2-board threshold",
+    "task.colModel": "Model",
+    "task.colAvg": "Avg rank",
+    "task.colN": "Boards",
+    "task.colEv": "Evidence (board#rank, clickable)",
+    "task.extraTitle": "Supporting evidence · {label}",
+    "task.extraDate": "({d})",
+    "task.extraNote": "This board is supporting evidence only and <b>does not feed the combined score</b> (different naming and metric).",
+    "route.search": "🔎 Search task scenario",
+    "route.searchPh": "e.g. math / code / OCR / speech / agent",
+    "route.signal": "Signal type",
+    "route.title": "Task scenario → recommended model",
+    "route.rule": "Rule: for tasks with objectively right or wrong answers, use the objective signal only; use preference only for subjective tasks (where usability matters). A “#1” whose 95% CI overlaps #2's is not statistically significant (marked in the table).",
+    "route.notIncluded": "— (not included)",
+    "route.ciOverlap": "⚠️ CI overlap",
+    "route.ciOverlapTitle": "95% CI overlaps #2",
+    "route.ciSep": "✓ significant",
+    "route.ciSepTitle": "95% CI separated from #2",
+    "route.stale": "stale",
+    "route.titleCount": "🧭 {total} task scenarios → recommended model ({inWin} in window)",
+    "route.colTask": "Task scenario",
+    "route.colTop1": "🥇 Top pick (score)",
+    "route.colRest": "#2 / #3",
+    "route.colDate": "Data date",
+    "route.colSignal": "Signal",
+    "route.colNote": "Notes",
+    "route.colBoard": "Board",
+    "route.outFold": "{n} routes outside the window (with data dates, collapsed by default)",
+    "route.foot": "<b>{inWin}</b> of {total} scenarios in window ({win})",
+    "route.footFiltered": "; filtered, {n} matching",
+    "model.a": "🔍 Model A",
+    "model.aPh": "Model name, e.g. Gemini 4 Carbon (High)",
+    "model.b": "🔍 Compare with model B (optional)",
+    "model.bPh": "Second model name to compare",
+    "model.clear": "Clear",
+    "model.empty": "Enter a model name (fuzzy matching supported) to see it across all boards.",
+    "model.nBoards": "{n} boards",
+    "model.emptyWindow": "Enter a model name (fuzzy and cross-source normalised matching, e.g. gemini-4-carbon) to see it on in-window boards. Current window: {w}.",
+    "model.notFound": "Model “{name}” not found",
+    "model.didYouMean": "Did you mean:",
+    "model.tryOther": "Try another keyword (case-insensitive, partial match, org/model normalisation).",
+    "model.noneInWindow": "This model has no entry in the window ({w}); it has <b>{n}</b> entries outside the window.",
+    "model.hitsInWin": "{n} entries in window",
+    "model.top3": "{n}× top 3",
+    "model.top10": "{n}× top 10",
+    "model.avgRank": "avg rank",
+    "model.best": "Best: {name} #{rank}",
+    "model.hitsOutWin": "{n} entries outside window",
+    "model.variants": "{n} name variants",
+    "model.variantsTitle": "Number of raw ids matched by normalised name",
+    "model.colTable": "Board",
+    "model.colGroup": "Group",
+    "model.colRank": "Rank",
+    "model.colScore": "Score",
+    "model.colBRank": "B rank",
+    "model.colDelta": "Δ",
+    "model.colDate": "Data date",
+    "model.colRel": "Relative",
+    "model.notRanked": "not ranked",
+    "model.variantsNote": "Matched {n} raw names by normalised model name:",
+    "model.tip": "Click a board name to open its detail",
+    "model.tipDelta": "; Δ = B rank − A rank (positive means A is better)",
+    "model.tipOutWin": "; another {n} entries are outside the window (switch to “All”)",
+    "cross.title": "🔀 Cross-source: Hugging Face × LLM Stats",
+    "cross.intro": "The same data, cross-checked against a second independent source: on a <b>shared benchmark</b>, highly consistent ranks → the data is trustworthy; differing ranks where the definitions differ (human preference vs cross-board aggregate) → which board to trust depends on your decision. Model names are matched after removing the owner prefix, parenthesised suffixes, case and punctuation.",
+    "cross.pairsTitle": "Pair overview",
+    "cross.rhoNote": "<b>Spearman ρ</b> = rank correlation between the two sources (closer to 1 = more consistent; not computed below 3 samples). <b>Δ rank</b> = HF rank − LLM Stats rank (positive = LLM Stats ranks it higher).",
+    "cross.detailTitle": "🔬 Per-model rank comparison",
+    "cross.pick": "Benchmark pair",
+    "cross.notesTitle": "🧭 Coverage notes",
+    "cross.rhoLowN": "too few samples",
+    "cross.rhoHigh": "highly consistent",
+    "cross.rhoMid": "broadly consistent",
+    "cross.rhoDiff": "definitions differ",
+    "cross.covHf": "HF models in window",
+    "cross.covHfD": "Hugging Face groups 1–6 · current window",
+    "cross.covLs": "LLM Stats models in window",
+    "cross.covLsD": "LLM Stats group 7 · current window",
+    "cross.covBoth": "Covered by both",
+    "cross.covBothD": "Directly comparable models",
+    "cross.covHfOnly": "HF only",
+    "cross.covHfOnlyD": "Not in LLM Stats",
+    "cross.covLsOnly": "LLM Stats only",
+    "cross.covLsOnlyD": "Not in HF",
+    "cross.covOr": "OpenRouter models in window",
+    "cross.covOrD": "Group 8; not paired in this release",
+    "cross.scope": "<b>Coverage (explicitly limited):</b> the pairs, Spearman ρ and per-model comparison on this page <b>cover Hugging Face × LLM Stats only</b>. Current window <b>{win}</b>: <b>{inWin} / {total}</b> pairs usable{out}.",
+    "cross.scopeOut": " ({n} pairs outside the window are hidden)",
+    "cross.scopeOr": "OpenRouter (group 8 in this release, <b>{tables}</b> boards / <b>{models}</b> models in window) <b>is not paired in this release</b>: it is a catalog source of “price × capability × Arena Elo”, and its AA indices / Design Arena are third-party aggregates, so pairing would first need model-name alignment and metric mapping; for now it appears only in Capability, Model lookup and Data overview.",
+    "cross.scopeOrNone": "OpenRouter (group 8) has <b>no data</b> in the current window: after fetching, run <code class=\"inline\">uv run refresh_data.py --groups openrouter</code> and rebuild to see its boards (pairing still excluded).",
+    "cross.pairsTitleCount": "Pair overview ({inWin} of {total} pairs in window · HF × LLM Stats)",
+    "cross.noPairs": "Nothing to compare in window: no pair has both boards inside the current window ({win}); switch to “All” for the full basis.",
+    "cross.colPair": "Benchmark pair",
+    "cross.colHf": "HF models",
+    "cross.colLs": "LS models",
+    "cross.colMatched": "Matched",
+    "cross.colAgree": "Agreement",
+    "cross.colDates": "Data dates (HF / LS)",
+    "cross.optMatched": "({n} comparable models)",
+    "cross.optNone": "No comparable data",
+    "cross.detailEmpty": "No matchable models under this benchmark pair (different naming/coverage, or the pair is no longer in the current window).",
+    "cross.detailHead": "<b>{hf}</b> (HF, {hfDate}) ↔ <b>{ls}</b> (LLM Stats, {lsDate})",
+    "cross.colModel": "Model",
+    "cross.colOrg": "Organization",
+    "cross.colHfRank": "HF rank",
+    "cross.colHfScore": "HF score",
+    "cross.colLsRank": "LS rank",
+    "cross.colLsScore": "LS score",
+    "cross.notes": "<b>Why two sources:</b> a single source cannot validate itself. Two independent sources giving highly consistent ranks on the same benchmark (ρ≥0.9, e.g. SWE-Bench Pro, MMLU-Pro, GPQA) suggest the result is robust; large gaps usually come from <b>different definitions</b> (human blind preference on the HF side vs cross-board TrueSkill on the LLM Stats side) or <b>different versions/snapshots</b>.<br><b>Limits of LLM Stats:</b> ① it covers <b>{ls}</b> models in window, fewer than HF's <b>{hf}</b>; ② single-benchmark scores there are all marked <b>self-reported, unaudited</b> (is_self_reported=true / verified=false); ③ the combined board is a cross-board TrueSkill aggregate and <b>cannot</b> be compared numerically with single-benchmark scores; ④ one model may have several version entries in LLM Stats — this pipeline de-duplicates by model name (keeping the best score).<br><b>Window:</b> this page only counts boards <b>inside the current window ({win})</b>; boards outside it do not count toward coverage or pairs (the “outside window” count above shows the difference). Switch to “All” for the full basis.<br><b>Matching:</b> names are compared after stripping the owner prefix (e.g. <code class=\"inline\">moonshotai/</code>), parenthesised suffixes (e.g. <code class=\"inline\">(xHigh)</code>), case and punctuation. Models with the same name but different versions may be mis-paired; the per-model table shows raw ranks and scores so you can check.<br><b>Why OpenRouter is not paired:</b> ① its scores come from Artificial Analysis / Design Arena <b>third-party aggregates</b>, on different benchmarks and scales from HF official and LLM Stats self-reported scores, with no directly alignable benchmark id; ② its model key is <code class=\"inline\">org/model</code> (including <code class=\"inline\">:free</code> variants), further from the other two naming schemes, so naive normalised matching would create many false pairs. This release prioritises “no mis-pairing”: side-by-side display only; multi-source pairing can follow once name mapping and metric alignment are settled.",
+    "about.statsTitle": "📦 Scale",
+    "about.groupsTitle": "🧱 Group distribution",
+    "about.headlinesTitle": "🏁 Leaders by capability",
+    "about.headlinesNote": "Each card shows the #1 of one representative board; <b>definitions differ between boards, so cards are not comparable</b>. Click a card to open that board.",
+    "about.sourcesTitle": "🔗 Source list",
+    "about.failedTitle": "🚫 Not fetched / skipped sources",
+    "about.methodTitle": "📐 Definitions and comparability (must read)",
+    "about.updatesTitle": "🕒 Update log",
+    "about.srcMulti": " ({n} sources)",
+    "about.srcSingle": " (single source)",
+    "about.stBase": "Effective basis",
+    "about.stBaseD": "boards · window {w} (table-level as_of filter)",
+    "about.stRows": "Model entries",
+    "about.stRowsD": "Total within the effective basis",
+    "about.stModels": "Distinct models",
+    "about.stModelsD": "De-duplicated by model name",
+    "about.stSources": "Sources",
+    "about.stDate": "Data dates",
+    "about.stDateD": "Range {min} ~ {max}",
+    "about.stStale": "⚠️ Stale boards",
+    "about.stStaleD": "More than 180 days old (recomputed per view)",
+    "about.stOut": "Outside window",
+    "about.stOutD": "Includes {n} undated; switch to “All” to view",
+    "about.stFailed": "Not fetched / skipped",
+    "about.stFailedD": "See the list below",
+    "about.groupBar": "{t} boards / {r} rows",
+    "about.notIncluded": "Not included",
+    "about.headOut": "Outside window ({d})",
+    "about.colSource": "Source",
+    "about.colTables": "Boards",
+    "about.colRows": "Rows",
+    "about.colLink": "Link",
+    "about.colGroup": "Group",
+    "about.colReason": "Reason",
+    "about.link": "link",
+    "about.windowNote": "<br>⑨ <b>Time window (effective basis)</b>: current window <b>{win}</b>{cutoff}; effective basis <b>{inWin}/{total}</b> boards, <b>{rows}</b> rows; <b>{out}</b> boards outside the window{noDate}. The window only filters <b>display and statistics</b>; raw/csv data is never deleted; switch to “All” for the full basis. For the OpenRouter group, as_of is the catalog fetch date (the source has no per-board dates), so “fresh on refresh” is a known limitation.",
+    "about.windowCutoff": " (cut-off {d})",
+    "about.windowNoCutoff": " (no filtering)",
+    "about.windowNoDate": " (of which {n} undated)",
+    "about.updGenerated": "UI data generated",
+    "about.updWindow": "Current window",
+    "about.updWindowVal": "{w} (effective basis {inWin}/{total} boards · {rows} rows)",
+    "about.updHow": "How to update",
+    "about.updHowVal": "Run <code class=\"inline\">uv run refresh_data.py</code>, or start the local server and click “Refresh data” at the top right",
+    "about.colGenAt": "Raw data generated",
+    "update.start": "Start update",
+    "update.checking": "⏳ Checking the local update service…",
+    "update.readonly": "Public read-only mode: data updates are disabled",
+    "update.readonlyHint": "Public read-only mode: data updates are disabled.",
+    "update.readonlyBody": "🔒 Public read-only mode: data updates are disabled.",
+    "update.hint": "Updating re-fetches the selected groups, then rebuilds the reports, routing table and UI data.",
+    "update.online": "✅ Local update service online{ver}{last}",
+    "update.ver": " (v{v})",
+    "update.last": "　last update: {d}",
+    "update.pickHint": "Choose the data groups to re-fetch (default = quick update: LMArena + HF official + LLM Stats + OpenRouter):",
+    "update.gLmarena": "LMArena boards (text / vision / image & video generation, {n} boards, ~1–3 min)",
+    "update.gOfficial": "HF official benchmarks ({n} boards, ~1–2 min)",
+    "update.gLlmstats": "LLM Stats ({n} boards, ~1–2 min, uses API quota)",
+    "update.gOpenrouter": "OpenRouter third source ({n}price catalog + AA indices + Design Arena, ~10 s)",
+    "update.gOpenrouterN": "{n} boards: ",
+    "update.gCode": "Code and software engineering ({n} boards, slower)",
+    "update.gMisc": "Embeddings / retrieval and others ({n} boards, full MTEB, slower)",
+    "update.gAudio": "Speech boards (no automated refresh script yet; current snapshot kept)",
+    "update.pipelineNote": "Progress is shown live during the update and the page reloads when it finishes. Pipeline: raw/*.json → reports / routing table / task boards / UI data.",
+    "update.staticHint": "Static mode (file:// or no service) cannot run the update script.",
+    "update.staticBody": "⚠️ The page was opened statically, so the browser cannot run the data update script.",
+    "update.staticP1": "Start the local update service to use “Refresh data” (it listens on 127.0.0.1 only and runs just this project's pipeline):",
+    "update.staticP2": "Then open <b>http://127.0.0.1:8765</b> and click “🔄 Refresh data” at the top right.",
+    "update.staticP3": "You can also update from the command line (same as the button):",
+    "update.cmdQuick": "quick update (LMArena + official + LLM Stats + OpenRouter)",
+    "update.cmdAll": "all groups that support automated refresh",
+    "update.copyCmd": "📋 Copy start command",
+    "update.recheck": "🔄 Re-check service",
+    "update.reload": "↻ Reload data",
+    "update.cmdCopied": "Command copied",
+    "update.pickRequired": "Select at least one data group",
+    "update.starting": "⏳ Starting the update…",
+    "update.rejected": "update request rejected",
+    "update.connFail": "⚠️ Cannot reach the update service: {e}",
+    "update.done": "✅ Update finished, reloading the page…",
+    "update.doneWithErrors": "⚠️ Update finished with failed steps; check the log.",
+    "update.waiting": "Waiting to start…",
+    "ex.price.what": "This is not a capability board but a price list: the input and output price of each model per 1M tokens (USD).",
+    "ex.price.how": "Sorted by input price, cheapest first; 0 means a free model, and a longer bar means cheaper.",
+    "ex.price.read": "Use it to budget and screen for value: shortlist models that are capable enough, then pick the cheaper one among them. A low price does not mean high capability.",
+    "ex.price.caveat": "The “rank” here is this project's catalog position by price, not an official ranking; dynamically priced models have no fixed unit price and are listed at the end.",
+    "ex.aa.what": "A capability index computed by Artificial Analysis, a third-party evaluator, aggregating several public benchmarks (three boards: intelligence / coding / agentic).",
+    "ex.aa.how": "Higher is better; the three indices cover general capability, coding and multi-step tool use respectively, and cannot be added together.",
+    "ex.aa.read": "Good for a quick “how strong overall” read; a 1–2 point gap on the same index is usually not meaningful.",
+    "ex.aa.caveat": "The indices are third-party aggregates, not OpenRouter's own testing; scores shift as benchmarks update.",
+    "ex.design.what": "Two models get the same design/web task, real users vote on the results without knowing which model made which, and wins are converted into an Elo score.",
+    "ex.design.how": "Higher Elo = better liked; around 1300 is typically the top tier, and a 10–20 point gap is a clear difference.",
+    "ex.design.read": "Good for picking front-end/UI generation and design-draft capability; it measures presentation and usability, not whether the back-end logic is correct.",
+    "ex.design.caveat": "The source has ties, so the # column is the tidied position; the same scenario in different languages/frameworks becomes separate boards.",
+    "ex.agent.what": "A real-session evaluation of agents (models that call tools and finish multi-step tasks), scoring task completion and process quality with an IPS score.",
+    "ex.agent.how": "Higher IPS is better; it is a 0–1 scale, where a 0.05 difference usually matters.",
+    "ex.agent.read": "Good for picking models that research, call tools and finish the job; it is a different yardstick from chat preference.",
+    "ex.agent.caveat": "Task sets and difficulty affect the score; different agent boards use different tasks, so do not compare across boards.",
+    "ex.official.what": "A model's score on public exams/benchmarks such as maths competition problems, bug fixing or science QA; the score is usually accuracy or task pass rate.",
+    "ex.official.how": "Higher is better; different boards use different questions, so compare ranks within one board only — never an 80 on board A against a 70 on board B.",
+    "ex.official.read": "Good for judging whether a task type is feasible; when scores are close, prefer the rank and do not read fractions of a point as a real gap.",
+    "ex.official.caveat": "Mostly self-submitted by model providers and not independently audited, so selective reporting is possible; many new models, but less reliable than independent testing.",
+    "ex.lsRank.what": "Many public benchmark results combined into a TrueSkill score, similar to a chess rating.",
+    "ex.lsRank.how": "Higher means stronger overall; the rank is a position after cross-board comparison and cannot be converted into a single exam's percentage.",
+    "ex.lsRank.read": "Good for a quick overall read; for a specific ability such as coding or maths, go back to the matching single board.",
+    "ex.lsRank.caveat": "The combined score depends on which benchmarks are included and how they are weighted; the model count is also smaller than HF's.",
+    "ex.lsBench.what": "A single-benchmark score collected by LLM Stats, often normalised to a 0–100 percentage for easy comparison.",
+    "ex.lsBench.how": "Higher is better; questions and difficulty differ between boards, so do not compare scores across them.",
+    "ex.lsBench.read": "Useful for benchmarks HF does not cover; a model ranking high on several boards is more reliably strong.",
+    "ex.lsBench.caveat": "Most scores there are marked self-reported / unverified, and evaluation dates differ between boards.",
+    "ex.code.what": "Models fix bugs, add tests or write programs in real repositories, scored on whether tasks pass (resolve rate, pass@1, …); some boards use match Elo.",
+    "ex.code.how": "Higher resolve/pass is better, and higher Elo means relatively stronger; prefer ranks and do not over-read small gaps.",
+    "ex.code.read": "Directly reflects “can it do the work”; also check whether the harness gave a scaffold or allowed network access — conditions change results a lot.",
+    "ex.code.caveat": "Self-reported and independently measured results can differ; the same model under different harnesses is not directly comparable.",
+    "ex.audio.what": "Speech recognition (ASR) is judged by word error rate (WER), lower is better; speech synthesis (TTS) by naturalness (e.g. UTMOS) and speed, higher is better.",
+    "ex.audio.how": "For ASR, lower WER is better; for TTS, higher naturalness is better and RTFx measures synthesis speed.",
+    "ex.audio.read": "When choosing a speech product, prioritise WER for your target language and scenario; quality ratings do not fully match human perception.",
+    "ex.audio.caveat": "Test sets, accents and noise conditions differ, so compare across boards with care.",
+    "ex.mteb.what": "Text embedding models turn text into vectors for search, clustering and classification; MTEB is the general exam for such models.",
+    "ex.mteb.how": "Higher average is better general embedding quality; the Retrieval subtask matters most for RAG.",
+    "ex.mteb.read": "For RAG, look at Retrieval; for classification/clustering, look at the matching subtask. A strong chat model does not imply a strong embedding model — these are different model types.",
+    "ex.mteb.caveat": "Language/domain subsets differ a lot, so the average may not reflect your own corpus.",
+    "ex.tabarena.what": "Match ratings (Elo) for machine-learning tasks on tabular data (structured data like spreadsheets).",
+    "ex.tabarena.how": "Higher Elo means relatively stronger on tabular prediction.",
+    "ex.tabarena.read": "Useful for tabular modelling and AutoML selection; it does not transfer to text, image or code tasks.",
+    "ex.tabarena.caveat": "Task sets and preprocessing affect the ranking.",
+    "ex.vbench.what": "An automatic overall score for text-to-video generation, covering visual quality, motion and semantic consistency.",
+    "ex.vbench.how": "Higher overall is better; expand subtasks to see specific weaknesses.",
+    "ex.vbench.read": "Good for comparing video generation quality; it may not match human preference boards.",
+    "ex.vbench.caveat": "Automatic metrics differ from real perception, so spot-check by hand for important use cases.",
+    "ex.arena.what": "The same question goes to two models, real users vote for the better answer without knowing which model wrote it, and wins are converted into a score (Arena Score).",
+    "ex.arena.how": "Higher means more people preferred it, and a higher rank means more popular; a few points between neighbours is usually not meaningful, 10+ points is more stable.",
+    "ex.arena.read": "Reflects “do people find it good”, good for chat, writing and multimodal experience; human preference is not the same as factual accuracy or working code, so check objective boards for professional tasks.",
+    "ex.arena.caveat": "Style-controlled boards try to remove the preference for longer or flashier answers; data from different periods should not be mixed directly.",
+    "ex.generic.what": "This board measures how models perform on a class of tasks using “{metric}”.",
+    "ex.generic.howHigher": "Higher is better; a higher rank means stronger.",
+    "ex.generic.howLower": "Lower is better; a higher rank means stronger.",
+    "ex.generic.read": "First check the task matches your use case, then compare within one board; do not compare absolute scores across boards.",
+    "ex.generic.caveat": "Questions, dates and methods differ, so ranks are only a selection reference.",
+    "ex.generic.how": "Higher is better; a higher rank means stronger.",
+    "common.copyFail": "Copy failed — please copy manually",
+    "common.boardNotFound": "Board not found"
+  }
+};
+
+</script>
 
 <script>
 "use strict";
@@ -499,8 +1275,32 @@ var EXTRA_LABELS = {
   free: "免费", aa_intelligence: "AA 智能指数", aa_coding: "AA 编程指数",
   aa_agentic: "AA Agentic 指数", knowledge_cutoff: "知识截止"
 };
+var EXTRA_LABELS_EN = {
+  votes: "Votes", license: "License", score_ci: "95% CI", variance: "Variance",
+  sessions: "Sessions", observations: "Observations", cost_per_task_p50_usd: "$ p50/task",
+  output_tokens_per_task_p50: "Output tok/task", verified: "Verified",
+  external_source: "External source", params: "Params", source_rank: "Source rank",
+  benchmark: "Benchmark", harness: "Harness", model_is_oss: "Open weights",
+  mean_cost_usd_per_task: "$ avg/task", n_tasks: "Tasks", n_errors: "Errors",
+  pass4: "pass@4", dist: "Distribution", ci_lower: "CI low", ci_upper: "CI high",
+  win_rate: "Win rate", bradley_terry: "BT score", size_b: "Size (B)", setting: "Setting",
+  prefill: "prefill", rtfx: "RTFx", n_languages: "Languages", utmos_en: "UTMOS",
+  coverage: "Coverage", combined_board_rank: "Combined rank", voice_cloning: "Voice cloning",
+  batch_inference: "Batch inference", average_rtfx: "Avg RTFx", rank_delta: "Rank change",
+  elo_ci_95_band: "95% CI", type: "Type", arch: "Arch", source: "Source",
+  quality_score: "Quality", semantic_score: "Semantic", certification: "Certification",
+  date: "Date", scope: "Scope", "Eval Date": "Eval date", "Param (B)": "Params (B)",
+  "Language Model": "Language model", "Vision Model": "Vision model",
+  completion_price: "Output $/1M", context_length: "Context", modalities: "Modalities",
+  free: "Free", aa_intelligence: "AA Intelligence", aa_coding: "AA Coding",
+  aa_agentic: "AA Agentic", knowledge_cutoff: "Knowledge cutoff"
+};
+function extraLabel(k) {
+  if (LANG === "en" && EXTRA_LABELS_EN[k]) return EXTRA_LABELS_EN[k];
+  return EXTRA_LABELS[k] || k;
+}
 
-var METHOD_TEXT = [
+var METHOD_TEXT_ZH = [
   "<b>不同榜单之间不能横向比较</b>，因为指标口径、评测集、时间点都不同：",
   "<br>① <b>LMArena 系列</b>（text / vision / webdev / search / document / 图像视频生成）：指标为 Arena Score（投票对战胜率拟合值，Bradley-Terry）；",
   "2025-05-16 起 text/vision 默认启用风格控制（style control），因此 <code class='inline'>text</code> 与 <code class='inline'>text_style_control</code> 是两条口径不同的榜；2025-07-23 起加入频次重加权。",
@@ -518,7 +1318,28 @@ var METHOD_TEXT = [
   "<b>Artificial Analysis 三指数</b>（智能 / 编程 / Agentic，越高越好）与 <b>Design Arena Elo</b>（29 个设计场景组合，取模型数 ≥5 者，越高越好）。" +
   "AA 与 Design Arena 是 OpenRouter 聚合的<b>第三方评测</b>，与 HF 官方榜、LLM Stats 综合榜<b>不同口径、不同量纲</b>；" +
   "OpenRouter 无官方排名 API（<code class='inline'>/api/v1/rankings</code> 实测 404），本页不使用其网页排名，也<b>不把</b> <code class='inline'>?category=</code> 策展顺序当排名。"
-].join("");
+];
+var METHOD_TEXT_EN = [
+  "<b>Leaderboards are not comparable across sources</b>: metrics, evaluation sets and dates all differ.",
+  "<br>① <b>LMArena series</b> (text / vision / webdev / search / document / image &amp; video generation): metric is Arena Score (Bradley-Terry fit of pairwise votes);",
+  "style control has been on by default for text/vision since 2025-05-16, so <code class='inline'>text</code> and <code class='inline'>text_style_control</code> are two different scales; frequency reweighting was added 2025-07-23.",
+  "<br>② <b>LMArena Agent Arena</b>: uses IPS score (τ̂) with 95% CI and observation counts — <b>a different scale</b> from Arena Score.",
+  "<br>③ <b>Code leaderboards</b> (SWE-bench / SWE-Arena / terminal-bench / BigCodeBench …): metric is resolve rate, pass@1 or Elo, and harness conditions (agent scaffold, network access) differ.",
+  "<br>④ <b>Speech ASR</b>: metric is WER (lower is better); TTS, MTEB embeddings and VBench video each use their own primary metric.",
+  "<br>⑤ <b>HF official benchmarks (group 0)</b>: data comes from <code class='inline'>.eval_results</code> files <b>self-reported</b> by model repositories, aggregated by HF and <b>not third-party audited</b>;",
+  "broad coverage but possible selective reporting, so ranks may differ from independent tests (e.g. Red Hat leaderboard).",
+  "<br>⑥ <b>Stale leaderboards</b>: tables whose data date is more than 180 days old are flagged “⚠️ stale”; the date shown is the last update.",
+  "<br>⑦ <b>LLM Stats (second source, group 6)</b>: <b>combined ranking</b> is a conservative TrueSkill rating (aggregated across benchmarks),",
+  "on a <b>different scale</b> from any single-benchmark score; <b>single-benchmark boards</b> carry measured/self-reported scores (normalised 0–1, shown as percentages), all marked <code class='inline'>is_self_reported=true / verified=false</code> — same self-reported caveat as HF official.",
+  "Cross-validation is on the “🔀 Cross-source” tab (Spearman ρ mostly ≥0.9 on shared benchmarks; OpenRouter is <b>not</b> included there).",
+  "<br>⑧ <b>OpenRouter (third source, group 8)</b>: one catalog request yields three views — <b>price catalog</b> (USD / 1M tokens, <b>lower is better</b>; its “rank” is a <b>catalog position</b> by ascending price, not an official ranking, so it says nothing about capability), " +
+  "<b>Artificial Analysis indices</b> (intelligence / coding / agentic, higher is better) and <b>Design Arena Elo</b> (29 design scenarios, models with ≥5 entries, higher is better). " +
+  "AA and Design Arena are <b>third-party evaluations</b> aggregated by OpenRouter, on <b>different scales</b> from HF official and LLM Stats; " +
+  "OpenRouter has no public ranking API (<code class='inline'>/api/v1/rankings</code> returns 404), so this page never uses its web ranking or the <code class='inline'>?category=</code> curation order as a rank."
+];
+function methodText() {
+  return ((LANG === "en") ? METHOD_TEXT_EN : METHOD_TEXT_ZH).join("");
+}
 
 /* ---------------- 基础工具 ---------------- */
 function $(id) { return document.getElementById(id); }
@@ -533,6 +1354,61 @@ function mdLite(s) {
   return esc(s)
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
     .replace(/`([^`]+)`/g, "<code class='inline'>$1</code>");
+}
+/* ---------------- i18n 运行时 ---------------- */
+var LANG = "zh";
+function T(k, v) {
+  var tbl = I18N[LANG] || I18N.zh;
+  var s = tbl[k];
+  if (s == null) s = I18N.zh[k];
+  if (s == null) return k;
+  if (v) {
+    s = s.replace(/\{(\w+)\}/g, function (_, n) {
+      return v[n] == null ? "" : String(v[n]);
+    });
+  }
+  return s;
+}
+/* 静态 chrome：data-i18n / data-i18n-html / data-i18n-ph / data-i18n-title */
+function applyStaticI18n() {
+  document.documentElement.lang = (LANG === "en") ? "en" : "zh-CN";
+  document.title = "AlgoM · " + T("app.title");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+    el.textContent = T(el.getAttribute("data-i18n"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) {
+    el.innerHTML = T(el.getAttribute("data-i18n-html"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) {
+    el.setAttribute("placeholder", T(el.getAttribute("data-i18n-ph")));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-title]"), function (el) {
+    el.setAttribute("title", T(el.getAttribute("data-i18n-title")));
+  });
+  var sel = $("langSel");
+  if (sel) sel.value = LANG;
+}
+/* 语言状态：localStorage ↔ #lang= ↔ 下拉框；切换后重渲染全部动态区域 */
+function initLang() {
+  var l = null;
+  try { l = localStorage.getItem("hfui.lang"); } catch (e) { /* 忽略 */ }
+  var m = (location.hash || "").match(/[#&]lang=([^&]+)/);
+  if (m) l = decodeURIComponent(m[1]);
+  LANG = (l === "en") ? "en" : "zh";
+  applyStaticI18n();
+}
+function setLang(l, opts) {
+  opts = opts || {};
+  LANG = (l === "en") ? "en" : "zh";
+  try { localStorage.setItem("hfui.lang", LANG); } catch (e) { /* 忽略 */ }
+  applyStaticI18n();
+  if (D) {
+    initMeta();
+    updateWinUI();
+    fillCapGroupSelect();
+    if (!opts.noRender) rerenderAll();
+  }
+  if (!opts.noHash) updateHash();
 }
 function fmtScore(v) {
   if (v == null || v === "") return "—";
@@ -576,12 +1452,36 @@ function tableAllBelowOne(t) {
 function fmtScore3(v) {
   if (v == null || v === "") return "—";
   if (typeof v !== "number") return esc(v);
-  if (v === 0) return "0";
+  /* 列内统一 3 位：0 也写 0.000，避免同列出现「0」与「0.200」两种形态 */
   return v.toFixed(3);
 }
-/* 统一入口：价格表自适应、0–1 表 3 位、其余 1 位 */
+/* 一个数最少需要几位小数才能无损显示（封顶 8） */
+function decCount(v) {
+  for (var d = 0; d <= 8; d++) {
+    if (Math.abs(Number(v.toFixed(d)) - v) < 1e-12) return d;
+  }
+  return 8;
+}
+/* 价格列内统一精度：取该列非零值所需最大小数位，整列对齐；0 统一显示「免费」 */
+function priceColumnFormatter(t) {
+  var maxDec = 0;
+  (t.rows || []).forEach(function (r) {
+    if (typeof r.s === "number" && r.s !== 0) {
+      var d = decCount(r.s);
+      if (d > maxDec) maxDec = d;
+    }
+  });
+  maxDec = Math.min(maxDec, 8);
+  return function (v) {
+    if (v == null || v === "") return "—";
+    if (typeof v !== "number") return esc(v);
+    if (v === 0) return T("price.free");
+    return v.toFixed(maxDec);
+  };
+}
+/* 统一入口：价格列内对齐、0–1 表 3 位、其余 1 位 */
 function scoreFormatter(t) {
-  if (isPriceTable(t)) return fmtPrice;
+  if (isPriceTable(t)) return priceColumnFormatter(t);
   return tableAllBelowOne(t) ? fmtScore3 : fmtScore;
 }
 /* 附加信息（票数/方差/token 数/小比例分）不该套用主分数精度：
@@ -645,7 +1545,7 @@ function toast(msg) {
 }
 function copyText(txt, okMsg) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(function () { toast(okMsg || "已复制"); },
+    navigator.clipboard.writeText(txt).then(function () { toast(okMsg || T("common.copy")); },
       function () { fallbackCopy(txt, okMsg); });
   } else fallbackCopy(txt, okMsg);
 }
@@ -653,8 +1553,8 @@ function fallbackCopy(txt, okMsg) {
   var ta = document.createElement("textarea");
   ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
   document.body.appendChild(ta); ta.select();
-  try { document.execCommand("copy"); toast(okMsg || "已复制"); }
-  catch (e) { toast("复制失败，请手动复制"); }
+  try { document.execCommand("copy"); toast(okMsg || T("common.copy")); }
+  catch (e) { toast(T("common.copyFail")); }
   document.body.removeChild(ta);
 }
 /* 分组元数据：以 meta.groups 为准，并用 tables 里实际出现的分组兜底。
@@ -747,9 +1647,12 @@ function defaultWinMonths() {
   var m = w ? w.default_months : 3;
   return (m === 0 || m === "all") ? "all" : (m || 3);
 }
+function winMonthsLabel(n) {
+  return Number(n) === 1 ? T("win.monthOne") : T("win.months", { n: n });
+}
 function winLabel(months) {
   months = (months == null) ? S.win : months;
-  return months === "all" ? "全部" : months + " 个月";
+  return months === "all" ? T("win.all") : winMonthsLabel(months);
 }
 function computeWindow(months) {
   var today = new Date();
@@ -793,7 +1696,7 @@ function updateWinUI() {
   var opts = (D && D.meta && D.meta.window && D.meta.window.options) || [1, 3, 6, 12, "all"];
   chips.innerHTML = opts.map(function (o) {
     var v = (o === "all") ? "all" : Number(o);
-    var lab = (v === "all") ? "全部" : v + " 个月";
+    var lab = (v === "all") ? T("win.all") : winMonthsLabel(v);
     return '<button type="button" class="win-chip' + (S.win === v ? " active" : "") +
       '" data-win="' + v + '">' + lab + "</button>";
   }).join("");
@@ -803,13 +1706,14 @@ function updateWinUI() {
     custom.value = customValue;
   }
   var st = WIN || recomputeWindow();
-  var parts = ["有效基础 <b>" + st.nIn + "/" + st.nTotal + "</b> 张榜 · <b>" +
-               st.nRowsIn.toLocaleString() + "</b> 条 · 窗口 <b>" + winLabel() + "</b>"];
+  var parts = [T("win.summary", { in: st.nIn, total: st.nTotal,
+    rows: st.nRowsIn.toLocaleString(), win: winLabel() })];
   if (S.win !== "all") {
-    parts.push("窗口外 <b>" + st.nOut + "</b> 张" + (st.noDate ? "（含无日期 " + st.noDate + " 张）" : ""));
+    parts.push(T("win.out", { n: st.nOut }) +
+      (st.noDate ? T("win.outNoDate", { n: st.noDate }) : ""));
   }
   $("winSummary").innerHTML = parts.join("　·　");
-  $("winSummary").title = "按各榜数据日期 as_of 做表级过滤；无日期表在窗口内剔除并计数。切「全部」查看全量数据。";
+  $("winSummary").title = T("win.summaryTitle");
 }
 function setWin(months, opts) {
   opts = opts || {};
@@ -842,7 +1746,7 @@ function initWinBar() {
     custom.max = String(lim.max);
     custom.addEventListener("change", function () {
       var n = parseInt(this.value, 10);
-      if (!(n >= lim.min && n <= lim.max)) { toast("自定义窗口需为 " + lim.min + "–" + lim.max + " 个月"); updateWinUI(); return; }
+      if (!(n >= lim.min && n <= lim.max)) { toast(T("win.customInvalid", { min: lim.min, max: lim.max })); updateWinUI(); return; }
       setWin(n);
     });
     custom.addEventListener("keydown", function (e) {
@@ -868,13 +1772,13 @@ function loadData(cb) {
   document.head.appendChild(s);
 }
 function showLoadError() {
-  $("metaLine").textContent = "数据加载失败";
+  $("metaLine").textContent = T("load.failed");
   document.querySelector("main").innerHTML =
     '<div class="card empty">' +
-    "<h3>⚠️ 未找到数据文件 ui/data.js</h3>" +
-    "<p>请先运行以下命令生成界面数据：</p>" +
+    "<h3>" + T("load.missingTitle") + "</h3>" +
+    "<p>" + T("load.missingRun") + "</p>" +
     '<pre class="code">uv run build_ui_data.py</pre>' +
-    "<p>或者启动本地服务（推荐，可支持一键更新）：</p>" +
+    "<p>" + T("load.missingServe") + "</p>" +
     '<pre class="code">uv run ui/serve_ui.py</pre>' +
     "</div>";
 }
@@ -909,34 +1813,34 @@ function initMeta() {
   var st = D.meta.stats;
   var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 16) : "—";
   var hasOr = groupList().some(function (g) { return g.id === "openrouter"; });
-  var srcText = hasOr ? "HF + LLM Stats + OpenRouter（三数据源）" : "HF + LLM Stats（双数据源）";
+  var srcText = hasOr ? T("meta.src3") : T("meta.src2");
   var pop = $("metaInfoPop");
   if (pop) {
     pop.innerHTML =
-      '<div class="pop-title">数据概览</div>' +
+      '<div class="pop-title">' + T("meta.title") + "</div>" +
       '<div class="kv">' +
-      '<span class="k">全量榜单</span><span><b>' + st.n_tables + "</b> 张 · <b>" + st.n_rows +
-      "</b> 条 · <b>" + st.n_models + "</b> 个模型</span>" +
-      '<span class="k">数据来源</span><span>' + esc(srcText) + "</span>" +
-      '<span class="k">数据日期</span><span>' + esc(dateFmt(st.date_min)) + " ~ " + esc(dateFmt(st.date_max)) + "</span>" +
-      '<span class="k">界面生成</span><span>' + esc(gen) + "</span>" +
-      (st.stale_tables ? '<span class="k">陈旧榜</span><span>' + st.stale_tables + " 张（距构建日 &gt;180 天）</span>" : "") +
-      (st.n_failed ? '<span class="k">未取数/跳过</span><span>' + st.n_failed + " 个</span>" : "") +
+      '<span class="k">' + T("meta.tables") + "</span><span>" +
+      T("meta.tablesVal", { t: st.n_tables, r: st.n_rows, m: st.n_models }) + "</span>" +
+      '<span class="k">' + T("meta.sources") + "</span><span>" + esc(srcText) + "</span>" +
+      '<span class="k">' + T("meta.date") + "</span><span>" + esc(dateFmt(st.date_min)) + " ~ " + esc(dateFmt(st.date_max)) + "</span>" +
+      '<span class="k">' + T("meta.generated") + "</span><span>" + esc(gen) + "</span>" +
+      (st.stale_tables ? '<span class="k">' + T("meta.stale") + "</span><span>" + T("meta.staleVal", { n: st.stale_tables }) + "</span>" : "") +
+      (st.n_failed ? '<span class="k">' + T("meta.failed") + "</span><span>" + T("meta.failedVal", { n: st.n_failed }) + "</span>" : "") +
       "</div>" +
-      '<div class="pop-foot">时间窗口只影响视图：默认 3 个月，可在标签栏切换；切「全部」查看全量数据。</div>';
-    bindInfo($("metaInfoBtn"), pop);
+      '<div class="pop-foot">' + T("meta.foot") + "</div>";
+    if (!pop.getAttribute("data-bound")) { pop.setAttribute("data-bound", "1"); bindInfo($("metaInfoBtn"), pop); }
   }
   var ml = $("metaLine");
   if (ml) {
-    ml.textContent = "数据生成：" + gen;
-    ml.title = "数据日期范围：" + dateFmt(st.date_min) + " ~ " + dateFmt(st.date_max);
+    ml.textContent = T("meta.genLine", { gen: gen });
+    ml.title = T("meta.genLineTitle", { min: dateFmt(st.date_min), max: dateFmt(st.date_max) });
   }
 }
 function setSrv(ok, detail) {
   S.serverOk = ok;
   var dot = $("srvDot");
   dot.className = "srv " + (ok ? "on" : "off");
-  dot.title = ok ? "本地更新服务在线" + (detail ? "：" + detail : "") : "本地更新服务未启动（静态模式，更新按钮将提示启动方法）";
+  dot.title = ok ? T("srv.online", { d: detail ? "：" + detail : "" }) : T("srv.offline");
 }
 /* 云端公开只读：隐藏一键更新入口，本地默认模式保持原行为 */
 function applyReadonly(ro) {
@@ -944,10 +1848,10 @@ function applyReadonly(ro) {
   var btn = $("btnUpdate");
   if (btn) btn.style.display = ro ? "none" : "";
   var dot = $("srvDot");
-  if (dot && ro) dot.title = "公开只读模式：数据更新已关闭";
+  if (dot && ro) dot.title = T("srv.readonly");
 }
 function checkServer() {
-  if (location.protocol === "file:") { setSrv(false, "file:// 静态打开"); return; }
+  if (location.protocol === "file:") { setSrv(false, T("srv.fileMode")); return; }
   var ctl = window.AbortController ? new AbortController() : null;
   var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 2500);
   fetch("api/ping", { cache: "no-store", signal: ctl ? ctl.signal : undefined })
@@ -980,6 +1884,7 @@ function switchTab(tab, silent) {
 function updateHash() {
   var h = "#tab=" + S.tab;
   h += "&win=" + (S.win === "all" ? "all" : S.win);
+  if (LANG !== "zh") h += "&lang=" + LANG;
   if (S.tab === "cap" && S.capTable) h += "&id=" + encodeURIComponent(S.capTable);
   if (S.tab === "task" && S.taskId) h += "&id=" + encodeURIComponent(S.taskId);
   if (S.tab === "model" && S.modelA) h += "&id=" + encodeURIComponent(S.modelA);
@@ -994,6 +1899,8 @@ function parseHash() {
     params[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join("=") || "");
   });
   if (params.tab && ["cap", "task", "route", "cross", "model", "about"].indexOf(params.tab) >= 0) S.tab = params.tab;
+  if (params.lang === "en" || params.lang === "zh") LANG = params.lang;
+  if (params.lang) { applyStaticI18n(); if (D) { initMeta(); updateWinUI(); fillCapGroupSelect(); } }
   if (params.win) {
     var w = (params.win === "all") ? "all" : parseInt(params.win, 10);
     var lim = winLimits();
@@ -1054,12 +1961,12 @@ function fillCapGroupSelect() {
   var g = $("capGroup");
   var groups = groupList();
   var gids = groups.map(function (gr) { return gr.id; });
-  var opts = ['<option value="all">全部（' + winTables().length + " 榜）</option>"];
+  var opts = ['<option value="all">' + T("cap.groupAll", { n: winTables().length }) + "</option>"];
   groups.forEach(function (gr) {
     var nWin = D.tables.filter(function (t) { return t.group === gr.id && inWin(t); }).length;
     var nAll = groupTables(gr.id);
-    opts.push('<option value="' + esc(gr.id) + '">' + esc(gr.title) + "（" + nWin + " 榜" +
-      (nWin < nAll ? " / 全量 " + nAll : "") + "）</option>");
+    opts.push('<option value="' + esc(gr.id) + '">' + esc(gr.title) + " " + T("cap.groupOpt", { n: nWin }) +
+      (nWin < nAll ? T("cap.groupOptAll", { n: nAll }) : "") + T("cap.groupClose") + "</option>");
   });
   g.innerHTML = opts.join("");
   if (S.capGroup !== "all" && gids.indexOf(S.capGroup) < 0) S.capGroup = gids[0] || "all";
@@ -1106,7 +2013,7 @@ function initCap() {
   });
   $("btnExport").addEventListener("click", exportCapCsv);
   $("btnCopyLink").addEventListener("click", function () {
-    copyText(location.href, "直链已复制");
+    copyText(location.href, T("cap.linkCopied"));
   });
   fillCapTableSelect();
   renderCapDetail();
@@ -1128,15 +2035,15 @@ function fillCapTableSelect() {
     if (!ts && !showOut) return;
     html.push('<optgroup label="' + esc(gr.title) + '">');
     if (ts) ts.forEach(function (t) {
-      html.push('<option value="' + esc(t.id) + '">' + esc(t.name) + "（" + t.n + " 条）</option>");
+      html.push('<option value="' + esc(t.id) + '">' + esc(t.name) + "</option>");
     });
     if (showOut) {
-      html.push('<option value="' + esc(cur.id) + '">' + esc(cur.name) + "（窗口外 · " + esc(dateFmt(cur.as_of)) + "）</option>");
+      html.push('<option value="' + esc(cur.id) + '">' + esc(cur.name) + " " + T("cap.optOut", { d: esc(dateFmt(cur.as_of)) }) + "</option>");
     }
     html.push("</optgroup>");
   });
   if (!html.length) {
-    sel.innerHTML = '<option value="">（当前窗口内无匹配榜单）</option>';
+    sel.innerHTML = '<option value="">' + T("cap.noMatch") + "</option>";
     S.capTable = "";
     return;
   }
@@ -1155,8 +2062,8 @@ function ciBadge(t) {
   if (ca[0] == null || ca[1] == null || cb[0] == null || cb[1] == null) return "";
   var overlap = !(ca[1] < cb[0] || cb[1] < ca[0]);
   return overlap
-    ? '<span class="badge warn" title="榜首 95% CI 与第 2 名重叠，谁第一不具统计显著性">⚠️ 榜首与第2名 CI 重叠</span>'
-    : '<span class="badge ok" title="榜首 95% CI 与第 2 名分离，第一显著">✓ 榜首与第2名 CI 分离</span>';
+    ? '<span class="badge warn" title="' + T("cap.ciOverlapTitle") + '">' + T("cap.ciOverlap") + "</span>"
+    : '<span class="badge ok" title="' + T("cap.ciSepTitle") + '">' + T("cap.ciSep") + "</span>";
 }
 function barWidth(score, min, max, lower) {
   if (max === min) return 100;
@@ -1166,141 +2073,61 @@ function barWidth(score, min, max, lower) {
 }
 function renderCapOutOfWindow(t) {
   var si = staleInfo(t);
-  $("capInfo").innerHTML =
-    '<div class="card"><div class="card-head"><div><h2>' + esc(t.name) + "</h2>" +
-    '<div class="badges">' + groupBadge(t.group) +
-    '<span class="badge warn">窗口外</span>' +
-    '<span class="badge">数据日期 ' + esc(dateFmt(t.as_of)) + "</span>" +
-    (si.stale ? '<span class="badge warn">⚠️ 陈旧 ' + si.days + " 天</span>" : "") +
-    "</div></div></div>" +
-    '<div class="warnbox" style="margin-top:10px">该榜在当前窗口（' + esc(winLabel()) +
-    "）之外，<b>不参与有效基础与任何统计</b>。" +
-    '<button class="btn sm" id="btnWinShowAll" style="margin-left:10px">切到「全部」查看</button></div></div>';
-  $("capChart").innerHTML = "";
+  $("capHead").innerHTML =
+    "<h2>" + esc(t.name) + "</h2>" +
+    '<div class="actions">' + sourceLink(t, "btn sm") + "</div>";
+  $("capChart").innerHTML =
+    '<div class="warnbox">' + T("cap.outOfWindow", { win: esc(winLabel()) }) +
+    '<button class="btn sm" id="btnWinShowAll" style="margin-left:10px">' + T("cap.showAll") + "</button></div>";
   $("capTableBody").innerHTML = "";
-  $("capNotes").innerHTML = "";
+  $("capNotes").innerHTML = '<div class="explain"><div class="ex-meta">' +
+    '<span class="badge">' + T("cap.dataDate", { d: esc(dateFmt(t.as_of)) }) + "</span>" +
+    (si.stale ? '<span class="badge warn">' + T("cap.staleBadge", { d: si.days != null ? si.days : ">180" }) + "</span>" : "") +
+    "</div></div>" + techDetailsHtml(t);
   $("chartHint").textContent = "";
-  $("capTableTitle").textContent = "🏆 榜单明细";
+  $("capTableTitle").textContent = T("cap.tableTitle");
   $("capTableCard").hidden = true;
   var b = $("btnWinShowAll");
   if (b) b.addEventListener("click", function () { setWin("all"); });
 }
-/* 面向非专业读者的榜单解释：它测什么 / 怎么看 / 能说明什么 */
-function explainTable(t) {
-  var id = String(t.id || ""), name = String(t.name || ""), metric = String(t.metric || "");
-  var group = String(t.group || ""), lower = !!t.lower;
-  if (isPriceTable(t)) {
-    return {
-      what: "这不是能力榜，而是价格表：列出每个模型每 100 万 tokens 的输入价和输出价（美元）。",
-      how: "按输入价从低到高排；0 表示免费模型，条形越长代表越便宜。",
-      read: "用来做预算和性价比筛选：先圈出能力够用的模型，再在同类里挑便宜的。价格低不等于能力强。",
-      caveat: "表里的「名次」是本项目按价格排的目录序号，不是官方排名；动态定价的模型没有固定单价，单独放在末尾。"
-    };
-  }
-  if (/^openrouter_aa_/.test(id) || /Artificial Analysis/.test(metric)) {
-    return {
-      what: "这是第三方评测机构 Artificial Analysis 汇总多个公开基准算出的能力指数（智能 / 编程 / Agentic 三张）。",
-      how: "指数越高越好；三张指数分别看综合能力、代码能力和多步工具使用，不能相加。",
-      read: "适合快速判断「综合强不强」；同一指数下 1–2 分的差距通常不算明显。",
-      caveat: "指数是第三方聚合口径，不是 OpenRouter 自测；基准更新后分数会变化。"
-    };
-  }
-  if (/^openrouter_design_arena_/.test(id) || /Design Arena/.test(metric)) {
-    return {
-      what: "让人分别给两个模型同一个设计/网页任务，再由真实用户看结果投票，按胜负算成 Elo 分。",
-      how: "Elo 越高越受欢迎；1300 左右通常是第一梯队，相差 10–20 分才有比较明显的区别。",
-      read: "适合挑前端/UI 生成、设计稿能力；它看的是呈现和可用性，不等于后端逻辑一定正确。",
-      caveat: "源方名次有并列，表里的 # 是整理后的位次；同一场景的不同语言/框架会分成多张榜。"
-    };
-  }
-  if (/IPS/i.test(metric) || /^arena_agent/.test(id)) {
-    return {
-      what: "这是 Agent（能调用工具、多步完成任务）的真实会话评测，用 IPS 分数衡量任务完成与过程质量。",
-      how: "IPS 越高越好；它是 0–1 量级的分数，差 0.05 通常就有实际意义。",
-      read: "适合挑「会自己查资料、调工具、把事做完」的模型；和聊天偏好分不是同一把尺子。",
-      caveat: "真实会话的任务集与难度会影响分数；不同 Agent 榜单的任务不同，不能跨榜直接比。"
-    };
-  }
-  if (group === "official-bench") {
-    return {
-      what: "这是模型在公开考试/基准上的成绩，比如数学竞赛题、代码修复、科学知识问答；分数通常是答对率或任务通过率。",
-      how: "分越高越好；不同榜的题目不同，只能在同一张榜里比名次，不能拿 A 榜的 80 分去比 B 榜的 70 分。",
-      read: "适合判断某类任务「行不行」；分数接近时优先看名次，不要把零点几分的差距当成真实差距。",
-      caveat: "多为模型方自行提交的成绩，未经第三方独立审计，可能有选择性提交；新模型多，但可信度低于独立实测。"
-    };
-  }
-  if (group === "llm-stats") {
-    if (/^llmstats_rank_/.test(id)) {
-      return {
-        what: "把许多公开基准的结果放在一起，用 TrueSkill 算法算出的综合实力分，类似棋手的等级分。",
-        how: "分越高综合实力越强；名次是跨榜比较后的位置，和单个考试的百分制不能直接换算。",
-        read: "适合快速看整体强弱；如果只关心写代码、数学等具体能力，要回到对应单榜看。",
-        caveat: "综合分取决于收了哪些基准、怎么加权；收录的模型数量也少于 HF。"
-      };
-    }
-    return {
-      what: "这是 LLM Stats 收录的单个基准成绩，很多已换算成 0–100 的百分比，方便横向看。",
-      how: "分越高越好；不同榜的题目与难度不同，不要跨榜直接比分数。",
-      read: "适合补充 HF 没覆盖的基准；同一模型在多张榜都靠前，说明能力更稳。",
-      caveat: "该源多数成绩标注为自报/未独立验证，且不同榜的评测时间可能不同。"
-    };
-  }
-  if (group === "code-bench") {
-    return {
-      what: "让模型在真实代码仓库里修 bug、补测试或写程序，按任务是否通过来打分（解决率、pass@1 等），部分榜用对战 Elo。",
-      how: "解决率/pass 越高越好，Elo 越高代表相对越强；优先看名次，不要过度解读小分差。",
-      read: "直接对应「能不能干活」；同时留意评测有没有给脚手架、是否允许联网，条件不同结果会差很多。",
-      caveat: "自报成绩和独立实测可能不一致；同一模型在不同评测框架下分数不能直接比。"
-    };
-  }
-  if (group === "audio-bench") {
-    return {
-      what: "语音识别（ASR）看把语音转成文字的错误率 WER，越低越好；语音合成（TTS）看自然度（如 UTMOS）和速度，越高越好。",
-      how: "ASR 看 WER 越小越好；TTS 看音质分越高越自然，RTFx 看合成速度。",
-      read: "选语音产品时优先看目标语言和场景的 WER；音质评分与人耳感受不完全一致。",
-      caveat: "测试集、口音和噪声条件不同，跨榜比较要谨慎。"
-    };
-  }
+function sourceLink(t, cls) {
+  return t.url
+    ? '<a class="' + (cls || "") + '" href="' + esc(t.url) + '" target="_blank" rel="noopener">' + T("cap.openSource") + " ↗</a>"
+    : "";
+}
+/* 面向非专业读者的榜单解释：它测什么 / 怎么看 / 能说明什么
+   文案全部走 i18n 字典（ex.<kind>.*），此处只做「表 → 文案种类」的判定 */
+function explainKind(t) {
+  var id = String(t.id || ""), metric = String(t.metric || ""), group = String(t.group || "");
+  if (isPriceTable(t)) return "price";
+  if (/^openrouter_aa_/.test(id) || /Artificial Analysis/.test(metric)) return "aa";
+  if (/^openrouter_design_arena_/.test(id) || /Design Arena/.test(metric)) return "design";
+  if (/IPS/i.test(metric) || /^arena_agent/.test(id)) return "agent";
+  if (group === "official-bench") return "official";
+  if (group === "llm-stats") return /^llmstats_rank_/.test(id) ? "lsRank" : "lsBench";
+  if (group === "code-bench") return "code";
+  if (group === "audio-bench") return "audio";
   if (group === "misc-bench") {
-    if (/mteb/i.test(id)) {
-      return {
-        what: "文本嵌入模型把文字变成向量，用于搜索、聚类、分类；MTEB 是这类模型的综合考试。",
-        how: "平均分越高，通用嵌入能力越强；检索（Retrieval）子项对 RAG 最相关。",
-        read: "做 RAG 优先看 Retrieval；做分类/聚类看对应子项。对话模型强不代表嵌入模型强，这是两类模型。",
-        caveat: "不同语言/领域子集差别很大，榜上的平均分不一定代表你的语料效果。"
-      };
-    }
-    if (/tabarena/i.test(id)) {
-      return {
-        what: "表格数据（类似 Excel 的结构化数据）上的机器学习任务对战评分（Elo）。",
-        how: "Elo 越高，在表格预测任务上相对越强。",
-        read: "适合表格建模和自动机器学习选型；不能外推到文本、图像或代码任务。",
-        caveat: "任务集合与预处理方式会影响排名。"
-      };
-    }
-    if (/vbench/i.test(id)) {
-      return {
-        what: "文生视频的自动评测总分，从画面质量、运动、语义一致性等多个维度打分。",
-        how: "总分越高整体越好；可以展开子项看具体短板。",
-        read: "适合比较视频生成质量；和人类观感（偏好榜）可能不一致。",
-        caveat: "自动指标与真实观感有差距，重要场景建议人工抽看。"
-      };
-    }
+    if (/mteb/i.test(id)) return "mteb";
+    if (/tabarena/i.test(id)) return "tabarena";
+    if (/vbench/i.test(id)) return "vbench";
   }
-  if (group === "arena-text" || group === "arena-media") {
-    return {
-      what: "把同一个问题交给两个模型回答，让真实用户在不知道模型身份的情况下投票选更好的一个，再把胜负关系换算成分数（Arena Score）。",
-      how: "分数越高说明越多人觉得它好；名次越靠前越受欢迎。相邻名次差几分通常不算明显，差 10 分以上才比较稳定。",
-      read: "反映「人觉得好不好用」，适合选聊天、写作、多模态体验；人类偏好不等同于事实准确率或代码能否跑通，专业任务还要看客观榜。",
-      caveat: "风格控制版已尽量剔除「回答更长/格式更花哨」带来的偏好；不同时期的数据不能直接混比。"
-    };
-  }
-  return {
-    what: "这张榜用「" + esc(metric || name) + "」衡量模型在某类任务上的表现。",
-    how: (lower ? "分数越低越好" : "分数越高越好") + "；名次越靠前越强。",
-    read: "先确认它测的任务和你的用途一致，再在同一张榜内比较；不同榜之间不要直接比绝对分。",
-    caveat: "评测题目、时间和方式不同，名次只适合作为选型参考。"
+  if (group === "arena-text" || group === "arena-media") return "arena";
+  return "generic";
+}
+function explainTable(t) {
+  var k = explainKind(t);
+  var out = {
+    what: T("ex." + k + ".what"),
+    how: T("ex." + k + ".how"),
+    read: T("ex." + k + ".read"),
+    caveat: T("ex." + k + ".caveat")
   };
+  if (k === "generic") {
+    out.what = T("ex.generic.what", { metric: esc(t.metric || t.name) });
+    out.how = t.lower ? T("ex.generic.howLower") : T("ex.generic.howHigher");
+  }
+  return out;
 }
 function explainHtml(t) {
   var ex = explainTable(t);
@@ -1308,18 +2135,47 @@ function explainHtml(t) {
     return '<div class="ex-item"><div class="ex-q">' + q + '</div><div class="ex-a">' + a + "</div></div>";
   }
   return '<div class="explain">' +
-    item("这张榜在测什么？", ex.what) +
-    item("数字怎么看？", ex.how) +
-    item("能说明什么？", ex.read) +
+    item(T("cap.exWhat"), ex.what) +
+    item(T("cap.exHow"), ex.how) +
+    item(T("cap.exRead"), ex.read) +
     (ex.caveat ? '<div class="ex-caveat">⚠️ ' + ex.caveat + "</div>" : "") +
     "</div>";
+}
+/* 技术细节块（指标 / 来源 / 榜单 ID / 原始说明）——窗口内外共用，保证删卡后信息不丢 */
+function techDetailsHtml(t) {
+  return '<details class="tech"><summary>' + T("cap.techSummary") + "</summary>" +
+    '<div class="tech-body">' +
+    '<div class="kv">' +
+    '<span class="k">' + T("cap.metric") + "</span><span>" + mdLite(t.metric || "—") + "</span>" +
+    '<span class="k">' + T("cap.source") + "</span><span>" +
+    (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.source) + "</a>" : esc(t.source)) + "</span>" +
+    '<span class="k">' + T("cap.tableId") + '</span><span class="mono">' + esc(t.id) + "</span>" +
+    "</div>" +
+    '<div style="margin-top:8px">' + (t.notes ? mdLite(t.notes) : "—") + "</div>" +
+    "</div></details>";
+}
+/* 说明框 = 只在说明框出现的信息（数据日期/陈旧/方向/CI）+ 通俗解释 + 技术细节（指标/来源/榜单 ID/原始说明） */
+function renderCapNotes(t, tips) {
+  var si = staleInfo(t);
+  var ci = ciBadge(t);
+  var meta = ['<span class="badge">' + T("cap.dataDate", { d: esc(dateFmt(t.as_of)) }) + "</span>"];
+  if (si.stale) meta.push('<span class="badge warn">' + T("cap.staleBadge", { d: si.days != null ? si.days : ">180" }) + "</span>");
+  if (t.lower) meta.push('<span class="badge info">' + T("cap.lowerBetter") + "</span>");
+  if (ci) meta.push(ci);
+  $("capNotes").innerHTML =
+    '<div class="explain"><div class="ex-meta">' + meta.join("") + "</div></div>" +
+    explainHtml(t) + (tips || []).join("") + techDetailsHtml(t) +
+    '<div class="small muted" style="margin-top:8px">' + T("cap.hintClickModel") + "</div>";
 }
 function renderCapDetail() {
   var t = S.capTable ? tableById(S.capTable) : null;
   if (!t) {
-    $("capInfo").innerHTML = '<div class="card empty">当前窗口内没有可显示的榜单（窗口 ' +
-      esc(winLabel()) + "；窗口外 " + (WIN ? WIN.nOut : 0) + " 张，可切「全部」查看）</div>";
-    $("capChart").innerHTML = ""; $("capTableBody").innerHTML = ""; $("capNotes").innerHTML = "";
+    $("capHead").innerHTML = "";
+    $("capChart").innerHTML = '<div class="card empty">' +
+      T("cap.noneInWindow", { win: esc(winLabel()), n: (WIN ? WIN.nOut : 0) }) + "</div>";
+    $("capTableBody").innerHTML = ""; $("capNotes").innerHTML = "";
+    $("chartHint").textContent = "";
+    $("capTableTitle").textContent = T("cap.tableTitle");
     $("capTableCard").hidden = true;
     return;
   }
@@ -1327,35 +2183,18 @@ function renderCapDetail() {
   $("capTableCard").hidden = false;
   var rr = rankedRows(t);
   var ur = nullRows(t);
-  var ci = ciBadge(t);
   var si = staleInfo(t);
-  /* 价格表按「表」判定，0–1 表 3 位小数，其余统一 1 位 */
+  /* 价格表：列内统一精度；0–1 表：3 位；其余：1 位 */
   var scoreFmt = scoreFormatter(t);
 
-  /* 信息卡 */
-  var badges = [groupBadge(t.group),
-    '<span class="badge">' + t.n + " 条</span>",
-    '<span class="badge">数据日期 ' + esc(dateFmt(t.as_of)) + "</span>",
-    '<span class="badge info">窗口 ' + esc(winLabel()) + "</span>"];
-  if (si.stale) badges.push('<span class="badge warn">⚠️ 陈旧 ' + (si.days != null ? si.days + " 天" : "") + "</span>");
-  if (t.lower) badges.push('<span class="badge info">↓ 越低越好</span>');
-  if (ci) badges.push(ci);
-  var noteHtml = t.notes ? mdLite(t.notes) : "—";
-  $("capInfo").innerHTML =
-    '<div class="card"><div class="card-head">' +
-    "<div><h2>" + esc(t.name) + "</h2><div class=\"badges\">" + badges.join("") + "</div></div>" +
-    '<div class="actions">' +
-    (t.url ? '<a class="btn sm" href="' + esc(t.url) + '" target="_blank" rel="noopener">打开来源 ↗</a>' : "") +
-    "</div></div>" +
-    '<div class="kv">' +
-    '<span class="k">指标</span><span>' + mdLite(t.metric || "—") + "</span>" +
-    '<span class="k">来源</span><span>' + (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.source) + "</a>" : esc(t.source)) + "</span>" +
-    '<span class="k">榜单 ID</span><span class="mono">' + esc(t.id) + "</span>" +
-    "</div></div>";
+  /* 榜单区标题行（原「信息卡」已删除：榜名 + 来源链接，其余信息归入说明框） */
+  $("capHead").innerHTML =
+    "<h2>" + esc(t.name) + "</h2>" +
+    '<div class="actions">' + sourceLink(t, "btn sm") + "</div>";
 
   /* 条形图 */
   var shown = S.capTopN === 0 ? rr : rr.slice(0, S.capTopN);
-  $("chartHint").textContent = "（" + shown.length + " 条" + (t.lower ? "，条形越长 = 分数越低 = 越好" : "，条形越长 = 分数越高") + "）";
+  $("chartHint").textContent = t.lower ? T("cap.chartHintLower") : T("cap.chartHint");
   var vals = rr.map(function (r) { return r.s; });
   var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
   $("capChart").innerHTML = shown.map(function (r, i) {
@@ -1366,7 +2205,7 @@ function renderCapDetail() {
       '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div>' +
       '<div class="bar-label">' + esc(r.m) + "</div></div>" +
       '<div class="bar-val">' + scoreFmt(r.s) + "</div></div>";
-  }).join("") || '<div class="empty">无可排名的行</div>';
+  }).join("") || '<div class="empty">' + T("cap.noRankable") + "</div>";
   Array.prototype.forEach.call($("capChart").querySelectorAll("[data-model]"), function (row) {
     row.addEventListener("click", function () {
       openModel(this.getAttribute("data-model"));
@@ -1375,20 +2214,23 @@ function renderCapDetail() {
 
   /* 通俗说明（主）+ 口径提示 + 技术细节（次，折叠） */
   var tips = [];
-  if (t.lower && !isPriceTable(t)) tips.push('<div class="note" style="margin-bottom:8px">本榜<b>分数越低越好</b>（如 WER 类指标），条形图已按该方向归一化。</div>');
-  if (si.stale) tips.push('<div class="warnbox" style="margin-bottom:8px">⚠️ 该榜数据日期为 <b>' + esc(dateFmt(t.as_of)) + "</b>，距今 " + (si.days != null ? si.days : ">180") + " 天，疑似已停更，引用请谨慎。</div>");
-  if (ci) tips.push('<div class="note" style="margin-bottom:8px">' + ci + "</div>");
-  if (rr.length < 30) tips.push('<div class="note" style="margin-bottom:8px">该榜可排名模型 <b>' + rr.length + "</b> 个（不足 30），已全量收录" + (t.notes && t.notes.indexOf("去重") >= 0 ? "；本表已按模型名去重（同一模型在 LLM Stats 可能有多个版本条目）" : "") + "。</div>");
-  if (ur.length) tips.push('<div class="note" style="margin-bottom:8px">另有 <b>' + ur.length + '</b> 行没有可用分数（源方未给出该指标，或像 OpenRouter 的动态定价模型），已单独列出，<b>不参与图表与排名</b>。</div>');
-  var tech = '<details class="tech"><summary>技术口径与原始说明（展开）</summary>' +
-    '<div class="tech-body">' + noteHtml + "</div></details>";
-  $("capNotes").innerHTML = explainHtml(t) + tips.join("") + tech +
-    '<div class="small muted" style="margin-top:8px">💡 点击任意模型名 → 查看它在全部榜上的表现；按 <code class="inline">/</code> 聚焦筛选框。</div>';
+  if (t.lower && !isPriceTable(t)) tips.push('<div class="note" style="margin-bottom:8px">' + T("cap.lowerTip") + "</div>");
+  if (si.stale) tips.push('<div class="warnbox" style="margin-bottom:8px">' +
+    T("cap.staleTip", { d: esc(dateFmt(t.as_of)), n: si.days != null ? si.days : ">180" }) + "</div>");
+  if (rr.length < 30) tips.push('<div class="note" style="margin-bottom:8px">' +
+    T("cap.fewRows", { n: rr.length }) +
+    (t.notes && t.notes.indexOf("去重") >= 0 ? T("cap.fewRowsDedup") : "") + "</div>");
+  if (ur.length) tips.push('<div class="note" style="margin-bottom:8px">' + T("cap.nullRows", { n: ur.length }) + "</div>");
+  renderCapNotes(t, tips);
 
   /* 榜单明细（表格与图表共用「显示条数」，避免价格目录 469 行全量渲染） */
-  $("capTableTitle").textContent = "🏆 榜单明细（显示 " + shown.length + " / 共 " + rr.length + " 条排名" +
-    (ur.length ? " + " + ur.length + " 条无分数" : "") + "）";
-  var head = "<thead><tr><th class='num'>#</th><th>模型</th><th>机构</th><th class='num'>分数</th><th>相对</th><th>附加信息</th></tr></thead>";
+  $("capTableTitle").textContent = T("cap.tableTitleCount", {
+    shown: shown.length, total: rr.length,
+    nulls: ur.length ? T("cap.tableTitleNulls", { n: ur.length }) : ""
+  });
+  var head = "<thead><tr><th class='num'>#</th><th>" + T("cap.colModel") + "</th><th>" + T("cap.colOrg") +
+    "</th><th class='num'>" + T("cap.colScore") + "</th><th>" + T("cap.colRel") +
+    "</th><th>" + T("cap.colExtra") + "</th></tr></thead>";
   var body = shown.map(function (r) {
     var w = barWidth(r.s, min, max, t.lower);
     return "<tr class='r" + (r.r != null && r.r <= 3 ? r.r : "") + "'>" +
@@ -1401,17 +2243,17 @@ function renderCapDetail() {
   }).join("");
   var extraTable = "";
   if (ur.length) {
-    extraTable = "<div style='margin-top:14px'><h3 style='margin-bottom:6px'>⚠️ 无可用分数（不参与排名）</h3>" +
-      "<div class='scroll-x'><table class='data'><thead><tr><th>模型</th><th>机构</th><th>附加信息</th></tr></thead><tbody>" +
+    extraTable = "<div style='margin-top:14px'><h3 style='margin-bottom:6px'>" + T("cap.nullTitle") + "</h3>" +
+      "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("cap.colModel") + "</th><th>" + T("cap.colOrg") +
+      "</th><th>" + T("cap.colExtra") + "</th></tr></thead><tbody>" +
       ur.map(function (r) {
         return "<tr><td><span class='model-link' data-model='" + esc(r.m) + "'>" + esc(r.m) + "</span>" +
-          (r.r != null ? " <span class='chip' title='源方/目录顺序中的位置，无分数不参与图表'>#" + r.r + "</span>" : "") + "</td>" +
+          (r.r != null ? " <span class='chip' title='" + T("cap.nullRankTitle") + "'>#" + r.r + "</span>" : "") + "</td>" +
           "<td class='org'>" + esc(r.o || "—") + "</td><td>" + extraChips(r.x, t) + "</td></tr>";
       }).join("") + "</tbody></table></div></div>";
   }
   var truncNote = (S.capTopN !== 0 && rr.length > shown.length)
-    ? "<div class='small muted' style='margin-top:8px'>仅显示前 " + shown.length +
-      " 条（由上方「显示条数」控制）；完整 " + rr.length + " 条请用「导出 CSV」。</div>"
+    ? "<div class='small muted' style='margin-top:8px'>" + T("cap.truncNote", { shown: shown.length, total: rr.length }) + "</div>"
     : "";
   $("capTableBody").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" + truncNote + extraTable;
   Array.prototype.forEach.call($("capTableBody").querySelectorAll("[data-model]"), function (el) {
@@ -1424,7 +2266,7 @@ function extraChips(x, t) {
   for (var i = 0; i < keys.length && out.length < 8; i++) {
     var k = keys[i], v = x[k];
     if (v == null || v === "") continue;
-    var lab = EXTRA_LABELS[k] || k;
+    var lab = extraLabel(k);
     var val;
     if (Array.isArray(v)) {
       val = (v.length === 2 && /ci/i.test(k) && typeof v[0] === "number" && typeof v[1] === "number")
@@ -1444,7 +2286,7 @@ function extraChips(x, t) {
     if (val.length > 42) val = val.slice(0, 42) + "…";
     out.push('<span class="chip" title="' + esc(k) + '">' + esc(lab) + " " + esc(val) + "</span>");
   }
-  if (keys.length > out.length) out.push('<span class="chip">+' + (keys.length - out.length) + " 项</span>");
+  if (keys.length > out.length) out.push('<span class="chip">' + T("cap.moreChips", { n: keys.length - out.length }) + "</span>");
   return out.join("");
 }
 function exportCapCsv() {
@@ -1529,13 +2371,13 @@ function windowTaskView(t) {
 }
 function taskBoardList(boards) {
   return boards.map(function (b) {
-    var status = !b.ok ? '<span class="badge err">未收录</span>'
-      : (b.inWin ? '<span class="badge ok">窗口内</span>' : '<span class="badge warn">窗口外</span>');
+    var status = !b.ok ? '<span class="badge err">' + T("task.notIncluded") + '</span>'
+      : (b.inWin ? '<span class="badge ok">' + T("task.inWin") + '</span>' : '<span class="badge warn">' + T("task.outWin") + '</span>');
     return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eef0f6">' +
       "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(b.label) + "</span>" +
       "<div class='small muted' style='margin-top:2px'>" + esc(b.name) + "</div></div>" +
       status + "<span class='small muted'>" + esc(dateFmt(b.as_of)) + "</span></div>";
-  }).join("") || '<div class="muted">无可用榜单</div>';
+  }).join("") || '<div class="muted">' + T("task.noBoards") + "</div>";
 }
 function bindTaskBoards() {
   Array.prototype.forEach.call($("taskBoards").querySelectorAll("[data-board]"), function (el) {
@@ -1550,16 +2392,16 @@ function renderTaskDetail() {
   $("taskInfo").innerHTML =
     '<div class="card"><h2>' + esc(t.title) + "</h2>" +
     '<div class="badges"><span class="badge info">' + esc(t.caliber) + "</span>" +
-    '<span class="badge">窗口内合成榜 ' + vt.nBoards + " / 全量 " + t.n_boards + " 张</span>" +
-    '<span class="badge">窗口 ' + esc(winLabel()) + "</span>" +
-    '<span class="badge">达标模型 ' + top.length + " 个</span>" +
-    (top.length ? '<span class="badge">门槛：至少 2 张榜的 Top10</span>' : "") +
+    '<span class="badge">' + T("task.boardsBadge", { a: vt.nBoards, b: t.n_boards }) + "</span>" +
+    '<span class="badge">' + T("task.winBadge", { w: esc(winLabel()) }) + "</span>" +
+    '<span class="badge">' + T("task.qualified", { n: top.length }) + "</span>" +
+    (top.length ? '<span class="badge">' + T("task.threshold") + "</span>" : "") +
     "</div>" +
-    '<div class="small muted" style="margin-top:8px">综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。窗口内榜单为客户端重算（口径同 build_task_matrix）。</div></div>';
+    '<div class="small muted" style="margin-top:8px">' + T("task.methodNote") + "</div></div>";
 
   if (vt.nBoards < 2) {
-    $("taskChart").innerHTML = '<div class="warnbox">⚠️ 窗口内证据不足：该任务在窗口（' + esc(winLabel()) +
-      "）内只有 <b>" + vt.nBoards + "</b> 张可用榜（至少需要 2 张）。可切换「全部」查看全量口径。</div>";
+    $("taskChart").innerHTML = '<div class="warnbox">' +
+      T("task.notEnough", { w: esc(winLabel()), n: vt.nBoards }) + "</div>";
     $("taskBoards").innerHTML = taskBoardList(vt.boards);
     bindTaskBoards();
     $("taskTable").innerHTML = "";
@@ -1578,7 +2420,7 @@ function renderTaskDetail() {
       '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div>' +
       '<div class="bar-label">' + esc(m.model) + "</div></div>" +
       '<div class="bar-val">' + m.avg.toFixed(1) + "</div></div>";
-  }).join("") || '<div class="empty">没有达到「≥2 榜」门槛的模型</div>';
+  }).join("") || '<div class="empty">' + T("task.noneQualified") + "</div>";
   Array.prototype.forEach.call($("taskChart").querySelectorAll("[data-model]"), function (el) {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
   });
@@ -1586,7 +2428,7 @@ function renderTaskDetail() {
   $("taskBoards").innerHTML = taskBoardList(vt.boards);
   bindTaskBoards();
 
-  var head = "<thead><tr><th class='num'>#</th><th>模型</th><th class='num'>平均名次</th><th class='num'>入选榜数</th><th>各榜证据（榜#名次，可点击）</th></tr></thead>";
+  var head = "<thead><tr><th class='num'>#</th><th>" + T("task.colModel") + "</th><th class='num'>" + T("task.colAvg") + "</th><th class='num'>" + T("task.colN") + "</th><th>" + T("task.colEv") + "</th></tr></thead>";
   var body = top.map(function (m) {
     return "<tr class='r" + (m.rank <= 3 ? m.rank : "") + "'>" +
       "<td class='num rank-cell'>" + m.rank + "</td>" +
@@ -1625,14 +2467,14 @@ function renderTaskDetail() {
   /* 补充证据（窗口外补充榜不展示） */
   $("taskExtras").innerHTML = vt.extras.map(function (ex) {
     var sf = scoreFormatter(tableById(ex.board));
-    return '<div class="card"><h3>📎 补充证据 · ' + esc(ex.label) + " <span class='small muted'>（" + esc(dateFmt(ex.as_of)) + "）</span></h3>" +
+    return '<div class="card"><h3>📎 ' + T("task.extraTitle", { label: esc(ex.label) }) + " <span class='small muted'>" + T("task.extraDate", { d: esc(dateFmt(ex.as_of)) }) + "</span></h3>" +
       "<div class='chart'>" + ex.top.map(function (x, i) {
         return "<div class='bar-row clickable' data-model='" + esc(x.model) + "'>" +
           "<div class='bar-rank'>" + (i + 1) + "</div>" +
           "<div class='bar-main' style='background:#f8fafc'><div class='bar-label'>" + esc(x.model) + "</div></div>" +
           "<div class='bar-val'>" + sf(x.score) + "</div></div>";
       }).join("") + "</div>" +
-      "<div class='small muted' style='margin-top:6px'>该榜为「补充证据」，<b>不参与合成</b>（跨命名体系，口径不同）。</div></div>";
+      "<div class='small muted' style='margin-top:6px'>" + T("task.extraNote") + "</div></div>";
   }).join("");
   Array.prototype.forEach.call($("taskExtras").querySelectorAll("[data-model]"), function (el) {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
@@ -1653,24 +2495,35 @@ function exportTaskCsv() {
 /* ============================================================
  * ③ 派工速查
  * ============================================================ */
-function initRoute() {
+function routeSignals() {
   var sigs = ["all"];
   D.routes.forEach(function (r) {
     var k = r.signal.split("·")[0];
     if (sigs.indexOf(k) < 0) sigs.push(k);
   });
-  $("routeSignal").innerHTML = sigs.map(function (s) {
-    var label = s === "all" ? "全部" : s;
+  return sigs;
+}
+function renderRouteSignals() {
+  var el = $("routeSignal");
+  if (!el) return;
+  el.innerHTML = routeSignals().map(function (s) {
+    var label = s === "all" ? T("common.all") : s;
     var active = S.routeSignal === s ? "btn primary sm" : "btn sm";
     return '<button class="' + active + '" data-sig="' + esc(s) + '">' + esc(label) + "</button>";
   }).join("");
-  Array.prototype.forEach.call($("routeSignal").querySelectorAll("[data-sig]"), function (b) {
-    b.addEventListener("click", function () {
-      S.routeSignal = this.getAttribute("data-sig");
-      initRoute();
+}
+function initRoute() {
+  renderRouteSignals();
+  if (!$("routeSignal").getAttribute("data-bound")) {
+    $("routeSignal").setAttribute("data-bound", "1");
+    $("routeSignal").addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-sig]") : null;
+      if (!b) return;
+      S.routeSignal = b.getAttribute("data-sig");
+      renderRouteSignals();
       renderRouteTable();
     });
-  });
+  }
   $("routeQuery").addEventListener("input", debounce(function () {
     S.routeQuery = this.value.trim();
     renderRouteTable();
@@ -1705,7 +2558,7 @@ function routeWindowSplit(list) {
 }
 function routeRowHtml(r) {
   if (!r.ok) {
-    return "<tr><td>" + esc(r.task) + "</td><td colspan='5' class='muted'>—（未收录）</td></tr>";
+    return "<tr><td>" + esc(r.task) + "</td><td colspan='5' class='muted'>" + T("route.notIncluded") + "</td></tr>";
   }
   var tb = tableById(r.board_id);
   var sf = scoreFormatter(tb);
@@ -1714,37 +2567,37 @@ function routeRowHtml(r) {
   var rest = top.slice(1).map(function (x) {
     return "<span class='model-link' data-model='" + esc(x.model) + "'>" + esc(x.model) + "</span> <span class='muted'>(" + sf(x.score) + ")</span>";
   }).join("；") || "—";
-  var ci = r.ci === "overlap" ? ' <span class="badge warn" title="与第2名CI重叠">⚠️ CI重叠</span>'
-    : (r.ci === "separate" ? ' <span class="badge ok" title="与第2名CI分离">✓ 显著</span>' : "");
+  var ci = r.ci === "overlap" ? ' <span class="badge warn" title="' + T("route.ciOverlapTitle") + '">' + T("route.ciOverlap") + '</span>'
+    : (r.ci === "separate" ? ' <span class="badge ok" title="' + T("route.ciSepTitle") + '">' + T("route.ciSep") + '</span>' : "");
   var si = tb ? staleInfo(tb) : { stale: false };
-  var dt = esc(dateFmt(r.as_of)) + (si.stale ? ' <span class="badge warn">陈旧</span>' : "");
+  var dt = esc(dateFmt(r.as_of)) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "");
   return "<tr><td><b>" + esc(r.task) + "</b><div class='small muted'>" + esc(r.board_label || "") + "</div></td>" +
     "<td>" + t1 + ci + "</td><td>" + rest + "</td><td class='nowrap'>" + dt + "</td>" +
     "<td><span class='badge'>" + esc(r.signal) + "</span></td>" +
     "<td class='small muted' style='max-width:280px'>" + esc(r.note || "") + "</td></tr>";
 }
 function renderRouteTable() {
+  renderRouteSignals();
   var list = filteredRoutes();
   var split = routeWindowSplit(list);
   var rt = $("routeTitle");
-  if (rt) rt.textContent = "🧭 " + D.routes.length + " 个任务场景 → 首选模型（窗口内 " + split.win.length + "）";
-  var head = "<thead><tr><th>任务场景</th><th>🥇 首选（分数）</th><th>第 2 / 第 3</th><th>数据日期</th><th>信号性质</th><th>备注</th></tr></thead>";
+  if (rt) rt.textContent = T("route.titleCount", { total: D.routes.length, inWin: split.win.length });
+  var head = "<thead><tr><th>" + T("route.colTask") + "</th><th>" + T("route.colTop1") + "</th><th>" + T("route.colRest") + "</th><th>" + T("route.colDate") + "</th><th>" + T("route.colSignal") + "</th><th>" + T("route.colNote") + "</th></tr></thead>";
   var main = split.win.concat(split.missing);
   var body = main.map(routeRowHtml).join("");
   var outHtml = "";
   if (split.out.length) {
-    outHtml = "<details class='fold'><summary>窗口外的 " + split.out.length +
-      " 条派工（含数据日期，默认收起）</summary>" +
-      "<div class='scroll-x' style='margin-top:8px'><table class='data'><thead><tr><th>任务场景</th><th>引用榜单</th><th>数据日期</th><th>信号性质</th></tr></thead><tbody>" +
+    outHtml = "<details class='fold'><summary>" + T("route.outFold", { n: split.out.length }) + "</summary>" +
+      "<div class='scroll-x' style='margin-top:8px'><table class='data'><thead><tr><th>" + T("route.colTask") + "</th><th>" + T("route.colBoard") + "</th><th>" + T("route.colDate") + "</th><th>" + T("route.colSignal") + "</th></tr></thead><tbody>" +
       split.out.map(function (r) {
         return "<tr><td>" + esc(r.task) + "</td><td class='small muted'>" + esc(r.board_label || r.board_id) +
           "</td><td class='nowrap'>" + esc(dateFmt(r.as_of)) + "</td><td><span class='badge'>" + esc(r.signal) + "</span></td></tr>";
       }).join("") + "</tbody></table></div></details>";
   }
   $("routeTable").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" +
-    "<div class='small muted' style='margin-top:8px'>窗口内 <b>" + split.win.length + "</b> / " + D.routes.length +
-    " 个场景（窗口 " + esc(winLabel()) + "）" +
-    (list.length !== D.routes.length ? "；已筛选，当前命中 " + list.length : "") + "</div>" + outHtml;
+    "<div class='small muted' style='margin-top:8px'>" +
+    T("route.foot", { inWin: split.win.length, total: D.routes.length, win: esc(winLabel()) }) +
+    (list.length !== D.routes.length ? T("route.footFiltered", { n: list.length }) : "") + "</div>" + outHtml;
   Array.prototype.forEach.call($("routeTable").querySelectorAll("[data-model]"), function (el) {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
   });
@@ -1785,7 +2638,7 @@ function initModel() {
   });
   var list = Object.keys(names).sort();
   $("modelList").innerHTML = list.map(function (n) {
-    return '<option value="' + esc(n) + '">' + names[n] + " 张榜</option>";
+    return '<option value="' + esc(n) + '">' + T("model.nBoards", { n: names[n] }) + "</option>";
   }).join("");
   $("modelA").addEventListener("input", debounce(function () { S.modelA = this.value.trim(); renderModelView(); }, 180));
   $("modelB").addEventListener("input", debounce(function () { S.modelB = this.value.trim(); renderModelView(); }, 180));
@@ -1813,16 +2666,16 @@ function renderModelView() {
   var box = $("modelProfile");
   var a = S.modelA;
   if (!a) {
-    box.innerHTML = '<div class="card empty">输入模型名（支持模糊与跨源归一化匹配，如 gemini-4-carbon）后查看它在窗口内榜单上的表现。当前窗口：' + esc(winLabel()) + "。</div>";
+    box.innerHTML = '<div class="card empty">' + T("model.emptyWindow", { w: esc(winLabel()) }) + "</div>";
     return;
   }
   var allHits = modelHits(a);
   if (!allHits.length) {
     var cand = fuzzyModels(a);
-    box.innerHTML = '<div class="card"><h3>未找到模型「' + esc(a) + "」</h3>" +
-      (cand.length ? "<div class='muted small' style='margin-bottom:8px'>你是不是想找：</div><div>" +
+    box.innerHTML = '<div class="card"><h3>' + T("model.notFound", { name: esc(a) }) + "</h3>" +
+      (cand.length ? "<div class='muted small' style='margin-bottom:8px'>" + T("model.didYouMean") + "</div><div>" +
         cand.map(function (m) { return "<span class='chip ev' data-pick='" + esc(m) + "'>" + esc(m) + "</span>"; }).join("") + "</div>"
-        : "<div class='muted small'>换个关键词试试（不区分大小写，支持部分匹配与 org/model 归一化）。</div>") + "</div>";
+        : "<div class='muted small'>" + T("model.tryOther") + "</div>") + "</div>";
     Array.prototype.forEach.call(box.querySelectorAll("[data-pick]"), function (el) {
       el.addEventListener("click", function () {
         S.modelA = this.getAttribute("data-pick");
@@ -1836,9 +2689,8 @@ function renderModelView() {
   var outHits = allHits.filter(function (h) { return !inWin(h.t); });
   if (!hits.length) {
     box.innerHTML = '<div class="card"><h3>' + esc(a) + "</h3>" +
-      '<div class="warnbox">该模型在窗口（' + esc(winLabel()) + "）内无上榜；窗口外有 <b>" + outHits.length +
-      "</b> 次上榜。" +
-      '<button class="btn sm" id="btnModelWinAll" style="margin-left:10px">切到「全部」查看</button></div></div>';
+      '<div class="warnbox">' + T("model.noneInWindow", { w: esc(winLabel()), n: outHits.length }) +
+      '<button class="btn sm" id="btnModelWinAll" style="margin-left:10px">' + T("cap.showAll") + "</button></div></div>";
     var b0 = $("btnModelWinAll");
     if (b0) b0.addEventListener("click", function () { setWin("all"); });
     return;
@@ -1862,18 +2714,18 @@ function renderModelView() {
   var html = '<div class="card"><div class="card-head">' +
     "<div><h2>" + esc(a) + "</h2><div class='badges'>" +
     Object.keys(orgs).slice(0, 3).map(function (o) { return "<span class='badge'>" + esc(o) + "</span>"; }).join("") +
-    '<span class="badge info">窗口内上榜 ' + hits.length + " 次</span>" +
-    '<span class="badge">窗口 ' + esc(winLabel()) + "</span>" +
-    '<span class="badge">前 3 名 ' + top3 + " 次</span>" +
-    '<span class="badge">前 10 名 ' + top10 + " 次</span>" +
-    (avg != null ? '<span class="badge">平均名次 ' + avg.toFixed(1) + "</span>" : "") +
-    (best ? '<span class="badge ok">最佳：' + esc(best.t.name) + " #" + best.r.r + "</span>" : "") +
-    (outHits.length ? '<span class="badge warn">窗口外上榜 ' + outHits.length + " 次</span>" : "") +
-    (nameList.length > 1 ? '<span class="badge" title="按归一化名匹配到的原始 id 数">名称变体 ' + nameList.length + "</span>" : "") +
+    '<span class="badge info">' + T("model.hitsInWin", { n: hits.length }) + "</span>" +
+    '<span class="badge">' + T("task.winBadge", { w: esc(winLabel()) }) + "</span>" +
+    '<span class="badge">' + T("model.top3", { n: top3 }) + "</span>" +
+    '<span class="badge">' + T("model.top10", { n: top10 }) + "</span>" +
+    (avg != null ? '<span class="badge">' + T("model.avgRank") + " " + avg.toFixed(1) + "</span>" : "") +
+    (best ? '<span class="badge ok">' + T("model.best", { name: esc(best.t.name), rank: best.r.r }) + "</span>" : "") +
+    (outHits.length ? '<span class="badge warn">' + T("model.hitsOutWin", { n: outHits.length }) + "</span>" : "") +
+    (nameList.length > 1 ? '<span class="badge" title="' + T("model.variantsTitle") + '">' + T("model.variants", { n: nameList.length }) + "</span>" : "") +
     "</div></div></div>";
-  html += "<div class='scroll-x'><table class='data'><thead><tr><th>榜单</th><th>分组</th><th class='num'>名次</th>" +
-    "<th class='num'>分数</th>" + (b ? "<th class='num'>B 名次</th><th class='num'>差值</th>" : "") +
-    "<th>数据日期</th><th>相对</th></tr></thead><tbody>";
+  html += "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th><th class='num'>" + T("model.colRank") + "</th>" +
+    "<th class='num'>" + T("model.colScore") + "</th>" + (b ? "<th class='num'>" + T("model.colBRank") + "</th><th class='num'>" + T("model.colDelta") + "</th>" : "") +
+    "<th>" + T("model.colDate") + "</th><th>" + T("model.colRel") + "</th></tr></thead><tbody>";
   hits.forEach(function (h) {
     var t = h.t, r = h.r;
     var w = 0;
@@ -1894,7 +2746,7 @@ function renderModelView() {
       } else if (bRow) {
         bCell = "<td class='num muted'>—</td><td class='num muted'>—</td>";
       } else {
-        bCell = "<td class='num muted'>未上榜</td><td class='num muted'>—</td>";
+        bCell = "<td class='num muted'>" + T("model.notRanked") + "</td><td class='num muted'>—</td>";
       }
     }
     html += "<tr><td><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(t.name) + "</span></td>" +
@@ -1906,11 +2758,11 @@ function renderModelView() {
   });
   html += "</tbody></table></div>";
   if (nameList.length > 1) {
-    html += "<div class='small muted' style='margin-top:6px'>按归一化模型名匹配到 " + nameList.length + " 个原始名称：" +
+    html += "<div class='small muted' style='margin-top:6px'>" + T("model.variantsNote", { n: nameList.length }) +
       nameList.slice(0, 6).map(esc).join(" / ") + (nameList.length > 6 ? " …" : "") + "</div>";
   }
-  html += "<div class='small muted' style='margin-top:8px'>点击榜单名可跳转到该榜详情" + (b ? "；差值 = B 名次 − A 名次（正数表示 A 更好）" : "") +
-    (outHits.length ? "；另有 " + outHits.length + " 次上榜在窗口外（切「全部」查看）" : "") + "</div></div>";
+  html += "<div class='small muted' style='margin-top:8px'>" + T("model.tip") + (b ? T("model.tipDelta") : "") +
+    (outHits.length ? T("model.tipOutWin", { n: outHits.length }) : "") + "</div></div>";
   box.innerHTML = html;
   Array.prototype.forEach.call(box.querySelectorAll("[data-board]"), function (el) {
     el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
@@ -1925,7 +2777,7 @@ function openModel(name) {
 }
 function gotoBoard(boardId) {
   var t = tableByAnyId(boardId);
-  if (!t) { toast("未找到该榜单"); return; }
+  if (!t) { toast(T("common.boardNotFound")); return; }
   S.capGroup = t.group;
   S.capTable = t.id;
   S.capQuery = "";
@@ -1965,21 +2817,21 @@ function windowCoverage() {
   };
 }
 function rhoBadge(rho) {
-  if (rho == null) return '<span class="badge">样本不足</span>';
+  if (rho == null) return '<span class="badge">' + T("cross.rhoLowN") + "</span>";
   var cls = rho >= 0.9 ? "ok" : (rho >= 0.6 ? "info" : "warn");
-  var txt = rho >= 0.9 ? "高度一致" : (rho >= 0.6 ? "基本一致" : "口径差异大");
+  var txt = rho >= 0.9 ? T("cross.rhoHigh") : (rho >= 0.6 ? T("cross.rhoMid") : T("cross.rhoDiff"));
   return '<span class="badge ' + cls + '">ρ=' + rho.toFixed(3) + " · " + txt + "</span>";
 }
 function renderCross() {
   var cs = crossData();
   var cov = windowCoverage();
   $("crossCoverage").innerHTML = [
-    ["窗口内 HF 模型数", cov.hf, "Hugging Face 6 组 · 当前窗口"],
-    ["窗口内 LLM Stats 模型数", cov.ls, "LLM Stats 第 7 组 · 当前窗口"],
-    ["两源都覆盖", cov.both, "可直接对照的模型"],
-    ["仅 HF", cov.hfOnly, "LLM Stats 未收录"],
-    ["仅 LLM Stats", cov.lsOnly, "HF 未收录"],
-    ["窗口内 OpenRouter 模型数", cov.orTables ? cov.orModels : "—", "第 8 组；首期不参与配对"]
+    [T("cross.covHf"), cov.hf, T("cross.covHfD")],
+    [T("cross.covLs"), cov.ls, T("cross.covLsD")],
+    [T("cross.covBoth"), cov.both, T("cross.covBothD")],
+    [T("cross.covHfOnly"), cov.hfOnly, T("cross.covHfOnlyD")],
+    [T("cross.covLsOnly"), cov.lsOnly, T("cross.covLsOnlyD")],
+    [T("cross.covOr"), cov.orTables ? cov.orModels : "—", T("cross.covOrD")]
   ].map(function (x) {
     return "<div class='stat'><div class='k'>" + x[0] + "</div><div class='v'>" + esc(x[1]) +
       "</div><div class='d'>" + x[2] + "</div></div>";
@@ -1994,19 +2846,15 @@ function renderCross() {
   });
 
   $("crossScopeNote").innerHTML =
-    "<b>覆盖范围（明确降级）：</b>本页的配对、Spearman ρ 与逐模型对照<b>只覆盖 Hugging Face × LLM Stats</b>。" +
-    "当前窗口 <b>" + esc(winLabel()) + "</b>：窗口内 <b>" + inPairs.length + " / " + allPairs.length + "</b> 组配对可用" +
-    (outPairs.length ? "（窗口外 " + outPairs.length + " 组已隐藏）" : "") + "。" +
+    T("cross.scope", { win: esc(winLabel()), inWin: inPairs.length, total: allPairs.length,
+      out: outPairs.length ? T("cross.scopeOut", { n: outPairs.length }) : "" }) +
     (cov.orTables
-      ? "OpenRouter（本版第 8 组，窗口内 <b>" + cov.orTables + "</b> 张表 / <b>" + cov.orModels + "</b> 个模型）<b>首期不参与配对</b>：" +
-        "它是「价格 × 能力 × Arena Elo」的目录型数据源，其 AA 指数 / Design Arena 属第三方聚合口径，" +
-        "跨源配对需先解决模型名对齐与口径映射；当前只在「能力排行 / 模型查询 / 数据总览」中展示。"
-      : "OpenRouter（第 8 组）在当前窗口内<b>没有数据</b>：接入后运行 <code class='inline'>uv run refresh_data.py --groups openrouter</code> 再重建本页，即可看到它的榜单（配对仍不参与）。");
+      ? T("cross.scopeOr", { tables: cov.orTables, models: cov.orModels })
+      : T("cross.scopeOrNone"));
 
-  $("crossPairsTitle").textContent = "📋 配对总览（窗口内 " + inPairs.length + " / " + allPairs.length + " 组 · HF × LLM Stats）";
+  $("crossPairsTitle").textContent = "📋 " + T("cross.pairsTitleCount", { inWin: inPairs.length, total: allPairs.length });
   if (!inPairs.length) {
-    $("crossPairs").innerHTML = '<div class="empty">窗口内无对照：当前窗口（' + esc(winLabel()) +
-      "）下没有双板都在窗口内的配对，切「全部」查看全量。</div>";
+    $("crossPairs").innerHTML = '<div class="empty">' + T("cross.noPairs", { win: esc(winLabel()) }) + "</div>";
   } else {
     var rows = inPairs.map(function (p) {
       return "<tr class='clickable' data-pair='" + esc(p.ls) + "'>" +
@@ -2017,8 +2865,8 @@ function renderCross() {
         "<td class='small muted'>" + esc(p.hf_as_of || "—") + " / " + esc(p.ls_as_of || "—") + "</td></tr>";
     }).join("");
     $("crossPairs").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr>" +
-      "<th>对照基准</th><th class='num'>HF 模型</th><th class='num'>LS 模型</th><th class='num'>匹配</th>" +
-      "<th>一致性</th><th>数据日期（HF / LS）</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+      "<th>" + T("cross.colPair") + "</th><th class='num'>" + T("cross.colHf") + "</th><th class='num'>" + T("cross.colLs") + "</th><th class='num'>" + T("cross.colMatched") + "</th>" +
+      "<th>" + T("cross.colAgree") + "</th><th>" + T("cross.colDates") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
     Array.prototype.forEach.call($("crossPairs").querySelectorAll("[data-pair]"), function (el) {
       el.addEventListener("click", function () {
         $("crossPairSel").value = this.getAttribute("data-pair");
@@ -2029,27 +2877,18 @@ function renderCross() {
 
   var usable = inPairs.filter(function (p) { return p.n_matched > 0; });
   $("crossPairSel").innerHTML = usable.map(function (p) {
-    return "<option value='" + esc(p.ls) + "'>" + esc(p.label) + "（" + p.n_matched + " 个模型可对照）</option>";
-  }).join("") || "<option value=''>无可对照数据</option>";
+    return "<option value='" + esc(p.ls) + "'>" + esc(p.label) + " " + T("cross.optMatched", { n: p.n_matched }) + "</option>";
+  }).join("") || "<option value=''>" + T("cross.optNone") + "</option>";
   renderCrossDetail();
 
-  $("crossNotes").innerHTML = [
-    "<b>为什么要双源：</b>单一数据源无法自证。两个独立来源在同一基准上给出高度一致的名次（ρ≥0.9，如 SWE-Bench Pro、MMLU-Pro、GPQA），说明该基准的结果稳健；名次差异大的地方，通常来自<b>口径不同</b>（HF 侧是人类盲测偏好，LLM Stats 侧是跨榜 TrueSkill 综合）或<b>版本/快照不同</b>。",
-    "<br><b>LLM Stats 的边界：</b>① 窗口内覆盖 <b>" + cov.ls +
-    "</b> 个模型，小于 HF 的 <b>" + cov.hf + "</b> 个；② 单基准分数在 LLM Stats 侧全部标注为<b>自报未审计</b>（is_self_reported=true / verified=false）；③ 综合榜是 TrueSkill 跨榜聚合，<b>不能</b>与单基准分数直接比数值；④ 同一模型在 LLM Stats 可能有多个版本条目，本管线已按模型名去重（保留最优分）。",
-    "<br><b>窗口口径：</b>本页只统计<b>当前窗口（" + esc(winLabel()) + "）内</b>的榜单；窗口外的表不参与覆盖度与配对（上方「窗口外 N 组」会提示差额），切「全部」查看全量口径。",
-    "<br><b>匹配口径：</b>模型名去掉 owner 前缀（如 <code class='inline'>moonshotai/</code>）、括号后缀（如 <code class='inline'>(xHigh)</code>）、大小写与符号后比较。同名但实际不同版本的模型可能被误配，逐模型对照页可直接核对原始名次与分数。",
-    "<br><b>OpenRouter 为什么不在对照里：</b>① 它的分数来自 Artificial Analysis / Design Arena 的<b>第三方聚合</b>，与 HF 官方榜、LLM Stats 自报分不同基准、不同量纲，找不到可直接对齐的基准 id；" +
-    "② 它的模型主键是 <code class='inline'>org/model</code>（含 <code class='inline'>:free</code> 变体），与另两源命名体系差异更大，直接归一化匹配会产生大量假配对。" +
-    "首期先保证「不误配」：只并列展示，不做配对；待模型名映射与口径对齐方案确定后再扩为多源对照。"
-  ].join("");
+  $("crossNotes").innerHTML = T("cross.notes", { ls: cov.ls, hf: cov.hf, win: esc(winLabel()) });
 }
 function renderCrossDetail() {
   var cs = crossData();
   var sel = $("crossPairSel") ? $("crossPairSel").value : "";
   var p = (cs.pairs || []).filter(function (x) { return x.ls === sel; })[0];
   if (!p || !p.n_matched) {
-    $("crossDetail").innerHTML = "<div class='empty'>该对照基准下没有可匹配的模型（两源模型命名/覆盖不同，或该配对已不在当前窗口内）。</div>";
+    $("crossDetail").innerHTML = "<div class='empty'>" + T("cross.detailEmpty") + "</div>";
     return;
   }
   var hfFmt = scoreFormatter(tableById(p.hf));
@@ -2065,11 +2904,11 @@ function renderCrossDetail() {
   }).join("");
   $("crossDetail").innerHTML =
     "<div class='muted small' style='margin-bottom:8px'>" +
-    "<b>" + esc(p.hf_name) + "</b>（HF，日期 " + esc(p.hf_as_of || "—") + "） ↔ <b>" + esc(p.ls_name) +
-    "</b>（LLM Stats，日期 " + esc(p.ls_as_of || "—") + "）　" + rhoBadge(p.spearman) + "</div>" +
-    "<div class='scroll-x'><table class='data'><thead><tr><th>模型</th><th>组织</th>" +
-    "<th class='num'>HF 名次</th><th class='num'>HF 分数</th><th class='num'>LS 名次</th>" +
-    "<th class='num'>LS 分数</th><th class='num'>Δ</th></tr></thead><tbody>" + body + "</tbody></table></div>";
+    T("cross.detailHead", { hf: esc(p.hf_name), hfDate: esc(p.hf_as_of || "—"),
+      ls: esc(p.ls_name), lsDate: esc(p.ls_as_of || "—") }) + " " + rhoBadge(p.spearman) + "</div>" +
+    "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("cross.colModel") + "</th><th>" + T("cross.colOrg") + "</th>" +
+    "<th class='num'>" + T("cross.colHfRank") + "</th><th class='num'>" + T("cross.colHfScore") + "</th><th class='num'>" + T("cross.colLsRank") + "</th>" +
+    "<th class='num'>" + T("cross.colLsScore") + "</th><th class='num'>Δ</th></tr></thead><tbody>" + body + "</tbody></table></div>";
 }
 function exportCross() {
   var cs = crossData();
@@ -2086,7 +2925,7 @@ function exportCross() {
   var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "双源对照" + (S.win === "all" ? "" : "-窗口" + S.win + "月") + ".csv";
+  a.download = "cross-source" + (S.win === "all" ? "" : "-win" + S.win + "m") + ".csv";
   a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
 }
@@ -2138,17 +2977,16 @@ function renderAbout() {
     var lab = g.id === "openrouter" ? "OpenRouter" : (g.id === "llm-stats" ? "LLM Stats" : "HF");
     if (labels.indexOf(lab) < 0) labels.push(lab);
   });
-  var cnNum = ["", "单", "双", "三", "四", "五"];
-  var srcCaption = labels.join(" + ") + (labels.length > 1 ? " " + cnNum[labels.length] + "源" : " 单源");
+  var srcCaption = labels.join(" + ") + T(labels.length > 1 ? "about.srcMulti" : "about.srcSingle", { n: labels.length });
   $("aboutStats").innerHTML = [
-    ["有效基础", st.n_tables + " / " + WIN.nTotal, "张榜 · 窗口 " + winLabel() + "（按 as_of 表级过滤）"],
-    ["模型条目", st.n_rows, "有效基础内合计"],
-    ["不同模型", st.n_models, "按模型名去重"],
-    ["数据来源", st.n_sources, srcCaption],
-    ["数据日期", st.date_max || "—", "范围 " + (st.date_min || "—") + " ~ " + (st.date_max || "—")],
-    ["⚠️ 陈旧榜", st.n_stale, "距今天 >180 天（视图期重算）"],
-    ["窗口外", WIN.nOut, "含无日期 " + WIN.noDate + " 张；切「全部」查看"],
-    ["未取数 / 跳过", D.meta.stats.n_failed, "见下方清单"]
+    [T("about.stBase"), st.n_tables + " / " + WIN.nTotal, T("about.stBaseD", { w: winLabel() })],
+    [T("about.stRows"), st.n_rows, T("about.stRowsD")],
+    [T("about.stModels"), st.n_models, T("about.stModelsD")],
+    [T("about.stSources"), st.n_sources, srcCaption],
+    [T("about.stDate"), st.date_max || "—", T("about.stDateD", { min: st.date_min || "—", max: st.date_max || "—" })],
+    [T("about.stStale"), st.n_stale, T("about.stStaleD")],
+    [T("about.stOut"), WIN.nOut, T("about.stOutD", { n: WIN.noDate })],
+    [T("about.stFailed"), D.meta.stats.n_failed, T("about.stFailedD")]
   ].map(function (x) {
     return "<div class='stat'><div class='k'>" + x[0] + "</div><div class='v'>" + esc(x[1]) + "</div><div class='d'>" + x[2] + "</div></div>";
   }).join("");
@@ -2160,7 +2998,7 @@ function renderAbout() {
       "<div class='bar-rank' style='width:auto'>" + esc(g.short) + "</div>" +
       "<div class='bar-main'><div class='bar-fill' style='width:" + w.toFixed(1) + "%'></div>" +
       "<div class='bar-label'>" + esc(g.title) + "</div></div>" +
-      "<div class='bar-val'>" + g.n_tables + " 榜 / " + g.n_rows + " 条</div></div>";
+      "<div class='bar-val'>" + T("about.groupBar", { t: g.n_tables, r: g.n_rows }) + "</div></div>";
   }).join("") + "</div>";
   Array.prototype.forEach.call($("aboutGroups").querySelectorAll("[data-group]"), function (el) {
     el.addEventListener("click", function () {
@@ -2176,15 +3014,15 @@ function renderAbout() {
 
   $("aboutHeadlines").innerHTML = D.headlines.map(function (h) {
     var tb = h.ok ? tableById(h.board) : null;
-    if (!h.ok || !tb) return "<div class='headline-card'><div class='lbl'>" + esc(h.label) + "</div><div class='win muted'>未收录</div></div>";
+    if (!h.ok || !tb) return "<div class='headline-card'><div class='lbl'>" + esc(h.label) + "</div><div class='win muted'>" + T("about.notIncluded") + "</div></div>";
     if (!inWin(tb)) {
       return "<div class='headline-card' data-board='" + esc(h.board) + "'><div class='lbl'>" + esc(h.label) +
-        '</div><div class="win muted">窗口外（' + esc(dateFmt(h.as_of)) + "）</div></div>";
+        '</div><div class="win muted">' + T("about.headOut", { d: esc(dateFmt(h.as_of)) }) + "</div></div>";
     }
     var si = staleInfo(tb);
     var t1 = h.top[0];
     return "<div class='headline-card' data-board='" + esc(h.board) + "'>" +
-      "<div class='lbl'>" + esc(h.label) + (si.stale ? ' <span class="badge warn">陈旧</span>' : "") + "</div>" +
+      "<div class='lbl'>" + esc(h.label) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "") + "</div>" +
       "<div class='win'>" + esc(t1.model) + "</div>" +
       "<div class='sc'>" + scoreFormatter(tb)(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
   }).join("");
@@ -2199,7 +3037,7 @@ function renderAbout() {
     o.tables++; o.rows += t.n;
   });
   var srcList = Object.keys(src).map(function (k) { return src[k]; }).sort(function (a, b) { return b.rows - a.rows; });
-  $("aboutSources").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>来源</th><th class='num'>表数</th><th class='num'>条目</th><th>链接</th></tr></thead><tbody>" +
+  $("aboutSources").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("about.colSource") + "</th><th class='num'>" + T("about.colTables") + "</th><th class='num'>" + T("about.colRows") + "</th><th>" + T("about.colLink") + "</th></tr></thead><tbody>" +
     srcList.map(function (s) {
       return "<tr><td>" + esc(s.name) + "</td><td class='num'>" + s.tables + "</td><td class='num'>" + s.rows + "</td>" +
         "<td class='small'>" + (s.url ? "<a href='" + esc(s.url) + "' target='_blank' rel='noopener'>" + esc(s.url.replace("https://", "")) + "</a>" : "—") + "</td></tr>";
@@ -2208,37 +3046,36 @@ function renderAbout() {
   var failed = D.meta.failed_sources || [];
   $("aboutFailedCard").hidden = !failed.length;
   if (failed.length) {
-    $("aboutFailed").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>分组</th><th>来源</th><th>链接</th><th>原因</th></tr></thead><tbody>" +
+    $("aboutFailed").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("about.colGroup") + "</th><th>" + T("about.colSource") + "</th><th>" + T("about.colLink") + "</th><th>" + T("about.colReason") + "</th></tr></thead><tbody>" +
       failed.map(function (f) {
         return "<tr><td>" + groupBadge(f.group) + "</td><td>" + esc(f.name) + "</td>" +
-          "<td class='small'>" + (f.url ? "<a href='" + esc(f.url) + "' target='_blank' rel='noopener'>链接</a>" : "—") + "</td>" +
+          "<td class='small'>" + (f.url ? "<a href='" + esc(f.url) + "' target='_blank' rel='noopener'>" + T("about.link") + "</a>" : "—") + "</td>" +
           "<td class='small muted'>" + esc(f.reason) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
   }
 
-  var windowNote = "<br>⑨ <b>时间窗口（有效数据基础）</b>：当前窗口 <b>" + esc(winLabel()) + "</b>" +
-    (WIN.cutoff ? "（截止 " + esc(WIN.cutoff) + "）" : "（不过滤）") +
-    "；有效基础 <b>" + WIN.nIn + "/" + WIN.nTotal + "</b> 张榜、<b>" + WIN.nRowsIn + "</b> 条；窗口外 <b>" + WIN.nOut +
-    "</b> 张" + (WIN.noDate ? "（其中无日期 " + WIN.noDate + " 张）" : "") + "。" +
-    "窗口只过滤<b>展示与统计</b>，不删除 raw/csv 全量数据；切换「全部」可查看全量口径。" +
-    "OpenRouter 组 as_of=目录抓取日（源方无逐榜日期），其「刷新即新鲜」为已知口径限制。";
-  $("aboutMethod").innerHTML = METHOD_TEXT + windowNote;
+  $("aboutMethod").innerHTML = methodText() + T("about.windowNote", {
+    win: esc(winLabel()),
+    cutoff: WIN.cutoff ? T("about.windowCutoff", { d: esc(WIN.cutoff) }) : T("about.windowNoCutoff"),
+    inWin: WIN.nIn, total: WIN.nTotal, rows: WIN.nRowsIn, out: WIN.nOut,
+    noDate: WIN.noDate ? T("about.windowNoDate", { n: WIN.noDate }) : ""
+  });
 
   var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 19) : "—";
   var groupsHtml = groupList().map(function (g) {
     return "<tr><td>" + esc(g.title) + "</td><td class='mono small'>" + esc(g.generated_at ? g.generated_at.replace("T", " ").slice(0, 19) : "—") + "</td></tr>";
   }).join("");
-  $("aboutUpdates").innerHTML = "<div class='kv'><span class='k'>界面数据生成</span><span class='mono'>" + esc(gen) + "</span>" +
-    "<span class='k'>当前窗口</span><span>" + esc(winLabel()) + "（有效基础 " + WIN.nIn + "/" + WIN.nTotal + " 张榜 · " + WIN.nRowsIn + " 条）</span>" +
-    "<span class='k'>更新方式</span><span>运行 <code class='inline'>uv run refresh_data.py</code> 或启动本地服务后点击右上角「一键更新数据」</span></div>" +
-    "<div class='scroll-x' style='margin-top:10px'><table class='data'><thead><tr><th>数据分组</th><th>原始数据生成时间</th></tr></thead><tbody>" + groupsHtml + "</tbody></table></div>";
+  $("aboutUpdates").innerHTML = "<div class='kv'><span class='k'>" + T("about.updGenerated") + "</span><span class='mono'>" + esc(gen) + "</span>" +
+    "<span class='k'>" + T("about.updWindow") + "</span><span>" + T("about.updWindowVal", { w: esc(winLabel()), inWin: WIN.nIn, total: WIN.nTotal, rows: WIN.nRowsIn }) + "</span>" +
+    "<span class='k'>" + T("about.updHow") + "</span><span>" + T("about.updHowVal") + "</span></div>" +
+    "<div class='scroll-x' style='margin-top:10px'><table class='data'><thead><tr><th>" + T("about.colGroup") + "</th><th>" + T("about.colGenAt") + "</th></tr></thead><tbody>" + groupsHtml + "</tbody></table></div>";
 }
 
 /* ============================================================
  * 一键更新
  * ============================================================ */
 function openUpdate() {
-  if (S.readonly) { toast("公开只读模式：数据更新已关闭"); return; }
+  if (S.readonly) { toast(T("update.readonly")); return; }
   $("updateMask").hidden = false;
   if (S.updMode === null) detectServer();
   else renderUpdateBody();
@@ -2248,7 +3085,7 @@ function closeUpdate() {
   if (S.updTimer) { clearInterval(S.updTimer); S.updTimer = null; }
 }
 function detectServer() {
-  $("updateBody").innerHTML = '<div class="upd-status warn">⏳ 正在检测本地更新服务…</div>';
+  $("updateBody").innerHTML = '<div class="upd-status warn">' + T("update.checking") + "</div>";
   $("btnStartUpdate").disabled = true;
   if (location.protocol === "file:") { S.updMode = "static"; renderUpdateBody(); return; }
   fetch("api/ping", { cache: "no-store" })
@@ -2257,7 +3094,7 @@ function detectServer() {
       if (j && j.readonly) {
         applyReadonly(true);
         closeUpdate();
-        toast("公开只读模式：数据更新已关闭");
+        toast(T("update.readonly"));
         return;
       }
       S.updMode = "server";
@@ -2269,13 +3106,13 @@ function detectServer() {
 function renderUpdateBody(ping) {
   if (S.readonly) {
     $("btnStartUpdate").disabled = true;
-    $("updateHint").textContent = "公开只读模式：数据更新已关闭。";
-    $("updateBody").innerHTML = '<div class="upd-status warn">🔒 当前为公开只读模式，数据更新能力已关闭。</div>';
+    $("updateHint").textContent = T("update.readonlyHint");
+    $("updateBody").innerHTML = '<div class="upd-status warn">' + T("update.readonlyBody") + "</div>";
     return;
   }
   if (S.updMode === "server") {
     $("btnStartUpdate").disabled = false;
-    $("updateHint").textContent = "更新会重新拉取所选榜单数据，然后重建报告 / 派工表 / 界面数据。";
+    $("updateHint").textContent = T("update.hint");
     /* 分组条数从 data.js 实算，避免像「58 个官方榜」「16+20」那样写死后过期 */
     var gc = function (gid) {
       var g = ((D && D.meta.stats && D.meta.stats.by_group) || []).filter(function (x) { return x.id === gid; })[0];
@@ -2283,36 +3120,38 @@ function renderUpdateBody(ping) {
     };
     var cnt = function (n) { return n ? String(n) : "—"; };
     $("updateBody").innerHTML =
-      '<div class="upd-status ok">✅ 本地更新服务在线' + (ping && ping.version ? "（v" + esc(ping.version) + "）" : "") +
-      (ping && ping.last_update ? "　上次更新：" + esc(ping.last_update) : "") + "</div>" +
-      '<div class="muted small">选择要重新拉取的数据分组（默认 = 快速更新：LMArena + HF 官方基准 + LLM Stats + OpenRouter）：</div>' +
+      '<div class="upd-status ok">' + T("update.online", {
+        ver: (ping && ping.version) ? T("update.ver", { v: esc(ping.version) }) : "",
+        last: (ping && ping.last_update) ? T("update.last", { d: esc(ping.last_update) }) : ""
+      }) + "</div>" +
+      '<div class="muted small">' + T("update.pickHint") + "</div>" +
       '<div class="upd-groups" id="updGroups">' +
-      '<label><input type="checkbox" value="lmarena" checked> LMArena 榜单（文本 / 视觉 / 图像视频生成，' + cnt(gc("arena-text") + gc("arena-media")) + ' 张，约 1–3 分钟）</label>' +
-      '<label><input type="checkbox" value="official" checked> HF 官方基准（' + cnt(gc("official-bench")) + ' 个官方榜，约 1–2 分钟）</label>' +
-      '<label><input type="checkbox" value="llmstats" checked> LLM Stats（' + cnt(gc("llm-stats")) + ' 张榜单，约 1–2 分钟，消耗 API 额度）</label>' +
-      '<label><input type="checkbox" value="openrouter" checked> OpenRouter 第三数据源（' + (gc("openrouter") ? gc("openrouter") + " 张表：" : "") + '价格目录 + AA 指数 + Design Arena，约 10 秒）</label>' +
-      '<label><input type="checkbox" value="code"> 代码与软件工程榜（' + cnt(gc("code-bench")) + ' 张，较慢）</label>' +
-      '<label><input type="checkbox" value="misc"> 嵌入 / 检索与其他专项（' + cnt(gc("misc-bench")) + ' 张，MTEB 全量，较慢）</label>' +
-      '<label class="disabled"><input type="checkbox" disabled> 语音榜（暂无自动重拉脚本，保留当前快照）</label>' +
+      '<label><input type="checkbox" value="lmarena" checked> ' + T("update.gLmarena", { n: cnt(gc("arena-text") + gc("arena-media")) }) + '</label>' +
+      '<label><input type="checkbox" value="official" checked> ' + T("update.gOfficial", { n: cnt(gc("official-bench")) }) + '</label>' +
+      '<label><input type="checkbox" value="llmstats" checked> ' + T("update.gLlmstats", { n: cnt(gc("llm-stats")) }) + '</label>' +
+      '<label><input type="checkbox" value="openrouter" checked> ' + T("update.gOpenrouter", { n: gc("openrouter") ? T("update.gOpenrouterN", { n: gc("openrouter") }) : "" }) + '</label>' +
+      '<label><input type="checkbox" value="code"> ' + T("update.gCode", { n: cnt(gc("code-bench")) }) + '</label>' +
+      '<label><input type="checkbox" value="misc"> ' + T("update.gMisc", { n: cnt(gc("misc-bench")) }) + '</label>' +
+      '<label class="disabled"><input type="checkbox" disabled> ' + T("update.gAudio") + '</label>' +
       "</div>" +
       '<div id="updProgress"></div>' +
-      '<div class="small muted" style="margin-top:10px">更新期间页面会显示实时进度；完成后自动刷新。数据管线：raw/*.json → 报告 / 派工表 / 五大任务榜 / 界面数据。</div>';
+      '<div class="small muted" style="margin-top:10px">' + T("update.pipelineNote") + "</div>";
   } else {
     $("btnStartUpdate").disabled = true;
-    $("updateHint").textContent = "静态模式（file:// 或未启动服务）无法直接运行更新脚本。";
+    $("updateHint").textContent = T("update.staticHint");
     $("updateBody").innerHTML =
-      '<div class="upd-status warn">⚠️ 当前是静态打开方式，浏览器无法直接运行数据更新脚本。</div>' +
-      "<p>启动本地更新服务后即可使用「一键更新」（服务只监听 127.0.0.1，仅执行本项目的数据管线）：</p>" +
+      '<div class="upd-status warn">' + T("update.staticBody") + "</div>" +
+      "<p>" + T("update.staticP1") + "</p>" +
       '<pre class="code">cd llm-rankings\nuv run ui/serve_ui.py</pre>' +
-      "<p>然后打开 <b>http://127.0.0.1:8765</b>，点击右上角「🔄 一键更新数据」。</p>" +
-      '<p class="small muted">也可以直接命令行更新（等价于按钮）：</p>' +
-      '<pre class="code">uv run refresh_data.py            # 快速更新（LMArena + 官方基准 + LLM Stats + OpenRouter）\nuv run refresh_data.py --all      # 全部可自动重拉的分组</pre>' +
+      "<p>" + T("update.staticP2") + "</p>" +
+      '<p class="small muted">' + T("update.staticP3") + "</p>" +
+      '<pre class="code">uv run refresh_data.py            # ' + T("update.cmdQuick") + '\nuv run refresh_data.py --all      # ' + T("update.cmdAll") + '</pre>' +
       '<div style="margin-top:12px;display:flex;gap:8px">' +
-      '<button class="btn" id="btnCopyCmd">📋 复制启动命令</button>' +
-      '<button class="btn" id="btnRecheck">🔄 重新检测服务</button>' +
-      '<button class="btn" id="btnReload">↻ 重新加载数据</button></div>';
+      '<button class="btn" id="btnCopyCmd">' + T("update.copyCmd") + '</button>' +
+      '<button class="btn" id="btnRecheck">' + T("update.recheck") + '</button>' +
+      '<button class="btn" id="btnReload">' + T("update.reload") + '</button></div>';
     var cmd = "cd llm-rankings\nuv run ui/serve_ui.py";
-    var bc = $("btnCopyCmd"); if (bc) bc.addEventListener("click", function () { copyText(cmd, "命令已复制"); });
+    var bc = $("btnCopyCmd"); if (bc) bc.addEventListener("click", function () { copyText(cmd, T("update.cmdCopied")); });
     var br = $("btnRecheck"); if (br) br.addEventListener("click", function () { S.updMode = null; detectServer(); });
     var bl = $("btnReload"); if (bl) bl.addEventListener("click", function () { location.reload(); });
   }
@@ -2325,9 +3164,9 @@ function startUpdate() {
       groups.push(cb.value);
     });
   }
-  if (!groups.length) { toast("请至少选择一个数据分组"); return; }
+  if (!groups.length) { toast(T("update.pickRequired")); return; }
   $("btnStartUpdate").disabled = true;
-  $("updProgress").innerHTML = '<div class="upd-status warn">⏳ 正在启动更新…</div>';
+  $("updProgress").innerHTML = '<div class="upd-status warn">' + T("update.starting") + "</div>";
   fetch("api/update", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -2336,13 +3175,13 @@ function startUpdate() {
     return r.json().then(function (j) { return { ok: r.ok, j: j }; });
   }).then(function (res) {
     if (!res.ok) {
-      $("updProgress").innerHTML = '<div class="upd-status warn">⚠️ ' + esc(res.j && res.j.error ? res.j.error : "更新请求被拒绝") + "</div>";
+      $("updProgress").innerHTML = '<div class="upd-status warn">⚠️ ' + esc(res.j && res.j.error ? res.j.error : T("update.rejected")) + "</div>";
       $("btnStartUpdate").disabled = false;
       return;
     }
     pollStatus();
   }).catch(function (e) {
-    $("updProgress").innerHTML = '<div class="upd-status warn">⚠️ 无法连接更新服务：' + esc(String(e)) + "</div>";
+    $("updProgress").innerHTML = '<div class="upd-status warn">' + T("update.connFail", { e: esc(String(e)) }) + "</div>";
     $("btnStartUpdate").disabled = false;
   });
 }
@@ -2354,11 +3193,11 @@ function pollStatus() {
       if (!st.running) {
         clearInterval(S.updTimer); S.updTimer = null;
         if (st.ok) {
-          $("updProgress").innerHTML += '<div class="upd-status ok">✅ 更新完成，正在刷新页面…</div>';
+          $("updProgress").innerHTML += '<div class="upd-status ok">' + T("update.done") + "</div>";
           setTimeout(function () { location.reload(); }, 1400);
         } else {
           $("btnStartUpdate").disabled = false;
-          $("updProgress").innerHTML += '<div class="upd-status warn">⚠️ 更新结束但存在失败步骤，请查看日志。</div>';
+          $("updProgress").innerHTML += '<div class="upd-status warn">' + T("update.doneWithErrors") + "</div>";
         }
       }
     }).catch(function () { /* 忽略瞬时错误 */ });
@@ -2375,7 +3214,7 @@ function renderProgress(st) {
   }).join("");
   var log = (st.log || []).slice(-40).join("\n");
   $("updProgress").innerHTML =
-    '<div class="steps">' + (steps || "<div class='muted small'>等待开始…</div>") + "</div>" +
+    '<div class="steps">' + (steps || "<div class='muted small'>" + T("update.waiting") + "</div>") + "</div>" +
     (log ? '<div class="log">' + esc(log) + "</div>" : "");
 }
 
@@ -2383,9 +3222,11 @@ function renderProgress(st) {
  * 启动
  * ============================================================ */
 function boot() {
+  initLang();
   loadData(function (data) {
     if (!data) { showLoadError(); return; }
     D = data;
+    applyStaticI18n();
     initWinBar();
     initMeta();
     initCap();
@@ -2397,12 +3238,12 @@ function boot() {
       b.addEventListener("click", function () { switchTab(this.getAttribute("data-tab")); });
     });
     $("btnUpdate").addEventListener("click", openUpdate);
+    $("langSel").addEventListener("change", function () { setLang(this.value); });
     $("btnCloseModal").addEventListener("click", closeUpdate);
     $("btnCancelUpdate").addEventListener("click", closeUpdate);
     $("btnStartUpdate").addEventListener("click", startUpdate);
     $("btnHelp").addEventListener("click", function () {
-      toast(S.readonly ? "快捷键：1-6 切换标签 · / 聚焦筛选"
-        : "快捷键：1-6 切换标签 · / 聚焦筛选 · U 打开更新");
+      toast(S.readonly ? T("help.keysReadonly") : T("help.keys"));
     });
     $("updateMask").addEventListener("click", function (e) {
       if (e.target === this) closeUpdate();
