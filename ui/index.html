@@ -582,12 +582,12 @@ var I18N = {
     "task.filterPh": "如：写作 / 代码 / 数学 / 翻译 / 数据分析",
     "task.noMatch": "没有匹配的任务场景",
     "task.pick": "① 选择任务",
-    "task.method": "合成方法：每榜取 Top10 切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选",
+    "task.method": "合成方法：每榜取前 30 名切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选",
     "task.chartTitle": "📈 综合名次条形图（越短越好）",
     "task.boardsTitle": "🧩 合成用的榜单",
     "task.tableTitle": "🏆 任务执行 Top30",
     "task.singleTitle": "⚠️ 单榜突出、未达「≥2 榜」门槛",
-    "task.singleNote": "这些模型只在 1 张榜进入 Top10（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。",
+    "task.singleNote": "这些模型只在 1 张榜进入前 3（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。",
     "task.notIncluded": "未收录",
     "task.inWin": "窗口内",
     "task.outWin": "窗口外",
@@ -598,7 +598,7 @@ var I18N = {
     "task.qualifiedFew": "达标模型仅 {n} 个（满额 {max}）",
     "task.strengthBadge": "{s}",
     "task.boardsEffective": "实际参与 {n} 张",
-    "task.threshold": "门槛：至少 2 张榜的 Top10",
+    "task.threshold": "门槛：至少 2 张榜入选前 30",
     "task.methodNote": "综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。窗口内榜单为客户端重算（口径同 build_task_matrix）。",
     "task.notEnough": "⚠️ 窗口内证据不足：该任务在窗口（{w}）内只有 <b>{n}</b> 张可用榜（至少需要 2 张）。可切换「全部」查看全量口径。",
     "task.noneQualified": "没有达到「≥2 榜」门槛的模型",
@@ -966,12 +966,12 @@ var I18N = {
     "task.filterPh": "e.g. writing / code / math / translation / data analysis",
     "task.noMatch": "No matching task scenario",
     "task.pick": "① Task",
-    "task.method": "How it is combined: take each board's Top10 → a model's combined score is the average of its ranks across the relevant boards; <b>at least 2 boards</b> are required",
+    "task.method": "How it is combined: take each board's top 30 → a model's combined score is the average of its ranks across the relevant boards; <b>at least 2 boards</b> are required",
     "task.chartTitle": "📈 Combined rank bar chart (shorter is better)",
     "task.boardsTitle": "🧩 Boards used",
     "task.tableTitle": "🏆 Task performance Top30",
     "task.singleTitle": "⚠️ Standout on a single board (below the ≥2-board threshold)",
-    "task.singleNote": "These models reach the Top10 on only one board (they may have submitted just that board, or one model is split across repository names), so they are not combined — shown for reference only.",
+    "task.singleNote": "These models reach the top 3 on only one board (they may have submitted just that board, or one model is split across repository names), so they are not combined — shown for reference only.",
     "task.notIncluded": "Not included",
     "task.inWin": "In window",
     "task.outWin": "Outside window",
@@ -982,7 +982,7 @@ var I18N = {
     "task.qualifiedFew": "only {n} qualifying models (max {max})",
     "task.strengthBadge": "evidence: {s}",
     "task.boardsEffective": "{n} boards contribute",
-    "task.threshold": "Threshold: Top10 on at least 2 boards",
+    "task.threshold": "Threshold: top 30 on at least 2 boards",
     "task.methodNote": "Combined score = average rank across the relevant boards (lower is better); sorted by average rank, ties broken by more boards. In-window boards are recomputed client-side (same definition as build_task_matrix).",
     "task.notEnough": "⚠️ Not enough evidence in window: this task has only <b>{n}</b> usable boards in the window ({w}), at least 2 are needed. Switch to “All” for the full basis.",
     "task.noneQualified": "No model reaches the ≥2-board threshold",
@@ -1251,6 +1251,7 @@ var I18N = {
 var D = null;
 var TASK_TOP_N = 30;   /* 任务执行榜展示条数（每榜仍取 Top10 切片合成） */
 var SINGLE_NOTE_N = 5;  /* 「单榜突出」附注上限（Chief 决策：≤5 条） */
+var TASK_SLICE_N = 30;  /* 每榜参与合成的切片深度（与 build_task_matrix SLICE 一致） */
 var S = {
   tab: "cap",
   win: 3,
@@ -1422,6 +1423,7 @@ function setLang(l, opts) {
     initMeta();
     updateWinUI();
     fillCapGroupSelect();
+    if (D.tasks) fillTaskSelect();
     if (!opts.noRender) rerenderAll();
   }
   if (!opts.noHash) updateHash();
@@ -1636,7 +1638,7 @@ function biField(o, base) {
   if (LANG === "en") return o[base + "_en"] || o[base + "_zh"] || "";
   return o[base + "_zh"] || o[base] || "";
 }
-function boardName(t) { return (t ? enField(t, "name") : "") || ""; }
+function boardName(t) { var v = (t ? enField(t, "name") : "") || ""; return LANG === "en" ? tidyEn(v) : v; }
 function boardMetric(t) { return (t ? enField(t, "metric") : "") || ""; }
 function taskTitle(t) { return (t ? enField(t, "title") : "") || ""; }
 function taskCaliber(t) { return biField(t, "caliber"); }
@@ -1686,10 +1688,19 @@ function pairSide(p, side) {
                         : (p.ls_name_en || tableNameEn(p.ls) || p.ls_name));
 }
 function tableNameEn(id) { var t = tableById(id); return t ? t.name_en || "" : ""; }
+function tableRow(t, model) {
+  var rows = (t && t.rows) || [];
+  for (var i = 0; i < rows.length; i++) if (rows[i].m === model) return rows[i];
+  return null;
+}
 /* ev 精简为 {b, r} 时，按 board id 从当前任务的 boards[] 反查名字 */
+/* 英文榜名里偶发相邻重复词（en_labels 合成时 Overall/Overall 叠加），展示层折叠一次 */
+function tidyEn(s) {
+  return String(s || "").replace(/\b(\w+)(\s+\1\b)+/gi, "$1");
+}
 function boardDisplay(b) {
   if (!b) return "";
-  if (LANG === "en") return b.name_en || b.label || b.name || "";
+  if (LANG === "en") return tidyEn(b.name_en || b.label || b.name || "");
   return b.name || b.label || "";
 }
 function boardLabel(task, bid) {
@@ -2487,26 +2498,43 @@ function windowTaskView(t) {
     boards.push(item);
     if (item.inWin) winBoards.push(item);
   });
+  /* 与 task_defs.compute_task 逐行同口径：
+     ① 取表的**原始行序**前 SLICE 行（不是按分数重排后的前 N，源方行序即榜序）；
+     ② 只要求「有源方名次 r」，分数为空的行动态计价行也算（Python 只判 rank is None）；
+     ③ 同一榜内同名模型只保留最佳名次一行，再做 ≥2 榜门槛与精确均值排序。 */
   var agg = {};
   winBoards.forEach(function (b) {
-    rankedRows(b.table).slice(0, 10).forEach(function (r) {
-      if (r.r == null) return;
-      var item = agg[r.m] || (agg[r.m] = { model: r.m, org: r.o, ranks: [], ev: [] });
-      item.ranks.push(r.r);
-      item.ev.push({ b: b.id, label: boardDisplay(b), rank: r.r });
+    var rows = ((b.table && b.table.rows) || []).slice(0, TASK_SLICE_N);
+    var best = {};
+    var orgOf = {};
+    rows.forEach(function (r) {
+      var rank = (r.r == null) ? null : r.r;
+      var model = r.m;
+      if (rank == null || model == null || model === "") return;
+      if (best[model] == null || rank < best[model]) {
+        best[model] = rank;
+        orgOf[model] = r.o;
+      }
+    });
+    Object.keys(best).forEach(function (model) {
+      var item = agg[model] || (agg[model] = { model: model, org: orgOf[model], ranks: [], ev: [] });
+      if (!item.org && orgOf[model]) item.org = orgOf[model];
+      item.ranks.push(best[model]);
+      item.ev.push({ b: b.id, label: boardDisplay(b), rank: best[model] });
     });
   });
   var multi = Object.keys(agg).map(function (k) { return agg[k]; })
     .filter(function (v) { return v.ev.length >= 2; });
   multi.forEach(function (v) {
-    v.avg = Math.round(v.ranks.reduce(function (s, x) { return s + x; }, 0) / v.ranks.length * 100) / 100;
+    /* 用未舍入的精确平均名次参与排序，展示时再定格式 */
+    v.avgExact = v.ranks.reduce(function (s, x) { return s + x; }, 0) / v.ranks.length;
     v.n = v.ev.length;
   });
   multi.sort(function (a, b) {
-    return a.avg - b.avg || b.n - a.n ||
+    return (a.avgExact - b.avgExact) || (b.n - a.n) ||
       (String(a.model) < String(b.model) ? -1 : (String(a.model) > String(b.model) ? 1 : 0));
   });
-  multi.slice(0, TASK_TOP_N).forEach(function (v, i) { v.rank = i + 1; });
+  multi.slice(0, TASK_TOP_N).forEach(function (v, i) { v.rank = i + 1; v.avg = Number(v.avgExact.toFixed(1)); });
   var single = Object.keys(agg).map(function (k) { return agg[k]; })
     .filter(function (v) { return v.ev.length === 1 && (v.ev[0].rank || 99) <= 3; });
   single.sort(function (a, b) {
