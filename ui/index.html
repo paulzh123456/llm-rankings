@@ -97,6 +97,13 @@ input,select{font:inherit;color:inherit}
   .tab{padding:6px 8px;font-size:11.5px}
 }
 
+/* ---------- 多模型对比（转置表：行=指标、列=模型） ---------- */
+.cmp-t th.rh{text-align:left;font-weight:600;color:#475569;white-space:nowrap;background:#fbfcff;position:sticky;left:0;z-index:1}
+.cmp-t th.mh{text-align:center;font-size:12px;line-height:1.4;vertical-align:bottom;min-width:104px}
+.cmp-t tr.grp td{background:#f3f5fb;color:#4f46e5;font-weight:700;font-size:11.5px;letter-spacing:.3px;padding:5px 10px;text-align:left}
+.cmp-t td.num{font-variant-numeric:tabular-nums}
+.vdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
 main{padding:14px 22px 60px;max-width:1560px;margin:0 auto}
 .panel[hidden]{display:none}
 
@@ -715,7 +722,7 @@ var I18N = {
     "model.noStats": "本构建未提供 model_stats 数据，无法展示模型对比。",
     "model.cmpTitle": "📊 多模型能力对比（{n} 个）",
     "model.cmpWindow": "当前窗口：{w}",
-    "model.cmpNote": "「上榜」按<b>不同榜</b>计数（同一张榜里多个变体只算 1 张，名次取该榜最佳）；价格目录的序号<b>不计入</b>前 3 / 前 10 / 平均名次 / 最佳名次；厂商为跨源 org 多数票。三源列口径不同，只看同一模型的单列，不要跨列比大小。",
+    "model.cmpNote": "表格已转置：<b>列 = 模型，行 = 指标</b>，请按行（同一指标）横向比较，不要跨行比大小。「上榜」按<b>不同榜</b>计数（同一张榜里多个变体只算 1 张，取该榜最佳名次），「命中行数」是折叠前的原始行数；价格目录的序号<b>不计入</b>前 3 / 前 10 / 平均名次 / 最佳名次；AA 三指数与价格只有 OpenRouter 覆盖的模型才有，缺失显示「—」；厂商为跨源 org 多数票。",
     "model.colModel": "模型",
     "model.colVendor": "厂商",
     "model.colHF": "HF 榜数",
@@ -733,6 +740,23 @@ var I18N = {
     "model.commonNone": "所选模型在当前窗口内<b>没有共同上榜的榜</b>——它们没有可直接对照的横截面，上表的单列数字不要互相比较。",
     "model.commonNote": "「名次跨度」= 该榜上最好的名次与最差的名次之差；越大说明这张榜越能区分这几个模型。",
     "model.colSpread": "名次跨度",
+    "model.colMetric": "指标",
+    "model.rBoardsWin": "窗口内榜数",
+    "model.rHits": "命中行数（折叠前）",
+    "model.gCover": "覆盖范围",
+    "model.gRank": "名次表现",
+    "model.gSrcBest": "分源最佳名次",
+    "model.gAA": "第三方评测（Artificial Analysis）",
+    "model.gPrice": "价格与上下文",
+    "model.rBestHf": "HF 最佳名次",
+    "model.rBestLs": "LS 最佳名次",
+    "model.rBestOr": "OR 最佳名次",
+    "model.rAAi": "AA 智能指数",
+    "model.rAAc": "AA 编码指数",
+    "model.rAAa": "AA Agentic 指数",
+    "model.rPriceIn": "输入价（USD/1M）",
+    "model.rPriceOut": "输出价（USD/1M）",
+    "model.free": "免费",
     "model.detailTitle": "📋 该模型窗口内上榜：{n} 张",
     "model.empty": "输入模型名（支持模糊匹配）后查看它在全部榜单上的表现。",
     "model.nBoards": "{n} 张榜",
@@ -1184,7 +1208,7 @@ var I18N = {
     "model.noStats": "This build has no model_stats data, so the comparison cannot be shown.",
     "model.cmpTitle": "📊 Multi-model comparison ({n} models)",
     "model.cmpWindow": "Current window: {w}",
-    "model.cmpNote": "“Boards” counts <b>distinct boards</b> (several variants on one board count once, using that board's best rank); the price catalog's ordering is <b>excluded</b> from top-3 / top-10 / average / best rank; vendor is a cross-source org majority vote. The three source columns use different scales — read each model's own numbers, do not compare across columns.",
+    "model.cmpNote": "The table is transposed: <b>columns are models, rows are metrics</b> — compare along a row (the same metric), never across rows. “Boards” counts <b>distinct boards</b> (several variants on one board count once, using that board's best rank); “Matched rows” is the raw row count before folding. The price catalog's ordering is <b>excluded</b> from top-3 / top-10 / average / best rank. AA indices and prices exist only for models covered by OpenRouter, otherwise “—”; vendor is a cross-source org majority vote.",
     "model.colModel": "Model",
     "model.colVendor": "Vendor",
     "model.colHF": "HF boards",
@@ -1202,6 +1226,23 @@ var I18N = {
     "model.commonNone": "The selected models share <b>no board</b> in the current window — there is no head-to-head cross-section, so do not compare their single-column numbers above.",
     "model.commonNote": "“Rank spread” = best rank minus worst rank on that board; a larger spread means the board separates these models better.",
     "model.colSpread": "Rank spread",
+    "model.colMetric": "Metric",
+    "model.rBoardsWin": "Boards in window",
+    "model.rHits": "Matched rows (pre-fold)",
+    "model.gCover": "Coverage",
+    "model.gRank": "Ranking",
+    "model.gSrcBest": "Best rank per source",
+    "model.gAA": "Third-party scores (Artificial Analysis)",
+    "model.gPrice": "Price & context",
+    "model.rBestHf": "HF best rank",
+    "model.rBestLs": "LS best rank",
+    "model.rBestOr": "OR best rank",
+    "model.rAAi": "AA intelligence",
+    "model.rAAc": "AA coding",
+    "model.rAAa": "AA agentic",
+    "model.rPriceIn": "Input price (USD/1M)",
+    "model.rPriceOut": "Output price (USD/1M)",
+    "model.free": "Free",
     "model.detailTitle": "📋 Boards this model appears on in window: {n}",
     "model.empty": "Enter a model name (fuzzy matching supported) to see it across all boards.",
     "model.nBoards": "{n} boards",
@@ -3286,32 +3327,101 @@ function renderModelView() {
   var winLbl = esc(winLabel());
   var html = "";
 
-  /* ① 汇总对比表：一行一个模型；列之间量纲不同，不做跨列比较 */
+  /* ① 汇总对比表（转置）：行=指标、列=模型；AA 三指数与输入/出价各占一行，便于逐项对照 */
+  function cellOf(txt, muted) {
+    return "<td class='num" + (muted ? " muted" : "") + "'>" + txt + "</td>";
+  }
+  function rowOf(label, fn, cls) {
+    return "<tr" + (cls ? " class='" + cls + "'" : "") + "><th class='rh'>" + label + "</th>" +
+      st.map(function (x, i) { return fn(x, i); }).join("") + "</tr>";
+  }
+  function grpRow(key) {
+    return "<tr class='grp'><td colspan='" + (st.length + 1) + "'>" + T(key) + "</td></tr>";
+  }
+  function priceAt(p, i) {
+    if (!Array.isArray(p) || p[i] == null) return { t: "—", muted: true };
+    if (p[i] === 0) return { t: T("model.free") };
+    return { t: fmtPrice(p[i]) };
+  }
+  function aaAt(m, i) {
+    var v = (m && Array.isArray(m.aa)) ? m.aa[i] : null;
+    return v == null ? { t: "—", muted: true } : { t: fmtScore(v) };
+  }
+  function bestOf(s, src) {
+    var best = null;
+    s.rows.forEach(function (r) {
+      if (r.src !== src || r.rank == null) return;
+      if (best == null || r.rank < best) best = r.rank;
+    });
+    return best;
+  }
+  function srcBestRow(srcKey, src) {
+    return rowOf(T(srcKey), function (x) {
+      var b = bestOf(x.s, src);
+      return b == null ? cellOf("—", true) : cellOf("#" + b);
+    });
+  }
+  var cmpHead = "<thead><tr><th class='rh'>" + T("model.colMetric") + "</th>" +
+    st.map(function (x) {
+      /* 列头不做成 model-link：点它会重置为单模型，容易误触丢失当前对比 */
+      return "<th class='mh'><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
+        esc(x.m.n) + "</th>";
+    }).join("") + "</tr></thead>";
+
+  var cmpBody = "";
+  cmpBody += grpRow("model.gCover");
+  cmpBody += rowOf(T("model.colVendor"), function (x) {
+    return "<td><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
+      esc(vendorLabel(x.m.v || "other")) + "</td>";
+  });
+  cmpBody += rowOf(T("model.rBoardsWin"), function (x) { return cellOf(x.s.n, !x.s.n); });
+  cmpBody += rowOf(T("model.colHF"), function (x) { return cellOf(x.s.bySrc.hf, !x.s.bySrc.hf); });
+  cmpBody += rowOf(T("model.colLS"), function (x) { return cellOf(x.s.bySrc.ls, !x.s.bySrc.ls); });
+  cmpBody += rowOf(T("model.colOR"), function (x) { return cellOf(x.s.bySrc.or, !x.s.bySrc.or); });
+  cmpBody += rowOf(T("model.rHits"), function (x) {
+    return (x.m.h == null) ? cellOf("—", true) : cellOf(x.m.h);
+  });
+
+  cmpBody += grpRow("model.gRank");
+  cmpBody += rowOf(T("model.colTop3"), function (x) { return cellOf(x.s.top3, !x.s.top3); });
+  cmpBody += rowOf(T("model.colTop10"), function (x) { return cellOf(x.s.top10, !x.s.top10); });
+  cmpBody += rowOf(T("model.colAvg"), function (x) {
+    return (x.s.avg == null) ? cellOf("—", true) : cellOf(x.s.avg.toFixed(1));
+  });
+  cmpBody += rowOf(T("model.colBest"), function (x) {
+    if (!x.s.best) return cellOf("—", true);
+    return "<td class='num' title='" + esc(boardName(x.s.best.t)) + "'>#" + x.s.best.rank + "</td>";
+  });
+
+  cmpBody += grpRow("model.gSrcBest");
+  cmpBody += srcBestRow("model.rBestHf", "hf");
+  cmpBody += srcBestRow("model.rBestLs", "ls");
+  cmpBody += srcBestRow("model.rBestOr", "or");
+
+  cmpBody += grpRow("model.gAA");
+  ["model.rAAi", "model.rAAc", "model.rAAa"].forEach(function (key, i) {
+    cmpBody += rowOf(T(key), function (x) {
+      var c = aaAt(x.m, i);
+      return cellOf(c.t, c.muted);
+    });
+  });
+
+  cmpBody += grpRow("model.gPrice");
+  cmpBody += rowOf(T("model.rPriceIn"), function (x) {
+    var c = priceAt(x.m.p, 0);
+    return cellOf(c.t, c.muted);
+  });
+  cmpBody += rowOf(T("model.rPriceOut"), function (x) {
+    var c = priceAt(x.m.p, 1);
+    return cellOf(c.t, c.muted);
+  });
+  cmpBody += rowOf(T("model.colCtx"), function (x) {
+    return (x.m.c == null) ? cellOf("—", true) : cellOf(fmtCtx(x.m.c));
+  });
+
   html += '<div class="card"><div class="card-head"><h3>' + T("model.cmpTitle", { n: st.length }) +
     '</h3><div class="actions small muted">' + T("model.cmpWindow", { w: winLbl }) + "</div></div>" +
-    '<div class="scroll-x"><table class="data"><thead><tr>' +
-    "<th>" + T("model.colModel") + "</th><th>" + T("model.colVendor") + "</th>" +
-    "<th class='num'>" + T("model.colHF") + "</th><th class='num'>" + T("model.colLS") + "</th><th class='num'>" + T("model.colOR") + "</th>" +
-    "<th class='num'>" + T("model.colBoardsWin") + "</th>" +
-    "<th class='num'>" + T("model.colTop3") + "</th><th class='num'>" + T("model.colTop10") + "</th>" +
-    "<th class='num'>" + T("model.colAvg") + "</th><th class='num'>" + T("model.colBest") + "</th>" +
-    "<th class='num'>" + T("model.colAA") + "</th><th class='num'>" + T("model.colPrice") + "</th><th class='num'>" + T("model.colCtx") + "</th>" +
-    "</tr></thead><tbody>";
-  st.forEach(function (x) {
-    var m = x.m, s = x.s;
-    var aa = Array.isArray(m.aa) ? m.aa.map(function (v) { return fmtScore(v); }).join(" / ") : null;
-    var price = Array.isArray(m.p) ? fmtPrice(m.p[0]) + " / " + fmtPrice(m.p[1]) : null;
-    html += "<tr><td><span class='model-link' data-model='" + esc(m.n) + "'>" + esc(m.n) + "</span></td>" +
-      "<td><span style='display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:" +
-      vendorColor(m.v || "other") + "'></span>" + esc(vendorLabel(m.v || "other")) + "</td>" +
-      msCell(s.bySrc.hf || null) + msCell(s.bySrc.ls || null) + msCell(s.bySrc.or || null) +
-      msCell(s.n) + msCell(s.top3) + msCell(s.top10) +
-      msCell(s.avg == null ? null : s.avg.toFixed(1)) +
-      msCell(s.best ? "#" + s.best.rank : null) +
-      msCell(aa) + msCell(price) + msCell(m.c == null ? null : fmtCtx(m.c)) +
-      "</tr>";
-  });
-  html += "</tbody></table></div>" +
+    '<div class="scroll-x"><table class="data cmp-t">' + cmpHead + "<tbody>" + cmpBody + "</tbody></table></div>" +
     '<div class="small muted" style="margin-top:8px">' + T("model.cmpNote") + "</div></div>";
 
   /* ② 共同上榜（≥2 个模型）：只有都上过的榜才是可直接对照的横截面 */
