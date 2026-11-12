@@ -366,6 +366,119 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
         "models": ms["models"],
     }
 
+def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
+    """构建期断言：`crosssource` 必须与「绕过 table_index 别名、按真实表 id 重算」一致。
+
+    `table_index()` 会给 `official_*` / `arena_*` 额外注册去前缀别名，同一张表在
+    `by_id` 里有两个 key；新加别名会让 `*_boards` 静默翻倍（UI 只负责显示，不会报错）。
+    这里 A1 从 `tables` 原始列表按 `t["id"]` 去重**独立重算**整套 coverage，
+    与输出逐字段相等 —— 等价于「别名再注册立即报错」（Architect 2026-11-12 §4 规则 6）。
+
+    A2 集合一致性：models[] 只含 ≥2 源，单源集合（hf_models / *_only）不在此推，由 A1 保证。
+    A3 行级不变量：`variants == len(raw_names)`、`boards ≤ 该源全量表数`（全量口径，
+    不用窗口上界 —— 数据变旧时会误判）。
+    """
+    def fam(tid: str) -> str:
+        tid = str(tid or "")
+        if tid.startswith("openrouter_"):
+            return "or"
+        if tid.startswith("llmstats_"):
+            return "ls"
+        return "hf"
+
+    # ── A1：从原始表列表重算（不经过 by_id，因此别名键不参与）──
+    keys: dict[str, set[str]] = {"hf": set(), "ls": set(), "or": set()}
+    board_ids: dict[str, set[str]] = {"hf": set(), "ls": set(), "or": set()}
+    key_boards: dict[str, dict[str, set[str]]] = {"hf": {}, "ls": {}, "or": {}}
+    slugs: set[str] = set()
+    dup_ids: list[str] = []
+    seen: set[str] = set()
+    for t in tables:
+        tid = t.get("id") or ""
+        if not tid:
+            raise SystemExit("[crosssource] 存在无 id 的榜单，无法按真实表 id 去重")
+        if tid in seen:
+            dup_ids.append(tid)
+        seen.add(tid)
+        f = fam(tid)
+        board_ids[f].add(tid)
+        for r in t.get("rows") or []:
+            raw = r.get("m") or ""
+            k = _norm_model(raw)
+            if not k:
+                continue
+            keys[f].add(k)
+            key_boards[f].setdefault(k, set()).add(tid)
+            if f == "or":
+                slugs.add(raw)
+
+    hf, ls, orr = keys["hf"], keys["ls"], keys["or"]
+    expected = {
+        "hf_models": len(hf),
+        "ls_models": len(ls),
+        "or_models": len(orr),
+        "or_slugs": len(slugs),
+        "hf_ls": len(hf & ls),
+        "hf_or": len(hf & orr),
+        "ls_or": len(ls & orr),
+        "all_three": len(hf & ls & orr),
+        "any_two": len({k for k in hf | ls | orr
+                        if sum(1 for s in (hf, ls, orr) if k in s) >= 2}),
+        "hf_only": len(hf - ls - orr),
+        "ls_only": len(ls - hf - orr),
+        "or_only": len(orr - hf - ls),
+    }
+    cov = cross.get("coverage") or {}
+    bad = [f"{k}: 输出 {cov.get(k)!r} ≠ 重算 {v}" for k, v in expected.items()
+           if cov.get(k) != v]
+
+    # ── A2：models[] 与 coverage 的集合含义一致 ──
+    models = cross.get("models") or []
+
+    def srcs(m: dict) -> set[str]:
+        return set(m.get("sources") or [])
+
+    for field, n in (("any_two", len(models)),
+                     ("all_three", sum(1 for m in models if len(srcs(m)) == 3)),
+                     ("hf_ls", sum(1 for m in models if {"hf", "llmstats"} <= srcs(m))),
+                     ("hf_or", sum(1 for m in models if {"hf", "openrouter"} <= srcs(m))),
+                     ("ls_or", sum(1 for m in models if {"llmstats", "openrouter"} <= srcs(m)))):
+        if cov.get(field) != n:
+            bad.append(f"{field}: coverage {cov.get(field)} ≠ models[] 计 {n}")
+
+    # ── A3：行级不变量（榜数逐 key 从原始表重算，全量口径）──
+    caps = {s: len(ids) for s, ids in board_ids.items()}
+    row_bad = []
+    for m in models:
+        name = m.get("model")
+        # `model` 是某个源的原始名，归一化后必然等于其 key（build_multisource 的 display() 保证）
+        k = _norm_model(name)
+        if m.get("n_sources") != len(srcs(m)):
+            row_bad.append(f"{name}: n_sources {m.get('n_sources')} ≠ len(sources)")
+        for s, bkey, sid in (("hf", "hf_boards", "hf"), ("ls", "ls_boards", "llmstats"),
+                             ("or", "or_boards", "openrouter")):
+            v = (m.get("variants") or {}).get(s)
+            raws = (m.get("raw_names") or {}).get(s) or []
+            boards = m.get(bkey)
+            want = len(key_boards[s].get(k, ()))
+            if v != len(raws):
+                row_bad.append(f"{name}: variants[{s}]={v} ≠ raw_names[{s}]={len(raws)}")
+            if boards != want:
+                row_bad.append(f"{name}: {bkey}={boards} ≠ 按真实表 id 重算 {want}")
+            if not isinstance(boards, int) or boards < 0 or boards > caps[s]:
+                row_bad.append(f"{name}: {bkey}={boards!r} 越界（0..{caps[s]}）")
+            elif (sid in srcs(m)) != (boards > 0):
+                row_bad.append(f"{name}: {bkey}={boards} 与 sources={sorted(srcs(m))} 不自洽")
+
+    if bad or row_bad:
+        raise SystemExit("[crosssource 断言失败] " + f"{len(bad)} 处口径 / {len(row_bad)} 处行级：\n  "
+                         + "\n  ".join((bad + row_bad)[:12]))
+    if dup_ids:
+        print(f"  ! 警告：{len(dup_ids)} 张表 id 重复：{sorted(set(dup_ids))[:5]}", file=sys.stderr)
+    print(f"  ✓ crosssource 断言通过：coverage {len(expected)} 项按真实表 id 重算一致 / "
+          f"{len(models)} 行集合一致 / variants 与 raw_names 对齐")
+
+
 # 任务场景定义（50 场景，板块 category_id 与《任务场景Top30.md》完全一致）
 # 任务场景定义 —— **单一真源在 `task_defs.py`**（QA Minor①：此处曾手抄一份、并列决胜与 md 不一致）
 
@@ -879,6 +992,8 @@ def main(argv: list[str] | None = None) -> int:
     }
     # 构建期断言：data.js 的 tasks 必须与「同一真源重算」逐项一致（QA Minor①）
     assert_ui_tasks_consistent(data["tasks"], by_id)
+    # 构建期断言：crosssource 与「绕过别名、按真实表 id 重算」一致（别名再注册立即报错）
+    assert_crosssource_consistent(tables, data["crosssource"])
     # 构建期断言：EN 字段必须非空且不含 CJK（QA 的 EN 页零中文验收依赖此断言）
     assert_n_equals_boards(data["tasks"])
     report_dupe_board_rows(by_id)
