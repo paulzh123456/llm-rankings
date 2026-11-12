@@ -582,6 +582,8 @@ NORM_REGRESSION = {
     "llama-3.1-405b": "llama31405b",
     "Codestral-2501": "codestral2501",           # 库里无无日期 `Codestral`，日期即身份 → 不剥
     "Mistral-Large-2407": "mistrallarge",        # YYMM（24-07），且 `Mistral Large` 存在 → 剥
+    "Qwen3-235B-A22B-2507": "qwen3235ba22b",     # YYMM（25-07）正例
+    "LongCat-Flash-Thinking-2601": "longcatflashthinking",  # YYMM（26-01）正例
     "Gemini-Exp-1114": "geminiexp1114",          # exp 线的日期是身份
     "gemini-2.5-flash-preview-09-2025": "gemini25flashpreview092025",
     "ERNIE-5.0-Preview-1220": "ernie50preview1220",
@@ -614,11 +616,9 @@ def assert_norm_model_safe(tables: list[dict]) -> None:
         if not m:
             continue
         tok = m.group(1)
-        if len(tok) == 8:
-            ok_date = True
-        else:
-            mm, dd = int(tok[:2]), int(tok[2:])
-            ok_date = 1 <= mm <= 12 and 1 <= dd <= 31
+        # 8 位 YYYYMMDD 或裸 4 位（MMDD **或 YYMM**）——QA R11 实证：只认 MMDD 会漏报
+        # `qwen…2507` / `longcat…2601` 这类 YYMM 残留，让扫描给出虚假安心。
+        ok_date = len(tok) == 8 or is_date_suffix_4(tok)
         if not ok_date:
             continue
         base = k[:m.start()]
