@@ -751,6 +751,7 @@ var I18N = {
     "model.rHits": "命中行数（折叠前）",
     "model.gCover": "覆盖范围",
     "model.gRank": "名次表现",
+    "model.gTask": "任务执行能力（各场景合成名次，越小越好）",
     "model.gSrcBest": "分源最佳名次",
     "model.gAA": "第三方评测（Artificial Analysis）",
     "model.gPrice": "价格与上下文",
@@ -1239,6 +1240,7 @@ var I18N = {
     "model.rHits": "Matched rows (pre-fold)",
     "model.gCover": "Coverage",
     "model.gRank": "Ranking",
+    "model.gTask": "Task performance (combined rank per scenario, lower is better)",
     "model.gSrcBest": "Best rank per source",
     "model.gAA": "Third-party scores (Artificial Analysis)",
     "model.gPrice": "Price & context",
@@ -3529,6 +3531,22 @@ function renderModelView() {
     if (x.m.price_only || !x.s.best) return cellOf("—", true);
     return "<td class='num' title='" + esc(boardName(x.s.best.t)) + "'>#" + x.s.best.rank + "</td>";
   });
+
+  /* 任务执行能力：按场景逐行，值 = 该场景的合成名次（tooltip 给平均名次）；未达标/无数据显示「—」 */
+  var tdefs = (modelStats() && modelStats().tasks && modelStats().tasks.defs) || [];
+  if (tdefs.length) {
+    cmpBody += grpRow("model.gTask");
+    tdefs.forEach(function (d) {
+      var lab = (LANG === "en" ? (d.title_en || d.title) : (d.title || d.title_en)) || d.id;
+      cmpBody += rowOf(esc(lab), function (x) {
+        if (x.m.price_only) return cellOf("—", true);
+        var rec = x.m.t && x.m.t[d.id];
+        if (!rec || rec.r == null) return cellOf("—", true);
+        var tip = T("model.colAvg") + " " + (rec.a == null ? "—" : Number(rec.a).toFixed(1));
+        return "<td class='num' title='" + esc(tip) + "'>" + rec.r + "</td>";
+      });
+    });
+  }
 
   cmpBody += grpRow("model.gSrcBest");
   cmpBody += srcBestRow("model.rBestHf", "hf");
