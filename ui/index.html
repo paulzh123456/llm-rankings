@@ -731,6 +731,9 @@ var I18N = {
     "cross.colRawNames": "各源原始名",
     "cross.modelsCount": "共 {n} 个模型（至少两源覆盖）",
     "cross.modelsEmpty": "当前筛选下没有可展示的模型。",
+    "cross.colBoardsTitle": "该源内该模型所有变体上过的不同榜数（同一张榜多次出现只算 1 张）",
+    "cross.variantHint": "该源把多个原始名（推理档 / 日期版本 / 端点变体）合并为这一行，括号里是变体个数",
+    "cross.variantsNote": "同一基础模型的不同推理档（Low/Max/Medium）、日期版本或端点变体（:free/:batch）合并为一行；榜数按<b>不同榜</b>去重计数，不是变体数，也不是行数。",
     "cross.covOr": "窗口内 OpenRouter 模型数",
     "cross.covOrD": "第 8 组；首期不参与配对",
     "cross.scope": "<b>覆盖范围（明确降级）：</b>本页的配对、Spearman ρ 与逐模型对照<b>只覆盖 Hugging Face × LLM Stats</b>。当前窗口 <b>{win}</b>：窗口内 <b>{inWin} / {total}</b> 组配对可用{out}。",
@@ -1154,6 +1157,9 @@ var I18N = {
     "cross.colRawNames": "Raw names per source",
     "cross.modelsCount": "{n} models in at least two sources",
     "cross.modelsEmpty": "No model matches the current filter.",
+    "cross.colBoardsTitle": "Distinct boards this model's variants appeared on in this source (same board counted once)",
+    "cross.variantHint": "This source merged several raw names (reasoning effort / dated release / endpoint variant) into this row; the number is how many",
+    "cross.variantsNote": "Different reasoning efforts (Low/Max/Medium), dated releases or endpoint variants (:free/:batch) of one base model are merged into a single row; board counts are <b>distinct boards</b>, not variants and not rows.",
     "cross.covOr": "OpenRouter models in window",
     "cross.covOrD": "Group 8; not paired in this release",
     "cross.scope": "<b>Coverage (explicitly limited):</b> the pairs, Spearman ρ and per-model comparison on this page <b>cover Hugging Face × LLM Stats only</b>. Current window <b>{win}</b>: <b>{inWin} / {total}</b> pairs usable{out}.",
@@ -3313,8 +3319,10 @@ function renderCrossModels(cs) {
     return an < bn ? -1 : (an > bn ? 1 : 0);
   });
   var head = "<thead><tr><th>" + T("cross.colModel") + "</th><th>" + T("cross.colVendor") + "</th>" +
-    "<th class='num'>" + T("cross.colHfBoards") + "</th><th class='num'>" + T("cross.colLsBoards") + "</th>" +
-    "<th class='num'>" + T("cross.colOrBoards") + "</th><th>" + T("cross.colOrInfo") + "</th>" +
+    "<th class='num' title='" + T("cross.colBoardsTitle") + "'>" + T("cross.colHfBoards") + "</th>" +
+    "<th class='num' title='" + T("cross.colBoardsTitle") + "'>" + T("cross.colLsBoards") + "</th>" +
+    "<th class='num' title='" + T("cross.colBoardsTitle") + "'>" + T("cross.colOrBoards") + "</th>" +
+    "<th>" + T("cross.colOrInfo") + "</th>" +
     "<th>" + T("cross.colRawNames") + "</th></tr></thead>";
   var body = rows.map(function (m) {
     var name = crossModelField(m, ["model", "m", "name"]) || "";
@@ -3323,8 +3331,8 @@ function renderCrossModels(cs) {
     var ls = crossModelField(m, ["ls_boards", "ls"]);
     var or = crossModelField(m, ["or_boards", "or"]);
     var orBits = [];
-    var pin = crossModelField(m, ["price_in", "in_price", "or_price_in"]);
-    var pout = crossModelField(m, ["price_out", "out_price", "or_price_out"]);
+    var pin = crossModelField(m, ["price_input", "price_in", "in_price", "or_price_in"]);
+    var pout = crossModelField(m, ["price_output", "price_out", "out_price", "or_price_out"]);
     if (pin != null) orBits.push("in " + fmtPrice(pin));
     if (pout != null) orBits.push("out " + fmtPrice(pout));
     var ctx = crossModelField(m, ["context", "context_length", "or_context"]);
@@ -3332,17 +3340,33 @@ function renderCrossModels(cs) {
     ["aa_intelligence", "aa_coding", "aa_agentic"].forEach(function (k) {
       if (m[k] != null) orBits.push(k.replace("aa_", "AA ") + " " + fmtScore(m[k]));
     });
+    /* 变体：同一源里被折叠成同一 key 的原始名个数（architect 规则） */
+    var vr = (m.variants && typeof m.variants === "object") ? m.variants : {};
+    function boardCell(v, key) {
+      if (v == null || v === 0) return "<td class='num'>—</td>";
+      var vn = Number(vr[key] || 1);
+      var extra = vn > 1 ? ' <span class="small muted" title="' + T("cross.variantHint") + '">×' + vn + "</span>" : "";
+      return "<td class='num'>" + v + extra + "</td>";
+    }
     var raws = crossModelField(m, ["raw_names", "raw", "names"]);
     var rawTxt = "";
-    if (raws && typeof raws === "object") {
-      rawTxt = Object.keys(raws).map(function (k) { return esc(k) + ": " + esc(raws[k]); }).join("<br>");
+    if (Array.isArray(raws)) {
+      /* 单一数组（各源同名时）：逐条列出 */
+      rawTxt = raws.map(function (x) { return esc(x); }).join("<br>");
+    } else if (raws && typeof raws === "object") {
+      /* 契约形态 {hf:[],ls:[],or:[]}：按源分组，同源多个名字全部列出 */
+      rawTxt = Object.keys(raws).map(function (k) {
+        var v = raws[k];
+        var txt = Array.isArray(v) ? v.join(" / ") : String(v);
+        return "<b>" + esc(k) + "</b>: " + esc(txt);
+      }).join("<br>");
+    } else if (typeof raws === "string") {
+      rawTxt = esc(raws);
     }
     var dot = '<i style="display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:' +
       vendorColor(vendor || "other") + '"></i>';
     return "<tr><td>" + esc(name) + "</td><td>" + dot + esc(vendorLabel(vendor || "other")) + "</td>" +
-      "<td class='num'>" + (hf == null || hf === 0 ? "—" : hf) + "</td>" +
-      "<td class='num'>" + (ls == null || ls === 0 ? "—" : ls) + "</td>" +
-      "<td class='num'>" + (or == null || or === 0 ? "—" : or) + "</td>" +
+      boardCell(hf, "hf") + boardCell(ls, "ls") + boardCell(or, "or") +
       "<td class='small'>" + (orBits.join(" · ") || "—") + "</td>" +
       "<td class='small muted'>" + (rawTxt || "—") + "</td></tr>";
   }).join("");
