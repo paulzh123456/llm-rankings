@@ -3172,6 +3172,42 @@ function isDateSuffix4(tok) {
   var yy = +tok.slice(0, 2), mm2 = +tok.slice(2);
   return (yy >= 20 && yy <= 30 && mm2 >= 1 && mm2 <= 12);        /* YYMM */
 }
+/* 名字尾部是否有「可识别」的日期后缀（不看 base 是否存在）——用于登记 base 集合时排除带日期的名字 */
+function normHasDateSuffix(s) {
+  var longRxs = [/[-_ ]((?:19|20)\d{6})$/, /[-_ ]((?:19|20)\d{2})[-_](\d{2})[-_](\d{2})$/,
+    /[-_ ](\d{2})[-_](\d{2})[-_]((?:19|20)\d{2})$/, /[-_ ](\d{2})[-_](\d{4})$/,
+    /[-_ ](\d{4})[-_](\d{2})$/, /[-_ ](\d{2})[-_](\d{2})$/];
+  for (var i = 0; i < longRxs.length; i++) if (longRxs[i].test(s)) return true;
+  var m = /[-_ ](\d{4})$/.exec(s);
+  return !!(m && isDateSuffix4(m[1]));
+}
+/* 「无日期 base」集合：只有 base 真实存在时，带日期的那条才算快照可剥（见 model_norm.py）。
+   来源与 Python 一致：tables[].rows[].m；去掉端点/推理档后、无日期后缀的名字归一成 key。 */
+var NORM_KNOWN_BASES = null;
+function normBaseName(raw) {
+  var s = String(raw || "").trim().toLowerCase();
+  if (s.indexOf("/") >= 0) s = s.split("/").pop();
+  s = s.replace(/:.*$/, "");
+  s = s.replace(/\(.*?\)/g, "").trim();
+  return s;
+}
+function normKnownBases() {
+  if (NORM_KNOWN_BASES) return NORM_KNOWN_BASES;
+  var set = {};
+  try {
+    (D.tables || []).forEach(function (t) {
+      (t.rows || []).forEach(function (r) {
+        if (!r.m) return;
+        var s = normBaseName(r.m);
+        if (!s || normHasDateSuffix(s)) return;
+        var k = s.replace(/[^a-z0-9]+/g, "");
+        if (k) set[k] = 1;
+      });
+    });
+  } catch (e) { /* D 未就绪时按空集处理 */ }
+  NORM_KNOWN_BASES = set;
+  return set;
+}
 var NORM_DATE_RULES = [
   { rx: /[-_ ]((?:19|20)\d{6})$/, guard: null },
   { rx: /[-_ ]((?:19|20)\d{2})[-_](\d{2})[-_](\d{2})$/, guard: function (m) { return (+m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31); } },
@@ -3179,17 +3215,23 @@ var NORM_DATE_RULES = [
   { rx: /[-_ ](\d{2})[-_](\d{4})$/, guard: function (m) { return (+m[1] >= 1 && +m[1] <= 12); } },
   { rx: /[-_ ](\d{4})[-_](\d{2})$/, guard: function (m) { return (+m[2] >= 1 && +m[2] <= 12); } },
   { rx: /[-_ ](\d{2})[-_](\d{2})$/, guard: function (m) { return (+m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31); } },
-  { rx: /[-_ ](\d{4})$/, guard: function (m) { return isDateSuffix4(m[1]); } }
+  { rx: /[-_ ](\d{4})$/, guard: function (m) { return isDateSuffix4(m[1]); }, bare4: true }
 ];
 function stripDateSuffix(s) {
   for (var depth = 0; depth < 3; depth++) {
     var cut = null;
     for (var i = 0; i < NORM_DATE_RULES.length; i++) {
-      var m = NORM_DATE_RULES[i].rx.exec(s);
+      var rule = NORM_DATE_RULES[i];
+      var m = rule.rx.exec(s);
       if (!m || m.index < NORM_MIN_BASE) continue;
-      if (NORM_DATE_RULES[i].guard && !NORM_DATE_RULES[i].guard(m)) continue;
+      if (rule.guard && !rule.guard(m)) continue;
       var base = s.slice(0, m.index);
       if (NORM_NO_STRIP.test(base)) return s;
+      /* 裸 4 位（-0709 / -2507）歧义最大：只有存在无日期版本时才当快照剥 */
+      if (rule.bare4) {
+        var bk = base.toLowerCase().replace(/[^a-z0-9]+/g, "");
+        if (!normKnownBases()[bk]) return s;
+      }
       cut = base;
       break;
     }
