@@ -48,7 +48,10 @@ from source_registry import (  # noqa: E402
     latest_raw_stamp, months_ago, normalize_as_of, parse_stamp, ui_group_order, window_meta,
 )
 from task_routes import ROUTES as ROUTES_SINGLE_SOURCE  # noqa: E402  （派工场景唯一真源）
-from task_defs import TASKS as TASK_DEFS, compute_task, assert_ui_tasks_consistent  # noqa: E402
+from task_defs import (  # noqa: E402
+    TASKS as TASK_DEFS, assert_n_equals_boards, assert_ui_tasks_consistent,
+    compute_task, report_dupe_board_rows,
+)
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
 
 TZ = timezone(timedelta(hours=8))
@@ -315,6 +318,7 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
             failed.append({
                 "group": gid,
                 "name": fs.get("name"),
+                "name_en": EN.failed_source_en(fs.get("name")),
                 "url": fs.get("url"),
                 "reason": fs.get("reason"),
             })
@@ -578,6 +582,8 @@ def assert_en_fields(data: dict) -> None:
             need(b.get("name_en"), f"task[{task.get('id')}].board[{b.get('id')}].name_en")
         for e in task.get("extras") or []:
             need(e.get("label_en"), f"task[{task.get('id')}].extra[{e.get('board')}].label_en")
+    for fs in data["meta"].get("failed_sources") or []:
+        need(fs.get("name_en"), f"failed_source[{fs.get('name')}].name_en")
     for r in data["routes"]:
         need(r.get("signal_en"), f"route[{r.get('board_id')}].signal_en")
         need(r.get("task_en"), f"route[{r.get('board_id')}].task_en")
@@ -632,6 +638,8 @@ def main(argv: list[str] | None = None) -> int:
     # 构建期断言：data.js 的 tasks 必须与「同一真源重算」逐项一致（QA Minor①）
     assert_ui_tasks_consistent(data["tasks"], by_id)
     # 构建期断言：EN 字段必须非空且不含 CJK（QA 的 EN 页零中文验收依赖此断言）
+    assert_n_equals_boards(data["tasks"])
+    report_dupe_board_rows(by_id)
     assert_en_fields(data)
 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

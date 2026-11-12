@@ -60,9 +60,11 @@ CALIBER_LABELS: dict[str, tuple[str, str]] = {
     "mixed": ("混合口径", "mixed"),
 }
 STRENGTH_LABELS: dict[str, tuple[str, str]] = {
-    "strong": ("证据强", "strong"),
-    "medium": ("证据中", "medium"),
-    "weak": ("证据弱", "weak"),
+    # 只给强度本身，前缀由展示层加（md 写「证据强度：中」，UI 同理），
+    # 避免「证据中」被误读成「证据在…中」
+    "strong": ("强", "strong"),
+    "medium": ("中", "medium"),
+    "weak": ("弱", "weak"),
 }
 DOMAIN_LABELS: dict[str, tuple[str, str]] = {
     "writing": ("写作", "Writing"),
@@ -231,6 +233,7 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
     """单场景 Top30 合成。`allowed_cids=None` 表示不过滤（UI 全量预算）；否则只用在集合内的榜。"""
     agg: dict[str, dict] = {}
     used: list[str] = []
+    board_dupes: dict[str, int] = {}
     for cid in task["boards"]:
         if allowed_cids is not None and cid not in allowed_cids:
             continue
@@ -238,19 +241,31 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
         if not t:
             continue
         used.append(cid)
+        # ── 榜内去重（QA 2026-11-12 Major；Chief 定）──
+        # 同一张榜的 top 切片里同名模型可能出现多行（如 rh_swe_bench_verified：
+        # 30 行仅 11 个模型）。先按模型只保留**最佳名次**一行，再进入合成，
+        # 这样 `n = len(ev)` 就是「不同榜数」，MIN_BOARDS 门槛才真实。
+        best: dict[str, dict] = {}
         for r in (t.get("rows") or [])[:slice_n]:
             # 兼容两种行结构：raw 层 (rank/model/organization) 与 data.js 层 (r/m/o)
             rank = r.get("rank", r.get("r"))
             model = r.get("model", r.get("m"))
-            org = r.get("organization", r.get("o"))
             if rank is None or model in (None, ""):
                 continue
-            item = agg.setdefault(model, {"model": model, "org": org,
+            prev = best.get(model)
+            if prev is None or rank < prev.get("rank", 10 ** 9):
+                if prev is not None:
+                    board_dupes[cid] = board_dupes.get(cid, 0) + 1
+                best[model] = {"rank": rank, "org": r.get("organization", r.get("o"))}
+            else:
+                board_dupes[cid] = board_dupes.get(cid, 0) + 1
+        for model, info in best.items():
+            item = agg.setdefault(model, {"model": model, "org": info["org"],
                                           "ranks": [], "ev": []})
-            item["ranks"].append(rank)
+            item["ranks"].append(info["rank"])
             # ev 只留 (榜 cid, 该榜名次)：榜名由前端按 cid 查 tasks[].boards[]，
             # 50 场景 × Top30 下重复的榜名字符串会白占百 KB
-            item["ev"].append({"b": cid, "rank": rank})
+            item["ev"].append({"b": cid, "rank": info["rank"]})
 
     # 每个窗口内主榜对**合成结果**贡献了多少条证据（识别「同族不匹配」的死榜）
     multi = [v for v in agg.values() if len(v["ev"]) >= MIN_BOARDS]
@@ -294,6 +309,7 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
         "boards": [{"id": cid} for cid in task["boards"]],
         "used_cids": used,
         "board_hits": hits,
+        "board_dupes": {k: v for k, v in board_dupes.items() if v},
         "dead_boards": [c for c, n in hits.items() if n == 0],
         "n_boards": len(used),
         "top": multi[:top],
@@ -333,6 +349,52 @@ def assert_ui_tasks_consistent(tasks_json: list[dict],
         if [x.get("id") for x in (got.get("boards") or [])] != [x["id"] for x in exp["boards"]]:
             raise SystemExit(f"[{exp['id']}] 榜单清单与真源不一致")
     print(f"  ✓ 场景定义一致性断言通过：{len(expected)} 个场景 Top30 与真源逐项一致")
+
+
+
+def assert_n_equals_boards(tasks_json: list[dict]) -> None:
+    """构建期断言：每条 Top 记录的 `n` 必须等于其证据里**不同榜**的个数。
+
+    这只是不变量（去重后应当恒成立），真正的价值是防止未来有人把 `n` 改回「行数」。
+    """
+    bad = []
+    for t in tasks_json:
+        for v in t.get("top") or []:
+            ev = v.get("ev") or []
+            if v.get("n") != len({e.get("b") for e in ev}):
+                bad.append(f"{t.get('id')}/{v.get('model')}: n={v.get('n')} "
+                           f"distinct={len({e.get('b') for e in ev})}")
+    if bad:
+        raise SystemExit("[n≠不同榜数] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:10]))
+    print("  ✓ n == 不同榜数 断言通过")
+
+
+def report_dupe_board_rows(tables_by_id: dict[str, dict],
+                           allowed_cids: set[str] | None = None) -> list[tuple[str, int, int]]:
+    """榜内重复模型行**只告警不阻断**（Chief 决定：3 张 rh 表客观存在，硬断会误伤全站）。
+
+    返回 [(cid, 切片内不同模型数, 重复行数)]，由 md 附录与构建日志展示。
+    真正防复发的是 `assert_n_equals_boards()`：即使数据有重复行，
+    `n` 也只按不同榜数计，数值不会虚高。
+    """
+    cited = sorted(tables_by_id)      # 全局扫描：数据问题一次性暴露全部 3 张 rh 表
+    if allowed_cids is not None:
+        cited = [c for c in cited if c in allowed_cids]
+    out = []
+    for cid in sorted(cited):
+        t = tables_by_id.get(cid)
+        if not t:
+            continue
+        names = [r.get("model", r.get("m")) for r in (t.get("rows") or [])[:SLICE]]
+        names = [n for n in names if n]
+        distinct = len(set(names))
+        dupe = len(names) - distinct
+        if dupe > 0:
+            out.append((cid, distinct, dupe))
+    if out:
+        print(f"  ! 榜内重复模型行（只告警）：{len(out)} 张榜，"
+              + "、".join(f"{c}({d}模型/{r}重复)" for c, d, r in out))
+    return out
 
 
 # ────────────────────────────────────────────────────────────── 产物级自检

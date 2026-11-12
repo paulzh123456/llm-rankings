@@ -65,7 +65,7 @@ knowledge-qa	百科知识问答	General Knowledge Q&A	research	objective	strong	
 code-generation	通用代码生成	General Code Generation	code	mixed	medium	llmstats_rank_code,arena_text_coding,arena_text_style_control_coding	-
 code-fix	代码修复与缺陷解决	Bug Fixing & Issue Resolution	code	objective	strong	official_swe-bench-swe-bench-verified,llmstats_bench_swe_bench_verified,official_swe-bench-swe-bench-multilingual,llmstats_bench_swe_bench_multilingual,official_scaleai-swe-bench-pro,llmstats_bench_swe_bench_pro	-
 code-agent	编程与终端 Agent	Coding & Terminal Agents	code	objective	strong	official_datacurve-deep-swe,llmstats_bench_deepswe_1_1,official_harborframework-terminal-bench-2-1,llmstats_bench_terminal_bench_2_1,llmstats_rank_agents	-
-polyglot-code	多语言代码编辑	Polyglot Code Editing	code	objective	strong	llmstats_bench_aider_polyglot,llmstats_bench_swe_bench_multilingual,rh_swe_bench_verified,cwe_bench_v2,llmstats_rank_code,llmstats_bench_humaneval	-
+polyglot-code	多语言代码编辑	Polyglot Code Editing	code	objective	strong	llmstats_bench_aider_polyglot,llmstats_bench_swe_bench_multilingual,cwe_bench_v2,llmstats_rank_code,llmstats_bench_humaneval	-
 code-security	安全编码与漏洞修复	Secure Coding & Vulnerability Fixing	code	objective	medium	cwe_bench_v2,llmstats_rank_safety,llmstats_rank_code	-
 frontend-web	前端与网页开发	Frontend & Web Development	code	mixed	strong	arena_webdev_overall,arena_webdev_webdev_react,arena_webdev_webdev_html,llmstats_rank_frontend_development	-
 scientific-code	科研与科学计算代码	Scientific & Research Code	code	objective	strong	llmstats_bench_scicode,official_google-physical-engineerings-last-exam,llmstats_rank_science,llmstats_rank_physics,official_internscience-researchclawbench	-
@@ -209,3 +209,19 @@ finance-quant/mid     10 榜 → 45 ★
   - `video`: `llmstats_rank_video`
   - `speech`: `llmstats_rank_audio`
 - 被剔除榜不再计入「窗口内 N 张」徽标、合成与强度；原始清单保留于此，待将来启用跨源模型名归一化（QA backlog）后可重新评估纳入。
+
+### 7.1 修订 2：重复行缺陷（QA Major，2026-11-12）
+
+QA 实测发现 `task_defs.py` 旧合成按**证据行数**计数（`len(ev)`），同榜内重复模型行会虚增「入选榜数 n」、甚至让单榜重复行骗过 `MIN_BOARDS≥2`。实测全库 3 张榜在 top30 切片内含重复模型行：
+
+| 榜 | 行数 / 不同模型 | 当前场景引用 |
+|---|---|---|
+| `rh_swe_bench_verified` | 30 / 11 | polyglot-code（已剔除） |
+| `rh_swe_bench_pro_ansible` | 30 / 11 | 无（仅记录） |
+| `rh_terminal_bench_2` | 2 / 1 | 无（仅记录） |
+
+`rh_swe_bench_verified` 是 Red Hat Coding Agent 榜，同一模型在多个 harness（Claude Code / OpenCode / Codex…）下各有一行——**原始行是合法证据，不是脏数据**，因此不在 fetcher 层删行（保留溯源）。问题在合成层的计数口径。
+
+**处置（Chief 决策）**：Backend 在 `task_defs.py` 先「每榜同模型只保留最佳名次」，再按不同榜数计 `n`/门槛/平均；构建期断言 `n == 不同榜数`，榜内重复只记告警附清单不判构建失败。本目录相应从 `polyglot-code` 剔除 `rh_swe_bench_verified`：它与该场景其余 5 张榜的模型名交集实测为 **0**，去重口径下贡献为零，属 §1 原则 9 的死榜。
+
+**剔除后实测**（`archive/probe-dup-rows-2026-11-12.py`）：polyglot-code 主榜 5 张、5 张全部实参与、Top **13** 行（原 22 行中 9 行靠同榜重复入选）、强度按 A 规则仍为 `strong`，无需重定级。另两张 rh 表当前未被任何场景引用，记录备查即可。

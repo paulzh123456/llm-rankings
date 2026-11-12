@@ -469,3 +469,27 @@ def route_task_en(task: str | None) -> str:
         return TASK_ROUTE_EN[t]
     return t if not CJK_RX.search(t) else _replace_segments(t)
 
+# ── 8. 未取数来源的展示名（18 个里 6 个含中文标注）────────────────────────
+FAILED_SOURCE_EN: dict[str, str] = {
+    "VBench Leaderboard (T2V Quality 子榜)": "VBench Leaderboard (T2V Quality sub-board)",
+    "Berkeley Function Calling Leaderboard (BFCL) 排行榜数据":
+        "Berkeley Function Calling Leaderboard (BFCL) data",
+    "galileo-ai/agent-leaderboard (Agent 能力)": "galileo-ai/agent-leaderboard (agent ability)",
+    "hf-vision/object_detection_leaderboard（目标检测）":
+        "hf-vision/object_detection_leaderboard (object detection)",
+    "Real-TSF/TIME-leaderboard（时序预测）":
+        "Real-TSF/TIME-leaderboard (time-series forecasting)",
+    "vbench_leaderboard_submission (VBench 原始 CSV 数据)":
+        "vbench_leaderboard_submission (VBench raw CSV data)",
+}
+
+
+def failed_source_en(name: str | None) -> str:
+    """未取数来源的英文名：已登记用登记值；本身无中文则原样返回。"""
+    n = (name or "").strip()
+    if not n:
+        return ""
+    if n in FAILED_SOURCE_EN:
+        return FAILED_SOURCE_EN[n]
+    return n if not CJK_RX.search(n) else _replace_segments(n)
+
