@@ -302,7 +302,7 @@ details.tech .kv{margin-top:0}
 
 <nav class="tabs" id="tabs">
   <button class="tab active" data-tab="cap" data-i18n="tab.cap">📊 能力排行 Top30</button>
-  <button class="tab" data-tab="task" data-i18n="tab.task">🎯 任务执行 Top10</button>
+  <button class="tab" data-tab="task" data-i18n="tab.task">🎯 任务执行 Top30</button>
   <button class="tab" data-tab="route" data-i18n="tab.route">🧭 派工速查</button>
   <button class="tab" data-tab="cross" data-i18n="tab.cross">🔀 双源对照</button>
   <button class="tab" data-tab="model" data-i18n="tab.model">🔍 模型查询</button>
@@ -347,6 +347,7 @@ details.tech .kv{margin-top:0}
 
   <section class="panel" id="panel-task" hidden>
     <div class="card filters">
+      <label class="field"><span data-i18n="task.filter">筛选场景</span><input id="taskQuery" data-i18n-ph="task.filterPh" placeholder="如：写作 / 代码 / 数学 / 翻译" autocomplete="off"></label>
       <label class="field grow"><span data-i18n="task.pick">① 选择任务</span><select id="taskSel"></select></label>
       <div class="field" style="align-self:center">
         <span class="muted small" data-i18n-html="task.method">合成方法：每榜取 Top10 切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选</span>
@@ -358,7 +359,7 @@ details.tech .kv{margin-top:0}
       <div class="card"><h3 data-i18n="task.boardsTitle">🧩 合成用的榜单</h3><div id="taskBoards"></div></div>
     </div>
     <div class="card">
-      <div class="card-head"><h3 data-i18n="task.tableTitle">🏆 任务执行 Top10</h3>
+      <div class="card-head"><h3 data-i18n="task.tableTitle">🏆 任务执行 Top30</h3>
         <div class="actions"><button class="btn sm" id="btnExportTask">⬇ <span data-i18n="cap.export">导出 CSV</span></button></div>
       </div>
       <div id="taskTable"></div>
@@ -473,7 +474,7 @@ var I18N = {
     "top.update": "一键更新数据",
     "top.updateTitle": "🔄 一键更新数据",
     "tab.cap": "📊 能力排行 Top30",
-    "tab.task": "🎯 任务执行 Top10",
+    "tab.task": "🎯 任务执行 Top30",
     "tab.route": "🧭 派工速查",
     "tab.cross": "🔀 双源对照",
     "tab.model": "🔍 模型查询",
@@ -577,11 +578,14 @@ var I18N = {
     "cap.moreChips": "+{n} 项",
     "cap.noneInWindow": "当前窗口内没有可显示的榜单（窗口 {win}；窗口外 {n} 张，可切「全部」查看）",
     "price.free": "免费",
+    "task.filter": "筛选场景",
+    "task.filterPh": "如：写作 / 代码 / 数学 / 翻译 / 数据分析",
+    "task.noMatch": "没有匹配的任务场景",
     "task.pick": "① 选择任务",
     "task.method": "合成方法：每榜取 Top10 切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选",
     "task.chartTitle": "📈 综合名次条形图（越短越好）",
     "task.boardsTitle": "🧩 合成用的榜单",
-    "task.tableTitle": "🏆 任务执行 Top10",
+    "task.tableTitle": "🏆 任务执行 Top30",
     "task.singleTitle": "⚠️ 单榜突出、未达「≥2 榜」门槛",
     "task.singleNote": "这些模型只在 1 张榜进入 Top10（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。",
     "task.notIncluded": "未收录",
@@ -851,7 +855,7 @@ var I18N = {
     "top.update": "Refresh data",
     "top.updateTitle": "🔄 Refresh data",
     "tab.cap": "📊 Capability Top30",
-    "tab.task": "🎯 Task Performance Top10",
+    "tab.task": "🎯 Task Performance Top30",
     "tab.route": "🧭 Task Routing",
     "tab.cross": "🔀 Cross-source",
     "tab.model": "🔍 Model Lookup",
@@ -955,11 +959,14 @@ var I18N = {
     "cap.moreChips": "+{n} more",
     "cap.noneInWindow": "No board to show in the current window ({win}); {n} outside the window — switch to “All” to see them).",
     "price.free": "Free",
+    "task.filter": "Filter scenarios",
+    "task.filterPh": "e.g. writing / code / math / translation / data analysis",
+    "task.noMatch": "No matching task scenario",
     "task.pick": "① Task",
     "task.method": "How it is combined: take each board's Top10 → a model's combined score is the average of its ranks across the relevant boards; <b>at least 2 boards</b> are required",
     "task.chartTitle": "📈 Combined rank bar chart (shorter is better)",
     "task.boardsTitle": "🧩 Boards used",
-    "task.tableTitle": "🏆 Task performance Top10",
+    "task.tableTitle": "🏆 Task performance Top30",
     "task.singleTitle": "⚠️ Standout on a single board (below the ≥2-board threshold)",
     "task.singleNote": "These models reach the Top10 on only one board (they may have submitted just that board, or one model is split across repository names), so they are not combined — shown for reference only.",
     "task.notIncluded": "Not included",
@@ -1236,6 +1243,7 @@ var I18N = {
  * ============================================================ */
 
 var D = null;
+var TASK_TOP_N = 30;   /* 任务执行榜展示条数（每榜仍取 Top10 切片合成） */
 var S = {
   tab: "cap",
   win: 3,
@@ -1244,6 +1252,7 @@ var S = {
   capQuery: "",
   capTopN: 30,
   taskId: null,
+  taskQuery: "",
   routeQuery: "",
   routeSignal: "all",
   modelA: "",
@@ -1575,13 +1584,74 @@ function groupList() {
 function groupMeta(gid) {
   return groupList().filter(function (x) { return x.id === gid; })[0] || null;
 }
+/* 数据层英文短串：EN 模式优先 *_en（构建层输出），缺字段回退中文 */
+function enField(o, base) {
+  if (o && LANG === "en") {
+    var v = o[base + "_en"];
+    if (v != null && v !== "") return v;
+  }
+  return o ? o[base] : "";
+}
+/* 兜底英文名（构建层 *_en 优先；缺失时用本表，避免 EN 页残留中文） */
+var GROUP_EN_FALLBACK = {
+  "official-bench": { title: "0. HF Official Benchmarks", short: "Official" },
+  "arena-text": { title: "1. Text Chat and Knowledge Reasoning", short: "Text preference" },
+  "arena-media": { title: "2. Multimodal Understanding and Generation", short: "Multimodal" },
+  "code-bench": { title: "3. Code and Software Engineering", short: "Code" },
+  "audio-bench": { title: "4. Speech Recognition and Synthesis", short: "Audio" },
+  "misc-bench": { title: "5. Embeddings, Retrieval and Other Specialised", short: "Other" },
+  "llm-stats": { title: "6. LLM Stats (second source)", short: "LLM Stats" },
+  "openrouter": { title: "7. OpenRouter (third source)", short: "OpenRouter" }
+};
+var SIGNAL_EN_FALLBACK = {
+  "客观": "objective", "半客观": "semi-objective", "偏好": "preference", "综合": "combined",
+  "官方基准实测": "official benchmark run", "自报": "self-reported", "IPS 分": "IPS score",
+  "Arena Score": "Arena Score", "渲染对比": "render comparison", "VBench 总分": "VBench score",
+  "MTEB 均值": "MTEB average", "WER 越低越好": "WER (lower is better)", "WER": "WER",
+  "Elo": "Elo", "Skill score": "skill score", "LLM Stats 基准（自报）": "LLM Stats benchmark (self-reported)",
+  "TrueSkill 跨榜": "TrueSkill cross-board", "Coding": "coding", "Agentic": "agentic"
+};
 function groupTitle(gid) {
   var g = groupMeta(gid);
-  return g ? g.title : gid;
+  var v = g ? enField(g, "title") : "";
+  if (LANG === "en" && (!v || v === (g && g.title))) v = (GROUP_EN_FALLBACK[gid] || {}).title || gid;
+  return v || gid;
 }
 function groupShort(gid) {
   var g = groupMeta(gid);
-  return g ? g.short : gid;
+  var v = g ? enField(g, "short") : "";
+  if (LANG === "en" && (!v || v === (g && g.short))) v = (GROUP_EN_FALLBACK[gid] || {}).short || gid;
+  return v || gid;
+}
+function boardName(t) { return (t ? enField(t, "name") : "") || ""; }
+function boardMetric(t) { return (t ? enField(t, "metric") : "") || ""; }
+function taskTitle(t) { return (t ? enField(t, "title") : "") || ""; }
+function taskCaliber(t) { return (t ? enField(t, "caliber") : "") || ""; }
+function signalLabel(s) {
+  if (LANG !== "en" || !s) return s;
+  /* signal 形如「客观·官方基准实测」：按 · 分段查映射表 */
+  var map = {};
+  var base = SIGNAL_EN_FALLBACK;
+  var dataMap = (D && D.meta && D.meta.signal_labels) || {};
+  Object.keys(base).forEach(function (k) { map[k] = base[k]; });
+  Object.keys(dataMap).forEach(function (k) { map[k] = dataMap[k]; });
+  return String(s).split("·").map(function (part) {
+    var p = part.trim();
+    return map[p] || part;
+  }).join(" · ");
+}
+function labelOf(o, base) { return (o ? enField(o, base || "label") : "") || ""; }
+/* ev 精简为 {b, r} 时，按 board id 从当前任务的 boards[] 反查名字 */
+function boardLabel(task, bid) {
+  var list = (task && task.boards) || [];
+  for (var i = 0; i < list.length; i++) if (list[i].id === bid) return labelOf(list[i]);
+  return bid;
+}
+function evLabel(task, e) {
+  if (!e) return "";
+  var own = labelOf(e);
+  if (own) return own;
+  return boardLabel(task, e.b);
 }
 function groupTables(gid) {
   return D.tables.filter(function (t) { return t.group === gid; }).length;
@@ -1965,7 +2035,7 @@ function fillCapGroupSelect() {
   groups.forEach(function (gr) {
     var nWin = D.tables.filter(function (t) { return t.group === gr.id && inWin(t); }).length;
     var nAll = groupTables(gr.id);
-    opts.push('<option value="' + esc(gr.id) + '">' + esc(gr.title) + " " + T("cap.groupOpt", { n: nWin }) +
+    opts.push('<option value="' + esc(gr.id) + '">' + esc(groupTitle(gr.id)) + " " + T("cap.groupOpt", { n: nWin }) +
       (nWin < nAll ? T("cap.groupOptAll", { n: nAll }) : "") + T("cap.groupClose") + "</option>");
   });
   g.innerHTML = opts.join("");
@@ -2033,9 +2103,9 @@ function fillCapTableSelect() {
     var ts = byGroup[gr.id];
     var showOut = curOut && cur.group === gr.id;
     if (!ts && !showOut) return;
-    html.push('<optgroup label="' + esc(gr.title) + '">');
+    html.push('<optgroup label="' + esc(groupTitle(gr.id)) + '">');
     if (ts) ts.forEach(function (t) {
-      html.push('<option value="' + esc(t.id) + '">' + esc(t.name) + "</option>");
+      html.push('<option value="' + esc(t.id) + '">' + esc(boardName(t)) + "</option>");
     });
     if (showOut) {
       html.push('<option value="' + esc(cur.id) + '">' + esc(cur.name) + " " + T("cap.optOut", { d: esc(dateFmt(cur.as_of)) }) + "</option>");
@@ -2074,7 +2144,7 @@ function barWidth(score, min, max, lower) {
 function renderCapOutOfWindow(t) {
   var si = staleInfo(t);
   $("capHead").innerHTML =
-    "<h2>" + esc(t.name) + "</h2>" +
+    "<h2>" + esc(boardName(t)) + "</h2>" +
     '<div class="actions">' + sourceLink(t, "btn sm") + "</div>";
   $("capChart").innerHTML =
     '<div class="warnbox">' + T("cap.outOfWindow", { win: esc(winLabel()) }) +
@@ -2124,7 +2194,7 @@ function explainTable(t) {
     caveat: T("ex." + k + ".caveat")
   };
   if (k === "generic") {
-    out.what = T("ex.generic.what", { metric: esc(t.metric || t.name) });
+    out.what = T("ex.generic.what", { metric: esc(boardMetric(t) || boardName(t)) });
     out.how = t.lower ? T("ex.generic.howLower") : T("ex.generic.howHigher");
   }
   return out;
@@ -2146,12 +2216,12 @@ function techDetailsHtml(t) {
   return '<details class="tech"><summary>' + T("cap.techSummary") + "</summary>" +
     '<div class="tech-body">' +
     '<div class="kv">' +
-    '<span class="k">' + T("cap.metric") + "</span><span>" + mdLite(t.metric || "—") + "</span>" +
+    '<span class="k">' + T("cap.metric") + "</span><span>" + (boardMetric(t) ? mdLite(boardMetric(t)) : "—") + "</span>" +
     '<span class="k">' + T("cap.source") + "</span><span>" +
     (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.source) + "</a>" : esc(t.source)) + "</span>" +
     '<span class="k">' + T("cap.tableId") + '</span><span class="mono">' + esc(t.id) + "</span>" +
     "</div>" +
-    '<div style="margin-top:8px">' + (t.notes ? mdLite(t.notes) : "—") + "</div>" +
+    (LANG === "en" ? "" : '<div style="margin-top:8px">' + (t.notes ? mdLite(t.notes) : "—") + "</div>") +
     "</div></details>";
 }
 /* 说明框 = 只在说明框出现的信息（数据日期/陈旧/方向/CI）+ 通俗解释 + 技术细节（指标/来源/榜单 ID/原始说明） */
@@ -2189,7 +2259,7 @@ function renderCapDetail() {
 
   /* 榜单区标题行（原「信息卡」已删除：榜名 + 来源链接，其余信息归入说明框） */
   $("capHead").innerHTML =
-    "<h2>" + esc(t.name) + "</h2>" +
+    "<h2>" + esc(boardName(t)) + "</h2>" +
     '<div class="actions">' + sourceLink(t, "btn sm") + "</div>";
 
   /* 条形图 */
@@ -2309,16 +2379,49 @@ function download(name, text) {
 }
 
 /* ============================================================
- * ② 任务执行 Top10
+ * ② 任务执行 Top30
  * ============================================================ */
+function taskMatch(t, q) {
+  if (!q) return true;
+  var hay = (taskTitle(t) + " " + (t.title || "") + " " + t.id + " " + (taskCaliber(t) || "")).toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+/* 场景选择器：有 category 时按类分组（optgroup），并支持关键词过滤 */
+function fillTaskSelect() {
+  var sel = $("taskSel");
+  if (!sel) return;
+  var q = (S.taskQuery || "").toLowerCase();
+  var list = D.tasks.filter(function (t) { return taskMatch(t, q); });
+  var cats = [], byCat = {};
+  list.forEach(function (t) {
+    var c = t.category ? enField(t, "category") : "";
+    if (!byCat[c]) { byCat[c] = []; cats.push(c); }
+    byCat[c].push(t);
+  });
+  var html = [];
+  cats.forEach(function (c) {
+    if (c) html.push('<optgroup label="' + esc(c) + '">');
+    byCat[c].forEach(function (t) {
+      html.push('<option value="' + esc(t.id) + '">' + esc(taskTitle(t)) + "</option>");
+    });
+    if (c) html.push("</optgroup>");
+  });
+  if (!html.length) { sel.innerHTML = '<option value="">' + T("task.noMatch") + "</option>"; S.taskId = ""; return; }
+  sel.innerHTML = html.join("");
+  var ids = list.map(function (t) { return t.id; });
+  if (ids.indexOf(S.taskId) < 0) S.taskId = list[0].id;
+  sel.value = S.taskId;
+}
 function initTask() {
   if (!S.taskId && D.tasks.length) S.taskId = D.tasks[0].id;
   var sel = $("taskSel");
-  sel.innerHTML = D.tasks.map(function (t) {
-    return '<option value="' + esc(t.id) + '">' + esc(t.title) + "</option>";
-  }).join("");
-  sel.value = S.taskId;
+  fillTaskSelect();
   sel.addEventListener("change", function () { S.taskId = sel.value; renderTaskDetail(); updateHash(); });
+  $("taskQuery").addEventListener("input", debounce(function () {
+    S.taskQuery = this.value.trim();
+    fillTaskSelect();
+    renderTaskDetail();
+  }, 160));
   $("btnExportTask").addEventListener("click", exportTaskCsv);
   renderTaskDetail();
 }
@@ -2341,7 +2444,7 @@ function windowTaskView(t) {
       if (r.r == null) return;
       var item = agg[r.m] || (agg[r.m] = { model: r.m, org: r.o, ranks: [], ev: [] });
       item.ranks.push(r.r);
-      item.ev.push({ b: b.id, label: b.label, rank: r.r });
+      item.ev.push({ b: b.id, label: labelOf(b), rank: r.r });
     });
   });
   var multi = Object.keys(agg).map(function (k) { return agg[k]; })
@@ -2354,7 +2457,7 @@ function windowTaskView(t) {
     return a.avg - b.avg || b.n - a.n ||
       (String(a.model) < String(b.model) ? -1 : (String(a.model) > String(b.model) ? 1 : 0));
   });
-  multi.slice(0, 10).forEach(function (v, i) { v.rank = i + 1; });
+  multi.slice(0, TASK_TOP_N).forEach(function (v, i) { v.rank = i + 1; });
   var single = Object.keys(agg).map(function (k) { return agg[k]; })
     .filter(function (v) { return v.ev.length === 1 && (v.ev[0].rank || 99) <= 3; });
   single.sort(function (a, b) {
@@ -2366,7 +2469,7 @@ function windowTaskView(t) {
     var tb = tableById(ex.board);
     return tb && inWin(tb);
   });
-  return { boards: boards, winBoards: winBoards, top: multi.slice(0, 10),
+  return { boards: boards, winBoards: winBoards, top: multi.slice(0, TASK_TOP_N),
            single: single.slice(0, 8), extras: extras, nBoards: winBoards.length };
 }
 function taskBoardList(boards) {
@@ -2374,7 +2477,7 @@ function taskBoardList(boards) {
     var status = !b.ok ? '<span class="badge err">' + T("task.notIncluded") + '</span>'
       : (b.inWin ? '<span class="badge ok">' + T("task.inWin") + '</span>' : '<span class="badge warn">' + T("task.outWin") + '</span>');
     return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eef0f6">' +
-      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(b.label) + "</span>" +
+      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(labelOf(b)) + "</span>" +
       "<div class='small muted' style='margin-top:2px'>" + esc(b.name) + "</div></div>" +
       status + "<span class='small muted'>" + esc(dateFmt(b.as_of)) + "</span></div>";
   }).join("") || '<div class="muted">' + T("task.noBoards") + "</div>";
@@ -2390,8 +2493,8 @@ function renderTaskDetail() {
   var vt = windowTaskView(t);
   var top = vt.top;
   $("taskInfo").innerHTML =
-    '<div class="card"><h2>' + esc(t.title) + "</h2>" +
-    '<div class="badges"><span class="badge info">' + esc(t.caliber) + "</span>" +
+    '<div class="card"><h2>' + esc(taskTitle(t)) + "</h2>" +
+    '<div class="badges"><span class="badge info">' + esc(taskCaliber(t)) + "</span>" +
     '<span class="badge">' + T("task.boardsBadge", { a: vt.nBoards, b: t.n_boards }) + "</span>" +
     '<span class="badge">' + T("task.winBadge", { w: esc(winLabel()) }) + "</span>" +
     '<span class="badge">' + T("task.qualified", { n: top.length }) + "</span>" +
@@ -2437,7 +2540,7 @@ function renderTaskDetail() {
       "<td class='num score'>" + m.avg.toFixed(1) + "</td>" +
       "<td class='num'>" + m.n + "</td>" +
       "<td>" + m.ev.map(function (e) {
-        return "<span class='chip ev' data-board='" + esc(e.b) + "'>" + esc(e.label) + "#" + e.rank + "</span>";
+        return "<span class='chip ev' data-board='" + esc(e.b) + "'>" + esc(evLabel(t, e)) + "#" + e.rank + "</span>";
       }).join("") + "</td></tr>";
   }).join("");
   $("taskTable").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>";
@@ -2455,7 +2558,7 @@ function renderTaskDetail() {
       var e = s.ev[0];
       return "<span class='chip' style='padding:4px 9px;font-size:12px'>" +
         "<span class='model-link' data-model='" + esc(s.model) + "'>" + esc(s.model) + "</span>" +
-        " <span class='muted'>· " + esc(e.label) + "#" + e.rank + "</span></span>";
+        " <span class='muted'>· " + esc(evLabel(t, e)) + "#" + e.rank + "</span></span>";
     }).join("") + "</div>";
     Array.prototype.forEach.call($("taskSingle").querySelectorAll("[data-model]"), function (el) {
       el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
@@ -2467,7 +2570,7 @@ function renderTaskDetail() {
   /* 补充证据（窗口外补充榜不展示） */
   $("taskExtras").innerHTML = vt.extras.map(function (ex) {
     var sf = scoreFormatter(tableById(ex.board));
-    return '<div class="card"><h3>📎 ' + T("task.extraTitle", { label: esc(ex.label) }) + " <span class='small muted'>" + T("task.extraDate", { d: esc(dateFmt(ex.as_of)) }) + "</span></h3>" +
+    return '<div class="card"><h3>📎 ' + T("task.extraTitle", { label: esc(labelOf(ex)) }) + " <span class='small muted'>" + T("task.extraDate", { d: esc(dateFmt(ex.as_of)) }) + "</span></h3>" +
       "<div class='chart'>" + ex.top.map(function (x, i) {
         return "<div class='bar-row clickable' data-model='" + esc(x.model) + "'>" +
           "<div class='bar-rank'>" + (i + 1) + "</div>" +
@@ -2489,7 +2592,7 @@ function exportTaskCsv() {
     lines.push([m.rank, q(m.model), q(m.org || ""), m.avg, m.n,
       q(m.ev.map(function (e) { return e.label + "#" + e.rank; }).join(" | "))].join(","));
   });
-  download("task-" + t.id + "-top10" + (S.win === "all" ? "" : "-win" + S.win + "m") + ".csv", lines.join("\r\n"));
+  download("task-" + t.id + "-top" + TASK_TOP_N + (S.win === "all" ? "" : "-win" + S.win + "m") + ".csv", lines.join("\r\n"));
 }
 
 /* ============================================================
@@ -2573,7 +2676,7 @@ function routeRowHtml(r) {
   var dt = esc(dateFmt(r.as_of)) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "");
   return "<tr><td><b>" + esc(r.task) + "</b><div class='small muted'>" + esc(r.board_label || "") + "</div></td>" +
     "<td>" + t1 + ci + "</td><td>" + rest + "</td><td class='nowrap'>" + dt + "</td>" +
-    "<td><span class='badge'>" + esc(r.signal) + "</span></td>" +
+    "<td><span class='badge'>" + esc(signalLabel(r.signal)) + "</span></td>" +
     "<td class='small muted' style='max-width:280px'>" + esc(r.note || "") + "</td></tr>";
 }
 function renderRouteTable() {
@@ -2591,7 +2694,7 @@ function renderRouteTable() {
       "<div class='scroll-x' style='margin-top:8px'><table class='data'><thead><tr><th>" + T("route.colTask") + "</th><th>" + T("route.colBoard") + "</th><th>" + T("route.colDate") + "</th><th>" + T("route.colSignal") + "</th></tr></thead><tbody>" +
       split.out.map(function (r) {
         return "<tr><td>" + esc(r.task) + "</td><td class='small muted'>" + esc(r.board_label || r.board_id) +
-          "</td><td class='nowrap'>" + esc(dateFmt(r.as_of)) + "</td><td><span class='badge'>" + esc(r.signal) + "</span></td></tr>";
+          "</td><td class='nowrap'>" + esc(dateFmt(r.as_of)) + "</td><td><span class='badge'>" + esc(signalLabel(r.signal)) + "</span></td></tr>";
       }).join("") + "</tbody></table></div></details>";
   }
   $("routeTable").innerHTML = "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" +
@@ -2749,7 +2852,7 @@ function renderModelView() {
         bCell = "<td class='num muted'>" + T("model.notRanked") + "</td><td class='num muted'>—</td>";
       }
     }
-    html += "<tr><td><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(t.name) + "</span></td>" +
+    html += "<tr><td><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(boardName(t)) + "</span></td>" +
       "<td>" + groupBadge(t.group) + "</td>" +
       "<td class='num rank-cell'>" + (r.r != null ? r.r : "—") + "</td>" +
       "<td class='num score'>" + scoreFmt(r.s) + "</td>" + bCell + deltaCell +
@@ -2995,9 +3098,9 @@ function renderAbout() {
   $("aboutGroups").innerHTML = "<div class='chart'>" + st.by_group.map(function (g) {
     var w = 12 + 88 * (g.n_rows / maxRows);
     return "<div class='bar-row clickable' data-group='" + esc(g.id) + "'>" +
-      "<div class='bar-rank' style='width:auto'>" + esc(g.short) + "</div>" +
+      "<div class='bar-rank' style='width:auto'>" + esc(groupShort(g.id)) + "</div>" +
       "<div class='bar-main'><div class='bar-fill' style='width:" + w.toFixed(1) + "%'></div>" +
-      "<div class='bar-label'>" + esc(g.title) + "</div></div>" +
+      "<div class='bar-label'>" + esc(groupTitle(g.id)) + "</div></div>" +
       "<div class='bar-val'>" + T("about.groupBar", { t: g.n_tables, r: g.n_rows }) + "</div></div>";
   }).join("") + "</div>";
   Array.prototype.forEach.call($("aboutGroups").querySelectorAll("[data-group]"), function (el) {
@@ -3014,15 +3117,15 @@ function renderAbout() {
 
   $("aboutHeadlines").innerHTML = D.headlines.map(function (h) {
     var tb = h.ok ? tableById(h.board) : null;
-    if (!h.ok || !tb) return "<div class='headline-card'><div class='lbl'>" + esc(h.label) + "</div><div class='win muted'>" + T("about.notIncluded") + "</div></div>";
+    if (!h.ok || !tb) return "<div class='headline-card'><div class='lbl'>" + esc(labelOf(h)) + "</div><div class='win muted'>" + T("about.notIncluded") + "</div></div>";
     if (!inWin(tb)) {
-      return "<div class='headline-card' data-board='" + esc(h.board) + "'><div class='lbl'>" + esc(h.label) +
+      return "<div class='headline-card' data-board='" + esc(h.board) + "'><div class='lbl'>" + esc(labelOf(h)) +
         '</div><div class="win muted">' + T("about.headOut", { d: esc(dateFmt(h.as_of)) }) + "</div></div>";
     }
     var si = staleInfo(tb);
     var t1 = h.top[0];
     return "<div class='headline-card' data-board='" + esc(h.board) + "'>" +
-      "<div class='lbl'>" + esc(h.label) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "") + "</div>" +
+      "<div class='lbl'>" + esc(labelOf(h)) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "") + "</div>" +
       "<div class='win'>" + esc(t1.model) + "</div>" +
       "<div class='sc'>" + scoreFormatter(tb)(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
   }).join("");
@@ -3048,7 +3151,7 @@ function renderAbout() {
   if (failed.length) {
     $("aboutFailed").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("about.colGroup") + "</th><th>" + T("about.colSource") + "</th><th>" + T("about.colLink") + "</th><th>" + T("about.colReason") + "</th></tr></thead><tbody>" +
       failed.map(function (f) {
-        return "<tr><td>" + groupBadge(f.group) + "</td><td>" + esc(f.name) + "</td>" +
+        return "<tr><td>" + groupBadge(f.group) + "</td><td>" + esc(labelOf(f, "name")) + "</td>" +
           "<td class='small'>" + (f.url ? "<a href='" + esc(f.url) + "' target='_blank' rel='noopener'>" + T("about.link") + "</a>" : "—") + "</td>" +
           "<td class='small muted'>" + esc(f.reason) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
@@ -3063,7 +3166,7 @@ function renderAbout() {
 
   var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 19) : "—";
   var groupsHtml = groupList().map(function (g) {
-    return "<tr><td>" + esc(g.title) + "</td><td class='mono small'>" + esc(g.generated_at ? g.generated_at.replace("T", " ").slice(0, 19) : "—") + "</td></tr>";
+    return "<tr><td>" + esc(groupTitle(g.id)) + "</td><td class='mono small'>" + esc(g.generated_at ? g.generated_at.replace("T", " ").slice(0, 19) : "—") + "</td></tr>";
   }).join("");
   $("aboutUpdates").innerHTML = "<div class='kv'><span class='k'>" + T("about.updGenerated") + "</span><span class='mono'>" + esc(gen) + "</span>" +
     "<span class='k'>" + T("about.updWindow") + "</span><span>" + T("about.updWindowVal", { w: esc(winLabel()), inWin: WIN.nIn, total: WIN.nTotal, rows: WIN.nRowsIn }) + "</span>" +
