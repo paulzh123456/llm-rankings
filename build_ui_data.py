@@ -57,7 +57,7 @@ from task_defs import (  # noqa: E402
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
 from display_fmt import display_model_name  # noqa: E402  （纯代码名补厂商，见 o1/o3）
 from model_norm import (  # noqa: E402  （归一化唯一真源：日期后缀 / 括号 / 端点变体）
-    NO_STRIP_BASE_RX, has_date_suffix, is_date_suffix_4, known_base_count,
+    NO_STRIP_BASE_RX, has_date_suffix, is_date_suffix_4, known_base_count, known_base_list,
     norm_model as _norm_model, register_date_bases, strip_date_suffix as _strip_date_suffix,
 )
 
@@ -1434,6 +1434,8 @@ def main(argv: list[str] | None = None) -> int:
             "vendors": build_vendors(tables),
             # 模型查询 / 多模型对比的权威口径（不同榜 + 排除价格目录 + 厂商多数票）
             "model_stats": build_model_stats(tables, by_id, tasks_data),
+            # 归一化同源输入：分片模式（data.js 无 rows）下前端也要能判断「base 存在才剥日期」
+            "norm_bases": known_base_list(),
             "window": window_meta(months_ago(stamp.date(), WINDOW_DEFAULT_MONTHS)),
             "stats": build_stats(tables, failed),
             "failed_sources": failed,

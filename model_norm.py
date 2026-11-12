@@ -97,6 +97,11 @@ def known_base_count() -> int:
     return len(_KNOWN_BASES)
 
 
+def known_base_list() -> list[str]:
+    """构建期把「无日期 base」集合下发给前端（分片模式下的归一化同源输入）。"""
+    return sorted(_KNOWN_BASES)
+
+
 def strip_date_suffix(s: str) -> str:
     """剥掉尾部的日期/版本快照后缀；只认能解析成真实日期的形态。
 
