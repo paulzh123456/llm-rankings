@@ -26,3 +26,6 @@ archive/
 .env.*
 *.key
 secrets.env
+
+# 重抓前 raw 快照（本地备份，不入库）
+raw_bak_*/

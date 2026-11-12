@@ -1,6 +1,6 @@
 {
   "group": "misc-bench",
-  "generated_at": "2026-11-11T20:33:13+08:00",
+  "generated_at": "2026-11-13T00:58:45+08:00",
   "tables": [
     {
       "category_id": "mteb_eng_mean",
@@ -1032,7 +1032,7 @@
       "source_url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard",
       "metric": "Skill score (calibrated, 0-100)",
       "as_of": "2026-11-09",
-      "notes": "来源：静态 Space 的 data/board.json（edition 0.2.8，updated=2026-11-09，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 53 个模型，本表收录前 30 个。",
+      "notes": "来源：静态 Space 的 data/board.json（edition 0.2.8，updated=2026-11-09，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 53 个模型，本表收录前 53 个。",
       "rows": [
         {
           "rank": 1,
@@ -1423,6 +1423,305 @@
             "nli": 72.73,
             "source": "run"
           }
+        },
+        {
+          "rank": 31,
+          "model": "deberta-v3-xsmall-tasksource-nli",
+          "organization": "sileod",
+          "score": 61.42,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 70831107,
+            "dataset_mean": 61.38,
+            "nli": 67.91,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 32,
+          "model": "bart-large-snli_mnli_fever_anli_R1_R2_R3-nli",
+          "organization": "ynie",
+          "score": 60.9,
+          "extra": {
+            "arch": "BART",
+            "params_approx": 407344131,
+            "dataset_mean": 61.38,
+            "nli": 72.74,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 33,
+          "model": "deberta-v2-xlarge-mnli",
+          "organization": "microsoft",
+          "score": 60.26,
+          "extra": {
+            "arch": "DeBERTa-v2",
+            "params_approx": 886958595,
+            "dataset_mean": 60.76,
+            "nli": 70.35,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 34,
+          "model": "deberta-v2-xxlarge-mnli",
+          "organization": "microsoft",
+          "score": 59.86,
+          "extra": {
+            "arch": "DeBERTa-v2",
+            "params_approx": 1566915075,
+            "dataset_mean": 60.39,
+            "nli": 71.23,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 35,
+          "model": "nli-deberta-v3-large",
+          "organization": "cross-encoder",
+          "score": 59.1,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 435065347,
+            "dataset_mean": 59.44,
+            "nli": 69.62,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 36,
+          "model": "deberta-xlarge-mnli",
+          "organization": "microsoft",
+          "score": 59.03,
+          "extra": {
+            "arch": "DeBERTa",
+            "params_approx": 758856707,
+            "dataset_mean": 59.47,
+            "nli": 68.74,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 37,
+          "model": "deberta-large-mnli",
+          "organization": "microsoft",
+          "score": 58.98,
+          "extra": {
+            "arch": "DeBERTa",
+            "params_approx": 406215683,
+            "dataset_mean": 59.44,
+            "nli": 67.95,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 38,
+          "model": "electra-large-discriminator-snli_mnli_fever_anli_R1_R2_R3-nli",
+          "organization": "ynie",
+          "score": 58.87,
+          "extra": {
+            "arch": "ELECTRA",
+            "params_approx": 335144963,
+            "dataset_mean": 59.42,
+            "nli": 70.97,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 39,
+          "model": "roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli",
+          "organization": "ynie",
+          "score": 58.81,
+          "extra": {
+            "arch": "RoBERTa",
+            "params_approx": 356412419,
+            "dataset_mean": 59.24,
+            "nli": 72.78,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 40,
+          "model": "bart-large-mnli",
+          "organization": "facebook",
+          "score": 58.27,
+          "extra": {
+            "arch": "BART",
+            "params_approx": 407344133,
+            "dataset_mean": 58.71,
+            "nli": 66.2,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 41,
+          "model": "nli-deberta-v3-base",
+          "organization": "cross-encoder",
+          "score": 55.99,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 184424963,
+            "dataset_mean": 56.34,
+            "nli": 66.93,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 42,
+          "model": "DeBERTa-v3-base-mnli",
+          "organization": "MoritzLaurer",
+          "score": 55.39,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 184424963,
+            "dataset_mean": 55.76,
+            "nli": 66.3,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 43,
+          "model": "roberta-large-mnli",
+          "organization": "FacebookAI",
+          "score": 55.07,
+          "extra": {
+            "arch": "RoBERTa",
+            "params_approx": 356412419,
+            "dataset_mean": 55.5,
+            "nli": 65.07,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 44,
+          "model": "distilbart-mnli-12-3",
+          "organization": "valhalla",
+          "score": 54.71,
+          "extra": {
+            "arch": "BART",
+            "params_approx": 256174083,
+            "dataset_mean": 55.14,
+            "nli": 64.63,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 45,
+          "model": "EttinX-nli-s",
+          "organization": "dleemiller",
+          "score": 54.68,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 68408835,
+            "dataset_mean": 55.0,
+            "nli": 64.13,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 46,
+          "model": "nli-deberta-base",
+          "organization": "cross-encoder",
+          "score": 53.41,
+          "extra": {
+            "arch": "DeBERTa",
+            "params_approx": 139195139,
+            "dataset_mean": 53.74,
+            "nli": 63.97,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 47,
+          "model": "nli-deberta-v3-xsmall",
+          "organization": "cross-encoder",
+          "score": 53.01,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 70831619,
+            "dataset_mean": 53.34,
+            "nli": 64.27,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 48,
+          "model": "EttinX-nli-xs",
+          "organization": "dleemiller",
+          "score": 52.78,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 32032131,
+            "dataset_mean": 53.04,
+            "nli": 60.53,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 49,
+          "model": "nli-deberta-v3-small",
+          "organization": "cross-encoder",
+          "score": 52.58,
+          "extra": {
+            "arch": "DeBERTa-v3",
+            "params_approx": 141897731,
+            "dataset_mean": 52.96,
+            "nli": 63.53,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 50,
+          "model": "nli-roberta-base",
+          "organization": "cross-encoder",
+          "score": 51.54,
+          "extra": {
+            "arch": "RoBERTa",
+            "params_approx": 124648453,
+            "dataset_mean": 51.84,
+            "nli": 62.84,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 51,
+          "model": "nli-MiniLM2-L6-H768",
+          "organization": "cross-encoder",
+          "score": 51.26,
+          "extra": {
+            "arch": "RoBERTa",
+            "params_approx": 82121221,
+            "dataset_mean": 51.64,
+            "nli": 62.34,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 52,
+          "model": "EttinX-nli-xxs",
+          "organization": "dleemiller",
+          "score": 50.1,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 16864003,
+            "dataset_mean": 50.4,
+            "nli": 58.78,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 53,
+          "model": "nli-distilroberta-base",
+          "organization": "cross-encoder",
+          "score": 48.99,
+          "extra": {
+            "arch": "RoBERTa",
+            "params_approx": 82121221,
+            "dataset_mean": 49.4,
+            "nli": 60.22,
+            "source": "run"
+          }
         }
       ]
     },
@@ -1433,7 +1732,7 @@
       "source_url": "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard",
       "metric": "Total Score (%)",
       "as_of": "2026-10-19",
-      "notes": "来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-10-19。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 30 行（榜单全表 74 行）。",
+      "notes": "来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-10-19。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 74 行（榜单全表 74 行）。",
       "rows": [
         {
           "rank": 1,
@@ -1853,6 +2152,622 @@
             "date": "2024-07-25",
             "quality_score": "84.11%",
             "semantic_score": "75.17%"
+          }
+        },
+        {
+          "rank": 31,
+          "model": "Vchitect-2.0 (VEnhancer)",
+          "organization": "VBench Team",
+          "score": 82.24,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-09-20",
+            "quality_score": "83.54%",
+            "semantic_score": "77.06%"
+          }
+        },
+        {
+          "rank": 32,
+          "model": "CogVideoX1.5-5B (5s SAT prompt-optimized)",
+          "organization": "VBench Team",
+          "score": 82.17,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-11-15",
+            "quality_score": "82.78%",
+            "semantic_score": "79.76%"
+          }
+        },
+        {
+          "rank": 33,
+          "model": "CogVideoX1.5-5B",
+          "organization": "VBench Team",
+          "score": 82.01,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-04-21",
+            "quality_score": "82.72%",
+            "semantic_score": "79.17%"
+          }
+        },
+        {
+          "rank": 34,
+          "model": "Jimeng",
+          "organization": "VBench Team",
+          "score": 81.97,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-11-15",
+            "quality_score": "83.29%",
+            "semantic_score": "76.69%"
+          }
+        },
+        {
+          "rank": 35,
+          "model": "RepVideo",
+          "organization": "VBench Team",
+          "score": 81.94,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-01-16",
+            "quality_score": "82.70%",
+            "semantic_score": "78.91%"
+          }
+        },
+        {
+          "rank": 36,
+          "model": "CogVideoX-5B (Diffusers)",
+          "organization": "VBench Team",
+          "score": 81.91,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-03-04",
+            "quality_score": "83.05%",
+            "semantic_score": "77.33%"
+          }
+        },
+        {
+          "rank": 37,
+          "model": "Vidu",
+          "organization": "VBench Team",
+          "score": 81.89,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-11-15",
+            "quality_score": "83.85%",
+            "semantic_score": "74.04%"
+          }
+        },
+        {
+          "rank": 38,
+          "model": "Kling (2024-07 high-performance mode)",
+          "organization": "VBench Team",
+          "score": 81.85,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-08-01",
+            "quality_score": "83.39%",
+            "semantic_score": "75.68%"
+          }
+        },
+        {
+          "rank": 39,
+          "model": "Step-Video-T2V",
+          "organization": "VBench Team",
+          "score": 81.83,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-03-13",
+            "quality_score": "84.46%",
+            "semantic_score": "71.28%"
+          }
+        },
+        {
+          "rank": 40,
+          "model": "MAGI-T2V-24B-distill",
+          "organization": "VBench Team",
+          "score": 81.83,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-08-06",
+            "quality_score": "84.69%",
+            "semantic_score": "70.37%"
+          }
+        },
+        {
+          "rank": 41,
+          "model": "Open-Sora-2.0",
+          "organization": "Open-Sora Team",
+          "score": 81.71,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "Open-Sora Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-03-14",
+            "quality_score": "82.10%",
+            "semantic_score": "80.14%"
+          }
+        },
+        {
+          "rank": 42,
+          "model": "CogVideoX-5B (SAT prompt-optimized)",
+          "organization": "VBench Team",
+          "score": 81.61,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-09-02",
+            "quality_score": "82.75%",
+            "semantic_score": "77.04%"
+          }
+        },
+        {
+          "rank": 43,
+          "model": "Vchitect-2.0-2B",
+          "organization": "VBench Team",
+          "score": 81.57,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-09-16",
+            "quality_score": "82.51%",
+            "semantic_score": "77.79%"
+          }
+        },
+        {
+          "rank": 44,
+          "model": "CogVideoX-2B (Diffusers)",
+          "organization": "VBench Team",
+          "score": 81.55,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-03-03",
+            "quality_score": "82.48%",
+            "semantic_score": "77.81%"
+          }
+        },
+        {
+          "rank": 45,
+          "model": "CogVideoX-2B (SAT prompt-optimized)",
+          "organization": "VBench Team",
+          "score": 80.91,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-08-19",
+            "quality_score": "82.18%",
+            "semantic_score": "75.83%"
+          }
+        },
+        {
+          "rank": 46,
+          "model": "Pika-1.0 (2024-06)",
+          "organization": "VBench Team",
+          "score": 80.69,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-07-29",
+            "quality_score": "82.92%",
+            "semantic_score": "71.77%"
+          }
+        },
+        {
+          "rank": 47,
+          "model": "Gen-2 (2023-12)",
+          "organization": "VBench Team",
+          "score": 80.58,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-01-19",
+            "quality_score": "82.47%",
+            "semantic_score": "73.03%"
+          }
+        },
+        {
+          "rank": 48,
+          "model": "VideoCrafter-2.0",
+          "organization": "VBench Team",
+          "score": 80.44,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-04-19",
+            "quality_score": "82.20%",
+            "semantic_score": "73.42%"
+          }
+        },
+        {
+          "rank": 49,
+          "model": "Pika Beta (2023-12)",
+          "organization": "VBench Team",
+          "score": 80.4,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-01-19",
+            "quality_score": "82.68%",
+            "semantic_score": "71.26%"
+          }
+        },
+        {
+          "rank": 50,
+          "model": "AnimateDiff-V2",
+          "organization": "VBench Team",
+          "score": 80.27,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-06-03",
+            "quality_score": "82.90%",
+            "semantic_score": "69.75%"
+          }
+        },
+        {
+          "rank": 51,
+          "model": "Mochi-1",
+          "organization": "VBench Team",
+          "score": 80.13,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-11-07",
+            "quality_score": "82.64%",
+            "semantic_score": "70.08%"
+          }
+        },
+        {
+          "rank": 52,
+          "model": "LTX-Video (5s 768×512)",
+          "organization": "VBench Team",
+          "score": 80.0,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-12-02",
+            "quality_score": "82.30%",
+            "semantic_score": "70.79%"
+          }
+        },
+        {
+          "rank": 53,
+          "model": "OpenSora V1.2 (8s)",
+          "organization": "VBench Team",
+          "score": 79.76,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-09-02",
+            "quality_score": "81.35%",
+            "semantic_score": "73.39%"
+          }
+        },
+        {
+          "rank": 54,
+          "model": "VideoCrafter-1.0",
+          "organization": "VBench Team",
+          "score": 79.72,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-01-19",
+            "quality_score": "81.59%",
+            "semantic_score": "72.22%"
+          }
+        },
+        {
+          "rank": 55,
+          "model": "AnimateLCM",
+          "organization": "VBench Team",
+          "score": 79.42,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-06-28",
+            "quality_score": "82.36%",
+            "semantic_score": "67.65%"
+          }
+        },
+        {
+          "rank": 56,
+          "model": "LTX-2 (Diffusers) (w/o prompt-optimized)",
+          "organization": "VBench Team",
+          "score": 79.35,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2026-02-04",
+            "quality_score": "84.10%",
+            "semantic_score": "60.34%"
+          }
+        },
+        {
+          "rank": 57,
+          "model": "Show-1",
+          "organization": "VBench Team",
+          "score": 78.93,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-01-19",
+            "quality_score": "80.42%",
+            "semantic_score": "72.98%"
+          }
+        },
+        {
+          "rank": 58,
+          "model": "OpenSoraPlan V1.1",
+          "organization": "VBench Team",
+          "score": 78.0,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-07-17",
+            "quality_score": "80.91%",
+            "semantic_score": "66.38%"
+          }
+        },
+        {
+          "rank": 59,
+          "model": "MAGI-T2V-4.5B-distill",
+          "organization": "VBench Team",
+          "score": 77.92,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2025-06-10",
+            "quality_score": "80.98%",
+            "semantic_score": "65.68%"
+          }
+        },
+        {
+          "rank": 60,
+          "model": "AnimateDiff-V1",
+          "organization": "VBench Team",
+          "score": 77.46,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-08-02",
+            "quality_score": "80.24%",
+            "semantic_score": "66.32%"
+          }
+        },
+        {
+          "rank": 61,
+          "model": "HiGen",
+          "organization": "VBench Team",
+          "score": 77.34,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-06-20",
+            "quality_score": "80.35%",
+            "semantic_score": "65.27%"
+          }
+        },
+        {
+          "rank": 62,
+          "model": "Latte-1",
+          "organization": "VBench Team",
+          "score": 77.29,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-06-05",
+            "quality_score": "79.72%",
+            "semantic_score": "67.58%"
+          }
+        },
+        {
+          "rank": 63,
+          "model": "OpenSoraPlan V1.3",
+          "organization": "VBench Team",
+          "score": 77.23,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-11-07",
+            "quality_score": "80.14%",
+            "semantic_score": "65.62%"
+          }
+        },
+        {
+          "rank": 64,
+          "model": "LaVie-Interpolation",
+          "organization": "VBench Team",
+          "score": 77.11,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-02-17",
+            "quality_score": "79.06%",
+            "semantic_score": "69.28%"
+          }
+        },
+        {
+          "rank": 65,
+          "model": "LaVie",
+          "organization": "VBench Team",
+          "score": 77.08,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2023-11-23",
+            "quality_score": "78.78%",
+            "semantic_score": "70.31%"
+          }
+        },
+        {
+          "rank": 66,
+          "model": "InstructVideo (ModelScope)",
+          "organization": "VBench Team",
+          "score": 76.61,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-07-09",
+            "quality_score": "81.56%",
+            "semantic_score": "56.81%"
+          }
+        },
+        {
+          "rank": 67,
+          "model": "OpenSoraPlan V1.2",
+          "organization": "VBench Team",
+          "score": 75.98,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-10-29",
+            "quality_score": "81.51%",
+            "semantic_score": "53.88%"
+          }
+        },
+        {
+          "rank": 68,
+          "model": "Open-Sora",
+          "organization": "VBench Team",
+          "score": 75.91,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-04-20",
+            "quality_score": "78.82%",
+            "semantic_score": "64.28%"
+          }
+        },
+        {
+          "rank": 69,
+          "model": "ModelScope",
+          "organization": "VBench Team",
+          "score": 75.75,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2023-11-23",
+            "quality_score": "78.05%",
+            "semantic_score": "66.54%"
+          }
+        },
+        {
+          "rank": 70,
+          "model": "OpenSora V1.1",
+          "organization": "VBench Team",
+          "score": 75.66,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-07-17",
+            "quality_score": "77.74%",
+            "semantic_score": "67.36%"
+          }
+        },
+        {
+          "rank": 71,
+          "model": "TF-T2V",
+          "organization": "VBench Team",
+          "score": 75.38,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-06-20",
+            "quality_score": "80.05%",
+            "semantic_score": "56.69%"
+          }
+        },
+        {
+          "rank": 72,
+          "model": "VideoCrafter-0.9",
+          "organization": "VBench Team",
+          "score": 73.02,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2023-11-23",
+            "quality_score": "74.91%",
+            "semantic_score": "65.46%"
+          }
+        },
+        {
+          "rank": 73,
+          "model": "Mira",
+          "organization": "VBench Team",
+          "score": 71.87,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2024-07-17",
+            "quality_score": "78.78%",
+            "semantic_score": "44.21%"
+          }
+        },
+        {
+          "rank": 74,
+          "model": "CogVideo",
+          "organization": "VBench Team",
+          "score": 67.01,
+          "extra": {
+            "certification": "🥇 Gold",
+            "sampled_by": "VBench Team",
+            "evaluated_by": "VBench Team",
+            "date": "2023-11-23",
+            "quality_score": "72.06%",
+            "semantic_score": "46.83%"
           }
         }
       ]

@@ -1,7 +1,7 @@
 # 大模型能力分类排行榜（Top 30）· HF + LLM Stats + OpenRouter 三数据源
 
-> 汇总生成时间：**2026-11-11 22:27（UTC+8）**　|　共 **308** 张榜单、**8530** 条模型条目
-> **有效数据基础：最近 3 个月（截止 2026-08-11）**　|　全量库 **318** 张 / **8764** 条；窗口外 **10** 张（见附录 C，未删除、可切「全部」找回）
+> 汇总生成时间：**2026-11-13 01:01（UTC+8）**　|　共 **308** 张榜单、**38401** 条模型条目
+> **有效数据基础：最近 3 个月（截止 2026-08-13）**　|　全量库 **318** 张 / **38643** 条；窗口外 **10** 张（见附录 C，未删除、可切「全部」找回）
 
 ## 说明（必读）
 
@@ -11,80 +11,80 @@
 4. **以下为已明示的精度例外**（其余一律 1 位）：① **Spearman ρ** 保留 3 位（统计量，1 位会失真）；② **备注列**只按白名单格式化三个键 —— `variance` 2 位、`raw_score` 3 位、`completion_price` 价格自适应档，其余键（license / date / url / modalities 等）**原样不动**，避免把非数值字段当数字处理。
 4. 每类榜单取前 30 名；**原始榜单不足 30 个模型的**，全量收录并在该表「口径/说明」中写明实际数量。
 5. 部分榜单已停更（HF 上仍可访问但不再更新），其「数据日期」即为最后更新日，请谨慎引用。
-6. **时间窗口（有效数据基础）**：本报告按**表级 `as_of`** 只呈现最近 3 个月（截止 2026-08-11）内更新过的榜单；窗口外的 10 张表不参与任何统计与排序，但**未被删除**——逐张列在附录 C，用 `--window-months 0`（或 `all`）可生成全量口径报告。窗口是派生视图，raw/ 与 csv/ 始终全量。
+6. **时间窗口（有效数据基础）**：本报告按**表级 `as_of`** 只呈现最近 3 个月（截止 2026-08-13）内更新过的榜单；窗口外的 10 张表不参与任何统计与排序，但**未被删除**——逐张列在附录 C，用 `--window-months 0`（或 `all`）可生成全量口径报告。窗口是派生视图，raw/ 与 csv/ 始终全量。
 
 ## 数据源总览
 
 | 来源 | 表数 | 条目数 | 数据日期 | 链接 |
 |---|---:|---:|---|---|
-| LMArena Leaderboard | 139 | 4129 | 2026-11-08 ~ 2026-11-10 | https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset |
-| OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena） | 32 | 1189 | 2026-11-11 | https://openrouter.ai/models |
-| LLM Stats（单基准实测） | 40 | 1133 | 2026-11-11 | https://llm-stats.com/benchmarks |
-| LLM Stats（TrueSkill 跨基准综合） | 30 | 870 | 2026-11-11 | https://llm-stats.com/leaderboards |
+| LMArena Leaderboard | 139 | 30885 | 2026-11-09 ~ 2026-11-11 | https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset |
+| LLM Stats（单基准实测） | 40 | 2387 | 2026-11-12 | https://llm-stats.com/benchmarks |
+| OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena） | 32 | 2031 | 2026-11-13 | https://openrouter.ai/models |
+| LLM Stats（TrueSkill 跨基准综合） | 30 | 1395 | 2026-11-12 | https://llm-stats.com/leaderboards |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 163 | 2026-11-13 | https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 105 | 2026-11-13 | https://huggingface.co/datasets/Idavidrein/gpqa |
+| VBench Leaderboard | 1 | 74 | 2026-10-19 | https://huggingface.co/spaces/Vchitect/VBench_Leaderboard |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 70 | 2026-11-13 | https://huggingface.co/datasets/cais/hle |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 68 | 2026-11-13 | https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 67 | 2026-11-13 | https://huggingface.co/datasets/MBZUAI/longshot-bench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 65 | 2026-11-13 | https://huggingface.co/datasets/hf-audio/open-asr-leaderboard |
 | Red Hat Coding Agent Leaderboard | 3 | 62 | 2026-11-03 | https://huggingface.co/spaces/red-hat-emerging-technologies/coding-agent-leaderboard |
 | MTEB / MMTEB Leaderboard | 2 | 60 | 2026-11-07 | https://huggingface.co/datasets/mteb/results |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 55 | 2026-11-13 | https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro |
+| OpenNLI Leaderboard | 1 | 53 | 2026-11-09 | https://huggingface.co/spaces/dleemiller/open-nli-leaderboard |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 42 | 2026-11-13 | https://huggingface.co/datasets/harborframework/terminal-bench-2.0 |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 38 | 2026-11-13 | https://huggingface.co/datasets/MathArena/aime_2026 |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 38 | 2026-11-13 | https://huggingface.co/datasets/harborframework/terminal-bench-2.1 |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 35 | 2026-11-13 | https://huggingface.co/datasets/llamaindex/ParseBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 34 | 2026-11-13 | https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 33 | 2026-11-13 | https://huggingface.co/datasets/datacurve/deep-swe |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 31 | 2026-11-13 | https://huggingface.co/datasets/likaixin/ScreenSpot-Pro |
 | Open ASR Leaderboard | 1 | 30 | 2026-11-06 | https://huggingface.co/spaces/hf-audio/open_asr_leaderboard |
 | Open ASR Leaderboard (Multilingual) | 1 | 30 | 2026-11-06 | https://huggingface.co/spaces/hf-audio/open_asr_leaderboard |
 | Open TTS Leaderboard | 1 | 30 | 2026-11-03 | https://huggingface.co/spaces/hf-audio/open_tts_leaderboard |
 | TabArena Leaderboard | 1 | 30 | 2026-11-06 | https://huggingface.co/spaces/TabArena/leaderboard |
-| OpenNLI Leaderboard | 1 | 30 | 2026-11-09 | https://huggingface.co/spaces/dleemiller/open-nli-leaderboard |
-| VBench Leaderboard | 1 | 30 | 2026-10-19 | https://huggingface.co/spaces/Vchitect/VBench_Leaderboard |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/Idavidrein/gpqa |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/MBZUAI/longshot-bench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/MathArena/aime_2026 |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/cais/hle |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/datacurve/deep-swe |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/harborframework/terminal-bench-2.0 |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/harborframework/terminal-bench-2.1 |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/hf-audio/open-asr-leaderboard |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/likaixin/ScreenSpot-Pro |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 30 | 2026-11-11 | https://huggingface.co/datasets/llamaindex/ParseBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 28 | 2026-11-11 | https://huggingface.co/datasets/openai/gsm8k |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 26 | 2026-11-11 | https://huggingface.co/datasets/VCLab-PolyU/OmniCompass |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 25 | 2026-11-11 | https://huggingface.co/datasets/MathArena/hmmt_feb_2026 |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 24 | 2026-11-11 | https://huggingface.co/datasets/allenai/olmOCR-bench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 28 | 2026-11-13 | https://huggingface.co/datasets/openai/gsm8k |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 26 | 2026-11-13 | https://huggingface.co/datasets/VCLab-PolyU/OmniCompass |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 25 | 2026-11-13 | https://huggingface.co/datasets/MathArena/hmmt_feb_2026 |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 24 | 2026-11-13 | https://huggingface.co/datasets/allenai/olmOCR-bench |
 | SWE-Arena Model Arena | 1 | 23 | 2026-10-29 | https://huggingface.co/datasets/SWE-Arena/leaderboard_data |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 23 | 2026-11-11 | https://huggingface.co/datasets/internlm/WildClawBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 21 | 2026-11-11 | https://huggingface.co/datasets/claw-eval/Claw-Eval |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 18 | 2026-11-11 | https://huggingface.co/datasets/Delores-Lin/MDPBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 18 | 2026-11-11 | https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 18 | 2026-11-11 | https://huggingface.co/datasets/hkust-nlp/Toolathlon |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 16 | 2026-11-11 | https://huggingface.co/datasets/harborframework/terminal-bench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 16 | 2026-11-11 | https://huggingface.co/datasets/hongzhuyi/VDEBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 15 | 2026-11-11 | https://huggingface.co/datasets/crosbylegal/RedlineBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 14 | 2026-11-11 | https://huggingface.co/datasets/mercor/apex-agents |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 13 | 2026-11-11 | https://huggingface.co/datasets/MMMU/MMMU_Pro |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 23 | 2026-11-13 | https://huggingface.co/datasets/internlm/WildClawBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 21 | 2026-11-13 | https://huggingface.co/datasets/claw-eval/Claw-Eval |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 18 | 2026-11-13 | https://huggingface.co/datasets/Delores-Lin/MDPBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 18 | 2026-11-13 | https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 18 | 2026-11-13 | https://huggingface.co/datasets/harness-hub/safeagents-judge-bench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 18 | 2026-11-13 | https://huggingface.co/datasets/hkust-nlp/Toolathlon |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 16 | 2026-11-13 | https://huggingface.co/datasets/hongzhuyi/VDEBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 15 | 2026-11-13 | https://huggingface.co/datasets/crosbylegal/RedlineBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 14 | 2026-11-13 | https://huggingface.co/datasets/mercor/apex-agents |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 13 | 2026-11-13 | https://huggingface.co/datasets/MMMU/MMMU_Pro |
 | CWE-bench Leaderboard | 1 | 12 | 2026-11-11 | https://huggingface.co/spaces/collinear-ai/cwe-bench-leaderboard |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 12 | 2026-11-11 | https://huggingface.co/datasets/benchflow/skillsbench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 12 | 2026-11-11 | https://huggingface.co/datasets/joelniklaus/LEXam-hard |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 12 | 2026-11-11 | https://huggingface.co/datasets/llamaindex/ExtractBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 11 | 2026-11-11 | https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0 |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 10 | 2026-11-11 | https://huggingface.co/datasets/LEXam-Benchmark/LEXam |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 10 | 2026-11-11 | https://huggingface.co/datasets/collinear-ai/yc-bench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-11 | https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-11 | https://huggingface.co/datasets/LocalLLaMA/typed-decisions |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-11 | https://huggingface.co/datasets/agents-last-exam/agents-last-exam |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-11 | https://huggingface.co/datasets/facebook/mmi |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-11 | https://huggingface.co/datasets/harborframework/terminal-bench-science |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 12 | 2026-11-13 | https://huggingface.co/datasets/benchflow/skillsbench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 12 | 2026-11-13 | https://huggingface.co/datasets/joelniklaus/LEXam-hard |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 12 | 2026-11-13 | https://huggingface.co/datasets/llamaindex/ExtractBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 11 | 2026-11-13 | https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0 |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 10 | 2026-11-13 | https://huggingface.co/datasets/LEXam-Benchmark/LEXam |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 10 | 2026-11-13 | https://huggingface.co/datasets/collinear-ai/yc-bench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 10 | 2026-11-13 | https://huggingface.co/datasets/facebook/mmi |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-13 | https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-13 | https://huggingface.co/datasets/LocalLLaMA/typed-decisions |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-13 | https://huggingface.co/datasets/agents-last-exam/agents-last-exam |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 9 | 2026-11-13 | https://huggingface.co/datasets/harborframework/terminal-bench-science |
 | SWE-Arena Agent Arena | 1 | 8 | 2026-10-29 | https://huggingface.co/datasets/SWE-Arena/leaderboard_data |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 8 | 2026-11-11 | https://huggingface.co/datasets/meituan-longcat/WBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 7 | 2026-11-11 | https://huggingface.co/datasets/InternScience/ResearchClawBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 7 | 2026-11-11 | https://huggingface.co/datasets/google/physical-engineerings-last-exam |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 6 | 2026-11-11 | https://huggingface.co/datasets/LiquidAI/ifstruct-v1.0 |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 5 | 2026-11-11 | https://huggingface.co/datasets/FutureMa/EvasionBench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 5 | 2026-11-11 | https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2 |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 4 | 2026-11-11 | https://huggingface.co/datasets/collinear-ai/cwe-bench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 4 | 2026-11-11 | https://huggingface.co/datasets/mteb/arguana |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 3 | 2026-11-11 | https://huggingface.co/datasets/actava/chi-bench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 2 | 2026-11-11 | https://huggingface.co/datasets/harness-hub/safeagents-judge-bench |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 2 | 2026-11-11 | https://huggingface.co/datasets/mercor/APEX-v1-extended |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 2 | 2026-11-11 | https://huggingface.co/datasets/mteb/BRIGHT |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 1 | 2026-11-11 | https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video |
-| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 1 | 2026-11-11 | https://huggingface.co/datasets/multimodalart/decision-index-leaderboard |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 8 | 2026-11-13 | https://huggingface.co/datasets/meituan-longcat/WBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 7 | 2026-11-13 | https://huggingface.co/datasets/InternScience/ResearchClawBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 7 | 2026-11-13 | https://huggingface.co/datasets/google/physical-engineerings-last-exam |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 6 | 2026-11-13 | https://huggingface.co/datasets/LiquidAI/ifstruct-v1.0 |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 5 | 2026-11-13 | https://huggingface.co/datasets/FutureMa/EvasionBench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 5 | 2026-11-13 | https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2 |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 4 | 2026-11-13 | https://huggingface.co/datasets/collinear-ai/cwe-bench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 4 | 2026-11-13 | https://huggingface.co/datasets/mteb/arguana |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 3 | 2026-11-13 | https://huggingface.co/datasets/actava/chi-bench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 2 | 2026-11-13 | https://huggingface.co/datasets/harborframework/terminal-bench |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 2 | 2026-11-13 | https://huggingface.co/datasets/mercor/APEX-v1-extended |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 2 | 2026-11-13 | https://huggingface.co/datasets/mteb/BRIGHT |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 1 | 2026-11-13 | https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video |
+| HF 官方基准排行榜（eval_results 自动聚合） | 1 | 1 | 2026-11-13 | https://huggingface.co/datasets/multimodalart/decision-index-leaderboard |
 
 ## 口径与可比性（重要）
 
@@ -122,7 +122,7 @@
 | 文本 · 难题(Hard Prompts) | Gemini 4 Carbon (High) (1550.5) | Gemini 4 Argon (High) (1543.2) | Claude Opus 5.5 (High) (1530.9) | 2026-11-09 |
 | 文本 · 指令遵循 | Gemini 4 Carbon (High) (1539.6) | Gemini 4 Argon (High) (1537.2) | Claude Opus 5.5 (High) (1535.7) | 2026-11-09 |
 | 文本 · 多轮对话 | Gemini 4 Carbon (High) (1568.3) | Gemini 4 Argon (High) (1548.5) | Claude Opus 4.6 (High) (1512.1) | 2026-11-09 |
-| Agent 能力（IPS 分） | Claude Opus 5.5 (Max) (0.200) | Gemini 4 Carbon (High) (0.166) | Claude Sonnet 5.5 (Max) (0.160) | 2026-11-08 |
+| Agent 能力（IPS 分） | Claude Fable 5.2 (Max) (0.304) | Claude Opus 5.5 (Max) (0.195) | Gemini 4 Carbon (High) (0.170) | 2026-11-11 |
 | 搜索/联网 | Qwen3.8-Max (1259.8) | GPT-5.6 Sol (xHigh) (1257.8) | Claude Opus 4.6 (Search) (1251.7) | 2026-11-09 |
 | 文档处理 | Claude Fable 5.1 (Max) (1514.8) | Claude Opus 5 (High) (1508.7) | Claude Opus 4.6 (High) (1507.6) | 2026-11-09 |
 | 网页开发 | Claude Fable 5.2 (xHigh) (1835.8) | Claude Opus 5.5 (Max) (1814.3) | Claude Sonnet 5.5 (xHigh) (1772.5) | 2026-11-10 |
@@ -141,23 +141,23 @@
 | 视频生成质量（VBench T2V） | HiDream-O1-Video (89.7) | Vivy-R-Vision-3B (89.7) | IPOW (88.3) | 2026-10-19 |
 | 表格 ML（TabArena） | Kumo-Tabular (default) (1971.0) | LimiX-2 (default) (1959.0) | Kumo-Tabular-Medium (default) (1909.0) | 2026-11-06 |
 | 自然语言推理（NLI） | AbsoluteZero-nli-4b (83.7) | finecat-nli-v2-xl (82.6) | AbsoluteZero-nli-2b (82.6) | 2026-11-09 |
-| LLM Stats 综合 · 代码与软件工程 | Claude Fable 5.2 (50.7) | Claude Opus 5.5 (48.8) | Claude Sonnet 5.5 (47.1) | 2026-11-11 |
-| LLM Stats 综合 · 数学 | Claude Mythos Preview (47.3) | Claude Fable 5.2 (46.8) | Claude Fable 5.1 (43.8) | 2026-11-11 |
-| LLM Stats 综合 · 推理 | Claude Fable 5.2 (60.2) | Claude Opus 5.5 (57.6) | Claude Sonnet 5.5 (55.6) | 2026-11-11 |
-| LLM Stats 综合 · Agent | Claude Fable 5.2 (47.1) | Claude Mythos 5.2 (44.6) | Claude Opus 5.5 (44.5) | 2026-11-11 |
-| LLM Stats · BFCL v4（函数调用，补 HF 缺口） | Qwen3.7 Max (75.0) | Ling 3.0 Flash (73.0) | Qwen3.7-Plus (72.9) | 2026-11-11 |
-| LLM Stats · tau3-bench 金融工具调用 | Ling 3.0 Flash Fin (41.0) | Inkling 2 Small (40.4) | Beam 1.0 (36.1) | 2026-11-11 |
-| LLM Stats · Finance Agent v2（金融 Agent） | Ling 3.0 Flash Fin (59.8) | Gemini 3.5 Flash (57.9) | Muse Spark 1.1 (57.2) | 2026-11-11 |
-| LLM Stats · BrowseComp（联网检索客观分） | Kimi K3.1 Pro (92.1) | LongCat-2.5 (91.9) | GPT-6 Astra (91.5) | 2026-11-11 |
-| LLM Stats · IFEval（指令遵循客观分） | LFM3-1.7B (96.7) | Qwen3.5-27B (95.0) | Qwen3.7-Plus (94.6) | 2026-11-11 |
-| LLM Stats · OSWorld（GUI Agent） | Qwen3.8 Max (86.1) | Claude Fable 5 (85.0) | Qwen3.8-27B (84.3) | 2026-11-11 |
-| OpenRouter 聚合 · Artificial Analysis 智能指数 | anthropic/claude-fable-5.2 (64.6) | google/gemini-4-carbon (60.0) | anthropic/claude-opus-5.5 (59.1) | 2026-11-11 |
+| LLM Stats 综合 · 代码与软件工程 | Claude Fable 5.2 (49.9) | Claude Opus 5.5 (48.0) | Claude Sonnet 5.5 (46.2) | 2026-11-12 |
+| LLM Stats 综合 · 数学 | Claude Mythos Preview (47.3) | Claude Fable 5.2 (46.8) | Claude Fable 5.1 (43.8) | 2026-11-12 |
+| LLM Stats 综合 · 推理 | Claude Fable 5.2 (60.3) | Claude Opus 5.5 (57.7) | Claude Sonnet 5.5 (55.7) | 2026-11-12 |
+| LLM Stats 综合 · Agent | Claude Fable 5.2 (46.5) | Claude Mythos 5.2 (44.1) | Claude Opus 5.5 (43.8) | 2026-11-12 |
+| LLM Stats · BFCL v4（函数调用，补 HF 缺口） | Qwen3.7 Max (75.0) | Ling 3.0 Flash (73.0) | Qwen3.7-Plus (72.9) | 2026-11-12 |
+| LLM Stats · tau3-bench 金融工具调用 | Ling 3.0 Flash Fin (41.0) | Inkling 2 Small (40.4) | Beam 1.0 (36.1) | 2026-11-12 |
+| LLM Stats · Finance Agent v2（金融 Agent） | Ling 3.0 Flash Fin (59.8) | Gemini 3.5 Flash (57.9) | Muse Spark 1.1 (57.2) | 2026-11-12 |
+| LLM Stats · BrowseComp（联网检索客观分） | Kimi K3.1 Pro (92.1) | LongCat-2.5 (91.9) | GPT-6 Astra (91.5) | 2026-11-12 |
+| LLM Stats · IFEval（指令遵循客观分） | LFM3-1.7B (96.7) | Qwen3.5-27B (95.0) | Qwen3.7-Plus (94.6) | 2026-11-12 |
+| LLM Stats · OSWorld（GUI Agent） | Qwen3.8 Max (86.1) | Claude Fable 5 (85.0) | Qwen3.8-27B (84.3) | 2026-11-12 |
+| OpenRouter 聚合 · Artificial Analysis 智能指数 | anthropic/claude-fable-5.2 (64.6) | google/gemini-4-carbon (60.0) | anthropic/claude-opus-5.5 (59.1) | 2026-11-13 |
 
 （速览覆盖 38/38 个维度；未收录的维度见「附录 A」或下文各章节。）
 
 ## 多源对照：Hugging Face × LLM Stats × OpenRouter
 
-> **三源覆盖度（全量口径，不受上方时间窗口约束）**：HF **862** 个模型 / LLM Stats **322** 个 / OpenRouter **369** 个模型（469 条目录条目）。两源共有 HF∩LS **165**、HF∩OR **159**、LS∩OR **151**、三源共同 **116** 个。
+> **三源覆盖度（全量口径，不受上方时间窗口约束）**：HF **1400** 个模型 / LLM Stats **387** 个 / OpenRouter **367** 个模型（468 条目录条目）。两源共有 HF∩LS **242**、HF∩OR **193**、LS∩OR **167**、三源共同 **146** 个。
 >
 > **本章只对「同一基准」的 HF × LLM Stats 配对计算 ρ**（下表 15 组）。OpenRouter 侧是 Artificial Analysis 三指数 + Design Arena + 价格目录，与 HF 侧没有同一基准可配对——跨基准算 ρ 属伪结论，故不纳入；跨源并列属性见界面「多源对照」页（同一模型在三源的表现并列展示，不合成排名）。**模型名匹配是启发式归一化，未匹配 ≠ 该源没有该模型。**
 
@@ -166,27 +166,27 @@
 
 | 对照基准 | HF 模型数 | LLM Stats 模型数 | 共同模型 | Spearman ρ | 数据日期（HF / LS） |
 |---|---:|---:|---:|---:|---|
-| SWE-Bench Verified | 30 | 30 | 9 | 0.717 | 2026-11-11 / 2026-11-11 |
-| SWE-Bench Pro | 30 | 30 | 9 | 1.000 | 2026-11-11 / 2026-11-11 |
-| SWE-Bench Multilingual | 30 | 30 | 11 | 0.909 | 2026-11-11 / 2026-11-11 |
-| Terminal-Bench 2.1 | 30 | 30 | 10 | 0.988 | 2026-11-11 / 2026-11-11 |
-| DeepSWE（同族） | 29 | 29 | 4 | 1.000 | 2026-11-11 / 2026-11-11 |
-| GPQA | 30 | 30 | 8 | 1.000 | 2026-11-11 / 2026-11-11 |
-| MMLU-Pro | 28 | 28 | 11 | 0.973 | 2026-11-11 / 2026-11-11 |
-| Humanity's Last Exam | 29 | 30 | 10 | 0.745 | 2026-11-11 / 2026-11-11 |
-| AIME 2026 | 30 | 28 | 11 | 0.945 | 2026-11-11 / 2026-11-11 |
-| MMMU-Pro | 13 | 30 | 3 | 1.000 | 2026-11-11 / 2026-11-11 |
-| 编程能力（偏好 vs 综合，口径不同） | 26 | 27 | 12 | 0.245 | 2026-11-09 / 2026-11-11 |
-| Toolathlon（工具编排） | 18 | 30 | 7 | 0.750 | 2026-11-11 / 2026-11-11 |
-| Terminal-Bench 2.0 | 29 | 30 | 8 | 1.000 | 2026-11-11 / 2026-11-11 |
-| ScreenSpot Pro（GUI 定位） | 30 | 27 | 7 | 1.000 | 2026-11-11 / 2026-11-11 |
-| GSM8K | 28 | 30 | 2 | — | 2026-11-11 / 2026-11-11 |
+| SWE-Bench Verified | 66 | 122 | 27 | 0.907 | 2026-11-13 / 2026-11-12 |
+| SWE-Bench Pro | 54 | 64 | 23 | 1.000 | 2026-11-13 / 2026-11-12 |
+| SWE-Bench Multilingual | 34 | 50 | 14 | 0.956 | 2026-11-13 / 2026-11-12 |
+| Terminal-Bench 2.1 | 38 | 56 | 15 | 0.996 | 2026-11-13 / 2026-11-12 |
+| DeepSWE（同族） | 32 | 53 | 10 | 1.000 | 2026-11-13 / 2026-11-12 |
+| GPQA | 103 | 254 | 32 | 0.985 | 2026-11-13 / 2026-11-12 |
+| MMLU-Pro | 160 | 137 | 27 | 0.994 | 2026-11-13 / 2026-11-12 |
+| Humanity's Last Exam | 68 | 115 | 31 | 0.892 | 2026-11-13 / 2026-11-12 |
+| AIME 2026 | 38 | 28 | 11 | 0.945 | 2026-11-13 / 2026-11-12 |
+| MMMU-Pro | 13 | 76 | 7 | 1.000 | 2026-11-13 / 2026-11-12 |
+| 编程能力（偏好 vs 综合，口径不同） | 360 | 47 | 30 | 0.393 | 2026-11-09 / 2026-11-12 |
+| Toolathlon（工具编排） | 18 | 40 | 7 | 0.714 | 2026-11-13 / 2026-11-12 |
+| Terminal-Bench 2.0 | 40 | 52 | 19 | 0.982 | 2026-11-13 / 2026-11-12 |
+| ScreenSpot Pro（GUI 定位） | 31 | 27 | 7 | 1.000 | 2026-11-13 / 2026-11-12 |
+| GSM8K | 28 | 47 | 3 | 1.000 | 2026-11-13 / 2026-11-12 |
 
 ### SWE-Bench Verified
 
-- HF 榜：代码与软件工程·SWE-bench/SWE-bench_Verified（30 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · SWE-Bench Verified（30 个模型，2026-11-11）
-- 共同模型：9 个；Spearman ρ = 0.717
+- HF 榜：代码与软件工程·SWE-bench/SWE-bench_Verified（66 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · SWE-Bench Verified（122 个模型，2026-11-12）
+- 共同模型：27 个；Spearman ρ = 0.907
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -198,13 +198,31 @@
 | tencent/Hy3 | 14 | 78.0 | 24 | 78.0 | -10 |
 | zai-org/GLM-5 | 15 | 77.8 | 27 | 77.8 | -12 |
 | thinkingmachines/Inkling | 17 | 77.6 | 29 | 77.6 | -12 |
+| Qwen/Qwen3.6-27B | 18 | 77.2 | 32 | 77.2 | -14 |
+| Qwen/Qwen3.5-397B-A17B | 19 | 76.4 | 35 | 76.4 | -16 |
+| meta-models/Muse-Glimmer-30B | 20 | 76.0 | 40 | 76.0 | -20 |
 | MiniMaxAI/MiniMax-M2.5 | 21 | 75.8 | 17 | 80.2 | +4 |
+| stepfun-ai/Step-3.5-Flash | 26 | 74.4 | 46 | 74.4 | -20 |
+| MiniMaxAI/MiniMax-M2.1 | 29 | 74.0 | 83 | 67.0 | -54 |
+| zai-org/GLM-4.7 | 31 | 73.8 | 47 | 73.8 | -16 |
+| XiaomiMiMo/MiMo-V2-Flash | 32 | 73.4 | 51 | 73.4 | -19 |
+| Qwen/Qwen3.6-35B-A3B | 33 | 73.4 | 52 | 73.4 | -19 |
+| Qwen/Qwen3.5-27B | 34 | 72.4 | 60 | 72.4 | -26 |
+| Qwen/Qwen3.5-122B-A10B | 36 | 72.0 | 61 | 72.0 | -25 |
+| moonshotai/Kimi-K2-Thinking | 38 | 71.3 | 63 | 71.3 | -25 |
+| poolside/Laguna-XS-2.1 | 40 | 70.9 | 65 | 70.9 | -25 |
+| moonshotai/Kimi-K2.5 | 41 | 70.8 | 33 | 76.8 | +8 |
+| MiniMaxAI/MiniMax-M2 | 47 | 69.4 | 75 | 69.4 | -28 |
+| CohereLabs/North-Mini-Code-1.0 | 50 | 67.6 | 81 | 67.6 | -31 |
+| zai-org/GLM-4.5 | 52 | 64.2 | 88 | 64.2 | -36 |
+| zai-org/GLM-4.7-Flash | 61 | 59.2 | 95 | 59.2 | -34 |
+| zai-org/GLM-4.5-Air | 62 | 57.6 | 96 | 57.6 | -34 |
 
 ### SWE-Bench Pro
 
-- HF 榜：代码与软件工程·ScaleAI/SWE-bench_Pro（30 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · SWE-Bench Pro（30 个模型，2026-11-11）
-- 共同模型：9 个；Spearman ρ = 1.000
+- HF 榜：代码与软件工程·ScaleAI/SWE-bench_Pro（54 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · SWE-Bench Pro（64 个模型，2026-11-12）
+- 共同模型：23 个；Spearman ρ = 1.000
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -217,12 +235,26 @@
 | moonshotai/Kimi-K2.6 | 20 | 58.6 | 27 | 58.6 | -7 |
 | zai-org/GLM-5.1 | 21 | 58.4 | 28 | 58.4 | -7 |
 | tencent/Hy3 | 23 | 57.9 | 29 | 57.9 | -6 |
+| XiaomiMiMo/MiMo-V2.5-Pro | 24 | 57.2 | 33 | 57.2 | -9 |
+| inclusionAI/Ling-3.0-flash | 25 | 56.6 | 36 | 56.6 | -11 |
+| stepfun-ai/Step-3.7-Flash | 26 | 56.3 | 39 | 56.3 | -13 |
+| MiniMaxAI/MiniMax-M2.7 | 27 | 56.2 | 40 | 56.2 | -13 |
+| XiaomiMiMo/MiMo-V2.5 | 28 | 56.1 | 41 | 56.1 | -13 |
+| thinkingmachines/Inkling-Small | 29 | 55.9 | 42 | 55.9 | -13 |
+| MiniMaxAI/MiniMax-M2.5 | 30 | 55.4 | 43 | 55.4 | -13 |
+| Qwen/Qwen3.6-27B | 34 | 53.5 | 49 | 53.5 | -15 |
+| deepseek-ai/DeepSeek-V4-Flash | 35 | 52.6 | 54 | 52.3 | -19 |
+| meta-models/Muse-Glimmer-30B | 37 | 51.2 | 56 | 51.2 | -19 |
+| moonshotai/Kimi-K2.5 | 38 | 50.7 | 58 | 50.7 | -20 |
+| Qwen/Qwen3.6-35B-A3B | 40 | 49.5 | 59 | 49.5 | -19 |
+| poolside/Laguna-XS-2.1 | 42 | 47.6 | 60 | 47.6 | -18 |
+| CohereLabs/North-Mini-Code-1.0 | 48 | 40.2 | 62 | 40.2 | -14 |
 
 ### SWE-Bench Multilingual
 
-- HF 榜：代码与软件工程·SWE-bench/SWE-bench_Multilingual（30 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · SWE-Bench Multilingual（30 个模型，2026-11-11）
-- 共同模型：11 个；Spearman ρ = 0.909
+- HF 榜：代码与软件工程·SWE-bench/SWE-bench_Multilingual（34 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · SWE-Bench Multilingual（50 个模型，2026-11-12）
+- 共同模型：14 个；Spearman ρ = 0.956
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -237,44 +269,58 @@
 | XiaomiMiMo/MiMo-V2-Flash | 18 | 71.7 | 26 | 71.7 | -8 |
 | Qwen/Qwen3.6-27B | 20 | 71.3 | 27 | 71.3 | -7 |
 | Qwen/Qwen3.5-397B-A17B | 21 | 69.3 | 30 | 69.3 | -9 |
+| Qwen/Qwen3.6-35B-A3B | 25 | 67.2 | 33 | 67.2 | -8 |
+| poolside/Laguna-XS-2.1 | 27 | 63.1 | 37 | 63.1 | -10 |
+| moonshotai/Kimi-K2-Instruct | 31 | 47.3 | 44 | 47.3 | -13 |
 
 ### Terminal-Bench 2.1
 
-- HF 榜：终端与技能 Agent·harborframework/terminal-bench-2.1（30 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · Terminal-Bench 2.1（30 个模型，2026-11-11）
-- 共同模型：10 个；Spearman ρ = 0.988
+- HF 榜：终端与技能 Agent·harborframework/terminal-bench-2.1（38 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · Terminal-Bench 2.1（56 个模型，2026-11-12）
+- 共同模型：15 个；Spearman ρ = 0.996
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
 | deepseek-ai/DeepSeek-V4.1-Flash | 1 | 90.6 | 2 | 90.6 | -1 |
-| zai-org/GLM-5.3 | 3 | 88.2 | 9 | 88.2 | -6 |
-| deepseek-ai/DeepSeek-V4-Pro-0813 | 4 | 87.9 | 10 | 87.9 | -6 |
-| tencent/Hy4-preview | 8 | 85.4 | 15 | 85.4 | -7 |
-| zai-org/GLM-5.3-Flash | 9 | 84.3 | 17 | 84.3 | -8 |
-| deepseek-ai/DeepSeek-V4-Flash-Vision-Exp | 11 | 83.9 | 19 | 83.9 | -8 |
-| zai-org/GLM-5.2 | 12 | 82.7 | 23 | 82.7 | -11 |
-| deepseek-ai/DeepSeek-V4-Flash-0731 | 13 | 82.7 | 22 | 82.7 | -9 |
-| Qwen/Qwen3.8-27B | 22 | 73.0 | 29 | 73.0 | -7 |
-| tencent/Hy3 | 23 | 71.7 | 30 | 71.7 | -7 |
+| zai-org/GLM-5.3 | 3 | 88.2 | 10 | 88.2 | -7 |
+| deepseek-ai/DeepSeek-V4-Pro-0813 | 4 | 87.9 | 11 | 87.9 | -7 |
+| tencent/Hy4-preview | 8 | 85.4 | 16 | 85.4 | -8 |
+| zai-org/GLM-5.3-Flash | 9 | 84.3 | 18 | 84.3 | -9 |
+| deepseek-ai/DeepSeek-V4-Flash-Vision-Exp | 11 | 83.9 | 20 | 83.9 | -9 |
+| zai-org/GLM-5.2 | 12 | 82.7 | 24 | 82.7 | -12 |
+| deepseek-ai/DeepSeek-V4-Flash-0731 | 13 | 82.7 | 23 | 82.7 | -10 |
+| Qwen/Qwen3.8-27B | 22 | 73.0 | 30 | 73.0 | -8 |
+| tencent/Hy3 | 23 | 71.7 | 31 | 71.7 | -8 |
+| poolside/Laguna-S-2.1 | 25 | 70.2 | 34 | 70.2 | -9 |
+| thinkingmachines/Inkling-Small | 27 | 64.7 | 38 | 64.7 | -11 |
+| thinkingmachines/Inkling | 29 | 63.8 | 39 | 63.8 | -10 |
+| stepfun-ai/Step-3.7-Flash | 31 | 59.5 | 42 | 59.5 | -11 |
+| meta-models/Muse-Glimmer-30B | 35 | 51.7 | 48 | 51.7 | -13 |
 
 ### DeepSWE（同族）
 
-- HF 榜：代码与软件工程·datacurve/deep-swe（29 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · DeepSWE 1.1（29 个模型，2026-11-11）
-- 共同模型：4 个；Spearman ρ = 1.000
+- HF 榜：代码与软件工程·datacurve/deep-swe（32 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · DeepSWE 1.1（53 个模型，2026-11-12）
+- 共同模型：10 个；Spearman ρ = 1.000
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
 | deepseek-ai/DeepSeek-V4.1-Flash | 4 | 74.2 | 10 | 74.2 | -6 |
 | MiniMaxAI/MiniMax-M3.1-Flash | 5 | 73.7 | 12 | 73.7 | -7 |
-| moonshotai/Kimi-K3 | 10 | 67.5 | 21 | 69.0 | -11 |
-| zai-org/GLM-5.3 | 11 | 66.9 | 27 | 66.9 | -16 |
+| moonshotai/Kimi-K3 | 10 | 67.5 | 22 | 69.0 | -12 |
+| zai-org/GLM-5.3 | 11 | 66.9 | 28 | 66.9 | -17 |
+| zai-org/GLM-5.3-Flash | 13 | 63.4 | 33 | 63.4 | -20 |
+| Qwen/Qwen3.8-Flash-Next | 19 | 58.7 | 40 | 58.7 | -21 |
+| zai-org/GLM-5.2 | 27 | 46.2 | 47 | 44.0 | -20 |
+| Qwen/Qwen3.8-27B | 29 | 42.2 | 49 | 42.2 | -20 |
+| poolside/Laguna-S-2.1 | 30 | 40.4 | 50 | 40.4 | -20 |
+| moonshotai/Kimi-K2.7-Code | 31 | 30.5 | 52 | 31.0 | -21 |
 
 ### GPQA
 
-- HF 榜：科学与知识·Idavidrein/gpqa（30 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · GPQA（30 个模型，2026-11-11）
-- 共同模型：8 个；Spearman ρ = 1.000
+- HF 榜：科学与知识·Idavidrein/gpqa（103 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · GPQA（254 个模型，2026-11-12）
+- 共同模型：32 个；Spearman ρ = 0.985
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -286,12 +332,36 @@
 | deepseek-ai/DeepSeek-V4.1-Flash | 11 | 90.9 | 25 | 90.9 | -14 |
 | moonshotai/Kimi-K2.6 | 13 | 90.5 | 27 | 90.5 | -14 |
 | tencent/Hy3 | 14 | 90.4 | 29 | 90.4 | -15 |
+| thinkingmachines/Inkling-Small | 18 | 89.5 | 36 | 89.5 | -18 |
+| Qwen/Qwen3.8-27B | 20 | 89.2 | 39 | 89.2 | -19 |
+| Qwen/Qwen3.5-397B-A17B | 24 | 88.4 | 44 | 88.4 | -20 |
+| deepseek-ai/DeepSeek-V4-Flash | 28 | 88.1 | 56 | 87.4 | -28 |
+| Qwen/Qwen3.6-27B | 31 | 87.8 | 52 | 87.8 | -21 |
+| moonshotai/Kimi-K2.5 | 32 | 87.6 | 53 | 87.6 | -21 |
+| Qwen/Qwen3.5-122B-A10B | 37 | 86.6 | 62 | 86.6 | -25 |
+| zai-org/GLM-5.1 | 41 | 86.2 | 65 | 86.2 | -24 |
+| Qwen/Qwen3.6-35B-A3B | 44 | 86.0 | 66 | 86.0 | -22 |
+| zai-org/GLM-4.7 | 46 | 85.7 | 67 | 85.7 | -21 |
+| Qwen/Qwen3.5-27B | 48 | 85.5 | 71 | 85.5 | -23 |
+| moonshotai/Kimi-K2-Thinking | 52 | 84.5 | 77 | 84.5 | -25 |
+| meta-models/Muse-Glimmer-30B | 57 | 83.5 | 84 | 83.5 | -27 |
+| XiaomiMiMo/MiMo-V2-Flash | 58 | 83.3 | 83 | 83.7 | -25 |
+| openai/gpt-oss-120b | 63 | 80.9 | 108 | 80.1 | -45 |
+| MiniMaxAI/MiniMax-M2.1 | 64 | 80.8 | 102 | 81.0 | -38 |
+| meituan-longcat/LongCat-Flash-Thinking-2601 | 65 | 80.5 | 107 | 80.5 | -42 |
+| LGAI-EXAONE/EXAONE-4.5-33B | 66 | 80.5 | 106 | 80.5 | -40 |
+| zai-org/GLM-4.7-Flash | 73 | 75.2 | 127 | 75.2 | -54 |
+| openai/gpt-oss-20b | 75 | 74.2 | 146 | 71.5 | -71 |
+| zai-org/GLM-4.5-Air | 79 | 71.7 | 130 | 75.0 | -51 |
+| deepseek-ai/DeepSeek-R1 | 80 | 71.5 | 100 | 81.0 | -20 |
+| XiaomiMiMo/MiMo-V2.5-Pro | 83 | 66.7 | 165 | 66.7 | -82 |
+| deepseek-ai/DeepSeek-V3 | 86 | 58.2 | 187 | 59.1 | -101 |
 
 ### MMLU-Pro
 
-- HF 榜：科学与知识·TIGER-Lab/MMLU-Pro（28 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · MMLU-Pro（28 个模型，2026-11-11）
-- 共同模型：11 个；Spearman ρ = 0.973
+- HF 榜：科学与知识·TIGER-Lab/MMLU-Pro（160 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · MMLU-Pro（137 个模型，2026-11-12）
+- 共同模型：27 个；Spearman ρ = 0.994
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -306,12 +376,28 @@
 | XiaomiMiMo/MiMo-V2-Flash | 20 | 84.9 | 26 | 84.9 | -6 |
 | zai-org/GLM-4.5 | 21 | 84.6 | 28 | 84.6 | -7 |
 | deepseek-ai/DeepSeek-R1 | 24 | 84.0 | 22 | 85.0 | +2 |
+| Qwen/Qwen3-VL-235B-A22B-Thinking | 25 | 83.8 | 31 | 83.8 | -6 |
+| LGAI-EXAONE/K-EXAONE-236B-A23B | 26 | 83.8 | 32 | 83.8 | -6 |
+| LGAI-EXAONE/EXAONE-4.5-33B | 31 | 83.3 | 36 | 83.3 | -5 |
+| Qwen/Qwen3-235B-A22B-Instruct-2507 | 32 | 83.0 | 37 | 83.0 | -5 |
+| meituan-longcat/LongCat-Flash-Chat | 34 | 82.7 | 39 | 82.7 | -5 |
+| MiniMaxAI/MiniMax-M2 | 35 | 82.0 | 45 | 82.0 | -10 |
+| zai-org/GLM-4.5-Air | 40 | 81.4 | 50 | 81.4 | -10 |
+| MiniMaxAI/MiniMax-M1-40k | 42 | 81.1 | 59 | 80.6 | -17 |
+| moonshotai/Kimi-K2-Instruct | 44 | 81.0 | 53 | 81.1 | -9 |
+| meituan-longcat/LongCat-Flash-Lite | 51 | 78.3 | 66 | 78.3 | -15 |
+| microsoft/phi-4 | 59 | 70.4 | 89 | 70.4 | -30 |
+| XiaomiMiMo/MiMo-V2.5-Pro | 63 | 68.5 | 96 | 68.5 | -33 |
+| Qwen/Qwen3-235B-A22B | 64 | 68.2 | 98 | 68.2 | -34 |
+| deepseek-ai/DeepSeek-V3 | 71 | 64.4 | 76 | 75.9 | -5 |
+| microsoft/Phi-3.5-mini-instruct | 105 | 47.9 | 126 | 47.4 | -21 |
+| Qwen/Qwen2.5-Omni-7B | 106 | 47.0 | 128 | 47.0 | -22 |
 
 ### Humanity's Last Exam
 
-- HF 榜：科学与知识·cais/hle（29 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · Humanity's Last Exam（30 个模型，2026-11-11）
-- 共同模型：10 个；Spearman ρ = 0.745
+- HF 榜：科学与知识·cais/hle（68 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · Humanity's Last Exam（115 个模型，2026-11-12）
+- 共同模型：31 个；Spearman ρ = 0.892
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -320,16 +406,37 @@
 | moonshotai/Kimi-K3 | 6 | 56.0 | 13 | 56.0 | -7 |
 | zai-org/GLM-5.3-Flash | 8 | 55.3 | 15 | 55.3 | -7 |
 | zai-org/GLM-5.2 | 10 | 54.7 | 16 | 54.7 | -6 |
+| moonshotai/Kimi-K2.6 | 11 | 54.0 | 49 | 36.4 | -38 |
 | zai-org/GLM-5.1 | 14 | 52.3 | 20 | 52.3 | -6 |
 | moonshotai/Kimi-K2.5 | 18 | 50.2 | 26 | 50.2 | -8 |
 | Qwen/Qwen3.5-27B | 19 | 48.5 | 28 | 48.5 | -9 |
+| Qwen/Qwen3.5-397B-A17B | 20 | 48.3 | 62 | 28.7 | -42 |
+| XiaomiMiMo/MiMo-V2.5-Pro | 22 | 48.0 | 55 | 34.0 | -33 |
 | Qwen/Qwen3.5-122B-A10B | 24 | 47.5 | 30 | 47.5 | -6 |
 | moonshotai/Kimi-K2-Thinking | 26 | 44.9 | 24 | 51.0 | +2 |
+| deepseek-ai/DeepSeek-V4.1-Flash-1017 | 27 | 44.0 | 47 | 36.8 | -20 |
+| zai-org/GLM-4.7 | 30 | 42.8 | 37 | 42.8 | -7 |
+| deepseek-ai/DeepSeek-V4-Pro | 32 | 37.7 | 8 | 60.0 | +24 |
+| Qwen/Qwen3.8-Flash-Next | 37 | 35.9 | 52 | 35.9 | -15 |
+| deepseek-ai/DeepSeek-V4-Flash | 38 | 34.8 | 41 | 40.3 | -3 |
+| thinkingmachines/Inkling-Small | 41 | 31.6 | 58 | 31.6 | -17 |
+| Qwen/Qwen3.8-27B | 42 | 30.8 | 59 | 30.8 | -17 |
+| Qwen/Qwen3.6-27B | 48 | 24.0 | 71 | 24.0 | -23 |
+| MiniMaxAI/MiniMax-M2.1 | 53 | 22.2 | 75 | 22.0 | -22 |
+| XiaomiMiMo/MiMo-V2-Flash | 54 | 22.1 | 73 | 22.1 | -19 |
+| meta-models/Muse-Glimmer-30B | 55 | 22.0 | 74 | 22.0 | -19 |
+| Qwen/Qwen3.6-35B-A3B | 57 | 21.4 | 77 | 21.4 | -20 |
+| openai/gpt-oss-120b | 59 | 19.0 | 91 | 14.9 | -32 |
+| openai/gpt-oss-20b | 60 | 17.3 | 103 | 10.9 | -43 |
+| zai-org/GLM-4.7-Flash | 61 | 14.4 | 94 | 14.4 | -33 |
+| MiniMaxAI/MiniMax-M2 | 63 | 12.5 | 98 | 12.5 | -35 |
+| zai-org/GLM-4.5 | 69 | 8.3 | 95 | 14.4 | -26 |
+| zai-org/GLM-4.5-Air | 70 | 8.1 | 105 | 10.6 | -35 |
 
 ### AIME 2026
 
-- HF 榜：数学·MathArena/aime_2026（30 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · AIME 2026（28 个模型，2026-11-11）
+- HF 榜：数学·MathArena/aime_2026（38 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · AIME 2026（28 个模型，2026-11-12）
 - 共同模型：11 个；Spearman ρ = 0.945
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
@@ -348,42 +455,64 @@
 
 ### MMMU-Pro
 
-- HF 榜：视觉与视频·MMMU/MMMU_Pro（13 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · MMMU-Pro（30 个模型，2026-11-11）
-- 共同模型：3 个；Spearman ρ = 1.000
+- HF 榜：视觉与视频·MMMU/MMMU_Pro（13 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · MMMU-Pro（76 个模型，2026-11-12）
+- 共同模型：7 个；Spearman ρ = 1.000
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
 | moonshotai/Kimi-K3.1-Pro | 1 | 90.0 | 2 | 84.1 | -1 |
 | moonshotai/Kimi-K2.6 | 3 | 79.4 | 17 | 80.1 | -14 |
 | moonshotai/Kimi-K2.5 | 4 | 78.5 | 21 | 78.5 | -17 |
+| Qwen/Qwen3.6-27B | 6 | 75.8 | 33 | 75.8 | -27 |
+| Qwen/Qwen3.6-35B-A3B | 7 | 75.3 | 35 | 75.3 | -28 |
+| Qwen/Qwen3.5-27B | 8 | 75.0 | 37 | 75.0 | -29 |
+| Qwen/Qwen2.5-VL-7B-Instruct | 10 | 34.3 | 73 | 38.3 | -63 |
 
 ### 编程能力（偏好 vs 综合，口径不同）
 
-- HF 榜：LMArena 文本·主榜·编程(Coding)（26 个模型，2026-11-09）
-- LLM Stats 榜：LLM Stats 综合榜 · 代码与软件工程（27 个模型，2026-11-11）
-- 共同模型：12 个；Spearman ρ = 0.245
+- HF 榜：LMArena 文本·主榜·编程(Coding)（360 个模型，2026-11-09）
+- LLM Stats 榜：LLM Stats 综合榜 · 代码与软件工程（47 个模型，2026-11-12）
+- 共同模型：30 个；Spearman ρ = 0.393
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
-| Gemini 4 Carbon (High) | 1 | 1563.4 | 4 | 46.4 | -3 |
-| Claude Opus 5.5 (High) | 2 | 1542.2 | 2 | 48.8 | +0 |
-| Gemini 4 Argon (High) | 3 | 1540.0 | 10 | 42.3 | -7 |
-| MiMo-V2.6-Pro | 5 | 1533.1 | 23 | 38.3 | -18 |
-| Claude Opus 5 (High) | 7 | 1531.1 | 20 | 38.8 | -13 |
-| Claude Fable 5 (High) | 11 | 1518.6 | 8 | 43.0 | +3 |
-| Muse Wonder (Max) | 12 | 1517.4 | 13 | 40.4 | -1 |
-| Muse Spark 1.3 (Max) | 16 | 1507.9 | 18 | 39.0 | -2 |
-| Kimi K3 (Max) | 18 | 1505.5 | 15 | 40.0 | +3 |
-| DeepSeek-V4.1-Flash-20260910 (Max) | 20 | 1503.4 | 16 | 39.8 | +4 |
-| Claude Sonnet 5.5 (xHigh) | 25 | 1500.2 | 3 | 47.1 | +22 |
-| GLM-5.3 (Max) | 26 | 1499.0 | 17 | 39.1 | +9 |
+| Gemini 4 Carbon (High) | 1 | 1563.4 | 4 | 45.6 | -3 |
+| Claude Opus 5.5 (High) | 2 | 1542.2 | 2 | 48.0 | +0 |
+| Gemini 4 Argon (High) | 3 | 1540.0 | 10 | 41.4 | -7 |
+| MiMo-V2.6-Pro | 5 | 1533.1 | 24 | 37.2 | -19 |
+| Claude Opus 5 (High) | 7 | 1531.1 | 21 | 37.5 | -14 |
+| Claude Fable 5.1 (Max) | 9 | 1527.0 | 38 | 34.5 | -29 |
+| Claude Fable 5 (High) | 11 | 1518.6 | 8 | 41.9 | +3 |
+| Muse Wonder (Max) | 12 | 1517.4 | 13 | 39.3 | -1 |
+| Claude Opus 4.7 | 13 | 1515.3 | 39 | 34.1 | -26 |
+| Gemini 3.8 Flash (High) | 14 | 1510.6 | 44 | 32.8 | -30 |
+| Muse Spark 1.3 (Max) | 16 | 1507.9 | 22 | 37.5 | -6 |
+| Kimi K3 (Max) | 18 | 1505.5 | 14 | 38.7 | +4 |
+| DeepSeek-V4.1-Flash-20260910 (Max) | 20 | 1503.4 | 16 | 38.6 | +4 |
+| Qwen3.8-Max | 22 | 1502.6 | 31 | 36.0 | -9 |
+| Claude Sonnet 5.5 (xHigh) | 25 | 1500.2 | 3 | 46.2 | +22 |
+| GLM-5.3 (Max) | 26 | 1499.0 | 19 | 37.8 | +7 |
+| GPT-5.6 Sol (xHigh) | 32 | 1495.2 | 12 | 40.4 | +20 |
+| GPT-6 Astra (Max) | 33 | 1494.4 | 6 | 44.1 | +27 |
+| Kimi K2.6 | 38 | 1488.9 | 48 | 32.4 | -10 |
+| Claude Opus 4.8 | 44 | 1486.4 | 20 | 37.6 | +24 |
+| GPT-6.1 Sol (Max) | 45 | 1486.0 | 17 | 38.0 | +28 |
+| GPT-5.6 Terra (xHigh) | 47 | 1485.6 | 25 | 37.0 | +22 |
+| Claude Sonnet 5 (High) | 51 | 1483.2 | 43 | 32.9 | +8 |
+| GPT-5.5 | 52 | 1482.6 | 37 | 34.5 | +15 |
+| Kimi K3.1 Pro (Max) | 60 | 1476.7 | 11 | 40.9 | +49 |
+| DeepSeek-V4-Pro (High, 20260813) | 75 | 1467.3 | 28 | 36.7 | +47 |
+| Mistral Large 4 | 90 | 1456.8 | 35 | 34.8 | +55 |
+| Inkling 2 Small | 91 | 1456.6 | 30 | 36.1 | +61 |
+| Claude Haiku 5.5 (High) | 96 | 1454.1 | 23 | 37.5 | +73 |
+| Grok 4.7 (xHigh) | 148 | 1425.0 | 41 | 33.2 | +107 |
 
 ### Toolathlon（工具编排）
 
-- HF 榜：终端与技能 Agent·hkust-nlp/Toolathlon（18 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · Toolathlon（工具编排）（30 个模型，2026-11-11）
-- 共同模型：7 个；Spearman ρ = 0.750
+- HF 榜：终端与技能 Agent·hkust-nlp/Toolathlon（18 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · Toolathlon（工具编排）（40 个模型，2026-11-12）
+- 共同模型：7 个；Spearman ρ = 0.714
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -392,14 +521,14 @@
 | tencent/Hy4-preview | 6 | 74.1 | 3 | 74.1 | +3 |
 | Qwen/Qwen3.8-Flash-Next | 8 | 73.5 | 6 | 73.5 | +2 |
 | zai-org/GLM-5.3 | 9 | 73.0 | 8 | 73.0 | +1 |
-| deepseek-ai/DeepSeek-V4-Flash-0731 | 13 | 70.3 | 10 | 70.3 | +3 |
+| deepseek-ai/DeepSeek-V4-Flash-0731 | 13 | 70.3 | 31 | 43.5 | -18 |
 | poolside/Laguna-S-2.1 | 16 | 49.7 | 23 | 49.7 | -7 |
 
 ### Terminal-Bench 2.0
 
-- HF 榜：终端与技能 Agent·harborframework/terminal-bench-2.0（29 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · Terminal-Bench 2.0（30 个模型，2026-11-11）
-- 共同模型：8 个；Spearman ρ = 1.000
+- HF 榜：终端与技能 Agent·harborframework/terminal-bench-2.0（40 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · Terminal-Bench 2.0（52 个模型，2026-11-12）
+- 共同模型：19 个；Spearman ρ = 0.982
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -410,12 +539,23 @@
 | Qwen/Qwen3.6-27B | 8 | 59.3 | 21 | 59.3 | -13 |
 | MiniMaxAI/MiniMax-M2.7 | 9 | 57.0 | 26 | 57.0 | -17 |
 | deepseek-ai/DeepSeek-V4-Flash | 10 | 56.9 | 28 | 56.6 | -18 |
+| Qwen/Qwen3.5-397B-A17B | 12 | 52.5 | 33 | 52.5 | -21 |
 | zai-org/GLM-5 | 13 | 52.4 | 29 | 56.2 | -16 |
+| Qwen/Qwen3.6-35B-A3B | 14 | 51.5 | 34 | 51.5 | -20 |
+| stepfun-ai/Step-3.5-Flash | 15 | 51.0 | 35 | 51.0 | -20 |
+| Qwen/Qwen3.5-122B-A10B | 16 | 49.4 | 37 | 49.4 | -21 |
+| moonshotai/Kimi-K2.5 | 18 | 43.2 | 36 | 50.8 | -18 |
+| Qwen/Qwen3.5-27B | 19 | 41.6 | 44 | 41.6 | -25 |
+| XiaomiMiMo/MiMo-V2-Flash | 21 | 38.5 | 47 | 38.5 | -26 |
+| poolside/Laguna-XS-2.1 | 22 | 37.5 | 48 | 37.5 | -26 |
+| CohereLabs/North-Mini-Code-1.0 | 24 | 36.0 | 50 | 36.0 | -26 |
+| zai-org/GLM-4.7 | 27 | 33.4 | 45 | 41.0 | -18 |
+| Qwen/Qwen3-Coder-480B-A35B-Instruct | 37 | 23.9 | 49 | 37.5 | -12 |
 
 ### ScreenSpot Pro（GUI 定位）
 
-- HF 榜：视觉与视频·likaixin/ScreenSpot-Pro（30 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · ScreenSpot Pro（GUI 定位）（27 个模型，2026-11-11）
+- HF 榜：视觉与视频·likaixin/ScreenSpot-Pro（31 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · ScreenSpot Pro（GUI 定位）（27 个模型，2026-11-12）
 - 共同模型：7 个；Spearman ρ = 1.000
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
@@ -430,14 +570,15 @@
 
 ### GSM8K
 
-- HF 榜：数学·openai/gsm8k（28 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · GSM8K（30 个模型，2026-11-11）
-- 共同模型：2 个；Spearman ρ = —
+- HF 榜：数学·openai/gsm8k（28 个模型，2026-11-13）
+- LLM Stats 榜：LLM Stats 基准榜 · GSM8K（47 个模型，2026-11-12）
+- 共同模型：3 个；Spearman ρ = 1.000
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
 | XiaomiMiMo/MiMo-V2.5-Pro | 1 | 99.6 | 1 | 99.6 | +0 |
 | Qwen/Qwen2.5-Omni-7B | 13 | 88.7 | 29 | 88.7 | -16 |
+| microsoft/Phi-3.5-mini-instruct | 16 | 86.2 | 33 | 86.2 | -17 |
 
 ## 目录
 
@@ -445,49 +586,49 @@
   - 综合/其他·ARTPARK-IISc/Vaani-Benchmark-V1.0（11 条）
   - 文档与 OCR·Delores-Lin/MDPBench（18 条）
   - 决策与安全·FutureMa/EvasionBench（5 条）
-  - 科学与知识·Idavidrein/gpqa（30 条）
+  - 科学与知识·Idavidrein/gpqa（105 条）
   - 终端与技能 Agent·IntelligenceLab/Long-Horizon-Terminal-Bench（9 条）
   - 视觉与视频·InternScience/ResearchClawBench（7 条）
   - 法律·LEXam-Benchmark/LEXam（10 条）
   - 文档与 OCR·LiquidAI/ifstruct-v1.0（6 条）
   - 决策与安全·LocalLLaMA/typed-decisions（9 条）
-  - 综合/其他·MBZUAI/longshot-bench（30 条）
+  - 综合/其他·MBZUAI/longshot-bench（67 条）
   - 视觉与视频·MME-Benchmarks/Video-MME-v2（5 条）
   - 视觉与视频·MMMU/MMMU_Pro（13 条）
-  - 数学·MathArena/aime_2026（30 条）
+  - 数学·MathArena/aime_2026（38 条）
   - 数学·MathArena/hmmt_feb_2026（25 条）
   - 文档与 OCR·PaddlePaddle/Real5-OmniDocBench（18 条）
-  - 代码与软件工程·SWE-bench/SWE-bench_Multilingual（30 条）
-  - 代码与软件工程·SWE-bench/SWE-bench_Verified（30 条）
-  - 代码与软件工程·ScaleAI/SWE-bench_Pro（30 条）
-  - 科学与知识·TIGER-Lab/MMLU-Pro（30 条）
+  - 代码与软件工程·SWE-bench/SWE-bench_Multilingual（34 条）
+  - 代码与软件工程·SWE-bench/SWE-bench_Verified（68 条）
+  - 代码与软件工程·ScaleAI/SWE-bench_Pro（55 条）
+  - 科学与知识·TIGER-Lab/MMLU-Pro（163 条）
   - 视觉与视频·VCLab-PolyU/OmniCompass（26 条）
   - 长程 Agent·VLABench/vlabench_primitive_ft_lerobot_video（1 条）
   - 长程 Agent·actava/chi-bench（3 条）
   - 长程 Agent·agents-last-exam/agents-last-exam（9 条）
   - 文档与 OCR·allenai/olmOCR-bench（24 条）
   - 终端与技能 Agent·benchflow/skillsbench（12 条）
-  - 科学与知识·cais/hle（30 条）
+  - 科学与知识·cais/hle（70 条）
   - 长程 Agent·claw-eval/Claw-Eval（21 条）
   - 代码与软件工程·collinear-ai/cwe-bench（4 条）
   - 长程 Agent·collinear-ai/yc-bench（10 条）
   - 法律·crosbylegal/RedlineBench（15 条）
-  - 代码与软件工程·datacurve/deep-swe（30 条）
-  - 视觉与视频·facebook/mmi（9 条）
+  - 代码与软件工程·datacurve/deep-swe（33 条）
+  - 视觉与视频·facebook/mmi（10 条）
   - 科学与知识·google/physical-engineerings-last-exam（7 条）
-  - 终端与技能 Agent·harborframework/terminal-bench（16 条）
-  - 终端与技能 Agent·harborframework/terminal-bench-2.0（30 条）
-  - 终端与技能 Agent·harborframework/terminal-bench-2.1（30 条）
+  - 终端与技能 Agent·harborframework/terminal-bench（2 条）
+  - 终端与技能 Agent·harborframework/terminal-bench-2.0（42 条）
+  - 终端与技能 Agent·harborframework/terminal-bench-2.1（38 条）
   - 终端与技能 Agent·harborframework/terminal-bench-science（9 条）
-  - 决策与安全·harness-hub/safeagents-judge-bench（2 条）
-  - 语音识别·hf-audio/open-asr-leaderboard（30 条）
+  - 决策与安全·harness-hub/safeagents-judge-bench（18 条）
+  - 语音识别·hf-audio/open-asr-leaderboard（65 条）
   - 终端与技能 Agent·hkust-nlp/Toolathlon（18 条）
   - 综合/其他·hongzhuyi/VDEBench（16 条）
   - 视觉与视频·internlm/WildClawBench（23 条）
   - 法律·joelniklaus/LEXam-hard（12 条）
-  - 视觉与视频·likaixin/ScreenSpot-Pro（30 条）
+  - 视觉与视频·likaixin/ScreenSpot-Pro（31 条）
   - 文档与 OCR·llamaindex/ExtractBench（12 条）
-  - 文档与 OCR·llamaindex/ParseBench（30 条）
+  - 文档与 OCR·llamaindex/ParseBench（35 条）
   - 视觉与视频·meituan-longcat/WBench（8 条）
   - 代码与软件工程·mercor/APEX-v1-extended（2 条）
   - 代码与软件工程·mercor/apex-agents（14 条）
@@ -496,145 +637,145 @@
   - 决策与安全·multimodalart/decision-index-leaderboard（1 条）
   - 数学·openai/gsm8k（28 条）
 - **一、文本对话与知识推理（LMArena 人类偏好）**（98 张表）
-  - LMArena 文本·综合(Overall)（30 条）
-  - LMArena 文本·主榜·英语(English)（30 条）
-  - LMArena 文本·主榜·中文(Chinese)（30 条）
-  - LMArena 文本·主榜·编程(Coding)（30 条）
-  - LMArena 文本·主榜·数学(Math)（30 条）
-  - LMArena 文本·主榜·创意写作(Creative Writing)（30 条）
-  - LMArena 文本·主榜·指令遵循(Instruction Following)（30 条）
-  - LMArena 文本·主榜·多轮对话(Multi-Turn)（30 条）
-  - LMArena 文本·主榜·长查询(Longer Query)（30 条）
-  - LMArena 文本·主榜·难题(Hard Prompts)（30 条）
-  - LMArena 文本·主榜·难题·英文(Hard Prompts English)（30 条）
-  - LMArena 文本·主榜·专家级(Expert)（30 条）
-  - LMArena 文本·主榜·去并列(Exclude Ties)（30 条）
-  - LMArena 文本·主榜·非英语(Non-English)（30 条）
-  - LMArena 文本·主榜·法语(French)（30 条）
-  - LMArena 文本·主榜·德语(German)（30 条）
-  - LMArena 文本·主榜·日语(Japanese)（30 条）
-  - LMArena 文本·主榜·韩语(Korean)（30 条）
-  - LMArena 文本·主榜·波兰语(Polish)（30 条）
-  - LMArena 文本·主榜·俄语(Russian)（30 条）
-  - LMArena 文本·主榜·西班牙语(Spanish)（30 条）
-  - LMArena 文本·主榜·行业·商业/管理/金融运营（30 条）
-  - LMArena 文本·主榜·行业·娱乐/体育/传媒（30 条）
-  - LMArena 文本·主榜·行业·法律与政府（30 条）
-  - LMArena 文本·主榜·行业·生命/物理/社会科学（30 条）
-  - LMArena 文本·主榜·行业·数学（30 条）
-  - LMArena 文本·主榜·行业·医疗健康（30 条）
-  - LMArena 文本·主榜·行业·软件与 IT 服务（30 条）
-  - LMArena 文本·主榜·行业·写作/文学/语言（30 条）
-  - LMArena 文本·风格控制·综合(Overall)（30 条）
-  - LMArena 文本·风格控制·英语(English)（30 条）
-  - LMArena 文本·风格控制·中文(Chinese)（30 条）
-  - LMArena 文本·风格控制·编程(Coding)（30 条）
-  - LMArena 文本·风格控制·数学(Math)（30 条）
-  - LMArena 文本·风格控制·创意写作(Creative Writing)（30 条）
-  - LMArena 文本·风格控制·指令遵循(Instruction Following)（30 条）
-  - LMArena 文本·风格控制·多轮对话(Multi-Turn)（30 条）
-  - LMArena 文本·风格控制·长查询(Longer Query)（30 条）
-  - LMArena 文本·风格控制·难题(Hard Prompts)（30 条）
-  - LMArena 文本·风格控制·难题·英文(Hard Prompts English)（30 条）
-  - LMArena 文本·风格控制·专家级(Expert)（30 条）
-  - LMArena 文本·风格控制·去并列(Exclude Ties)（30 条）
-  - LMArena 文本·风格控制·非英语(Non-English)（30 条）
-  - LMArena 文本·风格控制·法语(French)（30 条）
-  - LMArena 文本·风格控制·德语(German)（30 条）
-  - LMArena 文本·风格控制·日语(Japanese)（30 条）
-  - LMArena 文本·风格控制·韩语(Korean)（30 条）
-  - LMArena 文本·风格控制·波兰语(Polish)（30 条）
-  - LMArena 文本·风格控制·俄语(Russian)（30 条）
-  - LMArena 文本·风格控制·西班牙语(Spanish)（30 条）
-  - LMArena 文本·风格控制·行业·商业/管理/金融运营（30 条）
-  - LMArena 文本·风格控制·行业·娱乐/体育/传媒（30 条）
-  - LMArena 文本·风格控制·行业·法律与政府（30 条）
-  - LMArena 文本·风格控制·行业·生命/物理/社会科学（30 条）
-  - LMArena 文本·风格控制·行业·数学（30 条）
-  - LMArena 文本·风格控制·行业·医疗健康（30 条）
-  - LMArena 文本·风格控制·行业·软件与 IT 服务（30 条）
-  - LMArena 文本·风格控制·行业·写作/文学/语言（30 条）
-  - LMArena 文本·事实性·综合(Overall)（30 条）
-  - LMArena 文本·事实性·英语(English)（30 条）
-  - LMArena 文本·事实性·中文(Chinese)（30 条）
-  - LMArena 文本·事实性·编程(Coding)（30 条）
-  - LMArena 文本·事实性·数学(Math)（30 条）
-  - LMArena 文本·事实性·创意写作(Creative Writing)（30 条）
-  - LMArena 文本·事实性·指令遵循(Instruction Following)（30 条）
-  - LMArena 文本·事实性·多轮对话(Multi-Turn)（30 条）
-  - LMArena 文本·事实性·长查询(Longer Query)（30 条）
-  - LMArena 文本·事实性·难题(Hard Prompts)（30 条）
-  - LMArena 文本·事实性·难题·英文(Hard Prompts English)（30 条）
-  - LMArena 文本·事实性·专家级(Expert)（30 条）
-  - LMArena 文本·事实性·去并列(Exclude Ties)（30 条）
-  - LMArena 文本·事实性·非英语(Non-English)（30 条）
-  - LMArena 文本·事实性·法语(French)（30 条）
-  - LMArena 文本·事实性·德语(German)（30 条）
-  - LMArena 文本·事实性·日语(Japanese)（30 条）
-  - LMArena 文本·事实性·韩语(Korean)（30 条）
-  - LMArena 文本·事实性·波兰语(Polish)（30 条）
-  - LMArena 文本·事实性·俄语(Russian)（30 条）
-  - LMArena 文本·事实性·西班牙语(Spanish)（30 条）
-  - LMArena 文本·事实性·行业·商业/管理/金融运营（30 条）
-  - LMArena 文本·事实性·行业·娱乐/体育/传媒（30 条）
-  - LMArena 文本·事实性·行业·法律与政府（30 条）
-  - LMArena 文本·事实性·行业·生命/物理/社会科学（30 条）
-  - LMArena 文本·事实性·行业·数学（30 条）
-  - LMArena 文本·事实性·行业·医疗健康（30 条）
-  - LMArena 文本·事实性·行业·软件与 IT 服务（30 条）
-  - LMArena 文本·事实性·行业·写作/文学/语言（30 条）
-  - LMArena 文档处理·综合(Overall)（30 条）
-  - LMArena 文档·风格控制·综合(Overall)（30 条）
-  - LMArena 搜索/联网·综合(Overall)（30 条）
-  - LMArena 搜索·事实性·综合(Overall)（30 条）
-  - LMArena 搜索·风格控制·综合(Overall)（30 条）
-  - LMArena Agent 综合能力（30 条）
-  - LMArena Agent·Shell/环境操作可靠性（30 条）
-  - LMArena Agent·任务结果明确性（30 条）
-  - LMArena Agent·可操控性（30 条）
-  - LMArena Agent·工具调用幻觉（30 条）
-  - LMArena Agent·赞誉/抱怨表达（30 条）
+  - LMArena 文本·综合(Overall)（421 条）
+  - LMArena 文本·主榜·英语(English)（421 条）
+  - LMArena 文本·主榜·中文(Chinese)（395 条）
+  - LMArena 文本·主榜·编程(Coding)（416 条）
+  - LMArena 文本·主榜·数学(Math)（404 条）
+  - LMArena 文本·主榜·创意写作(Creative Writing)（419 条）
+  - LMArena 文本·主榜·指令遵循(Instruction Following)（421 条）
+  - LMArena 文本·主榜·多轮对话(Multi-Turn)（419 条）
+  - LMArena 文本·主榜·长查询(Longer Query)（399 条）
+  - LMArena 文本·主榜·难题(Hard Prompts)（421 条）
+  - LMArena 文本·主榜·难题·英文(Hard Prompts English)（419 条）
+  - LMArena 文本·主榜·专家级(Expert)（371 条）
+  - LMArena 文本·主榜·去并列(Exclude Ties)（421 条）
+  - LMArena 文本·主榜·非英语(Non-English)（421 条）
+  - LMArena 文本·主榜·法语(French)（301 条）
+  - LMArena 文本·主榜·德语(German)（320 条）
+  - LMArena 文本·主榜·日语(Japanese)（288 条）
+  - LMArena 文本·主榜·韩语(Korean)（289 条）
+  - LMArena 文本·主榜·波兰语(Polish)（244 条）
+  - LMArena 文本·主榜·俄语(Russian)（385 条）
+  - LMArena 文本·主榜·西班牙语(Spanish)（303 条）
+  - LMArena 文本·主榜·行业·商业/管理/金融运营（414 条）
+  - LMArena 文本·主榜·行业·娱乐/体育/传媒（419 条）
+  - LMArena 文本·主榜·行业·法律与政府（393 条）
+  - LMArena 文本·主榜·行业·生命/物理/社会科学（419 条）
+  - LMArena 文本·主榜·行业·数学（401 条）
+  - LMArena 文本·主榜·行业·医疗健康（390 条）
+  - LMArena 文本·主榜·行业·软件与 IT 服务（421 条）
+  - LMArena 文本·主榜·行业·写作/文学/语言（420 条）
+  - LMArena 文本·风格控制·综合(Overall)（421 条）
+  - LMArena 文本·风格控制·英语(English)（421 条）
+  - LMArena 文本·风格控制·中文(Chinese)（395 条）
+  - LMArena 文本·风格控制·编程(Coding)（416 条）
+  - LMArena 文本·风格控制·数学(Math)（404 条）
+  - LMArena 文本·风格控制·创意写作(Creative Writing)（419 条）
+  - LMArena 文本·风格控制·指令遵循(Instruction Following)（421 条）
+  - LMArena 文本·风格控制·多轮对话(Multi-Turn)（419 条）
+  - LMArena 文本·风格控制·长查询(Longer Query)（399 条）
+  - LMArena 文本·风格控制·难题(Hard Prompts)（421 条）
+  - LMArena 文本·风格控制·难题·英文(Hard Prompts English)（419 条）
+  - LMArena 文本·风格控制·专家级(Expert)（371 条）
+  - LMArena 文本·风格控制·去并列(Exclude Ties)（421 条）
+  - LMArena 文本·风格控制·非英语(Non-English)（421 条）
+  - LMArena 文本·风格控制·法语(French)（301 条）
+  - LMArena 文本·风格控制·德语(German)（320 条）
+  - LMArena 文本·风格控制·日语(Japanese)（288 条）
+  - LMArena 文本·风格控制·韩语(Korean)（289 条）
+  - LMArena 文本·风格控制·波兰语(Polish)（244 条）
+  - LMArena 文本·风格控制·俄语(Russian)（385 条）
+  - LMArena 文本·风格控制·西班牙语(Spanish)（303 条）
+  - LMArena 文本·风格控制·行业·商业/管理/金融运营（414 条）
+  - LMArena 文本·风格控制·行业·娱乐/体育/传媒（419 条）
+  - LMArena 文本·风格控制·行业·法律与政府（393 条）
+  - LMArena 文本·风格控制·行业·生命/物理/社会科学（419 条）
+  - LMArena 文本·风格控制·行业·数学（401 条）
+  - LMArena 文本·风格控制·行业·医疗健康（390 条）
+  - LMArena 文本·风格控制·行业·软件与 IT 服务（421 条）
+  - LMArena 文本·风格控制·行业·写作/文学/语言（420 条）
+  - LMArena 文本·事实性·综合(Overall)（190 条）
+  - LMArena 文本·事实性·英语(English)（185 条）
+  - LMArena 文本·事实性·中文(Chinese)（121 条）
+  - LMArena 文本·事实性·编程(Coding)（170 条）
+  - LMArena 文本·事实性·数学(Math)（121 条）
+  - LMArena 文本·事实性·创意写作(Creative Writing)（156 条）
+  - LMArena 文本·事实性·指令遵循(Instruction Following)（175 条）
+  - LMArena 文本·事实性·多轮对话(Multi-Turn)（158 条）
+  - LMArena 文本·事实性·长查询(Longer Query)（175 条）
+  - LMArena 文本·事实性·难题(Hard Prompts)（188 条）
+  - LMArena 文本·事实性·难题·英文(Hard Prompts English)（173 条）
+  - LMArena 文本·事实性·专家级(Expert)（129 条）
+  - LMArena 文本·事实性·去并列(Exclude Ties)（189 条）
+  - LMArena 文本·事实性·非英语(Non-English)（188 条）
+  - LMArena 文本·事实性·法语(French)（93 条）
+  - LMArena 文本·事实性·德语(German)（54 条）
+  - LMArena 文本·事实性·日语(Japanese)（51 条）
+  - LMArena 文本·事实性·韩语(Korean)（51 条）
+  - LMArena 文本·事实性·波兰语(Polish)（71 条）
+  - LMArena 文本·事实性·俄语(Russian)（143 条）
+  - LMArena 文本·事实性·西班牙语(Spanish)（96 条）
+  - LMArena 文本·事实性·行业·商业/管理/金融运营（162 条）
+  - LMArena 文本·事实性·行业·娱乐/体育/传媒（165 条）
+  - LMArena 文本·事实性·行业·法律与政府（130 条）
+  - LMArena 文本·事实性·行业·生命/物理/社会科学（153 条）
+  - LMArena 文本·事实性·行业·数学（117 条）
+  - LMArena 文本·事实性·行业·医疗健康（127 条）
+  - LMArena 文本·事实性·行业·软件与 IT 服务（178 条）
+  - LMArena 文本·事实性·行业·写作/文学/语言（170 条）
+  - LMArena 文档处理·综合(Overall)（46 条）
+  - LMArena 文档·风格控制·综合(Overall)（46 条）
+  - LMArena 搜索/联网·综合(Overall)（42 条）
+  - LMArena 搜索·事实性·综合(Overall)（40 条）
+  - LMArena 搜索·风格控制·综合(Overall)（42 条）
+  - LMArena Agent 综合能力（59 条）
+  - LMArena Agent·Shell/环境操作可靠性（59 条）
+  - LMArena Agent·任务结果明确性（59 条）
+  - LMArena Agent·可操控性（59 条）
+  - LMArena Agent·工具调用幻觉（59 条）
+  - LMArena Agent·赞誉/抱怨表达（59 条）
 - **二、多模态理解与图像/视频生成（LMArena + 视觉榜）**（41 张表）
-  - LMArena 视觉理解·综合（30 条）
-  - LMArena 视觉理解·英文（30 条）
-  - LMArena 视觉理解·中文（30 条）
-  - LMArena 视觉理解·OCR（30 条）
-  - LMArena 视觉理解·图表理解（30 条）
-  - LMArena 视觉理解·作业题（30 条）
-  - LMArena 视觉理解·实体识别（30 条）
-  - LMArena 视觉理解·幽默（30 条）
-  - LMArena 视觉理解·图像描述（30 条）
-  - LMArena 视觉理解·视觉创意写作（30 条）
-  - LMArena 视觉理解·风格控制·综合（30 条）
-  - LMArena 视觉理解·风格控制·英文（30 条）
-  - LMArena 视觉理解·风格控制·中文（30 条）
-  - LMArena 视觉理解·风格控制·OCR（30 条）
-  - LMArena 视觉理解·风格控制·图表理解（30 条）
-  - LMArena 视觉理解·风格控制·作业题（30 条）
-  - LMArena 视觉理解·风格控制·实体识别（30 条）
-  - LMArena 视觉理解·风格控制·幽默（30 条）
-  - LMArena 视觉理解·风格控制·图像描述（30 条）
-  - LMArena 视觉理解·风格控制·视觉创意写作（30 条）
-  - LMArena 网页开发·综合（30 条）
-  - LMArena 网页开发·网页开发（30 条）
-  - LMArena 网页开发·网页开发·HTML（30 条）
-  - LMArena 网页开发·网页开发·React（30 条）
-  - LMArena 网页开发·图生网页（30 条）
-  - LMArena 图像编辑·综合（30 条）
-  - LMArena 图像编辑·多图编辑（30 条）
+  - LMArena 视觉理解·综合（167 条）
+  - LMArena 视觉理解·英文（167 条）
+  - LMArena 视觉理解·中文（135 条）
+  - LMArena 视觉理解·OCR（123 条）
+  - LMArena 视觉理解·图表理解（123 条）
+  - LMArena 视觉理解·作业题（118 条）
+  - LMArena 视觉理解·实体识别（52 条）
+  - LMArena 视觉理解·幽默（102 条）
+  - LMArena 视觉理解·图像描述（34 条）
+  - LMArena 视觉理解·视觉创意写作（106 条）
+  - LMArena 视觉理解·风格控制·综合（167 条）
+  - LMArena 视觉理解·风格控制·英文（167 条）
+  - LMArena 视觉理解·风格控制·中文（135 条）
+  - LMArena 视觉理解·风格控制·OCR（123 条）
+  - LMArena 视觉理解·风格控制·图表理解（123 条）
+  - LMArena 视觉理解·风格控制·作业题（118 条）
+  - LMArena 视觉理解·风格控制·实体识别（52 条）
+  - LMArena 视觉理解·风格控制·幽默（102 条）
+  - LMArena 视觉理解·风格控制·图像描述（34 条）
+  - LMArena 视觉理解·风格控制·视觉创意写作（106 条）
+  - LMArena 网页开发·综合（156 条）
+  - LMArena 网页开发·网页开发（156 条）
+  - LMArena 网页开发·网页开发·HTML（155 条）
+  - LMArena 网页开发·网页开发·React（140 条）
+  - LMArena 网页开发·图生网页（65 条）
+  - LMArena 图像编辑·综合（63 条）
+  - LMArena 图像编辑·多图编辑（46 条）
   - LMArena 图像编辑·智能体式（23 条）
   - LMArena 图像编辑·多图编辑·智能体式（17 条）
-  - LMArena 文生图·综合（30 条）
-  - LMArena 文生图·艺术（30 条）
-  - LMArena 文生图·写实（30 条）
-  - LMArena 文生图·人像（30 条）
-  - LMArena 文生图·卡通（30 条）
-  - LMArena 文生图·3D 建模（30 条）
-  - LMArena 文生图·商业设计（30 条）
-  - LMArena 文生图·文字渲染（30 条）
+  - LMArena 文生图·综合（84 条）
+  - LMArena 文生图·艺术（84 条）
+  - LMArena 文生图·写实（84 条）
+  - LMArena 文生图·人像（84 条）
+  - LMArena 文生图·卡通（84 条）
+  - LMArena 文生图·3D 建模（84 条）
+  - LMArena 文生图·商业设计（84 条）
+  - LMArena 文生图·文字渲染（84 条）
   - LMArena 文生图·智能体式（27 条）
-  - LMArena 文生视频·综合（30 条）
-  - LMArena 图生视频·综合（30 条）
+  - LMArena 文生视频·综合（50 条）
+  - LMArena 图生视频·综合（50 条）
   - LMArena 视频编辑·综合（12 条）
 - **三、代码与软件工程能力**（6 张表）
   - SWE-Arena 编码 Agent 竞技场（Elo）（8 条）
@@ -651,99 +792,99 @@
   - 文本嵌入/检索（MTEB 英文任务均值）（30 条）
   - 文本检索（MTEB Retrieval 任务均值）（30 条）
   - 表格机器学习（TabArena Elo）（30 条）
-  - 自然语言推理 NLI（OpenNLI 综合 skill 分）（30 条）
-  - 视频生成（VBench 文生视频总分）（30 条）
+  - 自然语言推理 NLI（OpenNLI 综合 skill 分）（53 条）
+  - 视频生成（VBench 文生视频总分）（74 条）
 - **六、LLM Stats 第二数据源（30 张跨榜综合榜 + 40 张单基准实测榜）**（70 张表）
-  - LLM Stats 综合榜 · 代码与软件工程（28 条）
-  - LLM Stats 综合榜 · 数学（30 条）
-  - LLM Stats 综合榜 · 推理（30 条）
-  - LLM Stats 综合榜 · 通用能力（28 条）
-  - LLM Stats 综合榜 · 对话（30 条）
-  - LLM Stats 综合榜 · 长上下文（30 条）
-  - LLM Stats 综合榜 · 指令遵循（30 条）
-  - LLM Stats 综合榜 · 写作（30 条）
-  - LLM Stats 综合榜 · Agent（28 条）
-  - LLM Stats 综合榜 · 工具调用（30 条）
-  - LLM Stats 综合榜 · 视觉理解（30 条）
-  - LLM Stats 综合榜 · 多模态（30 条）
+  - LLM Stats 综合榜 · 代码与软件工程（48 条）
+  - LLM Stats 综合榜 · 数学（50 条）
+  - LLM Stats 综合榜 · 推理（50 条）
+  - LLM Stats 综合榜 · 通用能力（48 条）
+  - LLM Stats 综合榜 · 对话（50 条）
+  - LLM Stats 综合榜 · 长上下文（50 条）
+  - LLM Stats 综合榜 · 指令遵循（50 条）
+  - LLM Stats 综合榜 · 写作（49 条）
+  - LLM Stats 综合榜 · Agent（48 条）
+  - LLM Stats 综合榜 · 工具调用（50 条）
+  - LLM Stats 综合榜 · 视觉理解（49 条）
+  - LLM Stats 综合榜 · 多模态（49 条）
   - LLM Stats 综合榜 · 语音（8 条）
-  - LLM Stats 综合榜 · 金融（30 条）
-  - LLM Stats 综合榜 · 法律（30 条）
-  - LLM Stats 综合榜 · 医疗健康（30 条）
-  - LLM Stats 综合榜 · 科学（30 条）
-  - LLM Stats 综合榜 · 知识（28 条）
-  - LLM Stats 综合榜 · 安全与对齐（30 条）
-  - LLM Stats 综合榜 · 检索与联网（30 条）
-  - LLM Stats 综合榜 · 空间推理（30 条）
-  - LLM Stats 综合榜 · 视频理解（30 条）
-  - LLM Stats 综合榜 · 生物学（30 条）
-  - LLM Stats 综合榜 · 物理学（30 条）
-  - LLM Stats 综合榜 · 结构化输出（30 条）
-  - LLM Stats 综合榜 · 创造力（30 条）
-  - LLM Stats 综合榜 · 经济学（30 条）
-  - LLM Stats 综合榜 · 图像转文字（OCR/VQA）（30 条）
-  - LLM Stats 综合榜 · 视觉定位（30 条）
-  - LLM Stats 综合榜 · 前端开发（30 条）
-  - LLM Stats 基准榜 · SWE-Bench Verified（30 条）
-  - LLM Stats 基准榜 · SWE-Bench Pro（30 条）
-  - LLM Stats 基准榜 · SWE-Bench Multilingual（30 条）
-  - LLM Stats 基准榜 · Terminal-Bench 2.1（30 条）
-  - LLM Stats 基准榜 · DeepSWE 1.1（30 条）
-  - LLM Stats 基准榜 · LiveCodeBench v6（30 条）
-  - LLM Stats 基准榜 · HumanEval（30 条）
-  - LLM Stats 基准榜 · GPQA（30 条）
-  - LLM Stats 基准榜 · MMLU-Pro（28 条）
-  - LLM Stats 基准榜 · MMLU（28 条）
-  - LLM Stats 基准榜 · AIME 2025（30 条）
+  - LLM Stats 综合榜 · 金融（50 条）
+  - LLM Stats 综合榜 · 法律（49 条）
+  - LLM Stats 综合榜 · 医疗健康（50 条）
+  - LLM Stats 综合榜 · 科学（39 条）
+  - LLM Stats 综合榜 · 知识（37 条）
+  - LLM Stats 综合榜 · 安全与对齐（50 条）
+  - LLM Stats 综合榜 · 检索与联网（50 条）
+  - LLM Stats 综合榜 · 空间推理（50 条）
+  - LLM Stats 综合榜 · 视频理解（35 条）
+  - LLM Stats 综合榜 · 生物学（50 条）
+  - LLM Stats 综合榜 · 物理学（50 条）
+  - LLM Stats 综合榜 · 结构化输出（50 条）
+  - LLM Stats 综合榜 · 创造力（49 条）
+  - LLM Stats 综合榜 · 经济学（40 条）
+  - LLM Stats 综合榜 · 图像转文字（OCR/VQA）（50 条）
+  - LLM Stats 综合榜 · 视觉定位（47 条）
+  - LLM Stats 综合榜 · 前端开发（50 条）
+  - LLM Stats 基准榜 · SWE-Bench Verified（123 条）
+  - LLM Stats 基准榜 · SWE-Bench Pro（64 条）
+  - LLM Stats 基准榜 · SWE-Bench Multilingual（51 条）
+  - LLM Stats 基准榜 · Terminal-Bench 2.1（56 条）
+  - LLM Stats 基准榜 · DeepSWE 1.1（54 条）
+  - LLM Stats 基准榜 · LiveCodeBench v6（69 条）
+  - LLM Stats 基准榜 · HumanEval（65 条）
+  - LLM Stats 基准榜 · GPQA（257 条）
+  - LLM Stats 基准榜 · MMLU-Pro（139 条）
+  - LLM Stats 基准榜 · MMLU（100 条）
+  - LLM Stats 基准榜 · AIME 2025（120 条）
   - LLM Stats 基准榜 · AIME 2026（28 条）
-  - LLM Stats 基准榜 · Humanity's Last Exam（30 条）
-  - LLM Stats 基准榜 · MMMU-Pro（30 条）
-  - LLM Stats 基准榜 · MATH（30 条）
+  - LLM Stats 基准榜 · Humanity's Last Exam（117 条）
+  - LLM Stats 基准榜 · MMMU-Pro（76 条）
+  - LLM Stats 基准榜 · MATH（68 条）
   - LLM Stats 基准榜 · BFCL v4（函数调用）（24 条）
   - LLM Stats 基准榜 · tau2-bench Retail（28 条）
   - LLM Stats 基准榜 · tau3-bench Banking（21 条）
   - LLM Stats 基准榜 · Arena-Hard v2（19 条）
   - LLM Stats 基准榜 · ARC-AGI v2（19 条）
-  - LLM Stats 基准榜 · Toolathlon（工具编排）（30 条）
-  - LLM Stats 基准榜 · Terminal-Bench 2.0（30 条）
+  - LLM Stats 基准榜 · Toolathlon（工具编排）（41 条）
+  - LLM Stats 基准榜 · Terminal-Bench 2.0（52 条）
   - LLM Stats 基准榜 · ScreenSpot Pro（GUI 定位）（27 条）
-  - LLM Stats 基准榜 · GSM8K（30 条）
-  - LLM Stats 基准榜 · MMMU（30 条）
-  - LLM Stats 基准榜 · BrowseComp（联网检索）（30 条）
-  - LLM Stats 基准榜 · MCP Atlas（MCP 工具生态）（30 条）
+  - LLM Stats 基准榜 · GSM8K（47 条）
+  - LLM Stats 基准榜 · MMMU（66 条）
+  - LLM Stats 基准榜 · BrowseComp（联网检索）（75 条）
+  - LLM Stats 基准榜 · MCP Atlas（MCP 工具生态）（43 条）
   - LLM Stats 基准榜 · OSWorld-Verified（GUI Agent）（28 条）
-  - LLM Stats 基准榜 · tau2-bench Telecom（30 条）
-  - LLM Stats 基准榜 · SciCode（科学计算代码）（30 条）
+  - LLM Stats 基准榜 · tau2-bench Telecom（37 条）
+  - LLM Stats 基准榜 · SciCode（科学计算代码）（37 条）
   - LLM Stats 基准榜 · Aider-Polyglot（多语言代码编辑）（22 条）
-  - LLM Stats 基准榜 · SuperGPQA（跨学科专家题）（23 条）
-  - LLM Stats 基准榜 · MMLU-Redux（30 条）
-  - LLM Stats 基准榜 · AIME 2024（30 条）
-  - LLM Stats 基准榜 · LiveBench（动态更新）（30 条）
-  - LLM Stats 基准榜 · SimpleQA（事实性）（30 条）
-  - LLM Stats 基准榜 · IFEval（指令遵循）（30 条）
-  - LLM Stats 基准榜 · CharXiv-R（图表推理）（30 条）
-  - LLM Stats 基准榜 · AA-LCR（长上下文推理）（30 条）
+  - LLM Stats 基准榜 · SuperGPQA（跨学科专家题）（37 条）
+  - LLM Stats 基准榜 · MMLU-Redux（48 条）
+  - LLM Stats 基准榜 · AIME 2024（52 条）
+  - LLM Stats 基准榜 · LiveBench（动态更新）（38 条）
+  - LLM Stats 基准榜 · SimpleQA（事实性）（44 条）
+  - LLM Stats 基准榜 · IFEval（指令遵循）（71 条）
+  - LLM Stats 基准榜 · CharXiv-R（图表推理）（64 条）
+  - LLM Stats 基准榜 · AA-LCR（长上下文推理）（32 条）
   - LLM Stats 基准榜 · Finance Agent v2（金融 Agent）（28 条）
 - **七、OpenRouter 第三数据源（1 张价格目录 + 3 张 AA 指数榜 + 28 张 Design Arena 榜）**（32 张表）
-  - OpenRouter 价格目录（输入价升序）（469 条）
-  - Artificial Analysis · 智能指数（经 OpenRouter 目录聚合）（30 条）
-  - Artificial Analysis · 编码指数（经 OpenRouter 目录聚合）（30 条）
-  - Artificial Analysis · Agent 指数（经 OpenRouter 目录聚合）（30 条）
-  - Design Arena · models/website（123 个模型）（30 条）
-  - Design Arena · models/codecategories（118 个模型）（30 条）
-  - Design Arena · models/gamedev（117 个模型）（30 条）
-  - Design Arena · models/uicomponent（114 个模型）（30 条）
-  - Design Arena · models/3d（110 个模型）（30 条）
-  - Design Arena · models/dataviz（110 个模型）（30 条）
-  - Design Arena · models/svg（81 个模型）（30 条）
-  - Design Arena · models/asciiart（65 个模型）（30 条）
-  - Design Arena · agents/mobileapps（47 个模型）（30 条）
-  - Design Arena · agents/webapps（46 个模型）（30 条）
-  - Design Arena · agents/fullstack（43 个模型）（30 条）
-  - Design Arena · agents/androidnative（41 个模型）（30 条）
-  - Design Arena · agents/godotgamedev（34 个模型）（30 条）
-  - Design Arena · agents/spreadsheet（28 个模型）（28 条）
+  - OpenRouter 价格目录（输入价升序）（468 条）
+  - Artificial Analysis · 智能指数（经 OpenRouter 目录聚合）（56 条）
+  - Artificial Analysis · 编码指数（经 OpenRouter 目录聚合）（119 条）
+  - Artificial Analysis · Agent 指数（经 OpenRouter 目录聚合）（94 条）
+  - Design Arena · models/website（124 个模型）（124 条）
+  - Design Arena · models/codecategories（119 个模型）（119 条）
+  - Design Arena · models/gamedev（118 个模型）（118 条）
+  - Design Arena · models/uicomponent（115 个模型）（115 条）
+  - Design Arena · models/3d（111 个模型）（111 条）
+  - Design Arena · models/dataviz（110 个模型）（110 条）
+  - Design Arena · models/svg（81 个模型）（81 条）
+  - Design Arena · models/asciiart（65 个模型）（65 条）
+  - Design Arena · agents/mobileapps（47 个模型）（47 条）
+  - Design Arena · agents/webapps（46 个模型）（46 条）
+  - Design Arena · agents/fullstack（43 个模型）（43 条）
+  - Design Arena · agents/androidnative（41 个模型）（41 条）
+  - Design Arena · agents/godotgamedev（34 个模型）（34 条）
   - Design Arena · agents/python-pptxslides（29 个模型）（29 条）
+  - Design Arena · agents/spreadsheet（28 个模型）（28 条）
   - Design Arena · agents/pdf（27 个模型）（27 条）
   - Design Arena · agents/blender3d（25 个模型）（25 条）
   - Design Arena · agents/agenticgamedev（25 个模型）（25 条）
@@ -762,7 +903,7 @@
 
 ### 综合/其他·ARTPARK-IISc/Vaani-Benchmark-V1.0
 
-- **指标**：分数（越低越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0)
+- **指标**：分数（越低越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0)
 - **口径/说明**：榜上共 11 条提交 / 11 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -783,7 +924,7 @@
 
 ### 文档与 OCR·Delores-Lin/MDPBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/Delores-Lin/MDPBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/Delores-Lin/MDPBench)
 - **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -811,7 +952,7 @@
 
 ### 决策与安全·FutureMa/EvasionBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/FutureMa/EvasionBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/FutureMa/EvasionBench)
 - **口径/说明**：榜上共 5 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -826,7 +967,7 @@
 
 ### 科学与知识·Idavidrein/gpqa
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/Idavidrein/gpqa)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/Idavidrein/gpqa)
 - **口径/说明**：榜上共 123 条提交 / 105 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -861,12 +1002,13 @@
 | 28 | deepseek-ai/DeepSeek-V4-Flash | DeepSeek | 88.1 | source_rank=28；verified=False；external_source=False |
 | 29 | nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4 | NVIDIA | 87.9 | source_rank=29；verified=False；external_source=False |
 | 30 | zai-org/GLM-4.7-FP8 | Z.ai | 87.9 | source_rank=30；verified=False；external_source=True |
+| … | *（本榜共 105 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 终端与技能 Agent·IntelligenceLab/Long-Horizon-Terminal-Bench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench)
 - **口径/说明**：榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -885,7 +1027,7 @@
 
 ### 视觉与视频·InternScience/ResearchClawBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/InternScience/ResearchClawBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/InternScience/ResearchClawBench)
 - **口径/说明**：榜上共 7 条提交 / 7 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -902,7 +1044,7 @@
 
 ### 法律·LEXam-Benchmark/LEXam
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/LEXam-Benchmark/LEXam)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/LEXam-Benchmark/LEXam)
 - **口径/说明**：榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -922,7 +1064,7 @@
 
 ### 文档与 OCR·LiquidAI/ifstruct-v1.0
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/LiquidAI/ifstruct-v1.0)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/LiquidAI/ifstruct-v1.0)
 - **口径/说明**：榜上共 6 条提交 / 6 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -938,7 +1080,7 @@
 
 ### 决策与安全·LocalLLaMA/typed-decisions
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/LocalLLaMA/typed-decisions)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/LocalLLaMA/typed-decisions)
 - **口径/说明**：榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -957,7 +1099,7 @@
 
 ### 综合/其他·MBZUAI/longshot-bench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MBZUAI/longshot-bench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MBZUAI/longshot-bench)
 - **口径/说明**：榜上共 67 条提交 / 67 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -992,12 +1134,13 @@
 | 28 | Qwen/Qwen2.5-VL-72B-Instruct | Qwen | 32.3 | source_rank=28；verified=False；external_source=True |
 | 29 | Qwen/Qwen3.6-35B-A3B | Qwen | 31.9 | source_rank=29；verified=False；external_source=True |
 | 30 | Qwen/Qwen3.5-27B | Qwen | 31.8 | source_rank=30；verified=False；external_source=True |
+| … | *（本榜共 67 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 视觉与视频·MME-Benchmarks/Video-MME-v2
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2)
 - **口径/说明**：榜上共 7 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1012,7 +1155,7 @@
 
 ### 视觉与视频·MMMU/MMMU_Pro
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MMMU/MMMU_Pro)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MMMU/MMMU_Pro)
 - **口径/说明**：榜上共 14 条提交 / 13 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1035,7 +1178,7 @@
 
 ### 数学·MathArena/aime_2026
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MathArena/aime_2026)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MathArena/aime_2026)
 - **口径/说明**：榜上共 39 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1070,12 +1213,13 @@
 | 28 | nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 | NVIDIA | 90.0 | source_rank=28；verified=False；external_source=True |
 | 29 | nvidia/Nemotron-Labs-Audex-30B-A3B | NVIDIA | 89.4 | source_rank=29；verified=False；external_source=False |
 | 30 | Qwen/Qwen3-30B-A3B-Thinking-2507 | Qwen | 87.5 | source_rank=30；verified=False；external_source=True |
+| … | *（本榜共 38 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 数学·MathArena/hmmt_feb_2026
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MathArena/hmmt_feb_2026)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MathArena/hmmt_feb_2026)
 - **口径/说明**：榜上共 25 条提交 / 25 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1110,7 +1254,7 @@
 
 ### 文档与 OCR·PaddlePaddle/Real5-OmniDocBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench)
 - **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1138,7 +1282,7 @@
 
 ### 代码与软件工程·SWE-bench/SWE-bench_Multilingual
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual)
 - **口径/说明**：榜上共 34 条提交 / 34 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1173,12 +1317,13 @@
 | 28 | poolside/Laguna-XS.2 | Poolside | 57.7 | source_rank=28；verified=False；external_source=False |
 | 29 | ornith-ai/Ornith-1.5-9B | Ornith | 54.4 | source_rank=29；verified=False；external_source=False |
 | 30 | ornith-ai/Ornith-1.0-9B | Ornith | 52.0 | source_rank=30；verified=False；external_source=False |
+| … | *（本榜共 34 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 代码与软件工程·SWE-bench/SWE-bench_Verified
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified)
 - **口径/说明**：榜上共 78 条提交 / 68 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1213,12 +1358,13 @@
 | 28 | RecursiveSI/flint | Recursive Superintelligence, Inc. | 74.2 | source_rank=28；verified=False；external_source=False |
 | 29 | MiniMaxAI/MiniMax-M2.1 | MiniMax | 74.0 | source_rank=29；verified=False；external_source=False |
 | 30 | inclusionAI/Ring-2.6-1T | inclusionAI | 74.0 | source_rank=30；verified=False；external_source=False |
+| … | *（本榜共 68 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 代码与软件工程·ScaleAI/SWE-bench_Pro
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
 - **口径/说明**：榜上共 55 条提交 / 55 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1253,12 +1399,13 @@
 | 28 | XiaomiMiMo/MiMo-V2.5 | Xiaomi MiMo | 56.1 | source_rank=28；verified=False；external_source=False |
 | 29 | thinkingmachines/Inkling-Small | Thinking Machines Lab | 55.9 | source_rank=29；verified=False；external_source=False |
 | 30 | MiniMaxAI/MiniMax-M2.5 | MiniMax | 55.4 | source_rank=30；verified=False；external_source=False |
+| … | *（本榜共 55 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 科学与知识·TIGER-Lab/MMLU-Pro
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro)
 - **口径/说明**：榜上共 163 条提交 / 163 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1293,12 +1440,13 @@
 | 28 | RedHatAI/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 | Red Hat AI | 83.7 | source_rank=28；verified=False；external_source=True |
 | 29 | internlm/Intern-S1 | Intern Large Models | 83.5 | source_rank=29；verified=False；external_source=True |
 | 30 | openbmb/MiniCPM-V-4.7-35B-A3B | OpenBMB | 83.5 | source_rank=30；verified=False；external_source=False |
+| … | *（本榜共 163 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 视觉与视频·VCLab-PolyU/OmniCompass
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/VCLab-PolyU/OmniCompass)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/VCLab-PolyU/OmniCompass)
 - **口径/说明**：榜上共 26 条提交 / 26 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1334,7 +1482,7 @@
 
 ### 长程 Agent·VLABench/vlabench_primitive_ft_lerobot_video
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video)
 - **口径/说明**：榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1345,7 +1493,7 @@
 
 ### 长程 Agent·actava/chi-bench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/actava/chi-bench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/actava/chi-bench)
 - **口径/说明**：榜上共 3 条提交 / 3 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1358,7 +1506,7 @@
 
 ### 长程 Agent·agents-last-exam/agents-last-exam
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/agents-last-exam/agents-last-exam)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/agents-last-exam/agents-last-exam)
 - **口径/说明**：榜上共 10 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1377,7 +1525,7 @@
 
 ### 文档与 OCR·allenai/olmOCR-bench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/allenai/olmOCR-bench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/allenai/olmOCR-bench)
 - **口径/说明**：榜上共 24 条提交 / 24 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1411,7 +1559,7 @@
 
 ### 终端与技能 Agent·benchflow/skillsbench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/benchflow/skillsbench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/benchflow/skillsbench)
 - **口径/说明**：榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1433,7 +1581,7 @@
 
 ### 科学与知识·cais/hle
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/cais/hle)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/cais/hle)
 - **口径/说明**：榜上共 103 条提交 / 70 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1468,12 +1616,13 @@
 | 28 | Qwen/Qwen3.8-2.4T-A95B | Qwen | 43.6 | source_rank=30；verified=False；external_source=False |
 | 29 | MiniMaxAI/MiniMax-M3.1-Flash | MiniMax | 43.4 | source_rank=32；verified=False；external_source=False |
 | 30 | zai-org/GLM-4.7 | Z.ai | 42.8 | source_rank=33；verified=False；external_source=False |
+| … | *（本榜共 70 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 长程 Agent·claw-eval/Claw-Eval
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/claw-eval/Claw-Eval)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/claw-eval/Claw-Eval)
 - **口径/说明**：榜上共 22 条提交 / 21 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1504,7 +1653,7 @@
 
 ### 代码与软件工程·collinear-ai/cwe-bench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/collinear-ai/cwe-bench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/collinear-ai/cwe-bench)
 - **口径/说明**：榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1518,7 +1667,7 @@
 
 ### 长程 Agent·collinear-ai/yc-bench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/collinear-ai/yc-bench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/collinear-ai/yc-bench)
 - **口径/说明**：榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1538,7 +1687,7 @@
 
 ### 法律·crosbylegal/RedlineBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/crosbylegal/RedlineBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/crosbylegal/RedlineBench)
 - **口径/说明**：榜上共 15 条提交 / 15 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1563,7 +1712,7 @@
 
 ### 代码与软件工程·datacurve/deep-swe
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/datacurve/deep-swe)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/datacurve/deep-swe)
 - **口径/说明**：榜上共 33 条提交 / 33 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1598,13 +1747,14 @@
 | 28 | reflection/Beam-1.0-501B-A23B | Reflection | 43.3 | source_rank=28；verified=False；external_source=False |
 | 29 | Qwen/Qwen3.8-27B | Qwen | 42.2 | source_rank=29；verified=False；external_source=False |
 | 30 | poolside/Laguna-S-2.1 | Poolside | 40.4 | source_rank=30；verified=False；external_source=False |
+| … | *（本榜共 33 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 视觉与视频·facebook/mmi
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/facebook/mmi)
-- **口径/说明**：榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/facebook/mmi)
+- **口径/说明**：榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1612,17 +1762,18 @@
 | 2 | nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16 | NVIDIA | 13.7 | source_rank=2；verified=False；external_source=True |
 | 3 | Qwen/Qwen3-Omni-30B-A3B-Instruct | Qwen | 13.5 | source_rank=3；verified=False；external_source=True |
 | 4 | thinkingmachines/Inkling-Small | Thinking Machines Lab | 12.9 | source_rank=4；verified=False；external_source=True |
-| 5 | meta-models/Muse-Glimmer-30B | Meta Inc. | 11.6 | source_rank=5；verified=False；external_source=True |
-| 6 | Qwen/Qwen3.8-27B | Qwen | 11.5 | source_rank=6；verified=False；external_source=True |
-| 7 | nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 | NVIDIA | 11.2 | source_rank=7；verified=False；external_source=True |
-| 8 | nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16 | NVIDIA | 8.0 | source_rank=8；verified=False；external_source=True |
-| 9 | microsoft/Phi-4-multimodal-instruct | Microsoft | 7.5 | source_rank=9；verified=False；external_source=True |
+| 5 | Qwen/Qwen3.8-Flash-Next | Qwen | 11.6 | source_rank=5；verified=False；external_source=True |
+| 6 | meta-models/Muse-Glimmer-30B | Meta Inc. | 11.6 | source_rank=6；verified=False；external_source=True |
+| 7 | Qwen/Qwen3.8-27B | Qwen | 11.5 | source_rank=7；verified=False；external_source=True |
+| 8 | nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 | NVIDIA | 11.2 | source_rank=8；verified=False；external_source=True |
+| 9 | nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16 | NVIDIA | 8.0 | source_rank=9；verified=False；external_source=True |
+| 10 | microsoft/Phi-4-multimodal-instruct | Microsoft | 7.5 | source_rank=10；verified=False；external_source=True |
 
 ---
 
 ### 科学与知识·google/physical-engineerings-last-exam
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/google/physical-engineerings-last-exam)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/google/physical-engineerings-last-exam)
 - **口径/说明**：榜上共 7 条提交 / 7 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1639,33 +1790,19 @@
 
 ### 终端与技能 Agent·harborframework/terminal-bench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench)
-- **口径/说明**：榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench)
+- **口径/说明**：榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | moonshotai/Kimi-K3.1-Pro | Moonshot AI | 65.7 | source_rank=1；verified=False；external_source=False |
-| 2 | inclusionAI/Ling-3.1-flash | inclusionAI | 46.0 | source_rank=2；verified=False；external_source=False |
-| 3 | deepseek-ai/DeepSeek-V4.1-Flash-1017 | DeepSeek | 42.3 | source_rank=3；verified=False；external_source=False |
-| 4 | zai-org/GLM-5.3 | Z.ai | 41.9 | source_rank=4；verified=False；external_source=True |
-| 5 | mistralai/Mistral-Large-4-1T-A52B | Mistral | 41.0 | source_rank=5；verified=False；external_source=True |
-| 6 | MiniMaxAI/MiniMax-M3.1-Flash | MiniMax | 38.1 | source_rank=6；verified=False；external_source=False |
-| 7 | XiaomiMiMo/MiMo-V2.6-Pro-RL | Xiaomi MiMo | 34.9 | source_rank=7；verified=False；external_source=False |
-| 8 | stepfun-ai/Step-5-Preview | StepFun | 33.3 | source_rank=8；verified=False；external_source=False |
-| 9 | inclusionAI/Ling-3.1-flash-1019 | inclusionAI | 32.8 | source_rank=9；verified=False；external_source=True |
-| 10 | deepseek-ai/DeepSeek-V4.1-Flash | DeepSeek | 31.2 | source_rank=10；verified=False；external_source=False |
-| 11 | XiaomiMiMo/MiMo-V2.6-Flash-RL | Xiaomi MiMo | 28.8 | source_rank=11；verified=False；external_source=False |
-| 12 | Qwen/Qwen3.8-27B | Qwen | 5.6 | source_rank=12；verified=False；external_source=True |
-| 13 | reflection/Beam-1.0-501B-A23B | Reflection | 3.0 | source_rank=13；verified=False；external_source=True |
-| 14 | XiaomiMiMo/MiMo-V2.5-Pro | Xiaomi MiMo | 1.5 | source_rank=14；verified=False；external_source=True |
-| 15 | IFM/K2-Horizon-375B-A23B | Institute of Foundation Models | 1.5 | source_rank=15；verified=False；external_source=True |
-| 16 | thinkingmachines/Inkling | Thinking Machines Lab | 1.0 | source_rank=16；verified=False；external_source=True |
+| 1 | zai-org/GLM-5.3 | Z.ai | 41.2 | source_rank=1；verified=False；external_source=True |
+| 2 | zai-org/GLM-5.3-Flash | Z.ai | 35.5 | source_rank=2；verified=False；external_source=True |
 
 ---
 
 ### 终端与技能 Agent·harborframework/terminal-bench-2.0
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench-2.0)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench-2.0)
 - **口径/说明**：榜上共 44 条提交 / 42 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1700,12 +1837,13 @@
 | 28 | microsoft/FrogNano-4B-2609 | Microsoft | 31.1 | source_rank=30；verified=False；external_source=False |
 | 29 | nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 | NVIDIA | 31.0 | source_rank=31；verified=False；external_source=False |
 | 30 | RedHatAI/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 | Red Hat AI | 31.0 | source_rank=32；verified=False；external_source=True |
+| … | *（本榜共 42 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 终端与技能 Agent·harborframework/terminal-bench-2.1
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench-2.1)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench-2.1)
 - **口径/说明**：榜上共 44 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1740,12 +1878,13 @@
 | 28 | ornith-ai/Ornith-1.0-35B | Ornith | 64.2 | source_rank=31；verified=False；external_source=False |
 | 29 | thinkingmachines/Inkling | Thinking Machines Lab | 63.8 | source_rank=32；verified=False；external_source=False |
 | 30 | nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 | NVIDIA | 60.7 | source_rank=34；verified=False；external_source=False |
+| … | *（本榜共 38 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 终端与技能 Agent·harborframework/terminal-bench-science
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench-science)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench-science)
 - **口径/说明**：榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1764,19 +1903,35 @@
 
 ### 决策与安全·harness-hub/safeagents-judge-bench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harness-hub/safeagents-judge-bench)
-- **口径/说明**：榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harness-hub/safeagents-judge-bench)
+- **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | vllm-sr/d3-ultra | vLLM Semantic Router | 0.756 | source_rank=1；verified=False；external_source=True |
-| 2 | vllm-sr/d3-turbo | vLLM Semantic Router | 0.718 | source_rank=2；verified=False；external_source=True |
+| 1 | PromptforceAI/niti-gate-vegaml-4b | DayTwoAI LLC | 0.905 | source_rank=1；verified=False；external_source=True |
+| 2 | Cloudflare/clef-flash | Cloudflare | 0.893 | source_rank=2；verified=False；external_source=True |
+| 3 | Cloudflare/clef-omni | Cloudflare | 0.877 | source_rank=3；verified=False；external_source=True |
+| 4 | LiquidAI/d1-3B | Liquid AI | 0.836 | source_rank=4；verified=False；external_source=True |
+| 5 | vllm-sr/d3 | vLLM Semantic Router | 0.821 | source_rank=5；verified=False；external_source=True |
+| 6 | Cloudflare/clef | Cloudflare | 0.808 | source_rank=6；verified=False；external_source=True |
+| 7 | vllm-sr/d3-nano | vLLM Semantic Router | 0.758 | source_rank=7；verified=False；external_source=True |
+| 8 | vllm-sr/d3-ultra | vLLM Semantic Router | 0.756 | source_rank=8；verified=False；external_source=True |
+| 9 | vllm-sr/d3-edge | vLLM Semantic Router | 0.754 | source_rank=9；verified=False；external_source=True |
+| 10 | vllm-sr/vela3-turbo | vLLM Semantic Router | 0.731 | source_rank=10；verified=False；external_source=True |
+| 11 | vllm-sr/d3-turbo | vLLM Semantic Router | 0.718 | source_rank=11；verified=False；external_source=True |
+| 12 | vllm-sr/vela3-mini | vLLM Semantic Router | 0.716 | source_rank=12；verified=False；external_source=True |
+| 13 | vllm-sr/d3-flash | vLLM Semantic Router | 0.705 | source_rank=13；verified=False；external_source=True |
+| 14 | vllm-sr/d3-mini | vLLM Semantic Router | 0.692 | source_rank=14；verified=False；external_source=True |
+| 15 | knowledgator/gliclass-v4-edge | Knowledgator Engineering | 0.676 | source_rank=15；verified=False；external_source=True |
+| 16 | vllm-sr/d3-lite | vLLM Semantic Router | 0.665 | source_rank=16；verified=False；external_source=True |
+| 17 | fastino/GLiNER2.5-Decide | fastino | 0.576 | source_rank=17；verified=False；external_source=True |
+| 18 | baselabs/joey-1 | baselabs | 0.502 | source_rank=18；verified=False；external_source=True |
 
 ---
 
 ### 语音识别·hf-audio/open-asr-leaderboard
 
-- **指标**：分数（越低越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hf-audio/open-asr-leaderboard)
+- **指标**：分数（越低越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hf-audio/open-asr-leaderboard)
 - **口径/说明**：榜上共 65 条提交 / 65 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1811,12 +1966,13 @@
 | 28 | distil-whisper/distil-large-v3.5 | Whisper Distillation | 7.2 | source_rank=28；verified=False；external_source=True |
 | 29 | espnet/owsm_ctc_v4_1B | ESPnet | 7.4 | source_rank=29；verified=False；external_source=True |
 | 30 | openai/whisper-large-v3 | OpenAI | 7.4 | source_rank=30；verified=False；external_source=True |
+| … | *（本榜共 65 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 终端与技能 Agent·hkust-nlp/Toolathlon
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hkust-nlp/Toolathlon)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hkust-nlp/Toolathlon)
 - **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1844,7 +2000,7 @@
 
 ### 综合/其他·hongzhuyi/VDEBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hongzhuyi/VDEBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hongzhuyi/VDEBench)
 - **口径/说明**：榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1870,7 +2026,7 @@
 
 ### 视觉与视频·internlm/WildClawBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/internlm/WildClawBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/internlm/WildClawBench)
 - **口径/说明**：榜上共 52 条提交 / 23 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1903,7 +2059,7 @@
 
 ### 法律·joelniklaus/LEXam-hard
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/joelniklaus/LEXam-hard)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/joelniklaus/LEXam-hard)
 - **口径/说明**：榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1925,7 +2081,7 @@
 
 ### 视觉与视频·likaixin/ScreenSpot-Pro
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro)
 - **口径/说明**：榜上共 31 条提交 / 31 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1960,12 +2116,13 @@
 | 28 | zai-org/CogAgent | Z.ai | 7.7 | source_rank=28；verified=False；external_source=True |
 | 29 | showlab/ShowUI-pi | Show Lab | 6.1 | source_rank=29；verified=False；external_source=True |
 | 30 | openbmb/MiniCPM-V-2 | OpenBMB | 3.0 | source_rank=30；verified=False；external_source=True |
+| … | *（本榜共 31 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 文档与 OCR·llamaindex/ExtractBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/llamaindex/ExtractBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/llamaindex/ExtractBench)
 - **口径/说明**：榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -1987,8 +2144,8 @@
 
 ### 文档与 OCR·llamaindex/ParseBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/llamaindex/ParseBench)
-- **口径/说明**：榜上共 34 条提交 / 34 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/llamaindex/ParseBench)
+- **口径/说明**：榜上共 35 条提交 / 35 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2010,24 +2167,25 @@
 | 16 | XingChen-AGI/TeleOCR | XingChen-AGI | 58.7 | source_rank=16；verified=False；external_source=True |
 | 17 | deepseek-ai/DeepSeek-V4.1-Flash | DeepSeek | 56.6 | source_rank=17；verified=False；external_source=True |
 | 18 | dots-studio/dots.mocr | dots studio | 55.8 | source_rank=18；verified=False；external_source=True |
-| 19 | tiiuae/Falcon-OCR | Technology Innovation Institute | 53.1 | source_rank=19；verified=False；external_source=True |
-| 20 | docling-project/docling-models | Docling | 50.6 | source_rank=20；verified=False；external_source=True |
-| 21 | nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16 | NVIDIA | 48.5 | source_rank=21；verified=False；external_source=True |
-| 22 | lightonai/LightOnOCR-2-1B | LightOn AI | 48.0 | source_rank=22；verified=False；external_source=True |
-| 23 | Qwen/Qwen3-VL-8B-Instruct | Qwen | 46.8 | source_rank=23；verified=False；external_source=True |
-| 24 | baidu/Qianfan-OCR | BAIDU | 46.2 | source_rank=24；verified=False；external_source=True |
-| 25 | baidu/Unlimited-OCR | BAIDU | 46.2 | source_rank=25；verified=False；external_source=True |
-| 26 | jinaai/jina-ocr-v1 | Jina AI | 45.9 | source_rank=26；verified=False；external_source=True |
-| 27 | opendatalab/MinerU2.5-2509-1.2B | OpenDataLab | 45.9 | source_rank=27；verified=False；external_source=True |
-| 28 | Qwen/Qwen3.6-35B-A3B | Qwen | 44.1 | source_rank=28；verified=False；external_source=True |
-| 29 | opendatalab/MinerU-Diffusion-V1-0320-2.5B | OpenDataLab | 42.6 | source_rank=29；verified=False；external_source=True |
-| 30 | deepseek-ai/DeepSeek-OCR-2 | DeepSeek | 41.2 | source_rank=30；verified=False；external_source=True |
+| 19 | artifex-software/PyMuPDF4llm | Artifex | 55.0 | source_rank=19；verified=False；external_source=True |
+| 20 | tiiuae/Falcon-OCR | Technology Innovation Institute | 53.1 | source_rank=20；verified=False；external_source=True |
+| 21 | docling-project/docling-models | Docling | 50.6 | source_rank=21；verified=False；external_source=True |
+| 22 | nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16 | NVIDIA | 48.5 | source_rank=22；verified=False；external_source=True |
+| 23 | lightonai/LightOnOCR-2-1B | LightOn AI | 48.0 | source_rank=23；verified=False；external_source=True |
+| 24 | Qwen/Qwen3-VL-8B-Instruct | Qwen | 46.8 | source_rank=24；verified=False；external_source=True |
+| 25 | baidu/Qianfan-OCR | BAIDU | 46.2 | source_rank=25；verified=False；external_source=True |
+| 26 | baidu/Unlimited-OCR | BAIDU | 46.2 | source_rank=26；verified=False；external_source=True |
+| 27 | jinaai/jina-ocr-v1 | Jina AI | 45.9 | source_rank=27；verified=False；external_source=True |
+| 28 | opendatalab/MinerU2.5-2509-1.2B | OpenDataLab | 45.9 | source_rank=28；verified=False；external_source=True |
+| 29 | Qwen/Qwen3.6-35B-A3B | Qwen | 44.1 | source_rank=29；verified=False；external_source=True |
+| 30 | opendatalab/MinerU-Diffusion-V1-0320-2.5B | OpenDataLab | 42.6 | source_rank=30；verified=False；external_source=True |
+| … | *（本榜共 35 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 视觉与视频·meituan-longcat/WBench
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/meituan-longcat/WBench)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/meituan-longcat/WBench)
 - **口径/说明**：榜上共 8 条提交 / 8 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -2045,7 +2203,7 @@
 
 ### 代码与软件工程·mercor/APEX-v1-extended
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/mercor/APEX-v1-extended)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/mercor/APEX-v1-extended)
 - **口径/说明**：榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -2057,7 +2215,7 @@
 
 ### 代码与软件工程·mercor/apex-agents
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/mercor/apex-agents)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/mercor/apex-agents)
 - **口径/说明**：榜上共 14 条提交 / 14 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -2081,7 +2239,7 @@
 
 ### 检索（推理型）·mteb/BRIGHT
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/mteb/BRIGHT)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/mteb/BRIGHT)
 - **口径/说明**：榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -2093,7 +2251,7 @@
 
 ### 检索（推理型）·mteb/arguana
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/mteb/arguana)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/mteb/arguana)
 - **口径/说明**：榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -2107,7 +2265,7 @@
 
 ### 决策与安全·multimodalart/decision-index-leaderboard
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/multimodalart/decision-index-leaderboard)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/multimodalart/decision-index-leaderboard)
 - **口径/说明**：榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -2118,7 +2276,7 @@
 
 ### 数学·openai/gsm8k
 
-- **指标**：分数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/openai/gsm8k)
+- **指标**：分数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/openai/gsm8k)
 - **口径/说明**：榜上共 28 条提交 / 28 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -2159,7 +2317,7 @@
 ### LMArena 文本·综合(Overall)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2193,13 +2351,14 @@
 | 28 | Muse Spark | meta | 1474.1 | votes=14009；license=Proprietary；variance=8.55 |
 | 29 | GPT-5.5 (High) | openai | 1471.2 | votes=68359；license=Proprietary；variance=3.57 |
 | 30 | Qwen3.5-Max-Preview | alibaba | 1470.9 | votes=22419；license=Proprietary；variance=6.17 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·英语(English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2233,13 +2392,14 @@
 | 28 | ERNIE 5.1 | baidu | 1477.2 | votes=17807；license=Proprietary；variance=8.62 |
 | 29 | MiMo-V2.5-Pro | xiaomi | 1477.0 | votes=32091；license=MIT；variance=5.44 |
 | 30 | Qwen3.5-Max-Preview | alibaba | 1476.0 | votes=10076；license=Proprietary；variance=10.93 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·中文(Chinese)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 395 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 395 个模型，本表取 rank 最小的 395 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2273,13 +2433,14 @@
 | 28 | Qwen3.7-Max-Preview | alibaba | 1524.8 | votes=320；license=Proprietary；variance=297.51 |
 | 29 | GPT-5.6 Sol (xHigh) | openai | 1524.5 | votes=3390；license=Proprietary；variance=31.02 |
 | 30 | Gemini 3 Pro | google | 1523.6 | votes=3419；license=Proprietary；variance=28.31 |
+| … | *（本榜共 395 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·编程(Coding)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=coding, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 416 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=coding, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 416 个模型，本表取 rank 最小的 416 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2313,13 +2474,14 @@
 | 28 | MiMo-V2.6-Flash | xiaomi | 1497.7 | votes=5178；license=MIT；variance=21.42 |
 | 29 | Muse Spark 1.1 | meta | 1497.6 | votes=12531；license=Proprietary；variance=10.30 |
 | 30 | Qwen3.7-Max-Preview | alibaba | 1497.6 | votes=1149；license=Proprietary；variance=85.06 |
+| … | *（本榜共 416 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·数学(Math)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=math, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 404 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=math, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 404 个模型，本表取 rank 最小的 404 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2353,13 +2515,14 @@
 | 28 | GLM-5.2 (Max) | zai | 1483.7 | votes=2418；license=MIT；variance=38.48 |
 | 29 | ERNIE 5.1 | baidu | 1481.6 | votes=1945；license=Proprietary；variance=47.28 |
 | 30 | Muse Spark 1.1 | meta | 1481.1 | votes=2098；license=Proprietary；variance=45.56 |
+| … | *（本榜共 404 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·创意写作(Creative Writing)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=creative_writing, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=creative_writing, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2393,13 +2556,14 @@
 | 28 | Gemini 3 Flash | google | 1456.1 | votes=4774；license=Proprietary；variance=22.15 |
 | 29 | Claude Opus 4.8 (High) | anthropic | 1454.9 | votes=12543；license=Proprietary；variance=11.17 |
 | 30 | Gemini 2.5 Pro | google | 1454.0 | votes=17581；license=Proprietary；variance=6.71 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·指令遵循(Instruction Following)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=instruction_following, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=instruction_following, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2433,13 +2597,14 @@
 | 28 | GPT-5.5 | openai | 1475.0 | votes=24421；license=Proprietary；variance=7.11 |
 | 29 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1473.0 | votes=4742；license=MIT；variance=21.66 |
 | 30 | Claude Opus 4.5 (20251101) | anthropic | 1472.6 | votes=21643；license=Proprietary；variance=6.39 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·多轮对话(Multi-Turn)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=multi_turn, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=multi_turn, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2473,13 +2638,14 @@
 | 28 | Muse Spark | meta | 1476.5 | votes=2261；license=Proprietary；variance=44.94 |
 | 29 | Gemini 3.5 Flash (Medium) | google | 1476.4 | votes=7575；license=Proprietary；variance=15.15 |
 | 30 | Claude Opus 4.8 (High) | anthropic | 1475.8 | votes=11078；license=Proprietary；variance=11.59 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·长查询(Longer Query)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=longer_query, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 399 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=longer_query, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 399 个模型，本表取 rank 最小的 399 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2513,13 +2679,14 @@
 | 28 | MiMo-V2.5-Pro | xiaomi | 1480.9 | votes=33966；license=MIT；variance=5.92 |
 | 29 | GPT-5.6 Sol (xHigh) | openai | 1479.8 | votes=20103；license=Proprietary；variance=8.26 |
 | 30 | Claude Opus 4.5 (20251101) | anthropic | 1479.4 | votes=23986；license=Proprietary；variance=6.28 |
+| … | *（本榜共 399 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·难题(Hard Prompts)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=hard_prompts, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=hard_prompts, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2553,13 +2720,14 @@
 | 28 | Gemini 3.6 Flash (High) | google | 1485.4 | votes=23654；license=Proprietary；variance=6.93 |
 | 29 | Gemini 3.5 Flash (Medium) | google | 1485.2 | votes=30908；license=Proprietary；variance=6.05 |
 | 30 | GPT-5.4 (High) | openai | 1485.1 | votes=41660；license=Proprietary；variance=5.22 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·难题·英文(Hard Prompts English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=hard_prompts_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=hard_prompts_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2593,13 +2761,14 @@
 | 28 | ERNIE 5.1 | baidu | 1484.6 | votes=12288；license=Proprietary；variance=11.41 |
 | 29 | Kimi K3.1 Pro (Max) | moonshot | 1484.2 | votes=689；license=Kimi K3.1 Pro License；variance=134.46 |
 | 30 | Gemini 3.6 Flash (High) | google | 1483.5 | votes=9977；license=Proprietary；variance=11.99 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·专家级(Expert)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=expert, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 371 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=expert, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 371 个模型，本表取 rank 最小的 371 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2633,13 +2802,14 @@
 | 28 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1502.1 | votes=1439；license=MIT；variance=62.81 |
 | 29 | MiMo-V2.5-Pro | xiaomi | 1501.6 | votes=7430；license=MIT；variance=15.02 |
 | 30 | Claude Sonnet 4.6 | anthropic | 1500.4 | votes=7226；license=Proprietary；variance=15.85 |
+| … | *（本榜共 371 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·去并列(Exclude Ties)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=exclude_ties, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=exclude_ties, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2673,13 +2843,14 @@
 | 28 | Muse Spark | meta | 1479.3 | votes=10636；license=Proprietary；variance=14.37 |
 | 29 | Qwen3.5-Max-Preview | alibaba | 1479.2 | votes=16423；license=Proprietary；variance=11.04 |
 | 30 | GLM-5.3-Flash | zai | 1476.3 | votes=37211；license=MIT；variance=8.68 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·非英语(Non-English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=non_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=non_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2713,13 +2884,14 @@
 | 28 | GPT-5.4 (High) | openai | 1464.9 | votes=35102；license=Proprietary；variance=5.50 |
 | 29 | Kimi K3 (Max) | moonshot | 1464.7 | votes=25665；license=Kimi K3 license；variance=6.41 |
 | 30 | Muse Spark | meta | 1463.7 | votes=7392；license=Proprietary；variance=14.20 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·法语(French)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=french, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 301 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=french, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 301 个模型，本表取 rank 最小的 301 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2753,13 +2925,14 @@
 | 28 | Gemini 3.1 Pro Preview | google | 1487.0 | votes=4402；license=Proprietary；variance=31.17 |
 | 29 | Qwen3.5-Max-Preview | alibaba | 1484.7 | votes=743；license=Proprietary；variance=128.89 |
 | 30 | GPT-5.5 | openai | 1484.6 | votes=2488；license=Proprietary；variance=48.74 |
+| … | *（本榜共 301 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·德语(German)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=german, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 320 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=german, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 320 个模型，本表取 rank 最小的 320 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2793,13 +2966,14 @@
 | 28 | GPT-5.6 Sol (xHigh) | openai | 1473.3 | votes=699；license=Proprietary；variance=134.38 |
 | 29 | GPT-5.4 (High) | openai | 1473.2 | votes=1089；license=Proprietary；variance=89.45 |
 | 30 | NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4) | nvidia | 1471.9 | votes=210；license=OpenMDW-1.1；variance=402.56 |
+| … | *（本榜共 320 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·日语(Japanese)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=japanese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 288 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=japanese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 288 个模型，本表取 rank 最小的 288 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2833,13 +3007,14 @@
 | 28 | Gemini 3.5 Flash (Medium) | google | 1461.1 | votes=673；license=Proprietary；variance=161.50 |
 | 29 | Gemini 2.5 Pro | google | 1460.9 | votes=2059；license=Proprietary；variance=55.92 |
 | 30 | Claude Opus 4.7 | anthropic | 1460.3 | votes=809；license=Proprietary；variance=133.47 |
+| … | *（本榜共 288 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·韩语(Korean)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=korean, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 289 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=korean, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 289 个模型，本表取 rank 最小的 289 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2873,13 +3048,14 @@
 | 28 | GPT-5.5 | openai | 1441.4 | votes=1111；license=Proprietary；variance=93.19 |
 | 29 | MiMo-V2.5-Pro | xiaomi | 1439.6 | votes=1331；license=MIT；variance=79.94 |
 | 30 | GPT-6.1 Sol (Max) | openai | 1439.5 | votes=220；license=Proprietary；variance=417.74 |
+| … | *（本榜共 289 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·波兰语(Polish)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=polish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 244 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=polish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 244 个模型，本表取 rank 最小的 244 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2913,13 +3089,14 @@
 | 28 | Gemini 3.6 Flash (High) | google | 1476.6 | votes=533；license=Proprietary；variance=166.81 |
 | 29 | Muse Spark | meta | 1475.4 | votes=314；license=Proprietary；variance=278.48 |
 | 30 | GPT-5.4 (High) | openai | 1473.0 | votes=1316；license=Proprietary；variance=71.43 |
+| … | *（本榜共 244 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·俄语(Russian)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=russian, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 385 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=russian, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 385 个模型，本表取 rank 最小的 385 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2953,13 +3130,14 @@
 | 28 | MiMo-V2.6-Pro | xiaomi | 1478.7 | votes=596；license=MIT；variance=146.13 |
 | 29 | Claude Opus 4.8 (High) | anthropic | 1475.1 | votes=7021；license=Proprietary；variance=15.51 |
 | 30 | GPT-5.5 | openai | 1473.2 | votes=7327；license=Proprietary；variance=15.25 |
+| … | *（本榜共 385 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·西班牙语(Spanish)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=spanish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 303 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=spanish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 303 个模型，本表取 rank 最小的 303 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -2993,13 +3171,14 @@
 | 28 | Gemini 3 Flash | google | 1469.5 | votes=996；license=Proprietary；variance=91.74 |
 | 29 | GLM-5.1 | zai | 1469.3 | votes=2238；license=MIT；variance=46.76 |
 | 30 | Qwen3.5-Max-Preview | alibaba | 1469.1 | votes=796；license=Proprietary；variance=114.78 |
+| … | *（本榜共 303 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·行业·商业/管理/金融运营
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=industry_business_and_management_and_financial_operations, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 414 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=industry_business_and_management_and_financial_operations, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 414 个模型，本表取 rank 最小的 414 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3033,13 +3212,14 @@
 | 28 | Gemini 3.6 Flash (High) | google | 1465.5 | votes=6714；license=Proprietary；variance=15.93 |
 | 29 | Qwen3.5-Max-Preview | alibaba | 1463.5 | votes=4480；license=Proprietary；variance=21.63 |
 | 30 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1463.2 | votes=2376；license=MIT；variance=39.64 |
+| … | *（本榜共 414 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·行业·娱乐/体育/传媒
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=industry_entertainment_and_sports_and_media, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=industry_entertainment_and_sports_and_media, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3073,13 +3253,14 @@
 | 28 | Kimi K3 (Max) | moonshot | 1448.7 | votes=10183；license=Kimi K3 license；variance=12.58 |
 | 29 | Gemini 3 Flash | google | 1448.4 | votes=5679；license=Proprietary；variance=18.33 |
 | 30 | GLM-5.3 (Max) | zai | 1448.3 | votes=8187；license=MIT；variance=15.33 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·行业·法律与政府
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=industry_legal_and_government, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 393 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=industry_legal_and_government, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 393 个模型，本表取 rank 最小的 393 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3113,13 +3294,14 @@
 | 28 | Muse Spark | meta | 1484.8 | votes=1013；license=Proprietary；variance=94.61 |
 | 29 | GPT-5.5 | openai | 1481.8 | votes=5820；license=Proprietary；variance=18.75 |
 | 30 | GLM-5.3 (Max) | zai | 1481.2 | votes=2580；license=MIT；variance=39.80 |
+| … | *（本榜共 393 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·行业·生命/物理/社会科学
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=industry_life_and_physical_and_social_science, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=industry_life_and_physical_and_social_science, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3153,13 +3335,14 @@
 | 28 | Gemini 3 Pro | google | 1484.9 | votes=6910；license=Proprietary；variance=15.17 |
 | 29 | GLM-5.3-Flash | zai | 1484.8 | votes=8099；license=MIT；variance=14.68 |
 | 30 | GPT-5.5 | openai | 1484.2 | votes=11619；license=Proprietary；variance=10.91 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·行业·数学
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=industry_mathematical, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 401 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=industry_mathematical, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 401 个模型，本表取 rank 最小的 401 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3193,13 +3376,14 @@
 | 28 | Gemini 3.5 Flash (High) | google | 1491.1 | votes=2787；license=Proprietary；variance=36.03 |
 | 29 | ERNIE 5.1 | baidu | 1491.1 | votes=1993；license=Proprietary；variance=48.73 |
 | 30 | GLM-5.3-Flash | zai | 1491.1 | votes=2794；license=MIT；variance=37.42 |
+| … | *（本榜共 401 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·行业·医疗健康
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=industry_medicine_and_healthcare, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 390 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=industry_medicine_and_healthcare, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 390 个模型，本表取 rank 最小的 390 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3233,13 +3417,14 @@
 | 28 | Muse Spark 1.1 | meta | 1480.3 | votes=3335；license=Proprietary；variance=30.89 |
 | 29 | Qwen3.7-Max-Preview | alibaba | 1478.8 | votes=321；license=Proprietary；variance=297.95 |
 | 30 | GLM-5.3-Flash | zai | 1478.5 | votes=3336；license=MIT；variance=32.09 |
+| … | *（本榜共 390 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·行业·软件与 IT 服务
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=industry_software_and_it_services, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=industry_software_and_it_services, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3273,13 +3458,14 @@
 | 28 | MiMo-V2.6-Flash | xiaomi | 1493.1 | votes=8161；license=MIT；variance=14.41 |
 | 29 | Gemini 3.6 Flash (High) | google | 1493.0 | votes=14236；license=Proprietary；variance=9.32 |
 | 30 | GPT-5.5 (High) | openai | 1492.5 | votes=27028；license=Proprietary；variance=6.49 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·主榜·行业·写作/文学/语言
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text, category=industry_writing_and_literature_and_language, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 420 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text, category=industry_writing_and_literature_and_language, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 420 个模型，本表取 rank 最小的 420 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3313,13 +3499,14 @@
 | 28 | GPT-5.6 Sol (xHigh) | openai | 1463.9 | votes=12108；license=Proprietary；variance=11.39 |
 | 29 | Qwen3.7-Max-Preview | alibaba | 1463.3 | votes=905；license=Proprietary；variance=104.05 |
 | 30 | GPT-5.5 | openai | 1463.1 | votes=18256；license=Proprietary；variance=8.70 |
+| … | *（本榜共 420 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·综合(Overall)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3353,13 +3540,14 @@
 | 28 | Claude Opus 4.8 (High) | anthropic | 1481.8 | votes=63128；license=Proprietary；variance=3.93 |
 | 29 | GPT-5.5 (High) | openai | 1481.3 | votes=68359；license=Proprietary；variance=3.63 |
 | 30 | MiMo-V2.6-Pro | xiaomi | 1480.0 | votes=4066；license=MIT；variance=23.37 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·英语(English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3393,13 +3581,14 @@
 | 28 | GPT-6 Astra (Max) | openai | 1487.0 | votes=7113；license=Proprietary；variance=15.81 |
 | 29 | Gemini 3.7 Flash (High) | google | 1486.1 | votes=13164；license=Proprietary；variance=10.25 |
 | 30 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1486.0 | votes=4979；license=MIT；variance=20.18 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·中文(Chinese)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 395 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 395 个模型，本表取 rank 最小的 395 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3433,13 +3622,14 @@
 | 28 | Claude Opus 4.8 (High) | anthropic | 1525.8 | votes=4245；license=Proprietary；variance=24.53 |
 | 29 | Claude Opus 4.8 | anthropic | 1525.3 | votes=4270；license=Proprietary；variance=24.52 |
 | 30 | Muse Spark | meta | 1524.6 | votes=970；license=Proprietary；variance=103.97 |
+| … | *（本榜共 395 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·编程(Coding)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=coding, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 416 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=coding, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 416 个模型，本表取 rank 最小的 416 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3473,13 +3663,14 @@
 | 28 | Kimi K3.1 Pro (Max) | moonshot | 1525.6 | votes=774；license=Kimi K3.1 Pro License；variance=118.09 |
 | 29 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1525.1 | votes=3717；license=MIT；variance=26.60 |
 | 30 | Qwen3.7-Max-Preview | alibaba | 1524.3 | votes=1149；license=Proprietary；variance=85.63 |
+| … | *（本榜共 416 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·数学(Math)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=math, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 404 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=math, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 404 个模型，本表取 rank 最小的 404 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3513,13 +3704,14 @@
 | 28 | Claude Opus 4.7 | anthropic | 1490.1 | votes=3347；license=Proprietary；variance=30.06 |
 | 29 | Claude Sonnet 5.5 (xHigh) | anthropic | 1489.9 | votes=631；license=Proprietary；variance=142.52 |
 | 30 | Muse Spark 1.2 (xHigh) | meta | 1489.6 | votes=746；license=Proprietary；variance=121.54 |
+| … | *（本榜共 404 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·创意写作(Creative Writing)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=creative_writing, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=creative_writing, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3553,13 +3745,14 @@
 | 28 | Claude Opus 4.8 | anthropic | 1463.6 | votes=12582；license=Proprietary；variance=11.03 |
 | 29 | Claude Opus 4.5 (20251101) | anthropic | 1461.2 | votes=11290；license=Proprietary；variance=10.52 |
 | 30 | Kimi K3 (Max) | moonshot | 1458.6 | votes=8434；license=Kimi K3 license；variance=14.78 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·指令遵循(Instruction Following)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=instruction_following, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=instruction_following, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3593,13 +3786,14 @@
 | 28 | GPT-5.5 (High) | openai | 1477.2 | votes=23619；license=Proprietary；variance=7.35 |
 | 29 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1475.6 | votes=4742；license=MIT；variance=21.77 |
 | 30 | GPT-5.5 | openai | 1474.7 | votes=24421；license=Proprietary；variance=7.22 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·多轮对话(Multi-Turn)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=multi_turn, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=multi_turn, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3633,13 +3827,14 @@
 | 28 | Claude Fable 5.1 (Max) | anthropic | 1486.4 | votes=2689；license=Proprietary；variance=38.29 |
 | 29 | Claude Opus 5 (Max) | anthropic | 1486.0 | votes=5392；license=Proprietary；variance=20.31 |
 | 30 | Claude Opus 5 (High) | anthropic | 1485.9 | votes=11541；license=Proprietary；variance=12.11 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·长查询(Longer Query)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=longer_query, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 399 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=longer_query, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 399 个模型，本表取 rank 最小的 399 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3673,13 +3868,14 @@
 | 28 | Gemini 3 Pro | google | 1490.5 | votes=11084；license=Proprietary；variance=10.82 |
 | 29 | Claude Sonnet 5.5 (xHigh) | anthropic | 1489.4 | votes=5930；license=Proprietary；variance=20.74 |
 | 30 | GLM-5.3 (Max) | zai | 1489.2 | votes=13903；license=MIT；variance=10.48 |
+| … | *（本榜共 399 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·难题(Hard Prompts)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=hard_prompts, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=hard_prompts, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3713,13 +3909,14 @@
 | 28 | Claude Sonnet 4.6 | anthropic | 1503.1 | votes=45606；license=Proprietary；variance=4.79 |
 | 29 | Gemini 3 Pro | google | 1502.4 | votes=23052；license=Proprietary；variance=6.21 |
 | 30 | GPT-5.5 (High) | openai | 1500.9 | votes=44835；license=Proprietary；variance=5.02 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·难题·英文(Hard Prompts English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=hard_prompts_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=hard_prompts_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3753,13 +3950,14 @@
 | 28 | Claude Opus 4.8 | anthropic | 1506.3 | votes=19218；license=Proprietary；variance=8.35 |
 | 29 | Claude Sonnet 5.5 (xHigh) | anthropic | 1505.9 | votes=3238；license=Proprietary；variance=32.73 |
 | 30 | Muse Spark 1.1 | meta | 1505.1 | votes=12136；license=Proprietary；variance=10.51 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·专家级(Expert)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=expert, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 371 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=expert, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 371 个模型，本表取 rank 最小的 371 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3793,13 +3991,14 @@
 | 28 | Claude Sonnet 5.5 (xHigh) | anthropic | 1512.6 | votes=1312；license=Proprietary；variance=73.04 |
 | 29 | GPT-5.5 (High) | openai | 1511.7 | votes=7205；license=Proprietary；variance=15.99 |
 | 30 | GLM-5.3-Flash | zai | 1511.3 | votes=4913；license=MIT；variance=22.66 |
+| … | *（本榜共 371 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·去并列(Exclude Ties)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=exclude_ties, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=exclude_ties, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3833,13 +4032,14 @@
 | 28 | GLM-5.3 (Max) | zai | 1492.8 | votes=23077；license=MIT；variance=9.99 |
 | 29 | GPT-5.5 (High) | openai | 1491.8 | votes=51999；license=Proprietary；variance=6.09 |
 | 30 | MiMo-V2.6-Pro | xiaomi | 1489.1 | votes=2992；license=MIT；variance=44.49 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·非英语(Non-English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=non_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=non_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3873,13 +4073,14 @@
 | 28 | GPT-5.5 Instant | openai | 1470.0 | votes=14071；license=Proprietary；variance=10.13 |
 | 29 | Claude Opus 4.8 (High) | anthropic | 1469.8 | votes=35481；license=Proprietary；variance=5.63 |
 | 30 | GPT-6.1 Sol (Max) | openai | 1469.3 | votes=8156；license=Proprietary；variance=15.02 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·法语(French)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=french, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 301 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=french, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 301 个模型，本表取 rank 最小的 301 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3913,13 +4114,14 @@
 | 28 | GPT-5.5 | openai | 1499.4 | votes=2488；license=Proprietary；variance=49.66 |
 | 29 | Claude Opus 5.5 (High) | anthropic | 1496.5 | votes=543；license=Proprietary；variance=177.91 |
 | 30 | GPT-5.5 (High) | openai | 1496.2 | votes=2479；license=Proprietary；variance=49.36 |
+| … | *（本榜共 301 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·德语(German)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=german, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 320 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=german, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 320 个模型，本表取 rank 最小的 320 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3953,13 +4155,14 @@
 | 28 | Gemini 3.6 Flash (High) | google | 1484.9 | votes=583；license=Proprietary；variance=158.91 |
 | 29 | Gemini 3.5 Flash (High) | google | 1484.2 | votes=764；license=Proprietary；variance=128.79 |
 | 30 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1482.8 | votes=245；license=MIT；variance=341.06 |
+| … | *（本榜共 320 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·日语(Japanese)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=japanese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 288 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=japanese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 288 个模型，本表取 rank 最小的 288 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -3993,13 +4196,14 @@
 | 28 | Claude Opus 4.7 | anthropic | 1471.6 | votes=809；license=Proprietary；variance=133.56 |
 | 29 | Muse Spark 1.1 | meta | 1468.1 | votes=795；license=Proprietary；variance=138.10 |
 | 30 | GPT-6.1 Sol (Max) | openai | 1466.0 | votes=217；license=Proprietary；variance=395.82 |
+| … | *（本榜共 288 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·韩语(Korean)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=korean, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 289 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=korean, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 289 个模型，本表取 rank 最小的 289 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4033,13 +4237,14 @@
 | 28 | Claude Opus 4.8 (High) | anthropic | 1442.4 | votes=1032；license=Proprietary；variance=101.27 |
 | 29 | DeepSeek-V4-Pro Preview (High) | deepseek | 1441.9 | votes=924；license=MIT；variance=106.51 |
 | 30 | GLM-5.3 (Max) | zai | 1441.5 | votes=478；license=MIT；variance=187.41 |
+| … | *（本榜共 289 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·波兰语(Polish)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=polish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 244 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=polish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 244 个模型，本表取 rank 最小的 244 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4073,13 +4278,14 @@
 | 28 | Grok 4.1 (Thinking) | xai | 1486.3 | votes=1934；license=Proprietary；variance=50.80 |
 | 29 | Kimi K3 (Max) | moonshot | 1486.0 | votes=688；license=Kimi K3 license；variance=128.01 |
 | 30 | GPT-6.1 Sol (Max) | openai | 1485.4 | votes=204；license=Proprietary；variance=468.24 |
+| … | *（本榜共 244 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·俄语(Russian)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=russian, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 385 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=russian, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 385 个模型，本表取 rank 最小的 385 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4113,13 +4319,14 @@
 | 28 | GPT-5.4 (High) | openai | 1487.1 | votes=7134；license=Proprietary；variance=16.12 |
 | 29 | Claude Opus 4.8 | anthropic | 1486.3 | votes=6994；license=Proprietary；variance=15.64 |
 | 30 | Gemini 3 Flash | google | 1486.1 | votes=4133；license=Proprietary；variance=22.48 |
+| … | *（本榜共 385 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·西班牙语(Spanish)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=spanish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 303 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=spanish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 303 个模型，本表取 rank 最小的 303 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4153,13 +4360,14 @@
 | 28 | GPT-5.2 Chat (20260210) | openai | 1472.7 | votes=1198；license=Proprietary；variance=82.80 |
 | 29 | GLM-5.3-Flash | zai | 1472.4 | votes=1859；license=MIT；variance=59.20 |
 | 30 | GPT-6.1 Sol (Max) | openai | 1472.2 | votes=449；license=Proprietary；variance=210.97 |
+| … | *（本榜共 303 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·行业·商业/管理/金融运营
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=industry_business_and_management_and_financial_operations, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 414 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=industry_business_and_management_and_financial_operations, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 414 个模型，本表取 rank 最小的 414 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4193,13 +4401,14 @@
 | 28 | GPT-6.1 Sol (Max) | openai | 1482.6 | votes=2077；license=Proprietary；variance=50.11 |
 | 29 | GPT-5.4 (High) | openai | 1481.8 | votes=12995；license=Proprietary；variance=10.86 |
 | 30 | Claude Sonnet 4.6 | anthropic | 1480.9 | votes=13895；license=Proprietary；variance=9.86 |
+| … | *（本榜共 414 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·行业·娱乐/体育/传媒
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=industry_entertainment_and_sports_and_media, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=industry_entertainment_and_sports_and_media, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4233,13 +4442,14 @@
 | 28 | Claude Opus 4.8 | anthropic | 1455.1 | votes=15732；license=Proprietary；variance=9.51 |
 | 29 | Gemini 3.5 Flash (High) | google | 1455.0 | votes=11666；license=Proprietary；variance=11.34 |
 | 30 | Claude Sonnet 5.5 (xHigh) | anthropic | 1454.9 | votes=3641；license=Proprietary；variance=31.84 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·行业·法律与政府
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=industry_legal_and_government, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 393 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=industry_legal_and_government, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 393 个模型，本表取 rank 最小的 393 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4273,13 +4483,14 @@
 | 28 | Qwen3.8-Max | alibaba | 1494.7 | votes=2660；license=Proprietary；variance=39.06 |
 | 29 | GLM-5.2 (Max) | zai | 1494.4 | votes=4345；license=MIT；variance=24.48 |
 | 30 | GPT-5.4 (High) | openai | 1489.2 | votes=5175；license=Proprietary；variance=21.57 |
+| … | *（本榜共 393 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·行业·生命/物理/社会科学
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=industry_life_and_physical_and_social_science, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=industry_life_and_physical_and_social_science, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 419 个模型，本表取 rank 最小的 419 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4313,13 +4524,14 @@
 | 28 | Gemini 3 Pro | google | 1497.5 | votes=6910；license=Proprietary；variance=15.55 |
 | 29 | Gemini 3.5 Flash (Medium) | google | 1496.4 | votes=7600；license=Proprietary；variance=14.69 |
 | 30 | GPT-5.5 | openai | 1496.2 | votes=11619；license=Proprietary；variance=11.11 |
+| … | *（本榜共 419 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·行业·数学
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=industry_mathematical, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 401 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=industry_mathematical, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 401 个模型，本表取 rank 最小的 401 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4353,13 +4565,14 @@
 | 28 | Qwen3.8-Max | alibaba | 1496.0 | votes=2064；license=Proprietary；variance=47.46 |
 | 29 | GLM-5.2 (Max) | zai | 1493.5 | votes=2868；license=MIT；variance=34.24 |
 | 30 | MiMo-V2.5-Pro | xiaomi | 1492.0 | votes=4091；license=MIT；variance=25.56 |
+| … | *（本榜共 401 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·行业·医疗健康
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=industry_medicine_and_healthcare, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 390 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=industry_medicine_and_healthcare, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 390 个模型，本表取 rank 最小的 390 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4393,13 +4606,14 @@
 | 28 | Claude Opus 4.8 | anthropic | 1496.4 | votes=4667；license=Proprietary；variance=23.41 |
 | 29 | Muse Spark | meta | 1495.8 | votes=981；license=Proprietary；variance=96.66 |
 | 30 | ERNIE 5.1 | baidu | 1493.0 | votes=2863；license=Proprietary；variance=36.90 |
+| … | *（本榜共 390 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·行业·软件与 IT 服务
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=industry_software_and_it_services, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=industry_software_and_it_services, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 421 个模型，本表取 rank 最小的 421 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4433,13 +4647,14 @@
 | 28 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1514.4 | votes=5309；license=MIT；variance=19.26 |
 | 29 | Claude Sonnet 4.6 | anthropic | 1514.0 | votes=27396；license=Proprietary；variance=6.44 |
 | 30 | Qwen3.8-Max | alibaba | 1513.8 | votes=14030；license=Proprietary；variance=9.66 |
+| … | *（本榜共 421 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·风格控制·行业·写作/文学/语言
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_style_control, category=industry_writing_and_literature_and_language, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 420 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_style_control, category=industry_writing_and_literature_and_language, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 420 个模型，本表取 rank 最小的 420 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4473,13 +4688,14 @@
 | 28 | Claude Sonnet 5.5 (xHigh) | anthropic | 1468.4 | votes=4074；license=Proprietary；variance=28.69 |
 | 29 | Claude Opus 4.8 | anthropic | 1468.1 | votes=17120；license=Proprietary；variance=8.88 |
 | 30 | GLM-5.3 (Max) | zai | 1467.8 | votes=9008；license=MIT；variance=14.06 |
+| … | *（本榜共 420 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·综合(Overall)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 190 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 190 个模型，本表取 rank 最小的 190 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4513,13 +4729,14 @@
 | 28 | Claude Sonnet 5.5 (xHigh) | anthropic | 1472.4 | votes=13821；license=Proprietary；variance=7.08 |
 | 29 | Gemini 3.6 Flash (High) | google | 1471.9 | votes=35405；license=Proprietary；variance=3.47 |
 | 30 | Gemini 3.1 Pro Preview | google | 1471.4 | votes=131960；license=Proprietary；variance=1.34 |
+| … | *（本榜共 190 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·英语(English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 185 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 185 个模型，本表取 rank 最小的 185 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4553,13 +4770,14 @@
 | 28 | GLM-5.3 (Max) | zai | 1480.1 | votes=12170；license=MIT；variance=7.95 |
 | 29 | GPT-5.6 Sol (xHigh) | openai | 1479.5 | votes=17490；license=Proprietary；variance=5.52 |
 | 30 | Gemini 3.7 Flash (High) | google | 1479.4 | votes=13162；license=Proprietary；variance=7.59 |
+| … | *（本榜共 185 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·中文(Chinese)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 121 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 121 个模型，本表取 rank 最小的 121 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4593,13 +4811,14 @@
 | 28 | Gemini 3.6 Flash (High) | google | 1522.6 | votes=2234；license=Proprietary；variance=36.93 |
 | 29 | Gemini 3.5 Flash (Medium) | google | 1522.4 | votes=2811；license=Proprietary；variance=30.21 |
 | 30 | Kimi K3 (Max) | moonshot | 1521.7 | votes=2516；license=Kimi K3 license；variance=28.38 |
+| … | *（本榜共 121 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·编程(Coding)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=coding, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 170 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=coding, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 170 个模型，本表取 rank 最小的 170 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4633,13 +4852,14 @@
 | 28 | MiMo-V2.5-Pro | xiaomi | 1527.9 | votes=19890；license=MIT；variance=5.87 |
 | 29 | Claude Sonnet 5.5 (xHigh) | anthropic | 1526.6 | votes=3141；license=Proprietary；variance=27.39 |
 | 30 | GPT-5.5 | openai | 1524.7 | votes=18970；license=Proprietary；variance=5.79 |
+| … | *（本榜共 170 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·数学(Math)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=math, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 121 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=math, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 121 个模型，本表取 rank 最小的 121 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4673,13 +4893,14 @@
 | 28 | MiMo-V2.5-Pro | xiaomi | 1478.2 | votes=3147；license=MIT；variance=23.84 |
 | 29 | Claude Opus 4.7 | anthropic | 1477.3 | votes=2835；license=Proprietary；variance=27.70 |
 | 30 | Gemini 3 Pro | google | 1476.1 | votes=1546；license=Proprietary；variance=52.22 |
+| … | *（本榜共 121 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·创意写作(Creative Writing)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=creative_writing, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 156 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=creative_writing, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 156 个模型，本表取 rank 最小的 156 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4713,13 +4934,14 @@
 | 28 | GLM-5.3 (Max) | zai | 1455.3 | votes=6798；license=MIT；variance=11.87 |
 | 29 | GPT-5.6 Sol (xHigh) | openai | 1453.9 | votes=8787；license=Proprietary；variance=9.05 |
 | 30 | GPT-5.5 | openai | 1453.9 | votes=11810；license=Proprietary；variance=6.91 |
+| … | *（本榜共 156 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·指令遵循(Instruction Following)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=instruction_following, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 175 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=instruction_following, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 175 个模型，本表取 rank 最小的 175 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4753,13 +4975,14 @@
 | 28 | Gemini 3.7 Flash (High) | google | 1477.8 | votes=11937；license=Proprietary；variance=8.10 |
 | 29 | Claude Opus 4.5 (20251101) | anthropic | 1477.5 | votes=16649；license=Proprietary；variance=7.26 |
 | 30 | Qwen3.8-Max | alibaba | 1477.0 | votes=12728；license=Proprietary；variance=7.86 |
+| … | *（本榜共 175 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·多轮对话(Multi-Turn)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=multi_turn, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 158 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=multi_turn, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 158 个模型，本表取 rank 最小的 158 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4793,13 +5016,14 @@
 | 28 | Gemini 3.6 Flash (High) | google | 1483.5 | votes=5224；license=Proprietary；variance=16.44 |
 | 29 | Gemini 3.1 Pro Preview | google | 1482.3 | votes=19145；license=Proprietary；variance=6.61 |
 | 30 | GPT-5.6 Sol (xHigh) | openai | 1482.1 | votes=6461；license=Proprietary；variance=13.11 |
+| … | *（本榜共 158 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·长查询(Longer Query)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=longer_query, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 175 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=longer_query, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 175 个模型，本表取 rank 最小的 175 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4833,13 +5057,14 @@
 | 28 | Claude Sonnet 5.5 (xHigh) | anthropic | 1490.7 | votes=5928；license=Proprietary；variance=14.61 |
 | 29 | Kimi K3.1 Pro (Max) | moonshot | 1489.9 | votes=1384；license=Kimi K3.1 Pro License；variance=46.25 |
 | 30 | Claude Opus 4.5 (High, 32K, 20251101) | anthropic | 1489.0 | votes=6435；license=Proprietary；variance=13.60 |
+| … | *（本榜共 175 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·难题(Hard Prompts)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=hard_prompts, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 188 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=hard_prompts, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 188 个模型，本表取 rank 最小的 188 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4873,13 +5098,14 @@
 | 28 | GPT-6 Luna (Max) | openai | 1497.9 | votes=66562；license=Proprietary；variance=3.88 |
 | 29 | Gemini 3 Pro | google | 1497.5 | votes=22254；license=Proprietary；variance=5.19 |
 | 30 | Gemini 3.5 Flash (High) | google | 1497.3 | votes=31788；license=Proprietary；variance=4.19 |
+| … | *（本榜共 188 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·难题·英文(Hard Prompts English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=hard_prompts_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 173 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=hard_prompts_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 173 个模型，本表取 rank 最小的 173 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4913,13 +5139,14 @@
 | 28 | Claude Sonnet 4.6 | anthropic | 1507.5 | votes=19594；license=Proprietary；variance=6.11 |
 | 29 | GPT-6.1 Sol (Max) | openai | 1506.9 | votes=2848；license=Proprietary；variance=28.15 |
 | 30 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1505.5 | votes=3229；license=MIT；variance=24.46 |
+| … | *（本榜共 173 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·专家级(Expert)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=expert, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 129 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=expert, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 129 个模型，本表取 rank 最小的 129 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4953,13 +5180,14 @@
 | 28 | Claude Sonnet 4.6 | anthropic | 1510.0 | votes=5835；license=Proprietary；variance=17.49 |
 | 29 | Muse Spark 1.3 (Max) | meta | 1509.8 | votes=2352；license=Proprietary；variance=35.17 |
 | 30 | GPT-5.4 | openai | 1509.5 | votes=5375；license=Proprietary；variance=18.21 |
+| … | *（本榜共 129 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·去并列(Exclude Ties)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=exclude_ties, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 189 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=exclude_ties, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 189 个模型，本表取 rank 最小的 189 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -4993,13 +5221,14 @@
 | 28 | GPT-5.6 Sol (xHigh) | openai | 1479.5 | votes=33206；license=Proprietary；variance=4.35 |
 | 29 | Gemini 3.1 Pro Preview | google | 1479.2 | votes=99337；license=Proprietary；variance=2.08 |
 | 30 | Claude Sonnet 5.5 (xHigh) | anthropic | 1478.3 | votes=10307；license=Proprietary；variance=11.27 |
+| … | *（本榜共 189 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·非英语(Non-English)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=non_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 188 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=non_english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 188 个模型，本表取 rank 最小的 188 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5033,13 +5262,14 @@
 | 28 | Gemini 3.1 Pro Preview | google | 1463.1 | votes=74353；license=Proprietary；variance=2.17 |
 | 29 | Gemini 3.6 Flash (High) | google | 1461.9 | votes=20495；license=Proprietary；variance=5.45 |
 | 30 | GPT-6 Luna (Max) | openai | 1460.4 | votes=66624；license=Proprietary；variance=3.83 |
+| … | *（本榜共 188 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·法语(French)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=french, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 93 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=french, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 93 个模型，本表取 rank 最小的 93 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5073,13 +5303,14 @@
 | 28 | Kimi K2.6 | moonshot | 1490.4 | votes=1269；license=Modified MIT；variance=61.64 |
 | 29 | Gemini 3.8 Flash (High) | google | 1488.9 | votes=1473；license=Proprietary；variance=66.64 |
 | 30 | DeepSeek-V4-Pro | deepseek | 1488.7 | votes=1853；license=MIT；variance=47.57 |
+| … | *（本榜共 93 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·德语(German)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=german, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 54 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=german, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 54 个模型，本表取 rank 最小的 54 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5113,13 +5344,14 @@
 | 28 | Qwen3.5-397B-A17B | alibaba | 1415.9 | votes=754；license=Apache 2.0；variance=106.65 |
 | 29 | Kimi K2.5 (Thinking) | moonshot | 1415.5 | votes=730；license=Modified MIT；variance=102.15 |
 | 30 | Qwen3-235B-A22B-Instruct (2507) | alibaba | 1415.5 | votes=600；license=Apache 2.0；variance=117.00 |
+| … | *（本榜共 54 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·日语(Japanese)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=japanese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 51 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=japanese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 51 个模型，本表取 rank 最小的 51 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5153,13 +5385,14 @@
 | 28 | Grok 4.20 Beta (Reasoning, 0309) | xai | 1428.7 | votes=492；license=Proprietary；variance=130.00 |
 | 29 | Grok 4.20 Multi-Agent Beta (0309) | xai | 1428.3 | votes=428；license=Proprietary；variance=136.25 |
 | 30 | Gemini 3 Flash (Minimal) | google | 1425.4 | votes=491；license=Proprietary；variance=153.06 |
+| … | *（本榜共 51 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·韩语(Korean)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=korean, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 51 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=korean, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 51 个模型，本表取 rank 最小的 51 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5193,13 +5426,14 @@
 | 28 | Gemini 3.1 Flash-Lite Preview | google | 1404.6 | votes=605；license=Proprietary；variance=115.49 |
 | 29 | Qwen3-235B-A22B-Instruct (2507) | alibaba | 1402.7 | votes=484；license=Apache 2.0；variance=217.85 |
 | 30 | GPT-5.2 | openai | 1401.5 | votes=677；license=Proprietary；variance=91.02 |
+| … | *（本榜共 51 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·波兰语(Polish)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=polish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 71 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=polish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 71 个模型，本表取 rank 最小的 71 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5233,13 +5467,14 @@
 | 28 | Dola Seed 2.0 Pro | bytedance | 1438.6 | votes=1092；license=Proprietary；variance=89.01 |
 | 29 | Grok 4.20 Multi-Agent Beta (0309) | xai | 1438.5 | votes=890；license=Proprietary；variance=94.08 |
 | 30 | Qwen3.7-Plus | alibaba | 1438.4 | votes=502；license=Proprietary；variance=163.87 |
+| … | *（本榜共 71 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·俄语(Russian)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=russian, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 143 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=russian, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 143 个模型，本表取 rank 最小的 143 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5273,13 +5508,14 @@
 | 28 | MiMo-V2.6-Pro | xiaomi | 1484.1 | votes=582；license=MIT；variance=121.73 |
 | 29 | Muse Spark 1.2 (xHigh) | meta | 1482.8 | votes=1859；license=Proprietary；variance=49.17 |
 | 30 | Kimi K3.1 Pro (Max) | moonshot | 1481.8 | votes=479；license=Kimi K3.1 Pro License；variance=118.02 |
+| … | *（本榜共 143 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·西班牙语(Spanish)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=spanish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 96 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=spanish, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 96 个模型，本表取 rank 最小的 96 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5313,13 +5549,14 @@
 | 28 | GPT-5.4 (High) | openai | 1462.2 | votes=1634；license=Proprietary；variance=50.07 |
 | 29 | GPT-6 Astra (Max) | openai | 1461.8 | votes=446；license=Proprietary；variance=191.57 |
 | 30 | GPT-5.6 Luna (xHigh) | openai | 1461.2 | votes=999；license=Proprietary；variance=76.21 |
+| … | *（本榜共 96 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·行业·商业/管理/金融运营
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=industry_business_and_management_and_financial_operations, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 162 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=industry_business_and_management_and_financial_operations, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 162 个模型，本表取 rank 最小的 162 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5353,13 +5590,14 @@
 | 28 | Gemini 3.8 Flash (High) | google | 1476.0 | votes=10223；license=Proprietary；variance=12.01 |
 | 29 | Gemini 3 Pro | google | 1475.2 | votes=4810；license=Proprietary；variance=21.70 |
 | 30 | GPT-5.6 Terra (xHigh) | openai | 1475.1 | votes=8435；license=Proprietary；variance=10.08 |
+| … | *（本榜共 162 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·行业·娱乐/体育/传媒
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=industry_entertainment_and_sports_and_media, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 165 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=industry_entertainment_and_sports_and_media, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 165 个模型，本表取 rank 最小的 165 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5393,13 +5631,14 @@
 | 28 | GPT-5.4 (High) | openai | 1453.6 | votes=12461；license=Proprietary；variance=7.91 |
 | 29 | Gemini 3.5 Flash (Medium) | google | 1453.4 | votes=11605；license=Proprietary；variance=7.96 |
 | 30 | Muse Spark | meta | 1451.5 | votes=2135；license=Proprietary；variance=41.44 |
+| … | *（本榜共 165 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·行业·法律与政府
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=industry_legal_and_government, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 130 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=industry_legal_and_government, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 130 个模型，本表取 rank 最小的 130 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5433,13 +5672,14 @@
 | 28 | GPT-5.6 Terra (xHigh) | openai | 1494.8 | votes=3522；license=Proprietary；variance=23.38 |
 | 29 | Claude Opus 4.8 | anthropic | 1493.7 | votes=4666；license=Proprietary；variance=18.41 |
 | 30 | Gemini 3.8 Flash (High) | google | 1492.7 | votes=4462；license=Proprietary；variance=22.65 |
+| … | *（本榜共 130 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·行业·生命/物理/社会科学
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=industry_life_and_physical_and_social_science, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 153 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=industry_life_and_physical_and_social_science, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 153 个模型，本表取 rank 最小的 153 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5473,13 +5713,14 @@
 | 28 | Gemini 3.1 Pro Preview | google | 1494.6 | votes=19024；license=Proprietary；variance=5.74 |
 | 29 | Claude Sonnet 5.5 (xHigh) | anthropic | 1493.9 | votes=2066；license=Proprietary；variance=38.97 |
 | 30 | GPT-6.1 Sol (Max) | openai | 1492.9 | votes=1966；license=Proprietary；variance=39.69 |
+| … | *（本榜共 153 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·行业·数学
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=industry_mathematical, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 117 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=industry_mathematical, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 117 个模型，本表取 rank 最小的 117 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5513,13 +5754,14 @@
 | 28 | GLM-5.3 (Max) | zai | 1477.0 | votes=1327；license=MIT；variance=60.92 |
 | 29 | Kimi K2.6 | moonshot | 1476.5 | votes=1807；license=Modified MIT；variance=43.06 |
 | 30 | Claude Sonnet 5 (High) | anthropic | 1476.5 | votes=2464；license=Proprietary；variance=30.10 |
+| … | *（本榜共 117 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·行业·医疗健康
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=industry_medicine_and_healthcare, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 127 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=industry_medicine_and_healthcare, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 127 个模型，本表取 rank 最小的 127 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5553,13 +5795,14 @@
 | 28 | Gemini 3.5 Flash (Medium) | google | 1499.2 | votes=2890；license=Proprietary；variance=27.08 |
 | 29 | GPT-6.1 Sol (Max) | openai | 1498.8 | votes=751；license=Proprietary；variance=99.22 |
 | 30 | Gemini 3.1 Pro Preview | google | 1498.6 | votes=8122；license=Proprietary；variance=11.09 |
+| … | *（本榜共 127 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·行业·软件与 IT 服务
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=industry_software_and_it_services, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 178 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=industry_software_and_it_services, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 178 个模型，本表取 rank 最小的 178 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5593,13 +5836,14 @@
 | 28 | Kimi K3 (Max) | moonshot | 1510.3 | votes=15283；license=Kimi K3 license；variance=6.36 |
 | 29 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1510.2 | votes=5309；license=MIT；variance=15.32 |
 | 30 | Gemini 3.5 Flash (High) | google | 1509.4 | votes=18966；license=Proprietary；variance=5.89 |
+| … | *（本榜共 178 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文本·事实性·行业·写作/文学/语言
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_factuality, category=industry_writing_and_literature_and_language, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 170 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_factuality, category=industry_writing_and_literature_and_language, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 170 个模型，本表取 rank 最小的 170 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5633,13 +5877,14 @@
 | 28 | Gemini 3.6 Flash (High) | google | 1463.5 | votes=9521；license=Proprietary；variance=9.05 |
 | 29 | Gemini 3.5 Flash (Medium) | google | 1463.3 | votes=12391；license=Proprietary；variance=7.11 |
 | 30 | Muse Spark | meta | 1463.0 | votes=2691；license=Proprietary；variance=31.22 |
+| … | *（本榜共 170 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文档处理·综合(Overall)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=document, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 46 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=document, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 46 个模型，本表取 rank 最小的 46 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5673,13 +5918,14 @@
 | 28 | Kimi K2.6 | moonshot | 1450.4 | votes=11809；license=Modified MIT；variance=14.81 |
 | 29 | Claude Sonnet 4.5 (20250929) | anthropic | 1449.3 | votes=32916；license=Proprietary；variance=9.61 |
 | 30 | Muse Spark | meta | 1443.6 | votes=1116；license=Proprietary；variance=85.41 |
+| … | *（本榜共 46 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文档·风格控制·综合(Overall)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=document_style_control, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 46 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=document_style_control, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 46 个模型，本表取 rank 最小的 46 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5713,13 +5959,14 @@
 | 28 | Gemini 3.5 Flash (Medium) | google | 1458.7 | votes=6835；license=Proprietary；variance=15.97 |
 | 29 | Gemini 3.5 Flash (High) | google | 1455.3 | votes=4248；license=Proprietary；variance=22.14 |
 | 30 | Gemini 3.6 Flash (High) | google | 1454.2 | votes=3031；license=Proprietary；variance=30.31 |
+| … | *（本榜共 46 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 搜索/联网·综合(Overall)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=search, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 42 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=search, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 42 个模型，本表取 rank 最小的 42 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5753,13 +6000,14 @@
 | 28 | Grok 4.1 Fast (Search) | xai | 1171.6 | votes=84455；license=Proprietary；variance=6.53 |
 | 29 | Grok 4 Fast (Search) | xai | 1170.6 | votes=42640；license=Proprietary；variance=5.80 |
 | 30 | Grok 4.3 | xai | 1166.4 | votes=122703；license=Proprietary；variance=6.10 |
+| … | *（本榜共 42 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 搜索·事实性·综合(Overall)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=search_factuality, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 40 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=search_factuality, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 40 个模型，本表取 rank 最小的 40 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5793,13 +6041,14 @@
 | 28 | Claude Sonnet 5 (Search) | anthropic | 1178.8 | votes=71297；license=Proprietary；variance=6.50 |
 | 29 | Grok 4.3 | xai | 1175.2 | votes=122703；license=Proprietary；variance=3.83 |
 | 30 | Gemini 2.5 Pro (Grounding) | google | 1163.0 | votes=68256；license=Proprietary；variance=3.32 |
+| … | *（本榜共 40 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 搜索·风格控制·综合(Overall)
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=search_style_control, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 42 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=search_style_control, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 42 个模型，本表取 rank 最小的 42 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -5833,246 +6082,253 @@
 | 28 | Gemini 3 Flash (Grounding) | google | 1188.5 | votes=189590；license=Proprietary；variance=5.27 |
 | 29 | Claude Opus 4.5 (Search) | anthropic | 1186.2 | votes=63904；license=Proprietary；variance=8.76 |
 | 30 | GPT-5.1 (Search) | openai | 1183.9 | votes=61989；license=Proprietary；variance=7.74 |
+| … | *（本榜共 42 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena Agent 综合能力
 
-- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-08　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=agent, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 57 个模型，本表取 rank 最小的 30 个
+- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-11　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
+- **口径/说明**：config=agent, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 59 个模型，本表取 rank 最小的 59 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Opus 5.5 (Max) | anthropic | 0.200 | license=Proprietary |
-| 2 | Gemini 4 Carbon (High) | google | 0.166 | license=Proprietary |
-| 3 | Claude Sonnet 5.5 (Max) | anthropic | 0.160 | license=Proprietary |
-| 4 | Claude Fable 5.1 (Max) | anthropic | 0.143 | license=Proprietary |
-| 5 | GPT-6 Astra (Max) | openai | 0.142 | license=Proprietary |
-| 6 | GPT-6.1 Sol (Max) | openai | 0.125 | license=Proprietary |
-| 7 | GPT-6.1 Terra (Max) | openai | 0.121 | license=Proprietary |
-| 8 | Gemini 4 Argon (High) | google | 0.108 | license=Proprietary |
-| 9 | Muse Wonder Full (Max) | meta | 0.091 | license=Proprietary |
-| 10 | Claude Fable 5 (High) | anthropic | 0.077 | license=Proprietary |
-| 11 | Claude Opus 5 (Max) | anthropic | 0.075 | license=Proprietary |
-| 12 | GPT-6 Sol (Max) | openai | 0.070 | license=Proprietary |
-| 13 | Kimi K3.1 Pro (Max) | moonshot | 0.052 | license=Kimi K3.1 Pro License |
-| 14 | Hy4 | tencent | 0.047 | license=Proprietary |
-| 15 | GPT-5.6 Sol (xHigh) | openai | 0.045 | license=Proprietary |
-| 16 | Grok 4.7 (xHigh) | xai | 0.026 | license=Proprietary |
-| 17 | Gemini 3.8 Flash (High) | google | 0.024 | license=Proprietary |
-| 18 | MiMo-V2.6-Pro | xiaomi | 0.023 | license=MIT |
-| 19 | Muse Spark 1.3 (Max) | meta | 0.022 | license=Proprietary |
-| 20 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.021 | license=MIT |
-| 21 | Claude Sonnet 5 (High) | anthropic | 0.021 | license=Proprietary |
-| 22 | Muse Wonder (Max) | meta | 0.019 | license=Proprietary |
-| 23 | GPT-6 Luna (Max) | openai | 0.015 | license=Proprietary |
-| 24 | GLM-5.3 (Max) | zai | 0.010 | license=MIT |
-| 25 | Kimi K3 (Max) | moonshot | 0.006 | license=Kimi K3 license |
-| 26 | Hy4 preview | tencent | 0.004 | license=Apache 2.0 |
-| 27 | Claude Haiku 5.5 (High) | anthropic | 0.004 | license=Proprietary |
-| 28 | GLM-5.2 (Max) | zai | 0.004 | license=MIT |
-| 29 | Qwen3.8-Max | alibaba | 0.003 | license=Proprietary |
-| 30 | MiMo-V2.6-Flash | xiaomi | 0.001 | license=MIT |
+| 1 | Claude Fable 5.2 (Max) | anthropic | 0.304 | license=Proprietary |
+| 2 | Claude Opus 5.5 (Max) | anthropic | 0.195 | license=Proprietary |
+| 3 | Gemini 4 Carbon (High) | google | 0.170 | license=Proprietary |
+| 4 | Claude Sonnet 5.5 (Max) | anthropic | 0.160 | license=Proprietary |
+| 5 | Claude Fable 5.1 (Max) | anthropic | 0.148 | license=Proprietary |
+| 6 | GPT-6 Astra (Max) | openai | 0.145 | license=Proprietary |
+| 7 | GPT-6.1 Sol (Max) | openai | 0.125 | license=Proprietary |
+| 8 | GPT-6.1 Terra (Max) | openai | 0.120 | license=Proprietary |
+| 9 | Gemini 4 Argon (High) | google | 0.107 | license=Proprietary |
+| 10 | Muse Wonder Full (Max) | meta | 0.090 | license=Proprietary |
+| 11 | Claude Fable 5 (High) | anthropic | 0.073 | license=Proprietary |
+| 12 | Claude Opus 5 (Max) | anthropic | 0.072 | license=Proprietary |
+| 13 | GPT-6 Sol (Max) | openai | 0.069 | license=Proprietary |
+| 14 | Hy4 | tencent | 0.053 | license=Proprietary |
+| 15 | Kimi K3.1 Pro (Max) | moonshot | 0.049 | license=Kimi K3.1 Pro License |
+| 16 | GPT-5.6 Sol (xHigh) | openai | 0.046 | license=Proprietary |
+| 17 | Grok 4.7 (xHigh) | xai | 0.026 | license=Proprietary |
+| 18 | Inkling 2 Small | thinky | 0.025 | license=Proprietary |
+| 19 | MiMo-V2.6-Pro | xiaomi | 0.024 | license=MIT |
+| 20 | Gemini 3.8 Flash (High) | google | 0.023 | license=Proprietary |
+| 21 | Muse Spark 1.3 (Max) | meta | 0.022 | license=Proprietary |
+| 22 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.020 | license=MIT |
+| 23 | Claude Sonnet 5 (High) | anthropic | 0.020 | license=Proprietary |
+| 24 | Muse Wonder (Max) | meta | 0.018 | license=Proprietary |
+| 25 | Muse Ember (Max) | meta | 0.017 | license=Proprietary |
+| 26 | GPT-6 Luna (Max) | openai | 0.016 | license=Proprietary |
+| 27 | GLM-5.3 (Max) | zai | 0.010 | license=MIT |
+| 28 | Kimi K3 (Max) | moonshot | 0.006 | license=Kimi K3 license |
+| 29 | Claude Haiku 5.5 (High) | anthropic | 0.005 | license=Proprietary |
+| 30 | Hy4 preview | tencent | 0.005 | license=Apache 2.0 |
+| … | *（本榜共 59 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena Agent·Shell/环境操作可靠性
 
-- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-08　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=agent_bash_reliability, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 57 个模型，本表取 rank 最小的 30 个
+- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-11　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
+- **口径/说明**：config=agent_bash_reliability, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 59 个模型，本表取 rank 最小的 59 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Sonnet 5 (High) | anthropic | 0.150 | license=Proprietary |
-| 2 | Claude Opus 5.5 (Max) | anthropic | 0.150 | license=Proprietary |
-| 3 | GPT-6.1 Terra (Max) | openai | 0.133 | license=Proprietary |
-| 4 | Claude Sonnet 5.5 (Max) | anthropic | 0.127 | license=Proprietary |
-| 5 | GPT-5.6 Sol (xHigh) | openai | 0.113 | license=Proprietary |
-| 6 | GPT-6 Sol (Max) | openai | 0.110 | license=Proprietary |
-| 7 | Claude Fable 5 (High) | anthropic | 0.104 | license=Proprietary |
-| 8 | Grok 4.6 (xHigh) | xai | 0.102 | license=Proprietary |
-| 9 | Claude Fable 5.1 (Max) | anthropic | 0.100 | license=Proprietary |
-| 10 | Gemini 3.8 Flash (High) | google | 0.099 | license=Proprietary |
-| 11 | Claude Opus 5 (Max) | anthropic | 0.098 | license=Proprietary |
-| 12 | Grok 4.7 (xHigh) | xai | 0.096 | license=Proprietary |
-| 13 | GPT-6 Luna (Max) | openai | 0.095 | license=Proprietary |
-| 14 | Muse Wonder Full (Max) | meta | 0.083 | license=Proprietary |
-| 15 | GPT-6 Astra (Max) | openai | 0.078 | license=Proprietary |
-| 16 | Claude Haiku 5.5 (High) | anthropic | 0.075 | license=Proprietary |
-| 17 | Kimi K3.1 Pro (Max) | moonshot | 0.072 | license=Kimi K3.1 Pro License |
-| 18 | GPT-6 Luna (Medium) | openai | 0.068 | license=Proprietary |
-| 19 | Gemini 3.7 Flash (High) | google | 0.063 | license=Proprietary |
-| 20 | Hy4 | tencent | 0.063 | license=Proprietary |
-| 21 | GPT-6.1 Sol (Max) | openai | 0.050 | license=Proprietary |
-| 22 | Muse Wonder (Max) | meta | 0.047 | license=Proprietary |
-| 23 | Beam 1.0 501B A23B | reflection | 0.035 | license=Apache 2.0 |
-| 24 | Qwen3.7-Max | alibaba | 0.027 | license=Proprietary |
-| 25 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.026 | license=MIT |
-| 26 | Inkling 2 Small | thinky | 0.026 | license=Proprietary |
-| 27 | Gemini 3.1 Pro Preview | google | 0.020 | license=Proprietary |
-| 28 | GPT-6 Luna (Low) | openai | 0.020 | license=Proprietary |
-| 29 | MiMo-V2.6-Pro | xiaomi | 0.019 | license=MIT |
-| 30 | Muse Spark 1.3 (Max) | meta | 0.019 | license=Proprietary |
+| 1 | Claude Sonnet 5 (High) | anthropic | 0.151 | license=Proprietary |
+| 2 | Claude Opus 5.5 (Max) | anthropic | 0.151 | license=Proprietary |
+| 3 | Claude Fable 5.2 (Max) | anthropic | 0.144 | license=Proprietary |
+| 4 | GPT-6.1 Terra (Max) | openai | 0.134 | license=Proprietary |
+| 5 | Claude Sonnet 5.5 (Max) | anthropic | 0.127 | license=Proprietary |
+| 6 | GPT-5.6 Sol (xHigh) | openai | 0.114 | license=Proprietary |
+| 7 | GPT-6 Sol (Max) | openai | 0.109 | license=Proprietary |
+| 8 | Claude Fable 5 (High) | anthropic | 0.104 | license=Proprietary |
+| 9 | Claude Fable 5.1 (Max) | anthropic | 0.101 | license=Proprietary |
+| 10 | Grok 4.6 (xHigh) | xai | 0.100 | license=Proprietary |
+| 11 | Gemini 3.8 Flash (High) | google | 0.099 | license=Proprietary |
+| 12 | Muse Ember (Max) | meta | 0.098 | license=Proprietary |
+| 13 | Claude Opus 5 (Max) | anthropic | 0.098 | license=Proprietary |
+| 14 | GPT-6 Luna (Max) | openai | 0.095 | license=Proprietary |
+| 15 | Grok 4.7 (xHigh) | xai | 0.093 | license=Proprietary |
+| 16 | Muse Wonder Full (Max) | meta | 0.083 | license=Proprietary |
+| 17 | GPT-6 Astra (Max) | openai | 0.078 | license=Proprietary |
+| 18 | Claude Haiku 5.5 (High) | anthropic | 0.074 | license=Proprietary |
+| 19 | Kimi K3.1 Pro (Max) | moonshot | 0.072 | license=Kimi K3.1 Pro License |
+| 20 | GPT-6 Luna (Medium) | openai | 0.069 | license=Proprietary |
+| 21 | Gemini 3.7 Flash (High) | google | 0.062 | license=Proprietary |
+| 22 | Hy4 | tencent | 0.062 | license=Proprietary |
+| 23 | GPT-6.1 Sol (Max) | openai | 0.050 | license=Proprietary |
+| 24 | Muse Wonder (Max) | meta | 0.048 | license=Proprietary |
+| 25 | Beam 1.0 501B A23B | reflection | 0.038 | license=Apache 2.0 |
+| 26 | Inkling 2 Small | thinky | 0.034 | license=Proprietary |
+| 27 | Qwen3.7-Max | alibaba | 0.029 | license=Proprietary |
+| 28 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.024 | license=MIT |
+| 29 | Muse Spark 1.3 (Max) | meta | 0.020 | license=Proprietary |
+| 30 | Gemini 3.1 Pro Preview | google | 0.020 | license=Proprietary |
+| … | *（本榜共 59 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena Agent·任务结果明确性
 
-- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-08　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=agent_task_outcome_explicit, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 57 个模型，本表取 rank 最小的 30 个
+- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-11　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
+- **口径/说明**：config=agent_task_outcome_explicit, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 59 个模型，本表取 rank 最小的 59 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Opus 5.5 (Max) | anthropic | 0.207 | license=Proprietary |
-| 2 | Claude Sonnet 5.5 (Max) | anthropic | 0.195 | license=Proprietary |
-| 3 | Gemini 4 Carbon (High) | google | 0.184 | license=Proprietary |
-| 4 | Gemini 4 Argon (High) | google | 0.141 | license=Proprietary |
-| 5 | GPT-6 Astra (Max) | openai | 0.136 | license=Proprietary |
-| 6 | Claude Fable 5.1 (Max) | anthropic | 0.131 | license=Proprietary |
-| 7 | GPT-6.1 Sol (Max) | openai | 0.112 | license=Proprietary |
-| 8 | Muse Wonder Full (Max) | meta | 0.110 | license=Proprietary |
-| 9 | GPT-6.1 Terra (Max) | openai | 0.106 | license=Proprietary |
-| 10 | Claude Opus 5 (Max) | anthropic | 0.105 | license=Proprietary |
-| 11 | Hy4 | tencent | 0.081 | license=Proprietary |
-| 12 | Claude Fable 5 (High) | anthropic | 0.057 | license=Proprietary |
-| 13 | Grok 4.7 (xHigh) | xai | 0.055 | license=Proprietary |
-| 14 | Muse Wonder (Max) | meta | 0.054 | license=Proprietary |
-| 15 | MiMo-V2.6-Flash | xiaomi | 0.050 | license=MIT |
-| 16 | MiMo-V2.6-Pro | xiaomi | 0.049 | license=MIT |
-| 17 | Qwen3.8-Max | alibaba | 0.047 | license=Proprietary |
-| 18 | Hy4 preview | tencent | 0.042 | license=Apache 2.0 |
-| 19 | GPT-6 Sol (Max) | openai | 0.038 | license=Proprietary |
+| 1 | Claude Fable 5.2 (Max) | anthropic | 0.220 | license=Proprietary |
+| 2 | Claude Opus 5.5 (Max) | anthropic | 0.207 | license=Proprietary |
+| 3 | Claude Sonnet 5.5 (Max) | anthropic | 0.195 | license=Proprietary |
+| 4 | Gemini 4 Carbon (High) | google | 0.184 | license=Proprietary |
+| 5 | Claude Fable 5.1 (Max) | anthropic | 0.144 | license=Proprietary |
+| 6 | GPT-6 Astra (Max) | openai | 0.140 | license=Proprietary |
+| 7 | Gemini 4 Argon (High) | google | 0.132 | license=Proprietary |
+| 8 | GPT-6.1 Sol (Max) | openai | 0.117 | license=Proprietary |
+| 9 | Muse Wonder Full (Max) | meta | 0.111 | license=Proprietary |
+| 10 | Claude Opus 5 (Max) | anthropic | 0.102 | license=Proprietary |
+| 11 | GPT-6.1 Terra (Max) | openai | 0.097 | license=Proprietary |
+| 12 | Hy4 | tencent | 0.067 | license=Proprietary |
+| 13 | Muse Wonder (Max) | meta | 0.054 | license=Proprietary |
+| 14 | Claude Fable 5 (High) | anthropic | 0.051 | license=Proprietary |
+| 15 | Grok 4.7 (xHigh) | xai | 0.051 | license=Proprietary |
+| 16 | MiMo-V2.6-Pro | xiaomi | 0.050 | license=MIT |
+| 17 | GPT-6 Sol (Max) | openai | 0.045 | license=Proprietary |
+| 18 | Qwen3.8-Max | alibaba | 0.045 | license=Proprietary |
+| 19 | MiMo-V2.6-Flash | xiaomi | 0.042 | license=MIT |
 | 20 | Muse Spark 1.3 (Max) | meta | 0.037 | license=Proprietary |
-| 21 | Kimi K3 (Max) | moonshot | 0.035 | license=Kimi K3 license |
-| 22 | GLM-5.3 (Max) | zai | 0.029 | license=MIT |
-| 23 | Kimi K3.1 Pro (Max) | moonshot | 0.028 | license=Kimi K3.1 Pro License |
-| 24 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.025 | license=MIT |
-| 25 | Inkling 2 Small | thinky | 0.021 | license=Proprietary |
-| 26 | GLM-5.2 (Max) | zai | 0.021 | license=MIT |
-| 27 | GPT-5.6 Sol (xHigh) | openai | 0.019 | license=Proprietary |
-| 28 | GLM-5.3-Flash | zai | 0.017 | license=MIT |
-| 29 | Claude Haiku 5.5 (High) | anthropic | 0.013 | license=Proprietary |
-| 30 | Gemini 3.8 Flash (High) | google | 0.010 | license=Proprietary |
+| 21 | Hy4 preview | tencent | 0.035 | license=Apache 2.0 |
+| 22 | Kimi K3 (Max) | moonshot | 0.034 | license=Kimi K3 license |
+| 23 | Inkling 2 Small | thinky | 0.033 | license=Proprietary |
+| 24 | GLM-5.3 (Max) | zai | 0.031 | license=MIT |
+| 25 | Kimi K3.1 Pro (Max) | moonshot | 0.027 | license=Kimi K3.1 Pro License |
+| 26 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.023 | license=MIT |
+| 27 | GPT-5.6 Sol (xHigh) | openai | 0.023 | license=Proprietary |
+| 28 | GLM-5.2 (Max) | zai | 0.017 | license=MIT |
+| 29 | Claude Haiku 5.5 (High) | anthropic | 0.016 | license=Proprietary |
+| 30 | GLM-5.3-Flash | zai | 0.013 | license=MIT |
+| … | *（本榜共 59 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena Agent·可操控性
 
-- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-08　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=agent_steerability, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 57 个模型，本表取 rank 最小的 30 个
+- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-11　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
+- **口径/说明**：config=agent_steerability, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 59 个模型，本表取 rank 最小的 59 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Gemini 4 Carbon (High) | google | 0.191 | license=Proprietary |
-| 2 | Claude Opus 5.5 (Max) | anthropic | 0.186 | license=Proprietary |
-| 3 | GPT-6.1 Terra (Max) | openai | 0.158 | license=Proprietary |
-| 4 | Claude Fable 5.1 (Max) | anthropic | 0.157 | license=Proprietary |
+| 1 | Claude Fable 5.2 (Max) | anthropic | 0.330 | license=Proprietary |
+| 2 | Gemini 4 Carbon (High) | google | 0.191 | license=Proprietary |
+| 3 | Claude Opus 5.5 (Max) | anthropic | 0.186 | license=Proprietary |
+| 4 | GPT-6.1 Terra (Max) | openai | 0.166 | license=Proprietary |
 | 5 | GPT-6 Astra (Max) | openai | 0.148 | license=Proprietary |
-| 6 | Claude Sonnet 5.5 (Max) | anthropic | 0.138 | license=Proprietary |
-| 7 | Gemini 4 Argon (High) | google | 0.135 | license=Proprietary |
-| 8 | GPT-6.1 Sol (Max) | openai | 0.133 | license=Proprietary |
-| 9 | Muse Wonder Full (Max) | meta | 0.104 | license=Proprietary |
-| 10 | GPT-6 Sol (Max) | openai | 0.101 | license=Proprietary |
-| 11 | Claude Fable 5 (High) | anthropic | 0.085 | license=Proprietary |
-| 12 | Kimi K3.1 Pro (Max) | moonshot | 0.074 | license=Kimi K3.1 Pro License |
-| 13 | GPT-5.6 Sol (xHigh) | openai | 0.061 | license=Proprietary |
-| 14 | Hy4 | tencent | 0.050 | license=Proprietary |
-| 15 | Claude Opus 5 (Max) | anthropic | 0.049 | license=Proprietary |
-| 16 | GPT-6 Luna (Max) | openai | 0.038 | license=Proprietary |
-| 17 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.035 | license=MIT |
-| 18 | Claude Sonnet 5 (High) | anthropic | 0.030 | license=Proprietary |
-| 19 | Muse Spark 1.3 (Max) | meta | 0.029 | license=Proprietary |
-| 20 | Claude Haiku 5.5 (High) | anthropic | 0.027 | license=Proprietary |
-| 21 | Muse Wonder (Max) | meta | 0.026 | license=Proprietary |
-| 22 | MiMo-V2.6-Flash | xiaomi | 0.023 | license=MIT |
-| 23 | Inkling 2 Small | thinky | 0.021 | license=Proprietary |
-| 24 | MiMo-V2.6-Pro | xiaomi | 0.008 | license=MIT |
-| 25 | GPT-5.6 Terra (xHigh) | openai | 0.002 | license=Proprietary |
-| 26 | GPT-6 Luna (Medium) | openai | 0.001 | license=Proprietary |
-| 27 | Kimi K3 (Max) | moonshot | -0.004 | license=Kimi K3 license |
-| 28 | Hy4 preview | tencent | -0.004 | license=Apache 2.0 |
-| 29 | Gemini 3.8 Flash (High) | google | -0.006 | license=Proprietary |
-| 30 | Qwen3.8-Max | alibaba | -0.007 | license=Proprietary |
+| 6 | Claude Fable 5.1 (Max) | anthropic | 0.148 | license=Proprietary |
+| 7 | Claude Sonnet 5.5 (Max) | anthropic | 0.145 | license=Proprietary |
+| 8 | GPT-6.1 Sol (Max) | openai | 0.134 | license=Proprietary |
+| 9 | Gemini 4 Argon (High) | google | 0.132 | license=Proprietary |
+| 10 | Muse Ember (Max) | meta | 0.120 | license=Proprietary |
+| 11 | GPT-6 Sol (Max) | openai | 0.101 | license=Proprietary |
+| 12 | Muse Wonder Full (Max) | meta | 0.096 | license=Proprietary |
+| 13 | Inkling 2 Small | thinky | 0.093 | license=Proprietary |
+| 14 | Hy4 | tencent | 0.088 | license=Proprietary |
+| 15 | Claude Fable 5 (High) | anthropic | 0.079 | license=Proprietary |
+| 16 | Kimi K3.1 Pro (Max) | moonshot | 0.067 | license=Kimi K3.1 Pro License |
+| 17 | GPT-5.6 Sol (xHigh) | openai | 0.055 | license=Proprietary |
+| 18 | Claude Opus 5 (Max) | anthropic | 0.044 | license=Proprietary |
+| 19 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.040 | license=MIT |
+| 20 | GPT-6 Luna (Max) | openai | 0.035 | license=Proprietary |
+| 21 | MiMo-V2.6-Flash | xiaomi | 0.028 | license=MIT |
+| 22 | Claude Sonnet 5 (High) | anthropic | 0.028 | license=Proprietary |
+| 23 | Muse Spark 1.3 (Max) | meta | 0.026 | license=Proprietary |
+| 24 | Muse Wonder (Max) | meta | 0.026 | license=Proprietary |
+| 25 | Claude Haiku 5.5 (High) | anthropic | 0.024 | license=Proprietary |
+| 26 | MiMo-V2.6-Pro | xiaomi | 0.015 | license=MIT |
+| 27 | Hy4 preview | tencent | 0.002 | license=Apache 2.0 |
+| 28 | GPT-6 Luna (Medium) | openai | -0.001 | license=Proprietary |
+| 29 | GPT-5.6 Terra (xHigh) | openai | -0.005 | license=Proprietary |
+| 30 | Qwen3.8-Max | alibaba | -0.008 | license=Proprietary |
+| … | *（本榜共 59 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena Agent·工具调用幻觉
 
-- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-08　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=agent_tool_hallucination, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 57 个模型，本表取 rank 最小的 30 个
+- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-11　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
+- **口径/说明**：config=agent_tool_hallucination, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 59 个模型，本表取 rank 最小的 59 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | GLM-5.3-Flash | zai | 0.009 | license=MIT |
-| 2 | GPT-6 Astra (Max) | openai | 0.009 | license=Proprietary |
-| 3 | GPT-6.1 Sol (Max) | openai | 0.009 | license=Proprietary |
-| 4 | Kimi K3.1 Pro (Max) | moonshot | 0.009 | license=Kimi K3.1 Pro License |
-| 5 | GPT-6.1 Terra (Max) | openai | 0.009 | license=Proprietary |
-| 6 | GPT-6 Luna (Low) | openai | 0.009 | license=Proprietary |
-| 7 | GPT-6 Luna (Medium) | openai | 0.009 | license=Proprietary |
-| 8 | Grok 4.6 (xHigh) | xai | 0.009 | license=Proprietary |
-| 9 | GPT-5.6 Sol (xHigh) | openai | 0.009 | license=Proprietary |
-| 10 | GLM-5.3 (Max) | zai | 0.009 | license=MIT |
-| 11 | Kimi K3 (Max) | moonshot | 0.009 | license=Kimi K3 license |
-| 12 | GPT-6 Sol (Max) | openai | 0.009 | license=Proprietary |
-| 13 | Grok 4.7 (xHigh) | xai | 0.009 | license=Proprietary |
-| 14 | GPT-6 Luna (Max) | openai | 0.009 | license=Proprietary |
-| 15 | GLM-5.2 (Max) | zai | 0.009 | license=MIT |
-| 16 | GPT-5.6 Terra (xHigh) | openai | 0.009 | license=Proprietary |
-| 17 | Muse Spark 1.1 | meta | 0.009 | license=Proprietary |
-| 18 | Claude Opus 5 (Max) | anthropic | 0.009 | license=Proprietary |
-| 19 | Claude Fable 5.1 (Max) | anthropic | 0.008 | license=Proprietary |
-| 20 | Claude Sonnet 5.5 (Max) | anthropic | 0.008 | license=Proprietary |
-| 21 | Muse Spark 1.3 (Max) | meta | 0.007 | license=Proprietary |
-| 22 | Muse Spark 1.2 (xHigh) | meta | 0.007 | license=Proprietary |
-| 23 | Claude Opus 5.5 (Max) | anthropic | 0.007 | license=Proprietary |
-| 24 | Claude Fable 5 (High) | anthropic | 0.007 | license=Proprietary |
-| 25 | Gemini 3.7 Flash (High) | google | 0.006 | license=Proprietary |
-| 26 | Claude Sonnet 5 (High) | anthropic | 0.005 | license=Proprietary |
-| 27 | Gemini 3.8 Flash (High) | google | 0.005 | license=Proprietary |
-| 28 | Gemini 4 Argon (High) | google | 0.004 | license=Proprietary |
-| 29 | Gemini 4 Carbon (High) | google | 0.004 | license=Proprietary |
-| 30 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.003 | license=MIT |
+| 1 | GLM-5.3 (Max) | zai | 0.010 | license=MIT |
+| 2 | GLM-5.3-Flash | zai | 0.010 | license=MIT |
+| 3 | Claude Fable 5.2 (Max) | anthropic | 0.010 | license=Proprietary |
+| 4 | Muse Ember (Max) | meta | 0.010 | license=Proprietary |
+| 5 | GPT-6.1 Terra (Max) | openai | 0.010 | license=Proprietary |
+| 5 | GPT-6 Astra (Max) | openai | 0.010 | license=Proprietary |
+| 7 | Grok 4.6 (xHigh) | xai | 0.010 | license=Proprietary |
+| 8 | GPT-6.1 Sol (Max) | openai | 0.010 | license=Proprietary |
+| 9 | Kimi K3.1 Pro (Max) | moonshot | 0.010 | license=Kimi K3.1 Pro License |
+| 10 | GPT-6 Luna (Medium) | openai | 0.010 | license=Proprietary |
+| 11 | GPT-6 Luna (Low) | openai | 0.010 | license=Proprietary |
+| 12 | GPT-5.6 Sol (xHigh) | openai | 0.010 | license=Proprietary |
+| 13 | Kimi K3 (Max) | moonshot | 0.010 | license=Kimi K3 license |
+| 14 | GPT-6 Sol (Max) | openai | 0.010 | license=Proprietary |
+| 15 | Grok 4.7 (xHigh) | xai | 0.010 | license=Proprietary |
+| 16 | GPT-6 Luna (Max) | openai | 0.010 | license=Proprietary |
+| 17 | GLM-5.2 (Max) | zai | 0.010 | license=MIT |
+| 18 | GPT-5.6 Terra (xHigh) | openai | 0.010 | license=Proprietary |
+| 19 | Muse Spark 1.1 | meta | 0.010 | license=Proprietary |
+| 20 | Claude Opus 5 (Max) | anthropic | 0.009 | license=Proprietary |
+| 21 | Claude Sonnet 5.5 (Max) | anthropic | 0.009 | license=Proprietary |
+| 22 | Muse Spark 1.2 (xHigh) | meta | 0.008 | license=Proprietary |
+| 23 | Claude Fable 5.1 (Max) | anthropic | 0.008 | license=Proprietary |
+| 24 | Muse Spark 1.3 (Max) | meta | 0.008 | license=Proprietary |
+| 25 | Claude Opus 5.5 (Max) | anthropic | 0.007 | license=Proprietary |
+| 26 | Gemini 3.7 Flash (High) | google | 0.007 | license=Proprietary |
+| 27 | Gemini 4 Carbon (High) | google | 0.005 | license=Proprietary |
+| 28 | Gemini 4 Argon (High) | google | 0.005 | license=Proprietary |
+| 29 | Claude Sonnet 5 (High) | anthropic | 0.005 | license=Proprietary |
+| 30 | Gemini 3.8 Flash (High) | google | 0.004 | license=Proprietary |
+| … | *（本榜共 59 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena Agent·赞誉/抱怨表达
 
-- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-08　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=agent_praise_complaint, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 57 个模型，本表取 rank 最小的 30 个
+- **指标**：Arena agent score (越高越好)　|　**数据日期**：2026-11-11　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
+- **口径/说明**：config=agent_praise_complaint, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 score（Arena 原始打分尺度，可正可负，越高越好），rank 为榜单自身排名; 该 category 共有 59 个模型，本表取 rank 最小的 59 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Opus 5.5 (Max) | anthropic | 0.423 | license=Proprietary |
-| 2 | Gemini 4 Carbon (High) | google | 0.395 | license=Proprietary |
-| 3 | Claude Sonnet 5.5 (Max) | anthropic | 0.316 | license=Proprietary |
-| 4 | GPT-6 Astra (Max) | openai | 0.309 | license=Proprietary |
-| 5 | Claude Fable 5.1 (Max) | anthropic | 0.298 | license=Proprietary |
-| 6 | GPT-6.1 Sol (Max) | openai | 0.284 | license=Proprietary |
-| 7 | Gemini 4 Argon (High) | google | 0.235 | license=Proprietary |
-| 8 | GPT-6.1 Terra (Max) | openai | 0.204 | license=Proprietary |
-| 9 | Muse Wonder Full (Max) | meta | 0.154 | license=Proprietary |
-| 10 | Claude Fable 5 (High) | anthropic | 0.146 | license=Proprietary |
-| 11 | Claude Opus 5 (Max) | anthropic | 0.125 | license=Proprietary |
-| 12 | GPT-6 Sol (Max) | openai | 0.112 | license=Proprietary |
-| 13 | Kimi K3.1 Pro (Max) | moonshot | 0.087 | license=Kimi K3.1 Pro License |
-| 14 | GPT-5.6 Sol (xHigh) | openai | 0.058 | license=Proprietary |
-| 15 | Gemini 3.8 Flash (High) | google | 0.050 | license=Proprietary |
-| 16 | Hy4 | tencent | 0.047 | license=Proprietary |
-| 17 | GLM-5.3 (Max) | zai | 0.044 | license=MIT |
-| 18 | MiMo-V2.6-Pro | xiaomi | 0.038 | license=MIT |
-| 19 | Grok 4.7 (xHigh) | xai | 0.028 | license=Proprietary |
-| 20 | GLM-5.2 (Max) | zai | 0.020 | license=MIT |
+| 1 | Claude Fable 5.2 (Max) | anthropic | 0.734 | license=Proprietary |
+| 2 | Gemini 4 Carbon (High) | google | 0.410 | license=Proprietary |
+| 3 | Claude Opus 5.5 (Max) | anthropic | 0.403 | license=Proprietary |
+| 4 | GPT-6 Astra (Max) | openai | 0.317 | license=Proprietary |
+| 5 | Claude Fable 5.1 (Max) | anthropic | 0.316 | license=Proprietary |
+| 6 | Claude Sonnet 5.5 (Max) | anthropic | 0.305 | license=Proprietary |
+| 7 | GPT-6.1 Sol (Max) | openai | 0.275 | license=Proprietary |
+| 8 | Gemini 4 Argon (High) | google | 0.241 | license=Proprietary |
+| 9 | GPT-6.1 Terra (Max) | openai | 0.200 | license=Proprietary |
+| 10 | Muse Wonder Full (Max) | meta | 0.154 | license=Proprietary |
+| 11 | Claude Fable 5 (High) | anthropic | 0.143 | license=Proprietary |
+| 12 | Claude Opus 5 (Max) | anthropic | 0.122 | license=Proprietary |
+| 13 | GPT-6 Sol (Max) | openai | 0.100 | license=Proprietary |
+| 14 | Kimi K3.1 Pro (Max) | moonshot | 0.080 | license=Kimi K3.1 Pro License |
+| 15 | GPT-5.6 Sol (xHigh) | openai | 0.063 | license=Proprietary |
+| 16 | Hy4 | tencent | 0.050 | license=Proprietary |
+| 17 | Gemini 3.8 Flash (High) | google | 0.049 | license=Proprietary |
+| 18 | GLM-5.3 (Max) | zai | 0.043 | license=MIT |
+| 19 | MiMo-V2.6-Pro | xiaomi | 0.034 | license=MIT |
+| 20 | Grok 4.7 (xHigh) | xai | 0.031 | license=Proprietary |
 | 21 | Muse Spark 1.3 (Max) | meta | 0.017 | license=Proprietary |
-| 22 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.016 | license=MIT |
-| 23 | Kimi K3 (Max) | moonshot | 0.009 | license=Kimi K3 license |
-| 24 | Qwen3.8-Max | alibaba | 0.000 | license=Proprietary |
-| 25 | Hy4 preview | tencent | -0.002 | license=Apache 2.0 |
-| 26 | MiMo-V2.6-Flash | xiaomi | -0.007 | license=MIT |
-| 27 | Muse Wonder (Max) | meta | -0.009 | license=Proprietary |
-| 28 | Gemini 3.1 Pro Preview | google | -0.010 | license=Proprietary |
-| 29 | Claude Sonnet 5 (High) | anthropic | -0.012 | license=Proprietary |
-| 30 | GPT-6 Luna (Max) | openai | -0.020 | license=Proprietary |
+| 22 | GLM-5.2 (Max) | zai | 0.017 | license=MIT |
+| 23 | Kimi K3 (Max) | moonshot | 0.013 | license=Kimi K3 license |
+| 24 | DeepSeek-V4.1-Flash-20261017 (Max) | deepseek | 0.012 | license=MIT |
+| 25 | Hy4 preview | tencent | -0.000 | license=Apache 2.0 |
+| 26 | Qwen3.8-Max | alibaba | -0.005 | license=Proprietary |
+| 27 | MiMo-V2.6-Flash | xiaomi | -0.011 | license=MIT |
+| 28 | Claude Sonnet 5 (High) | anthropic | -0.012 | license=Proprietary |
+| 29 | Gemini 3.1 Pro Preview | google | -0.013 | license=Proprietary |
+| 30 | Muse Wonder (Max) | meta | -0.018 | license=Proprietary |
+| … | *（本榜共 59 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
@@ -6081,7 +6337,7 @@
 ### LMArena 视觉理解·综合
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 167 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 167 个模型，本表取 rank 最小的 167 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6115,13 +6371,14 @@
 | 28 | Claude Opus 4.8 | anthropic | 1288.6 | votes=18692；license=Proprietary；variance=10.84 |
 | 29 | Grok 4.5 | xai | 1288.0 | votes=13991；license=Proprietary；variance=12.13 |
 | 30 | GPT-6.1 Sol (Max) | openai | 1285.9 | votes=3987；license=Proprietary；variance=28.47 |
+| … | *（本榜共 167 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·英文
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 167 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 167 个模型，本表取 rank 最小的 167 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6155,13 +6412,14 @@
 | 28 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1290.4 | votes=1320；license=MIT；variance=77.12 |
 | 29 | GPT-5.4 | openai | 1290.3 | votes=9504；license=Proprietary；variance=19.80 |
 | 30 | Gemini 3.6 Flash (High) | google | 1287.8 | votes=3535；license=Proprietary；variance=32.36 |
+| … | *（本榜共 167 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·中文
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 135 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 135 个模型，本表取 rank 最小的 135 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6195,13 +6453,14 @@
 | 28 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1345.4 | votes=221；license=MIT；variance=401.88 |
 | 29 | Claude Opus 4.8 | anthropic | 1343.7 | votes=1113；license=Proprietary；variance=100.34 |
 | 30 | Claude Opus 4.8 (High) | anthropic | 1342.5 | votes=1019；license=Proprietary；variance=105.66 |
+| … | *（本榜共 135 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·OCR
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=ocr, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 123 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=ocr, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 123 个模型，本表取 rank 最小的 123 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6235,13 +6494,14 @@
 | 28 | Claude Opus 4.8 | anthropic | 1298.5 | votes=13192；license=Proprietary；variance=11.56 |
 | 29 | Claude Sonnet 5.5 (xHigh) | anthropic | 1295.9 | votes=2986；license=Proprietary；variance=34.57 |
 | 30 | Claude Sonnet 4.6 | anthropic | 1295.3 | votes=19715；license=Proprietary；variance=9.79 |
+| … | *（本榜共 123 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·图表理解
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=diagram, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 123 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=diagram, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 123 个模型，本表取 rank 最小的 123 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6275,13 +6535,14 @@
 | 28 | GPT-5.6 Sol (xHigh) | openai | 1305.5 | votes=3094；license=Proprietary；variance=33.26 |
 | 29 | Muse Spark 1.1 | meta | 1305.4 | votes=3490；license=Proprietary；variance=29.33 |
 | 30 | Claude Sonnet 4.6 | anthropic | 1304.8 | votes=7578；license=Proprietary；variance=18.63 |
+| … | *（本榜共 123 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·作业题
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=homework, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 118 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=homework, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 118 个模型，本表取 rank 最小的 118 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6315,13 +6576,14 @@
 | 28 | Kimi K2.6 | moonshot | 1310.2 | votes=2250；license=Modified MIT；variance=43.91 |
 | 29 | Claude Sonnet 5 (High) | anthropic | 1310.0 | votes=1631；license=Proprietary；variance=59.36 |
 | 30 | Gemma 4 31B | google | 1309.7 | votes=6717；license=Apache 2.0；variance=18.85 |
+| … | *（本榜共 118 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·实体识别
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=entity_recognition, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 52 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=entity_recognition, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 52 个模型，本表取 rank 最小的 52 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6355,13 +6617,14 @@
 | 28 | Gemma 4 31B | google | 1227.4 | votes=367；license=Apache 2.0；variance=211.16 |
 | 29 | GPT-5.4 (High) | openai | 1226.2 | votes=163；license=Proprietary；variance=516.56 |
 | 30 | GPT-5.5 | openai | 1226.2 | votes=128；license=Proprietary；variance=651.18 |
+| … | *（本榜共 52 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·幽默
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=humor, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 102 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=humor, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 102 个模型，本表取 rank 最小的 102 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6395,13 +6658,14 @@
 | 28 | Gemma 4 31B | google | 1279.9 | votes=1707；license=Apache 2.0；variance=55.09 |
 | 29 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1279.1 | votes=187；license=MIT；variance=484.59 |
 | 30 | Gemini 3 Flash (Minimal) | google | 1278.8 | votes=1372；license=Proprietary；variance=70.11 |
+| … | *（本榜共 102 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·图像描述
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=captioning, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 34 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=captioning, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 34 个模型，本表取 rank 最小的 34 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6435,13 +6699,14 @@
 | 28 | Qwen3.5-27B | alibaba | 1166.3 | votes=61；license=Apache 2.0；variance=1719.63 |
 | 29 | Gemma 3 27B IT | google | 1154.4 | votes=254；license=Gemma；variance=393.99 |
 | 30 | Mistral Small 3.1 24B Instruct (2503) | mistral | 1153.2 | votes=258；license=Apache 2.0；variance=386.40 |
+| … | *（本榜共 34 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·视觉创意写作
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision, category=creative_writing_vision, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 106 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision, category=creative_writing_vision, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 106 个模型，本表取 rank 最小的 106 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6475,13 +6740,14 @@
 | 28 | GPT-5.6 Sol (xHigh) | openai | 1285.1 | votes=1134；license=Proprietary；variance=90.59 |
 | 29 | Muse Spark 1.3 (xHigh) | meta | 1284.1 | votes=692；license=Proprietary；variance=143.69 |
 | 30 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1283.3 | votes=363；license=MIT；variance=268.43 |
+| … | *（本榜共 106 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·综合
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 167 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 167 个模型，本表取 rank 最小的 167 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6515,13 +6781,14 @@
 | 28 | Gemini 3.6 Flash (High) | google | 1279.8 | votes=10352；license=Proprietary；variance=14.84 |
 | 29 | Muse Spark 1.1 | meta | 1279.3 | votes=13413；license=Proprietary；variance=12.20 |
 | 30 | Claude Opus 4.8 | anthropic | 1278.8 | votes=18692；license=Proprietary；variance=10.93 |
+| … | *（本榜共 167 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·英文
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 167 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=english, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 167 个模型，本表取 rank 最小的 167 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6555,13 +6822,14 @@
 | 28 | GPT-5.4 | openai | 1276.9 | votes=9504；license=Proprietary；variance=20.09 |
 | 29 | Muse Spark 1.2 (xHigh) | meta | 1276.3 | votes=687；license=Proprietary；variance=144.26 |
 | 30 | Muse Spark 1.1 | meta | 1275.5 | votes=4472；license=Proprietary；variance=27.24 |
+| … | *（本榜共 167 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·中文
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 135 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=chinese, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 135 个模型，本表取 rank 最小的 135 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6595,13 +6863,14 @@
 | 28 | GPT-5.5 | openai | 1328.3 | votes=1860；license=Proprietary；variance=69.32 |
 | 29 | GPT-6 Astra (Max) | openai | 1327.5 | votes=334；license=Proprietary；variance=288.91 |
 | 30 | Kimi K2.6 | moonshot | 1326.3 | votes=1019；license=Modified MIT；variance=110.80 |
+| … | *（本榜共 135 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·OCR
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=ocr, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 123 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=ocr, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 123 个模型，本表取 rank 最小的 123 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6635,13 +6904,14 @@
 | 28 | Claude Opus 4.8 | anthropic | 1293.0 | votes=13192；license=Proprietary；variance=11.65 |
 | 29 | Gemini 3.5 Flash (High) | google | 1290.7 | votes=10614；license=Proprietary；variance=12.41 |
 | 30 | Claude Sonnet 4.6 | anthropic | 1290.5 | votes=19715；license=Proprietary；variance=9.93 |
+| … | *（本榜共 123 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·图表理解
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=diagram, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 123 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=diagram, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 123 个模型，本表取 rank 最小的 123 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6675,13 +6945,14 @@
 | 28 | Gemini 3.1 Pro Preview | google | 1308.8 | votes=12664；license=Proprietary；variance=12.15 |
 | 29 | Claude Sonnet 5.5 (xHigh) | anthropic | 1308.0 | votes=1022；license=Proprietary；variance=96.43 |
 | 30 | GPT-5.2 Chat (20260210) | openai | 1307.5 | votes=4158；license=Proprietary；variance=27.12 |
+| … | *（本榜共 123 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·作业题
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=homework, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 118 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=homework, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 118 个模型，本表取 rank 最小的 118 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6715,13 +6986,14 @@
 | 28 | Gemini 3 Pro | google | 1308.3 | votes=1763；license=Proprietary；variance=54.02 |
 | 29 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1308.2 | votes=542；license=MIT；variance=165.64 |
 | 30 | Gemini 3.6 Flash (High) | google | 1307.5 | votes=1193；license=Proprietary；variance=76.85 |
+| … | *（本榜共 118 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·实体识别
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=entity_recognition, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 52 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=entity_recognition, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 52 个模型，本表取 rank 最小的 52 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6755,13 +7027,14 @@
 | 28 | GPT-5 mini (High) | openai | 1212.0 | votes=280；license=Proprietary；variance=426.27 |
 | 29 | GPT-5.4 mini (High) | openai | 1203.2 | votes=184；license=Proprietary；variance=427.49 |
 | 30 | GPT-5.2 (High) | openai | 1201.3 | votes=167；license=Proprietary；variance=463.39 |
+| … | *（本榜共 52 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·幽默
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=humor, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 102 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=humor, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 102 个模型，本表取 rank 最小的 102 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6795,13 +7068,14 @@
 | 28 | Grok 4.6 (High) | xai | 1265.5 | votes=383；license=Proprietary；variance=237.75 |
 | 29 | Claude Opus 5 (High) | anthropic | 1265.4 | votes=976；license=Proprietary；variance=101.30 |
 | 30 | GPT-5.1 | openai | 1265.4 | votes=372；license=Proprietary；variance=268.78 |
+| … | *（本榜共 102 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·图像描述
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=captioning, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 34 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=captioning, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 34 个模型，本表取 rank 最小的 34 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6835,13 +7109,14 @@
 | 28 | Gemini 2.0 Flash (001) | google | 1150.1 | votes=106；license=Proprietary；variance=953.08 |
 | 29 | Mistral Small 3.1 24B Instruct (2503) | mistral | 1133.3 | votes=258；license=Apache 2.0；variance=396.17 |
 | 30 | Mistral Medium 3.1 (2508) | mistral | 1128.3 | votes=400；license=Proprietary；variance=251.21 |
+| … | *（本榜共 34 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视觉理解·风格控制·视觉创意写作
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=vision_style_control, category=creative_writing_vision, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 106 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=vision_style_control, category=creative_writing_vision, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 106 个模型，本表取 rank 最小的 106 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6875,13 +7150,14 @@
 | 28 | GPT-5.5 Instant | openai | 1269.0 | votes=357；license=Proprietary；variance=264.73 |
 | 29 | Muse Spark 1.3 (xHigh) | meta | 1268.2 | votes=692；license=Proprietary；variance=146.47 |
 | 30 | Claude Sonnet 4.6 | anthropic | 1266.9 | votes=1676；license=Proprietary；variance=61.87 |
+| … | *（本榜共 106 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 网页开发·综合
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-10　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=webdev, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 156 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=webdev, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 156 个模型，本表取 rank 最小的 156 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6915,13 +7191,14 @@
 | 28 | Qwen3.8-Flash-Next | alibaba | 1623.5 | votes=11325；license=qwen-community-1.0；variance=13.16 |
 | 29 | GLM-5.3 (Max) | zai | 1622.3 | votes=12605；license=MIT；variance=12.29 |
 | 30 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1620.6 | votes=3400；license=MIT；variance=32.22 |
+| … | *（本榜共 156 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 网页开发·网页开发
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-10　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=webdev, category=webdev, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 156 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=webdev, category=webdev, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 156 个模型，本表取 rank 最小的 156 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6955,13 +7232,14 @@
 | 28 | Qwen3.8-Flash-Next | alibaba | 1623.5 | votes=11325；license=qwen-community-1.0；variance=13.16 |
 | 29 | GLM-5.3 (Max) | zai | 1622.3 | votes=12605；license=MIT；variance=12.29 |
 | 30 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1620.6 | votes=3400；license=MIT；variance=32.22 |
+| … | *（本榜共 156 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 网页开发·网页开发·HTML
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-10　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=webdev, category=webdev-html, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 155 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=webdev, category=webdev-html, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 155 个模型，本表取 rank 最小的 155 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -6995,13 +7273,14 @@
 | 28 | Muse Ember (Max) | meta | 1621.0 | votes=205；license=Proprietary；variance=495.62 |
 | 29 | DeepSeek-V4.1-Flash-20260910 (Max) | deepseek | 1617.9 | votes=581；license=MIT；variance=185.90 |
 | 30 | Muse Spark 1.3 (xHigh) | meta | 1617.8 | votes=1732；license=Proprietary；variance=65.80 |
+| … | *（本榜共 155 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 网页开发·网页开发·React
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-10　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=webdev, category=webdev-react, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 140 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=webdev, category=webdev-react, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 140 个模型，本表取 rank 最小的 140 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7035,13 +7314,14 @@
 | 28 | MiMo-V2.6-Pro | xiaomi | 1636.7 | votes=5571；license=MIT；variance=21.87 |
 | 29 | Claude Fable 5 (High) | anthropic | 1632.3 | votes=11773；license=Proprietary；variance=12.48 |
 | 30 | Grok 4.6 (High) | xai | 1631.4 | votes=7861；license=Proprietary；variance=17.33 |
+| … | *（本榜共 140 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 网页开发·图生网页
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-10　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=webdev, category=image_to_webdev, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 65 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=webdev, category=image_to_webdev, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 65 个模型，本表取 rank 最小的 65 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7075,13 +7355,14 @@
 | 28 | Grok 4.5 | xai | 1561.6 | votes=4561；license=Proprietary；variance=23.39 |
 | 29 | Step 5 Preview (High) | stepfun | 1551.4 | votes=4207；license=Proprietary；variance=27.91 |
 | 30 | Gemini 3.6 Flash (High) | google | 1544.9 | votes=1744；license=Proprietary；variance=55.21 |
+| … | *（本榜共 65 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 图像编辑·综合
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=image_edit, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 63 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=image_edit, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 63 个模型，本表取 rank 最小的 63 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7115,13 +7396,14 @@
 | 28 | Gemini 3.1 Flash-Lite Image (nano-banana-2-lite) | google | 1312.7 | votes=63235；license=Proprietary；variance=5.99 |
 | 29 | Qwen-Image-2.0-Pro (2026-06-22) | alibaba | 1302.7 | votes=54662；license=Proprietary；variance=5.74 |
 | 30 | Seedream 4.5 | bytedance | 1302.5 | votes=1359779；license=Proprietary；variance=1.20 |
+| … | *（本榜共 63 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 图像编辑·多图编辑
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=image_edit, category=multi_image_edit, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 46 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=image_edit, category=multi_image_edit, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 46 个模型，本表取 rank 最小的 46 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7155,13 +7437,14 @@
 | 28 | FLUX.2 [flex] | bfl | 1234.5 | votes=131225；license=Proprietary；variance=4.76 |
 | 29 | Reve v1 | reve | 1224.0 | votes=547364；license=Proprietary；variance=19.30 |
 | 30 | Wan 2.6 Image | alibaba | 1220.3 | votes=241018；license=Proprietary；variance=2.83 |
+| … | *（本榜共 46 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 图像编辑·智能体式
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=image_edit, category=agentic, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 23 个模型，本表取 rank 最小的 23 个; 该榜仅 23 行，已全量收录（不足 30）
+- **口径/说明**：config=image_edit, category=agentic, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 23 个模型，本表取 rank 最小的 23 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7194,7 +7477,7 @@
 ### LMArena 图像编辑·多图编辑·智能体式
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=image_edit, category=multi_image_edit_agentic, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 17 个模型，本表取 rank 最小的 17 个; 该榜仅 17 行，已全量收录（不足 30）
+- **口径/说明**：config=image_edit, category=multi_image_edit_agentic, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 17 个模型，本表取 rank 最小的 17 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7221,7 +7504,7 @@
 ### LMArena 文生图·综合
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_image, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 84 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7255,13 +7538,14 @@
 | 28 | Grok Imagine Image | xai | 1168.4 | votes=287761；license=Proprietary；variance=1.82 |
 | 29 | Cosmos3-Super-Text2Image (Agentic) | nvidia | 1164.3 | votes=10160；license=OpenMDW-1.1；variance=13.41 |
 | 30 | FLUX.2 [max] | bfl | 1161.1 | votes=120498；license=Proprietary；variance=3.27 |
+| … | *（本榜共 84 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文生图·艺术
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=art, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_image, category=art, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 84 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7295,13 +7579,14 @@
 | 28 | MAI-Image-2 | microsoft-ai | 1176.8 | votes=6169；license=Proprietary；variance=18.93 |
 | 29 | Grok Imagine Image | xai | 1175.9 | votes=37302；license=Proprietary；variance=6.89 |
 | 30 | Cosmos3-Super-Text2Image | nvidia | 1171.7 | votes=2353；license=OpenMDW-1.1；variance=36.14 |
+| … | *（本榜共 84 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文生图·写实
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=photorealistic, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_image, category=photorealistic, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 84 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7335,13 +7620,14 @@
 | 28 | Grok Imagine Image | xai | 1175.9 | votes=115559；license=Proprietary；variance=3.80 |
 | 29 | Grok Imagine Image Pro | xai | 1169.1 | votes=40154；license=Proprietary；variance=7.25 |
 | 30 | Cosmos3-Super-Text2Image (Agentic) | nvidia | 1165.9 | votes=3896；license=OpenMDW-1.1；variance=25.01 |
+| … | *（本榜共 84 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文生图·人像
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=portraits, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_image, category=portraits, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 84 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7375,13 +7661,14 @@
 | 28 | Recraft V4.1 Utility Pro | recraft | 1171.0 | votes=497；license=Proprietary；variance=165.87 |
 | 29 | Grok Imagine Image Pro | xai | 1170.0 | votes=21702；license=Proprietary；variance=11.00 |
 | 30 | Seedream 4.5 | bytedance | 1165.8 | votes=67498；license=Proprietary；variance=5.51 |
+| … | *（本榜共 84 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文生图·卡通
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=cartoon, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_image, category=cartoon, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 84 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7415,13 +7702,14 @@
 | 28 | Recraft V4.1 Utility Pro | recraft | 1177.7 | votes=961；license=Proprietary；variance=90.61 |
 | 29 | Cosmos3-Super-Text2Image | nvidia | 1175.0 | votes=6671；license=OpenMDW-1.1；variance=18.10 |
 | 30 | Grok Imagine Image | xai | 1173.1 | votes=115626；license=Proprietary；variance=3.92 |
+| … | *（本榜共 84 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文生图·3D 建模
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=3d_modeling, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_image, category=3d_modeling, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 84 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7455,13 +7743,14 @@
 | 28 | FLUX.2 [flex] | bfl | 1173.1 | votes=15495；license=Proprietary；variance=12.86 |
 | 29 | Ideogram 4.0 (Quality) | ideogram | 1171.7 | votes=6749；license=Ideogram Open Model；variance=18.28 |
 | 30 | HunyuanImage 3.0 | tencent | 1167.7 | votes=17239；license=tencent-hunyuan-community；variance=14.75 |
+| … | *（本榜共 84 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文生图·商业设计
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=commercial_design, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_image, category=commercial_design, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 84 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7495,13 +7784,14 @@
 | 28 | Grok Imagine Image | xai | 1173.7 | votes=103891；license=Proprietary；variance=3.98 |
 | 29 | FLUX.2 [flex] | bfl | 1172.3 | votes=56815；license=Proprietary；variance=6.35 |
 | 30 | Grok Imagine Image Pro | xai | 1167.1 | votes=36150；license=Proprietary；variance=7.61 |
+| … | *（本榜共 84 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文生图·文字渲染
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=text_rendering, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_image, category=text_rendering, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 84 个模型，本表取 rank 最小的 84 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7535,13 +7825,14 @@
 | 28 | Grok Imagine Image Pro | xai | 1180.0 | votes=34427；license=Proprietary；variance=8.17 |
 | 29 | MAI-Image-2 | microsoft-ai | 1175.5 | votes=19127；license=Proprietary；variance=10.94 |
 | 30 | FLUX.2 [flex] | bfl | 1171.4 | votes=51417；license=Proprietary；variance=6.88 |
+| … | *（本榜共 84 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 文生图·智能体式
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_image, category=agentic, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 27 个模型，本表取 rank 最小的 27 个; 该榜仅 27 行，已全量收录（不足 30）
+- **口径/说明**：config=text_to_image, category=agentic, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 27 个模型，本表取 rank 最小的 27 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7578,7 +7869,7 @@
 ### LMArena 文生视频·综合
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=text_to_video, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 50 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=text_to_video, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 50 个模型，本表取 rank 最小的 50 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7612,13 +7903,14 @@
 | 28 | PixVerse V5.6 | — | 1237.6 | votes=33302；license=Proprietary；variance=28.48 |
 | 29 | Runway Gen-4.5 | runway | 1223.1 | votes=65376；license=Proprietary；variance=17.20 |
 | 30 | Kling 2.5 Turbo (1080p) | kling | 1219.5 | votes=2110；license=Proprietary；variance=79.32 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 图生视频·综合
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-09　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=image_to_video, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 50 个模型，本表取 rank 最小的 30 个
+- **口径/说明**：config=image_to_video, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 50 个模型，本表取 rank 最小的 50 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -7652,13 +7944,14 @@
 | 28 | Kling 2.6 Pro | kling | 1293.8 | votes=208828；license=Proprietary；variance=15.12 |
 | 29 | Kling 2.5 Turbo (1080p) | kling | 1276.2 | votes=3801；license=Proprietary；variance=41.03 |
 | 30 | Seedance 1.0 Pro | bytedance | 1273.8 | votes=34021；license=Proprietary；variance=15.85 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LMArena 视频编辑·综合
 
 - **指标**：Arena Score (Elo 风格；rating 字段，越高越好)　|　**数据日期**：2026-11-10　|　**来源**：[LMArena Leaderboard](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
-- **口径/说明**：config=video_edit, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 12 个模型，本表取 rank 最小的 12 个; 该榜仅 12 行，已全量收录（不足 30）
+- **口径/说明**：config=video_edit, category=overall, split=latest; 来源 LMArena Leaderboard @ https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset; 分数列为 rating（Arena Score / Elo 风格，越高越好）; 该 category 共有 12 个模型，本表取 rank 最小的 12 个
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8097,7 +8390,7 @@
 ### 自然语言推理 NLI（OpenNLI 综合 skill 分）
 
 - **指标**：Skill score (calibrated, 0-100)　|　**数据日期**：2026-11-09　|　**来源**：[OpenNLI Leaderboard](https://huggingface.co/spaces/dleemiller/open-nli-leaderboard)
-- **口径/说明**：来源：静态 Space 的 data/board.json（edition 0.2.8，updated=2026-11-09，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 53 个模型，本表收录前 30 个。
+- **口径/说明**：来源：静态 Space 的 data/board.json（edition 0.2.8，updated=2026-11-09，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 53 个模型，本表收录前 53 个。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8131,13 +8424,14 @@
 | 28 | ModernCE-base-nli | dleemiller | 62.7 | arch=ModernBERT；params_approx=149607171；dataset_mean=63.2 |
 | 29 | deberta-v3-base-tasksource-nli | sileod | 62.1 | arch=DeBERTa-v3；params_approx=184424963；dataset_mean=62.4 |
 | 30 | DeBERTa-v3-base-mnli-fever-anli | MoritzLaurer | 61.6 | arch=DeBERTa-v3；params_approx=184424963；dataset_mean=62.11 |
+| … | *（本榜共 53 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### 视频生成（VBench 文生视频总分）
 
 - **指标**：Total Score (%)　|　**数据日期**：2026-10-19　|　**来源**：[VBench Leaderboard](https://huggingface.co/spaces/Vchitect/VBench_Leaderboard)
-- **口径/说明**：来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-10-19。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 30 行（榜单全表 74 行）。
+- **口径/说明**：来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-10-19。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 74 行（榜单全表 74 行）。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8171,6 +8465,7 @@
 | 28 | HunyuanVideo (Open-Source Version) | VBench Team | 83.2 | certification=🥇 Gold；sampled_by=VBench Team；evaluated_by=VBench Team |
 | 29 | Wan2.2-T2V-A14B (w/o prompt-optimized) | VBench Team | 82.6 | certification=🥇 Gold；sampled_by=VBench Team；evaluated_by=VBench Team |
 | 30 | Gen-3 (2024-07) | VBench Team | 82.3 | certification=🥇 Gold；sampled_by=VBench Team；evaluated_by=VBench Team |
+| … | *（本榜共 74 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
@@ -8178,46 +8473,49 @@
 
 ### LLM Stats 综合榜 · 代码与软件工程
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=code，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=code，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 50.7 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
-| 2 | Claude Opus 5.5 | anthropic | 48.8 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
-| 3 | Claude Sonnet 5.5 | anthropic | 47.1 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
-| 4 | Gemini 4 Carbon | google | 46.4 | model_id=gemini-4-carbon；open_weight=False |
-| 5 | Claude Mythos 5.2 | anthropic | 45.1 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
-| 6 | GPT-6 Astra | openai | 45.1 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
-| 7 | Claude Mythos Preview | anthropic | 43.2 | model_id=claude-mythos-preview；open_weight=False |
-| 8 | Claude Fable 5 | anthropic | 43.0 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
-| 9 | Muse Wonder Full | meta | 43.0 | model_id=muse-wonder-full-1.0；open_weight=False |
-| 10 | Gemini 4 Argon | google | 42.3 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
-| 11 | Kimi K3.1 Pro | moonshotai | 41.7 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
-| 12 | GPT-5.6 Sol | openai | 41.6 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
-| 13 | Muse Wonder | meta | 40.4 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
-| 14 | DeepSeek-V4.1-Flash | deepseek | 40.1 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 15 | Kimi K3 | moonshotai | 40.0 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 16 | DeepSeek-V4.1-Flash-1017 | deepseek | 39.8 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
-| 17 | GLM-5.3 | zai-org | 39.1 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
-| 18 | Muse Spark 1.3 | meta | 39.0 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 19 | GPT-6.1 Sol | openai | 38.8 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
-| 20 | Claude Opus 5 | anthropic | 38.8 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
-| 21 | Claude Opus 4.8 | anthropic | 38.4 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
-| 22 | Claude Haiku 5.5 | anthropic | 38.4 | model_id=claude-haiku-5-5；open_weight=False；min_input_price=0.1 |
-| 23 | MiMo-V2.6-Pro | xiaomi | 38.3 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
-| 24 | GPT-5.6 Terra | openai | 38.3 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
-| 25 | DeepSeek-V4-Pro-0813 | deepseek | 38.1 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
-| 26 | MiniMax M3.1 Flash | minimax | 38.0 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
-| 27 | LongCat-2.5 | meituan | 38.0 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 28 | SWE-2 | cognition | 38.0 | model_id=swe-2；open_weight=False |
+| 1 | Claude Fable 5.2 | anthropic | 49.9 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Opus 5.5 | anthropic | 48.0 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 3 | Claude Sonnet 5.5 | anthropic | 46.2 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 4 | Gemini 4 Carbon | google | 45.6 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
+| 5 | Claude Mythos 5.2 | anthropic | 44.6 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 6 | GPT-6 Astra | openai | 44.1 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 7 | Claude Mythos Preview | anthropic | 42.7 | model_id=claude-mythos-preview；open_weight=False |
+| 8 | Claude Fable 5 | anthropic | 41.9 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
+| 9 | Muse Wonder Full | meta | 41.9 | model_id=muse-wonder-full-1.0；open_weight=False |
+| 10 | Gemini 4 Argon | google | 41.4 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 11 | Kimi K3.1 Pro | moonshotai | 40.9 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 12 | GPT-5.6 Sol | openai | 40.4 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 13 | Muse Wonder | meta | 39.3 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
+| 14 | Kimi K3 | moonshotai | 38.7 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
+| 15 | DeepSeek-V4.1-Flash | deepseek | 38.6 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
+| 16 | DeepSeek-V4.1-Flash-1017 | deepseek | 38.6 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
+| 17 | GPT-6.1 Sol | openai | 38.0 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 18 | ERNIE 5.5 Flash Preview | baidu | 37.9 | model_id=ernie-5.5-flash-preview；open_weight=False；min_input_price=0.28 |
+| 19 | GLM-5.3 | zai-org | 37.8 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
+| 20 | Claude Opus 4.8 | anthropic | 37.6 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 21 | Claude Opus 5 | anthropic | 37.5 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 22 | Muse Spark 1.3 | meta | 37.5 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
+| 23 | Claude Haiku 5.5 | anthropic | 37.5 | model_id=claude-haiku-5-5；open_weight=False；min_input_price=0.1 |
+| 24 | MiMo-V2.6-Pro | xiaomi | 37.2 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
+| 25 | GPT-5.6 Terra | openai | 37.0 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
+| 26 | SWE-2 | cognition | 36.9 | model_id=swe-2；open_weight=False |
+| 27 | LongCat-2.5 | meituan | 36.9 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
+| 28 | DeepSeek-V4-Pro-0813 | deepseek | 36.7 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
+| 29 | MiniMax M3.1 Flash | minimax | 36.6 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
+| 30 | Inkling 2 Small | thinking-machines | 36.1 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
+| … | *（本榜共 48 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 数学
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=math，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=math，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8235,7 +8533,7 @@
 | 12 | GLM-5.2 | zai-org | 41.4 | model_id=glm-5.2；open_weight=True；min_input_price=0.75 |
 | 13 | Muse Spark 1.1 | meta | 41.1 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
 | 14 | Claude Opus 4.6 | anthropic | 40.5 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
-| 15 | DeepSeek-V4-Pro-Max | deepseek | 40.2 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
+| 15 | DeepSeek-V4-Pro-Max | deepseek | 40.1 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
 | 16 | Muse Spark | meta | 40.1 | model_id=muse-spark；open_weight=False |
 | 17 | Claude Opus 4.8 | anthropic | 39.8 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 18 | Seed 2.1 Pro | bytedance | 39.6 | model_id=seed-2.1-pro；open_weight=False |
@@ -8245,97 +8543,102 @@
 | 22 | Seed 2.1 Turbo | bytedance | 38.9 | model_id=seed-2.1-turbo；open_weight=False |
 | 23 | Qwen3.6 Plus | qwen | 38.8 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
 | 24 | GPT-5.2 Pro | openai | 38.5 | model_id=gpt-5.2-pro-2025-12-11；open_weight=False |
-| 25 | Kimi K3.1 Pro | moonshotai | 38.5 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
-| 26 | GPT-5.5 | openai | 38.4 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
-| 27 | Hy4 preview | tencent | 38.3 | model_id=hy4-preview；open_weight=True |
-| 28 | DeepSeek-V4-Pro-0813 | deepseek | 38.3 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
-| 29 | Claude Sonnet 5.5 | anthropic | 38.0 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 25 | GPT-5.5 | openai | 38.4 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
+| 26 | Kimi K3.1 Pro | moonshotai | 38.4 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 27 | Hy4 preview | tencent | 38.1 | model_id=hy4-preview；open_weight=True |
+| 28 | DeepSeek-V4-Pro-0813 | deepseek | 38.0 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
+| 29 | Claude Sonnet 5.5 | anthropic | 37.9 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
 | 30 | Sakana Namazu | sakana | 37.8 | model_id=sakana-namazu；open_weight=False；min_input_price=0.95 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 推理
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=reasoning，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 60.2 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
-| 2 | Claude Opus 5.5 | anthropic | 57.6 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
-| 3 | Claude Sonnet 5.5 | anthropic | 55.6 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 1 | Claude Fable 5.2 | anthropic | 60.3 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Opus 5.5 | anthropic | 57.7 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 3 | Claude Sonnet 5.5 | anthropic | 55.7 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
 | 4 | GPT-6 Astra | openai | 55.4 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
 | 5 | Claude Mythos Preview | anthropic | 54.7 | model_id=claude-mythos-preview；open_weight=False |
-| 6 | Kimi K3.1 Pro | moonshotai | 53.9 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
-| 7 | Gemini 4 Carbon | google | 53.5 | model_id=gemini-4-carbon；open_weight=False |
-| 8 | Claude Mythos 5.2 | anthropic | 53.3 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
-| 9 | Claude Opus 5 | anthropic | 52.6 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
-| 10 | Gemini 4 Argon | google | 51.3 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 6 | Kimi K3.1 Pro | moonshotai | 54.0 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 7 | Claude Mythos 5.2 | anthropic | 53.6 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 8 | Gemini 4 Carbon | google | 53.4 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
+| 9 | Claude Opus 5 | anthropic | 52.7 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 10 | Gemini 4 Argon | google | 51.4 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 11 | GPT-5.6 Sol | openai | 51.2 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
-| 12 | GPT-6.1 Sol | openai | 50.3 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
-| 13 | Kimi K3 | moonshotai | 50.2 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 14 | Muse Spark 1.3 | meta | 50.1 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
+| 12 | ERNIE 5.5 Flash Preview | baidu | 50.7 | model_id=ernie-5.5-flash-preview；open_weight=False；min_input_price=0.28 |
+| 13 | GPT-6.1 Sol | openai | 50.5 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 14 | Kimi K3 | moonshotai | 50.2 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
 | 15 | Claude Fable 5 | anthropic | 50.0 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
-| 16 | GLM-5.3 | zai-org | 49.8 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
-| 17 | Claude Fable 5.1 | anthropic | 49.6 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
-| 18 | Claude Opus 4.8 | anthropic | 49.2 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
-| 19 | Qwen3.8 Max | qwen | 49.1 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 20 | Hy4 preview | tencent | 48.9 | model_id=hy4-preview；open_weight=True |
-| 21 | Muse Spark 1.1 | meta | 48.6 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
-| 22 | GPT-6.1 Terra | openai | 48.3 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
-| 23 | LongCat-2.5 | meituan | 48.0 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 24 | Qwen3.8-Flash-Next | qwen | 48.0 | model_id=qwen3.8-flash-next；open_weight=True |
-| 25 | Qwen3.8 Flash | qwen | 47.9 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
-| 26 | Inkling 2 Small | thinking-machines | 47.8 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
-| 27 | DeepSeek-V4.1-Flash-1017 | deepseek | 47.7 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
-| 28 | DeepSeek-V4-Pro-0813 | deepseek | 47.2 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
-| 29 | GLM-5.3-Flash | zai-org | 47.1 | model_id=glm-5.3-flash；open_weight=True；min_input_price=0.15 |
-| 30 | DeepSeek-V4.1-Flash | deepseek | 47.0 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
+| 16 | Muse Spark 1.3 | meta | 49.9 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
+| 17 | Claude Fable 5.1 | anthropic | 49.9 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
+| 18 | GLM-5.3 | zai-org | 49.7 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
+| 19 | Claude Opus 4.8 | anthropic | 49.2 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 20 | Qwen3.8 Max | qwen | 49.1 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
+| 21 | Hy4 preview | tencent | 48.7 | model_id=hy4-preview；open_weight=True |
+| 22 | Muse Spark 1.1 | meta | 48.7 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
+| 23 | GPT-6.1 Terra | openai | 48.3 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
+| 24 | Muse Ember | meta | 48.1 | model_id=muse-ember-1.0；open_weight=False；min_input_price=0.1 |
+| 25 | Qwen3.8-Flash-Next | qwen | 48.0 | model_id=qwen3.8-flash-next；open_weight=True |
+| 26 | Inkling 2 Small | thinking-machines | 48.0 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
+| 27 | LongCat-2.5 | meituan | 47.9 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
+| 28 | Qwen3.8 Flash | qwen | 47.9 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
+| 29 | DeepSeek-V4.1-Flash-1017 | deepseek | 47.6 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
+| 30 | DeepSeek-V4-Pro-0813 | deepseek | 47.1 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 通用能力
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=general，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=general，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 61.2 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 1 | Claude Fable 5.2 | anthropic | 61.1 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
 | 2 | Claude Mythos 5.2 | anthropic | 59.6 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
-| 3 | Claude Opus 5.5 | anthropic | 58.9 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
-| 4 | Gemini 4 Carbon | google | 57.5 | model_id=gemini-4-carbon；open_weight=False |
-| 5 | Claude Sonnet 5.5 | anthropic | 57.2 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
-| 6 | GPT-6 Astra | openai | 56.8 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
-| 7 | Kimi K3.1 Pro | moonshotai | 55.1 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
-| 8 | Claude Mythos Preview | anthropic | 53.9 | model_id=claude-mythos-preview；open_weight=False |
-| 9 | Gemini 4 Argon | google | 53.8 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
-| 10 | GPT-6.1 Sol | openai | 53.1 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
-| 11 | Claude Opus 5 | anthropic | 53.0 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
-| 12 | Muse Wonder Full | meta | 52.8 | model_id=muse-wonder-full-1.0；open_weight=False |
-| 13 | Claude Fable 5 | anthropic | 52.4 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
-| 14 | GPT-5.6 Sol | openai | 52.4 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 3 | Claude Opus 5.5 | anthropic | 58.7 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 4 | Gemini 4 Carbon | google | 57.2 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
+| 5 | Claude Sonnet 5.5 | anthropic | 57.0 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 6 | GPT-6 Astra | openai | 56.6 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 7 | Kimi K3.1 Pro | moonshotai | 54.9 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 8 | Claude Mythos Preview | anthropic | 53.8 | model_id=claude-mythos-preview；open_weight=False |
+| 9 | Gemini 4 Argon | google | 53.6 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 10 | GPT-6.1 Sol | openai | 52.9 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 11 | Claude Opus 5 | anthropic | 52.8 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 12 | Muse Wonder Full | meta | 52.7 | model_id=muse-wonder-full-1.0；open_weight=False |
+| 13 | ERNIE 5.5 Flash Preview | baidu | 52.3 | model_id=ernie-5.5-flash-preview；open_weight=False；min_input_price=0.28 |
+| 14 | Claude Fable 5 | anthropic | 52.2 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
 | 15 | Claude Fable 5.1 | anthropic | 52.2 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
-| 16 | Muse Spark 1.3 | meta | 51.9 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 17 | Kimi K3 | moonshotai | 51.2 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 18 | DeepSeek-V4.1-Flash-1017 | deepseek | 50.7 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
-| 19 | Qwen3.8 Max | qwen | 50.3 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 20 | GLM-5.3 | zai-org | 50.2 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
-| 21 | LongCat-2.5 | meituan | 49.7 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 22 | Muse Wonder | meta | 49.6 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
-| 23 | Claude Opus 4.8 | anthropic | 49.3 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
-| 24 | DeepSeek-V4-Pro-0813 | deepseek | 49.3 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
-| 25 | DeepSeek-V4.1-Flash | deepseek | 49.2 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 26 | Claude Haiku 5.5 | anthropic | 49.1 | model_id=claude-haiku-5-5；open_weight=False；min_input_price=0.1 |
-| 27 | Hy4 preview | tencent | 48.9 | model_id=hy4-preview；open_weight=True |
-| 28 | GPT-5.6 Terra | openai | 48.7 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
+| 16 | GPT-5.6 Sol | openai | 52.2 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 17 | Muse Spark 1.3 | meta | 51.6 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
+| 18 | Kimi K3 | moonshotai | 50.9 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
+| 19 | DeepSeek-V4.1-Flash-1017 | deepseek | 50.4 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
+| 20 | Qwen3.8 Max | qwen | 50.0 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
+| 21 | GLM-5.3 | zai-org | 49.9 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
+| 22 | Muse Wonder | meta | 49.7 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
+| 23 | LongCat-2.5 | meituan | 49.4 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
+| 24 | Claude Opus 4.8 | anthropic | 49.1 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 25 | Claude Haiku 5.5 | anthropic | 49.0 | model_id=claude-haiku-5-5；open_weight=False；min_input_price=0.1 |
+| 26 | DeepSeek-V4-Pro-0813 | deepseek | 48.9 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
+| 27 | DeepSeek-V4.1-Flash | deepseek | 48.9 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
+| 28 | Hy4 preview | tencent | 48.6 | model_id=hy4-preview；open_weight=True |
+| 29 | GPT-5.6 Terra | openai | 48.5 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
+| 30 | Gemini 3.8 Flash | google | 48.4 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
+| … | *（本榜共 48 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 对话
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=chat，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=chat，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8344,8 +8647,8 @@
 | 3 | Nova 2 Pro | amazon | 29.9 | model_id=nova-2-pro；open_weight=False |
 | 4 | Qwen3.5-397B-A17B | qwen | 29.3 | model_id=qwen3.5-397b-a17b；open_weight=True；min_input_price=0.45 |
 | 5 | Nova 2 Lite | amazon | 28.9 | model_id=nova-2-lite；open_weight=False；min_input_price=0.3 |
-| 6 | Muse Glimmer-30B | meta | 28.6 | model_id=muse-glimmer-30b；open_weight=True；min_input_price=0.3 |
-| 7 | Qwen3.5-27B | qwen | 28.6 | model_id=qwen3.5-27b；open_weight=True；min_input_price=0.26 |
+| 6 | Qwen3.5-27B | qwen | 28.6 | model_id=qwen3.5-27b；open_weight=True；min_input_price=0.26 |
+| 7 | Muse Glimmer-30B | meta | 28.6 | model_id=muse-glimmer-30b；open_weight=True；min_input_price=0.3 |
 | 8 | Qwen3 Max Thinking | qwen | 28.6 | model_id=qwen3-max-thinking；open_weight=False；min_input_price=1.2 |
 | 9 | Qwen3.7-Plus | qwen | 27.8 | model_id=qwen3.7-plus；open_weight=False |
 | 10 | Claude 3.7 Sonnet | anthropic | 27.7 | model_id=claude-3-7-sonnet-20250219；open_weight=False |
@@ -8369,13 +8672,14 @@
 | 28 | Nova Pro | amazon | 23.2 | model_id=nova-pro；open_weight=False |
 | 29 | Llama 3.3 70B Instruct | meta | 23.1 | model_id=llama-3.3-70b-instruct；open_weight=True；min_input_price=0.1 |
 | 30 | Qwen3.5-9B | qwen | 22.9 | model_id=qwen3.5-9b；open_weight=True；min_input_price=0.1 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 长上下文
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=long_context，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=long_context，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8389,7 +8693,7 @@
 | 8 | Seed 2.1 Turbo | bytedance | 27.4 | model_id=seed-2.1-turbo；open_weight=False |
 | 9 | Solar Mini 4 | upstage | 26.5 | model_id=solar-mini4；open_weight=False；min_input_price=0.1 |
 | 10 | Qwen3.7-Plus | qwen | 25.9 | model_id=qwen3.7-plus；open_weight=False |
-| 11 | Gemini 4 Carbon | google | 25.8 | model_id=gemini-4-carbon；open_weight=False |
+| 11 | Gemini 4 Carbon | google | 25.8 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
 | 12 | GPT-5.6 Terra | openai | 25.3 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 13 | Muse Glimmer-30B | meta | 25.0 | model_id=muse-glimmer-30b；open_weight=True；min_input_price=0.3 |
 | 14 | Gemini 3.8 Flash | google | 24.7 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
@@ -8409,13 +8713,14 @@
 | 28 | Claude Opus 4.8 | anthropic | 19.8 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 29 | MiniCPM-SALA | openbmb | 19.8 | model_id=minicpm-sala；open_weight=True |
 | 30 | MiniMax M1 80K | minimax | 19.5 | model_id=minimax-m1-80k；open_weight=True |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 指令遵循
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=instruction_following，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=instruction_following，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8449,13 +8754,14 @@
 | 28 | Qwen3-235B-A22B-Thinking-2507 | qwen | 22.0 | model_id=qwen3-235b-a22b-thinking-2507；open_weight=True |
 | 29 | Mercury 3 | inceptionlabs | 21.9 | model_id=mercury-3；open_weight=False；min_input_price=0.1 |
 | 30 | Gemma 3 27B | google | 21.4 | model_id=gemma-3-27b-it；open_weight=True；min_input_price=0.08 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 写作
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=writing，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=writing，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8489,170 +8795,177 @@
 | 28 | Granite 3.3 8B Base | ibm | 14.7 | model_id=granite-3.3-8b-base；open_weight=True |
 | 29 | Phi 4 Reasoning | microsoft | 14.7 | model_id=phi-4-reasoning；open_weight=True |
 | 30 | IBM Granite 4.2 30B | ibm | 14.5 | model_id=granite-4.2-30b；open_weight=True；min_input_price=0.16 |
+| … | *（本榜共 49 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · Agent
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=agents，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=agents，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 47.1 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
-| 2 | Claude Mythos 5.2 | anthropic | 44.6 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
-| 3 | Claude Opus 5.5 | anthropic | 44.5 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
-| 4 | Gemini 4 Carbon | google | 44.4 | model_id=gemini-4-carbon；open_weight=False |
-| 5 | GPT-6 Astra | openai | 43.3 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
-| 6 | Claude Sonnet 5.5 | anthropic | 42.7 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
-| 7 | Kimi K3.1 Pro | moonshotai | 40.9 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
-| 8 | Muse Wonder Full | meta | 40.9 | model_id=muse-wonder-full-1.0；open_weight=False |
-| 9 | Gemini 4 Argon | google | 40.5 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
-| 10 | DeepSeek-V4.1-Flash-1017 | deepseek | 38.7 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
-| 11 | GPT-5.6 Sol | openai | 38.2 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
-| 12 | Claude Fable 5 | anthropic | 38.0 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
-| 13 | Muse Wonder | meta | 37.8 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
-| 14 | GPT-6.1 Terra | openai | 37.7 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
-| 15 | DeepSeek-V4.1-Flash | deepseek | 37.7 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 16 | Claude Opus 5 | anthropic | 37.7 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
-| 17 | Claude Fable 5.1 | anthropic | 37.6 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
-| 18 | Muse Spark 1.3 | meta | 37.6 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 19 | GPT-6.1 Sol | openai | 37.6 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
-| 20 | Kimi K3 | moonshotai | 36.9 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 21 | GLM-5.3 | zai-org | 36.4 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
-| 22 | LongCat-2.5 | meituan | 35.8 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 23 | Claude Mythos Preview | anthropic | 35.8 | model_id=claude-mythos-preview；open_weight=False |
-| 24 | MiMo-V2.6-Pro | xiaomi | 35.7 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
-| 25 | MiniMax M3.1 Flash | minimax | 35.4 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
-| 26 | Qwen3.8 Max | qwen | 35.4 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 27 | SWE-2 | cognition | 35.1 | model_id=swe-2；open_weight=False |
-| 28 | GPT-5.6 Terra | openai | 35.0 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
+| 1 | Claude Fable 5.2 | anthropic | 46.5 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Mythos 5.2 | anthropic | 44.1 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 3 | Claude Opus 5.5 | anthropic | 43.8 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 4 | Gemini 4 Carbon | google | 43.6 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
+| 5 | GPT-6 Astra | openai | 42.5 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 6 | Claude Sonnet 5.5 | anthropic | 42.0 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 7 | Kimi K3.1 Pro | moonshotai | 40.4 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 8 | Muse Wonder Full | meta | 40.3 | model_id=muse-wonder-full-1.0；open_weight=False |
+| 9 | Gemini 4 Argon | google | 39.8 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 10 | ERNIE 5.5 Flash Preview | baidu | 38.5 | model_id=ernie-5.5-flash-preview；open_weight=False；min_input_price=0.28 |
+| 11 | DeepSeek-V4.1-Flash-1017 | deepseek | 37.6 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
+| 12 | Muse Wonder | meta | 37.5 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
+| 13 | GPT-5.6 Sol | openai | 37.4 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 14 | Claude Fable 5 | anthropic | 37.2 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
+| 15 | Claude Fable 5.1 | anthropic | 37.1 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
+| 16 | Claude Opus 5 | anthropic | 36.9 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 17 | GPT-6.1 Terra | openai | 36.9 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
+| 18 | GPT-6.1 Sol | openai | 36.7 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 19 | DeepSeek-V4.1-Flash | deepseek | 36.6 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
+| 20 | Muse Spark 1.3 | meta | 36.6 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
+| 21 | Kimi K3 | moonshotai | 36.0 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
+| 22 | GLM-5.3 | zai-org | 35.4 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
+| 23 | Claude Mythos Preview | anthropic | 35.2 | model_id=claude-mythos-preview；open_weight=False |
+| 24 | MiMo-V2.6-Pro | xiaomi | 34.9 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
+| 25 | LongCat-2.5 | meituan | 34.8 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
+| 26 | Qwen3.8 Max | qwen | 34.5 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
+| 27 | SWE-2 | cognition | 34.4 | model_id=swe-2；open_weight=False |
+| 28 | MiniMax M3.1 Flash | minimax | 34.4 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
+| 29 | GPT-5.6 Terra | openai | 34.2 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
+| 30 | DeepSeek-V4-Pro-0813 | deepseek | 33.4 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
+| … | *（本榜共 48 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 工具调用
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=tool_calling，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=tool_calling，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Mythos 5.2 | anthropic | 38.0 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
-| 2 | Claude Fable 5.2 | anthropic | 37.1 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
-| 3 | Claude Sonnet 5.5 | anthropic | 35.1 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 1 | Claude Mythos 5.2 | anthropic | 38.5 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Fable 5.2 | anthropic | 37.2 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 3 | Claude Sonnet 5.5 | anthropic | 35.4 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
 | 4 | GPT-6 Astra | openai | 34.9 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
-| 5 | Gemini 4 Carbon | google | 34.3 | model_id=gemini-4-carbon；open_weight=False |
-| 6 | Claude Opus 5.5 | anthropic | 33.4 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
-| 7 | GPT-6.1 Terra | openai | 32.4 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
-| 8 | DeepSeek-V4.1-Flash | deepseek | 31.9 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 9 | Gemini 4 Argon | google | 31.4 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
-| 10 | DeepSeek-V4.1-Flash-1017 | deepseek | 31.0 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
-| 11 | Llama 3.1 405B Instruct | meta | 30.8 | model_id=llama-3.1-405b-instruct；open_weight=True |
-| 12 | Muse Spark 1.3 | meta | 30.6 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 13 | Kimi K3 | moonshotai | 30.6 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 14 | Mistral Large 4 | mistral | 30.6 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
-| 15 | GLM-5.3 | zai-org | 30.3 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
-| 16 | Qwen3.8-Flash-Next | qwen | 30.0 | model_id=qwen3.8-flash-next；open_weight=True |
-| 17 | Qwen3.8 Flash | qwen | 29.9 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
-| 18 | LongCat-2.5 | meituan | 29.9 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 19 | Claude Mythos Preview | anthropic | 29.7 | model_id=claude-mythos-preview；open_weight=False |
-| 20 | Gemini 3.5 Flash | google | 29.6 | model_id=gemini-3.5-flash；open_weight=False；min_input_price=1.5 |
-| 21 | Kimi K3.1 Pro | moonshotai | 29.6 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
-| 22 | Muse Spark 1.1 | meta | 29.6 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
-| 23 | MiMo-V2.6-Pro | xiaomi | 29.5 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
-| 24 | GLM-5.3-Flash | zai-org | 29.1 | model_id=glm-5.3-flash；open_weight=True；min_input_price=0.15 |
-| 25 | Qwen3.8 Max | qwen | 29.1 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 26 | GPT-5.6 Sol | openai | 28.9 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
-| 27 | Hy4 preview | tencent | 28.7 | model_id=hy4-preview；open_weight=True |
-| 28 | Inkling 2 Small | thinking-machines | 28.3 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
-| 29 | Claude Mythos 5.1 | anthropic | 28.1 | model_id=claude-mythos-5-1；open_weight=False |
-| 30 | Claude Opus 4.8 | anthropic | 27.8 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 5 | Gemini 4 Carbon | google | 34.2 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
+| 6 | Claude Opus 5.5 | anthropic | 33.7 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 7 | GPT-6.1 Terra | openai | 32.6 | model_id=gpt-6.1-terra；open_weight=False；min_input_price=1.0 |
+| 8 | ERNIE 5.5 Flash Preview | baidu | 32.2 | model_id=ernie-5.5-flash-preview；open_weight=False；min_input_price=0.28 |
+| 9 | Gemini 4 Argon | google | 31.8 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 10 | DeepSeek-V4.1-Flash | deepseek | 31.8 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
+| 11 | DeepSeek-V4.1-Flash-1017 | deepseek | 30.9 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
+| 12 | Llama 3.1 405B Instruct | meta | 30.8 | model_id=llama-3.1-405b-instruct；open_weight=True |
+| 13 | Kimi K3.1 Pro | moonshotai | 30.7 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 14 | Muse Ember | meta | 30.7 | model_id=muse-ember-1.0；open_weight=False；min_input_price=0.1 |
+| 15 | Mistral Large 4 | mistral | 30.3 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
+| 16 | GLM-5.3 | zai-org | 30.1 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
+| 17 | Kimi K3 | moonshotai | 30.1 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
+| 18 | Muse Spark 1.3 | meta | 30.0 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
+| 19 | Qwen3.8-Flash-Next | qwen | 29.8 | model_id=qwen3.8-flash-next；open_weight=True |
+| 20 | Qwen3.8 Flash | qwen | 29.7 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
+| 21 | Claude Mythos Preview | anthropic | 29.7 | model_id=claude-mythos-preview；open_weight=False |
+| 22 | MiMo-V2.6-Pro | xiaomi | 29.7 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
+| 23 | Muse Spark 1.1 | meta | 29.5 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
+| 24 | Gemini 3.5 Flash | google | 29.4 | model_id=gemini-3.5-flash；open_weight=False；min_input_price=1.5 |
+| 25 | LongCat-2.5 | meituan | 29.3 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
+| 26 | Claude Mythos 5.1 | anthropic | 28.9 | model_id=claude-mythos-5-1；open_weight=False |
+| 27 | Qwen3.8 Max | qwen | 28.8 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
+| 28 | GLM-5.3-Flash | zai-org | 28.8 | model_id=glm-5.3-flash；open_weight=True；min_input_price=0.15 |
+| 29 | GPT-5.6 Sol | openai | 28.6 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 30 | Inkling 2 Small | thinking-machines | 28.4 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 视觉理解
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=vision，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=vision，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 48.1 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
-| 2 | Claude Opus 5.5 | anthropic | 41.5 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
-| 3 | Claude Fable 5.1 | anthropic | 41.1 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
-| 4 | GPT-6 Astra | openai | 41.0 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
-| 5 | Kimi K3.1 Pro | moonshotai | 40.2 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
-| 6 | Claude Mythos Preview | anthropic | 39.5 | model_id=claude-mythos-preview；open_weight=False |
+| 1 | Claude Fable 5.2 | anthropic | 47.2 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Fable 5.1 | anthropic | 41.1 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
+| 3 | Claude Opus 5.5 | anthropic | 40.8 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 4 | GPT-6 Astra | openai | 40.7 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 5 | Claude Mythos Preview | anthropic | 39.4 | model_id=claude-mythos-preview；open_weight=False |
+| 6 | Kimi K3.1 Pro | moonshotai | 39.3 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 7 | Claude Opus 5 | anthropic | 38.0 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
-| 8 | Claude Sonnet 5.5 | anthropic | 37.7 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
-| 9 | Qwen3.8 Max | qwen | 37.5 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 10 | Claude Opus 4.8 | anthropic | 37.0 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
-| 11 | Kimi K3 | moonshotai | 35.9 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 12 | GPT-6.1 Sol | openai | 35.8 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
-| 13 | Gemini 4 Argon | google | 35.8 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
-| 14 | Claude Fable 5 | anthropic | 35.7 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
+| 8 | Claude Sonnet 5.5 | anthropic | 37.4 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 9 | Qwen3.8 Max | qwen | 37.1 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
+| 10 | Claude Opus 4.8 | anthropic | 36.9 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 11 | GPT-6.1 Sol | openai | 35.8 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 12 | Claude Fable 5 | anthropic | 35.7 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
+| 13 | Kimi K3 | moonshotai | 35.6 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
+| 14 | Gemini 4 Argon | google | 35.4 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 15 | GPT-5.5 | openai | 35.3 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
-| 16 | Gemini 4 Carbon | google | 35.2 | model_id=gemini-4-carbon；open_weight=False |
-| 17 | Muse Spark 1.1 | meta | 34.6 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
-| 18 | GLM-5.3 | zai-org | 34.5 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
-| 19 | Seed 2.1 Pro | bytedance | 34.1 | model_id=seed-2.1-pro；open_weight=False |
-| 20 | Qwen3.8-Flash-Next | qwen | 33.7 | model_id=qwen3.8-flash-next；open_weight=True |
-| 21 | Qwen3.8 Flash | qwen | 33.7 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
-| 22 | GPT-5.6 Sol | openai | 33.6 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
-| 23 | Gemini 3.8 Flash | google | 33.6 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
-| 24 | Claude Opus 4.7 | anthropic | 33.5 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
-| 25 | Claude Sonnet 5 | anthropic | 33.5 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2.0 |
-| 26 | DeepSeek-V4-Pro-0813 | deepseek | 33.3 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
-| 27 | Qwen3.8-27B | qwen | 32.8 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
+| 16 | Muse Spark 1.1 | meta | 34.6 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
+| 17 | GLM-5.3 | zai-org | 34.5 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
+| 18 | Seed 2.1 Pro | bytedance | 34.1 | model_id=seed-2.1-pro；open_weight=False |
+| 19 | Qwen3.8-Flash-Next | qwen | 33.7 | model_id=qwen3.8-flash-next；open_weight=True |
+| 20 | Qwen3.8 Flash | qwen | 33.7 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
+| 21 | Gemini 3.8 Flash | google | 33.6 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
+| 22 | Claude Opus 4.7 | anthropic | 33.5 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
+| 23 | Claude Sonnet 5 | anthropic | 33.4 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2.0 |
+| 24 | GPT-5.6 Sol | openai | 33.4 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 25 | DeepSeek-V4-Pro-0813 | deepseek | 33.3 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
+| 26 | Qwen3.8-27B | qwen | 32.7 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
+| 27 | Gemini 4 Carbon | google | 32.6 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
 | 28 | Gemini 3.6 Flash | google | 32.5 | model_id=gemini-3.6-flash；open_weight=False；min_input_price=1.5 |
 | 29 | LongCat-2.5 | meituan | 32.4 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 30 | DeepSeek-V4.1-Flash-1017 | deepseek | 32.2 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
+| 30 | Qwen3.7-Plus | qwen | 32.1 | model_id=qwen3.7-plus；open_weight=False |
+| … | *（本榜共 49 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 多模态
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=multimodal，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=multimodal，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Claude Fable 5.2 | anthropic | 44.5 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
-| 2 | Claude Opus 5.5 | anthropic | 41.0 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
-| 3 | Kimi K3.1 Pro | moonshotai | 40.4 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
-| 4 | GPT-6 Astra | openai | 38.5 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
-| 5 | Qwen3.8 Max | qwen | 38.1 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 6 | Claude Sonnet 5.5 | anthropic | 37.4 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
-| 7 | Seed 2.1 Pro | bytedance | 36.7 | model_id=seed-2.1-pro；open_weight=False |
-| 8 | Claude Mythos Preview | anthropic | 36.6 | model_id=claude-mythos-preview；open_weight=False |
-| 9 | Kimi K3 | moonshotai | 36.5 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 10 | Gemini 4 Carbon | google | 36.4 | model_id=gemini-4-carbon；open_weight=False |
-| 11 | Claude Opus 4.8 | anthropic | 35.9 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
-| 12 | Qwen3.8-27B | qwen | 35.9 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
-| 13 | Gemini 4 Argon | google | 35.6 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
-| 14 | GPT-6.1 Sol | openai | 35.4 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
-| 15 | LongCat-2.5 | meituan | 34.8 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 16 | Qwen3.8-Flash-Next | qwen | 34.7 | model_id=qwen3.8-flash-next；open_weight=True |
-| 17 | Qwen3.8 Flash | qwen | 34.7 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
-| 18 | DeepSeek-V4.1-Flash-1017 | deepseek | 34.5 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
-| 19 | Qwen3.7-Plus | qwen | 34.4 | model_id=qwen3.7-plus；open_weight=False |
-| 20 | Gemini 3.8 Flash | google | 34.4 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
-| 21 | GPT-5.6 Sol | openai | 33.8 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 1 | Claude Fable 5.2 | anthropic | 42.6 | model_id=claude-fable-5-2；open_weight=False；min_input_price=8.0 |
+| 2 | Claude Opus 5.5 | anthropic | 40.0 | model_id=claude-opus-5-5；open_weight=False；min_input_price=4.0 |
+| 3 | Kimi K3.1 Pro | moonshotai | 39.3 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 4 | GPT-6 Astra | openai | 38.0 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 5 | Qwen3.8 Max | qwen | 37.5 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
+| 6 | Seed 2.1 Pro | bytedance | 36.7 | model_id=seed-2.1-pro；open_weight=False |
+| 7 | Claude Sonnet 5.5 | anthropic | 36.7 | model_id=claude-sonnet-5-5；open_weight=False；min_input_price=2.0 |
+| 8 | Claude Mythos Preview | anthropic | 36.3 | model_id=claude-mythos-preview；open_weight=False |
+| 9 | Kimi K3 | moonshotai | 36.2 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
+| 10 | Claude Opus 4.8 | anthropic | 35.8 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 11 | Qwen3.8-27B | qwen | 35.8 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
+| 12 | GPT-6.1 Sol | openai | 35.4 | model_id=gpt-6.1-sol；open_weight=False；min_input_price=2.0 |
+| 13 | Gemini 4 Argon | google | 35.0 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 14 | LongCat-2.5 | meituan | 34.8 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
+| 15 | Qwen3.8-Flash-Next | qwen | 34.7 | model_id=qwen3.8-flash-next；open_weight=True |
+| 16 | Qwen3.8 Flash | qwen | 34.7 | model_id=qwen3.8-flash；open_weight=False；min_input_price=0.15 |
+| 17 | Qwen3.7-Plus | qwen | 34.4 | model_id=qwen3.7-plus；open_weight=False |
+| 18 | Gemini 3.8 Flash | google | 34.4 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
+| 19 | DeepSeek-V4.1-Flash-1017 | deepseek | 34.3 | model_id=deepseek-v4.1-flash-1017；open_weight=True；min_input_price=0.3 |
+| 20 | Gemini 4 Carbon | google | 33.7 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
+| 21 | GPT-5.6 Sol | openai | 33.5 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
 | 22 | Gemini 3.6 Flash | google | 33.3 | model_id=gemini-3.6-flash；open_weight=False；min_input_price=1.5 |
 | 23 | Gemini 3.7 Flash | google | 32.8 | model_id=gemini-3.7-flash；open_weight=False；min_input_price=0.75 |
 | 24 | Muse Spark Open | meta | 32.8 | model_id=muse-spark-open；open_weight=True；min_input_price=1.25 |
 | 25 | Seed 2.1 Turbo | bytedance | 32.4 | model_id=seed-2.1-turbo；open_weight=False |
 | 26 | Muse Spark 1.1 | meta | 32.1 | model_id=muse-spark-1.1；open_weight=False；min_input_price=1.25 |
 | 27 | Claude Fable 5.1 | anthropic | 32.0 | model_id=claude-fable-5-1；open_weight=False；min_input_price=10.0 |
-| 28 | DeepSeek-V4.1-Flash | deepseek | 32.0 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 29 | Claude Mythos 5.2 | anthropic | 31.7 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
-| 30 | Muse Spark | meta | 31.7 | model_id=muse-spark；open_weight=False |
+| 28 | DeepSeek-V4.1-Flash | deepseek | 31.8 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
+| 29 | Muse Spark | meta | 31.7 | model_id=muse-spark；open_weight=False |
+| 30 | GPT-5.5 | openai | 31.6 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
+| … | *（本榜共 49 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 语音
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
 - **口径/说明**：LLM Stats TrueSkill 综合榜（category=audio，方法=trueskill，经 REST 获取）。原始返回 8 条，按模型名去重后 8 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 audio-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -8670,8 +8983,8 @@
 
 ### LLM Stats 综合榜 · 金融
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=finance，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=finance，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8705,13 +9018,14 @@
 | 28 | Qwen3.6-35B-A3B | qwen | 29.3 | model_id=qwen3.6-35b-a3b；open_weight=True；min_input_price=0.1 |
 | 29 | MAI-Thinking-1 | microsoft | 29.2 | model_id=mai-thinking-1；open_weight=False |
 | 30 | DeepSeek-V4-Flash-0423 | deepseek | 29.1 | model_id=deepseek-v4-flash-0423；open_weight=True；min_input_price=0.09 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 法律
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=legal，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=legal，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8745,13 +9059,14 @@
 | 28 | Qwen3 VL 32B Thinking | qwen | 27.1 | model_id=qwen3-vl-32b-thinking；open_weight=True |
 | 29 | Qwen3 VL 235B A22B Instruct | qwen | 26.9 | model_id=qwen3-vl-235b-a22b-instruct；open_weight=True；min_input_price=0.2 |
 | 30 | o1 (OpenAI) | openai | 26.8 | model_id=o1-2024-12-17；open_weight=False |
+| … | *（本榜共 49 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 医疗健康
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=healthcare，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=healthcare，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8785,13 +9100,14 @@
 | 28 | Qwen3 VL 235B A22B Thinking | qwen | 31.9 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
 | 29 | Gemini 3 Flash | google | 31.5 | model_id=gemini-3-flash-preview；open_weight=False；min_input_price=0.5 |
 | 30 | Claude Haiku 5.5 | anthropic | 31.5 | model_id=claude-haiku-5-5；open_weight=False；min_input_price=0.1 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 科学
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=science，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=science，方法=trueskill，经 REST 获取）。原始返回 39 条，按模型名去重后 39 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8825,28 +9141,29 @@
 | 28 | GPT-5.5 | openai | 6.1 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
 | 29 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 5.2 | model_id=nemotron-3.5-lightning-30b-a3b；open_weight=True；min_input_price=0.08 |
 | 30 | GPT-Rosalind | openai | 4.4 | model_id=gpt-rosalind-research；open_weight=False；min_input_price=5.0 |
+| … | *（本榜共 39 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 知识
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=knowledge，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 28 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=knowledge，方法=trueskill，经 REST 获取）。原始返回 39 条，按模型名去重后 37 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | Nemotron 3 Ultra (550B A55B) | nvidia | 23.7 | model_id=nemotron-3-ultra-550b-a55b；open_weight=True；min_input_price=0.5 |
-| 2 | Muse Wonder Full | meta | 21.3 | model_id=muse-wonder-full-1.0；open_weight=False |
+| 2 | Muse Wonder Full | meta | 21.4 | model_id=muse-wonder-full-1.0；open_weight=False |
 | 3 | Gemini 4 Argon | google | 20.5 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
 | 4 | Gemini 3.8 Flash | google | 18.2 | model_id=gemini-3.8-flash；open_weight=False；min_input_price=0.75 |
 | 5 | Grok 4.5 | xai | 18.2 | model_id=grok-4.5；open_weight=False；min_input_price=2.0 |
-| 6 | K2 Horizon 375B-A23B | ifm | 18.2 | model_id=k2-horizon-375b-a23b；open_weight=True |
-| 7 | Kimi K3.1 Pro | moonshotai | 18.2 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 6 | Kimi K3.1 Pro | moonshotai | 18.2 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 7 | K2 Horizon 375B-A23B | ifm | 18.2 | model_id=k2-horizon-375b-a23b；open_weight=True |
 | 8 | Seed 2.1 Pro | bytedance | 17.5 | model_id=seed-2.1-pro；open_weight=False |
 | 9 | Gemini 3.7 Flash | google | 16.2 | model_id=gemini-3.7-flash；open_weight=False；min_input_price=0.75 |
-| 10 | Grok 4.7 | xai | 15.9 | model_id=grok-4.7；open_weight=False；min_input_price=2.0 |
-| 11 | Mercury 3 | inceptionlabs | 15.9 | model_id=mercury-3；open_weight=False；min_input_price=0.1 |
-| 12 | Muse Wonder | meta | 15.6 | model_id=muse-wonder-1.0；open_weight=False；min_input_price=4.0 |
+| 10 | Muse Wonder | meta | 16.0 | model_id=muse-wonder；open_weight=False |
+| 11 | Grok 4.7 | xai | 15.9 | model_id=grok-4.7；open_weight=False；min_input_price=2.0 |
+| 12 | Mercury 3 | inceptionlabs | 15.9 | model_id=mercury-3；open_weight=False；min_input_price=0.1 |
 | 13 | Hy4 preview | tencent | 15.5 | model_id=hy4-preview；open_weight=True |
 | 14 | Muse Spark Open | meta | 14.8 | model_id=muse-spark-open；open_weight=True；min_input_price=1.25 |
 | 15 | K2 Horizon 32B | ifm | 14.4 | model_id=k2-horizon-32b；open_weight=True |
@@ -8863,93 +9180,98 @@
 | 26 | Seed 1.8 | bytedance | 4.5 | model_id=seed-1.8；open_weight=False；min_input_price=0.25 |
 | 27 | Hy3 | tencent | 4.5 | model_id=hy3；open_weight=True；min_input_price=0.14 |
 | 28 | MiMo-V2.6-Pro | xiaomi | 4.2 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
+| 29 | LFM3-1.7B | liquid | 4.0 | model_id=lfm3-1.7b；open_weight=True |
+| 30 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 1.9 | model_id=nemotron-3.5-bolt-74b-a9b-24gb；open_weight=True |
+| … | *（本榜共 37 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 安全与对齐
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=safety，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=safety，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Gemini 4 Carbon | google | 32.6 | model_id=gemini-4-carbon；open_weight=False |
-| 2 | GPT-6 Astra | openai | 30.5 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
-| 3 | GPT-5.6 Sol | openai | 27.3 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
-| 4 | MiMo-V2.6-Pro | xiaomi | 24.3 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
-| 5 | Kimi K3.1 Pro | moonshotai | 23.5 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 1 | Gemini 4 Carbon | google | 32.7 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
+| 2 | GPT-6 Astra | openai | 30.6 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 3 | GPT-5.6 Sol | openai | 27.4 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 4 | MiMo-V2.6-Pro | xiaomi | 24.6 | model_id=mimo-v2.6-pro；open_weight=True；min_input_price=0.435 |
+| 5 | Kimi K3.1 Pro | moonshotai | 23.7 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 6 | GPT-6 Cyber | openai | 23.4 | model_id=gpt-6-cyber；open_weight=False；min_input_price=20.0 |
 | 7 | DeepSeek-V4.1-Flash | deepseek | 23.0 | model_id=deepseek-v4.1-flash；open_weight=True；min_input_price=0.22 |
-| 8 | Claude Fable 5 | anthropic | 22.4 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
-| 9 | GLM-5.3 | zai-org | 21.9 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
+| 8 | Claude Fable 5 | anthropic | 22.6 | model_id=claude-fable-5；open_weight=False；min_input_price=10.0 |
+| 9 | GLM-5.3 | zai-org | 22.1 | model_id=glm-5.3；open_weight=True；min_input_price=1.2 |
 | 10 | GPT-5.6 Terra | openai | 21.9 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 11 | Claude Mythos Preview | anthropic | 19.8 | model_id=claude-mythos-preview；open_weight=False |
 | 12 | Gemini 3.8 Flash Cyber | google | 18.7 | model_id=gemini-3.8-flash-cyber；open_weight=False |
 | 13 | DeepSeek-V4-Pro-0813 | deepseek | 17.8 | model_id=deepseek-v4-pro-0813；open_weight=True；min_input_price=1.3 |
 | 14 | Gemini 3.5 Flash Cyber | google | 16.7 | model_id=gemini-3.5-flash-cyber；open_weight=False |
-| 15 | GPT-5.6 Luna | openai | 15.2 | model_id=gpt-5.6-luna；open_weight=False；min_input_price=0.2 |
-| 16 | Gemini 4 Argon | google | 15.1 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 15 | Gemini 4 Argon | google | 15.1 | model_id=gemini-4-argon；open_weight=False；min_input_price=2.0 |
+| 16 | GPT-5.6 Luna | openai | 14.6 | model_id=gpt-5.6-luna；open_weight=False；min_input_price=0.2 |
 | 17 | Mistral Large 4 | mistral | 14.6 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
 | 18 | MiniMax M3.1 Flash | minimax | 14.5 | model_id=minimax-m3.1-flash；open_weight=False；min_input_price=0.15 |
-| 19 | MiMo-V2.6-Flash | xiaomi | 14.3 | model_id=mimo-v2.6-flash；open_weight=True；min_input_price=0.14 |
+| 19 | Gemini 1.5 Pro | google | 13.8 | model_id=gemini-1.5-pro；open_weight=False |
 | 20 | Qwen3.8 Omni Flash | qwen | 13.8 | model_id=qwen3.8-omni-flash；open_weight=False |
-| 21 | Gemini 1.5 Pro | google | 13.8 | model_id=gemini-1.5-pro；open_weight=False |
+| 21 | MiMo-V2.6-Flash | xiaomi | 13.8 | model_id=mimo-v2.6-flash；open_weight=True；min_input_price=0.14 |
 | 22 | GPT-5.5 | openai | 12.4 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
-| 23 | LFM3-VL-2B | liquid | 12.1 | model_id=lfm3-vl-2b；open_weight=True |
-| 24 | LFM2.5-VL-3B | liquid | 12.1 | model_id=lfm-2.5-vl-3b；open_weight=True |
-| 25 | GPT-5.3 Codex | openai | 11.5 | model_id=gpt-5.3-codex；open_weight=False；min_input_price=1.75 |
-| 26 | Grok 4.7 | xai | 11.3 | model_id=grok-4.7；open_weight=False；min_input_price=2.0 |
-| 27 | Claude Opus 4.8 | anthropic | 10.2 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
-| 28 | Inkling | thinking-machines | 9.9 | model_id=inkling；open_weight=True；min_input_price=0.95 |
+| 23 | SWE-2 Flash | cognition | 12.2 | model_id=swe-2-flash；open_weight=False |
+| 24 | LFM3-VL-2B | liquid | 12.1 | model_id=lfm3-vl-2b；open_weight=True |
+| 25 | LFM2.5-VL-3B | liquid | 12.1 | model_id=lfm-2.5-vl-3b；open_weight=True |
+| 26 | GPT-5.3 Codex | openai | 11.5 | model_id=gpt-5.3-codex；open_weight=False；min_input_price=1.75 |
+| 27 | Grok 4.7 | xai | 11.3 | model_id=grok-4.7；open_weight=False；min_input_price=2.0 |
+| 28 | Claude Opus 4.8 | anthropic | 10.2 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
 | 29 | Gemini 1.5 Flash | google | 9.9 | model_id=gemini-1.5-flash；open_weight=False |
-| 30 | Granite 3.3 8B Base | ibm | 9.6 | model_id=granite-3.3-8b-base；open_weight=True |
+| 30 | Inkling | thinking-machines | 9.9 | model_id=inkling；open_weight=True；min_input_price=0.95 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 检索与联网
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=search，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=search，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | Kimi K3.1 Pro | moonshotai | 34.0 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
+| 1 | Kimi K3.1 Pro | moonshotai | 34.1 | model_id=kimi-k3.1-pro；open_weight=True；min_input_price=2.0 |
 | 2 | Kimi K3 | moonshotai | 33.8 | model_id=kimi-k3；open_weight=True；min_input_price=2.85 |
-| 3 | LongCat-2.5 | meituan | 32.7 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
-| 4 | GPT-6 Astra | openai | 31.6 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
-| 5 | Claude Opus 5 | anthropic | 29.8 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
-| 6 | GPT-5.6 Sol | openai | 29.0 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
-| 7 | Inkling 2 Small | thinking-machines | 28.2 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
-| 8 | GPT-5.5 Pro | openai | 27.6 | model_id=gpt-5.5-pro；open_weight=False |
-| 9 | Claude Opus 4.8 | anthropic | 27.2 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
-| 10 | GPT-5.6 Terra | openai | 26.9 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
-| 11 | Hy4 preview | tencent | 26.9 | model_id=hy4-preview；open_weight=True |
-| 12 | Claude Mythos Preview | anthropic | 26.3 | model_id=claude-mythos-preview；open_weight=False |
-| 13 | Kimi K2.6 | moonshotai | 26.3 | model_id=kimi-k2.6；open_weight=True；min_input_price=0.75 |
-| 14 | Claude Opus 4.6 | anthropic | 25.5 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
-| 15 | Hy3 | tencent | 25.4 | model_id=hy3；open_weight=True；min_input_price=0.14 |
-| 16 | Seed 2.1 Pro | bytedance | 25.1 | model_id=seed-2.1-pro；open_weight=False |
-| 17 | Gemini 3.1 Pro | google | 24.6 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2.0 |
-| 18 | Seed 2.1 Turbo | bytedance | 24.0 | model_id=seed-2.1-turbo；open_weight=False |
-| 19 | Claude Sonnet 5 | anthropic | 23.5 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2.0 |
-| 20 | Mistral Large 4 | mistral | 22.9 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
-| 21 | Qwen3.8 Max | qwen | 22.4 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
-| 22 | GPT-5.5 | openai | 22.4 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
-| 23 | MiniMax M3 | minimax | 21.6 | model_id=minimax-m3；open_weight=True；min_input_price=0.28 |
-| 24 | Kimi K2.5 | moonshotai | 21.4 | model_id=kimi-k2.5；open_weight=True |
-| 25 | DeepSeek-V4-Pro-Max | deepseek | 19.9 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
-| 26 | GPT-5.6 Luna | openai | 19.4 | model_id=gpt-5.6-luna；open_weight=False；min_input_price=0.2 |
-| 27 | GPT-5.4 | openai | 18.9 | model_id=gpt-5.4；open_weight=False；min_input_price=2.5 |
-| 28 | Muse Spark 1.3 | meta | 18.8 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
-| 29 | GLM-5.1 | zai-org | 18.6 | model_id=glm-5.1；open_weight=True；min_input_price=1.05 |
-| 30 | Claude Opus 4.7 | anthropic | 18.4 | model_id=claude-opus-4-7；open_weight=False；min_input_price=5.0 |
+| 3 | LongCat-2.5 | meituan | 32.8 | model_id=longcat-2.5；open_weight=False；min_input_price=0.3 |
+| 4 | GPT-6 Astra | openai | 31.7 | model_id=gpt-6-astra；open_weight=False；min_input_price=10.0 |
+| 5 | Claude Opus 5 | anthropic | 29.9 | model_id=claude-opus-5；open_weight=False；min_input_price=5.0 |
+| 6 | ERNIE 5.5 Flash Preview | baidu | 29.8 | model_id=ernie-5.5-flash-preview；open_weight=False；min_input_price=0.28 |
+| 7 | GPT-5.6 Sol | openai | 29.1 | model_id=gpt-5.6-sol；open_weight=False；min_input_price=5.0 |
+| 8 | Inkling 2 Small | thinking-machines | 28.4 | model_id=inkling-2-small；open_weight=False；min_input_price=0.3 |
+| 9 | GPT-5.5 Pro | openai | 27.7 | model_id=gpt-5.5-pro；open_weight=False |
+| 10 | GPT-5.6 Terra | openai | 27.1 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
+| 11 | Claude Opus 4.8 | anthropic | 26.9 | model_id=claude-opus-4-8；open_weight=False；min_input_price=5.0 |
+| 12 | Kimi K2.6 | moonshotai | 26.0 | model_id=kimi-k2.6；open_weight=True；min_input_price=0.75 |
+| 13 | Claude Mythos Preview | anthropic | 25.9 | model_id=claude-mythos-preview；open_weight=False |
+| 14 | Hy4 preview | tencent | 25.9 | model_id=hy4-preview；open_weight=True |
+| 15 | Claude Opus 4.6 | anthropic | 25.2 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
+| 16 | Hy3 | tencent | 25.2 | model_id=hy3；open_weight=True；min_input_price=0.14 |
+| 17 | Seed 2.1 Pro | bytedance | 24.7 | model_id=seed-2.1-pro；open_weight=False |
+| 18 | Gemini 3.1 Pro | google | 24.2 | model_id=gemini-3.1-pro-preview；open_weight=False；min_input_price=2.0 |
+| 19 | Seed 2.1 Turbo | bytedance | 23.7 | model_id=seed-2.1-turbo；open_weight=False |
+| 20 | Claude Sonnet 5 | anthropic | 23.1 | model_id=claude-sonnet-5；open_weight=False；min_input_price=2.0 |
+| 21 | Mistral Large 4 | mistral | 22.6 | model_id=mistral-large-4；open_weight=True；min_input_price=0.7 |
+| 22 | Qwen3.8 Max | qwen | 22.3 | model_id=qwen3.8-max；open_weight=True；min_input_price=1.65 |
+| 23 | GPT-5.5 | openai | 22.1 | model_id=gpt-5.5；open_weight=False；min_input_price=5.0 |
+| 24 | Kimi K2.5 | moonshotai | 21.2 | model_id=kimi-k2.5；open_weight=True |
+| 25 | MiniMax M3 | minimax | 21.1 | model_id=minimax-m3；open_weight=True；min_input_price=0.28 |
+| 26 | DeepSeek-V4-Pro-Max | deepseek | 19.6 | model_id=deepseek-v4-pro-max；open_weight=True；min_input_price=1.3 |
+| 27 | GPT-5.6 Luna | openai | 19.1 | model_id=gpt-5.6-luna；open_weight=False；min_input_price=0.2 |
+| 28 | GPT-5.4 | openai | 18.7 | model_id=gpt-5.4；open_weight=False；min_input_price=2.5 |
+| 29 | Muse Spark 1.3 | meta | 18.7 | model_id=muse-spark-1.3；open_weight=False；min_input_price=0.1 |
+| 30 | GLM-5.1 | zai-org | 18.3 | model_id=glm-5.1；open_weight=True；min_input_price=1.05 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 空间推理
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=spatial_reasoning，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=spatial_reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -8966,7 +9288,7 @@
 | 11 | Qwen3.6-27B | qwen | 27.9 | model_id=qwen3.6-27b；open_weight=True；min_input_price=0.32 |
 | 12 | Qwen3.6 Plus | qwen | 27.8 | model_id=qwen3.6-plus；open_weight=False；min_input_price=0.5 |
 | 13 | Claude Opus 4.6 | anthropic | 27.0 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
-| 14 | Gemini 4 Carbon | google | 26.9 | model_id=gemini-4-carbon；open_weight=False |
+| 14 | Gemini 4 Carbon | google | 26.9 | model_id=gemini-4-carbon；open_weight=False；min_input_price=2.0 |
 | 15 | Qwen3.5-122B-A10B | qwen | 26.5 | model_id=qwen3.5-122b-a10b；open_weight=True；min_input_price=0.29 |
 | 16 | GPT-5.2 | openai | 26.4 | model_id=gpt-5.2-2025-12-11；open_weight=False；min_input_price=1.75 |
 | 17 | Qwen3.5-27B | qwen | 26.1 | model_id=qwen3.5-27b；open_weight=True；min_input_price=0.26 |
@@ -8983,13 +9305,14 @@
 | 28 | GPT-5.6 Terra | openai | 23.0 | model_id=gpt-5.6-terra；open_weight=False；min_input_price=2.0 |
 | 29 | Gemini 3.5 Flash | google | 22.6 | model_id=gemini-3.5-flash；open_weight=False；min_input_price=1.5 |
 | 30 | Qwen3 VL 235B A22B Thinking | qwen | 22.1 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 视频理解
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=video，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=video，方法=trueskill，经 REST 获取）。原始返回 35 条，按模型名去重后 35 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9023,13 +9346,14 @@
 | 28 | Qwen3 VL 8B Thinking | qwen | 8.3 | model_id=qwen3-vl-8b-thinking；open_weight=True |
 | 29 | Qwen3 VL 4B Thinking | qwen | 8.0 | model_id=qwen3-vl-4b-thinking；open_weight=True |
 | 30 | Qwen2.5 VL 7B Instruct | qwen | 6.3 | model_id=qwen2.5-vl-7b；open_weight=True |
+| … | *（本榜共 35 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 生物学
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=biology，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=biology，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9063,13 +9387,14 @@
 | 28 | Claude Opus 4.6 | anthropic | 33.4 | model_id=claude-opus-4-6；open_weight=False；min_input_price=5.0 |
 | 29 | Claude Mythos 5.2 | anthropic | 33.3 | model_id=claude-mythos-5-2；open_weight=False；min_input_price=8.0 |
 | 30 | GLM-5.2 | zai-org | 33.0 | model_id=glm-5.2；open_weight=True；min_input_price=0.75 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 物理学
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=physics，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=physics，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9103,13 +9428,14 @@
 | 28 | Hy4 preview | tencent | 34.5 | model_id=hy4-preview；open_weight=True |
 | 29 | GPT-5.6 Luna | openai | 34.3 | model_id=gpt-5.6-luna；open_weight=False；min_input_price=0.2 |
 | 30 | Seed 2.1 Turbo | bytedance | 34.0 | model_id=seed-2.1-turbo；open_weight=False |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 结构化输出
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=structured_output，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=structured_output，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9128,8 +9454,8 @@
 | 13 | Ling 3.0 Flash | inclusionai | 24.5 | model_id=ling-3.0-flash；open_weight=False；min_input_price=0.06 |
 | 14 | Qwen3.5-35B-A3B | qwen | 24.5 | model_id=qwen3.5-35b-a3b；open_weight=True；min_input_price=0.14 |
 | 15 | Claude 3.7 Sonnet | anthropic | 24.4 | model_id=claude-3-7-sonnet-20250219；open_weight=False |
-| 16 | Qwen3-235B-A22B-Thinking-2507 | qwen | 24.4 | model_id=qwen3-235b-a22b-thinking-2507；open_weight=True |
-| 17 | Qwen3 VL 235B A22B Thinking | qwen | 24.4 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
+| 16 | Qwen3 VL 235B A22B Thinking | qwen | 24.4 | model_id=qwen3-vl-235b-a22b-thinking；open_weight=True |
+| 17 | Qwen3-235B-A22B-Thinking-2507 | qwen | 24.4 | model_id=qwen3-235b-a22b-thinking-2507；open_weight=True |
 | 18 | Qwen3.8-27B | qwen | 24.0 | model_id=qwen3.8-27b；open_weight=True；min_input_price=0.4 |
 | 19 | GLM-4.5 | zai-org | 23.7 | model_id=glm-4.5；open_weight=True |
 | 20 | MAI-Thinking-1 | microsoft | 23.5 | model_id=mai-thinking-1；open_weight=False |
@@ -9143,13 +9469,14 @@
 | 28 | Kimi K2.5 | moonshotai | 22.0 | model_id=kimi-k2.5；open_weight=True |
 | 29 | Qwen3.5-9B | qwen | 21.8 | model_id=qwen3.5-9b；open_weight=True；min_input_price=0.1 |
 | 30 | Qwen3 VL 235B A22B Instruct | qwen | 21.7 | model_id=qwen3-vl-235b-a22b-instruct；open_weight=True；min_input_price=0.2 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 创造力
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=creativity，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=creativity，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9182,14 +9509,15 @@
 | 27 | Grok-4.1 | xai | 15.0 | model_id=grok-4.1-2025-11-17；open_weight=False |
 | 28 | Phi 4 Reasoning | microsoft | 14.7 | model_id=phi-4-reasoning；open_weight=True |
 | 29 | IBM Granite 4.2 30B | ibm | 14.5 | model_id=granite-4.2-30b；open_weight=True；min_input_price=0.16 |
-| 30 | Qwen3 VL 30B A3B Thinking | qwen | 14.2 | model_id=qwen3-vl-30b-a3b-thinking；open_weight=True |
+| 30 | Ministral 8B Instruct | mistral | 14.2 | model_id=ministral-8b-instruct-2410；open_weight=True |
+| … | *（本榜共 49 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 经济学
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=economics，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=economics，方法=trueskill，经 REST 获取）。原始返回 40 条，按模型名去重后 40 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9223,13 +9551,14 @@
 | 28 | Qwen3 VL 30B A3B Thinking | qwen | 8.5 | model_id=qwen3-vl-30b-a3b-thinking；open_weight=True |
 | 29 | Qwen3 VL 32B Instruct | qwen | 7.7 | model_id=qwen3-vl-32b-instruct；open_weight=True |
 | 30 | Qwen3 VL 30B A3B Instruct | qwen | 6.8 | model_id=qwen3-vl-30b-a3b-instruct；open_weight=True；min_input_price=0.15 |
+| … | *（本榜共 40 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 图像转文字（OCR/VQA）
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=image_to_text，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=image_to_text，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9263,13 +9592,14 @@
 | 28 | Qwen3 VL 4B Instruct | qwen | 19.6 | model_id=qwen3-vl-4b-instruct；open_weight=True |
 | 29 | Mistral Small 3.2 24B Instruct | mistral | 19.5 | model_id=mistral-small-3.2-24b-instruct-2506；open_weight=True；min_input_price=0.075 |
 | 30 | Qwen3 VL 8B Thinking | qwen | 19.0 | model_id=qwen3-vl-8b-thinking；open_weight=True |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 视觉定位
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=grounding，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=grounding，方法=trueskill，经 REST 获取）。原始返回 47 条，按模型名去重后 47 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9303,13 +9633,14 @@
 | 28 | Qwen3 VL 32B Thinking | qwen | 13.8 | model_id=qwen3-vl-32b-thinking；open_weight=True |
 | 29 | Qwen3 VL 30B A3B Thinking | qwen | 12.5 | model_id=qwen3-vl-30b-a3b-thinking；open_weight=True |
 | 30 | Qwen3 VL 4B Instruct | qwen | 11.6 | model_id=qwen3-vl-4b-instruct；open_weight=True |
+| … | *（本榜共 47 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 综合榜 · 前端开发
 
-- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
-- **口径/说明**：LLM Stats TrueSkill 综合榜（category=frontend_development，方法=trueskill，经 REST 获取）。原始返回 30 条，按模型名去重后 30 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
+- **指标**：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（TrueSkill 跨基准综合）](https://llm-stats.com/leaderboards)
+- **口径/说明**：LLM Stats TrueSkill 综合榜（category=frontend_development，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9343,13 +9674,14 @@
 | 28 | Qwen3.7-Plus | qwen | 23.7 | model_id=qwen3.7-plus；open_weight=False |
 | 29 | Mistral Medium 3.5 | mistral | 23.5 | model_id=mistral-medium-3-5；open_weight=True；min_input_price=1.5 |
 | 30 | Inkling | thinking-machines | 23.3 | model_id=inkling；open_weight=True；min_input_price=0.95 |
+| … | *（本榜共 50 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · SWE-Bench Verified
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=swe-bench-verified，全站 372 条，本次取回 200 条，按模型名去重后 66 个模型，本表取前 30）。与 HF 官方榜 official_swe-bench-swe-bench-verified 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=swe-bench-verified，全站 372 条，本次取回 372 条，按模型名去重后 123 个模型，本表取前 123）。与 HF 官方榜 official_swe-bench-swe-bench-verified 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9383,13 +9715,14 @@
 | 28 | Qwen3.7-Plus | qwen | 77.7 | model_id=qwen3.7-plus；raw_score=0.777；max_score=1.0 |
 | 29 | Inkling | thinking-machines | 77.6 | model_id=inkling；raw_score=0.776；max_score=1.0 |
 | 30 | Mistral Medium 3.5 | mistral | 77.6 | model_id=mistral-medium-3-5；raw_score=0.776；max_score=1.0 |
+| … | *（本榜共 123 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · SWE-Bench Pro
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=swe-bench-pro，全站 192 条，本次取回 192 条，按模型名去重后 64 个模型，本表取前 30）。与 HF 官方榜 scaleai-swe-bench-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=swe-bench-pro，全站 192 条，本次取回 192 条，按模型名去重后 64 个模型，本表取前 64）。与 HF 官方榜 scaleai-swe-bench-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9423,13 +9756,14 @@
 | 28 | GLM-5.1 | zai-org | 58.4 | model_id=glm-5.1；raw_score=0.584；max_score=1.0 |
 | 29 | Hy3 | tencent | 57.9 | model_id=hy3；raw_score=0.579；max_score=1.0 |
 | 30 | GPT-5.4 | openai | 57.7 | model_id=gpt-5.4；raw_score=0.577；max_score=1.0 |
+| … | *（本榜共 64 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · SWE-Bench Multilingual
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=swe-bench-multilingual，全站 104 条，本次取回 104 条，按模型名去重后 51 个模型，本表取前 30）。与 HF 官方榜 swe-bench-multilingual 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=swe-bench-multilingual，全站 104 条，本次取回 104 条，按模型名去重后 51 个模型，本表取前 51）。与 HF 官方榜 swe-bench-multilingual 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9463,13 +9797,14 @@
 | 28 | DeepSeek-V4-Flash-0423 | deepseek | 70.2 | model_id=deepseek-v4-flash-0423；raw_score=0.702；max_score=1.0 |
 | 29 | DeepSeek-V3.2 | deepseek | 70.2 | model_id=deepseek-v3.2；raw_score=0.702；max_score=1.0 |
 | 30 | Qwen3.5-397B-A17B | qwen | 69.3 | model_id=qwen3.5-397b-a17b；raw_score=0.693；max_score=1.0 |
+| … | *（本榜共 51 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · Terminal-Bench 2.1
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=terminal-bench-2.1，全站 220 条，本次取回 200 条，按模型名去重后 50 个模型，本表取前 30）。与 HF 官方榜 harborframework-terminal-bench-2-1 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=terminal-bench-2.1，全站 224 条，本次取回 224 条，按模型名去重后 56 个模型，本表取前 56）。与 HF 官方榜 harborframework-terminal-bench-2-1 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9477,39 +9812,40 @@
 | 2 | DeepSeek-V4.1-Flash | deepseek | 90.6 | model_id=deepseek-v4.1-flash；raw_score=0.906；max_score=1.0 |
 | 3 | MiMo-V2.6-Pro | xiaomi | 89.9 | model_id=mimo-v2.6-pro；raw_score=0.899；max_score=1.0 |
 | 4 | Gemini 3.8 Flash | google | 89.4 | model_id=gemini-3.8-flash；raw_score=0.894；max_score=1.0 |
-| 5 | Muse Spark 1.3 | meta | 88.8 | model_id=muse-spark-1.3；raw_score=0.888；max_score=1.0 |
-| 6 | GPT-5.6 Sol | openai | 88.8 | model_id=gpt-5.6-sol；raw_score=0.888；max_score=1.0 |
-| 7 | LongCat-2.5 | meituan | 88.4 | model_id=longcat-2.5；raw_score=0.884；max_score=1.0 |
-| 8 | Kimi K3 | moonshotai | 88.3 | model_id=kimi-k3；raw_score=0.883；max_score=1.0 |
-| 9 | GLM-5.3 | zai-org | 88.2 | model_id=glm-5.3；raw_score=0.882；max_score=1.0 |
-| 10 | DeepSeek-V4-Pro-0813 | deepseek | 87.9 | model_id=deepseek-v4-pro-0813；raw_score=0.879；max_score=1.0 |
-| 11 | MiMo-V2.6-Flash | xiaomi | 87.6 | model_id=mimo-v2.6-flash；raw_score=0.876；max_score=1.0 |
-| 12 | GPT-5.6 Terra | openai | 87.4 | model_id=gpt-5.6-terra；raw_score=0.874；max_score=1.0 |
-| 13 | Qwen3.8 Max | qwen | 86.6 | model_id=qwen3.8-max；raw_score=0.866；max_score=1.0 |
-| 14 | Gemini 3.7 Flash | google | 85.8 | model_id=gemini-3.7-flash；raw_score=0.858；max_score=1.0 |
-| 15 | Hy4 preview | tencent | 85.4 | model_id=hy4-preview；raw_score=0.854；max_score=1.0 |
-| 16 | GPT-5.6 Luna | openai | 84.7 | model_id=gpt-5.6-luna；raw_score=0.847；max_score=1.0 |
-| 17 | GLM-5.3-Flash | zai-org | 84.3 | model_id=glm-5.3-flash；raw_score=0.843；max_score=1.0 |
-| 18 | Claude Fable 5 | anthropic | 84.3 | model_id=claude-fable-5；raw_score=0.843；max_score=1.0 |
-| 19 | DeepSeek-V4-Flash-Vision-Exp | deepseek | 83.9 | model_id=deepseek-v4-flash-vision-exp；raw_score=0.839；max_score=1.0 |
-| 20 | Grok 4.5 | xai | 83.3 | model_id=grok-4.5；raw_score=0.833；max_score=1.0 |
-| 21 | Muse Spark 1.2 | meta | 82.9 | model_id=muse-spark-1.2；raw_score=0.829；max_score=1.0 |
-| 22 | DeepSeek-V4-Flash-0731 | deepseek | 82.7 | model_id=deepseek-v4-flash-0731；raw_score=0.827；max_score=1.0 |
-| 23 | GLM-5.2 | zai-org | 82.7 | model_id=glm-5.2；raw_score=0.827；max_score=1.0 |
-| 24 | Ember-1 | fireworks | 82.0 | model_id=ember-1；raw_score=0.820；max_score=1.0 |
-| 25 | Beam 1.0 | reflection | 80.1 | model_id=beam-1.0-501b-a23b；raw_score=0.801；max_score=1.0 |
-| 26 | Muse Spark 1.1 | meta | 80.0 | model_id=muse-spark-1.1；raw_score=0.800；max_score=1.0 |
-| 27 | Gemini 3.6 Flash | google | 78.0 | model_id=gemini-3.6-flash；raw_score=0.780；max_score=1.0 |
-| 28 | Muse Spark Open | meta | 76.4 | model_id=muse-spark-open；raw_score=0.764；max_score=1.0 |
-| 29 | Qwen3.8-27B | qwen | 73.0 | model_id=qwen3.8-27b；raw_score=0.730；max_score=1.0 |
-| 30 | Hy3 | tencent | 71.7 | model_id=hy3；raw_score=0.717；max_score=1.0 |
+| 5 | SWE-2 Flash | cognition | 89.2 | model_id=swe-2-flash；raw_score=0.892；max_score=1.0 |
+| 6 | Muse Spark 1.3 | meta | 88.8 | model_id=muse-spark-1.3；raw_score=0.888；max_score=1.0 |
+| 7 | GPT-5.6 Sol | openai | 88.8 | model_id=gpt-5.6-sol；raw_score=0.888；max_score=1.0 |
+| 8 | LongCat-2.5 | meituan | 88.4 | model_id=longcat-2.5；raw_score=0.884；max_score=1.0 |
+| 9 | Kimi K3 | moonshotai | 88.3 | model_id=kimi-k3；raw_score=0.883；max_score=1.0 |
+| 10 | GLM-5.3 | zai-org | 88.2 | model_id=glm-5.3；raw_score=0.882；max_score=1.0 |
+| 11 | DeepSeek-V4-Pro-0813 | deepseek | 87.9 | model_id=deepseek-v4-pro-0813；raw_score=0.879；max_score=1.0 |
+| 12 | MiMo-V2.6-Flash | xiaomi | 87.6 | model_id=mimo-v2.6-flash；raw_score=0.876；max_score=1.0 |
+| 13 | GPT-5.6 Terra | openai | 87.4 | model_id=gpt-5.6-terra；raw_score=0.874；max_score=1.0 |
+| 14 | Qwen3.8 Max | qwen | 86.6 | model_id=qwen3.8-max；raw_score=0.866；max_score=1.0 |
+| 15 | Gemini 3.7 Flash | google | 85.8 | model_id=gemini-3.7-flash；raw_score=0.858；max_score=1.0 |
+| 16 | Hy4 preview | tencent | 85.4 | model_id=hy4-preview；raw_score=0.854；max_score=1.0 |
+| 17 | GPT-5.6 Luna | openai | 84.7 | model_id=gpt-5.6-luna；raw_score=0.847；max_score=1.0 |
+| 18 | GLM-5.3-Flash | zai-org | 84.3 | model_id=glm-5.3-flash；raw_score=0.843；max_score=1.0 |
+| 19 | Claude Fable 5 | anthropic | 84.3 | model_id=claude-fable-5；raw_score=0.843；max_score=1.0 |
+| 20 | DeepSeek-V4-Flash-Vision-Exp | deepseek | 83.9 | model_id=deepseek-v4-flash-vision-exp；raw_score=0.839；max_score=1.0 |
+| 21 | Grok 4.5 | xai | 83.3 | model_id=grok-4.5；raw_score=0.833；max_score=1.0 |
+| 22 | Muse Spark 1.2 | meta | 82.9 | model_id=muse-spark-1.2；raw_score=0.829；max_score=1.0 |
+| 23 | DeepSeek-V4-Flash-0731 | deepseek | 82.7 | model_id=deepseek-v4-flash-0731；raw_score=0.827；max_score=1.0 |
+| 24 | GLM-5.2 | zai-org | 82.7 | model_id=glm-5.2；raw_score=0.827；max_score=1.0 |
+| 25 | Ember-1 | fireworks | 82.0 | model_id=ember-1；raw_score=0.820；max_score=1.0 |
+| 26 | Beam 1.0 | reflection | 80.1 | model_id=beam-1.0-501b-a23b；raw_score=0.801；max_score=1.0 |
+| 27 | Muse Spark 1.1 | meta | 80.0 | model_id=muse-spark-1.1；raw_score=0.800；max_score=1.0 |
+| 28 | Gemini 3.6 Flash | google | 78.0 | model_id=gemini-3.6-flash；raw_score=0.780；max_score=1.0 |
+| 29 | Muse Spark Open | meta | 76.4 | model_id=muse-spark-open；raw_score=0.764；max_score=1.0 |
+| 30 | Qwen3.8-27B | qwen | 73.0 | model_id=qwen3.8-27b；raw_score=0.730；max_score=1.0 |
+| … | *（本榜共 56 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · DeepSWE 1.1
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=deepswe-1.1，全站 108 条，本次取回 108 条，按模型名去重后 52 个模型，本表取前 30）。与 HF 官方榜 datacurve-deep-swe 同族。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=deepswe-1.1，全站 112 条，本次取回 112 条，按模型名去重后 54 个模型，本表取前 54）。与 HF 官方榜 datacurve-deep-swe 同族。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9529,27 +9865,28 @@
 | 14 | SWE-2 | cognition | 73.0 | model_id=swe-2；raw_score=0.730；max_score=1.0 |
 | 15 | GPT-5.6 Sol | openai | 73.0 | model_id=gpt-5.6-sol；raw_score=0.730；max_score=1.0 |
 | 16 | MiMo-V2.6-Pro | xiaomi | 71.9 | model_id=mimo-v2.6-pro；raw_score=0.719；max_score=1.0 |
-| 17 | Claude Sonnet 5.5 | anthropic | 71.0 | model_id=claude-sonnet-5-5；raw_score=0.710；max_score=1.0 |
-| 18 | Grok 4.7 | xai | 71.0 | model_id=grok-4.7；raw_score=0.710；max_score=1.0 |
-| 19 | GPT-5.6 Terra | openai | 70.0 | model_id=gpt-5.6-terra；raw_score=0.700；max_score=1.0 |
-| 20 | Claude Fable 5 | anthropic | 70.0 | model_id=claude-fable-5；raw_score=0.700；max_score=1.0 |
-| 21 | Kimi K3 | moonshotai | 69.0 | model_id=kimi-k3；raw_score=0.690；max_score=1.0 |
-| 22 | GPT-6 Sol | openai | 68.8 | model_id=gpt-6-sol；raw_score=0.688；max_score=1.0 |
-| 23 | Claude Opus 5 | anthropic | 68.8 | model_id=claude-opus-5；raw_score=0.688；max_score=1.0 |
-| 24 | MiMo-V2.6-Flash | xiaomi | 67.9 | model_id=mimo-v2.6-flash；raw_score=0.679；max_score=1.0 |
-| 25 | GPT-5.6 Luna | openai | 67.0 | model_id=gpt-5.6-luna；raw_score=0.670；max_score=1.0 |
-| 26 | GPT-5.5 | openai | 67.0 | model_id=gpt-5.5；raw_score=0.670；max_score=1.0 |
-| 27 | GLM-5.3 | zai-org | 66.9 | model_id=glm-5.3；raw_score=0.669；max_score=1.0 |
-| 28 | GPT-6 Luna | openai | 66.6 | model_id=gpt-6-luna；raw_score=0.666；max_score=1.0 |
-| 29 | Grok 4.6 | xai | 65.9 | model_id=grok-4.6；raw_score=0.659；max_score=1.0 |
-| 30 | Gemini 3.7 Flash | google | 65.3 | model_id=gemini-3.7-flash；raw_score=0.653；max_score=1.0 |
+| 17 | ERNIE 5.5 Flash Preview | baidu | 71.2 | model_id=ernie-5.5-flash-preview；raw_score=0.712；max_score=1.0 |
+| 18 | Claude Sonnet 5.5 | anthropic | 71.0 | model_id=claude-sonnet-5-5；raw_score=0.710；max_score=1.0 |
+| 19 | Grok 4.7 | xai | 71.0 | model_id=grok-4.7；raw_score=0.710；max_score=1.0 |
+| 20 | GPT-5.6 Terra | openai | 70.0 | model_id=gpt-5.6-terra；raw_score=0.700；max_score=1.0 |
+| 21 | Claude Fable 5 | anthropic | 70.0 | model_id=claude-fable-5；raw_score=0.700；max_score=1.0 |
+| 22 | Kimi K3 | moonshotai | 69.0 | model_id=kimi-k3；raw_score=0.690；max_score=1.0 |
+| 23 | GPT-6 Sol | openai | 68.8 | model_id=gpt-6-sol；raw_score=0.688；max_score=1.0 |
+| 24 | Claude Opus 5 | anthropic | 68.8 | model_id=claude-opus-5；raw_score=0.688；max_score=1.0 |
+| 25 | MiMo-V2.6-Flash | xiaomi | 67.9 | model_id=mimo-v2.6-flash；raw_score=0.679；max_score=1.0 |
+| 26 | GPT-5.6 Luna | openai | 67.0 | model_id=gpt-5.6-luna；raw_score=0.670；max_score=1.0 |
+| 27 | GPT-5.5 | openai | 67.0 | model_id=gpt-5.5；raw_score=0.670；max_score=1.0 |
+| 28 | GLM-5.3 | zai-org | 66.9 | model_id=glm-5.3；raw_score=0.669；max_score=1.0 |
+| 29 | GPT-6 Luna | openai | 66.6 | model_id=gpt-6-luna；raw_score=0.666；max_score=1.0 |
+| 30 | Grok 4.6 | xai | 65.9 | model_id=grok-4.6；raw_score=0.659；max_score=1.0 |
+| … | *（本榜共 54 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · LiveCodeBench v6
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=livecodebench-v6，全站 138 条，本次取回 138 条，按模型名去重后 69 个模型，本表取前 30）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=livecodebench-v6，全站 138 条，本次取回 138 条，按模型名去重后 69 个模型，本表取前 69）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9583,13 +9920,14 @@
 | 28 | Qwen3.6-35B-A3B | qwen | 80.4 | model_id=qwen3.6-35b-a3b；raw_score=0.804；max_score=1.0 |
 | 29 | Gemma 4 31B | google | 80.0 | model_id=gemma-4-31b-it；raw_score=0.800；max_score=1.0 |
 | 30 | Seed 1.8 | bytedance | 79.5 | model_id=seed-1.8；raw_score=0.795；max_score=1.0 |
+| … | *（本榜共 69 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · HumanEval
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=humaneval，全站 132 条，本次取回 132 条，按模型名去重后 65 个模型，本表取前 30）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=humaneval，全站 132 条，本次取回 132 条，按模型名去重后 65 个模型，本表取前 65）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9623,13 +9961,14 @@
 | 28 | GPT-4o mini | openai | 87.2 | model_id=gpt-4o-mini-2024-07-18；raw_score=0.872；max_score=1.0 |
 | 29 | GPT-4 Turbo | openai | 87.1 | model_id=gpt-4-turbo-2024-04-09；raw_score=0.871；max_score=1.0 |
 | 30 | Qwen2.5 72B Instruct | qwen | 86.6 | model_id=qwen-2.5-72b-instruct；raw_score=0.866；max_score=1.0 |
+| … | *（本榜共 65 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · GPQA
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=gpqa，全站 1325 条，本次取回 200 条，按模型名去重后 40 个模型，本表取前 30）。与 HF 官方榜 idavidrein-gpqa 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=gpqa，全站 325 条，本次取回 1325 条，按模型名去重后 257 个模型，本表取前 257）。与 HF 官方榜 idavidrein-gpqa 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9663,13 +10002,14 @@
 | 28 | Particle-1 | particle-ai | 90.4 | model_id=particle-1；raw_score=0.904；max_score=1.0 |
 | 29 | Hy3 | tencent | 90.4 | model_id=hy3；raw_score=0.904；max_score=1.0 |
 | 30 | Qwen3.6 Plus | qwen | 90.4 | model_id=qwen3.6-plus；raw_score=0.904；max_score=1.0 |
+| … | *（本榜共 257 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · MMLU-Pro
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=mmlu-pro，全站 994 条，本次取回 200 条，按模型名去重后 28 个模型，本表取前 28）。与 HF 官方榜 tiger-lab-mmlu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=mmlu-pro，全站 490 条，本次取回 990 条，按模型名去重后 139 个模型，本表取前 139）。与 HF 官方榜 tiger-lab-mmlu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9701,13 +10041,16 @@
 | 26 | MiMo-V2-Flash | xiaomi | 84.9 | model_id=mimo-v2-flash；raw_score=0.849；max_score=1.0 |
 | 27 | Kimi K2-Thinking-0905 | moonshotai | 84.6 | model_id=kimi-k2-thinking-0905；raw_score=0.846；max_score=1.0 |
 | 28 | GLM-4.5 | zai-org | 84.6 | model_id=glm-4.5；raw_score=0.846；max_score=1.0 |
+| 29 | Qwen3-235B-A22B-Thinking-2507 | qwen | 84.4 | model_id=qwen3-235b-a22b-thinking-2507；raw_score=0.844；max_score=1.0 |
+| 30 | GLM-4.7 | zai-org | 84.3 | model_id=glm-4.7；raw_score=0.843；max_score=1.0 |
+| … | *（本榜共 139 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · MMLU
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=mmlu，全站 728 条，本次取回 200 条，按模型名去重后 28 个模型，本表取前 28）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=mmlu，全站 224 条，本次取回 724 条，按模型名去重后 100 个模型，本表取前 100）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9739,13 +10082,16 @@
 | 26 | Llama 3.1 405B Instruct | meta | 87.3 | model_id=llama-3.1-405b-instruct；raw_score=0.873；max_score=1.0 |
 | 27 | o3-mini | openai | 86.9 | model_id=o3-mini；raw_score=0.869；max_score=1.0 |
 | 28 | Claude 3 Opus | anthropic | 86.8 | model_id=claude-3-opus-20240229；raw_score=0.868；max_score=1.0 |
+| 29 | GPT-4 Turbo | openai | 86.5 | model_id=gpt-4-turbo-2024-04-09；raw_score=0.865；max_score=1.0 |
+| 30 | Qwen3 VL 32B Instruct | qwen | 86.4 | model_id=qwen3-vl-32b-instruct；raw_score=0.864；max_score=1.0 |
+| … | *（本榜共 100 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · AIME 2025
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=aime-2025，全站 246 条，本次取回 200 条，按模型名去重后 97 个模型，本表取前 30）。HF 侧为 MathArena 口径，可交叉。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=aime-2025，全站 246 条，本次取回 246 条，按模型名去重后 120 个模型，本表取前 120）。HF 侧为 MathArena 口径，可交叉。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9779,12 +10125,13 @@
 | 28 | GPT-5.1 Instant | openai | 94.0 | model_id=gpt-5.1-instant-2025-11-12；raw_score=0.940；max_score=1.0 |
 | 29 | GLM-4.6 | zai-org | 93.9 | model_id=glm-4.6；raw_score=0.939；max_score=1.0 |
 | 30 | Grok-3 | xai | 93.3 | model_id=grok-3；raw_score=0.933；max_score=1.0 |
+| … | *（本榜共 120 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · AIME 2026
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=aime-2026，全站 56 条，本次取回 56 条，按模型名去重后 28 个模型，本表取前 28）。与 HF 官方榜 matharena-aime-2026 同赛事。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -9822,8 +10169,8 @@
 
 ### LLM Stats 基准榜 · Humanity's Last Exam
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=humanity's-last-exam，全站 354 条，本次取回 200 条，按模型名去重后 67 个模型，本表取前 30）。与 HF 官方榜 cais-hle 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=humanity's-last-exam，全站 354 条，本次取回 354 条，按模型名去重后 117 个模型，本表取前 117）。与 HF 官方榜 cais-hle 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9857,13 +10204,14 @@
 | 28 | Qwen3.5-27B | qwen | 48.5 | model_id=qwen3.5-27b；raw_score=0.485；max_score=1.0 |
 | 29 | DeepSeek-V4-Pro-Max | deepseek | 48.2 | model_id=deepseek-v4-pro-max；raw_score=0.482；max_score=1.0 |
 | 30 | Qwen3.5-122B-A10B | qwen | 47.5 | model_id=qwen3.5-122b-a10b；raw_score=0.475；max_score=1.0 |
+| … | *（本榜共 117 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · MMMU-Pro
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=mmmu-pro，全站 304 条，本次取回 200 条，按模型名去重后 50 个模型，本表取前 30）。与 HF 官方榜 mmmu-mmmu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=mmmu-pro，全站 304 条，本次取回 304 条，按模型名去重后 76 个模型，本表取前 76）。与 HF 官方榜 mmmu-mmmu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9897,13 +10245,14 @@
 | 28 | Gemma 4 31B | google | 76.9 | model_id=gemma-4-31b-it；raw_score=0.769；max_score=1.0 |
 | 29 | Gemini 3.1 Flash-Lite | google | 76.8 | model_id=gemini-3.1-flash-lite-preview；raw_score=0.768；max_score=1.0 |
 | 30 | GPT-5.4 mini | openai | 76.6 | model_id=gpt-5.4-mini；raw_score=0.766；max_score=1.0 |
+| … | *（本榜共 76 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · MATH
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=math，全站 142 条，本次取回 142 条，按模型名去重后 68 个模型，本表取前 30）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=math，全站 142 条，本次取回 142 条，按模型名去重后 68 个模型，本表取前 68）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -9937,12 +10286,13 @@
 | 28 | Llama 3.1 405B Instruct | meta | 73.8 | model_id=llama-3.1-405b-instruct；raw_score=0.738；max_score=1.0 |
 | 29 | Nova Lite | amazon | 73.3 | model_id=nova-lite；raw_score=0.733；max_score=1.0 |
 | 30 | Grok-2 mini | xai | 73.0 | model_id=grok-2-mini；raw_score=0.730；max_score=1.0 |
+| … | *（本榜共 68 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · BFCL v4（函数调用）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=bfcl-v4，全站 48 条，本次取回 48 条，按模型名去重后 24 个模型，本表取前 24）。★补缺口：HF 侧无含分数的函数调用官方榜。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -9976,7 +10326,7 @@
 
 ### LLM Stats 基准榜 · tau2-bench Retail
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=tau2-retail，全站 84 条，本次取回 84 条，按模型名去重后 28 个模型，本表取前 28）。★补缺口：工具调用 Agent 真实场景。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -10014,7 +10364,7 @@
 
 ### LLM Stats 基准榜 · tau3-bench Banking
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=tau3-banking，全站 63 条，本次取回 63 条，按模型名去重后 21 个模型，本表取前 21）。★补缺口：金融域工具调用 Agent。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -10045,7 +10395,7 @@
 
 ### LLM Stats 基准榜 · Arena-Hard v2
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=arena-hard-v2，全站 76 条，本次取回 76 条，按模型名去重后 19 个模型，本表取前 19）。与 HF LMArena 偏好榜口径互补。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -10074,7 +10424,7 @@
 
 ### LLM Stats 基准榜 · ARC-AGI v2
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=arc-agi-v2，全站 57 条，本次取回 57 条，按模型名去重后 19 个模型，本表取前 19）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -10103,8 +10453,8 @@
 
 ### LLM Stats 基准榜 · Toolathlon（工具编排）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=toolathlon，全站 126 条，本次取回 126 条，按模型名去重后 41 个模型，本表取前 30）。与 HF 官方榜 hkust-nlp-toolathlon 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=toolathlon，全站 126 条，本次取回 126 条，按模型名去重后 41 个模型，本表取前 41）。与 HF 官方榜 hkust-nlp-toolathlon 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10138,13 +10488,14 @@
 | 28 | DeepSeek-V4-Flash-Max | deepseek | 47.8 | model_id=deepseek-v4-flash-max；raw_score=0.478；max_score=1.0 |
 | 29 | GPT-5.2 | openai | 46.3 | model_id=gpt-5.2-2025-12-11；raw_score=0.463；max_score=1.0 |
 | 30 | MiniMax M2.7 | minimax | 46.3 | model_id=minimax-m2.7；raw_score=0.463；max_score=1.0 |
+| … | *（本榜共 41 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · Terminal-Bench 2.0
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=terminal-bench-2，全站 212 条，本次取回 200 条，按模型名去重后 49 个模型，本表取前 30）。与 HF 官方榜 harborframework-terminal-bench-2-0 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=terminal-bench-2，全站 212 条，本次取回 212 条，按模型名去重后 52 个模型，本表取前 52）。与 HF 官方榜 harborframework-terminal-bench-2-0 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10178,12 +10529,13 @@
 | 28 | DeepSeek-V4-Flash-0423 | deepseek | 56.6 | model_id=deepseek-v4-flash-0423；raw_score=0.566；max_score=1.0 |
 | 29 | GLM-5 | zai-org | 56.2 | model_id=glm-5；raw_score=0.562；max_score=1.0 |
 | 30 | MAI-Code-1-Flash | microsoft | 54.8 | model_id=mai-code-1-flash；raw_score=0.548；max_score=1.0 |
+| … | *（本榜共 52 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · ScreenSpot Pro（GUI 定位）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=screenspot-pro，全站 108 条，本次取回 108 条，按模型名去重后 27 个模型，本表取前 27）。与 HF 官方榜 likaixin-screenspot-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -10220,8 +10572,8 @@
 
 ### LLM Stats 基准榜 · GSM8K
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=gsm8k，全站 96 条，本次取回 96 条，按模型名去重后 47 个模型，本表取前 30）。与 HF 官方榜 openai-gsm8k 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=gsm8k，全站 96 条，本次取回 96 条，按模型名去重后 47 个模型，本表取前 47）。与 HF 官方榜 openai-gsm8k 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10255,13 +10607,14 @@
 | 28 | Claude 3 Haiku | anthropic | 88.9 | model_id=claude-3-haiku-20240307；raw_score=0.889；max_score=1.0 |
 | 29 | Qwen2.5-Omni-7B | qwen | 88.7 | model_id=qwen2.5-omni-7b；raw_score=0.887；max_score=1.0 |
 | 30 | Phi-3.5-MoE-instruct | microsoft | 88.7 | model_id=phi-3.5-moe-instruct；raw_score=0.887；max_score=1.0 |
+| … | *（本榜共 47 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · MMMU
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=mmmu，全站 330 条，本次取回 200 条，按模型名去重后 40 个模型，本表取前 30）。与 HF MMMU-Pro 同族（不同拆分）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=mmmu，全站 330 条，本次取回 330 条，按模型名去重后 66 个模型，本表取前 66）。与 HF MMMU-Pro 同族（不同拆分）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10295,13 +10648,14 @@
 | 28 | Llama 4 Maverick | meta | 73.4 | model_id=llama-4-maverick；raw_score=0.734；max_score=1.0 |
 | 29 | Gemini 2.5 Flash-Lite | google | 72.9 | model_id=gemini-2.5-flash-lite；raw_score=0.729；max_score=1.0 |
 | 30 | GPT-4.1 mini | openai | 72.7 | model_id=gpt-4.1-mini-2025-04-14；raw_score=0.727；max_score=1.0 |
+| … | *（本榜共 66 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · BrowseComp（联网检索）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=browsecomp，全站 225 条，本次取回 200 条，按模型名去重后 66 个模型，本表取前 30）。★补缺口：HF 侧只有 Search 偏好榜，无客观检索分。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=browsecomp，全站 228 条，本次取回 228 条，按模型名去重后 75 个模型，本表取前 75）。★补缺口：HF 侧只有 Search 偏好榜，无客观检索分。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10314,73 +10668,75 @@
 | 7 | Inkling 2 Small | thinking-machines | 90.2 | model_id=inkling-2-small；raw_score=0.902；max_score=1.0 |
 | 8 | GPT-5.5 Pro | openai | 90.1 | model_id=gpt-5.5-pro；raw_score=0.901；max_score=1.0 |
 | 9 | GPT-5.6 Terra | openai | 87.5 | model_id=gpt-5.6-terra；raw_score=0.875；max_score=1.0 |
-| 10 | Claude Mythos Preview | anthropic | 86.9 | model_id=claude-mythos-preview；raw_score=0.869；max_score=1.0 |
-| 11 | Kimi K2.6 | moonshotai | 86.3 | model_id=kimi-k2.6；raw_score=0.863；max_score=1.0 |
-| 12 | Seed 2.1 Pro | bytedance | 86.2 | model_id=seed-2.1-pro；raw_score=0.862；max_score=1.0 |
-| 13 | Gemini 3.1 Pro | google | 85.9 | model_id=gemini-3.1-pro-preview；raw_score=0.859；max_score=1.0 |
-| 14 | Seed 2.1 Turbo | bytedance | 84.9 | model_id=seed-2.1-turbo；raw_score=0.849；max_score=1.0 |
-| 15 | Claude Sonnet 5 | anthropic | 84.7 | model_id=claude-sonnet-5；raw_score=0.847；max_score=1.0 |
-| 16 | Mistral Large 4 | mistral | 84.5 | model_id=mistral-large-4；raw_score=0.845；max_score=1.0 |
-| 17 | GPT-5.5 | openai | 84.4 | model_id=gpt-5.5；raw_score=0.844；max_score=1.0 |
-| 18 | Claude Opus 4.8 | anthropic | 84.3 | model_id=claude-opus-4-8；raw_score=0.843；max_score=1.0 |
-| 19 | Hy3 | tencent | 84.2 | model_id=hy3；raw_score=0.842；max_score=1.0 |
-| 20 | Claude Opus 4.6 | anthropic | 84.0 | model_id=claude-opus-4-6；raw_score=0.840；max_score=1.0 |
-| 21 | MiniMax M3 | minimax | 83.5 | model_id=minimax-m3；raw_score=0.835；max_score=1.0 |
-| 22 | DeepSeek-V4-Pro-Max | deepseek | 83.4 | model_id=deepseek-v4-pro-max；raw_score=0.834；max_score=1.0 |
-| 23 | GPT-5.6 Luna | openai | 83.3 | model_id=gpt-5.6-luna；raw_score=0.833；max_score=1.0 |
-| 24 | GPT-5.4 | openai | 82.7 | model_id=gpt-5.4；raw_score=0.827；max_score=1.0 |
-| 25 | GLM-5.1 | zai-org | 79.3 | model_id=glm-5.1；raw_score=0.793；max_score=1.0 |
-| 26 | Claude Opus 4.7 | anthropic | 79.3 | model_id=claude-opus-4-7；raw_score=0.793；max_score=1.0 |
-| 27 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 78.0 | model_id=nemotron-3.5-super-vl-120b-a12b；raw_score=0.780；max_score=1.0 |
-| 28 | GPT-5.2 Pro | openai | 77.9 | model_id=gpt-5.2-pro-2025-12-11；raw_score=0.779；max_score=1.0 |
-| 29 | Inkling-Small | thinking-machines | 77.4 | model_id=inkling-small；raw_score=0.774；max_score=1.0 |
-| 30 | Seed 2.0 Pro | bytedance | 77.3 | model_id=seed-2.0-pro；raw_score=0.773；max_score=1.0 |
+| 10 | ERNIE 5.5 Flash Preview | baidu | 87.4 | model_id=ernie-5.5-flash-preview；raw_score=0.874；max_score=1.0 |
+| 11 | Claude Mythos Preview | anthropic | 86.9 | model_id=claude-mythos-preview；raw_score=0.869；max_score=1.0 |
+| 12 | Kimi K2.6 | moonshotai | 86.3 | model_id=kimi-k2.6；raw_score=0.863；max_score=1.0 |
+| 13 | Seed 2.1 Pro | bytedance | 86.2 | model_id=seed-2.1-pro；raw_score=0.862；max_score=1.0 |
+| 14 | Gemini 3.1 Pro | google | 85.9 | model_id=gemini-3.1-pro-preview；raw_score=0.859；max_score=1.0 |
+| 15 | Seed 2.1 Turbo | bytedance | 84.9 | model_id=seed-2.1-turbo；raw_score=0.849；max_score=1.0 |
+| 16 | Claude Sonnet 5 | anthropic | 84.7 | model_id=claude-sonnet-5；raw_score=0.847；max_score=1.0 |
+| 17 | Mistral Large 4 | mistral | 84.5 | model_id=mistral-large-4；raw_score=0.845；max_score=1.0 |
+| 18 | GPT-5.5 | openai | 84.4 | model_id=gpt-5.5；raw_score=0.844；max_score=1.0 |
+| 19 | Claude Opus 4.8 | anthropic | 84.3 | model_id=claude-opus-4-8；raw_score=0.843；max_score=1.0 |
+| 20 | Hy3 | tencent | 84.2 | model_id=hy3；raw_score=0.842；max_score=1.0 |
+| 21 | Claude Opus 4.6 | anthropic | 84.0 | model_id=claude-opus-4-6；raw_score=0.840；max_score=1.0 |
+| 22 | MiniMax M3 | minimax | 83.5 | model_id=minimax-m3；raw_score=0.835；max_score=1.0 |
+| 23 | DeepSeek-V4-Pro-Max | deepseek | 83.4 | model_id=deepseek-v4-pro-max；raw_score=0.834；max_score=1.0 |
+| 24 | GPT-5.6 Luna | openai | 83.3 | model_id=gpt-5.6-luna；raw_score=0.833；max_score=1.0 |
+| 25 | GPT-5.4 | openai | 82.7 | model_id=gpt-5.4；raw_score=0.827；max_score=1.0 |
+| 26 | GLM-5.1 | zai-org | 79.3 | model_id=glm-5.1；raw_score=0.793；max_score=1.0 |
+| 27 | Claude Opus 4.7 | anthropic | 79.3 | model_id=claude-opus-4-7；raw_score=0.793；max_score=1.0 |
+| 28 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 78.0 | model_id=nemotron-3.5-super-vl-120b-a12b；raw_score=0.780；max_score=1.0 |
+| 29 | GPT-5.2 Pro | openai | 77.9 | model_id=gpt-5.2-pro-2025-12-11；raw_score=0.779；max_score=1.0 |
+| 30 | Inkling-Small | thinking-machines | 77.4 | model_id=inkling-small；raw_score=0.774；max_score=1.0 |
+| … | *（本榜共 75 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · MCP Atlas（MCP 工具生态）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=mcp-atlas，全站 168 条，本次取回 168 条，按模型名去重后 42 个模型，本表取前 30）。★补缺口：MCP 工具调用专榜，HF 侧无。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=mcp-atlas，全站 172 条，本次取回 172 条，按模型名去重后 43 个模型，本表取前 43）。★补缺口：MCP 工具调用专榜，HF 侧无。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | Muse Spark Open | meta | 89.2 | model_id=muse-spark-open；raw_score=0.892；max_score=1.0 |
 | 2 | Muse Spark 1.1 | meta | 88.1 | model_id=muse-spark-1.1；raw_score=0.881；max_score=1.0 |
 | 3 | Inkling 2 Small | thinking-machines | 85.0 | model_id=inkling-2-small；raw_score=0.850；max_score=1.0 |
-| 4 | Kimi K3 | moonshotai | 84.2 | model_id=kimi-k3；raw_score=0.842；max_score=1.0 |
-| 5 | Seed 2.1 Pro | bytedance | 83.8 | model_id=seed-2.1-pro；raw_score=0.838；max_score=1.0 |
-| 6 | Hy4 preview | tencent | 83.7 | model_id=hy4-preview；raw_score=0.837；max_score=1.0 |
-| 7 | Gemini 3.5 Flash | google | 83.6 | model_id=gemini-3.5-flash；raw_score=0.836；max_score=1.0 |
-| 8 | LongCat-2.5 | meituan | 83.1 | model_id=longcat-2.5；raw_score=0.831；max_score=1.0 |
-| 9 | Claude Opus 4.8 | anthropic | 82.2 | model_id=claude-opus-4-8；raw_score=0.822；max_score=1.0 |
-| 10 | Beam 1.0 | reflection | 80.8 | model_id=beam-1.0-501b-a23b；raw_score=0.808；max_score=1.0 |
-| 11 | Seed 2.1 Turbo | bytedance | 80.3 | model_id=seed-2.1-turbo；raw_score=0.803；max_score=1.0 |
-| 12 | Inkling-Small | thinking-machines | 79.6 | model_id=inkling-small；raw_score=0.796；max_score=1.0 |
-| 13 | Hy3 | tencent | 79.1 | model_id=hy3；raw_score=0.791；max_score=1.0 |
-| 14 | Claude Opus 4.7 | anthropic | 77.3 | model_id=claude-opus-4-7；raw_score=0.773；max_score=1.0 |
-| 15 | GLM-5.2 | zai-org | 76.8 | model_id=glm-5.2；raw_score=0.768；max_score=1.0 |
-| 16 | Qwen3.7 Max | qwen | 76.4 | model_id=qwen3.7-max；raw_score=0.764；max_score=1.0 |
-| 17 | Inkling | thinking-machines | 76.0 | model_id=inkling；raw_score=0.760；max_score=1.0 |
-| 18 | Kimi K2.7 Code | moonshotai | 76.0 | model_id=kimi-k2.7-code；raw_score=0.760；max_score=1.0 |
-| 19 | Muse Glimmer-30B | meta | 75.5 | model_id=muse-glimmer-30b；raw_score=0.755；max_score=1.0 |
-| 20 | GPT-5.5 | openai | 75.3 | model_id=gpt-5.5；raw_score=0.753；max_score=1.0 |
-| 21 | MiniMax M3 | minimax | 74.2 | model_id=minimax-m3；raw_score=0.742；max_score=1.0 |
-| 22 | Qwen3.6 Plus | qwen | 74.1 | model_id=qwen3.6-plus；raw_score=0.741；max_score=1.0 |
-| 23 | DeepSeek-V4-Pro-Max | deepseek | 73.6 | model_id=deepseek-v4-pro-max；raw_score=0.736；max_score=1.0 |
-| 24 | Qwen3.7-Plus | qwen | 73.2 | model_id=qwen3.7-plus；raw_score=0.732；max_score=1.0 |
-| 25 | GLM-5.1 | zai-org | 71.8 | model_id=glm-5.1；raw_score=0.718；max_score=1.0 |
-| 26 | Gemini 3.1 Pro | google | 69.2 | model_id=gemini-3.1-pro-preview；raw_score=0.692；max_score=1.0 |
-| 27 | DeepSeek-V4-Flash-Max | deepseek | 69.0 | model_id=deepseek-v4-flash-max；raw_score=0.690；max_score=1.0 |
-| 28 | GLM-5 | zai-org | 67.8 | model_id=glm-5；raw_score=0.678；max_score=1.0 |
-| 29 | DeepSeek-V4-Flash-0423 | deepseek | 67.4 | model_id=deepseek-v4-flash-0423；raw_score=0.674；max_score=1.0 |
-| 30 | GPT-5.4 | openai | 67.2 | model_id=gpt-5.4；raw_score=0.672；max_score=1.0 |
+| 4 | ERNIE 5.5 Flash Preview | baidu | 84.6 | model_id=ernie-5.5-flash-preview；raw_score=0.846；max_score=1.0 |
+| 5 | Kimi K3 | moonshotai | 84.2 | model_id=kimi-k3；raw_score=0.842；max_score=1.0 |
+| 6 | Seed 2.1 Pro | bytedance | 83.8 | model_id=seed-2.1-pro；raw_score=0.838；max_score=1.0 |
+| 7 | Hy4 preview | tencent | 83.7 | model_id=hy4-preview；raw_score=0.837；max_score=1.0 |
+| 8 | Gemini 3.5 Flash | google | 83.6 | model_id=gemini-3.5-flash；raw_score=0.836；max_score=1.0 |
+| 9 | LongCat-2.5 | meituan | 83.1 | model_id=longcat-2.5；raw_score=0.831；max_score=1.0 |
+| 10 | Claude Opus 4.8 | anthropic | 82.2 | model_id=claude-opus-4-8；raw_score=0.822；max_score=1.0 |
+| 11 | Beam 1.0 | reflection | 80.8 | model_id=beam-1.0-501b-a23b；raw_score=0.808；max_score=1.0 |
+| 12 | Seed 2.1 Turbo | bytedance | 80.3 | model_id=seed-2.1-turbo；raw_score=0.803；max_score=1.0 |
+| 13 | Inkling-Small | thinking-machines | 79.6 | model_id=inkling-small；raw_score=0.796；max_score=1.0 |
+| 14 | Hy3 | tencent | 79.1 | model_id=hy3；raw_score=0.791；max_score=1.0 |
+| 15 | Claude Opus 4.7 | anthropic | 77.3 | model_id=claude-opus-4-7；raw_score=0.773；max_score=1.0 |
+| 16 | GLM-5.2 | zai-org | 76.8 | model_id=glm-5.2；raw_score=0.768；max_score=1.0 |
+| 17 | Qwen3.7 Max | qwen | 76.4 | model_id=qwen3.7-max；raw_score=0.764；max_score=1.0 |
+| 18 | Inkling | thinking-machines | 76.0 | model_id=inkling；raw_score=0.760；max_score=1.0 |
+| 19 | Kimi K2.7 Code | moonshotai | 76.0 | model_id=kimi-k2.7-code；raw_score=0.760；max_score=1.0 |
+| 20 | Muse Glimmer-30B | meta | 75.5 | model_id=muse-glimmer-30b；raw_score=0.755；max_score=1.0 |
+| 21 | GPT-5.5 | openai | 75.3 | model_id=gpt-5.5；raw_score=0.753；max_score=1.0 |
+| 22 | MiniMax M3 | minimax | 74.2 | model_id=minimax-m3；raw_score=0.742；max_score=1.0 |
+| 23 | Qwen3.6 Plus | qwen | 74.1 | model_id=qwen3.6-plus；raw_score=0.741；max_score=1.0 |
+| 24 | DeepSeek-V4-Pro-Max | deepseek | 73.6 | model_id=deepseek-v4-pro-max；raw_score=0.736；max_score=1.0 |
+| 25 | Qwen3.7-Plus | qwen | 73.2 | model_id=qwen3.7-plus；raw_score=0.732；max_score=1.0 |
+| 26 | GLM-5.1 | zai-org | 71.8 | model_id=glm-5.1；raw_score=0.718；max_score=1.0 |
+| 27 | Gemini 3.1 Pro | google | 69.2 | model_id=gemini-3.1-pro-preview；raw_score=0.692；max_score=1.0 |
+| 28 | DeepSeek-V4-Flash-Max | deepseek | 69.0 | model_id=deepseek-v4-flash-max；raw_score=0.690；max_score=1.0 |
+| 29 | GLM-5 | zai-org | 67.8 | model_id=glm-5；raw_score=0.678；max_score=1.0 |
+| 30 | DeepSeek-V4-Flash-0423 | deepseek | 67.4 | model_id=deepseek-v4-flash-0423；raw_score=0.674；max_score=1.0 |
+| … | *（本榜共 43 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · OSWorld-Verified（GUI Agent）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=osworld-verified，全站 112 条，本次取回 112 条，按模型名去重后 28 个模型，本表取前 28）。★补缺口：整机 GUI 操作 Agent。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -10418,8 +10774,8 @@
 
 ### LLM Stats 基准榜 · tau2-bench Telecom
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=tau2-telecom，全站 111 条，本次取回 111 条，按模型名去重后 37 个模型，本表取前 30）。tau2 家族补充（retail/airline/telecom 三域）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=tau2-telecom，全站 111 条，本次取回 111 条，按模型名去重后 37 个模型，本表取前 37）。tau2 家族补充（retail/airline/telecom 三域）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10453,13 +10809,14 @@
 | 28 | MAI-Code-1-Flash | microsoft | 71.7 | model_id=mai-code-1-flash；raw_score=0.717；max_score=1.0 |
 | 29 | Kimi K2 Instruct | moonshotai | 65.8 | model_id=kimi-k2-instruct；raw_score=0.658；max_score=1.0 |
 | 30 | Kimi K2-Instruct-0905 | moonshotai | 65.8 | model_id=kimi-k2-instruct-0905；raw_score=0.658；max_score=1.0 |
+| … | *（本榜共 37 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · SciCode（科学计算代码）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=scicode，全站 222 条，本次取回 200 条，按模型名去重后 34 个模型，本表取前 30）。★补缺口：科研代码生成。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=scicode，全站 222 条，本次取回 222 条，按模型名去重后 37 个模型，本表取前 37）。★补缺口：科研代码生成。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10493,12 +10850,13 @@
 | 28 | GLM-4.5-Air | zai-org | 37.3 | model_id=glm-4.5-air；raw_score=0.373；max_score=1.0 |
 | 29 | IBM Granite 4.2 8B | ibm | 36.1 | model_id=granite-4.2-8b；raw_score=0.361；max_score=1.0 |
 | 30 | MiniMax M2 | minimax | 36.0 | model_id=minimax-m2；raw_score=0.360；max_score=1.0 |
+| … | *（本榜共 37 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · Aider-Polyglot（多语言代码编辑）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=aider-polyglot，全站 44 条，本次取回 44 条，按模型名去重后 22 个模型，本表取前 22）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -10530,8 +10888,8 @@
 
 ### LLM Stats 基准榜 · SuperGPQA（跨学科专家题）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=supergpqa，全站 333 条，本次取回 200 条，按模型名去重后 23 个模型，本表取前 23）。比 GPQA 更广的学科覆盖。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=supergpqa，全站 333 条，本次取回 333 条，按模型名去重后 37 个模型，本表取前 37）。比 GPQA 更广的学科覆盖。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10558,13 +10916,21 @@
 | 21 | Qwen3 VL 32B Thinking | qwen | 59.0 | model_id=qwen3-vl-32b-thinking；raw_score=0.590；max_score=1.0 |
 | 22 | Qwen3-Next-80B-A3B-Instruct | qwen | 58.8 | model_id=qwen3-next-80b-a3b-instruct；raw_score=0.588；max_score=1.0 |
 | 23 | Qwen3.5-9B | qwen | 58.2 | model_id=qwen3.5-9b；raw_score=0.582；max_score=1.0 |
+| 24 | Kimi K2 Instruct | moonshotai | 57.2 | model_id=kimi-k2-instruct；raw_score=0.572；max_score=1.0 |
+| 25 | Kimi K2-Instruct-0905 | moonshotai | 57.2 | model_id=kimi-k2-instruct-0905；raw_score=0.572；max_score=1.0 |
+| 26 | Qwen3 VL 30B A3B Thinking | qwen | 56.4 | model_id=qwen3-vl-30b-a3b-thinking；raw_score=0.564；max_score=1.0 |
+| 27 | Qwen3 VL 32B Instruct | qwen | 54.6 | model_id=qwen3-vl-32b-instruct；raw_score=0.546；max_score=1.0 |
+| 28 | Qwen3 VL 30B A3B Instruct | qwen | 53.1 | model_id=qwen3-vl-30b-a3b-instruct；raw_score=0.531；max_score=1.0 |
+| 29 | Qwen3.5-4B | qwen | 52.9 | model_id=qwen3.5-4b；raw_score=0.529；max_score=1.0 |
+| 30 | Qwen3 VL 8B Thinking | qwen | 51.2 | model_id=qwen3-vl-8b-thinking；raw_score=0.512；max_score=1.0 |
+| … | *（本榜共 37 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · MMLU-Redux
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=mmlu-redux，全站 200 条，本次取回 200 条，按模型名去重后 48 个模型，本表取前 30）。MMLU 数据修正版（对照 mmlu）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=mmlu-redux，全站 200 条，本次取回 200 条，按模型名去重后 48 个模型，本表取前 48）。MMLU 数据修正版（对照 mmlu）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10598,13 +10964,14 @@
 | 28 | DeepSeek-V3 | deepseek | 89.1 | model_id=deepseek-v3；raw_score=0.891；max_score=1.0 |
 | 29 | Qwen3.5-4B | qwen | 88.8 | model_id=qwen3.5-4b；raw_score=0.888；max_score=1.0 |
 | 30 | Qwen3 VL 8B Thinking | qwen | 88.8 | model_id=qwen3-vl-8b-thinking；raw_score=0.888；max_score=1.0 |
+| … | *（本榜共 48 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · AIME 2024
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=aime-2024，全站 108 条，本次取回 108 条，按模型名去重后 52 个模型，本表取前 30）。与 AIME 2025/2026 构成时间序列。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=aime-2024，全站 108 条，本次取回 108 条，按模型名去重后 52 个模型，本表取前 52）。与 AIME 2025/2026 构成时间序列。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10638,13 +11005,14 @@
 | 28 | DeepSeek R1 Distill Llama 8B | deepseek | 80.0 | model_id=deepseek-r1-distill-llama-8b；raw_score=0.800；max_score=1.0 |
 | 29 | Claude 3.7 Sonnet | anthropic | 80.0 | model_id=claude-3-7-sonnet-20250219；raw_score=0.800；max_score=1.0 |
 | 30 | QwQ-32B | qwen | 79.5 | model_id=qwq-32b；raw_score=0.795；max_score=1.0 |
+| … | *（本榜共 52 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · LiveBench（动态更新）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=livebench，全站 114 条，本次取回 114 条，按模型名去重后 38 个模型，本表取前 30）。抗污染动态基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=livebench，全站 114 条，本次取回 114 条，按模型名去重后 38 个模型，本表取前 38）。抗污染动态基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10678,13 +11046,14 @@
 | 28 | Qwen3.6 Plus | qwen | 70.8 | model_id=qwen3.6-plus；raw_score=0.709；max_score=1.0 |
 | 29 | GLM-5.1 | zai-org | 70.2 | model_id=glm-5.1；raw_score=0.702；max_score=1.0 |
 | 30 | GPT-5.4 nano | openai | 70.1 | model_id=gpt-5.4-nano；raw_score=0.701；max_score=1.0 |
+| … | *（本榜共 38 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · SimpleQA（事实性）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=simpleqa，全站 141 条，本次取回 141 条，按模型名去重后 44 个模型，本表取前 30）。★补缺口：短事实问答准确率。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=simpleqa，全站 141 条，本次取回 141 条，按模型名去重后 44 个模型，本表取前 44）。★补缺口：短事实问答准确率。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10718,13 +11087,14 @@
 | 28 | Gemini 2.5 Flash | google | 26.9 | model_id=gemini-2.5-flash；raw_score=0.269；max_score=1.0 |
 | 29 | DeepSeek-V3 | deepseek | 24.9 | model_id=deepseek-v3；raw_score=0.249；max_score=1.0 |
 | 30 | Qwen3 VL 30B A3B Thinking | qwen | 23.9 | model_id=qwen3-vl-30b-a3b-thinking；raw_score=0.239；max_score=1.0 |
+| … | *（本榜共 44 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · IFEval（指令遵循）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=ifeval，全站 284 条，本次取回 200 条，按模型名去重后 50 个模型，本表取前 30）。★补缺口：可验证指令遵循（HF 侧仅偏好切片）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=ifeval，全站 284 条，本次取回 284 条，按模型名去重后 71 个模型，本表取前 71）。★补缺口：可验证指令遵循（HF 侧仅偏好切片）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10758,13 +11128,14 @@
 | 28 | Llama 3.1 405B Instruct | meta | 88.6 | model_id=llama-3.1-405b-instruct；raw_score=0.886；max_score=1.0 |
 | 29 | Qwen3 VL 235B A22B Thinking | qwen | 88.2 | model_id=qwen3-vl-235b-a22b-thinking；raw_score=0.882；max_score=1.0 |
 | 30 | GPT-4.5 | openai | 88.2 | model_id=gpt-4.5；raw_score=0.882；max_score=1.0 |
+| … | *（本榜共 71 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · CharXiv-R（图表推理）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=charxiv-r，全站 192 条，本次取回 192 条，按模型名去重后 64 个模型，本表取前 30）。★补缺口：论文图表理解。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=charxiv-r，全站 192 条，本次取回 192 条，按模型名去重后 64 个模型，本表取前 64）。★补缺口：论文图表理解。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10798,13 +11169,14 @@
 | 28 | GPT-5 | openai | 81.1 | model_id=gpt-5-2025-08-07；raw_score=0.811；max_score=1.0 |
 | 29 | MiMo-V2.5 | xiaomi | 81.0 | model_id=mimo-v2.5；raw_score=0.810；max_score=1.0 |
 | 30 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 80.8 | model_id=nemotron-3.5-super-vl-120b-a12b；raw_score=0.808；max_score=1.0 |
+| … | *（本榜共 64 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · AA-LCR（长上下文推理）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
-- **口径/说明**：LLM Stats 单基准榜（benchmark=aa-lcr，全站 64 条，本次取回 64 条，按模型名去重后 32 个模型，本表取前 30）。★补缺口：长上下文客观评测。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **口径/说明**：LLM Stats 单基准榜（benchmark=aa-lcr，全站 64 条，本次取回 64 条，按模型名去重后 32 个模型，本表取前 32）。★补缺口：长上下文客观评测。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10838,12 +11210,13 @@
 | 28 | LFM3-1.7B | liquid | 52.8 | model_id=lfm3-1.7b；raw_score=0.528；max_score=1.0 |
 | 29 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 52.0 | model_id=nemotron-3.5-lightning-30b-a3b；raw_score=0.520；max_score=1.0 |
 | 30 | EXAONE 4.5 33B | lg | 50.6 | model_id=exaone-4.5-33b；raw_score=0.506；max_score=1.0 |
+| … | *（本榜共 32 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### LLM Stats 基准榜 · Finance Agent v2（金融 Agent）
 
-- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
+- **指标**：得分（%，满分 100，越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[LLM Stats（单基准实测）](https://llm-stats.com/benchmarks)
 - **口径/说明**：LLM Stats 单基准榜（benchmark=finance-agent-v2，全站 84 条，本次取回 84 条，按模型名去重后 28 个模型，本表取前 28）。★金融域 Agent 专榜。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -10883,9 +11256,9 @@
 
 ### OpenRouter 价格目录（输入价升序）
 
-- **指标**：输入价 USD/1M tokens（**越低越好**；免费模型为 0）；排序键=本目录按输入价升序，同价按模型 id 字典序　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **⚠️ 注意**：本表有 **8/469** 行在来源榜单上**无指标/无名次**，已与有名次的行分开列出（下方第二张表不构成排名）
-- **口径/说明**：OpenRouter 目录 469 个模型全部收录（含 `:free` 变体，id 原样保留）。其中免费档（prompt 与 completion 均为 0）16 个。**rank 语义（重要）**：OpenRouter 没有官方价格榜，本表的 `rank` 是**本脚本按输入价升序**（同价按 model id 字典序）编出的位次，属「声明过的排序键」，不是源方名次；价格数值本身逐字来自 `pricing.prompt`，未做任何推算。**8 个模型无固定单价**（`pricing.prompt` 为负值哨兵 `-1`，表示按路由动态计价，如 `openrouter/auto`、`openrouter/fusion`、`nvidia/switchyard` 等路由模型）：这些行 `score` 为空、排在表末尾，**不为其编造价格名次**，仅以 `extra.dynamic_pricing` 标注。无定价的模型同样排在末尾。extra 含输出价/上下文长度/模态/是否免费/知识截止。数据来自 REST `/api/v1/models`（公开免 key）。
+- **指标**：输入价 USD/1M tokens（**越低越好**；免费模型为 0）；排序键=本目录按输入价升序，同价按模型 id 字典序　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **⚠️ 注意**：本表有 **8/468** 行在来源榜单上**无指标/无名次**，已与有名次的行分开列出（下方第二张表不构成排名）
+- **口径/说明**：OpenRouter 目录 468 个模型全部收录（含 `:free` 变体，id 原样保留）。其中免费档（prompt 与 completion 均为 0）16 个。**rank 语义（重要）**：OpenRouter 没有官方价格榜，本表的 `rank` 是**本脚本按输入价升序**（同价按 model id 字典序）编出的位次，属「声明过的排序键」，不是源方名次；价格数值本身逐字来自 `pricing.prompt`，未做任何推算。**8 个模型无固定单价**（`pricing.prompt` 为负值哨兵 `-1`，表示按路由动态计价，如 `openrouter/auto`、`openrouter/fusion`、`nvidia/switchyard` 等路由模型）：这些行 `score` 为空、排在表末尾，**不为其编造价格名次**，仅以 `extra.dynamic_pricing` 标注。无定价的模型同样排在末尾。extra 含输出价/上下文长度/模态/是否免费/知识截止。数据来自 REST `/api/v1/models`（公开免 key）。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -10905,453 +11278,23 @@
 | 14 | openrouter/free | openrouter | 0 | completion_price=0；context_length=200000；modalities=text+image→text |
 | 15 | recursive/flint-v1.0:free | recursive | 0 | completion_price=0；context_length=262144；modalities=text |
 | 16 | thinkingmachines/inkling-2-small:free | thinkingmachines | 0 | completion_price=0；context_length=1048576；modalities=text+image→text |
-| 17 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 0.006 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 18 | ~deepseek/deepseek-flash-latest | ~deepseek | 0.006 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 19 | z-ai/glm-5.2 | z-ai | 0.007 | completion_price=6.8；context_length=1048576；modalities=text |
-| 20 | deepseek/deepseek-v4.1-flash-1017:batch | deepseek | 0.011 | completion_price=0.2；context_length=1048576；modalities=text+image→text |
-| 21 | inclusionai/ling-3.0-tiny | inclusionai | 0.015 | completion_price=0.045；context_length=262144；modalities=text |
-| 22 | meta-llama/llama-3.1-8b-instruct | meta-llama | 0.02 | completion_price=0.04；context_length=131072；modalities=text |
-| 23 | inclusionai/ling-3.0-flash | inclusionai | 0.021 | completion_price=0.063；context_length=262144；modalities=text |
-| 24 | openai/gpt-oss-20b:batch | openai | 0.024 | completion_price=0.112；context_length=131072；modalities=text |
-| 25 | nex-agi/nex-n2.5-mini | nex-agi | 0.025 | completion_price=0.1；context_length=262144；modalities=text+image→text |
-| 26 | openai/gpt-5-nano:batch | openai | 0.025 | completion_price=0.2；context_length=400000；modalities=text+image+file→text |
-| 27 | meta-llama/llama-3.2-1b-instruct | meta-llama | 0.027 | completion_price=0.201；context_length=60000；modalities=text |
-| 28 | mistralai/mistral-nemo | mistralai | 0.029 | completion_price=0.03；context_length=131072；modalities=text |
-| 29 | openai/gpt-oss-120b:batch | openai | 0.0296 | completion_price=0.136；context_length=131072；modalities=text |
-| 30 | inference-net/schematron-v2-turbo | inference-net | 0.03 | completion_price=0.15；context_length=128000；modalities=text |
-| 31 | openai/gpt-oss-20b | openai | 0.03 | completion_price=0.13；context_length=131072；modalities=text |
-| 32 | qwen/qwen3.7-flash | qwen | 0.03 | completion_price=0.13；context_length=1000000；modalities=text+image+video→text |
-| 33 | amazon/nova-micro-v1 | amazon | 0.035 | completion_price=0.14；context_length=128000；modalities=text |
-| 34 | cohere/command-r7b-12-2024 | cohere | 0.0375 | completion_price=0.15；context_length=128000；modalities=text |
-| 35 | z-ai/glm-5.3-flash | z-ai | 0.0399 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
-| 36 | ~z-ai/glm-flash-latest | ~z-ai | 0.0399 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
-| 37 | sao10k/l3-lunaris-8b | sao10k | 0.04 | completion_price=0.05；context_length=8192；modalities=text |
-| 38 | scaledown/extract | scaledown | 0.04 | completion_price=0；context_length=1000000；modalities=text+image+file→text |
-| 39 | scaledown/summarize | scaledown | 0.04 | completion_price=0；context_length=1000000；modalities=text+image+file→text |
-| 40 | deepseek/deepseek-v4-flash-0731 | deepseek | 0.0434 | completion_price=0.3；context_length=1048576；modalities=text |
-| 41 | ~deepseek/deepseek-v4-flash-latest | ~deepseek | 0.0434 | completion_price=0.3；context_length=1048576；modalities=text |
-| 42 | tencent/hy-mt2-1.8b | tencent | 0.044 | completion_price=0.177；context_length=8192；modalities=text |
-| 43 | inclusionai/ling-3.1-flash | inclusionai | 0.045 | completion_price=0.135；context_length=1000000；modalities=text |
-| 44 | z-ai/glm-5.3-flash:batch | z-ai | 0.047 | completion_price=0.061；context_length=1048576；modalities=text+image+video→text |
-| 45 | deepseek/deepseek-v4-flash-0731:batch | deepseek | 0.048 | completion_price=0.144；context_length=1048576；modalities=text |
-| 46 | anthropic/claude-haiku-5.5:batch | anthropic | 0.05 | completion_price=0.25；context_length=1000000；modalities=text+image+file→text |
-| 47 | google/gemma-3-12b-it | google | 0.05 | completion_price=0.15；context_length=131072；modalities=text+image→text |
-| 48 | google/gemma-3-4b-it | google | 0.05 | completion_price=0.1；context_length=131072；modalities=text+image→text |
-| 49 | inference-net/schematron-v2-small | inference-net | 0.05 | completion_price=0.23；context_length=128000；modalities=text |
-| 50 | liquid/lfm-2.5-24b-a2b | liquid | 0.05 | completion_price=0.7；context_length=128000；modalities=text |
-| 51 | meta-llama/llama-3.2-3b-instruct | meta-llama | 0.05 | completion_price=0.33；context_length=131072；modalities=text |
-| 52 | mistralai/mistral-small-24b-instruct-2501 | mistralai | 0.05 | completion_price=0.08；context_length=32768；modalities=text |
-| 53 | openai/gpt-4.1-nano:batch | openai | 0.05 | completion_price=0.2；context_length=1047576；modalities=image+text+file→text |
-| 54 | openai/gpt-5-nano | openai | 0.05 | completion_price=0.4；context_length=400000；modalities=text+image+file→text |
-| 55 | openai/gpt-6-luna-pro:batch | openai | 0.05 | completion_price=0.25；context_length=1050000；modalities=file+image+text→text |
-| 56 | openai/gpt-6-luna:batch | openai | 0.05 | completion_price=0.25；context_length=1050000；modalities=file+image+text→text |
-| 57 | particle-ai/particle-1 | particle-ai | 0.05 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 58 | upstage/solar-mini4 | upstage | 0.05 | completion_price=0.2；context_length=524288；modalities=text |
-| 59 | deepseek/deepseek-v4.1-flash | deepseek | 0.051 | completion_price=0.567；context_length=1048576；modalities=text+image→text |
-| 60 | amazon/nova-lite-v1 | amazon | 0.06 | completion_price=0.24；context_length=300000；modalities=text+image→text |
-| 61 | ibm-granite/granite-4.2-8b | ibm-granite | 0.06 | completion_price=0.25；context_length=131072；modalities=text |
-| 62 | inclusionai/ling-3.0-flash-vl | inclusionai | 0.06 | completion_price=0.18；context_length=131072；modalities=text+image+video→text |
-| 63 | nvidia/nemotron-3-nano-30b-a3b | nvidia | 0.06 | completion_price=0.24；context_length=262144；modalities=text |
-| 64 | z-ai/glm-4.7-flash | z-ai | 0.0605 | completion_price=0.4；context_length=200000；modalities=text |
-| 65 | qwen/qwen3.5-flash-02-23 | qwen | 0.065 | completion_price=0.26；context_length=1000000；modalities=text+image+video→text |
-| 66 | z-ai/glm-5.3 | z-ai | 0.0699 | completion_price=1.4；context_length=1048576；modalities=text |
-| 67 | ~z-ai/glm-latest | ~z-ai | 0.0699 | completion_price=1.4；context_length=1048576；modalities=text |
-| 68 | microsoft/phi-4 | microsoft | 0.07 | completion_price=0.14；context_length=16384；modalities=text |
-| 69 | nvidia/nemotron-3.5-lightning | nvidia | 0.07 | completion_price=0.2；context_length=262144；modalities=text |
-| 70 | tencent/hy-mt2-30b-a3b | tencent | 0.074 | completion_price=0.295；context_length=8192；modalities=text |
-| 71 | tencent/hy-mt2-7b | tencent | 0.074 | completion_price=0.295；context_length=8192；modalities=text |
-| 72 | bytedance-seed/seed-1.6-flash | bytedance-seed | 0.075 | completion_price=0.3；context_length=262144；modalities=image+text+video→text |
-| 73 | nex-agi/nex-n2.5-pro | nex-agi | 0.075 | completion_price=0.25；context_length=262144；modalities=text+image→text |
-| 74 | nvidia/nemotron-3-super-120b-a12b | nvidia | 0.075 | completion_price=0.4；context_length=262144；modalities=text |
-| 75 | openai/gpt-4o-mini:batch | openai | 0.075 | completion_price=0.3；context_length=128000；modalities=text+image+file→text |
-| 76 | openai/gpt-oss-safeguard-20b | openai | 0.075 | completion_price=0.3；context_length=131072；modalities=text |
-| 77 | prism-ml/ternary-bonsai-2-27b | prism-ml | 0.075 | completion_price=0.5；context_length=262144；modalities=text+image→text |
-| 78 | google/gemma-3-27b-it | google | 0.08 | completion_price=0.45；context_length=131072；modalities=text+image→text |
-| 79 | google/gemma-4-26b-a4b-it | google | 0.08 | completion_price=0.1；context_length=262144；modalities=image+text+video→text |
-| 80 | gryphe/mythomax-l2-13b | gryphe | 0.08 | completion_price=0.11；context_length=8192；modalities=text |
-| 81 | liquid/lfm-3-1.7b | liquid | 0.08 | completion_price=0.2；context_length=262144；modalities=text |
-| 82 | prism-ml/ternary-bonsai-2-9b | prism-ml | 0.08 | completion_price=0.13；context_length=262144；modalities=text+image→text |
-| 83 | qwen/qwen3-32b | qwen | 0.08 | completion_price=0.28；context_length=131072；modalities=text |
-| 84 | deepseek/deepseek-v4-flash | deepseek | 0.09 | completion_price=0.18；context_length=1048576；modalities=text |
-| 85 | qwen/qwen3-next-80b-a3b-instruct | qwen | 0.09 | completion_price=1.1；context_length=262144；modalities=text |
-| 86 | ~deepseek/deepseek-pro-latest | ~deepseek | 0.0999 | completion_price=8；context_length=1048576；modalities=text |
-| 87 | anthropic/claude-haiku-5.5 | anthropic | 0.1 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
-| 88 | bytedance-seed/seed-2.0-mini | bytedance-seed | 0.1 | completion_price=0.4；context_length=262144；modalities=text+image+video→text |
-| 89 | bytedance/ui-tars-1.5-7b | bytedance | 0.1 | completion_price=0.2；context_length=128000；modalities=image+text→text |
-| 90 | google/gemini-2.5-flash-lite | google | 0.1 | completion_price=0.4；context_length=1048576；modalities=text+image+file+audio+video→text |
-| 91 | meta-llama/llama-4-scout | meta-llama | 0.1 | completion_price=0.3；context_length=1310720；modalities=text+image→text |
-| 92 | meta/muse-ember | meta | 0.1 | completion_price=0.5；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 93 | meta/muse-spark-1.2-contributor | meta | 0.1 | completion_price=0.2；context_length=1048576；modalities=text+image+video+file→text |
-| 94 | meta/muse-spark-1.3-contributor | meta | 0.1 | completion_price=0.2；context_length=1048576；modalities=text+image+video+file→text |
-| 95 | mistralai/ministral-3b-2512 | mistralai | 0.1 | completion_price=0.1；context_length=131072；modalities=text+image→text |
-| 96 | mistralai/mistral-small-3.2-24b-instruct | mistralai | 0.1 | completion_price=0.3；context_length=256000；modalities=image+text→text |
-| 97 | mistralai/voxtral-small-24b-2507 | mistralai | 0.1 | completion_price=0.3；context_length=32768；modalities=text+audio+file→text |
-| 98 | openai/gpt-4.1-nano | openai | 0.1 | completion_price=0.4；context_length=1047576；modalities=image+text+file→text |
-| 99 | openai/gpt-5.4-nano:batch | openai | 0.1 | completion_price=0.625；context_length=400000；modalities=file+image+text→text |
-| 100 | openai/gpt-5.6-luna-pro:batch | openai | 0.1 | completion_price=0.6；context_length=1050000；modalities=file+image+text→text |
-| 101 | openai/gpt-5.6-luna:batch | openai | 0.1 | completion_price=0.6；context_length=1050000；modalities=file+image+text→text |
-| 102 | openai/gpt-6-luna | openai | 0.1 | completion_price=0.5；context_length=1050000；modalities=file+image+text→text |
-| 103 | openai/gpt-6-luna-pro | openai | 0.1 | completion_price=0.5；context_length=1050000；modalities=file+image+text→text |
-| 104 | qwen/qwen3-14b | qwen | 0.1 | completion_price=0.22；context_length=40960；modalities=text |
-| 105 | qwen/qwen3-30b-a3b-instruct-2507 | qwen | 0.1 | completion_price=0.3；context_length=262144；modalities=text |
-| 106 | qwen/qwen3.6-35b-a3b | qwen | 0.1 | completion_price=0.9；context_length=262144；modalities=text+image+video→text |
-| 107 | rekaai/reka-edge | rekaai | 0.1 | completion_price=0.1；context_length=16384；modalities=image+text+video→text |
-| 108 | rekaai/reka-flash-3 | rekaai | 0.1 | completion_price=0.2；context_length=65536；modalities=text |
-| 109 | stepfun/step-3.5-flash | stepfun | 0.1 | completion_price=0.3；context_length=262144；modalities=text |
-| 110 | ~anthropic/claude-haiku-latest | ~anthropic | 0.1 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
-| 111 | ~openai/gpt-luna-latest | ~openai | 0.1 | completion_price=0.5；context_length=1050000；modalities=file+image+text→text |
-| 112 | deepseek/deepseek-v4-pro-0813 | deepseek | 0.111 | completion_price=4.44；context_length=1048576；modalities=text |
-| 113 | deepseek/deepseek-v4.1-flash:batch | deepseek | 0.112 | completion_price=0.336；context_length=1048576；modalities=text+image→text |
-| 114 | nex-agi/nex-n2.6 | nex-agi | 0.12 | completion_price=0.4；context_length=262144；modalities=text+image→text |
-| 115 | qwen/qwen3-30b-a3b | qwen | 0.12 | completion_price=0.5；context_length=40960；modalities=text |
-| 116 | qwen/qwen3-coder-next | qwen | 0.12 | completion_price=0.8；context_length=262144；modalities=text |
-| 117 | google/gemini-3.1-flash-lite:batch | google | 0.125 | completion_price=0.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 118 | openai/gpt-5-mini:batch | openai | 0.125 | completion_price=1；context_length=400000；modalities=text+image+file→text |
-| 119 | tencent/hy3 | tencent | 0.132 | completion_price=0.528；context_length=262144；modalities=text |
-| 120 | qwen/qwen3-235b-a22b-2507 | qwen | 0.14 | completion_price=0.8；context_length=262144；modalities=text |
-| 121 | qwen/qwen3.5-35b-a3b | qwen | 0.14 | completion_price=1；context_length=262144；modalities=text+image+video→text |
-| 122 | tencent/hunyuan-a13b-instruct | tencent | 0.14 | completion_price=0.57；context_length=131072；modalities=text |
-| 123 | xiaomi/mimo-v2.6-flash | xiaomi | 0.14 | completion_price=0.28；context_length=1050000；modalities=text+image+video+audio→text |
-| 124 | cohere/command-r-08-2024 | cohere | 0.15 | completion_price=0.6；context_length=128000；modalities=text |
-| 125 | google/gemini-3.5-flash-lite:batch | google | 0.15 | completion_price=1.25；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 126 | minimax/minimax-m3.1-flash | minimax | 0.15 | completion_price=0.6；context_length=1048576；modalities=text+image+video→text |
-| 127 | mistralai/ministral-8b-2512 | mistralai | 0.15 | completion_price=0.15；context_length=262144；modalities=text+image→text |
-| 128 | mistralai/mistral-small-2603 | mistralai | 0.15 | completion_price=0.6；context_length=262144；modalities=text+image→text |
-| 129 | nvidia/nemotron-3.5-super-vl | nvidia | 0.15 | completion_price=0.47；context_length=1048576；modalities=text+image+video→text |
-| 130 | openai/gpt-4o-mini | openai | 0.15 | completion_price=0.6；context_length=128000；modalities=text+image+file→text |
-| 131 | openai/gpt-4o-mini-2024-07-18 | openai | 0.15 | completion_price=0.6；context_length=128000；modalities=text+image+file→text |
-| 132 | openai/gpt-oss-120b | openai | 0.15 | completion_price=0.6；context_length=131072；modalities=text |
-| 133 | perceptron/perceptron-mk1 | perceptron | 0.15 | completion_price=1.5；context_length=32768；modalities=text+image+video→text |
-| 134 | perceptron/perceptron-mk1.5 | perceptron | 0.15 | completion_price=1.5；context_length=36864；modalities=text+image+video+audio→text |
-| 135 | qwen/qwen3-coder-30b-a3b-instruct | qwen | 0.15 | completion_price=0.6；context_length=262144；modalities=text |
-| 136 | qwen/qwen3-vl-30b-a3b-instruct | qwen | 0.15 | completion_price=0.6；context_length=262144；modalities=text+image→text |
-| 137 | qwen/qwen3.8-27b | qwen | 0.15 | completion_price=1.875；context_length=1048575；modalities=text+image+video→text |
-| 138 | qwen/qwen3.8-flash | qwen | 0.15 | completion_price=0.47；context_length=1000000；modalities=text+image+video→text |
-| 139 | qwen/qwen3.8-omni-flash | qwen | 0.15 | completion_price=0.47；context_length=1000000；modalities=text+image+audio+video→text |
-| 140 | upstage/solar-pro4 | upstage | 0.15 | completion_price=0.6；context_length=524288；modalities=text |
-| 141 | qwen/qwen3.8-27b:batch | qwen | 0.16 | completion_price=2；context_length=262144；modalities=text+image+video→text |
-| 142 | qwen/qwen3.5-9b | qwen | 0.17 | completion_price=0.25；context_length=262144；modalities=text+image+video→text |
-| 143 | meta-llama/llama-guard-4-12b | meta-llama | 0.18 | completion_price=0.18；context_length=163840；modalities=image+text→text |
-| 144 | tencent/hy3-preview | tencent | 0.18 | completion_price=0.6；context_length=262144；modalities=text |
-| 145 | ~moonshotai/kimi-latest | ~moonshotai | 0.1824 | completion_price=11.0055；context_length=1048576；modalities=text+image+video→text |
-| 146 | qwen/qwen3.6-flash | qwen | 0.1875 | completion_price=1.125；context_length=1000000；modalities=text+image+video→text |
-| 147 | moonshotai/kimi-k3 | moonshotai | 0.192 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 148 | qwen/qwen3-coder-flash | qwen | 0.195 | completion_price=0.975；context_length=1000000；modalities=text |
-| 149 | cognitivecomputations/dolphin-mistral-24b-venice-edition | cognitivecomputations | 0.2 | completion_price=0.9；context_length=128000；modalities=text |
-| 150 | google/gemma-4-31b-it | google | 0.2 | completion_price=0.4；context_length=262144；modalities=image+text+video→text |
-| 151 | kt/midm-k-3.0-pro | kt | 0.2 | completion_price=0.8；context_length=261795；modalities=text |
-| 152 | mistralai/ministral-14b-2512 | mistralai | 0.2 | completion_price=0.2；context_length=262144；modalities=text+image→text |
-| 153 | mistralai/mistral-saba | mistralai | 0.2 | completion_price=0.6；context_length=32768；modalities=text+file→text |
-| 154 | nvidia/nemotron-3.5-content-safety | nvidia | 0.2 | completion_price=0.2；context_length=131072；modalities=text+image→text |
-| 155 | openai/gpt-4.1-mini:batch | openai | 0.2 | completion_price=0.8；context_length=1047576；modalities=image+text+file→text |
-| 156 | openai/gpt-5.4-nano | openai | 0.2 | completion_price=1.25；context_length=400000；modalities=file+image+text→text |
-| 157 | openai/gpt-5.6-luna | openai | 0.2 | completion_price=1.2；context_length=1050000；modalities=file+image+text→text |
-| 158 | openai/gpt-5.6-luna-pro | openai | 0.2 | completion_price=1.2；context_length=1050000；modalities=file+image+text→text |
-| 159 | ricursiveai/ripple-65b-preview | ricursiveai | 0.2 | completion_price=0.6；context_length=1048576；modalities=text |
-| 160 | stepfun/step-3.7-flash | stepfun | 0.2 | completion_price=1.15；context_length=262144；modalities=text+image+video→text |
-| 161 | z-ai/glm-4.5-air | z-ai | 0.2 | completion_price=1.1；context_length=131072；modalities=text |
-| 162 | minimax/minimax-m2.7 | minimax | 0.21 | completion_price=0.84；context_length=196608；modalities=text |
-| 163 | qwen/qwen3-vl-235b-a22b-instruct | qwen | 0.21 | completion_price=1.9；context_length=262144；modalities=text+image→text |
-| 164 | minimax/minimax-m3:batch | minimax | 0.224 | completion_price=0.88；context_length=524288；modalities=text+image+video→text |
-| 165 | qwen/qwen3.7-plus:batch | qwen | 0.23 | completion_price=0.92；context_length=262144；modalities=text+image→text |
-| 166 | meta/muse-glimmer-30b:batch | meta | 0.24 | completion_price=0.96；context_length=131072；modalities=text+image→text |
-| 167 | bytedance-seed/seed-1.6 | bytedance-seed | 0.25 | completion_price=2；context_length=262144；modalities=image+text+video→text |
-| 168 | bytedance-seed/seed-2.0-lite | bytedance-seed | 0.25 | completion_price=2；context_length=262144；modalities=text+image+video→text |
-| 169 | deepseek/deepseek-chat-v3.1 | deepseek | 0.25 | completion_price=0.95；context_length=163840；modalities=text |
-| 170 | google/gemini-3-flash-preview:batch | google | 0.25 | completion_price=1.5；context_length=1048576；modalities=text+image+file+audio+video→text |
-| 171 | google/gemini-3.1-flash-lite | google | 0.25 | completion_price=1.5；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 172 | google/gemini-3.1-flash-lite-image | google | 0.25 | completion_price=1.5；context_length=65536；modalities=image+text |
-| 173 | google/gemini-3.1-flash-lite-preview | google | 0.25 | completion_price=1.5；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 174 | openai/gpt-5-mini | openai | 0.25 | completion_price=2；context_length=400000；modalities=text+image+file→text |
-| 175 | openai/gpt-5.1-codex-mini | openai | 0.25 | completion_price=2；context_length=400000；modalities=image+text→text |
-| 176 | qwen/qwen3-vl-8b-instruct | qwen | 0.25 | completion_price=0.75；context_length=262144；modalities=image+text→text |
-| 177 | deepseek/deepseek-v3.2 | deepseek | 0.26 | completion_price=0.38；context_length=163840；modalities=text |
-| 178 | qwen/qwen-plus | qwen | 0.26 | completion_price=0.78；context_length=1000000；modalities=text |
-| 179 | qwen/qwen3.5-122b-a10b | qwen | 0.26 | completion_price=2.08；context_length=262144；modalities=text+image+video→text |
-| 180 | qwen/qwen3.5-27b | qwen | 0.26 | completion_price=2.6；context_length=262144；modalities=text+image+video→text |
-| 181 | qwen/qwen3.5-plus-02-15 | qwen | 0.26 | completion_price=1.56；context_length=1000000；modalities=text+image+video→text |
-| 182 | deepseek/deepseek-v3.1-terminus | deepseek | 0.27 | completion_price=1；context_length=163840；modalities=text |
-| 183 | deepseek/deepseek-v3.2-exp | deepseek | 0.27 | completion_price=0.41；context_length=163840；modalities=text |
-| 184 | minimax/minimax-m2.5 | minimax | 0.27 | completion_price=1.08；context_length=200000；modalities=text |
-| 185 | deepseek/deepseek-chat-v3-0324 | deepseek | 0.29 | completion_price=1.14；context_length=163840；modalities=text |
-| 186 | qwen/qwen3-vl-30b-a3b-thinking | qwen | 0.29 | completion_price=1；context_length=262144；modalities=text+image→text |
-| 187 | amazon/nova-2-lite-v1 | amazon | 0.3 | completion_price=2.5；context_length=1000000；modalities=text+image+video+file→text |
-| 188 | cohere/command-a-plus | cohere | 0.3 | completion_price=1.5；context_length=192000；modalities=text+image→text |
-| 189 | google/gemini-2.5-flash | google | 0.3 | completion_price=2.5；context_length=1048576；modalities=file+image+text+audio+video→text |
-| 190 | google/gemini-2.5-flash-image | google | 0.3 | completion_price=2.5；context_length=32768；modalities=image+text |
-| 191 | google/gemini-3.5-flash-lite | google | 0.3 | completion_price=2.5；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 192 | mancer/weaver | mancer | 0.3 | completion_price=0.5；context_length=8000；modalities=text |
-| 193 | meituan/longcat-2.0 | meituan | 0.3 | completion_price=1.2；context_length=1048756；modalities=text |
-| 194 | meta/muse-glimmer-30b | meta | 0.3 | completion_price=1.2；context_length=131072；modalities=text+image→text |
-| 195 | minimax/minimax-m3 | minimax | 0.3 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 196 | mistralai/codestral-2508 | mistralai | 0.3 | completion_price=0.9；context_length=256000；modalities=text+file→text |
-| 197 | moondream/moondream3-preview | moondream | 0.3 | completion_price=2.5；context_length=32000；modalities=text+image→text |
-| 198 | moondream/moondream3.1-9b-a2b | moondream | 0.3 | completion_price=2.5；context_length=32000；modalities=text+image→text |
-| 199 | motif-technologies/motif-3 | motif-technologies | 0.3 | completion_price=1.2；context_length=262144；modalities=text |
-| 200 | qwen/qwen3-coder | qwen | 0.3 | completion_price=1；context_length=262144；modalities=text |
-| 201 | qwen/qwen3.5-plus-20260420 | qwen | 0.3 | completion_price=1.8；context_length=1000000；modalities=text+image+video→text |
-| 202 | reflection/beam-1.0-501b-a23b | reflection | 0.3 | completion_price=1；context_length=1048576；modalities=text |
-| 203 | thedrummer/cydonia-24b-v4.1 | thedrummer | 0.3 | completion_price=0.5；context_length=131072；modalities=text |
-| 204 | undi95/remm-slerp-l2-13b | undi95 | 0.3 | completion_price=0.5；context_length=6144；modalities=text |
-| 205 | z-ai/glm-4.6v | z-ai | 0.3 | completion_price=0.9；context_length=131072；modalities=image+text+video→text |
-| 206 | deepseek/deepseek-chat | deepseek | 0.32 | completion_price=0.89；context_length=163840；modalities=text |
-| 207 | qwen/qwen3.6-27b | qwen | 0.32 | completion_price=3.2；context_length=262144；modalities=text+image+video→text |
-| 208 | qwen/qwen3.7-plus | qwen | 0.32 | completion_price=1.28；context_length=1000000；modalities=text+image→text |
-| 209 | qwen/qwen3.6-plus | qwen | 0.325 | completion_price=1.95；context_length=1000000；modalities=text+image+video→text |
-| 210 | liquid/lfm-2.5-2.6b | liquid | 0.35 | completion_price=0.5；context_length=128000；modalities=text |
-| 211 | meta-llama/llama-4-maverick | meta-llama | 0.35 | completion_price=1；context_length=524288；modalities=text+image→text |
-| 212 | mistralai/mistral-small-3.1-24b-instruct | mistralai | 0.351 | completion_price=0.555；context_length=128000；modalities=text+image→text |
-| 213 | qwen/qwen-2.5-72b-instruct | qwen | 0.36 | completion_price=0.4；context_length=32768；modalities=text |
-| 214 | thinkingmachines/inkling-small:batch | thinkingmachines | 0.36 | completion_price=0.96；context_length=524288；modalities=text+image+audio→text |
-| 215 | z-ai/glm-5.3-flashx | z-ai | 0.37 | completion_price=1.25；context_length=1048576；modalities=text+image+video→text |
-| 216 | z-ai/glm-5.3-flashx-legal | z-ai | 0.37 | completion_price=1.25；context_length=1048576；modalities=text+image+video→text |
-| 217 | google/gemini-3.6-flash:batch | google | 0.375 | completion_price=1.875；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 218 | google/gemini-3.7-flash:batch | google | 0.375 | completion_price=1.875；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 219 | google/gemini-3.8-flash:batch | google | 0.375 | completion_price=1.875；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 220 | openai/gpt-5.4-mini:batch | openai | 0.375 | completion_price=2.25；context_length=400000；modalities=file+image+text→text |
-| 221 | mistralai/devstral-2512 | mistralai | 0.4 | completion_price=2；context_length=262144；modalities=text+file→text |
-| 222 | mistralai/mistral-medium-3 | mistralai | 0.4 | completion_price=2；context_length=131072；modalities=text+image+file→text |
-| 223 | mistralai/mistral-medium-3.1 | mistralai | 0.4 | completion_price=2；context_length=131072；modalities=text+image+file→text |
-| 224 | morph/morph-v3-fast:batch | morph | 0.4 | completion_price=0.6；context_length=81920；modalities=text |
-| 225 | openai/gpt-4.1-mini | openai | 0.4 | completion_price=1.6；context_length=1047576；modalities=image+text+file→text |
-| 226 | thedrummer/unslopnemo-12b | thedrummer | 0.4 | completion_price=0.4；context_length=1024000；modalities=text |
-| 227 | xiaomi/mimo-v2.5 | xiaomi | 0.4 | completion_price=2；context_length=1000000；modalities=text+audio+image+video→text |
-| 228 | tencent/hy4 | tencent | 0.417 | completion_price=1.2505；context_length=1048576；modalities=text+image→text |
-| 229 | xiaomi/mimo-v2.6-pro | xiaomi | 0.435 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 230 | deepseek/deepseek-v4-flash-vision-exp | deepseek | 0.44 | completion_price=1.32；context_length=1048576；modalities=text+image→text |
-| 231 | morph/morph-v3-large:batch | morph | 0.45 | completion_price=0.95；context_length=262144；modalities=text |
-| 232 | qwen/qwen3-235b-a22b-thinking-2507 | qwen | 0.45 | completion_price=3.5；context_length=128000；modalities=text |
-| 233 | thinkingmachines/inkling-small | thinkingmachines | 0.45 | completion_price=1.2；context_length=524288；modalities=text+image+audio→text |
-| 234 | z-ai/glm-5.3:batch | z-ai | 0.45 | completion_price=2；context_length=1048576；modalities=text |
-| 235 | xiaomi/mimo-v2.5-pro | xiaomi | 0.48 | completion_price=1.8；context_length=1024000；modalities=text |
-| 236 | anthropic/claude-haiku-4.5:batch | anthropic | 0.5 | completion_price=2.5；context_length=200000；modalities=text+image+file→text |
-| 237 | bytedance-seed/seed-2-1-turbo | bytedance-seed | 0.5 | completion_price=2.5；context_length=262144；modalities=text+image+video→text |
-| 238 | bytedance-seed/seed-2.0-code | bytedance-seed | 0.5 | completion_price=3；context_length=262144；modalities=text+image+video→text |
-| 239 | deepseek/deepseek-r1-0528 | deepseek | 0.5 | completion_price=2.15；context_length=163840；modalities=text |
-| 240 | google/gemini-3-flash-preview | google | 0.5 | completion_price=3；context_length=1048576；modalities=text+image+file+audio+video→text |
-| 241 | google/gemini-3.1-flash-image | google | 0.5 | completion_price=3；context_length=131072；modalities=image+text |
-| 242 | google/gemini-3.1-flash-image-preview | google | 0.5 | completion_price=3；context_length=65536；modalities=image+text |
-| 243 | mistralai/mistral-large-2512 | mistralai | 0.5 | completion_price=1.5；context_length=262144；modalities=text+image+file→text |
-| 244 | openai/gpt-6.1-terra-pro:batch | openai | 0.5 | completion_price=2.5；context_length=1050000；modalities=file+image+text→text |
-| 245 | openai/gpt-6.1-terra:batch | openai | 0.5 | completion_price=2.5；context_length=1050000；modalities=file+image+text→text |
-| 246 | z-ai/glm-4.6 | z-ai | 0.5 | completion_price=2；context_length=204800；modalities=text |
-| 247 | z-ai/glm-5.2:batch | z-ai | 0.527 | completion_price=1.075；context_length=1048576；modalities=text |
-| 248 | moonshotai/kimi-k2.5 | moonshotai | 0.532 | completion_price=3.325；context_length=262144；modalities=text+image→text |
-| 249 | openai/o3-mini:batch | openai | 0.55 | completion_price=2.2；context_length=200000；modalities=text+file→text |
-| 250 | openai/o4-mini:batch | openai | 0.55 | completion_price=2.2；context_length=200000；modalities=image+text+file→text |
-| 251 | thedrummer/skyfall-36b-v2 | thedrummer | 0.55 | completion_price=0.8；context_length=32768；modalities=text |
-| 252 | moonshotai/kimi-k2 | moonshotai | 0.57 | completion_price=2.3；context_length=131072；modalities=text |
-| 253 | elorian/glimpse | elorian | 0.6 | completion_price=3；context_length=262144；modalities=text+image+video→text |
-| 254 | moonshotai/kimi-k2-0905 | moonshotai | 0.6 | completion_price=2.5；context_length=262144；modalities=text |
-| 255 | moonshotai/kimi-k2-thinking | moonshotai | 0.6 | completion_price=2.5；context_length=262144；modalities=text |
-| 256 | moonshotai/kimi-k2.7-code | moonshotai | 0.6 | completion_price=3.5；context_length=262144；modalities=text+image→text |
-| 257 | nvidia/nemotron-3-ultra-550b-a55b | nvidia | 0.6 | completion_price=2.4；context_length=262144；modalities=text |
-| 258 | openai/gpt-audio-mini | openai | 0.6 | completion_price=2.4；context_length=128000；modalities=text+audio |
-| 259 | qwen/qwen3.5-397b-a17b | qwen | 0.6 | completion_price=3.6；context_length=262144；modalities=text+image+video→text |
-| 260 | writer/palmyra-x5 | writer | 0.6 | completion_price=6；context_length=1040000；modalities=text |
-| 261 | z-ai/glm-4.5 | z-ai | 0.6 | completion_price=2.2；context_length=131072；modalities=text |
-| 262 | z-ai/glm-4.5v | z-ai | 0.6 | completion_price=1.8；context_length=65536；modalities=text+image→text |
-| 263 | z-ai/glm-4.7 | z-ai | 0.6 | completion_price=2.2；context_length=204800；modalities=text |
-| 264 | openai/gpt-5.1:batch | openai | 0.625 | completion_price=5；context_length=400000；modalities=image+text+file→text |
-| 265 | openai/gpt-5:batch | openai | 0.625 | completion_price=5；context_length=400000；modalities=text+image+file→text |
-| 266 | google/gemma-2-27b-it | google | 0.65 | completion_price=0.65；context_length=8192；modalities=text |
-| 267 | moonshotai/kimi-k2.6 | moonshotai | 0.65 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-| 268 | qwen/qwen-2.5-coder-32b-instruct | qwen | 0.66 | completion_price=1；context_length=32768；modalities=text |
-| 269 | aion-labs/aion-3.0-mini | aion-labs | 0.7 | completion_price=1.4；context_length=131072；modalities=text |
-| 270 | aion-labs/aion-3.5-mini | aion-labs | 0.7 | completion_price=1.4；context_length=262144；modalities=text |
-| 271 | mistralai/mistral-large-4-0 | mistralai | 0.7 | completion_price=2.1；context_length=1048576；modalities=text+image→text |
-| 272 | meta-llama/llama-3.3-70b-instruct | meta-llama | 0.71 | completion_price=0.71；context_length=131072；modalities=text |
-| 273 | meta-llama/llama-3.1-70b-instruct | meta-llama | 0.72 | completion_price=0.72；context_length=131072；modalities=text |
-| 274 | google/gemini-3.5-flash:batch | google | 0.75 | completion_price=4.5；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 275 | google/gemini-3.6-flash | google | 0.75 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 276 | google/gemini-3.7-flash | google | 0.75 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 277 | mistralai/mistral-medium-3-5:batch | mistralai | 0.75 | completion_price=3.75；context_length=262144；modalities=text+image+file→text |
-| 278 | openai/gpt-5.4-mini | openai | 0.75 | completion_price=4.5；context_length=400000；modalities=file+image+text→text |
-| 279 | ~google/gemini-flash-latest | ~google | 0.75 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 280 | ~openai/gpt-mini-latest | ~openai | 0.75 | completion_price=4.5；context_length=400000；modalities=file+image+text→text |
-| 281 | aion-labs/aion-2.0 | aion-labs | 0.8 | completion_price=1.6；context_length=131072；modalities=text |
-| 282 | aion-labs/aion-rp-llama-3.1-8b | aion-labs | 0.8 | completion_price=1.6；context_length=32768；modalities=text |
-| 283 | amazon/nova-pro-v1 | amazon | 0.8 | completion_price=3.2；context_length=300000；modalities=text+image→text |
-| 284 | morph/morph-v3-fast | morph | 0.8 | completion_price=1.2；context_length=262144；modalities=text |
-| 285 | qwen/qwen2.5-vl-72b-instruct | qwen | 0.8 | completion_price=1；context_length=128000；modalities=text+image→text |
-| 286 | unbiased/pareto-26.10 | unbiased | 0.8 | completion_price=3.2；context_length=1048576；modalities=text+image→text |
-| 287 | ~unbiased/pareto-latest | ~unbiased | 0.8 | completion_price=3.2；context_length=1048576；modalities=text+image→text |
-| 288 | google/gemini-3.8-flash | google | 0.825 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 289 | tencent/hy4-preview | tencent | 0.834 | completion_price=2.501；context_length=1048576；modalities=text |
-| 290 | relace/relace-apply-3 | relace | 0.85 | completion_price=1.25；context_length=256000；modalities=text |
-| 291 | sao10k/l3.1-euryale-70b | sao10k | 0.85 | completion_price=0.85；context_length=131072；modalities=text |
-| 292 | openai/gpt-5.2:batch | openai | 0.875 | completion_price=7；context_length=400000；modalities=file+image+text→text |
-| 293 | morph/morph-v3-large | morph | 0.9 | completion_price=1.9；context_length=262144；modalities=text |
-| 294 | sakana/sakana-namazu | sakana | 0.95 | completion_price=4；context_length=262144；modalities=text+image+file→text |
-| 295 | deepseek/deepseek-v4-pro | deepseek | 0.9553 | completion_price=1.9105；context_length=1048576；modalities=text |
-| 296 | anthropic/claude-haiku-4.5 | anthropic | 1 | completion_price=5；context_length=200000；modalities=text+image+file→text |
-| 297 | anthropic/claude-sonnet-5.5:batch | anthropic | 1 | completion_price=5；context_length=1000000；modalities=text+image+file→text |
-| 298 | anthropic/claude-sonnet-5:batch | anthropic | 1 | completion_price=5；context_length=1000000；modalities=text+image+file→text |
-| 299 | google/gemini-3.1-pro-preview:batch | google | 1 | completion_price=6；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 300 | google/gemini-4-argon:batch | google | 1 | completion_price=5；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 301 | google/gemini-4-carbon:batch | google | 1 | completion_price=5；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 302 | nousresearch/hermes-4-405b | nousresearch | 1 | completion_price=3；context_length=131072；modalities=text |
-| 303 | openai/gpt-3.5-turbo-0613 | openai | 1 | completion_price=2；context_length=4095；modalities=text |
-| 304 | openai/gpt-4.1:batch | openai | 1 | completion_price=4；context_length=1047576；modalities=image+text+file→text |
-| 305 | openai/gpt-5.6-terra-pro:batch | openai | 1 | completion_price=6；context_length=1050000；modalities=file+image+text→text |
-| 306 | openai/gpt-5.6-terra:batch | openai | 1 | completion_price=6；context_length=1050000；modalities=file+image+text→text |
-| 307 | openai/gpt-6-sol-pro:batch | openai | 1 | completion_price=5；context_length=1050000；modalities=file+image+text→text |
-| 308 | openai/gpt-6-sol:batch | openai | 1 | completion_price=5；context_length=1050000；modalities=file+image+text→text |
-| 309 | openai/gpt-6.1-sol-pro:batch | openai | 1 | completion_price=5；context_length=1050000；modalities=file+image+text→text |
-| 310 | openai/gpt-6.1-sol:batch | openai | 1 | completion_price=5；context_length=1050000；modalities=file+image+text→text |
-| 311 | openai/gpt-6.1-terra | openai | 1 | completion_price=5；context_length=1050000；modalities=file+image+text→text |
-| 312 | openai/gpt-6.1-terra-pro | openai | 1 | completion_price=5；context_length=1050000；modalities=file+image+text→text |
-| 313 | openai/o3:batch | openai | 1 | completion_price=4；context_length=200000；modalities=image+text+file→text |
-| 314 | perplexity/sonar | perplexity | 1 | completion_price=1；context_length=127072；modalities=text+image→text |
-| 315 | relace/relace-search | relace | 1 | completion_price=3；context_length=256000；modalities=text |
-| 316 | stepfun/step-5-preview | stepfun | 1 | completion_price=2.7；context_length=1000000；modalities=text+image+video→text |
-| 317 | thinkingmachines/inkling | thinkingmachines | 1 | completion_price=4.05；context_length=524288；modalities=text+image+audio→text |
-| 318 | x-ai/grok-4.3:batch | x-ai | 1 | completion_price=2；context_length=1000000；modalities=text+image+file→text |
-| 319 | x-ai/grok-build-0.1 | x-ai | 1 | completion_price=2；context_length=256000；modalities=text+image+file→text |
-| 320 | z-ai/glm-5 | z-ai | 1 | completion_price=3.2；context_length=204800；modalities=text |
-| 321 | ~openai/gpt-terra-latest | ~openai | 1 | completion_price=5；context_length=1050000；modalities=file+image+text→text |
-| 322 | baidu/ernie-light-dt-1.0-intl | baidu | 1.13 | completion_price=3.94；context_length=1024000；modalities=text |
-| 323 | qwen/qwen3.8-max-0902:batch | qwen | 1.15 | completion_price=3.45；context_length=262144；modalities=text+image+video→text |
-| 324 | z-ai/glm-5-turbo | z-ai | 1.2 | completion_price=4；context_length=202752；modalities=text |
-| 325 | z-ai/glm-5v-turbo | z-ai | 1.2 | completion_price=4；context_length=202752；modalities=image+text+video→text |
-| 326 | google/gemini-2.5-pro | google | 1.25 | completion_price=10；context_length=1048576；modalities=text+image+file+audio+video→text |
-| 327 | google/gemini-2.5-pro-preview | google | 1.25 | completion_price=10；context_length=1048576；modalities=file+image+text+audio→text |
-| 328 | meta/muse-spark-1.1 | meta | 1.25 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 329 | meta/muse-spark-1.2 | meta | 1.25 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 330 | meta/muse-spark-1.3 | meta | 1.25 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 331 | meta/muse-spark-open | meta | 1.25 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 332 | openai/gpt-4o:batch | openai | 1.25 | completion_price=5；context_length=128000；modalities=text+image+file→text |
-| 333 | openai/gpt-5 | openai | 1.25 | completion_price=10；context_length=400000；modalities=text+image+file→text |
-| 334 | openai/gpt-5.1 | openai | 1.25 | completion_price=10；context_length=400000；modalities=image+text+file→text |
-| 335 | openai/gpt-5.1-codex | openai | 1.25 | completion_price=10；context_length=400000；modalities=text+image→text |
-| 336 | openai/gpt-5.1-codex-max | openai | 1.25 | completion_price=10；context_length=400000；modalities=text+image→text |
-| 337 | openai/gpt-5.4:batch | openai | 1.25 | completion_price=7.5；context_length=1050000；modalities=text+image+file→text |
-| 338 | x-ai/grok-4.20 | x-ai | 1.25 | completion_price=2.5；context_length=2000000；modalities=text+image+file→text |
-| 339 | x-ai/grok-4.20-multi-agent | x-ai | 1.25 | completion_price=2.5；context_length=2000000；modalities=text+image+file→text |
-| 340 | x-ai/grok-4.3 | x-ai | 1.25 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
-| 341 | z-ai/glm-5.1 | z-ai | 1.33 | completion_price=4.18；context_length=204800；modalities=text |
-| 342 | qwen/qwen3.7-max | qwen | 1.475 | completion_price=4.425；context_length=1000000；modalities=text |
-| 343 | anthropic/claude-sonnet-4.5:batch | anthropic | 1.5 | completion_price=7.5；context_length=1000000；modalities=text+image+file→text |
-| 344 | anthropic/claude-sonnet-4.6:batch | anthropic | 1.5 | completion_price=7.5；context_length=1000000；modalities=text+image+file→text |
-| 345 | google/gemini-3.5-flash | google | 1.5 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 346 | google/gemini-nano-banana-2.1 | google | 1.5 | completion_price=7.5；context_length=65536；modalities=image+text |
-| 347 | google/gemini-omni-1.1-flash | google | 1.5 | completion_price=9；context_length=131072；modalities=text+image+video→text+video |
-| 348 | google/gemini-omni-1.2-flash | google | 1.5 | completion_price=9；context_length=131072；modalities=text+image+video→text+video |
-| 349 | mistralai/mistral-medium-3-5 | mistralai | 1.5 | completion_price=7.5；context_length=262144；modalities=text+image+file→text |
-| 350 | x-ai/grok-4.6:batch | x-ai | 1.6 | completion_price=4.8；context_length=500000；modalities=text+image+file→text |
-| 351 | x-ai/grok-4.7:batch | x-ai | 1.6 | completion_price=4.8；context_length=500000；modalities=text+image+file→text |
-| 352 | openai/gpt-5.2 | openai | 1.75 | completion_price=14；context_length=400000；modalities=file+image+text→text |
-| 353 | openai/gpt-5.2-chat | openai | 1.75 | completion_price=14；context_length=128000；modalities=file+image+text→text |
-| 354 | openai/gpt-5.2-codex | openai | 1.75 | completion_price=14；context_length=400000；modalities=text+image→text |
-| 355 | openai/gpt-5.3-codex | openai | 1.75 | completion_price=14；context_length=400000；modalities=text+image+file→text |
-| 356 | anthropic/claude-opus-5.5:batch | anthropic | 2 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 357 | anthropic/claude-sonnet-5 | anthropic | 2 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 358 | anthropic/claude-sonnet-5.5 | anthropic | 2 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 359 | google/gemini-3-pro-image | google | 2 | completion_price=12；context_length=131072；modalities=image+text |
-| 360 | google/gemini-3-pro-image-preview | google | 2 | completion_price=12；context_length=65536；modalities=image+text |
-| 361 | google/gemini-3.1-pro-preview | google | 2 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 362 | google/gemini-3.1-pro-preview-customtools | google | 2 | completion_price=12；context_length=1048576；modalities=text+audio+image+video+file→text |
-| 363 | google/gemini-4-argon | google | 2 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 364 | google/gemini-4-carbon | google | 2 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 365 | mistralai/mistral-large | mistralai | 2 | completion_price=6；context_length=128000；modalities=text+file→text |
-| 366 | mistralai/mistral-large-2407 | mistralai | 2 | completion_price=6；context_length=131072；modalities=text+file→text |
-| 367 | mistralai/mixtral-8x22b-instruct | mistralai | 2 | completion_price=6；context_length=65536；modalities=text+file→text |
-| 368 | moonshotai/kimi-k3.1-pro | moonshotai | 2 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 369 | openai/gpt-4.1 | openai | 2 | completion_price=8；context_length=1047576；modalities=image+text+file→text |
-| 370 | openai/gpt-5.6-sol-pro:batch | openai | 2 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 371 | openai/gpt-5.6-sol:batch | openai | 2 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 372 | openai/gpt-5.6-terra | openai | 2 | completion_price=12；context_length=1050000；modalities=file+image+text→text |
-| 373 | openai/gpt-5.6-terra-pro | openai | 2 | completion_price=12；context_length=1050000；modalities=file+image+text→text |
-| 374 | openai/gpt-6-sol | openai | 2 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 375 | openai/gpt-6-sol-pro | openai | 2 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 376 | openai/gpt-6.1-sol | openai | 2 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 377 | openai/gpt-6.1-sol-pro | openai | 2 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 378 | openai/o3 | openai | 2 | completion_price=8；context_length=200000；modalities=image+text+file→text |
-| 379 | perplexity/sonar-deep-research | perplexity | 2 | completion_price=8；context_length=128000；modalities=text |
-| 380 | perplexity/sonar-reasoning-pro | perplexity | 2 | completion_price=8；context_length=128000；modalities=text+image→text |
-| 381 | qwen/qwen3.8-2.4t-a95b | qwen | 2 | completion_price=6；context_length=1048576；modalities=text |
-| 382 | qwen/qwen3.8-max-0902 | qwen | 2 | completion_price=6；context_length=1000000；modalities=text+image+video→text |
-| 383 | sakana/fugu-max | sakana | 2 | completion_price=6；context_length=1000000；modalities=text+image+file→text |
-| 384 | x-ai/grok-4.5 | x-ai | 2 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 385 | x-ai/grok-4.6 | x-ai | 2 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 386 | x-ai/grok-4.7 | x-ai | 2 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 387 | ~anthropic/claude-sonnet-latest | ~anthropic | 2 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 388 | ~google/gemini-pro-latest | ~google | 2 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 389 | ~openai/gpt-sol-latest | ~openai | 2 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 390 | ~x-ai/grok-latest | ~x-ai | 2 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 391 | moonshotai/kimi-k3:batch | moonshotai | 2.28 | completion_price=11.4；context_length=1048576；modalities=text+image+video→text |
-| 392 | amazon/nova-premier-v1 | amazon | 2.5 | completion_price=12.5；context_length=1000000；modalities=text+image→text |
-| 393 | anthracite-org/magnum-v4-72b | anthracite-org | 2.5 | completion_price=5；context_length=32768；modalities=text |
-| 394 | anthropic/claude-opus-4.5:batch | anthropic | 2.5 | completion_price=12.5；context_length=200000；modalities=file+image+text→text |
-| 395 | anthropic/claude-opus-4.6:batch | anthropic | 2.5 | completion_price=12.5；context_length=1000000；modalities=text+image+file→text |
-| 396 | anthropic/claude-opus-4.7:batch | anthropic | 2.5 | completion_price=12.5；context_length=1000000；modalities=text+image+file→text |
-| 397 | anthropic/claude-opus-4.8:batch | anthropic | 2.5 | completion_price=12.5；context_length=1000000；modalities=text+image+file→text |
-| 398 | anthropic/claude-opus-5:batch | anthropic | 2.5 | completion_price=12.5；context_length=1000000；modalities=text+image+file→text |
-| 399 | cohere/command-a | cohere | 2.5 | completion_price=10；context_length=256000；modalities=text |
-| 400 | cohere/command-r-plus-08-2024 | cohere | 2.5 | completion_price=10；context_length=128000；modalities=text |
-| 401 | openai/gpt-4o | openai | 2.5 | completion_price=10；context_length=128000；modalities=text+image+file→text |
-| 402 | openai/gpt-4o-2024-08-06 | openai | 2.5 | completion_price=10；context_length=128000；modalities=text+image+file→text |
-| 403 | openai/gpt-4o-2024-11-20 | openai | 2.5 | completion_price=10；context_length=128000；modalities=text+image+file→text |
-| 404 | openai/gpt-5-image-mini | openai | 2.5 | completion_price=2；context_length=400000；modalities=file+image+text→image+text |
-| 405 | openai/gpt-5.4 | openai | 2.5 | completion_price=15；context_length=1050000；modalities=text+image+file→text |
-| 406 | openai/gpt-5.5:batch | openai | 2.5 | completion_price=15；context_length=1050000；modalities=file+image+text→text |
-| 407 | openai/gpt-audio | openai | 2.5 | completion_price=10；context_length=128000；modalities=text+audio |
-| 408 | unbiased/pareto-26.9 | unbiased | 2.5 | completion_price=7.5；context_length=262144；modalities=text+image→text |
-| 409 | z-ai/glm-5.3-prime | z-ai | 2.8 | completion_price=8.8；context_length=1000000；modalities=text |
-| 410 | aion-labs/aion-3.0 | aion-labs | 3 | completion_price=6；context_length=131072；modalities=text |
-| 411 | aion-labs/aion-3.5 | aion-labs | 3 | completion_price=6；context_length=262144；modalities=text |
-| 412 | anthropic/claude-sonnet-4.5 | anthropic | 3 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 413 | anthropic/claude-sonnet-4.6 | anthropic | 3 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 414 | fireworks/ember-1 | fireworks | 3 | completion_price=15；context_length=1048576；modalities=text+image→text |
-| 415 | openai/gpt-3.5-turbo-16k | openai | 3 | completion_price=4；context_length=16385；modalities=text |
-| 416 | perplexity/sonar-pro | perplexity | 3 | completion_price=15；context_length=200000；modalities=text+image→text |
-| 417 | perplexity/sonar-pro-search | perplexity | 3 | completion_price=15；context_length=200000；modalities=text+image→text |
-| 418 | anthropic/claude-fable-5.2:batch | anthropic | 4 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 419 | anthropic/claude-opus-5.5 | anthropic | 4 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 420 | meta/muse-wonder | meta | 4 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 421 | openai/gpt-5.6-sol | openai | 4 | completion_price=20；context_length=1050000；modalities=file+image+text→text |
-| 422 | openai/gpt-5.6-sol-pro | openai | 4 | completion_price=20；context_length=1050000；modalities=file+image+text→text |
-| 423 | qwen/qwen3.8-max-prime | qwen | 4 | completion_price=12；context_length=1000000；modalities=text+image+video→text |
-| 424 | ~anthropic/claude-opus-latest | ~anthropic | 4 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 425 | xiaomi/mimo-v2.6-pro-ultraspeed | xiaomi | 4.35 | completion_price=8.7；context_length=1048576；modalities=text+image+video+audio→text |
-| 426 | anthropic/claude-fable-5.1:batch | anthropic | 5 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 427 | anthropic/claude-fable-5:batch | anthropic | 5 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 428 | anthropic/claude-opus-4.5 | anthropic | 5 | completion_price=25；context_length=200000；modalities=file+image+text→text |
-| 429 | anthropic/claude-opus-4.6 | anthropic | 5 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 430 | anthropic/claude-opus-4.7 | anthropic | 5 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 431 | anthropic/claude-opus-4.8 | anthropic | 5 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 432 | anthropic/claude-opus-5 | anthropic | 5 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 433 | openai/gpt-4-turbo:batch | openai | 5 | completion_price=15；context_length=128000；modalities=text+image→text |
-| 434 | openai/gpt-4o-2024-05-13 | openai | 5 | completion_price=15；context_length=128000；modalities=text+image+file→text |
-| 435 | openai/gpt-5.5 | openai | 5 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
-| 436 | openai/gpt-6-astra-pro:batch | openai | 5 | completion_price=25；context_length=1050000；modalities=file+image+text→text |
-| 437 | openai/gpt-6-astra:batch | openai | 5 | completion_price=25；context_length=1050000；modalities=file+image+text→text |
-| 438 | openai/gpt-chat-latest | openai | 5 | completion_price=30；context_length=400000；modalities=text+image+file→text |
-| 439 | sakana/fugu-ultra | sakana | 5 | completion_price=30；context_length=1000000；modalities=text+image→text |
-| 440 | sakana/fugu-ultra-v2 | sakana | 5 | completion_price=30；context_length=1000000；modalities=text+image+file→text |
-| 441 | anthropic/claude-opus-4.1:batch | anthropic | 7.5 | completion_price=37.5；context_length=200000；modalities=image+text+file→text |
-| 442 | openai/gpt-5-pro:batch | openai | 7.5 | completion_price=60；context_length=400000；modalities=image+text+file→text |
-| 443 | anthropic/claude-fable-5.2 | anthropic | 8 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 444 | openai/gpt-5.4-image-2 | openai | 8 | completion_price=15；context_length=272000；modalities=image+text+file→image+text |
-| 445 | ~anthropic/claude-fable-latest | ~anthropic | 8 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 446 | anthropic/claude-fable-5 | anthropic | 10 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 447 | anthropic/claude-fable-5.1 | anthropic | 10 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 448 | openai/gpt-5-image | openai | 10 | completion_price=10；context_length=400000；modalities=image+text+file→image+text |
-| 449 | openai/gpt-6-astra | openai | 10 | completion_price=50；context_length=1050000；modalities=file+image+text→text |
-| 450 | openai/gpt-6-astra-pro | openai | 10 | completion_price=50；context_length=1050000；modalities=file+image+text→text |
-| 451 | ~openai/gpt-astra-latest | ~openai | 10 | completion_price=50；context_length=1050000；modalities=file+image+text→text |
-| 452 | openai/gpt-5.2-pro:batch | openai | 10.5 | completion_price=84；context_length=400000；modalities=image+text+file→text |
-| 453 | anthropic/claude-opus-4.1 | anthropic | 15 | completion_price=75；context_length=200000；modalities=image+text+file→text |
-| 454 | openai/gpt-5-pro | openai | 15 | completion_price=120；context_length=400000；modalities=image+text+file→text |
-| 455 | openai/gpt-5.4-pro:batch | openai | 15 | completion_price=90；context_length=1050000；modalities=text+image+file→text |
-| 456 | openai/gpt-5.5-pro:batch | openai | 15 | completion_price=90；context_length=1050000；modalities=file+image+text→text |
-| 457 | openai/o3-pro | openai | 20 | completion_price=80；context_length=200000；modalities=text+file+image→text |
-| 458 | openai/gpt-5.2-pro | openai | 21 | completion_price=168；context_length=400000；modalities=image+text+file→text |
-| 459 | openai/gpt-4 | openai | 30 | completion_price=60；context_length=8191；modalities=text |
-| 460 | openai/gpt-5.4-pro | openai | 30 | completion_price=180；context_length=1050000；modalities=text+image+file→text |
-| 461 | openai/gpt-5.5-pro | openai | 30 | completion_price=180；context_length=1050000；modalities=file+image+text→text |
+| 17 | z-ai/glm-5.2 | z-ai | 0.007 | completion_price=6.8；context_length=1048576；modalities=text |
+| 18 | inclusionai/ling-3.0-tiny | inclusionai | 0.015 | completion_price=0.045；context_length=262144；modalities=text |
+| 19 | meta-llama/llama-3.1-8b-instruct | meta-llama | 0.02 | completion_price=0.04；context_length=131072；modalities=text |
+| 20 | inclusionai/ling-3.0-flash | inclusionai | 0.021 | completion_price=0.063；context_length=262144；modalities=text |
+| 21 | ~deepseek/deepseek-flash-latest | ~deepseek | 0.022 | completion_price=0.4；context_length=1048576；modalities=text+image→text |
+| 22 | openai/gpt-oss-20b:batch | openai | 0.024 | completion_price=0.112；context_length=131072；modalities=text |
+| 23 | nex-agi/nex-n2.5-mini | nex-agi | 0.025 | completion_price=0.1；context_length=262144；modalities=text+image→text |
+| 24 | openai/gpt-5-nano:batch | openai | 0.025 | completion_price=0.2；context_length=400000；modalities=text+image+file→text |
+| 25 | meta-llama/llama-3.2-1b-instruct | meta-llama | 0.027 | completion_price=0.201；context_length=60000；modalities=text |
+| 26 | mistralai/mistral-nemo | mistralai | 0.029 | completion_price=0.03；context_length=131072；modalities=text |
+| 27 | openai/gpt-oss-120b:batch | openai | 0.0296 | completion_price=0.136；context_length=131072；modalities=text |
+| 28 | inference-net/schematron-v2-turbo | inference-net | 0.03 | completion_price=0.15；context_length=128000；modalities=text |
+| 29 | openai/gpt-oss-20b | openai | 0.03 | completion_price=0.13；context_length=131072；modalities=text |
+| 30 | qwen/qwen3.7-flash | qwen | 0.03 | completion_price=0.13；context_length=1000000；modalities=text+image+video→text |
+| … | *（本榜共 460 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
-**以下 8 行在来源榜单上无均值/无名次**（仅按来源的覆盖度等次序列出，**不构成排名**，请勿当作第 462 名之后的名次）：
+**以下 8 行在来源榜单上无均值/无名次**（仅按来源的覆盖度等次序列出，**不构成排名**，请勿当作第 461 名之后的名次）：
 
 | 模型 | 机构 | 分数 | 备注 |
 |---|---|---|---|
@@ -11368,8 +11311,8 @@
 
 ### Artificial Analysis · 智能指数（经 OpenRouter 目录聚合）
 
-- **指标**：Artificial Analysis 智能指数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.intelligence_index` 的条目 91 条，**按 base slug 去重 `:batch`/`:free` 变体后 56 个模型**（移除 35 个变体），按该指数降序取前 30 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
+- **指标**：Artificial Analysis 智能指数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.intelligence_index` 的条目 92 条，**按 base slug 去重 `:batch`/`:free` 变体后 56 个模型**（移除 36 个变体），按该指数降序取前 56 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -11382,7 +11325,7 @@
 | 7 | openai/gpt-6.1-terra | openai | 51.3 | completion_price=5；context_length=1050000；modalities=file+image+text→text |
 | 8 | google/gemini-4-argon | google | 50.4 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
 | 9 | anthropic/claude-fable-5.1 | anthropic | 50.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 10 | moonshotai/kimi-k3.1-pro | moonshotai | 46.5 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
+| 10 | moonshotai/kimi-k3.1-pro | moonshotai | 46.5 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
 | 11 | anthropic/claude-opus-5 | anthropic | 44.2 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 12 | openai/gpt-6-sol | openai | 44.2 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
 | 13 | meta/muse-wonder | meta | 43.6 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
@@ -11397,24 +11340,25 @@
 | 22 | google/gemini-3.8-flash | google | 30.8 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 23 | thinkingmachines/inkling-2-small:free | thinkingmachines | 30.6 | completion_price=0；context_length=1048576；modalities=text+image→text |
 | 24 | xiaomi/mimo-v2.6-pro | xiaomi | 29.9 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 25 | minimax/minimax-m3.1-flash | minimax | 29.1 | completion_price=0.6；context_length=1048576；modalities=text+image+video→text |
-| 26 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 28.6 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
+| 25 | minimax/minimax-m3.1-flash | minimax | 29.1 | completion_price=0.3；context_length=1048576；modalities=text+image+video→text |
+| 26 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 28.6 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
 | 27 | stepfun/step-5-preview | stepfun | 28.5 | completion_price=2.7；context_length=1000000；modalities=text+image+video→text |
 | 28 | upstage/solar-pro4 | upstage | 28.2 | completion_price=0.6；context_length=524288；modalities=text |
 | 29 | openai/gpt-6-luna | openai | 27.9 | completion_price=0.5；context_length=1050000；modalities=file+image+text→text |
 | 30 | z-ai/glm-5.3-flash | z-ai | 27.8 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
+| … | *（本榜共 56 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Artificial Analysis · 编码指数（经 OpenRouter 目录聚合）
 
-- **指标**：Artificial Analysis 编码指数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.coding_index` 的条目 169 条，**按 base slug 去重 `:batch`/`:free` 变体后 119 个模型**（移除 50 个变体），按该指数降序取前 30 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
+- **指标**：Artificial Analysis 编码指数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.coding_index` 的条目 169 条，**按 base slug 去重 `:batch`/`:free` 变体后 119 个模型**（移除 50 个变体），按该指数降序取前 119 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | anthropic/claude-fable-5.1 | anthropic | 80.7 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 2 | openai/gpt-5.6-sol | openai | 78.3 | completion_price=20；context_length=1050000；modalities=file+image+text→text |
+| 2 | openai/gpt-5.6-sol | openai | 78.3 | completion_price=22；context_length=1050000；modalities=file+image+text→text |
 | 3 | anthropic/claude-opus-5 | anthropic | 78.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 4 | openai/gpt-6-astra | openai | 76.9 | completion_price=50；context_length=1050000；modalities=file+image+text→text |
 | 5 | openai/gpt-5.6-terra | openai | 76.7 | completion_price=12；context_length=1050000；modalities=file+image+text→text |
@@ -11443,13 +11387,14 @@
 | 28 | deepseek/deepseek-v4-pro-0813 | deepseek | 68.8 | completion_price=4.44；context_length=1048576；modalities=text |
 | 29 | google/gemini-3.1-pro-preview | google | 68.8 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
 | 30 | z-ai/glm-5.2 | z-ai | 68.8 | completion_price=6.8；context_length=1048576；modalities=text |
+| … | *（本榜共 119 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Artificial Analysis · Agent 指数（经 OpenRouter 目录聚合）
 
-- **指标**：Artificial Analysis Agent 指数（越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.agentic_index` 的条目 137 条，**按 base slug 去重 `:batch`/`:free` 变体后 94 个模型**（移除 43 个变体），按该指数降序取前 30 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
+- **指标**：Artificial Analysis Agent 指数（越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录中带 `benchmarks.artificial_analysis.agentic_index` 的条目 137 条，**按 base slug 去重 `:batch`/`:free` 变体后 94 个模型**（移除 43 个变体），按该指数降序取前 94 名。**rank 语义**：源方该指数只给分值、不给名次，本表 `rank` 是按该指数降序排列的位次（声明过的排序键），同分按 model id 字典序。**口径**：Artificial Analysis 是第三方独立评测，经 OpenRouter 目录聚合转发，不是 OpenRouter 自评测；与本报告其余榜单不可横向比较。extra 含其余两个 AA 指数、输出价、上下文长度、是否免费。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -11464,7 +11409,7 @@
 | 9 | anthropic/claude-fable-5 | anthropic | 50.7 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
 | 10 | qwen/qwen3.8-2.4t-a95b | qwen | 50.1 | completion_price=6；context_length=1048576；modalities=text |
 | 11 | deepseek/deepseek-v4-flash-vision-exp | deepseek | 47.5 | completion_price=1.32；context_length=1048576；modalities=text+image→text |
-| 12 | openai/gpt-5.6-sol | openai | 47.4 | completion_price=20；context_length=1050000；modalities=file+image+text→text |
+| 12 | openai/gpt-5.6-sol | openai | 47.4 | completion_price=22；context_length=1050000；modalities=file+image+text→text |
 | 13 | qwen/qwen3.8-27b | qwen | 45.8 | completion_price=1.875；context_length=1048575；modalities=text+image+video→text |
 | 14 | anthropic/claude-sonnet-5 | anthropic | 43.6 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
 | 15 | meta/muse-spark-1.2 | meta | 43.2 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
@@ -11483,578 +11428,554 @@
 | 28 | minimax/minimax-m3 | minimax | 29.5 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
 | 29 | moonshotai/kimi-k3 | moonshotai | 29.3 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
 | 30 | google/gemini-3.6-flash | google | 29.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| … | *（本榜共 94 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
-### Design Arena · models/website（123 个模型）
+### Design Arena · models/website（124 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 174 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 123 个模型**（移除 51 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
-
-| # | 模型 | 机构 | 分数 | 备注 |
-|---:|---|---|---:|---|
-| 1 | meta/muse-wonder | meta | 1368.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 2 | meta/muse-spark-1.3 | meta | 1352.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 3 | moonshotai/kimi-k3 | moonshotai | 1331.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 4 | anthropic/claude-opus-5.5 | anthropic | 1324.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 5 | moonshotai/kimi-k3.1-pro | moonshotai | 1320.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 6 | anthropic/claude-sonnet-5.5 | anthropic | 1315.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 7 | google/gemini-4-argon | google | 1314.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 8 | anthropic/claude-fable-5.2 | anthropic | 1310.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 9 | meta/muse-spark-1.2 | meta | 1310.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 10 | openai/gpt-6.1-sol | openai | 1309.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 11 | anthropic/claude-fable-5.1 | anthropic | 1306.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 12 | anthropic/claude-opus-5 | anthropic | 1305.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 13 | xiaomi/mimo-v2.6-pro | xiaomi | 1304.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 14 | meta/muse-spark-open | meta | 1302.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 15 | google/gemini-3.7-flash | google | 1299.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 16 | google/gemini-3.8-flash | google | 1296.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 17 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1295.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 18 | google/gemini-3.6-flash | google | 1294.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 19 | anthropic/claude-fable-5 | anthropic | 1291.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 20 | z-ai/glm-5.1 | z-ai | 1290.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 21 | anthropic/claude-opus-4.6 | anthropic | 1288.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 22 | z-ai/glm-5.3 | z-ai | 1285.0 | completion_price=1.4；context_length=1048576；modalities=text |
-| 23 | x-ai/grok-4.6 | x-ai | 1283.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 24 | anthropic/claude-sonnet-4.6 | anthropic | 1281.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 25 | z-ai/glm-5.2 | z-ai | 1280.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 26 | x-ai/grok-4.5 | x-ai | 1276.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 27 | qwen/qwen3.7-max | qwen | 1271.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 28 | anthropic/claude-sonnet-5 | anthropic | 1268.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 29 | meta/muse-spark-1.1 | meta | 1267.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 30 | moonshotai/kimi-k2.6 | moonshotai | 1266.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-
----
-
-### Design Arena · models/codecategories（118 个模型）
-
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 168 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 118 个模型**（移除 50 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 177 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 124 个模型**（移除 53 个变体），本表按源方 `rank` 升序取前 124 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | meta/muse-wonder | meta | 1382.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 2 | anthropic/claude-opus-5.5 | anthropic | 1381.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 3 | openai/gpt-6.1-sol | openai | 1354.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 4 | moonshotai/kimi-k3.1-pro | moonshotai | 1350.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 5 | moonshotai/kimi-k3 | moonshotai | 1347.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 6 | anthropic/claude-sonnet-5.5 | anthropic | 1346.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 7 | meta/muse-spark-1.3 | meta | 1345.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 8 | anthropic/claude-fable-5.2 | anthropic | 1344.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 9 | anthropic/claude-fable-5.1 | anthropic | 1329.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 10 | google/gemini-4-argon | google | 1323.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 11 | anthropic/claude-opus-5 | anthropic | 1318.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 12 | xiaomi/mimo-v2.6-pro | xiaomi | 1310.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 13 | meta/muse-spark-1.2 | meta | 1307.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 14 | anthropic/claude-fable-5 | anthropic | 1304.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 15 | google/gemini-3.7-flash | google | 1301.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 16 | meta/muse-spark-open | meta | 1297.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 17 | google/gemini-3.8-flash | google | 1296.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 18 | z-ai/glm-5.3 | z-ai | 1289.0 | completion_price=1.4；context_length=1048576；modalities=text |
-| 19 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1288.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 20 | x-ai/grok-4.6 | x-ai | 1285.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 21 | anthropic/claude-opus-4.6 | anthropic | 1283.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 22 | google/gemini-3.6-flash | google | 1283.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 23 | z-ai/glm-5.2 | z-ai | 1279.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 24 | anthropic/claude-haiku-5.5 | anthropic | 1277.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
-| 25 | z-ai/glm-5.3-flash | z-ai | 1273.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
-| 26 | meta/muse-spark-1.1 | meta | 1271.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 27 | anthropic/claude-sonnet-4.6 | anthropic | 1270.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 28 | qwen/qwen3.7-max | qwen | 1269.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 1 | meta/muse-wonder | meta | 1367.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 2 | meta/muse-spark-1.3 | meta | 1351.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 3 | anthropic/claude-fable-5.2 | anthropic | 1341.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
+| 4 | moonshotai/kimi-k3 | moonshotai | 1329.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 5 | anthropic/claude-opus-5.5 | anthropic | 1323.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 6 | moonshotai/kimi-k3.1-pro | moonshotai | 1319.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 7 | anthropic/claude-sonnet-5.5 | anthropic | 1313.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 8 | google/gemini-4-argon | google | 1313.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 9 | meta/muse-spark-1.2 | meta | 1309.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 10 | openai/gpt-6.1-sol | openai | 1308.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 11 | anthropic/claude-fable-5.1 | anthropic | 1304.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 12 | anthropic/claude-opus-5 | anthropic | 1303.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 13 | xiaomi/mimo-v2.6-pro | xiaomi | 1303.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
+| 14 | meta/muse-spark-open | meta | 1301.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 15 | google/gemini-3.7-flash | google | 1298.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 16 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1296.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| 17 | google/gemini-3.8-flash | google | 1295.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 18 | google/gemini-3.6-flash | google | 1293.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 19 | anthropic/claude-fable-5 | anthropic | 1290.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 20 | z-ai/glm-5.1 | z-ai | 1290.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 21 | anthropic/claude-opus-4.6 | anthropic | 1286.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 22 | google/gemini-4-carbon | google | 1285.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 23 | z-ai/glm-5.3 | z-ai | 1284.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 24 | x-ai/grok-4.6 | x-ai | 1282.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 25 | anthropic/claude-sonnet-4.6 | anthropic | 1279.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
+| 26 | z-ai/glm-5.2 | z-ai | 1278.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 27 | x-ai/grok-4.5 | x-ai | 1276.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 28 | qwen/qwen3.7-max | qwen | 1270.0 | completion_price=4.425；context_length=1000000；modalities=text |
 | 29 | anthropic/claude-sonnet-5 | anthropic | 1268.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 30 | x-ai/grok-4.7 | x-ai | 1268.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 30 | meta/muse-spark-1.1 | meta | 1265.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| … | *（本榜共 124 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
-### Design Arena · models/gamedev（117 个模型）
+### Design Arena · models/codecategories（119 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 167 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 117 个模型**（移除 50 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 171 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 119 个模型**（移除 52 个变体），本表按源方 `rank` 升序取前 119 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-opus-5.5 | anthropic | 1429.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 2 | openai/gpt-6.1-sol | openai | 1409.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1407.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 4 | meta/muse-wonder | meta | 1406.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 5 | anthropic/claude-fable-5.2 | anthropic | 1394.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 6 | anthropic/claude-sonnet-5.5 | anthropic | 1394.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 1 | meta/muse-wonder | meta | 1394.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 2 | anthropic/claude-opus-5.5 | anthropic | 1386.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 3 | anthropic/claude-fable-5.2 | anthropic | 1374.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
+| 4 | openai/gpt-6.1-sol | openai | 1361.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 5 | meta/muse-spark-1.3 | meta | 1354.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 6 | moonshotai/kimi-k3 | moonshotai | 1352.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 7 | moonshotai/kimi-k3.1-pro | moonshotai | 1351.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 8 | anthropic/claude-sonnet-5.5 | anthropic | 1347.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 9 | anthropic/claude-fable-5.1 | anthropic | 1331.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 10 | google/gemini-4-argon | google | 1327.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 11 | google/gemini-4-carbon | google | 1325.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 12 | anthropic/claude-opus-5 | anthropic | 1318.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 13 | xiaomi/mimo-v2.6-pro | xiaomi | 1317.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
+| 14 | meta/muse-spark-1.2 | meta | 1308.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 15 | meta/muse-spark-open | meta | 1303.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 16 | anthropic/claude-fable-5 | anthropic | 1302.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 17 | google/gemini-3.7-flash | google | 1299.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 18 | google/gemini-3.8-flash | google | 1294.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 19 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1287.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| 20 | z-ai/glm-5.3 | z-ai | 1285.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 21 | x-ai/grok-4.6 | x-ai | 1281.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 22 | google/gemini-3.6-flash | google | 1280.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 23 | anthropic/claude-opus-4.6 | anthropic | 1279.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 24 | anthropic/claude-haiku-5.5 | anthropic | 1278.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
+| 25 | z-ai/glm-5.2 | z-ai | 1278.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 26 | anthropic/claude-sonnet-5 | anthropic | 1268.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 27 | z-ai/glm-5.3-flash | z-ai | 1268.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
+| 28 | anthropic/claude-sonnet-4.6 | anthropic | 1267.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
+| 29 | meta/muse-spark-1.1 | meta | 1267.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 30 | x-ai/grok-4.7 | x-ai | 1267.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| … | *（本榜共 119 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Design Arena · models/gamedev（118 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 170 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 118 个模型**（移除 52 个变体），本表按源方 `rank` 升序取前 118 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1427.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 2 | openai/gpt-6.1-sol | openai | 1407.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 3 | meta/muse-wonder | meta | 1407.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 4 | moonshotai/kimi-k3.1-pro | moonshotai | 1405.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 5 | anthropic/claude-fable-5.2 | anthropic | 1399.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
+| 6 | anthropic/claude-sonnet-5.5 | anthropic | 1395.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
 | 7 | anthropic/claude-fable-5.1 | anthropic | 1368.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 8 | google/gemini-4-argon | google | 1361.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 9 | moonshotai/kimi-k3 | moonshotai | 1349.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 8 | google/gemini-4-argon | google | 1360.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 9 | moonshotai/kimi-k3 | moonshotai | 1351.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
 | 10 | anthropic/claude-opus-5 | anthropic | 1338.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 11 | meta/muse-spark-1.3 | meta | 1338.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 12 | anthropic/claude-fable-5 | anthropic | 1329.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 13 | anthropic/claude-haiku-5.5 | anthropic | 1315.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
+| 11 | meta/muse-spark-1.3 | meta | 1337.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 12 | anthropic/claude-fable-5 | anthropic | 1328.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 13 | anthropic/claude-haiku-5.5 | anthropic | 1314.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
 | 14 | google/gemini-3.7-flash | google | 1312.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 15 | xiaomi/mimo-v2.6-pro | xiaomi | 1309.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 16 | x-ai/grok-4.7 | x-ai | 1308.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 17 | google/gemini-3.8-flash | google | 1298.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 16 | x-ai/grok-4.7 | x-ai | 1307.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 17 | google/gemini-3.8-flash | google | 1297.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 18 | meta/muse-spark-1.2 | meta | 1294.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 19 | z-ai/glm-5.3 | z-ai | 1292.0 | completion_price=1.4；context_length=1048576；modalities=text |
 | 20 | x-ai/grok-4.6 | x-ai | 1288.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
 | 21 | openai/gpt-5.5 | openai | 1284.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
 | 22 | anthropic/claude-opus-4.6 | anthropic | 1271.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 23 | anthropic/claude-sonnet-5 | anthropic | 1271.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 24 | z-ai/glm-5.3-flash | z-ai | 1269.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
-| 25 | xiaomi/mimo-v2.5-pro | xiaomi | 1266.0 | completion_price=1.8；context_length=1024000；modalities=text |
-| 26 | meta/muse-spark-1.1 | meta | 1263.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 27 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1260.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 28 | z-ai/glm-5.2 | z-ai | 1260.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 29 | qwen/qwen3.7-max | qwen | 1259.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 30 | z-ai/glm-5.1 | z-ai | 1258.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 24 | google/gemini-4-carbon | google | 1271.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 25 | z-ai/glm-5.3-flash | z-ai | 1269.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
+| 26 | xiaomi/mimo-v2.5-pro | xiaomi | 1266.0 | completion_price=1.8；context_length=1024000；modalities=text |
+| 27 | meta/muse-spark-1.1 | meta | 1262.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 28 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1261.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| 29 | z-ai/glm-5.2 | z-ai | 1259.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 30 | z-ai/glm-5.1 | z-ai | 1258.0 | completion_price=4.4；context_length=204800；modalities=text |
+| … | *（本榜共 118 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
-### Design Arena · models/uicomponent（114 个模型）
+### Design Arena · models/uicomponent（115 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 163 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 114 个模型**（移除 49 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 166 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 115 个模型**（移除 51 个变体），本表按源方 `rank` 升序取前 115 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | moonshotai/kimi-k3.1-pro | moonshotai | 1392.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
+| 1 | moonshotai/kimi-k3.1-pro | moonshotai | 1391.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
 | 2 | anthropic/claude-sonnet-5.5 | anthropic | 1386.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 3 | meta/muse-wonder | meta | 1373.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 4 | anthropic/claude-opus-5.5 | anthropic | 1370.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 5 | meta/muse-spark-1.3 | meta | 1348.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 6 | moonshotai/kimi-k3 | moonshotai | 1342.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 7 | anthropic/claude-opus-5 | anthropic | 1340.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 8 | openai/gpt-6.1-sol | openai | 1340.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 9 | xiaomi/mimo-v2.6-pro | xiaomi | 1334.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 10 | anthropic/claude-fable-5.1 | anthropic | 1331.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 11 | google/gemini-4-argon | google | 1331.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 12 | anthropic/claude-fable-5.2 | anthropic | 1328.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 13 | anthropic/claude-fable-5 | anthropic | 1311.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 14 | meta/muse-spark-open | meta | 1311.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 15 | google/gemini-3.8-flash | google | 1307.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 16 | z-ai/glm-5.3-flash | z-ai | 1300.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
-| 17 | meta/muse-spark-1.2 | meta | 1299.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 18 | z-ai/glm-5.1 | z-ai | 1292.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 19 | google/gemini-3.6-flash | google | 1292.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 20 | google/gemini-3.7-flash | google | 1292.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 21 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1290.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 22 | z-ai/glm-5.2 | z-ai | 1289.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 23 | z-ai/glm-5.3 | z-ai | 1288.0 | completion_price=1.4；context_length=1048576；modalities=text |
-| 24 | x-ai/grok-4.6 | x-ai | 1286.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 25 | meta/muse-spark-1.1 | meta | 1281.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 26 | anthropic/claude-opus-4.6 | anthropic | 1278.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 27 | anthropic/claude-haiku-5.5 | anthropic | 1276.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
-| 28 | x-ai/grok-4.5 | x-ai | 1274.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 29 | google/gemini-3.1-pro-preview | google | 1273.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 30 | x-ai/grok-4.7 | x-ai | 1273.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 3 | anthropic/claude-opus-5.5 | anthropic | 1379.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 4 | meta/muse-wonder | meta | 1373.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 5 | anthropic/claude-fable-5.2 | anthropic | 1361.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
+| 6 | openai/gpt-6.1-sol | openai | 1358.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 7 | meta/muse-spark-1.3 | meta | 1354.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 8 | google/gemini-4-carbon | google | 1344.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 9 | moonshotai/kimi-k3 | moonshotai | 1341.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 10 | anthropic/claude-opus-5 | anthropic | 1340.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 11 | google/gemini-4-argon | google | 1335.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 12 | anthropic/claude-fable-5.1 | anthropic | 1333.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 13 | xiaomi/mimo-v2.6-pro | xiaomi | 1333.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
+| 14 | meta/muse-spark-open | meta | 1314.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 15 | anthropic/claude-fable-5 | anthropic | 1310.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 16 | google/gemini-3.8-flash | google | 1306.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 17 | meta/muse-spark-1.2 | meta | 1301.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 18 | z-ai/glm-5.3-flash | z-ai | 1298.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
+| 19 | z-ai/glm-5.1 | z-ai | 1292.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 20 | google/gemini-3.6-flash | google | 1291.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 21 | google/gemini-3.7-flash | google | 1288.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 22 | z-ai/glm-5.2 | z-ai | 1288.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 23 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1286.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| 24 | x-ai/grok-4.6 | x-ai | 1285.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 25 | z-ai/glm-5.3 | z-ai | 1283.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 26 | meta/muse-spark-1.1 | meta | 1281.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 27 | mistralai/mistral-large-4-0 | mistralai | 1279.0 | completion_price=2.1；context_length=1048576；modalities=text+image→text |
+| 28 | anthropic/claude-opus-4.6 | anthropic | 1276.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 29 | anthropic/claude-haiku-5.5 | anthropic | 1275.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
+| 30 | google/gemini-3.1-pro-preview | google | 1271.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
+| … | *（本榜共 115 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
-### Design Arena · models/3d（110 个模型）
+### Design Arena · models/3d（111 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 159 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 110 个模型**（移除 49 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 162 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 111 个模型**（移除 51 个变体），本表按源方 `rank` 升序取前 111 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-fable-5.2 | anthropic | 1527.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 2 | anthropic/claude-opus-5.5 | anthropic | 1461.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1441.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 4 | meta/muse-wonder | meta | 1431.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 5 | openai/gpt-6.1-sol | openai | 1424.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 1 | anthropic/claude-fable-5.2 | anthropic | 1517.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
+| 2 | anthropic/claude-opus-5.5 | anthropic | 1462.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1442.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 4 | meta/muse-wonder | meta | 1430.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 5 | openai/gpt-6.1-sol | openai | 1425.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
 | 6 | anthropic/claude-sonnet-5.5 | anthropic | 1398.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
 | 7 | anthropic/claude-fable-5.1 | anthropic | 1391.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
 | 8 | meta/muse-spark-1.3 | meta | 1381.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 9 | moonshotai/kimi-k3 | moonshotai | 1367.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 10 | google/gemini-4-argon | google | 1356.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 11 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1343.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 12 | z-ai/glm-5.1 | z-ai | 1336.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 13 | anthropic/claude-haiku-5.5 | anthropic | 1329.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
-| 14 | anthropic/claude-opus-5 | anthropic | 1324.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 15 | xiaomi/mimo-v2.6-pro | xiaomi | 1322.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 16 | z-ai/glm-5.3 | z-ai | 1304.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 9 | google/gemini-4-carbon | google | 1374.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 10 | moonshotai/kimi-k3 | moonshotai | 1367.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 11 | google/gemini-4-argon | google | 1356.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 12 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1345.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| 13 | z-ai/glm-5.1 | z-ai | 1336.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 14 | anthropic/claude-haiku-5.5 | anthropic | 1328.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
+| 15 | anthropic/claude-opus-5 | anthropic | 1324.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 16 | xiaomi/mimo-v2.6-pro | xiaomi | 1321.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
 | 17 | anthropic/claude-fable-5 | anthropic | 1303.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 18 | z-ai/glm-5.3-flash | z-ai | 1301.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
-| 19 | google/gemini-3.7-flash | google | 1293.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 20 | meta/muse-spark-1.2 | meta | 1288.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 21 | google/gemini-3.8-flash | google | 1279.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 22 | z-ai/glm-5.2 | z-ai | 1271.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 23 | x-ai/grok-4.6 | x-ai | 1260.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 24 | meta/muse-spark-open | meta | 1260.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 18 | z-ai/glm-5.3 | z-ai | 1303.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 19 | z-ai/glm-5.3-flash | z-ai | 1300.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
+| 20 | google/gemini-3.7-flash | google | 1293.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 21 | meta/muse-spark-1.2 | meta | 1288.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 22 | google/gemini-3.8-flash | google | 1278.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 23 | z-ai/glm-5.2 | z-ai | 1271.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 24 | tencent/hy4 | tencent | 1260.0 | completion_price=1.2505；context_length=1048576；modalities=text+image→text |
 | 25 | anthropic/claude-opus-4.6 | anthropic | 1259.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 26 | x-ai/grok-4.7 | x-ai | 1257.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 27 | tencent/hy4 | tencent | 1257.0 | completion_price=1.2505；context_length=1048576；modalities=text+image→text |
-| 28 | google/gemini-3.6-flash | google | 1255.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 29 | moonshotai/kimi-k2.6 | moonshotai | 1253.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-| 30 | qwen/qwen3.7-max | qwen | 1250.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 26 | x-ai/grok-4.6 | x-ai | 1259.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 27 | meta/muse-spark-open | meta | 1259.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 28 | x-ai/grok-4.7 | x-ai | 1257.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 29 | google/gemini-3.6-flash | google | 1255.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 30 | moonshotai/kimi-k2.6 | moonshotai | 1252.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
+| … | *（本榜共 111 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · models/dataviz（110 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 158 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 110 个模型**（移除 48 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 159 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 110 个模型**（移除 49 个变体），本表按源方 `rank` 升序取前 110 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-opus-5.5 | anthropic | 1390.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 2 | z-ai/glm-5.1 | z-ai | 1366.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 3 | anthropic/claude-sonnet-5.5 | anthropic | 1362.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 4 | moonshotai/kimi-k3 | moonshotai | 1348.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 5 | anthropic/claude-fable-5.1 | anthropic | 1342.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 6 | meta/muse-spark-1.3 | meta | 1339.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 7 | xiaomi/mimo-v2.6-pro | xiaomi | 1336.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 8 | google/gemini-4-argon | google | 1333.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1388.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 2 | z-ai/glm-5.1 | z-ai | 1366.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 3 | anthropic/claude-sonnet-5.5 | anthropic | 1360.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 4 | moonshotai/kimi-k3 | moonshotai | 1351.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 5 | anthropic/claude-fable-5.1 | anthropic | 1346.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 6 | meta/muse-spark-1.3 | meta | 1343.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 7 | xiaomi/mimo-v2.6-pro | xiaomi | 1337.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
+| 8 | meta/muse-spark-1.2 | meta | 1330.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 9 | anthropic/claude-opus-5 | anthropic | 1327.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 10 | meta/muse-spark-1.2 | meta | 1326.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 11 | google/gemini-3.7-flash | google | 1314.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 12 | moonshotai/kimi-k3.1-pro | moonshotai | 1306.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 13 | meta/muse-wonder | meta | 1305.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 14 | anthropic/claude-fable-5 | anthropic | 1302.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 15 | google/gemini-3.6-flash | google | 1288.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 16 | anthropic/claude-haiku-5.5 | anthropic | 1284.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
-| 17 | z-ai/glm-5.2 | z-ai | 1283.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 18 | openai/gpt-6.1-sol | openai | 1281.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 19 | x-ai/grok-4.6 | x-ai | 1281.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 10 | google/gemini-4-argon | google | 1326.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 11 | google/gemini-3.7-flash | google | 1310.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 12 | anthropic/claude-fable-5 | anthropic | 1304.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 13 | moonshotai/kimi-k3.1-pro | moonshotai | 1304.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 14 | google/gemini-3.6-flash | google | 1288.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 15 | meta/muse-wonder | meta | 1286.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 16 | z-ai/glm-5.2 | z-ai | 1283.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 17 | x-ai/grok-4.6 | x-ai | 1282.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 18 | anthropic/claude-haiku-5.5 | anthropic | 1279.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
+| 19 | google/gemini-3.8-flash | google | 1278.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 20 | anthropic/claude-opus-4.6 | anthropic | 1277.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 21 | anthropic/claude-sonnet-4.6 | anthropic | 1276.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
 | 22 | qwen/qwen3.7-plus | qwen | 1276.0 | completion_price=1.28；context_length=1000000；modalities=text+image→text |
-| 23 | google/gemini-3.8-flash | google | 1273.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 24 | qwen/qwen3.7-max | qwen | 1272.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 25 | mistralai/mistral-large-4-0 | mistralai | 1271.0 | completion_price=2.1；context_length=1048576；modalities=text+image→text |
-| 26 | meta/muse-spark-1.1 | meta | 1265.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 27 | x-ai/grok-4.5 | x-ai | 1265.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 28 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1263.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 29 | z-ai/glm-5-turbo | z-ai | 1261.0 | completion_price=4；context_length=202752；modalities=text |
-| 30 | openai/gpt-5.5 | openai | 1260.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
+| 23 | mistralai/mistral-large-4-0 | mistralai | 1274.0 | completion_price=2.1；context_length=1048576；modalities=text+image→text |
+| 24 | qwen/qwen3.7-max | qwen | 1274.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 25 | openai/gpt-6.1-sol | openai | 1273.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 26 | x-ai/grok-4.5 | x-ai | 1265.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 27 | meta/muse-spark-1.1 | meta | 1264.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 28 | z-ai/glm-5-turbo | z-ai | 1261.0 | completion_price=4；context_length=202752；modalities=text |
+| 29 | openai/gpt-5.5 | openai | 1260.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
+| 30 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1259.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| … | *（本榜共 110 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · models/svg（81 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 118 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 81 个模型**（移除 37 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 119 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 81 个模型**（移除 38 个变体），本表按源方 `rank` 升序取前 81 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | google/gemini-4-argon | google | 1329.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 2 | moonshotai/kimi-k3.1-pro | moonshotai | 1326.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
+| 1 | google/gemini-4-argon | google | 1334.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 2 | moonshotai/kimi-k3.1-pro | moonshotai | 1328.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
 | 3 | anthropic/claude-opus-5.5 | anthropic | 1321.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 4 | meta/muse-spark-1.3 | meta | 1320.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 5 | anthropic/claude-opus-5 | anthropic | 1305.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 4 | meta/muse-spark-1.3 | meta | 1317.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 5 | anthropic/claude-opus-5 | anthropic | 1308.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 6 | anthropic/claude-sonnet-5.5 | anthropic | 1303.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 7 | xiaomi/mimo-v2.6-pro | xiaomi | 1303.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 8 | moonshotai/kimi-k3 | moonshotai | 1300.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 9 | anthropic/claude-fable-5 | anthropic | 1296.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 10 | anthropic/claude-fable-5.1 | anthropic | 1294.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 11 | google/gemini-3.8-flash | google | 1290.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 12 | google/gemini-3.7-flash | google | 1281.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 13 | google/gemini-3.1-pro-preview | google | 1279.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 14 | meta/muse-spark-1.2 | meta | 1275.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 15 | z-ai/glm-5.3-flash | z-ai | 1273.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
-| 16 | x-ai/grok-4.7 | x-ai | 1272.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 17 | z-ai/glm-5.3 | z-ai | 1256.0 | completion_price=1.4；context_length=1048576；modalities=text |
-| 18 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1252.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 19 | google/gemini-3.5-flash | google | 1249.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 20 | openai/gpt-5.5 | openai | 1230.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
-| 21 | x-ai/grok-4.6 | x-ai | 1229.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 22 | mistralai/mistral-large-4-0 | mistralai | 1229.0 | completion_price=2.1；context_length=1048576；modalities=text+image→text |
-| 23 | meta/muse-spark-1.1 | meta | 1228.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 24 | anthropic/claude-opus-4.6 | anthropic | 1222.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 25 | z-ai/glm-5.1 | z-ai | 1212.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 26 | qwen/qwen3.7-max | qwen | 1211.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 27 | qwen/qwen3.7-plus | qwen | 1206.0 | completion_price=1.28；context_length=1000000；modalities=text+image→text |
-| 28 | x-ai/grok-4.5 | x-ai | 1204.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 29 | z-ai/glm-5.2 | z-ai | 1203.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 30 | z-ai/glm-5-turbo | z-ai | 1199.0 | completion_price=4；context_length=202752；modalities=text |
+| 7 | moonshotai/kimi-k3 | moonshotai | 1298.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 8 | anthropic/claude-fable-5 | anthropic | 1294.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 9 | anthropic/claude-fable-5.1 | anthropic | 1294.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 10 | xiaomi/mimo-v2.6-pro | xiaomi | 1294.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
+| 11 | google/gemini-3.8-flash | google | 1291.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 12 | google/gemini-3.7-flash | google | 1280.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 13 | google/gemini-3.1-pro-preview | google | 1276.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 14 | meta/muse-spark-1.2 | meta | 1274.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 15 | z-ai/glm-5.3-flash | z-ai | 1272.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
+| 16 | x-ai/grok-4.7 | x-ai | 1270.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 17 | z-ai/glm-5.3 | z-ai | 1249.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 18 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1247.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| 19 | google/gemini-3.5-flash | google | 1245.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 20 | openai/gpt-5.5 | openai | 1227.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
+| 21 | meta/muse-spark-1.1 | meta | 1225.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 22 | mistralai/mistral-large-4-0 | mistralai | 1224.0 | completion_price=2.1；context_length=1048576；modalities=text+image→text |
+| 23 | x-ai/grok-4.6 | x-ai | 1221.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 24 | anthropic/claude-opus-4.6 | anthropic | 1219.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 25 | z-ai/glm-5.1 | z-ai | 1209.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 26 | qwen/qwen3.7-max | qwen | 1207.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 27 | qwen/qwen3.7-plus | qwen | 1202.0 | completion_price=1.28；context_length=1000000；modalities=text+image→text |
+| 28 | x-ai/grok-4.5 | x-ai | 1201.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 29 | z-ai/glm-5.2 | z-ai | 1197.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 30 | z-ai/glm-5-turbo | z-ai | 1195.0 | completion_price=4；context_length=202752；modalities=text |
+| … | *（本榜共 81 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · models/asciiart（65 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 99 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 65 个模型**（移除 34 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 100 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 65 个模型**（移除 35 个变体），本表按源方 `rank` 升序取前 65 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-opus-5.5 | anthropic | 1358.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 2 | anthropic/claude-opus-5 | anthropic | 1354.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 3 | anthropic/claude-fable-5 | anthropic | 1324.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 4 | anthropic/claude-fable-5.1 | anthropic | 1321.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 5 | moonshotai/kimi-k3.1-pro | moonshotai | 1297.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 6 | meta/muse-spark-1.3 | meta | 1291.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 7 | google/gemini-3.6-flash | google | 1275.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 8 | meta/muse-spark-1.2 | meta | 1275.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 9 | google/gemini-3.7-flash | google | 1274.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 10 | google/gemini-3.8-flash | google | 1274.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 11 | anthropic/claude-opus-4.8 | anthropic | 1271.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 12 | x-ai/grok-4.6 | x-ai | 1269.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 13 | google/gemini-3.1-pro-preview | google | 1267.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 14 | z-ai/glm-5.3-flash | z-ai | 1266.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
-| 15 | meta/muse-spark-1.1 | meta | 1259.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 16 | x-ai/grok-4.5 | x-ai | 1255.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 17 | anthropic/claude-opus-4.6 | anthropic | 1252.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 1 | anthropic/claude-opus-5 | anthropic | 1354.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 2 | anthropic/claude-opus-5.5 | anthropic | 1352.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 3 | anthropic/claude-fable-5 | anthropic | 1321.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 4 | anthropic/claude-fable-5.1 | anthropic | 1318.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 5 | meta/muse-spark-1.3 | meta | 1301.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 6 | moonshotai/kimi-k3.1-pro | moonshotai | 1297.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 7 | meta/muse-spark-1.2 | meta | 1278.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 8 | google/gemini-3.6-flash | google | 1277.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 9 | google/gemini-3.8-flash | google | 1274.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 10 | anthropic/claude-opus-4.8 | anthropic | 1272.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 11 | google/gemini-3.7-flash | google | 1271.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 12 | x-ai/grok-4.6 | x-ai | 1268.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 13 | z-ai/glm-5.3-flash | z-ai | 1267.0 | completion_price=0.0784；context_length=1048576；modalities=text+image+video→text |
+| 14 | google/gemini-3.1-pro-preview | google | 1265.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 15 | meta/muse-spark-1.1 | meta | 1257.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 16 | anthropic/claude-opus-4.6 | anthropic | 1250.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 17 | x-ai/grok-4.5 | x-ai | 1250.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
 | 18 | google/gemini-3.5-flash | google | 1249.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 19 | openai/gpt-5.5 | openai | 1249.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
-| 20 | anthropic/claude-sonnet-4.6 | anthropic | 1231.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 21 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1228.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
+| 19 | openai/gpt-5.5 | openai | 1247.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
+| 20 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1232.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| 21 | anthropic/claude-sonnet-4.6 | anthropic | 1231.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
 | 22 | anthropic/claude-haiku-5.5 | anthropic | 1216.0 | completion_price=0.5；context_length=1000000；modalities=text+image+file→text |
-| 23 | z-ai/glm-5.3 | z-ai | 1207.0 | completion_price=1.4；context_length=1048576；modalities=text |
-| 24 | qwen/qwen3.7-max | qwen | 1207.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 25 | mistralai/mistral-large-4-0 | mistralai | 1206.0 | completion_price=2.1；context_length=1048576；modalities=text+image→text |
-| 26 | anthropic/claude-sonnet-4.5 | anthropic | 1202.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 27 | anthropic/claude-sonnet-5 | anthropic | 1202.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 28 | openai/gpt-5.4 | openai | 1196.0 | completion_price=15；context_length=1050000；modalities=text+image+file→text |
-| 29 | moonshotai/kimi-k2.7-code | moonshotai | 1188.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
-| 30 | anthropic/claude-opus-4.5 | anthropic | 1187.0 | completion_price=25；context_length=200000；modalities=file+image+text→text |
+| 23 | z-ai/glm-5.3 | z-ai | 1210.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 24 | qwen/qwen3.7-max | qwen | 1205.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 25 | mistralai/mistral-large-4-0 | mistralai | 1204.0 | completion_price=2.1；context_length=1048576；modalities=text+image→text |
+| 26 | anthropic/claude-sonnet-4.5 | anthropic | 1200.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
+| 27 | anthropic/claude-sonnet-5 | anthropic | 1200.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 28 | openai/gpt-5.4 | openai | 1194.0 | completion_price=15；context_length=1050000；modalities=text+image+file→text |
+| 29 | z-ai/glm-5.2 | z-ai | 1186.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 30 | anthropic/claude-opus-4.5 | anthropic | 1185.0 | completion_price=25；context_length=200000；modalities=file+image+text→text |
+| … | *（本榜共 65 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · agents/mobileapps（47 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 76 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 47 个模型**（移除 29 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 77 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 47 个模型**（移除 30 个变体），本表按源方 `rank` 升序取前 47 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | anthropic/claude-opus-5 | anthropic | 1348.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 2 | anthropic/claude-fable-5.2 | anthropic | 1336.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 3 | anthropic/claude-opus-5.5 | anthropic | 1299.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 4 | moonshotai/kimi-k3.1-pro | moonshotai | 1274.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
+| 2 | anthropic/claude-fable-5.2 | anthropic | 1321.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
+| 3 | anthropic/claude-opus-5.5 | anthropic | 1297.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 4 | moonshotai/kimi-k3.1-pro | moonshotai | 1272.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
 | 5 | anthropic/claude-sonnet-5.5 | anthropic | 1263.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
 | 6 | anthropic/claude-fable-5 | anthropic | 1259.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 7 | anthropic/claude-fable-5.1 | anthropic | 1259.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 8 | moonshotai/kimi-k3 | moonshotai | 1258.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 9 | x-ai/grok-4.7 | x-ai | 1251.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 10 | google/gemini-3.8-flash | google | 1230.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 11 | google/gemini-3.7-flash | google | 1229.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 12 | openai/gpt-6.1-sol | openai | 1228.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 13 | x-ai/grok-4.6 | x-ai | 1227.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 14 | meta/muse-spark-1.3 | meta | 1214.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 15 | anthropic/claude-opus-4.8 | anthropic | 1212.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 16 | x-ai/grok-4.5 | x-ai | 1209.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 17 | anthropic/claude-sonnet-4.6 | anthropic | 1208.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 18 | anthropic/claude-sonnet-5 | anthropic | 1206.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 19 | anthropic/claude-opus-4.6 | anthropic | 1204.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 20 | google/gemini-3.6-flash | google | 1194.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 7 | moonshotai/kimi-k3 | moonshotai | 1258.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 8 | anthropic/claude-fable-5.1 | anthropic | 1257.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 9 | x-ai/grok-4.7 | x-ai | 1249.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 10 | google/gemini-3.7-flash | google | 1229.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 11 | google/gemini-3.8-flash | google | 1228.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 12 | openai/gpt-6.1-sol | openai | 1227.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 13 | x-ai/grok-4.6 | x-ai | 1226.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 14 | meta/muse-spark-1.3 | meta | 1213.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 15 | anthropic/claude-opus-4.8 | anthropic | 1210.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 16 | x-ai/grok-4.5 | x-ai | 1208.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 17 | anthropic/claude-sonnet-4.6 | anthropic | 1206.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
+| 18 | anthropic/claude-sonnet-5 | anthropic | 1205.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 19 | anthropic/claude-opus-4.6 | anthropic | 1203.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 20 | google/gemini-3.6-flash | google | 1193.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 21 | openai/gpt-5.1-codex | openai | 1191.0 | completion_price=10；context_length=400000；modalities=text+image→text |
-| 22 | z-ai/glm-5.3 | z-ai | 1188.0 | completion_price=1.4；context_length=1048576；modalities=text |
-| 23 | anthropic/claude-opus-4.5 | anthropic | 1185.0 | completion_price=25；context_length=200000；modalities=file+image+text→text |
-| 24 | meta/muse-spark-1.2 | meta | 1178.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 25 | minimax/minimax-m3 | minimax | 1173.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 26 | meta/muse-spark-1.1 | meta | 1172.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 27 | google/gemini-3.5-flash | google | 1172.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 28 | z-ai/glm-5.2 | z-ai | 1158.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 29 | z-ai/glm-5.1 | z-ai | 1156.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 30 | qwen/qwen3.7-max | qwen | 1153.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 22 | z-ai/glm-5.3 | z-ai | 1186.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 23 | anthropic/claude-opus-4.5 | anthropic | 1183.0 | completion_price=25；context_length=200000；modalities=file+image+text→text |
+| 24 | meta/muse-spark-1.2 | meta | 1177.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 25 | meta/muse-spark-1.1 | meta | 1172.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 26 | google/gemini-3.5-flash | google | 1172.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 27 | minimax/minimax-m3 | minimax | 1171.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
+| 28 | z-ai/glm-5.2 | z-ai | 1156.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 29 | z-ai/glm-5.1 | z-ai | 1155.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 30 | moonshotai/kimi-k2.6 | moonshotai | 1151.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
+| … | *（本榜共 47 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · agents/webapps（46 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 73 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 46 个模型**（移除 27 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 74 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 46 个模型**（移除 28 个变体），本表按源方 `rank` 升序取前 46 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-opus-5.5 | anthropic | 1319.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 2 | anthropic/claude-fable-5.1 | anthropic | 1318.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1299.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 4 | meta/muse-spark-1.3 | meta | 1284.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 5 | moonshotai/kimi-k3 | moonshotai | 1282.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 6 | anthropic/claude-sonnet-5.5 | anthropic | 1281.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 7 | xiaomi/mimo-v2.6-pro | xiaomi | 1277.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
-| 8 | z-ai/glm-5.3 | z-ai | 1273.0 | completion_price=1.4；context_length=1048576；modalities=text |
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1318.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 2 | anthropic/claude-fable-5.1 | anthropic | 1316.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1297.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 4 | meta/muse-spark-1.3 | meta | 1282.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 5 | moonshotai/kimi-k3 | moonshotai | 1279.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 6 | anthropic/claude-sonnet-5.5 | anthropic | 1278.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 7 | xiaomi/mimo-v2.6-pro | xiaomi | 1273.0 | completion_price=0.87；context_length=1050000；modalities=text+image+video+audio→text |
+| 8 | z-ai/glm-5.3 | z-ai | 1270.0 | completion_price=1.4；context_length=1048576；modalities=text |
 | 9 | moonshotai/kimi-k2.6 | moonshotai | 1268.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-| 10 | openai/gpt-6.1-sol | openai | 1266.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 11 | anthropic/claude-opus-5 | anthropic | 1255.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 12 | anthropic/claude-fable-5 | anthropic | 1245.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 13 | x-ai/grok-4.6 | x-ai | 1233.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 14 | anthropic/claude-sonnet-5 | anthropic | 1225.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 15 | google/gemini-3.8-flash | google | 1225.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 16 | anthropic/claude-opus-4.8 | anthropic | 1218.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 17 | google/gemini-3.7-flash | google | 1213.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 18 | meta/muse-spark-1.2 | meta | 1208.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 19 | z-ai/glm-5.2 | z-ai | 1207.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 20 | x-ai/grok-4.5 | x-ai | 1202.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 21 | minimax/minimax-m3 | minimax | 1194.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 22 | meta/muse-spark-1.1 | meta | 1191.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 23 | qwen/qwen3.7-max | qwen | 1191.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 24 | anthropic/claude-opus-4.6 | anthropic | 1189.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 25 | google/gemini-3.5-flash | google | 1186.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 26 | google/gemini-3.6-flash | google | 1182.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 27 | thinkingmachines/inkling | thinkingmachines | 1180.0 | completion_price=4.05；context_length=524288；modalities=text+image+audio→text |
-| 28 | anthropic/claude-sonnet-4.6 | anthropic | 1174.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 29 | z-ai/glm-5.1 | z-ai | 1162.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 30 | moonshotai/kimi-k2.7-code | moonshotai | 1160.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
+| 10 | openai/gpt-6.1-sol | openai | 1265.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 11 | anthropic/claude-opus-5 | anthropic | 1254.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 12 | anthropic/claude-fable-5 | anthropic | 1243.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 13 | x-ai/grok-4.6 | x-ai | 1231.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 14 | anthropic/claude-sonnet-5 | anthropic | 1223.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 15 | google/gemini-3.8-flash | google | 1223.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 16 | anthropic/claude-opus-4.8 | anthropic | 1216.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 17 | google/gemini-3.7-flash | google | 1210.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 18 | z-ai/glm-5.2 | z-ai | 1205.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 19 | meta/muse-spark-1.2 | meta | 1205.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 20 | x-ai/grok-4.5 | x-ai | 1200.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 21 | minimax/minimax-m3 | minimax | 1193.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
+| 22 | meta/muse-spark-1.1 | meta | 1189.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 23 | qwen/qwen3.7-max | qwen | 1189.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 24 | anthropic/claude-opus-4.6 | anthropic | 1187.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 25 | google/gemini-3.5-flash | google | 1183.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 26 | google/gemini-3.6-flash | google | 1180.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 27 | thinkingmachines/inkling | thinkingmachines | 1177.0 | completion_price=4.05；context_length=524288；modalities=text+image+audio→text |
+| 28 | anthropic/claude-sonnet-4.6 | anthropic | 1172.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
+| 29 | z-ai/glm-5.1 | z-ai | 1159.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 30 | moonshotai/kimi-k2.7-code | moonshotai | 1158.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
+| … | *（本榜共 46 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · agents/fullstack（43 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 67 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 43 个模型**（移除 24 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 68 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 43 个模型**（移除 25 个变体），本表按源方 `rank` 升序取前 43 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-opus-5.5 | anthropic | 1407.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 2 | moonshotai/kimi-k3.1-pro | moonshotai | 1331.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 3 | anthropic/claude-fable-5.1 | anthropic | 1306.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 4 | moonshotai/kimi-k3 | moonshotai | 1296.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 5 | meta/muse-spark-1.3 | meta | 1293.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 6 | anthropic/claude-opus-5 | anthropic | 1285.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 7 | anthropic/claude-fable-5 | anthropic | 1260.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 8 | x-ai/grok-4.6 | x-ai | 1244.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 9 | anthropic/claude-opus-4.8 | anthropic | 1229.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 10 | anthropic/claude-sonnet-5 | anthropic | 1229.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 11 | x-ai/grok-4.5 | x-ai | 1228.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 12 | google/gemini-3.8-flash | google | 1222.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 13 | z-ai/glm-5.2 | z-ai | 1221.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 14 | anthropic/claude-opus-4.6 | anthropic | 1200.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 15 | anthropic/claude-sonnet-4.6 | anthropic | 1193.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 16 | meta/muse-spark-1.2 | meta | 1190.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 17 | google/gemini-3.7-flash | google | 1189.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 18 | minimax/minimax-m3 | minimax | 1180.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 19 | meta/muse-spark-1.1 | meta | 1178.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 20 | google/gemini-3.5-flash | google | 1177.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 21 | qwen/qwen3.7-max | qwen | 1174.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 22 | google/gemini-3.6-flash | google | 1162.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 23 | moonshotai/kimi-k2.7-code | moonshotai | 1156.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
-| 24 | z-ai/glm-5.1 | z-ai | 1147.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 25 | anthropic/claude-opus-4.5 | anthropic | 1136.0 | completion_price=25；context_length=200000；modalities=file+image+text→text |
-| 26 | moonshotai/kimi-k2.6 | moonshotai | 1136.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-| 27 | z-ai/glm-5v-turbo | z-ai | 1130.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
-| 28 | z-ai/glm-5 | z-ai | 1103.0 | completion_price=3.2；context_length=204800；modalities=text |
-| 29 | moonshotai/kimi-k2.5 | moonshotai | 1094.0 | completion_price=3.325；context_length=262144；modalities=text+image→text |
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1394.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 2 | moonshotai/kimi-k3.1-pro | moonshotai | 1329.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 3 | anthropic/claude-fable-5.1 | anthropic | 1304.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 4 | moonshotai/kimi-k3 | moonshotai | 1294.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 5 | meta/muse-spark-1.3 | meta | 1292.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 6 | anthropic/claude-opus-5 | anthropic | 1284.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 7 | anthropic/claude-fable-5 | anthropic | 1258.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 8 | x-ai/grok-4.6 | x-ai | 1242.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 9 | anthropic/claude-opus-4.8 | anthropic | 1227.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 10 | anthropic/claude-sonnet-5 | anthropic | 1227.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 11 | x-ai/grok-4.5 | x-ai | 1226.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 12 | google/gemini-3.8-flash | google | 1220.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 13 | z-ai/glm-5.2 | z-ai | 1219.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 14 | anthropic/claude-opus-4.6 | anthropic | 1198.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 15 | anthropic/claude-sonnet-4.6 | anthropic | 1191.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
+| 16 | meta/muse-spark-1.2 | meta | 1188.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 17 | google/gemini-3.7-flash | google | 1187.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 18 | minimax/minimax-m3 | minimax | 1178.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
+| 19 | google/gemini-3.5-flash | google | 1175.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 20 | meta/muse-spark-1.1 | meta | 1174.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 21 | qwen/qwen3.7-max | qwen | 1172.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 22 | google/gemini-3.6-flash | google | 1159.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 23 | moonshotai/kimi-k2.7-code | moonshotai | 1154.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
+| 24 | z-ai/glm-5.1 | z-ai | 1145.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 25 | anthropic/claude-opus-4.5 | anthropic | 1134.0 | completion_price=25；context_length=200000；modalities=file+image+text→text |
+| 26 | moonshotai/kimi-k2.6 | moonshotai | 1134.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
+| 27 | z-ai/glm-5v-turbo | z-ai | 1127.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
+| 28 | z-ai/glm-5 | z-ai | 1101.0 | completion_price=3.2；context_length=204800；modalities=text |
+| 29 | moonshotai/kimi-k2.5 | moonshotai | 1091.0 | completion_price=3.325；context_length=262144；modalities=text+image→text |
 | 30 | openai/gpt-5.1-codex | openai | 1086.0 | completion_price=10；context_length=400000；modalities=text+image→text |
+| … | *（本榜共 43 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · agents/androidnative（41 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 65 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 41 个模型**（移除 24 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 66 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 41 个模型**（移除 25 个变体），本表按源方 `rank` 升序取前 41 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-opus-5.5 | anthropic | 1406.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 2 | meta/muse-spark-1.3 | meta | 1289.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 3 | x-ai/grok-4.6 | x-ai | 1283.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1401.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 2 | meta/muse-spark-1.3 | meta | 1303.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 3 | x-ai/grok-4.6 | x-ai | 1282.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
 | 4 | anthropic/claude-fable-5 | anthropic | 1280.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
 | 5 | anthropic/claude-sonnet-5.5 | anthropic | 1267.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
 | 6 | z-ai/glm-5v-turbo | z-ai | 1267.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
 | 7 | moonshotai/kimi-k3 | moonshotai | 1256.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 8 | anthropic/claude-opus-5 | anthropic | 1246.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 8 | anthropic/claude-opus-5 | anthropic | 1247.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 9 | google/gemini-3.7-flash | google | 1236.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 10 | x-ai/grok-4.5 | x-ai | 1232.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 10 | x-ai/grok-4.5 | x-ai | 1231.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
 | 11 | anthropic/claude-opus-4.8 | anthropic | 1227.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 12 | anthropic/claude-sonnet-5 | anthropic | 1216.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
 | 13 | meta/muse-spark-1.2 | meta | 1215.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 14 | openai/gpt-6.1-sol | openai | 1204.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 14 | openai/gpt-6.1-sol | openai | 1201.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
 | 15 | google/gemini-3.6-flash | google | 1198.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 16 | anthropic/claude-sonnet-4.6 | anthropic | 1187.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 17 | anthropic/claude-opus-4.6 | anthropic | 1184.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 18 | meta/muse-spark-1.1 | meta | 1181.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 17 | anthropic/claude-opus-4.6 | anthropic | 1185.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 18 | meta/muse-spark-1.1 | meta | 1179.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 19 | google/gemini-3.5-flash | google | 1179.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 20 | z-ai/glm-5.1 | z-ai | 1178.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 20 | z-ai/glm-5.1 | z-ai | 1176.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 21 | openai/gpt-5.2-codex | openai | 1176.0 | completion_price=14；context_length=400000；modalities=text+image→text |
 | 22 | z-ai/glm-5.2 | z-ai | 1173.0 | completion_price=6.8；context_length=1048576；modalities=text |
 | 23 | anthropic/claude-opus-4.5 | anthropic | 1167.0 | completion_price=25；context_length=200000；modalities=file+image+text→text |
-| 24 | minimax/minimax-m3 | minimax | 1159.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
+| 24 | minimax/minimax-m3 | minimax | 1160.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
 | 25 | openai/gpt-5.5 | openai | 1158.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
 | 26 | moonshotai/kimi-k2.6 | moonshotai | 1156.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-| 27 | moonshotai/kimi-k3.1-pro | moonshotai | 1152.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 28 | qwen/qwen3.7-max | qwen | 1150.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 27 | moonshotai/kimi-k3.1-pro | moonshotai | 1154.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 28 | qwen/qwen3.7-max | qwen | 1151.0 | completion_price=4.425；context_length=1000000；modalities=text |
 | 29 | z-ai/glm-5 | z-ai | 1140.0 | completion_price=3.2；context_length=204800；modalities=text |
 | 30 | moonshotai/kimi-k2.7-code | moonshotai | 1133.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
+| … | *（本榜共 41 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · agents/godotgamedev（34 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 52 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 34 个模型**（移除 18 个变体），本表按源方 `rank` 升序取前 30 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 52 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 34 个模型**（移除 18 个变体），本表按源方 `rank` 升序取前 34 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-fable-5.1 | anthropic | 1327.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 2 | anthropic/claude-fable-5 | anthropic | 1294.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 3 | anthropic/claude-opus-5 | anthropic | 1281.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 4 | x-ai/grok-4.6 | x-ai | 1277.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 5 | google/gemini-3.8-flash | google | 1271.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 6 | google/gemini-3.7-flash | google | 1260.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 7 | meta/muse-spark-1.3 | meta | 1241.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 8 | anthropic/claude-opus-4.8 | anthropic | 1233.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 9 | x-ai/grok-4.5 | x-ai | 1229.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 10 | anthropic/claude-sonnet-4.6 | anthropic | 1226.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
-| 11 | anthropic/claude-sonnet-5 | anthropic | 1225.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 12 | moonshotai/kimi-k3 | moonshotai | 1223.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 13 | moonshotai/kimi-k2.5 | moonshotai | 1219.0 | completion_price=3.325；context_length=262144；modalities=text+image→text |
-| 14 | qwen/qwen3.7-max | qwen | 1189.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 15 | z-ai/glm-4.6 | z-ai | 1180.0 | completion_price=2；context_length=204800；modalities=text |
-| 16 | openai/gpt-5.5 | openai | 1176.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
-| 17 | google/gemini-3.1-pro-preview | google | 1162.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 18 | google/gemini-3-flash-preview | google | 1161.0 | completion_price=3；context_length=1048576；modalities=text+image+file+audio+video→text |
-| 19 | moonshotai/kimi-k2.7-code | moonshotai | 1149.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
-| 20 | z-ai/glm-5 | z-ai | 1144.0 | completion_price=3.2；context_length=204800；modalities=text |
-| 21 | z-ai/glm-5.2 | z-ai | 1142.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 22 | openai/gpt-5.2 | openai | 1142.0 | completion_price=14；context_length=400000；modalities=file+image+text→text |
-| 23 | openai/gpt-5.2-codex | openai | 1142.0 | completion_price=14；context_length=400000；modalities=text+image→text |
-| 24 | openai/gpt-5.4 | openai | 1135.0 | completion_price=15；context_length=1050000；modalities=text+image+file→text |
+| 1 | anthropic/claude-fable-5.1 | anthropic | 1309.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 2 | anthropic/claude-fable-5 | anthropic | 1276.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 3 | anthropic/claude-opus-5 | anthropic | 1262.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 4 | x-ai/grok-4.6 | x-ai | 1258.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 5 | google/gemini-3.8-flash | google | 1253.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 6 | google/gemini-3.7-flash | google | 1241.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 7 | anthropic/claude-sonnet-4.6 | anthropic | 1226.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
+| 8 | meta/muse-spark-1.3 | meta | 1223.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 9 | moonshotai/kimi-k2.5 | moonshotai | 1219.0 | completion_price=3.325；context_length=262144；modalities=text+image→text |
+| 10 | anthropic/claude-opus-4.8 | anthropic | 1215.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 11 | x-ai/grok-4.5 | x-ai | 1211.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 12 | anthropic/claude-sonnet-5 | anthropic | 1207.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 13 | moonshotai/kimi-k3 | moonshotai | 1207.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 14 | z-ai/glm-4.6 | z-ai | 1180.0 | completion_price=2；context_length=204800；modalities=text |
+| 15 | qwen/qwen3.7-max | qwen | 1170.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 16 | google/gemini-3-flash-preview | google | 1161.0 | completion_price=3；context_length=1048576；modalities=text+image+file+audio+video→text |
+| 17 | openai/gpt-5.5 | openai | 1157.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
+| 18 | google/gemini-3.1-pro-preview | google | 1145.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 19 | z-ai/glm-5 | z-ai | 1144.0 | completion_price=3.2；context_length=204800；modalities=text |
+| 20 | z-ai/glm-5.2 | z-ai | 1142.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 21 | openai/gpt-5.2 | openai | 1142.0 | completion_price=14；context_length=400000；modalities=file+image+text→text |
+| 22 | openai/gpt-5.2-codex | openai | 1142.0 | completion_price=14；context_length=400000；modalities=text+image→text |
+| 23 | openai/gpt-5.4 | openai | 1135.0 | completion_price=15；context_length=1050000；modalities=text+image+file→text |
+| 24 | moonshotai/kimi-k2.7-code | moonshotai | 1130.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
 | 25 | openai/gpt-5.3-codex | openai | 1124.0 | completion_price=14；context_length=400000；modalities=text+image+file→text |
-| 26 | moonshotai/kimi-k2.6 | moonshotai | 1122.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-| 27 | meta/muse-spark-1.1 | meta | 1105.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 28 | google/gemini-3.5-flash | google | 1100.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 29 | x-ai/grok-4.20 | x-ai | 1089.0 | completion_price=2.5；context_length=2000000；modalities=text+image+file→text |
-| 30 | deepseek/deepseek-v4-pro | deepseek | 1059.0 | completion_price=1.9105；context_length=1048576；modalities=text |
-
----
-
-### Design Arena · agents/spreadsheet（28 个模型）
-
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 48 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 28 个模型**（移除 20 个变体），本表按源方 `rank` 升序取前 28 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
-
-| # | 模型 | 机构 | 分数 | 备注 |
-|---:|---|---|---:|---|
-| 1 | anthropic/claude-fable-5.1 | anthropic | 1397.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
-| 2 | anthropic/claude-opus-5.5 | anthropic | 1380.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 3 | z-ai/glm-5.1 | z-ai | 1315.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 4 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1304.0 | completion_price=0.5；context_length=1048576；modalities=text+image→text |
-| 5 | anthropic/claude-sonnet-5.5 | anthropic | 1291.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 6 | meta/muse-wonder | meta | 1286.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 7 | x-ai/grok-4.6 | x-ai | 1283.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 8 | moonshotai/kimi-k2.6 | moonshotai | 1276.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-| 9 | anthropic/claude-opus-5 | anthropic | 1272.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 10 | openai/gpt-6.1-sol | openai | 1269.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 11 | minimax/minimax-m3 | minimax | 1244.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 12 | meta/muse-spark-1.3 | meta | 1219.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 13 | google/gemini-4-argon | google | 1206.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 14 | anthropic/claude-sonnet-5 | anthropic | 1171.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 15 | anthropic/claude-opus-4.8 | anthropic | 1163.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 16 | meta/muse-spark-1.1 | meta | 1122.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 17 | anthropic/claude-opus-4.6 | anthropic | 1118.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 18 | google/gemini-3.7-flash | google | 1116.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 19 | moonshotai/kimi-k3 | moonshotai | 1106.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 20 | google/gemini-3.8-flash | google | 1092.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 21 | x-ai/grok-4.5 | x-ai | 1086.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 22 | google/gemini-3.6-flash | google | 1080.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 23 | meta/muse-spark-1.2 | meta | 1078.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 24 | z-ai/glm-5.2 | z-ai | 1072.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 25 | qwen/qwen3.7-max | qwen | 1070.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 26 | google/gemini-3.1-pro-preview | google | 1024.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 27 | google/gemini-3.5-flash | google | 994.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 28 | x-ai/grok-4.3 | x-ai | 990.0 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
+| 26 | moonshotai/kimi-k2.6 | moonshotai | 1105.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
+| 27 | x-ai/grok-4.20 | x-ai | 1089.0 | completion_price=2.5；context_length=2000000；modalities=text+image+file→text |
+| 28 | meta/muse-spark-1.1 | meta | 1088.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 29 | google/gemini-3.5-flash | google | 1082.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 30 | deepseek/deepseek-v4-pro | deepseek | 1059.0 | completion_price=1.7845；context_length=1048576；modalities=text |
+| … | *（本榜共 34 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
 ### Design Arena · agents/python-pptxslides（29 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 47 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 29 个模型**（移除 18 个变体），本表按源方 `rank` 升序取前 29 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 48 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 29 个模型**（移除 19 个变体），本表按源方 `rank` 升序取前 29 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | anthropic/claude-fable-5.1 | anthropic | 1308.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
 | 2 | anthropic/claude-opus-4.8 | anthropic | 1298.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1289.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 4 | z-ai/glm-5.1 | z-ai | 1258.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 3 | moonshotai/kimi-k3.1-pro | moonshotai | 1289.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 4 | z-ai/glm-5.1 | z-ai | 1258.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 5 | anthropic/claude-fable-5 | anthropic | 1252.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
 | 6 | google/gemini-3.5-flash | google | 1247.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 7 | moonshotai/kimi-k3 | moonshotai | 1220.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
@@ -12062,10 +11983,10 @@
 | 9 | z-ai/glm-5.3 | z-ai | 1206.0 | completion_price=1.4；context_length=1048576；modalities=text |
 | 10 | meta/muse-spark-1.3 | meta | 1204.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 11 | x-ai/grok-4.6 | x-ai | 1197.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 12 | x-ai/grok-4.5 | x-ai | 1194.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 12 | x-ai/grok-4.5 | x-ai | 1195.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
 | 13 | moonshotai/kimi-k2.6 | moonshotai | 1180.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
 | 14 | minimax/minimax-m3 | minimax | 1172.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 15 | anthropic/claude-sonnet-5 | anthropic | 1170.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 15 | anthropic/claude-sonnet-5 | anthropic | 1171.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
 | 16 | z-ai/glm-5v-turbo | z-ai | 1165.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
 | 17 | z-ai/glm-5.2 | z-ai | 1159.0 | completion_price=6.8；context_length=1048576；modalities=text |
 | 18 | meta/muse-spark-1.2 | meta | 1154.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
@@ -12083,60 +12004,98 @@
 
 ---
 
-### Design Arena · agents/pdf（27 个模型）
+### Design Arena · agents/spreadsheet（28 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 46 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 27 个模型**（移除 19 个变体），本表按源方 `rank` 升序取前 27 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 48 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 28 个模型**（移除 20 个变体），本表按源方 `rank` 升序取前 28 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-fable-5.2 | anthropic | 1352.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
-| 2 | anthropic/claude-opus-5.5 | anthropic | 1293.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 3 | moonshotai/kimi-k3 | moonshotai | 1286.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 4 | minimax/minimax-m3 | minimax | 1265.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 5 | x-ai/grok-4.6 | x-ai | 1257.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 6 | z-ai/glm-5.2 | z-ai | 1252.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 7 | moonshotai/kimi-k3.1-pro | moonshotai | 1249.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 8 | meta/muse-wonder | meta | 1241.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 9 | anthropic/claude-sonnet-5.5 | anthropic | 1236.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 10 | anthropic/claude-opus-5 | anthropic | 1234.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 11 | z-ai/glm-5.1 | z-ai | 1215.0 | completion_price=4.18；context_length=204800；modalities=text |
-| 12 | anthropic/claude-sonnet-5 | anthropic | 1207.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 13 | google/gemini-3.8-flash | google | 1204.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 14 | anthropic/claude-opus-4.6 | anthropic | 1203.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 1 | anthropic/claude-fable-5.1 | anthropic | 1397.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
+| 2 | anthropic/claude-opus-5.5 | anthropic | 1380.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 3 | z-ai/glm-5.1 | z-ai | 1315.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 4 | deepseek/deepseek-v4.1-flash-1017 | deepseek | 1304.0 | completion_price=0.6；context_length=1048576；modalities=text+image→text |
+| 5 | anthropic/claude-sonnet-5.5 | anthropic | 1293.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 6 | meta/muse-wonder | meta | 1286.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 7 | moonshotai/kimi-k2.6 | moonshotai | 1276.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
+| 8 | x-ai/grok-4.6 | x-ai | 1275.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 9 | anthropic/claude-opus-5 | anthropic | 1268.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 10 | openai/gpt-6.1-sol | openai | 1265.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 11 | minimax/minimax-m3 | minimax | 1245.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
+| 12 | meta/muse-spark-1.3 | meta | 1219.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 13 | google/gemini-4-argon | google | 1208.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 14 | anthropic/claude-sonnet-5 | anthropic | 1171.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 15 | anthropic/claude-opus-4.8 | anthropic | 1160.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 16 | anthropic/claude-opus-4.6 | anthropic | 1127.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 17 | meta/muse-spark-1.1 | meta | 1120.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 18 | google/gemini-3.7-flash | google | 1120.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 19 | moonshotai/kimi-k3 | moonshotai | 1106.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 20 | google/gemini-3.8-flash | google | 1092.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 21 | google/gemini-3.6-flash | google | 1083.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 22 | meta/muse-spark-1.2 | meta | 1082.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 23 | x-ai/grok-4.5 | x-ai | 1078.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 24 | qwen/qwen3.7-max | qwen | 1068.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 25 | z-ai/glm-5.2 | z-ai | 1064.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 26 | google/gemini-3.1-pro-preview | google | 1011.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 27 | google/gemini-3.5-flash | google | 994.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 28 | x-ai/grok-4.3 | x-ai | 979.0 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
+
+---
+
+### Design Arena · agents/pdf（27 个模型）
+
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 47 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 27 个模型**（移除 20 个变体），本表按源方 `rank` 升序取前 27 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | anthropic/claude-fable-5.2 | anthropic | 1355.0 | completion_price=40；context_length=1000000；modalities=text+image+file→text |
+| 2 | anthropic/claude-opus-5.5 | anthropic | 1310.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 3 | moonshotai/kimi-k3 | moonshotai | 1280.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 4 | minimax/minimax-m3 | minimax | 1257.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
+| 5 | z-ai/glm-5.2 | z-ai | 1244.0 | completion_price=6.8；context_length=1048576；modalities=text |
+| 6 | x-ai/grok-4.6 | x-ai | 1244.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 7 | anthropic/claude-sonnet-5.5 | anthropic | 1238.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 8 | moonshotai/kimi-k3.1-pro | moonshotai | 1232.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 9 | anthropic/claude-opus-5 | anthropic | 1226.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 10 | z-ai/glm-5.1 | z-ai | 1211.0 | completion_price=4.4；context_length=204800；modalities=text |
+| 11 | meta/muse-wonder | meta | 1208.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 12 | anthropic/claude-opus-4.6 | anthropic | 1206.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 13 | anthropic/claude-sonnet-5 | anthropic | 1203.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 14 | google/gemini-3.8-flash | google | 1201.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 15 | meta/muse-spark-1.3 | meta | 1183.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 16 | google/gemini-3.6-flash | google | 1172.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 17 | x-ai/grok-4.7 | x-ai | 1172.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 18 | google/gemini-3.7-flash | google | 1163.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 19 | qwen/qwen3.7-max | qwen | 1155.0 | completion_price=4.425；context_length=1000000；modalities=text |
-| 20 | anthropic/claude-opus-4.8 | anthropic | 1153.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 21 | meta/muse-spark-1.1 | meta | 1153.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 22 | google/gemini-3.5-flash | google | 1147.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 23 | openai/gpt-6.1-sol | openai | 1143.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 24 | x-ai/grok-4.5 | x-ai | 1140.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 25 | meta/muse-spark-1.2 | meta | 1123.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 26 | google/gemini-3.1-pro-preview | google | 1118.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 27 | x-ai/grok-4.3 | x-ai | 940.0 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
+| 16 | google/gemini-3.6-flash | google | 1173.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 17 | x-ai/grok-4.7 | x-ai | 1173.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 18 | google/gemini-3.7-flash | google | 1156.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 19 | anthropic/claude-opus-4.8 | anthropic | 1155.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 20 | qwen/qwen3.7-max | qwen | 1149.0 | completion_price=4.425；context_length=1000000；modalities=text |
+| 21 | openai/gpt-6.1-sol | openai | 1142.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 22 | meta/muse-spark-1.1 | meta | 1140.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 23 | google/gemini-3.5-flash | google | 1139.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 24 | x-ai/grok-4.5 | x-ai | 1139.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 25 | meta/muse-spark-1.2 | meta | 1117.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 26 | google/gemini-3.1-pro-preview | google | 1114.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 27 | x-ai/grok-4.3 | x-ai | 937.0 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
 
 ---
 
 ### Design Arena · agents/blender3d（25 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 44 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 25 个模型**（移除 19 个变体），本表按源方 `rank` 升序取前 25 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | google/gemini-4-argon | google | 1374.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 2 | openai/gpt-6.1-sol | openai | 1274.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 3 | anthropic/claude-sonnet-5.5 | anthropic | 1264.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 4 | anthropic/claude-opus-5.5 | anthropic | 1257.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 1 | google/gemini-4-argon | google | 1376.0 | completion_price=10；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 2 | openai/gpt-6.1-sol | openai | 1276.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 3 | anthropic/claude-sonnet-5.5 | anthropic | 1267.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 4 | anthropic/claude-opus-5.5 | anthropic | 1258.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
 | 5 | anthropic/claude-opus-5 | anthropic | 1201.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 6 | google/gemini-3.8-flash | google | 1189.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 6 | google/gemini-3.8-flash | google | 1192.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 7 | x-ai/grok-4.7 | x-ai | 1163.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 8 | meta/muse-wonder | meta | 1156.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 9 | moonshotai/kimi-k3 | moonshotai | 1155.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 10 | x-ai/grok-4.6 | x-ai | 1151.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 8 | moonshotai/kimi-k3 | moonshotai | 1156.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 9 | meta/muse-wonder | meta | 1154.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 10 | x-ai/grok-4.6 | x-ai | 1150.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
 | 11 | meta/muse-spark-1.3 | meta | 1145.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 12 | google/gemini-3.7-flash | google | 1112.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 13 | google/gemini-3.6-flash | google | 1098.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
@@ -12147,7 +12106,7 @@
 | 18 | google/gemini-3.1-pro-preview | google | 1037.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
 | 19 | meta/muse-spark-1.1 | meta | 1009.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 20 | anthropic/claude-opus-4.6 | anthropic | 1008.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 21 | anthropic/claude-sonnet-5 | anthropic | 1003.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 21 | anthropic/claude-sonnet-5 | anthropic | 999.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
 | 22 | z-ai/glm-5.2 | z-ai | 983.0 | completion_price=6.8；context_length=1048576；modalities=text |
 | 23 | qwen/qwen3.7-max | qwen | 980.0 | completion_price=4.425；context_length=1000000；modalities=text |
 | 24 | google/gemini-3.5-flash | google | 949.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
@@ -12157,7 +12116,7 @@
 
 ### Design Arena · agents/agenticgamedev（25 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 42 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 25 个模型**（移除 17 个变体），本表按源方 `rank` 升序取前 25 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -12175,12 +12134,12 @@
 | 11 | anthropic/claude-opus-4.6 | anthropic | 1146.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 12 | meta/muse-spark-1.1 | meta | 1132.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 13 | google/gemini-3.5-flash | google | 1128.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 14 | meta/muse-spark-1.2 | meta | 1126.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 15 | google/gemini-3.6-flash | google | 1125.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 16 | openai/gpt-5.5 | openai | 1125.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
+| 14 | openai/gpt-5.5 | openai | 1127.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
+| 15 | meta/muse-spark-1.2 | meta | 1126.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 16 | google/gemini-3.6-flash | google | 1125.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 17 | anthropic/claude-sonnet-4.6 | anthropic | 1119.0 | completion_price=15；context_length=1000000；modalities=text+image+file→text |
 | 18 | minimax/minimax-m3 | minimax | 1114.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 19 | z-ai/glm-5.1 | z-ai | 1109.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 19 | z-ai/glm-5.1 | z-ai | 1111.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 20 | qwen/qwen3.7-max | qwen | 1105.0 | completion_price=4.425；context_length=1000000；modalities=text |
 | 21 | moonshotai/kimi-k2.6 | moonshotai | 1088.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
 | 22 | moonshotai/kimi-k2.7-code | moonshotai | 1077.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
@@ -12192,39 +12151,39 @@
 
 ### Design Arena · agents/codetovideo（22 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
-- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 39 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 22 个模型**（移除 17 个变体），本表按源方 `rank` 升序取前 22 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 40 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 22 个模型**（移除 18 个变体），本表按源方 `rank` 升序取前 22 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
-| 1 | anthropic/claude-opus-5.5 | anthropic | 1350.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
-| 2 | anthropic/claude-sonnet-5.5 | anthropic | 1339.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 3 | moonshotai/kimi-k3 | moonshotai | 1275.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 4 | anthropic/claude-opus-5 | anthropic | 1256.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 5 | moonshotai/kimi-k3.1-pro | moonshotai | 1245.0 | completion_price=10；context_length=1048576；modalities=text+image+video→text |
-| 6 | meta/muse-spark-1.3 | meta | 1231.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 7 | minimax/minimax-m3 | minimax | 1226.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
-| 8 | google/gemini-3.8-flash | google | 1203.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 9 | anthropic/claude-opus-4.8 | anthropic | 1201.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 10 | openai/gpt-6.1-sol | openai | 1200.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
-| 11 | google/gemini-3.7-flash | google | 1199.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 12 | google/gemini-3.5-flash | google | 1157.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 13 | x-ai/grok-4.6 | x-ai | 1150.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 14 | google/gemini-3.1-pro-preview | google | 1137.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 15 | anthropic/claude-opus-4.6 | anthropic | 1128.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 16 | x-ai/grok-4.5 | x-ai | 1128.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 17 | x-ai/grok-4.7 | x-ai | 1120.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
-| 18 | anthropic/claude-sonnet-5 | anthropic | 1116.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
-| 19 | google/gemini-3.6-flash | google | 1112.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 20 | meta/muse-spark-1.2 | meta | 1112.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 21 | meta/muse-spark-1.1 | meta | 1088.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
-| 22 | x-ai/grok-4.3 | x-ai | 904.0 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
+| 1 | anthropic/claude-opus-5.5 | anthropic | 1339.0 | completion_price=20；context_length=1000000；modalities=text+image+file→text |
+| 2 | anthropic/claude-sonnet-5.5 | anthropic | 1324.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 3 | moonshotai/kimi-k3 | moonshotai | 1269.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
+| 4 | anthropic/claude-opus-5 | anthropic | 1243.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 5 | moonshotai/kimi-k3.1-pro | moonshotai | 1225.0 | completion_price=8.7856；context_length=1048576；modalities=text+image+video→text |
+| 6 | minimax/minimax-m3 | minimax | 1208.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
+| 7 | meta/muse-spark-1.3 | meta | 1205.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 8 | google/gemini-3.8-flash | google | 1192.0 | completion_price=4.125；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 9 | openai/gpt-6.1-sol | openai | 1189.0 | completion_price=10；context_length=1050000；modalities=file+image+text→text |
+| 10 | google/gemini-3.7-flash | google | 1186.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 11 | anthropic/claude-opus-4.8 | anthropic | 1182.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 12 | google/gemini-3.5-flash | google | 1147.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 13 | x-ai/grok-4.6 | x-ai | 1137.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 14 | x-ai/grok-4.5 | x-ai | 1123.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 15 | google/gemini-3.1-pro-preview | google | 1117.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
+| 16 | x-ai/grok-4.7 | x-ai | 1109.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 17 | anthropic/claude-opus-4.6 | anthropic | 1107.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
+| 18 | anthropic/claude-sonnet-5 | anthropic | 1105.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
+| 19 | google/gemini-3.6-flash | google | 1102.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
+| 20 | meta/muse-spark-1.2 | meta | 1097.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 21 | meta/muse-spark-1.1 | meta | 1078.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
+| 22 | x-ai/grok-4.3 | x-ai | 885.0 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
 
 ---
 
 ### Design Arena · agents/htmlslides（25 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 39 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 25 个模型**（移除 14 个变体），本表按源方 `rank` 升序取前 25 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -12234,7 +12193,7 @@
 | 3 | x-ai/grok-4.20 | x-ai | 1180.0 | completion_price=2.5；context_length=2000000；modalities=text+image+file→text |
 | 4 | anthropic/claude-fable-5 | anthropic | 1173.0 | completion_price=50；context_length=1000000；modalities=text+image+file→text |
 | 5 | moonshotai/kimi-k3 | moonshotai | 1153.0 | completion_price=16；context_length=1048576；modalities=text+image+video→text |
-| 6 | x-ai/grok-4.6 | x-ai | 1145.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
+| 6 | x-ai/grok-4.6 | x-ai | 1147.0 | completion_price=6；context_length=500000；modalities=text+image+file→text |
 | 7 | meta/muse-wonder | meta | 1133.0 | completion_price=20；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 8 | anthropic/claude-opus-4.8 | anthropic | 1117.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 9 | anthropic/claude-sonnet-5 | anthropic | 1114.0 | completion_price=10；context_length=1000000；modalities=text+image+file→text |
@@ -12242,9 +12201,9 @@
 | 11 | moonshotai/kimi-k2.7-code | moonshotai | 1097.0 | completion_price=3.5；context_length=262144；modalities=text+image→text |
 | 12 | meta/muse-spark-1.1 | meta | 1091.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 13 | moonshotai/kimi-k2.6 | moonshotai | 1081.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
-| 14 | minimax/minimax-m3 | minimax | 1076.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
+| 14 | minimax/minimax-m3 | minimax | 1078.0 | completion_price=1.2；context_length=1048576；modalities=text+image+video→text |
 | 15 | z-ai/glm-5.2 | z-ai | 1071.0 | completion_price=6.8；context_length=1048576；modalities=text |
-| 16 | z-ai/glm-5.1 | z-ai | 1066.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 16 | z-ai/glm-5.1 | z-ai | 1067.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 17 | qwen/qwen3.7-max | qwen | 1055.0 | completion_price=4.425；context_length=1000000；modalities=text |
 | 18 | google/gemini-3.1-pro-preview | google | 1049.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
 | 19 | google/gemini-3.6-flash | google | 1045.0 | completion_price=3.75；context_length=1048576；modalities=text+image+video+file+audio→text |
@@ -12253,13 +12212,13 @@
 | 22 | meta/muse-spark-1.2 | meta | 1031.0 | completion_price=4.25；context_length=1048576；modalities=text+image+video+file→text |
 | 23 | z-ai/glm-5v-turbo | z-ai | 1017.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
 | 24 | openai/gpt-5.5 | openai | 963.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
-| 25 | x-ai/grok-4.3 | x-ai | 905.0 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
+| 25 | x-ai/grok-4.3 | x-ai | 906.0 | completion_price=2.5；context_length=1000000；modalities=text+image+file→text |
 
 ---
 
 ### Design Arena · agents/agentichtmlslides（9 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 15 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 9 个模型**（移除 6 个变体），本表按源方 `rank` 升序取前 9 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -12268,7 +12227,7 @@
 | 2 | moonshotai/kimi-k2.6 | moonshotai | 1248.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
 | 3 | anthropic/claude-opus-4.8 | anthropic | 1227.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 4 | google/gemini-3.1-pro-preview | google | 1226.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 5 | z-ai/glm-5.1 | z-ai | 1205.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 5 | z-ai/glm-5.1 | z-ai | 1205.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 6 | google/gemini-3.5-flash | google | 1162.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 7 | z-ai/glm-5v-turbo | z-ai | 1134.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
 | 8 | openai/gpt-5.5 | openai | 1084.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
@@ -12278,13 +12237,13 @@
 
 ### Design Arena · agents/agenticslides（9 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 15 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 9 个模型**（移除 6 个变体），本表按源方 `rank` 升序取前 9 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | anthropic/claude-opus-4.8 | anthropic | 1294.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
-| 2 | z-ai/glm-5.1 | z-ai | 1245.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 2 | z-ai/glm-5.1 | z-ai | 1245.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 3 | google/gemini-3.5-flash | google | 1244.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 4 | moonshotai/kimi-k2.6 | moonshotai | 1187.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
 | 5 | z-ai/glm-5v-turbo | z-ai | 1171.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
@@ -12297,7 +12256,7 @@
 
 ### Design Arena · agents/agenticslides(html)（9 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 15 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 9 个模型**（移除 6 个变体），本表按源方 `rank` 升序取前 9 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -12306,7 +12265,7 @@
 | 2 | moonshotai/kimi-k2.6 | moonshotai | 1252.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
 | 3 | anthropic/claude-opus-4.8 | anthropic | 1230.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 4 | google/gemini-3.1-pro-preview | google | 1219.0 | completion_price=12；context_length=1048576；modalities=audio+file+image+text+video→text |
-| 5 | z-ai/glm-5.1 | z-ai | 1204.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 5 | z-ai/glm-5.1 | z-ai | 1204.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 6 | google/gemini-3.5-flash | google | 1162.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
 | 7 | z-ai/glm-5v-turbo | z-ai | 1137.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
 | 8 | openai/gpt-5.5 | openai | 1077.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
@@ -12316,14 +12275,14 @@
 
 ### Design Arena · agents/agenticslides(python-pptx)（9 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 15 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 9 个模型**（移除 6 个变体），本表按源方 `rank` 升序取前 9 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | anthropic/claude-opus-4.8 | anthropic | 1310.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 2 | google/gemini-3.5-flash | google | 1242.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 3 | z-ai/glm-5.1 | z-ai | 1240.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 3 | z-ai/glm-5.1 | z-ai | 1240.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 4 | moonshotai/kimi-k2.6 | moonshotai | 1186.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
 | 5 | z-ai/glm-5v-turbo | z-ai | 1183.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
 | 6 | openai/gpt-5.5 | openai | 1155.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
@@ -12335,14 +12294,14 @@
 
 ### Design Arena · agents/pptxslides（8 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 13 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 8 个模型**（移除 5 个变体），本表按源方 `rank` 升序取前 8 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | anthropic/claude-opus-4.8 | anthropic | 1306.0 | completion_price=25；context_length=1000000；modalities=text+image+file→text |
 | 2 | google/gemini-3.5-flash | google | 1244.0 | completion_price=9；context_length=1048576；modalities=text+image+video+file+audio→text |
-| 3 | z-ai/glm-5.1 | z-ai | 1241.0 | completion_price=4.18；context_length=204800；modalities=text |
+| 3 | z-ai/glm-5.1 | z-ai | 1241.0 | completion_price=4.4；context_length=204800；modalities=text |
 | 4 | moonshotai/kimi-k2.6 | moonshotai | 1181.0 | completion_price=3.41；context_length=262144；modalities=text+image→text |
 | 5 | z-ai/glm-5v-turbo | z-ai | 1164.0 | completion_price=4；context_length=202752；modalities=image+text+video→text |
 | 6 | openai/gpt-5.5 | openai | 1157.0 | completion_price=30；context_length=1050000；modalities=file+image+text→text |
@@ -12353,7 +12312,7 @@
 
 ### Design Arena · models/graphicdesign（5 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 5 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 5 个模型**（移除 0 个变体），本表按源方 `rank` 升序取前 5 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -12368,7 +12327,7 @@
 
 ### Design Arena · models/image（5 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 5 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 5 个模型**（移除 0 个变体），本表按源方 `rank` 升序取前 5 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -12383,7 +12342,7 @@
 
 ### Design Arena · models/logo（5 个模型）
 
-- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-11　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
+- **指标**：Design Arena Elo（第三方竞技场评分，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）](https://openrouter.ai/models)
 - **口径/说明**：OpenRouter 目录聚合的 Design Arena 榜；该组合在目录共 5 条（含 `:batch`/`:free` 变体），**按 base slug 去重后 5 个模型**（移除 0 个变体），本表按源方 `rank` 升序取前 5 名（不足则全量）。**口径**：Design Arena 属第三方竞技场评测，非 OpenRouter 自评测，与本报告其余榜单不可横向比较。extra 含源方名次、win_rate 与三个 AA 指数。
 
 | # | 模型 | 机构 | 分数 | 备注 |
@@ -12420,7 +12379,7 @@
 
 ## 附录 C：窗口外榜单（10 张，未删除）
 
-> 当前窗口：最近 3 个月（截止 2026-08-11）。以下表的 `as_of` 早于窗口起点（或无日期/不可解析），已从正文、统计与对照中移出；用 `--window-months 0` 可查看全量。
+> 当前窗口：最近 3 个月（截止 2026-08-13）。以下表的 `as_of` 早于窗口起点（或无日期/不可解析），已从正文、统计与对照中移出；用 `--window-months 0` 可查看全量。
 
 | 分组 | category_id | 榜单名 | 数据日期 | 行数 |
 |---|---|---|---:|---:|
@@ -12428,8 +12387,8 @@
 | arena-media | `arena_text_to_image_russian` | LMArena 文生图·俄语 | 2025-01-24 | 8 |
 | arena-media | `arena_text_to_image_english` | LMArena 文生图·英文 | 2025-02-11 | 8 |
 | arena-media | `openvlm_leaderboard_main` | OpenVLM Leaderboard（OpenCompass）·综合榜 | 2025-04-16 | 30 |
-| arena-media | `arena_vision_creative_writing` | LMArena 视觉理解·创意写作 | 2026-01-09 | 30 |
-| arena-media | `arena_vision_style_control_creative_writing` | LMArena 视觉理解·风格控制·创意写作 | 2026-01-09 | 30 |
+| arena-media | `arena_vision_creative_writing` | LMArena 视觉理解·创意写作 | 2026-01-09 | 34 |
+| arena-media | `arena_vision_style_control_creative_writing` | LMArena 视觉理解·风格控制·创意写作 | 2026-01-09 | 34 |
 | code-bench | `bigcode_models_multipl_e` | BigCode 模型榜（HumanEval + MultiPL-E 多语言） | 2024-11-11 | 30 |
 | code-bench | `bigcodebench_elo` | BigCodeBench 模型 Elo 总分榜 | 2025-02-04 | 30 |
 | code-bench | `bigcodebench_complete` | BigCodeBench 代码生成·代码补全（Complete） | 2025-04-14 | 30 |
@@ -12437,6 +12396,7 @@
 
 ## 附录 B：数据校验告警（原样保留，未修正）
 
+- arena-text.json/arena_agent_tool_hallucination: rank 非 1..N 连续（前5个=[1, 2, 3, 4, 5]，共59行）
 - audio-bench.json/asr_multilingual: 23/30 行 score 为空（该行在来源榜单上无指标名次，请核对是否应保留）
-- openrouter.json/openrouter_price_catalog: 8/469 行 score 为空（该行在来源榜单上无指标名次，请核对是否应保留）
-- 共 83 张真实小榜不足 30 行（均按全量收录，非截断）：arena_image_edit_agentic(23)、arena_image_edit_multi_image_edit_agentic(17)、arena_text_to_image_agentic(27)、arena_text_to_image_english(8)、arena_text_to_image_chinese(8)、arena_text_to_image_russian(8)、arena_video_edit_overall(12)、swe_arena_agent(8)、swe_arena_model(23)、rh_terminal_bench_2(2)、cwe_bench_v2(12)、llmstats_rank_code(28) 等 83 张
+- openrouter.json/openrouter_price_catalog: 8/468 行 score 为空（该行在来源榜单上无指标名次，请核对是否应保留）
+- 共 76 张真实小榜不足 30 行（均按全量收录，非截断）：arena_image_edit_agentic(23)、arena_image_edit_multi_image_edit_agentic(17)、arena_text_to_image_agentic(27)、arena_text_to_image_english(8)、arena_text_to_image_chinese(8)、arena_text_to_image_russian(8)、arena_video_edit_overall(12)、swe_arena_agent(8)、swe_arena_model(23)、rh_terminal_bench_2(2)、cwe_bench_v2(12)、llmstats_rank_audio(8) 等 76 张

@@ -1,7 +1,7 @@
 # 任务场景 · Top30 模型
 
-> **有效数据基础：最近 3 个月（截止 2026-08-11）**。合成方法：每榜取 Top30 切片，模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选；并列时依次按「入选榜数↓、模型名字典序」决胜。场景顺序按目录按域排布（写作 6/语言 4/研究 4/编程 7/数学 5/数据 3/行业 6/办公 4/智能体 5/多模态 5/语音 1 = 50），每节标注所属域与证据强度。窗口外的榜不参与合成，任务因此少榜时显式提示（不静默降级）。
-> 引用的榜数据日期范围：2026-10-19 ~ 2026-11-11。
+> **有效数据基础：最近 3 个月（截止 2026-08-13）**。合成方法：每榜取 Top30 切片，模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选；并列时依次按「入选榜数↓、模型名字典序」决胜。场景顺序按目录按域排布（写作 6/语言 4/研究 4/编程 7/数学 5/数据 3/行业 6/办公 4/智能体 5/多模态 5/语音 1 = 50），每节标注所属域与证据强度。窗口外的榜不参与合成，任务因此少榜时显式提示（不静默降级）。
+> 引用的榜数据日期范围：2026-10-19 ~ 2026-11-13。
 
 
 ## 1）英文写作
@@ -423,25 +423,25 @@
 | 9 | GPT-6.1 Sol (Max) | 5.0 | 3 | search_overall#8 · search_style_control_overall#2 · search_factuality_overall#5 |
 | 10 | Claude Opus 5 | 5.0 | 2 | llmstats_rank_search#5 · llmstats_bench_browsecomp#5 |
 | 11 | Claude Opus 4.6 (Search) | 6.0 | 3 | search_overall#3 · search_style_control_overall#9 · search_factuality_overall#6 |
-| 12 | GPT-5.6 Sol | 6.0 | 2 | llmstats_rank_search#6 · llmstats_bench_browsecomp#6 |
-| 13 | Inkling 2 Small | 7.0 | 2 | llmstats_rank_search#7 · llmstats_bench_browsecomp#7 |
-| 14 | Claude Fable 5.1 (High) | 7.3 | 3 | search_overall#6 · search_style_control_overall#7 · search_factuality_overall#9 |
-| 15 | GPT-5.5 Pro | 8.0 | 2 | llmstats_rank_search#8 · llmstats_bench_browsecomp#8 |
-| 16 | Claude Opus 5 (High) | 8.7 | 3 | search_overall#5 · search_style_control_overall#10 · search_factuality_overall#11 |
-| 17 | Claude Fable 5 (High) | 9.3 | 3 | search_overall#10 · search_style_control_overall#5 · search_factuality_overall#13 |
-| 18 | GPT-5.6 Terra | 9.5 | 2 | llmstats_rank_search#10 · llmstats_bench_browsecomp#9 |
-| 19 | Claude Mythos Preview | 11.0 | 2 | llmstats_rank_search#12 · llmstats_bench_browsecomp#10 |
+| 12 | GPT-5.6 Sol | 6.5 | 2 | llmstats_rank_search#7 · llmstats_bench_browsecomp#6 |
+| 13 | Claude Fable 5.1 (High) | 7.3 | 3 | search_overall#6 · search_style_control_overall#7 · search_factuality_overall#9 |
+| 14 | Inkling 2 Small | 7.5 | 2 | llmstats_rank_search#8 · llmstats_bench_browsecomp#7 |
+| 15 | ERNIE 5.5 Flash Preview | 8.0 | 2 | llmstats_rank_search#6 · llmstats_bench_browsecomp#10 |
+| 16 | GPT-5.5 Pro | 8.5 | 2 | llmstats_rank_search#9 · llmstats_bench_browsecomp#8 |
+| 17 | Claude Opus 5 (High) | 8.7 | 3 | search_overall#5 · search_style_control_overall#10 · search_factuality_overall#11 |
+| 18 | Claude Fable 5 (High) | 9.3 | 3 | search_overall#10 · search_style_control_overall#5 · search_factuality_overall#13 |
+| 19 | GPT-5.6 Terra | 9.5 | 2 | llmstats_rank_search#10 · llmstats_bench_browsecomp#9 |
 | 20 | GPT-5.2 (Search) | 11.5 | 2 | search_overall#16 · search_factuality_overall#7 |
-| 21 | Kimi K2.6 | 12.0 | 2 | llmstats_rank_search#13 · llmstats_bench_browsecomp#11 |
-| 22 | Grok 4.5 | 12.3 | 3 | search_overall#13 · search_style_control_overall#16 · search_factuality_overall#8 |
-| 23 | Claude Opus 5.5 (Medium) | 13.3 | 3 | search_overall#14 · search_style_control_overall#11 · search_factuality_overall#15 |
-| 24 | Seed 2.1 Pro | 14.0 | 2 | llmstats_rank_search#16 · llmstats_bench_browsecomp#12 |
-| 25 | Gemini 3.1 Pro | 15.0 | 2 | llmstats_rank_search#17 · llmstats_bench_browsecomp#13 |
+| 21 | Claude Mythos Preview | 12.0 | 2 | llmstats_rank_search#13 · llmstats_bench_browsecomp#11 |
+| 22 | Kimi K2.6 | 12.0 | 2 | llmstats_rank_search#12 · llmstats_bench_browsecomp#12 |
+| 23 | Grok 4.5 | 12.3 | 3 | search_overall#13 · search_style_control_overall#16 · search_factuality_overall#8 |
+| 24 | Claude Opus 5.5 (Medium) | 13.3 | 3 | search_overall#14 · search_style_control_overall#11 · search_factuality_overall#15 |
+| 25 | Seed 2.1 Pro | 15.0 | 2 | llmstats_rank_search#17 · llmstats_bench_browsecomp#13 |
 | 26 | Claude Sonnet 4.6 (Search) | 15.3 | 3 | search_overall#12 · search_style_control_overall#17 · search_factuality_overall#17 |
 | 27 | ERNIE 5.1 | 15.3 | 3 | search_overall#11 · search_style_control_overall#25 · search_factuality_overall#10 |
-| 28 | GPT-6 Sol (Max) | 16.0 | 3 | search_overall#26 · search_style_control_overall#4 · search_factuality_overall#18 |
-| 29 | Seed 2.1 Turbo | 16.0 | 2 | llmstats_rank_search#18 · llmstats_bench_browsecomp#14 |
-| 30 | Gemini 3.1 Pro (Grounding) | 16.7 | 3 | search_overall#15 · search_style_control_overall#14 · search_factuality_overall#21 |
+| 28 | Claude Opus 4.7 | 15.8 | 4 | search_overall#9 · search_style_control_overall#13 · search_factuality_overall#14 · llmstats_bench_browsecomp#27 |
+| 29 | GPT-6 Sol (Max) | 16.0 | 3 | search_overall#26 · search_style_control_overall#4 · search_factuality_overall#18 |
+| 30 | Gemini 3.1 Pro | 16.0 | 2 | llmstats_rank_search#18 · llmstats_bench_browsecomp#14 |
 ---
 
 ## 12）复杂浏览与深度研究
@@ -457,29 +457,29 @@
 | 5 | GPT-6 Astra | 3.5 | 2 | llmstats_bench_browsecomp#3 · llmstats_rank_search#4 |
 | 6 | moonshotai/Kimi-K3 | 3.5 | 2 | hkust-nlp-toolathlon#2 · agents-last-exam-agents-last-exam#5 |
 | 7 | Claude Opus 5 | 5.0 | 2 | llmstats_bench_browsecomp#5 · llmstats_rank_search#5 |
-| 8 | GPT-5.6 Sol | 6.0 | 2 | llmstats_bench_browsecomp#6 · llmstats_rank_search#6 |
+| 8 | GPT-5.6 Sol | 6.5 | 2 | llmstats_bench_browsecomp#6 · llmstats_rank_search#7 |
 | 9 | XiaomiMiMo/MiMo-V2.6-Flash-RL | 6.5 | 2 | hkust-nlp-toolathlon#7 · agents-last-exam-agents-last-exam#6 |
-| 10 | Inkling 2 Small | 7.0 | 2 | llmstats_bench_browsecomp#7 · llmstats_rank_search#7 |
+| 10 | Inkling 2 Small | 7.5 | 2 | llmstats_bench_browsecomp#7 · llmstats_rank_search#8 |
 | 11 | Qwen/Qwen3.8-Flash-Next | 7.5 | 2 | hkust-nlp-toolathlon#8 · agents-last-exam-agents-last-exam#7 |
-| 12 | GPT-5.5 Pro | 8.0 | 2 | llmstats_bench_browsecomp#8 · llmstats_rank_search#8 |
-| 13 | GPT-5.6 Terra | 9.5 | 2 | llmstats_bench_browsecomp#9 · llmstats_rank_search#10 |
-| 14 | Claude Mythos Preview | 11.0 | 2 | llmstats_bench_browsecomp#10 · llmstats_rank_search#12 |
-| 15 | Kimi K2.6 | 12.0 | 2 | llmstats_bench_browsecomp#11 · llmstats_rank_search#13 |
-| 16 | Seed 2.1 Pro | 14.0 | 2 | llmstats_bench_browsecomp#12 · llmstats_rank_search#16 |
-| 17 | Gemini 3.1 Pro | 15.0 | 2 | llmstats_bench_browsecomp#13 · llmstats_rank_search#17 |
-| 18 | Seed 2.1 Turbo | 16.0 | 2 | llmstats_bench_browsecomp#14 · llmstats_rank_search#18 |
-| 19 | Claude Opus 4.8 | 16.7 | 3 | llmstats_bench_browsecomp#18 · search_factuality_overall#23 · llmstats_rank_search#9 |
-| 20 | Claude Opus 4.6 | 17.0 | 2 | llmstats_bench_browsecomp#20 · llmstats_rank_search#14 |
-| 21 | Claude Sonnet 5 | 17.0 | 2 | llmstats_bench_browsecomp#15 · llmstats_rank_search#19 |
-| 22 | Hy3 | 17.0 | 2 | llmstats_bench_browsecomp#19 · llmstats_rank_search#15 |
-| 23 | Mistral Large 4 | 18.0 | 2 | llmstats_bench_browsecomp#16 · llmstats_rank_search#20 |
-| 24 | GPT-5.5 | 19.5 | 2 | llmstats_bench_browsecomp#17 · llmstats_rank_search#22 |
-| 25 | MiniMax M3 | 22.0 | 2 | llmstats_bench_browsecomp#21 · llmstats_rank_search#23 |
-| 26 | Claude Opus 4.7 | 23.3 | 3 | llmstats_bench_browsecomp#26 · search_factuality_overall#14 · llmstats_rank_search#30 |
-| 27 | DeepSeek-V4-Pro-Max | 23.5 | 2 | llmstats_bench_browsecomp#22 · llmstats_rank_search#25 |
-| 28 | GPT-5.6 Luna | 24.5 | 2 | llmstats_bench_browsecomp#23 · llmstats_rank_search#26 |
-| 29 | GPT-5.4 | 25.5 | 2 | llmstats_bench_browsecomp#24 · llmstats_rank_search#27 |
-| 30 | GLM-5.1 | 27.0 | 2 | llmstats_bench_browsecomp#25 · llmstats_rank_search#29 |
+| 12 | ERNIE 5.5 Flash Preview | 8.0 | 2 | llmstats_bench_browsecomp#10 · llmstats_rank_search#6 |
+| 13 | GPT-5.5 Pro | 8.5 | 2 | llmstats_bench_browsecomp#8 · llmstats_rank_search#9 |
+| 14 | GPT-5.6 Terra | 9.5 | 2 | llmstats_bench_browsecomp#9 · llmstats_rank_search#10 |
+| 15 | Claude Mythos Preview | 12.0 | 2 | llmstats_bench_browsecomp#11 · llmstats_rank_search#13 |
+| 16 | Kimi K2.6 | 12.0 | 2 | llmstats_bench_browsecomp#12 · llmstats_rank_search#12 |
+| 17 | Seed 2.1 Pro | 15.0 | 2 | llmstats_bench_browsecomp#13 · llmstats_rank_search#17 |
+| 18 | Gemini 3.1 Pro | 16.0 | 2 | llmstats_bench_browsecomp#14 · llmstats_rank_search#18 |
+| 19 | Seed 2.1 Turbo | 17.0 | 2 | llmstats_bench_browsecomp#15 · llmstats_rank_search#19 |
+| 20 | Claude Opus 4.8 | 17.7 | 3 | llmstats_bench_browsecomp#19 · search_factuality_overall#23 · llmstats_rank_search#11 |
+| 21 | Claude Opus 4.6 | 18.0 | 2 | llmstats_bench_browsecomp#21 · llmstats_rank_search#15 |
+| 22 | Claude Sonnet 5 | 18.0 | 2 | llmstats_bench_browsecomp#16 · llmstats_rank_search#20 |
+| 23 | Hy3 | 18.0 | 2 | llmstats_bench_browsecomp#20 · llmstats_rank_search#16 |
+| 24 | Mistral Large 4 | 19.0 | 2 | llmstats_bench_browsecomp#17 · llmstats_rank_search#21 |
+| 25 | Claude Opus 4.7 | 20.5 | 2 | llmstats_bench_browsecomp#27 · search_factuality_overall#14 |
+| 26 | GPT-5.5 | 20.5 | 2 | llmstats_bench_browsecomp#18 · llmstats_rank_search#23 |
+| 27 | MiniMax M3 | 23.5 | 2 | llmstats_bench_browsecomp#22 · llmstats_rank_search#25 |
+| 28 | DeepSeek-V4-Pro-Max | 24.5 | 2 | llmstats_bench_browsecomp#23 · llmstats_rank_search#26 |
+| 29 | GPT-5.6 Luna | 25.5 | 2 | llmstats_bench_browsecomp#24 · llmstats_rank_search#27 |
+| 30 | GPT-5.4 | 26.5 | 2 | llmstats_bench_browsecomp#25 · llmstats_rank_search#28 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - GPT-5.6 Sol (xHigh)（arena_search_factuality_overall#1）
 - moonshotai/Kimi-K3.1-Pro（agents-last-exam-agents-last-exam#1）
@@ -511,14 +511,14 @@
 | 14 | dots-studio/dots.mocr | 13.0 | 2 | llamaindex-parsebench#18 · allenai-olmocr-bench#8 |
 | 15 | zai-org/GLM-OCR | 14.0 | 2 | allenai-olmocr-bench#23 · paddlepaddle-real5-omnidocbench#5 |
 | 16 | dots-studio/dots.ocr | 14.5 | 2 | allenai-olmocr-bench#18 · paddlepaddle-real5-omnidocbench#11 |
-| 17 | Qwen/Qwen3.6-35B-A3B | 16.5 | 2 | llamaindex-extractbench#5 · llamaindex-parsebench#28 |
-| 18 | lightonai/LightOnOCR-2-1B | 17.5 | 2 | llamaindex-parsebench#22 · allenai-olmocr-bench#13 |
-| 19 | tiiuae/Falcon-OCR | 17.5 | 2 | llamaindex-parsebench#19 · allenai-olmocr-bench#16 |
-| 20 | deepseek-ai/DeepSeek-OCR | 18.0 | 2 | allenai-olmocr-bench#21 · paddlepaddle-real5-omnidocbench#15 |
-| 21 | jinaai/jina-ocr-v1 | 18.0 | 2 | llamaindex-parsebench#26 · allenai-olmocr-bench#10 |
-| 22 | opendatalab/MinerU2.5-2509-1.2B | 20.3 | 3 | llamaindex-parsebench#27 · allenai-olmocr-bench#22 · paddlepaddle-real5-omnidocbench#12 |
-| 23 | baidu/Qianfan-OCR | 20.5 | 2 | llamaindex-parsebench#24 · allenai-olmocr-bench#17 |
-| 24 | deepseek-ai/DeepSeek-OCR-2 | 21.7 | 3 | llamaindex-parsebench#30 · allenai-olmocr-bench#19 · paddlepaddle-real5-omnidocbench#16 |
+| 17 | Qwen/Qwen3.6-35B-A3B | 17.0 | 2 | llamaindex-extractbench#5 · llamaindex-parsebench#29 |
+| 18 | deepseek-ai/DeepSeek-OCR-2 | 17.5 | 2 | allenai-olmocr-bench#19 · paddlepaddle-real5-omnidocbench#16 |
+| 19 | deepseek-ai/DeepSeek-OCR | 18.0 | 2 | allenai-olmocr-bench#21 · paddlepaddle-real5-omnidocbench#15 |
+| 20 | lightonai/LightOnOCR-2-1B | 18.0 | 2 | llamaindex-parsebench#23 · allenai-olmocr-bench#13 |
+| 21 | tiiuae/Falcon-OCR | 18.0 | 2 | llamaindex-parsebench#20 · allenai-olmocr-bench#16 |
+| 22 | jinaai/jina-ocr-v1 | 18.5 | 2 | llamaindex-parsebench#27 · allenai-olmocr-bench#10 |
+| 23 | opendatalab/MinerU2.5-2509-1.2B | 20.7 | 3 | llamaindex-parsebench#28 · allenai-olmocr-bench#22 · paddlepaddle-real5-omnidocbench#12 |
+| 24 | baidu/Qianfan-OCR | 21.0 | 2 | llamaindex-parsebench#25 · allenai-olmocr-bench#17 |
 **达标模型**：24 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
@@ -540,7 +540,7 @@
 | 2 | Seed 2.1 Pro | 11.0 | 2 | llmstats_bench_humanity_s_last_exam#14 · llmstats_rank_knowledge#8 |
 | 3 | Qwen/Qwen3.5-397B-A17B | 12.5 | 2 | tiger-lab-mmlu-pro#5 · cais-hle#20 |
 | 4 | moonshotai/Kimi-K2.5 | 12.5 | 2 | tiger-lab-mmlu-pro#7 · cais-hle#18 |
-| 5 | Kimi K3.1 Pro | 15.0 | 2 | llmstats_bench_humanity_s_last_exam#23 · llmstats_rank_knowledge#7 |
+| 5 | Kimi K3.1 Pro | 14.5 | 2 | llmstats_bench_humanity_s_last_exam#23 · llmstats_rank_knowledge#6 |
 | 6 | Kimi K2.5 | 17.0 | 2 | llmstats_bench_mmlu_pro#8 · llmstats_bench_humanity_s_last_exam#26 |
 | 7 | Qwen/Qwen3.5-122B-A10B | 17.0 | 2 | tiger-lab-mmlu-pro#10 · cais-hle#24 |
 | 8 | zai-org/GLM-5 | 17.0 | 2 | tiger-lab-mmlu-pro#17 · cais-hle#17 |
@@ -579,7 +579,7 @@
 | 9 | Muse Wonder (Max) | 11.0 | 2 | text_coding#12 · text_style_control_coding#10 |
 | 10 | Claude Fable 5.1 (Max) | 12.5 | 2 | text_coding#9 · text_style_control_coding#16 |
 | 11 | Claude Opus 5 (High) | 13.5 | 2 | text_coding#7 · text_style_control_coding#20 |
-| 12 | MiMo-V2.6-Pro | 13.7 | 3 | llmstats_rank_code#23 · text_coding#5 · text_style_control_coding#13 |
+| 12 | MiMo-V2.6-Pro | 14.0 | 3 | llmstats_rank_code#24 · text_coding#5 · text_style_control_coding#13 |
 | 13 | Muse Spark 1.2 (xHigh) | 14.0 | 2 | text_coding#17 · text_style_control_coding#11 |
 | 14 | Claude Opus 5 (Max) | 16.0 | 2 | text_coding#6 · text_style_control_coding#26 |
 | 15 | Kimi K3 (Max) | 16.0 | 2 | text_coding#18 · text_style_control_coding#14 |
@@ -587,8 +587,8 @@
 | 17 | Muse Spark 1.3 (Max) | 17.5 | 2 | text_coding#16 · text_style_control_coding#19 |
 | 18 | GLM-5.3-Flash | 21.0 | 2 | text_coding#15 · text_style_control_coding#27 |
 | 19 | Claude Opus 4.5 (High, 32K, 20251101) | 21.5 | 2 | text_coding#21 · text_style_control_coding#22 |
-| 20 | Claude Sonnet 4.6 | 22.0 | 2 | text_coding#19 · text_style_control_coding#25 |
-| 21 | Claude Opus 4.8 | 22.5 | 2 | llmstats_rank_code#21 · text_style_control_coding#24 |
+| 20 | Claude Opus 4.8 | 22.0 | 2 | llmstats_rank_code#20 · text_style_control_coding#24 |
+| 21 | Claude Sonnet 4.6 | 22.0 | 2 | text_coding#19 · text_style_control_coding#25 |
 | 22 | Muse Spark 1.1 | 23.5 | 2 | text_coding#29 · text_style_control_coding#18 |
 | 23 | DeepSeek-V4.1-Flash-20260910 (Max) | 24.5 | 2 | text_coding#20 · text_style_control_coding#29 |
 | 24 | Qwen3.7-Max-Preview | 30.0 | 2 | text_coding#30 · text_style_control_coding#30 |
@@ -659,29 +659,29 @@
 | 5 | Claude Opus 5.5 | 6.0 | 2 | llmstats_bench_deepswe_1_1#9 · llmstats_rank_agents#3 |
 | 6 | Gemini 4 Argon | 6.0 | 2 | llmstats_bench_deepswe_1_1#3 · llmstats_rank_agents#9 |
 | 7 | XiaomiMiMo/MiMo-V2.6-Flash-RL | 6.5 | 2 | datacurve-deep-swe#8 · harborframework-terminal-bench-2-1#5 |
-| 8 | DeepSeek-V4.1-Flash-1017 | 7.0 | 2 | llmstats_bench_deepswe_1_1#4 · llmstats_rank_agents#10 |
+| 8 | Muse Wonder | 7.0 | 2 | llmstats_bench_deepswe_1_1#2 · llmstats_rank_agents#12 |
 | 9 | zai-org/GLM-5.3 | 7.0 | 2 | datacurve-deep-swe#11 · harborframework-terminal-bench-2-1#3 |
-| 10 | Muse Wonder | 7.5 | 2 | llmstats_bench_deepswe_1_1#2 · llmstats_rank_agents#13 |
+| 10 | DeepSeek-V4.1-Flash-1017 | 7.5 | 2 | llmstats_bench_deepswe_1_1#4 · llmstats_rank_agents#11 |
 | 11 | GPT-6 Astra | 8.0 | 2 | llmstats_bench_deepswe_1_1#11 · llmstats_rank_agents#5 |
 | 12 | Gemini 3.8 Flash | 8.5 | 2 | llmstats_bench_deepswe_1_1#13 · llmstats_bench_terminal_bench_2_1#4 |
-| 13 | DeepSeek-V4.1-Flash | 9.0 | 3 | llmstats_bench_deepswe_1_1#10 · llmstats_bench_terminal_bench_2_1#2 · llmstats_rank_agents#15 |
-| 14 | Muse Spark 1.3 | 9.3 | 3 | llmstats_bench_deepswe_1_1#5 · llmstats_bench_terminal_bench_2_1#5 · llmstats_rank_agents#18 |
-| 15 | deepseek-ai/DeepSeek-V4-Pro-0813 | 9.5 | 2 | datacurve-deep-swe#15 · harborframework-terminal-bench-2-1#4 |
-| 16 | tencent/Hy4-preview | 10.0 | 2 | datacurve-deep-swe#12 · harborframework-terminal-bench-2-1#8 |
-| 17 | GPT-5.6 Sol | 10.7 | 3 | llmstats_bench_deepswe_1_1#15 · llmstats_bench_terminal_bench_2_1#6 · llmstats_rank_agents#11 |
-| 18 | zai-org/GLM-5.3-Flash | 11.0 | 2 | datacurve-deep-swe#13 · harborframework-terminal-bench-2-1#9 |
-| 19 | Claude Sonnet 5.5 | 11.5 | 2 | llmstats_bench_deepswe_1_1#17 · llmstats_rank_agents#6 |
-| 20 | inference-optimization/GLM-5.3-Flash-MXFP4xFP8 | 12.0 | 2 | datacurve-deep-swe#14 · harborframework-terminal-bench-2-1#10 |
-| 21 | GPT-6.1 Sol | 12.5 | 2 | llmstats_bench_deepswe_1_1#6 · llmstats_rank_agents#19 |
-| 22 | SWE-2 | 14.0 | 3 | llmstats_bench_deepswe_1_1#14 · llmstats_bench_terminal_bench_2_1#1 · llmstats_rank_agents#27 |
-| 23 | Qwen/Qwen3.8-2.4T-A95B | 14.0 | 2 | datacurve-deep-swe#22 · harborframework-terminal-bench-2-1#6 |
-| 24 | MiMo-V2.6-Pro | 14.3 | 3 | llmstats_bench_deepswe_1_1#16 · llmstats_bench_terminal_bench_2_1#3 · llmstats_rank_agents#24 |
-| 25 | LongCat-2.5 | 14.5 | 2 | llmstats_bench_terminal_bench_2_1#7 · llmstats_rank_agents#22 |
+| 13 | deepseek-ai/DeepSeek-V4-Pro-0813 | 9.5 | 2 | datacurve-deep-swe#15 · harborframework-terminal-bench-2-1#4 |
+| 14 | tencent/Hy4-preview | 10.0 | 2 | datacurve-deep-swe#12 · harborframework-terminal-bench-2-1#8 |
+| 15 | DeepSeek-V4.1-Flash | 10.3 | 3 | llmstats_bench_deepswe_1_1#10 · llmstats_bench_terminal_bench_2_1#2 · llmstats_rank_agents#19 |
+| 16 | Muse Spark 1.3 | 10.3 | 3 | llmstats_bench_deepswe_1_1#5 · llmstats_bench_terminal_bench_2_1#6 · llmstats_rank_agents#20 |
+| 17 | zai-org/GLM-5.3-Flash | 11.0 | 2 | datacurve-deep-swe#13 · harborframework-terminal-bench-2-1#9 |
+| 18 | GPT-5.6 Sol | 11.7 | 3 | llmstats_bench_deepswe_1_1#15 · llmstats_bench_terminal_bench_2_1#7 · llmstats_rank_agents#13 |
+| 19 | Claude Sonnet 5.5 | 12.0 | 2 | llmstats_bench_deepswe_1_1#18 · llmstats_rank_agents#6 |
+| 20 | GPT-6.1 Sol | 12.0 | 2 | llmstats_bench_deepswe_1_1#6 · llmstats_rank_agents#18 |
+| 21 | inference-optimization/GLM-5.3-Flash-MXFP4xFP8 | 12.0 | 2 | datacurve-deep-swe#14 · harborframework-terminal-bench-2-1#10 |
+| 22 | ERNIE 5.5 Flash Preview | 13.5 | 2 | llmstats_bench_deepswe_1_1#17 · llmstats_rank_agents#10 |
+| 23 | SWE-2 | 14.0 | 3 | llmstats_bench_deepswe_1_1#14 · llmstats_bench_terminal_bench_2_1#1 · llmstats_rank_agents#27 |
+| 24 | Qwen/Qwen3.8-2.4T-A95B | 14.0 | 2 | datacurve-deep-swe#22 · harborframework-terminal-bench-2-1#6 |
+| 25 | MiMo-V2.6-Pro | 14.3 | 3 | llmstats_bench_deepswe_1_1#16 · llmstats_bench_terminal_bench_2_1#3 · llmstats_rank_agents#24 |
 | 26 | deepseek-ai/DeepSeek-V4-Flash-Vision-Exp | 14.5 | 2 | datacurve-deep-swe#18 · harborframework-terminal-bench-2-1#11 |
 | 27 | ornith-ai/Ornith-1.5-397B | 15.0 | 2 | datacurve-deep-swe#23 · harborframework-terminal-bench-2-1#7 |
-| 28 | Ember-1 | 15.5 | 2 | llmstats_bench_deepswe_1_1#7 · llmstats_bench_terminal_bench_2_1#24 |
+| 28 | Ember-1 | 16.0 | 2 | llmstats_bench_deepswe_1_1#7 · llmstats_bench_terminal_bench_2_1#25 |
 | 29 | inclusionAI/Ling-3.1-flash | 16.0 | 2 | datacurve-deep-swe#17 · harborframework-terminal-bench-2-1#15 |
-| 30 | Kimi K3 | 16.3 | 3 | llmstats_bench_deepswe_1_1#21 · llmstats_bench_terminal_bench_2_1#8 · llmstats_rank_agents#20 |
+| 30 | LongCat-2.5 | 16.5 | 2 | llmstats_bench_terminal_bench_2_1#8 · llmstats_rank_agents#25 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - PCL-RSI-lab/Seshat-agent（datacurve-deep-swe#1）
 - Claude Mythos 5.2（llmstats_rank_agents#2）
@@ -706,8 +706,8 @@
 | 8 | Kimi K2 Instruct | 8.5 | 2 | llmstats_bench_aider_polyglot#12 · llmstats_bench_humaneval#5 |
 | 9 | Muse Wonder | 8.5 | 2 | cwe_bench_v2#4 · llmstats_rank_code#13 |
 | 10 | Kimi K3.1 Pro | 11.5 | 2 | cwe_bench_v2#12 · llmstats_rank_code#11 |
-| 11 | Claude Opus 4.8 | 13.0 | 2 | llmstats_bench_swe_bench_multilingual#5 · llmstats_rank_code#21 |
-| 12 | Claude Haiku 5.5 | 14.0 | 2 | llmstats_bench_swe_bench_multilingual#6 · llmstats_rank_code#22 |
+| 11 | Claude Opus 4.8 | 12.5 | 2 | llmstats_bench_swe_bench_multilingual#5 · llmstats_rank_code#20 |
+| 12 | Claude Haiku 5.5 | 14.5 | 2 | llmstats_bench_swe_bench_multilingual#6 · llmstats_rank_code#23 |
 | 13 | GPT-4o | 15.5 | 2 | llmstats_bench_aider_polyglot#20 · llmstats_bench_humaneval#11 |
 **达标模型**：13 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
@@ -733,18 +733,18 @@
 | 5 | GPT-5.6 Sol | 7.5 | 2 | llmstats_rank_safety#3 · llmstats_rank_code#12 |
 | 6 | Claude Fable 5 | 8.0 | 2 | llmstats_rank_safety#8 · llmstats_rank_code#8 |
 | 7 | Muse Wonder | 8.5 | 2 | cwe_bench_v2#4 · llmstats_rank_code#13 |
-| 8 | Claude Mythos Preview | 9.0 | 2 | llmstats_rank_safety#11 · llmstats_rank_code#7 |
-| 9 | Gemini 4 Argon | 9.3 | 3 | cwe_bench_v2#2 · llmstats_rank_safety#16 · llmstats_rank_code#10 |
+| 8 | Gemini 4 Argon | 9.0 | 3 | cwe_bench_v2#2 · llmstats_rank_safety#15 · llmstats_rank_code#10 |
+| 9 | Claude Mythos Preview | 9.0 | 2 | llmstats_rank_safety#11 · llmstats_rank_code#7 |
 | 10 | Kimi K3.1 Pro | 9.3 | 3 | cwe_bench_v2#12 · llmstats_rank_safety#5 · llmstats_rank_code#11 |
-| 11 | DeepSeek-V4.1-Flash | 10.5 | 2 | llmstats_rank_safety#7 · llmstats_rank_code#14 |
-| 12 | GLM-5.3 | 13.0 | 2 | llmstats_rank_safety#9 · llmstats_rank_code#17 |
-| 13 | Mistral Large 4 | 13.0 | 2 | cwe_bench_v2#9 · llmstats_rank_safety#17 |
-| 14 | MiMo-V2.6-Pro | 13.5 | 2 | llmstats_rank_safety#4 · llmstats_rank_code#23 |
-| 15 | Grok 4.7 | 16.5 | 2 | cwe_bench_v2#7 · llmstats_rank_safety#26 |
-| 16 | GPT-5.6 Terra | 17.0 | 2 | llmstats_rank_safety#10 · llmstats_rank_code#24 |
-| 17 | DeepSeek-V4-Pro-0813 | 19.0 | 2 | llmstats_rank_safety#13 · llmstats_rank_code#25 |
-| 18 | MiniMax M3.1 Flash | 22.0 | 2 | llmstats_rank_safety#18 · llmstats_rank_code#26 |
-| 19 | Claude Opus 4.8 | 24.0 | 2 | llmstats_rank_safety#27 · llmstats_rank_code#21 |
+| 11 | DeepSeek-V4.1-Flash | 11.0 | 2 | llmstats_rank_safety#7 · llmstats_rank_code#15 |
+| 12 | Mistral Large 4 | 13.0 | 2 | cwe_bench_v2#9 · llmstats_rank_safety#17 |
+| 13 | GLM-5.3 | 14.0 | 2 | llmstats_rank_safety#9 · llmstats_rank_code#19 |
+| 14 | MiMo-V2.6-Pro | 14.0 | 2 | llmstats_rank_safety#4 · llmstats_rank_code#24 |
+| 15 | Grok 4.7 | 17.0 | 2 | cwe_bench_v2#7 · llmstats_rank_safety#27 |
+| 16 | GPT-5.6 Terra | 17.5 | 2 | llmstats_rank_safety#10 · llmstats_rank_code#25 |
+| 17 | DeepSeek-V4-Pro-0813 | 20.5 | 2 | llmstats_rank_safety#13 · llmstats_rank_code#28 |
+| 18 | MiniMax M3.1 Flash | 23.5 | 2 | llmstats_rank_safety#18 · llmstats_rank_code#29 |
+| 19 | Claude Opus 4.8 | 24.0 | 2 | llmstats_rank_safety#28 · llmstats_rank_code#20 |
 **达标模型**：19 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
@@ -933,23 +933,22 @@
 | 9 | zai-org/GLM-5.2 | 6.7 | 3 | idavidrein-gpqa#9 · cais-hle#10 · google-physical-engineerings-last-exam#1 |
 | 10 | tencent/Hy4-preview | 7.0 | 2 | idavidrein-gpqa#7 · cais-hle#7 |
 | 11 | Qwen3.7 Max | 8.5 | 2 | llmstats_bench_gpqa#16 · llmstats_bench_supergpqa#1 |
-| 12 | Kimi K3 | 11.0 | 2 | llmstats_bench_gpqa#9 · llmstats_rank_reasoning#13 |
+| 12 | Kimi K3 | 11.5 | 2 | llmstats_bench_gpqa#9 · llmstats_rank_reasoning#14 |
 | 13 | moonshotai/Kimi-K2.6 | 12.0 | 2 | idavidrein-gpqa#13 · cais-hle#11 |
-| 14 | Claude Opus 4.8 | 12.5 | 2 | llmstats_bench_gpqa#7 · llmstats_rank_reasoning#18 |
+| 14 | Claude Opus 4.8 | 13.0 | 2 | llmstats_bench_gpqa#7 · llmstats_rank_reasoning#19 |
 | 15 | meta-models/Muse-Spark-Open-816B-A42B | 13.0 | 2 | idavidrein-gpqa#22 · cais-hle#4 |
 | 16 | tencent/Hy3 | 13.0 | 2 | idavidrein-gpqa#14 · cais-hle#12 |
 | 17 | reflection/Beam-1.0-501B-A23B | 14.0 | 2 | idavidrein-gpqa#12 · cais-hle#16 |
 | 18 | moonshotai/Kimi-K2-Thinking | 15.0 | 2 | cais-hle#26 · google-physical-engineerings-last-exam#4 |
 | 19 | Qwen3.6 Plus | 16.0 | 2 | llmstats_bench_gpqa#30 · llmstats_bench_supergpqa#2 |
 | 20 | Qwen/Qwen3.8-2.4T-A95B | 17.0 | 2 | idavidrein-gpqa#6 · cais-hle#28 |
-| 21 | Qwen3.8 Max | 17.0 | 2 | llmstats_bench_gpqa#15 · llmstats_rank_reasoning#19 |
+| 21 | Qwen3.8 Max | 17.5 | 2 | llmstats_bench_gpqa#15 · llmstats_rank_reasoning#20 |
 | 22 | Inkling 2 Small | 18.5 | 2 | llmstats_bench_gpqa#11 · llmstats_rank_reasoning#26 |
-| 23 | Hy4 preview | 19.0 | 2 | llmstats_bench_gpqa#18 · llmstats_rank_reasoning#20 |
+| 23 | Hy4 preview | 19.5 | 2 | llmstats_bench_gpqa#18 · llmstats_rank_reasoning#21 |
 | 24 | Qwen/Qwen3.5-397B-A17B | 22.0 | 2 | idavidrein-gpqa#24 · cais-hle#20 |
-| 25 | Qwen3.8 Flash | 23.0 | 2 | llmstats_bench_gpqa#21 · llmstats_rank_reasoning#25 |
-| 26 | Qwen3.8-Flash-Next | 23.0 | 2 | llmstats_bench_gpqa#22 · llmstats_rank_reasoning#24 |
-| 27 | DeepSeek-V4.1-Flash | 27.5 | 2 | llmstats_bench_gpqa#25 · llmstats_rank_reasoning#30 |
-**达标模型**：27 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
+| 25 | Qwen3.8-Flash-Next | 23.5 | 2 | llmstats_bench_gpqa#22 · llmstats_rank_reasoning#25 |
+| 26 | Qwen3.8 Flash | 24.5 | 2 | llmstats_bench_gpqa#21 · llmstats_rank_reasoning#28 |
+**达标模型**：26 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Fable 5.2（llmstats_rank_reasoning#1）
@@ -1003,12 +1002,12 @@
 | 4 | Claude Opus 5.5 | 2.5 | 2 | llmstats_rank_reasoning#2 · llmstats_rank_general#3 |
 | 5 | Claude Opus 5.5 (High) | 3.0 | 2 | text_hard_prompts#3 · text_expert#3 |
 | 6 | Claude Sonnet 5.5 | 4.0 | 2 | llmstats_rank_reasoning#3 · llmstats_rank_general#5 |
-| 7 | Claude Opus 5 (Max) | 4.5 | 2 | text_hard_prompts#5 · text_expert#4 |
-| 8 | Claude Fable 5.1 (Max) | 5.0 | 2 | text_hard_prompts#4 · text_expert#6 |
-| 9 | Claude Mythos 5.2 | 5.0 | 2 | llmstats_rank_reasoning#8 · llmstats_rank_general#2 |
+| 7 | Claude Mythos 5.2 | 4.5 | 2 | llmstats_rank_reasoning#7 · llmstats_rank_general#2 |
+| 8 | Claude Opus 5 (Max) | 4.5 | 2 | text_hard_prompts#5 · text_expert#4 |
+| 9 | Claude Fable 5.1 (Max) | 5.0 | 2 | text_hard_prompts#4 · text_expert#6 |
 | 10 | GPT-6 Astra | 5.0 | 2 | llmstats_rank_reasoning#4 · llmstats_rank_general#6 |
-| 11 | Gemini 4 Carbon | 5.5 | 2 | llmstats_rank_reasoning#7 · llmstats_rank_general#4 |
-| 12 | Claude Opus 5 (High) | 6.0 | 2 | text_hard_prompts#7 · text_expert#5 |
+| 11 | Claude Opus 5 (High) | 6.0 | 2 | text_hard_prompts#7 · text_expert#5 |
+| 12 | Gemini 4 Carbon | 6.0 | 2 | llmstats_rank_reasoning#8 · llmstats_rank_general#4 |
 | 13 | Claude Mythos Preview | 6.5 | 2 | llmstats_rank_reasoning#5 · llmstats_rank_general#8 |
 | 14 | Claude Opus 4.6 (High) | 6.5 | 2 | text_hard_prompts#6 · text_expert#7 |
 | 15 | Kimi K3.1 Pro | 6.5 | 2 | llmstats_rank_reasoning#6 · llmstats_rank_general#7 |
@@ -1017,16 +1016,16 @@
 | 18 | MiMo-V2.6-Pro | 9.5 | 2 | text_hard_prompts#11 · text_expert#8 |
 | 19 | Claude Opus 5 | 10.0 | 2 | llmstats_rank_reasoning#9 · llmstats_rank_general#11 |
 | 20 | Gemini 3.8 Flash (High) | 10.5 | 2 | text_hard_prompts#10 · text_expert#11 |
-| 21 | Claude Fable 5 | 11.0 | 3 | llmstats_rank_reasoning#15 · llmstats_rank_general#13 · llmstats_bench_livebench#5 |
-| 22 | Claude Fable 5 (High) | 11.0 | 2 | text_hard_prompts#12 · text_expert#10 |
-| 23 | GPT-6.1 Sol | 11.0 | 2 | llmstats_rank_reasoning#12 · llmstats_rank_general#10 |
+| 21 | Claude Fable 5 (High) | 11.0 | 2 | text_hard_prompts#12 · text_expert#10 |
+| 22 | Claude Fable 5 | 11.3 | 3 | llmstats_rank_reasoning#15 · llmstats_rank_general#14 · llmstats_bench_livebench#5 |
+| 23 | GPT-6.1 Sol | 11.5 | 2 | llmstats_rank_reasoning#13 · llmstats_rank_general#10 |
 | 24 | Claude Opus 4.7 | 11.7 | 3 | llmstats_bench_livebench#8 · text_hard_prompts#15 · text_expert#12 |
 | 25 | Muse Wonder (Max) | 12.0 | 2 | text_hard_prompts#9 · text_expert#15 |
-| 26 | GPT-5.6 Sol | 12.5 | 2 | llmstats_rank_reasoning#11 · llmstats_rank_general#14 |
+| 26 | ERNIE 5.5 Flash Preview | 12.5 | 2 | llmstats_rank_reasoning#12 · llmstats_rank_general#13 |
 | 27 | Claude Opus 4.7 (High) | 13.0 | 2 | text_hard_prompts#13 · text_expert#13 |
-| 28 | Kimi K3 | 15.0 | 2 | llmstats_rank_reasoning#13 · llmstats_rank_general#17 |
-| 29 | Muse Spark 1.3 | 15.0 | 2 | llmstats_rank_reasoning#14 · llmstats_rank_general#16 |
-| 30 | Claude Opus 4.8 | 15.7 | 3 | llmstats_rank_reasoning#18 · llmstats_rank_general#23 · llmstats_bench_livebench#6 |
+| 28 | GPT-5.6 Sol | 13.5 | 2 | llmstats_rank_reasoning#11 · llmstats_rank_general#16 |
+| 29 | Claude Fable 5.1 | 16.0 | 2 | llmstats_rank_reasoning#17 · llmstats_rank_general#15 |
+| 30 | Kimi K3 | 16.0 | 2 | llmstats_rank_reasoning#14 · llmstats_rank_general#18 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - o3-mini（llmstats_bench_livebench#1）
 - GPT-5.4（llmstats_bench_livebench#3）
@@ -1042,27 +1041,27 @@
 | 1 | Claude Fable 5.2 | 1.0 | 2 | llmstats_rank_reasoning#1 · llmstats_rank_general#1 |
 | 2 | Claude Opus 5.5 | 2.5 | 2 | llmstats_rank_reasoning#2 · llmstats_rank_general#3 |
 | 3 | Claude Sonnet 5.5 | 4.0 | 2 | llmstats_rank_reasoning#3 · llmstats_rank_general#5 |
-| 4 | Claude Mythos 5.2 | 5.0 | 2 | llmstats_rank_reasoning#8 · llmstats_rank_general#2 |
+| 4 | Claude Mythos 5.2 | 4.5 | 2 | llmstats_rank_reasoning#7 · llmstats_rank_general#2 |
 | 5 | GPT-6 Astra | 5.0 | 2 | llmstats_rank_reasoning#4 · llmstats_rank_general#6 |
-| 6 | Gemini 4 Carbon | 5.5 | 2 | llmstats_rank_reasoning#7 · llmstats_rank_general#4 |
+| 6 | Gemini 4 Carbon | 6.0 | 2 | llmstats_rank_reasoning#8 · llmstats_rank_general#4 |
 | 7 | Claude Mythos Preview | 6.5 | 2 | llmstats_rank_reasoning#5 · llmstats_rank_general#8 |
 | 8 | Kimi K3.1 Pro | 6.5 | 2 | llmstats_rank_reasoning#6 · llmstats_rank_general#7 |
 | 9 | Gemini 4 Argon | 9.5 | 2 | llmstats_rank_reasoning#10 · llmstats_rank_general#9 |
 | 10 | Claude Opus 5 | 10.0 | 2 | llmstats_rank_reasoning#9 · llmstats_rank_general#11 |
-| 11 | GPT-6.1 Sol | 11.0 | 2 | llmstats_rank_reasoning#12 · llmstats_rank_general#10 |
-| 12 | GPT-5.6 Sol | 12.5 | 2 | llmstats_rank_reasoning#11 · llmstats_rank_general#14 |
-| 13 | Claude Fable 5 | 14.0 | 2 | llmstats_rank_reasoning#15 · llmstats_rank_general#13 |
-| 14 | Kimi K3 | 15.0 | 2 | llmstats_rank_reasoning#13 · llmstats_rank_general#17 |
-| 15 | Muse Spark 1.3 | 15.0 | 2 | llmstats_rank_reasoning#14 · llmstats_rank_general#16 |
-| 16 | Qwen3.8 Max | 16.0 | 3 | llmstats_rank_structured_output#10 · llmstats_rank_reasoning#19 · llmstats_rank_general#19 |
-| 17 | Claude Fable 5.1 | 16.0 | 2 | llmstats_rank_reasoning#17 · llmstats_rank_general#15 |
-| 18 | GLM-5.3 | 18.0 | 2 | llmstats_rank_reasoning#16 · llmstats_rank_general#20 |
-| 19 | Claude Opus 4.8 | 20.5 | 2 | llmstats_rank_reasoning#18 · llmstats_rank_general#23 |
-| 20 | LongCat-2.5 | 22.0 | 2 | llmstats_rank_reasoning#23 · llmstats_rank_general#21 |
-| 21 | DeepSeek-V4.1-Flash-1017 | 22.5 | 2 | llmstats_rank_reasoning#27 · llmstats_rank_general#18 |
-| 22 | Hy4 preview | 23.5 | 2 | llmstats_rank_reasoning#20 · llmstats_rank_general#27 |
-| 23 | DeepSeek-V4-Pro-0813 | 26.0 | 2 | llmstats_rank_reasoning#28 · llmstats_rank_general#24 |
-| 24 | DeepSeek-V4.1-Flash | 27.5 | 2 | llmstats_rank_reasoning#30 · llmstats_rank_general#25 |
+| 11 | GPT-6.1 Sol | 11.5 | 2 | llmstats_rank_reasoning#13 · llmstats_rank_general#10 |
+| 12 | ERNIE 5.5 Flash Preview | 12.5 | 2 | llmstats_rank_reasoning#12 · llmstats_rank_general#13 |
+| 13 | GPT-5.6 Sol | 13.5 | 2 | llmstats_rank_reasoning#11 · llmstats_rank_general#16 |
+| 14 | Claude Fable 5 | 14.5 | 2 | llmstats_rank_reasoning#15 · llmstats_rank_general#14 |
+| 15 | Claude Fable 5.1 | 16.0 | 2 | llmstats_rank_reasoning#17 · llmstats_rank_general#15 |
+| 16 | Kimi K3 | 16.0 | 2 | llmstats_rank_reasoning#14 · llmstats_rank_general#18 |
+| 17 | Muse Spark 1.3 | 16.5 | 2 | llmstats_rank_reasoning#16 · llmstats_rank_general#17 |
+| 18 | Qwen3.8 Max | 16.7 | 3 | llmstats_rank_structured_output#10 · llmstats_rank_reasoning#20 · llmstats_rank_general#20 |
+| 19 | GLM-5.3 | 19.5 | 2 | llmstats_rank_reasoning#18 · llmstats_rank_general#21 |
+| 20 | Claude Opus 4.8 | 21.5 | 2 | llmstats_rank_reasoning#19 · llmstats_rank_general#24 |
+| 21 | DeepSeek-V4.1-Flash-1017 | 24.0 | 2 | llmstats_rank_reasoning#29 · llmstats_rank_general#19 |
+| 22 | Hy4 preview | 24.5 | 2 | llmstats_rank_reasoning#21 · llmstats_rank_general#28 |
+| 23 | LongCat-2.5 | 25.0 | 2 | llmstats_rank_reasoning#27 · llmstats_rank_general#23 |
+| 24 | DeepSeek-V4-Pro-0813 | 28.0 | 2 | llmstats_rank_reasoning#30 · llmstats_rank_general#26 |
 **达标模型**：24 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
@@ -1080,33 +1079,33 @@
 |---:|---|---:|---:|---|
 | 1 | anthropic/claude-opus-5.5 | 2.0 | 2 | openrouter_design_arena_models_dataviz#1 · openrouter_design_arena_models_svg#3 |
 | 2 | anthropic/claude-sonnet-5.5 | 4.5 | 2 | openrouter_design_arena_models_dataviz#3 · openrouter_design_arena_models_svg#6 |
-| 3 | google/gemini-4-argon | 4.5 | 2 | openrouter_design_arena_models_dataviz#8 · openrouter_design_arena_models_svg#1 |
-| 4 | meta/muse-spark-1.3 | 5.0 | 2 | openrouter_design_arena_models_dataviz#6 · openrouter_design_arena_models_svg#4 |
-| 5 | Claude Fable 5.1 (Max) | 5.5 | 2 | vision_diagram#4 · webdev_webdev#7 |
-| 6 | moonshotai/kimi-k3 | 6.0 | 2 | openrouter_design_arena_models_dataviz#4 · openrouter_design_arena_models_svg#8 |
-| 7 | anthropic/claude-opus-5 | 7.0 | 2 | openrouter_design_arena_models_dataviz#9 · openrouter_design_arena_models_svg#5 |
-| 8 | moonshotai/kimi-k3.1-pro | 7.0 | 2 | openrouter_design_arena_models_dataviz#12 · openrouter_design_arena_models_svg#2 |
-| 9 | xiaomi/mimo-v2.6-pro | 7.0 | 2 | openrouter_design_arena_models_dataviz#7 · openrouter_design_arena_models_svg#7 |
-| 10 | anthropic/claude-fable-5.1 | 7.5 | 2 | openrouter_design_arena_models_dataviz#5 · openrouter_design_arena_models_svg#10 |
-| 11 | Claude Sonnet 5.5 (xHigh) | 11.0 | 2 | vision_diagram#19 · webdev_webdev#3 |
-| 12 | anthropic/claude-fable-5 | 11.5 | 2 | openrouter_design_arena_models_dataviz#14 · openrouter_design_arena_models_svg#9 |
-| 13 | google/gemini-3.7-flash | 11.5 | 2 | openrouter_design_arena_models_dataviz#11 · openrouter_design_arena_models_svg#12 |
-| 14 | Claude Opus 5 (High) | 12.0 | 2 | vision_diagram#5 · webdev_webdev#19 |
-| 15 | meta/muse-spark-1.2 | 12.0 | 2 | openrouter_design_arena_models_dataviz#10 · openrouter_design_arena_models_svg#14 |
+| 3 | meta/muse-spark-1.3 | 5.0 | 2 | openrouter_design_arena_models_dataviz#6 · openrouter_design_arena_models_svg#4 |
+| 4 | Claude Fable 5.1 (Max) | 5.5 | 2 | vision_diagram#4 · webdev_webdev#7 |
+| 5 | google/gemini-4-argon | 5.5 | 2 | openrouter_design_arena_models_dataviz#10 · openrouter_design_arena_models_svg#1 |
+| 6 | moonshotai/kimi-k3 | 5.5 | 2 | openrouter_design_arena_models_dataviz#4 · openrouter_design_arena_models_svg#7 |
+| 7 | anthropic/claude-fable-5.1 | 7.0 | 2 | openrouter_design_arena_models_dataviz#5 · openrouter_design_arena_models_svg#9 |
+| 8 | anthropic/claude-opus-5 | 7.0 | 2 | openrouter_design_arena_models_dataviz#9 · openrouter_design_arena_models_svg#5 |
+| 9 | moonshotai/kimi-k3.1-pro | 7.5 | 2 | openrouter_design_arena_models_dataviz#13 · openrouter_design_arena_models_svg#2 |
+| 10 | xiaomi/mimo-v2.6-pro | 8.5 | 2 | openrouter_design_arena_models_dataviz#7 · openrouter_design_arena_models_svg#10 |
+| 11 | anthropic/claude-fable-5 | 10.0 | 2 | openrouter_design_arena_models_dataviz#12 · openrouter_design_arena_models_svg#8 |
+| 12 | Claude Sonnet 5.5 (xHigh) | 11.0 | 2 | vision_diagram#19 · webdev_webdev#3 |
+| 13 | meta/muse-spark-1.2 | 11.0 | 2 | openrouter_design_arena_models_dataviz#8 · openrouter_design_arena_models_svg#14 |
+| 14 | google/gemini-3.7-flash | 11.5 | 2 | openrouter_design_arena_models_dataviz#11 · openrouter_design_arena_models_svg#12 |
+| 15 | Claude Opus 5 (High) | 12.0 | 2 | vision_diagram#5 · webdev_webdev#19 |
 | 16 | z-ai/glm-5.1 | 13.5 | 2 | openrouter_design_arena_models_dataviz#2 · openrouter_design_arena_models_svg#25 |
 | 17 | Claude Fable 5 (High) | 14.0 | 2 | vision_diagram#2 · webdev_webdev#26 |
 | 18 | Muse Spark 1.3 (Max) | 14.0 | 2 | vision_diagram#8 · webdev_webdev#20 |
-| 19 | GPT-6.1 Sol (Max) | 15.5 | 2 | vision_diagram#25 · webdev_webdev#6 |
-| 20 | Qwen3.8-Max | 15.5 | 2 | vision_diagram#15 · webdev_webdev#16 |
-| 21 | google/gemini-3.8-flash | 17.0 | 2 | openrouter_design_arena_models_dataviz#23 · openrouter_design_arena_models_svg#11 |
-| 22 | x-ai/grok-4.6 | 20.0 | 2 | openrouter_design_arena_models_dataviz#19 · openrouter_design_arena_models_svg#21 |
+| 19 | google/gemini-3.8-flash | 15.0 | 2 | openrouter_design_arena_models_dataviz#19 · openrouter_design_arena_models_svg#11 |
+| 20 | GPT-6.1 Sol (Max) | 15.5 | 2 | vision_diagram#25 · webdev_webdev#6 |
+| 21 | Qwen3.8-Max | 15.5 | 2 | vision_diagram#15 · webdev_webdev#16 |
+| 22 | x-ai/grok-4.6 | 20.0 | 2 | openrouter_design_arena_models_dataviz#17 · openrouter_design_arena_models_svg#23 |
 | 23 | anthropic/claude-opus-4.6 | 22.0 | 2 | openrouter_design_arena_models_dataviz#20 · openrouter_design_arena_models_svg#24 |
-| 24 | deepseek/deepseek-v4.1-flash-1017 | 23.0 | 2 | openrouter_design_arena_models_dataviz#28 · openrouter_design_arena_models_svg#18 |
-| 25 | z-ai/glm-5.2 | 23.0 | 2 | openrouter_design_arena_models_dataviz#17 · openrouter_design_arena_models_svg#29 |
-| 26 | mistralai/mistral-large-4-0 | 23.5 | 2 | openrouter_design_arena_models_dataviz#25 · openrouter_design_arena_models_svg#22 |
-| 27 | meta/muse-spark-1.1 | 24.5 | 2 | openrouter_design_arena_models_dataviz#26 · openrouter_design_arena_models_svg#23 |
-| 28 | qwen/qwen3.7-plus | 24.5 | 2 | openrouter_design_arena_models_dataviz#22 · openrouter_design_arena_models_svg#27 |
-| 29 | openai/gpt-5.5 | 25.0 | 2 | openrouter_design_arena_models_dataviz#30 · openrouter_design_arena_models_svg#20 |
+| 24 | mistralai/mistral-large-4-0 | 22.5 | 2 | openrouter_design_arena_models_dataviz#23 · openrouter_design_arena_models_svg#22 |
+| 25 | z-ai/glm-5.2 | 22.5 | 2 | openrouter_design_arena_models_dataviz#16 · openrouter_design_arena_models_svg#29 |
+| 26 | deepseek/deepseek-v4.1-flash-1017 | 24.0 | 2 | openrouter_design_arena_models_dataviz#30 · openrouter_design_arena_models_svg#18 |
+| 27 | meta/muse-spark-1.1 | 24.0 | 2 | openrouter_design_arena_models_dataviz#27 · openrouter_design_arena_models_svg#21 |
+| 28 | openai/gpt-5.5 | 24.5 | 2 | openrouter_design_arena_models_dataviz#29 · openrouter_design_arena_models_svg#20 |
+| 29 | qwen/qwen3.7-plus | 24.5 | 2 | openrouter_design_arena_models_dataviz#22 · openrouter_design_arena_models_svg#27 |
 | 30 | qwen/qwen3.7-max | 25.0 | 2 | openrouter_design_arena_models_dataviz#24 · openrouter_design_arena_models_svg#26 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Fable 5.2 (xHigh)（arena_webdev_webdev#1）
@@ -1128,28 +1127,28 @@
 | 4 | Kimi K3 | 3.0 | 2 | llmstats_rank_search#2 · llmstats_bench_browsecomp#4 |
 | 5 | GPT-6 Astra | 3.5 | 2 | llmstats_rank_search#4 · llmstats_bench_browsecomp#3 |
 | 6 | Claude Opus 5 | 5.0 | 2 | llmstats_rank_search#5 · llmstats_bench_browsecomp#5 |
-| 7 | GPT-5.6 Sol | 6.0 | 2 | llmstats_rank_search#6 · llmstats_bench_browsecomp#6 |
-| 8 | Inkling 2 Small | 7.0 | 2 | llmstats_rank_search#7 · llmstats_bench_browsecomp#7 |
-| 9 | GPT-5.5 Pro | 8.0 | 2 | llmstats_rank_search#8 · llmstats_bench_browsecomp#8 |
-| 10 | GPT-5.6 Terra | 9.5 | 2 | llmstats_rank_search#10 · llmstats_bench_browsecomp#9 |
-| 11 | Claude Mythos Preview | 11.0 | 2 | llmstats_rank_search#12 · llmstats_bench_browsecomp#10 |
-| 12 | Kimi K2.6 | 12.0 | 2 | llmstats_rank_search#13 · llmstats_bench_browsecomp#11 |
-| 13 | Claude Opus 4.8 | 13.5 | 2 | llmstats_rank_search#9 · llmstats_bench_browsecomp#18 |
-| 14 | Seed 2.1 Pro | 14.0 | 2 | llmstats_rank_search#16 · llmstats_bench_browsecomp#12 |
-| 15 | Gemini 3.1 Pro | 15.0 | 2 | llmstats_rank_search#17 · llmstats_bench_browsecomp#13 |
+| 7 | GPT-5.6 Sol | 6.5 | 2 | llmstats_rank_search#7 · llmstats_bench_browsecomp#6 |
+| 8 | Inkling 2 Small | 7.5 | 2 | llmstats_rank_search#8 · llmstats_bench_browsecomp#7 |
+| 9 | ERNIE 5.5 Flash Preview | 8.0 | 2 | llmstats_rank_search#6 · llmstats_bench_browsecomp#10 |
+| 10 | GPT-5.5 Pro | 8.5 | 2 | llmstats_rank_search#9 · llmstats_bench_browsecomp#8 |
+| 11 | GPT-5.6 Terra | 9.5 | 2 | llmstats_rank_search#10 · llmstats_bench_browsecomp#9 |
+| 12 | Claude Mythos Preview | 12.0 | 2 | llmstats_rank_search#13 · llmstats_bench_browsecomp#11 |
+| 13 | Kimi K2.6 | 12.0 | 2 | llmstats_rank_search#12 · llmstats_bench_browsecomp#12 |
+| 14 | Claude Opus 4.8 | 15.0 | 2 | llmstats_rank_search#11 · llmstats_bench_browsecomp#19 |
+| 15 | Seed 2.1 Pro | 15.0 | 2 | llmstats_rank_search#17 · llmstats_bench_browsecomp#13 |
 | 16 | Qwen/Qwen3-Embedding-8B | 15.5 | 2 | mteb_eng_mean#26 · mteb_retrieval_mean#5 |
-| 17 | Seed 2.1 Turbo | 16.0 | 2 | llmstats_rank_search#18 · llmstats_bench_browsecomp#14 |
-| 18 | Claude Opus 4.6 | 17.0 | 2 | llmstats_rank_search#14 · llmstats_bench_browsecomp#20 |
-| 19 | Claude Sonnet 5 | 17.0 | 2 | llmstats_rank_search#19 · llmstats_bench_browsecomp#15 |
-| 20 | Hy3 | 17.0 | 2 | llmstats_rank_search#15 · llmstats_bench_browsecomp#19 |
-| 21 | Mistral Large 4 | 18.0 | 2 | llmstats_rank_search#20 · llmstats_bench_browsecomp#16 |
-| 22 | GPT-5.5 | 19.5 | 2 | llmstats_rank_search#22 · llmstats_bench_browsecomp#17 |
-| 23 | MiniMax M3 | 22.0 | 2 | llmstats_rank_search#23 · llmstats_bench_browsecomp#21 |
-| 24 | DeepSeek-V4-Pro-Max | 23.5 | 2 | llmstats_rank_search#25 · llmstats_bench_browsecomp#22 |
-| 25 | GPT-5.6 Luna | 24.5 | 2 | llmstats_rank_search#26 · llmstats_bench_browsecomp#23 |
-| 26 | GPT-5.4 | 25.5 | 2 | llmstats_rank_search#27 · llmstats_bench_browsecomp#24 |
-| 27 | GLM-5.1 | 27.0 | 2 | llmstats_rank_search#29 · llmstats_bench_browsecomp#25 |
-| 28 | Claude Opus 4.7 | 28.0 | 2 | llmstats_rank_search#30 · llmstats_bench_browsecomp#26 |
+| 17 | Gemini 3.1 Pro | 16.0 | 2 | llmstats_rank_search#18 · llmstats_bench_browsecomp#14 |
+| 18 | Seed 2.1 Turbo | 17.0 | 2 | llmstats_rank_search#19 · llmstats_bench_browsecomp#15 |
+| 19 | Claude Opus 4.6 | 18.0 | 2 | llmstats_rank_search#15 · llmstats_bench_browsecomp#21 |
+| 20 | Claude Sonnet 5 | 18.0 | 2 | llmstats_rank_search#20 · llmstats_bench_browsecomp#16 |
+| 21 | Hy3 | 18.0 | 2 | llmstats_rank_search#16 · llmstats_bench_browsecomp#20 |
+| 22 | Mistral Large 4 | 19.0 | 2 | llmstats_rank_search#21 · llmstats_bench_browsecomp#17 |
+| 23 | GPT-5.5 | 20.5 | 2 | llmstats_rank_search#23 · llmstats_bench_browsecomp#18 |
+| 24 | MiniMax M3 | 23.5 | 2 | llmstats_rank_search#25 · llmstats_bench_browsecomp#22 |
+| 25 | DeepSeek-V4-Pro-Max | 24.5 | 2 | llmstats_rank_search#26 · llmstats_bench_browsecomp#23 |
+| 26 | GPT-5.6 Luna | 25.5 | 2 | llmstats_rank_search#27 · llmstats_bench_browsecomp#24 |
+| 27 | GPT-5.4 | 26.5 | 2 | llmstats_rank_search#28 · llmstats_bench_browsecomp#25 |
+| 28 | GLM-5.1 | 28.0 | 2 | llmstats_rank_search#30 · llmstats_bench_browsecomp#26 |
 **达标模型**：28 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
@@ -1501,31 +1500,31 @@
 |---:|---|---:|---:|---|
 | 1 | anthropic/claude-fable-5.1 | 1.5 | 2 | openrouter_design_arena_agents_spreadsheet#1 · openrouter_design_arena_agents_webapps#2 |
 | 2 | anthropic/claude-opus-5.5 | 1.7 | 3 | openrouter_design_arena_agents_spreadsheet#2 · openrouter_design_arena_agents_pdf#2 · openrouter_design_arena_agents_webapps#1 |
-| 3 | moonshotai/kimi-k3.1-pro | 5.0 | 2 | openrouter_design_arena_agents_pdf#7 · openrouter_design_arena_agents_webapps#3 |
-| 4 | anthropic/claude-sonnet-5.5 | 6.7 | 3 | openrouter_design_arena_agents_spreadsheet#5 · openrouter_design_arena_agents_pdf#9 · openrouter_design_arena_agents_webapps#6 |
-| 5 | moonshotai/kimi-k2.6 | 7.0 | 3 | openrouter_design_arena_agents_spreadsheet#8 · openrouter_design_arena_agents_pptxslides#4 · openrouter_design_arena_agents_webapps#9 |
-| 6 | meta/muse-wonder | 7.0 | 2 | openrouter_design_arena_agents_spreadsheet#6 · openrouter_design_arena_agents_pdf#8 |
-| 7 | x-ai/grok-4.6 | 8.3 | 3 | openrouter_design_arena_agents_spreadsheet#7 · openrouter_design_arena_agents_pdf#5 · openrouter_design_arena_agents_webapps#13 |
-| 8 | moonshotai/kimi-k3 | 9.0 | 3 | openrouter_design_arena_agents_spreadsheet#19 · openrouter_design_arena_agents_pdf#3 · openrouter_design_arena_agents_webapps#5 |
-| 9 | anthropic/claude-opus-5 | 10.0 | 3 | openrouter_design_arena_agents_spreadsheet#9 · openrouter_design_arena_agents_pdf#10 · openrouter_design_arena_agents_webapps#11 |
+| 3 | moonshotai/kimi-k3.1-pro | 5.5 | 2 | openrouter_design_arena_agents_pdf#8 · openrouter_design_arena_agents_webapps#3 |
+| 4 | anthropic/claude-sonnet-5.5 | 6.0 | 3 | openrouter_design_arena_agents_spreadsheet#5 · openrouter_design_arena_agents_pdf#7 · openrouter_design_arena_agents_webapps#6 |
+| 5 | moonshotai/kimi-k2.6 | 6.7 | 3 | openrouter_design_arena_agents_spreadsheet#7 · openrouter_design_arena_agents_pptxslides#4 · openrouter_design_arena_agents_webapps#9 |
+| 6 | meta/muse-wonder | 8.5 | 2 | openrouter_design_arena_agents_spreadsheet#6 · openrouter_design_arena_agents_pdf#11 |
+| 7 | moonshotai/kimi-k3 | 9.0 | 3 | openrouter_design_arena_agents_spreadsheet#19 · openrouter_design_arena_agents_pdf#3 · openrouter_design_arena_agents_webapps#5 |
+| 8 | x-ai/grok-4.6 | 9.0 | 3 | openrouter_design_arena_agents_spreadsheet#8 · openrouter_design_arena_agents_pdf#6 · openrouter_design_arena_agents_webapps#13 |
+| 9 | anthropic/claude-opus-5 | 9.7 | 3 | openrouter_design_arena_agents_spreadsheet#9 · openrouter_design_arena_agents_pdf#9 · openrouter_design_arena_agents_webapps#11 |
 | 10 | meta/muse-spark-1.3 | 10.3 | 3 | openrouter_design_arena_agents_spreadsheet#12 · openrouter_design_arena_agents_pdf#15 · openrouter_design_arena_agents_webapps#4 |
-| 11 | z-ai/glm-5.1 | 11.5 | 4 | openrouter_design_arena_agents_spreadsheet#3 · openrouter_design_arena_agents_pdf#11 · openrouter_design_arena_agents_pptxslides#3 · openrouter_design_arena_agents_webapps#29 |
+| 11 | z-ai/glm-5.1 | 11.2 | 4 | openrouter_design_arena_agents_spreadsheet#3 · openrouter_design_arena_agents_pdf#10 · openrouter_design_arena_agents_pptxslides#3 · openrouter_design_arena_agents_webapps#29 |
 | 12 | minimax/minimax-m3 | 12.0 | 3 | openrouter_design_arena_agents_spreadsheet#11 · openrouter_design_arena_agents_pdf#4 · openrouter_design_arena_agents_webapps#21 |
-| 13 | anthropic/claude-opus-4.8 | 13.0 | 4 | openrouter_design_arena_agents_spreadsheet#15 · openrouter_design_arena_agents_pdf#20 · openrouter_design_arena_agents_pptxslides#1 · openrouter_design_arena_agents_webapps#16 |
-| 14 | anthropic/claude-sonnet-5 | 13.3 | 3 | openrouter_design_arena_agents_spreadsheet#14 · openrouter_design_arena_agents_pdf#12 · openrouter_design_arena_agents_webapps#14 |
-| 15 | openai/gpt-6.1-sol | 14.3 | 3 | openrouter_design_arena_agents_spreadsheet#10 · openrouter_design_arena_agents_pdf#23 · openrouter_design_arena_agents_webapps#10 |
-| 16 | google/gemini-3.8-flash | 16.0 | 3 | openrouter_design_arena_agents_spreadsheet#20 · openrouter_design_arena_agents_pdf#13 · openrouter_design_arena_agents_webapps#15 |
-| 17 | z-ai/glm-5.2 | 16.3 | 3 | openrouter_design_arena_agents_spreadsheet#24 · openrouter_design_arena_agents_pdf#6 · openrouter_design_arena_agents_webapps#19 |
-| 18 | google/gemini-3.7-flash | 17.7 | 3 | openrouter_design_arena_agents_spreadsheet#18 · openrouter_design_arena_agents_pdf#18 · openrouter_design_arena_agents_webapps#17 |
-| 19 | anthropic/claude-opus-4.6 | 18.3 | 3 | openrouter_design_arena_agents_spreadsheet#17 · openrouter_design_arena_agents_pdf#14 · openrouter_design_arena_agents_webapps#24 |
-| 20 | google/gemini-3.5-flash | 19.0 | 4 | openrouter_design_arena_agents_spreadsheet#27 · openrouter_design_arena_agents_pdf#22 · openrouter_design_arena_agents_pptxslides#2 · openrouter_design_arena_agents_webapps#25 |
+| 13 | anthropic/claude-opus-4.8 | 12.8 | 4 | openrouter_design_arena_agents_spreadsheet#15 · openrouter_design_arena_agents_pdf#19 · openrouter_design_arena_agents_pptxslides#1 · openrouter_design_arena_agents_webapps#16 |
+| 14 | anthropic/claude-sonnet-5 | 13.7 | 3 | openrouter_design_arena_agents_spreadsheet#14 · openrouter_design_arena_agents_pdf#13 · openrouter_design_arena_agents_webapps#14 |
+| 15 | openai/gpt-6.1-sol | 13.7 | 3 | openrouter_design_arena_agents_spreadsheet#10 · openrouter_design_arena_agents_pdf#21 · openrouter_design_arena_agents_webapps#10 |
+| 16 | z-ai/glm-5.2 | 16.0 | 3 | openrouter_design_arena_agents_spreadsheet#25 · openrouter_design_arena_agents_pdf#5 · openrouter_design_arena_agents_webapps#18 |
+| 17 | google/gemini-3.8-flash | 16.3 | 3 | openrouter_design_arena_agents_spreadsheet#20 · openrouter_design_arena_agents_pdf#14 · openrouter_design_arena_agents_webapps#15 |
+| 18 | anthropic/claude-opus-4.6 | 17.3 | 3 | openrouter_design_arena_agents_spreadsheet#16 · openrouter_design_arena_agents_pdf#12 · openrouter_design_arena_agents_webapps#24 |
+| 19 | google/gemini-3.7-flash | 17.7 | 3 | openrouter_design_arena_agents_spreadsheet#18 · openrouter_design_arena_agents_pdf#18 · openrouter_design_arena_agents_webapps#17 |
+| 20 | google/gemini-3.5-flash | 19.2 | 4 | openrouter_design_arena_agents_spreadsheet#27 · openrouter_design_arena_agents_pdf#23 · openrouter_design_arena_agents_pptxslides#2 · openrouter_design_arena_agents_webapps#25 |
 | 21 | google/gemini-3.1-pro-preview | 19.7 | 3 | openrouter_design_arena_agents_spreadsheet#26 · openrouter_design_arena_agents_pdf#26 · openrouter_design_arena_agents_pptxslides#7 |
-| 22 | meta/muse-spark-1.1 | 19.7 | 3 | openrouter_design_arena_agents_spreadsheet#16 · openrouter_design_arena_agents_pdf#21 · openrouter_design_arena_agents_webapps#22 |
-| 23 | x-ai/grok-4.3 | 21.0 | 3 | openrouter_design_arena_agents_spreadsheet#28 · openrouter_design_arena_agents_pdf#27 · openrouter_design_arena_agents_pptxslides#8 |
-| 24 | google/gemini-3.6-flash | 21.3 | 3 | openrouter_design_arena_agents_spreadsheet#22 · openrouter_design_arena_agents_pdf#16 · openrouter_design_arena_agents_webapps#26 |
-| 25 | x-ai/grok-4.5 | 21.7 | 3 | openrouter_design_arena_agents_spreadsheet#21 · openrouter_design_arena_agents_pdf#24 · openrouter_design_arena_agents_webapps#20 |
-| 26 | meta/muse-spark-1.2 | 22.0 | 3 | openrouter_design_arena_agents_spreadsheet#23 · openrouter_design_arena_agents_pdf#25 · openrouter_design_arena_agents_webapps#18 |
-| 27 | qwen/qwen3.7-max | 22.3 | 3 | openrouter_design_arena_agents_spreadsheet#25 · openrouter_design_arena_agents_pdf#19 · openrouter_design_arena_agents_webapps#23 |
+| 22 | meta/muse-spark-1.1 | 20.3 | 3 | openrouter_design_arena_agents_spreadsheet#17 · openrouter_design_arena_agents_pdf#22 · openrouter_design_arena_agents_webapps#22 |
+| 23 | google/gemini-3.6-flash | 21.0 | 3 | openrouter_design_arena_agents_spreadsheet#21 · openrouter_design_arena_agents_pdf#16 · openrouter_design_arena_agents_webapps#26 |
+| 24 | x-ai/grok-4.3 | 21.0 | 3 | openrouter_design_arena_agents_spreadsheet#28 · openrouter_design_arena_agents_pdf#27 · openrouter_design_arena_agents_pptxslides#8 |
+| 25 | meta/muse-spark-1.2 | 22.0 | 3 | openrouter_design_arena_agents_spreadsheet#22 · openrouter_design_arena_agents_pdf#25 · openrouter_design_arena_agents_webapps#19 |
+| 26 | qwen/qwen3.7-max | 22.3 | 3 | openrouter_design_arena_agents_spreadsheet#24 · openrouter_design_arena_agents_pdf#20 · openrouter_design_arena_agents_webapps#23 |
+| 27 | x-ai/grok-4.5 | 22.3 | 3 | openrouter_design_arena_agents_spreadsheet#23 · openrouter_design_arena_agents_pdf#24 · openrouter_design_arena_agents_webapps#20 |
 **达标模型**：27 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
@@ -1569,30 +1568,30 @@
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
-| 1 | Kimi K3 | 8.0 | 3 | llmstats_rank_tool_calling#13 · llmstats_bench_mcp_atlas#4 · llmstats_bench_toolathlon#7 |
-| 2 | Qwen3.7 Max | 8.5 | 2 | llmstats_bench_bfcl_v4#1 · llmstats_bench_mcp_atlas#16 |
-| 3 | Muse Spark 1.1 | 8.7 | 3 | llmstats_rank_tool_calling#22 · llmstats_bench_mcp_atlas#2 · llmstats_bench_toolathlon#2 |
-| 4 | Qwen3.8 Flash | 11.0 | 2 | llmstats_rank_tool_calling#17 · llmstats_bench_toolathlon#5 |
-| 5 | Qwen3.8-Flash-Next | 11.0 | 2 | llmstats_rank_tool_calling#16 · llmstats_bench_toolathlon#6 |
-| 6 | GLM-5.3 | 11.5 | 2 | llmstats_rank_tool_calling#15 · llmstats_bench_toolathlon#8 |
-| 7 | Hy4 preview | 12.0 | 3 | llmstats_rank_tool_calling#27 · llmstats_bench_mcp_atlas#6 · llmstats_bench_toolathlon#3 |
-| 8 | GLM-5.3-Flash | 12.5 | 2 | llmstats_rank_tool_calling#24 · llmstats_bench_toolathlon#1 |
-| 9 | LongCat-2.5 | 13.0 | 2 | llmstats_rank_tool_calling#18 · llmstats_bench_mcp_atlas#8 |
-| 10 | Seed 2.1 Pro | 13.0 | 2 | llmstats_bench_mcp_atlas#5 · llmstats_bench_toolathlon#21 |
-| 11 | Gemini 3.5 Flash | 13.3 | 3 | llmstats_rank_tool_calling#20 · llmstats_bench_mcp_atlas#7 · llmstats_bench_toolathlon#13 |
-| 12 | Qwen3.7-Plus | 13.5 | 2 | llmstats_bench_bfcl_v4#3 · llmstats_bench_mcp_atlas#24 |
-| 13 | Inkling-Small | 14.0 | 2 | llmstats_bench_mcp_atlas#12 · llmstats_bench_toolathlon#16 |
-| 14 | Inkling 2 Small | 15.5 | 2 | llmstats_rank_tool_calling#28 · llmstats_bench_mcp_atlas#3 |
-| 15 | Claude Opus 4.8 | 16.7 | 3 | llmstats_rank_tool_calling#30 · llmstats_bench_mcp_atlas#9 · llmstats_bench_toolathlon#11 |
-| 16 | GPT-5.5 | 17.0 | 2 | llmstats_bench_mcp_atlas#20 · llmstats_bench_toolathlon#14 |
-| 17 | Qwen3.8 Max | 17.0 | 2 | llmstats_rank_tool_calling#25 · llmstats_bench_toolathlon#9 |
-| 18 | Seed 2.1 Turbo | 18.0 | 2 | llmstats_bench_mcp_atlas#11 · llmstats_bench_toolathlon#25 |
-| 19 | GPT-5.6 Sol | 19.0 | 2 | llmstats_rank_tool_calling#26 · llmstats_bench_toolathlon#12 |
-| 20 | Hy3 | 19.5 | 2 | llmstats_bench_mcp_atlas#13 · llmstats_bench_toolathlon#26 |
-| 21 | GLM-5.2 | 21.0 | 2 | llmstats_bench_mcp_atlas#15 · llmstats_bench_toolathlon#27 |
-| 22 | DeepSeek-V4-Pro-Max | 21.5 | 2 | llmstats_bench_mcp_atlas#23 · llmstats_bench_toolathlon#20 |
-| 23 | GPT-5.4 | 22.5 | 2 | llmstats_bench_mcp_atlas#30 · llmstats_bench_toolathlon#15 |
-| 24 | DeepSeek-V4-Flash-Max | 27.5 | 2 | llmstats_bench_mcp_atlas#27 · llmstats_bench_toolathlon#28 |
+| 1 | Hy4 preview | 5.0 | 2 | llmstats_bench_mcp_atlas#7 · llmstats_bench_toolathlon#3 |
+| 2 | ERNIE 5.5 Flash Preview | 6.0 | 2 | llmstats_rank_tool_calling#8 · llmstats_bench_mcp_atlas#4 |
+| 3 | Muse Spark 1.1 | 9.0 | 3 | llmstats_rank_tool_calling#23 · llmstats_bench_mcp_atlas#2 · llmstats_bench_toolathlon#2 |
+| 4 | Qwen3.7 Max | 9.0 | 2 | llmstats_bench_bfcl_v4#1 · llmstats_bench_mcp_atlas#17 |
+| 5 | Kimi K3 | 9.7 | 3 | llmstats_rank_tool_calling#17 · llmstats_bench_mcp_atlas#5 · llmstats_bench_toolathlon#7 |
+| 6 | Claude Opus 4.8 | 10.5 | 2 | llmstats_bench_mcp_atlas#10 · llmstats_bench_toolathlon#11 |
+| 7 | GLM-5.3 | 12.0 | 2 | llmstats_rank_tool_calling#16 · llmstats_bench_toolathlon#8 |
+| 8 | Qwen3.8 Flash | 12.5 | 2 | llmstats_rank_tool_calling#20 · llmstats_bench_toolathlon#5 |
+| 9 | Qwen3.8-Flash-Next | 12.5 | 2 | llmstats_rank_tool_calling#19 · llmstats_bench_toolathlon#6 |
+| 10 | Seed 2.1 Pro | 13.5 | 2 | llmstats_bench_mcp_atlas#6 · llmstats_bench_toolathlon#21 |
+| 11 | Qwen3.7-Plus | 14.0 | 2 | llmstats_bench_bfcl_v4#3 · llmstats_bench_mcp_atlas#25 |
+| 12 | GLM-5.3-Flash | 14.5 | 2 | llmstats_rank_tool_calling#28 · llmstats_bench_toolathlon#1 |
+| 13 | Inkling-Small | 14.5 | 2 | llmstats_bench_mcp_atlas#13 · llmstats_bench_toolathlon#16 |
+| 14 | Gemini 3.5 Flash | 15.0 | 3 | llmstats_rank_tool_calling#24 · llmstats_bench_mcp_atlas#8 · llmstats_bench_toolathlon#13 |
+| 15 | Inkling 2 Small | 16.5 | 2 | llmstats_rank_tool_calling#30 · llmstats_bench_mcp_atlas#3 |
+| 16 | LongCat-2.5 | 17.0 | 2 | llmstats_rank_tool_calling#25 · llmstats_bench_mcp_atlas#9 |
+| 17 | GPT-5.5 | 17.5 | 2 | llmstats_bench_mcp_atlas#21 · llmstats_bench_toolathlon#14 |
+| 18 | Qwen3.8 Max | 18.0 | 2 | llmstats_rank_tool_calling#27 · llmstats_bench_toolathlon#9 |
+| 19 | Seed 2.1 Turbo | 18.5 | 2 | llmstats_bench_mcp_atlas#12 · llmstats_bench_toolathlon#25 |
+| 20 | Hy3 | 20.0 | 2 | llmstats_bench_mcp_atlas#14 · llmstats_bench_toolathlon#26 |
+| 21 | GPT-5.6 Sol | 20.5 | 2 | llmstats_rank_tool_calling#29 · llmstats_bench_toolathlon#12 |
+| 22 | GLM-5.2 | 21.5 | 2 | llmstats_bench_mcp_atlas#16 · llmstats_bench_toolathlon#27 |
+| 23 | DeepSeek-V4-Pro-Max | 22.0 | 2 | llmstats_bench_mcp_atlas#24 · llmstats_bench_toolathlon#20 |
+| 24 | DeepSeek-V4-Flash-Max | 28.0 | 2 | llmstats_bench_mcp_atlas#28 · llmstats_bench_toolathlon#28 |
 **达标模型**：24 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
@@ -1612,7 +1611,7 @@
 |---:|---|---:|---:|---|
 | 1 | Claude Opus 4.8 | 3.0 | 2 | llmstats_bench_osworld_verified#4 · llmstats_bench_screenspot_pro#2 |
 | 2 | GPT-6 Astra | 3.0 | 2 | llmstats_bench_screenspot_pro#1 · llmstats_rank_agents#5 |
-| 3 | Claude Fable 5 | 7.0 | 2 | llmstats_bench_osworld_verified#2 · llmstats_rank_agents#12 |
+| 3 | Claude Fable 5 | 8.0 | 2 | llmstats_bench_osworld_verified#2 · llmstats_rank_agents#14 |
 | 4 | Qwen3.8 Max | 10.3 | 3 | llmstats_bench_osworld_verified#1 · llmstats_bench_screenspot_pro#4 · llmstats_rank_agents#26 |
 | 5 | Qwen3.7-Plus | 11.5 | 2 | llmstats_bench_osworld_verified#17 · llmstats_bench_screenspot_pro#6 |
 | 6 | Muse Glimmer-30B | 14.0 | 2 | llmstats_bench_osworld_verified#21 · llmstats_bench_screenspot_pro#7 |
@@ -1640,42 +1639,37 @@
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
-| 1 | moonshotai/Kimi-K3.1-Pro | 1.0 | 2 | harborframework-terminal-bench#1 · harborframework-terminal-bench-science#1 |
-| 2 | deepseek-ai/DeepSeek-V4.1-Flash-1017 | 2.5 | 2 | harborframework-terminal-bench#3 · harborframework-terminal-bench-science#2 |
-| 3 | zai-org/GLM-5.3 | 3.3 | 3 | harborframework-terminal-bench-2-1#3 · harborframework-terminal-bench#4 · harborframework-terminal-bench-science#3 |
-| 4 | deepseek-ai/DeepSeek-V4-Pro | 3.5 | 2 | harborframework-terminal-bench-2-0#5 · intelligencelab-long-horizon-terminal-bench#2 |
-| 5 | zai-org/GLM-5.1 | 3.5 | 2 | harborframework-terminal-bench-2-0#2 · intelligencelab-long-horizon-terminal-bench#5 |
-| 6 | XiaomiMiMo/MiMo-V2.6-Pro-RL | 4.5 | 2 | harborframework-terminal-bench-2-1#2 · harborframework-terminal-bench#7 |
-| 7 | mistralai/Mistral-Large-4-1T-A52B | 4.5 | 2 | harborframework-terminal-bench#5 · harborframework-terminal-bench-science#4 |
-| 8 | deepseek-ai/DeepSeek-V4.1-Flash | 5.5 | 2 | harborframework-terminal-bench-2-1#1 · harborframework-terminal-bench#10 |
-| 9 | MiniMaxAI/MiniMax-M3.1-Flash | 6.0 | 2 | harborframework-terminal-bench#6 · harborframework-terminal-bench-science#6 |
-| 10 | inclusionAI/Ling-3.1-flash-1019 | 7.0 | 2 | harborframework-terminal-bench#9 · harborframework-terminal-bench-science#5 |
-| 11 | moonshotai/Kimi-K2.6 | 7.5 | 2 | harborframework-terminal-bench-2-0#6 · intelligencelab-long-horizon-terminal-bench#9 |
-| 12 | stepfun-ai/Step-5-Preview | 7.5 | 2 | harborframework-terminal-bench#8 · harborframework-terminal-bench-science#7 |
-| 13 | XiaomiMiMo/MiMo-V2.6-Flash-RL | 8.0 | 2 | harborframework-terminal-bench-2-1#5 · harborframework-terminal-bench#11 |
-| 14 | deepseek-ai/DeepSeek-V4-Flash | 8.0 | 2 | harborframework-terminal-bench-2-0#10 · intelligencelab-long-horizon-terminal-bench#6 |
-| 15 | DeepSeek-V4.1-Flash | 8.5 | 2 | llmstats_bench_terminal_bench_2_1#2 · llmstats_rank_agents#15 |
-| 16 | GPT-5.6 Sol | 8.5 | 2 | llmstats_bench_terminal_bench_2_1#6 · llmstats_rank_agents#11 |
-| 17 | inclusionAI/Ling-3.1-flash | 8.5 | 2 | harborframework-terminal-bench-2-1#15 · harborframework-terminal-bench#2 |
-| 18 | XiaomiMiMo/MiMo-V2.5-Pro | 9.0 | 2 | harborframework-terminal-bench-2-0#4 · harborframework-terminal-bench#14 |
-| 19 | zai-org/GLM-5.2 | 9.5 | 2 | harborframework-terminal-bench-2-1#12 · intelligencelab-long-horizon-terminal-bench#7 |
-| 20 | Muse Spark 1.3 | 11.5 | 2 | llmstats_bench_terminal_bench_2_1#5 · llmstats_rank_agents#18 |
-| 21 | Claude Mythos Preview | 12.5 | 2 | llmstats_bench_terminal_bench_2#2 · llmstats_rank_agents#23 |
-| 22 | reflection/Beam-1.0-501B-A23B | 12.7 | 3 | harborframework-terminal-bench-2-1#16 · harborframework-terminal-bench#13 · harborframework-terminal-bench-science#9 |
-| 23 | MiMo-V2.6-Pro | 13.5 | 2 | llmstats_bench_terminal_bench_2_1#3 · llmstats_rank_agents#24 |
-| 24 | Qwen/Qwen3.8-27B | 14.0 | 3 | harborframework-terminal-bench-2-1#22 · harborframework-terminal-bench#12 · harborframework-terminal-bench-science#8 |
-| 25 | Kimi K3 | 14.0 | 2 | llmstats_bench_terminal_bench_2_1#8 · llmstats_rank_agents#20 |
-| 26 | SWE-2 | 14.0 | 2 | llmstats_bench_terminal_bench_2_1#1 · llmstats_rank_agents#27 |
-| 27 | LongCat-2.5 | 14.5 | 2 | llmstats_bench_terminal_bench_2_1#7 · llmstats_rank_agents#22 |
-| 28 | Claude Fable 5 | 15.0 | 2 | llmstats_bench_terminal_bench_2_1#18 · llmstats_rank_agents#12 |
-| 29 | GLM-5.3 | 15.0 | 2 | llmstats_bench_terminal_bench_2_1#9 · llmstats_rank_agents#21 |
-| 30 | tencent/Hy3 | 15.5 | 2 | harborframework-terminal-bench-2-1#23 · intelligencelab-long-horizon-terminal-bench#8 |
+| 1 | zai-org/GLM-5.3 | 2.3 | 3 | harborframework-terminal-bench-2-1#3 · harborframework-terminal-bench#1 · harborframework-terminal-bench-science#3 |
+| 2 | deepseek-ai/DeepSeek-V4-Pro | 3.5 | 2 | harborframework-terminal-bench-2-0#5 · intelligencelab-long-horizon-terminal-bench#2 |
+| 3 | zai-org/GLM-5.1 | 3.5 | 2 | harborframework-terminal-bench-2-0#2 · intelligencelab-long-horizon-terminal-bench#5 |
+| 4 | zai-org/GLM-5.3-Flash | 5.5 | 2 | harborframework-terminal-bench-2-1#9 · harborframework-terminal-bench#2 |
+| 5 | moonshotai/Kimi-K2.6 | 7.5 | 2 | harborframework-terminal-bench-2-0#6 · intelligencelab-long-horizon-terminal-bench#9 |
+| 6 | deepseek-ai/DeepSeek-V4-Flash | 8.0 | 2 | harborframework-terminal-bench-2-0#10 · intelligencelab-long-horizon-terminal-bench#6 |
+| 7 | zai-org/GLM-5.2 | 9.5 | 2 | harborframework-terminal-bench-2-1#12 · intelligencelab-long-horizon-terminal-bench#7 |
+| 8 | GPT-5.6 Sol | 10.0 | 2 | llmstats_bench_terminal_bench_2_1#7 · llmstats_rank_agents#13 |
+| 9 | DeepSeek-V4.1-Flash | 10.5 | 2 | llmstats_bench_terminal_bench_2_1#2 · llmstats_rank_agents#19 |
+| 10 | Claude Mythos Preview | 12.5 | 2 | llmstats_bench_terminal_bench_2#2 · llmstats_rank_agents#23 |
+| 11 | reflection/Beam-1.0-501B-A23B | 12.5 | 2 | harborframework-terminal-bench-2-1#16 · harborframework-terminal-bench-science#9 |
+| 12 | Muse Spark 1.3 | 13.0 | 2 | llmstats_bench_terminal_bench_2_1#6 · llmstats_rank_agents#20 |
+| 13 | MiMo-V2.6-Pro | 13.5 | 2 | llmstats_bench_terminal_bench_2_1#3 · llmstats_rank_agents#24 |
+| 14 | SWE-2 | 14.0 | 2 | llmstats_bench_terminal_bench_2_1#1 · llmstats_rank_agents#27 |
+| 15 | Kimi K3 | 15.0 | 2 | llmstats_bench_terminal_bench_2_1#9 · llmstats_rank_agents#21 |
+| 16 | Qwen/Qwen3.8-27B | 15.0 | 2 | harborframework-terminal-bench-2-1#22 · harborframework-terminal-bench-science#8 |
+| 17 | tencent/Hy3 | 15.5 | 2 | harborframework-terminal-bench-2-1#23 · intelligencelab-long-horizon-terminal-bench#8 |
+| 18 | GLM-5.3 | 16.0 | 2 | llmstats_bench_terminal_bench_2_1#10 · llmstats_rank_agents#22 |
+| 19 | Claude Fable 5 | 16.5 | 2 | llmstats_bench_terminal_bench_2_1#19 · llmstats_rank_agents#14 |
+| 20 | LongCat-2.5 | 16.5 | 2 | llmstats_bench_terminal_bench_2_1#8 · llmstats_rank_agents#25 |
+| 21 | Qwen3.8 Max | 20.0 | 2 | llmstats_bench_terminal_bench_2_1#14 · llmstats_rank_agents#26 |
+| 22 | DeepSeek-V4-Pro-0813 | 20.5 | 2 | llmstats_bench_terminal_bench_2_1#11 · llmstats_rank_agents#30 |
+| 23 | GPT-5.6 Terra | 21.0 | 2 | llmstats_bench_terminal_bench_2_1#13 · llmstats_rank_agents#29 |
+**达标模型**：23 个（不足 30 个，按实际数量展示，不补名次、不虚构下限）
+
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Fable 5.2（llmstats_rank_agents#1）
 - GPT-5.5（llmstats_bench_terminal_bench_2#1）
+- deepseek-ai/DeepSeek-V4.1-Flash（harborframework-terminal-bench-2-1#1）
 - mindlab-research/Macaron-V1-Venti（harborframework-terminal-bench-2-0#1）
 - moonshotai/Kimi-K3（intelligencelab-long-horizon-terminal-bench#1）
-- Claude Mythos 5.2（llmstats_rank_agents#2）
 
 ---
 
@@ -1729,36 +1723,36 @@
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
-| 1 | Claude Opus 4.6 | 1.5 | 2 | llmstats_bench_tau2_retail#1 · llmstats_bench_tau2_telecom#2 |
-| 2 | Claude Opus 5.5 (Max) | 1.5 | 2 | agent_steerability#2 · agent_praise_complaint#1 |
-| 3 | Gemini 4 Carbon (High) | 1.5 | 2 | agent_steerability#1 · agent_praise_complaint#2 |
+| 1 | Claude Fable 5.2 (Max) | 1.0 | 2 | agent_steerability#1 · agent_praise_complaint#1 |
+| 2 | Claude Opus 4.6 | 1.5 | 2 | llmstats_bench_tau2_retail#1 · llmstats_bench_tau2_telecom#2 |
+| 3 | Gemini 4 Carbon (High) | 2.0 | 2 | agent_steerability#2 · agent_praise_complaint#2 |
 | 4 | LongCat-Flash-Thinking-2601 | 2.5 | 2 | llmstats_bench_tau2_retail#4 · llmstats_bench_tau2_telecom#1 |
-| 5 | Claude Opus 4.5 | 4.0 | 2 | llmstats_bench_tau2_retail#3 · llmstats_bench_tau2_telecom#5 |
-| 6 | Claude Fable 5.1 (Max) | 4.5 | 2 | agent_steerability#4 · agent_praise_complaint#5 |
+| 5 | Claude Opus 5.5 (Max) | 3.0 | 2 | agent_steerability#3 · agent_praise_complaint#3 |
+| 6 | Claude Opus 4.5 | 4.0 | 2 | llmstats_bench_tau2_retail#3 · llmstats_bench_tau2_telecom#5 |
 | 7 | Claude Sonnet 4.6 | 4.5 | 2 | llmstats_bench_tau2_retail#2 · llmstats_bench_tau2_telecom#7 |
-| 8 | Claude Sonnet 5.5 (Max) | 4.5 | 2 | agent_steerability#6 · agent_praise_complaint#3 |
-| 9 | GPT-6 Astra (Max) | 4.5 | 2 | agent_steerability#5 · agent_praise_complaint#4 |
+| 8 | GPT-6 Astra (Max) | 4.5 | 2 | agent_steerability#5 · agent_praise_complaint#4 |
+| 9 | Claude Fable 5.1 (Max) | 5.5 | 2 | agent_steerability#6 · agent_praise_complaint#5 |
 | 10 | GPT-5.2 | 5.5 | 2 | llmstats_bench_tau2_retail#7 · llmstats_bench_tau2_telecom#4 |
-| 11 | GPT-6.1 Terra (Max) | 5.5 | 2 | agent_steerability#3 · agent_praise_complaint#8 |
-| 12 | GPT-6.1 Sol (Max) | 7.0 | 2 | agent_steerability#8 · agent_praise_complaint#6 |
-| 13 | Gemini 4 Argon (High) | 7.0 | 2 | agent_steerability#7 · agent_praise_complaint#7 |
-| 14 | GPT-5 | 8.5 | 2 | llmstats_bench_tau2_retail#8 · llmstats_bench_tau2_telecom#9 |
-| 15 | Muse Wonder Full (Max) | 9.0 | 2 | agent_steerability#9 · agent_praise_complaint#9 |
-| 16 | Muse Glimmer-30B | 10.0 | 3 | llmstats_bench_tau2_retail#5 · llmstats_bench_tau2_telecom#13 · llmstats_bench_tau3_banking#12 |
-| 17 | Claude Fable 5 (High) | 10.5 | 2 | agent_steerability#11 · agent_praise_complaint#10 |
+| 11 | Claude Sonnet 5.5 (Max) | 6.5 | 2 | agent_steerability#7 · agent_praise_complaint#6 |
+| 12 | GPT-6.1 Terra (Max) | 6.5 | 2 | agent_steerability#4 · agent_praise_complaint#9 |
+| 13 | GPT-6.1 Sol (Max) | 7.5 | 2 | agent_steerability#8 · agent_praise_complaint#7 |
+| 14 | Inkling 2 Small | 7.5 | 2 | llmstats_bench_tau3_banking#2 · agent_steerability#13 |
+| 15 | GPT-5 | 8.5 | 2 | llmstats_bench_tau2_retail#8 · llmstats_bench_tau2_telecom#9 |
+| 16 | Gemini 4 Argon (High) | 8.5 | 2 | agent_steerability#9 · agent_praise_complaint#8 |
+| 17 | Muse Glimmer-30B | 10.0 | 3 | llmstats_bench_tau2_retail#5 · llmstats_bench_tau2_telecom#13 · llmstats_bench_tau3_banking#12 |
 | 18 | GPT-5.1 Thinking | 11.0 | 2 | llmstats_bench_tau2_retail#12 · llmstats_bench_tau2_telecom#10 |
-| 19 | GPT-6 Sol (Max) | 11.0 | 2 | agent_steerability#10 · agent_praise_complaint#12 |
+| 19 | Muse Wonder Full (Max) | 11.0 | 2 | agent_steerability#12 · agent_praise_complaint#10 |
 | 20 | GPT-5.1 | 12.0 | 2 | llmstats_bench_tau2_retail#13 · llmstats_bench_tau2_telecom#11 |
-| 21 | Inkling 2 Small | 12.5 | 2 | llmstats_bench_tau3_banking#2 · agent_steerability#23 |
-| 22 | Kimi K3.1 Pro (Max) | 12.5 | 2 | agent_steerability#12 · agent_praise_complaint#13 |
-| 23 | Claude Opus 5 (Max) | 13.0 | 2 | agent_steerability#15 · agent_praise_complaint#11 |
-| 24 | GPT-5.1 Instant | 13.0 | 2 | llmstats_bench_tau2_retail#14 · llmstats_bench_tau2_telecom#12 |
-| 25 | GPT-5.6 Sol (xHigh) | 13.5 | 2 | agent_steerability#13 · agent_praise_complaint#14 |
-| 26 | Claude Haiku 4.5 | 14.0 | 2 | llmstats_bench_tau2_retail#6 · llmstats_bench_tau2_telecom#22 |
-| 27 | Hy4 | 15.0 | 2 | agent_steerability#14 · agent_praise_complaint#16 |
+| 21 | GPT-6 Sol (Max) | 12.0 | 2 | agent_steerability#11 · agent_praise_complaint#13 |
+| 22 | Claude Fable 5 (High) | 13.0 | 2 | agent_steerability#15 · agent_praise_complaint#11 |
+| 23 | GPT-5.1 Instant | 13.0 | 2 | llmstats_bench_tau2_retail#14 · llmstats_bench_tau2_telecom#12 |
+| 24 | Claude Haiku 4.5 | 14.0 | 2 | llmstats_bench_tau2_retail#6 · llmstats_bench_tau2_telecom#22 |
+| 25 | Claude Opus 5 (Max) | 15.0 | 2 | agent_steerability#18 · agent_praise_complaint#12 |
+| 26 | Hy4 | 15.0 | 2 | agent_steerability#14 · agent_praise_complaint#16 |
+| 27 | Kimi K3.1 Pro (Max) | 15.0 | 2 | agent_steerability#16 · agent_praise_complaint#14 |
 | 28 | Nova 2 Pro | 15.0 | 2 | llmstats_bench_tau2_retail#15 · llmstats_bench_tau2_telecom#15 |
-| 29 | Nova 2 Omni | 16.5 | 2 | llmstats_bench_tau2_retail#10 · llmstats_bench_tau2_telecom#23 |
-| 30 | EXAONE 4.5 33B | 18.5 | 2 | llmstats_bench_tau2_retail#11 · llmstats_bench_tau2_telecom#26 |
+| 29 | GPT-5.6 Sol (xHigh) | 16.0 | 2 | agent_steerability#17 · agent_praise_complaint#15 |
+| 30 | Nova 2 Omni | 16.5 | 2 | llmstats_bench_tau2_retail#10 · llmstats_bench_tau2_telecom#23 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Ling 3.0 Flash Fin（llmstats_bench_tau3_banking#1）
 - Beam 1.0（llmstats_bench_tau3_banking#3）
@@ -1773,24 +1767,24 @@
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
 | 1 | Claude Fable 5 (High) | 1.0 | 2 | vision_overall#1 · vision_style_control_overall#1 |
-| 2 | Kimi K3.1 Pro | 3.5 | 2 | llmstats_rank_vision#5 · llmstats_bench_mmmu_pro#2 |
-| 3 | Claude Opus 5.5 (High) | 4.0 | 2 | vision_overall#2 · vision_style_control_overall#6 |
+| 2 | Claude Opus 5.5 (High) | 4.0 | 2 | vision_overall#2 · vision_style_control_overall#6 |
+| 3 | Kimi K3.1 Pro | 4.0 | 2 | llmstats_rank_vision#6 · llmstats_bench_mmmu_pro#2 |
 | 4 | Claude Opus 4.6 (High) | 5.5 | 2 | vision_overall#7 · vision_style_control_overall#4 |
-| 5 | Claude Opus 4.7 (High) | 6.5 | 2 | vision_overall#8 · vision_style_control_overall#5 |
-| 6 | GPT-6.1 Sol | 6.5 | 2 | llmstats_rank_vision#12 · llmstats_bench_mmmu_pro#1 |
+| 5 | GPT-6.1 Sol | 6.0 | 2 | llmstats_rank_vision#11 · llmstats_bench_mmmu_pro#1 |
+| 6 | Claude Opus 4.7 (High) | 6.5 | 2 | vision_overall#8 · vision_style_control_overall#5 |
 | 7 | Qwen3.8-Max | 7.0 | 2 | vision_overall#11 · vision_style_control_overall#3 |
 | 8 | Qwen3.8 Max | 8.0 | 2 | llmstats_rank_vision#9 · llmstats_bench_mmmu_pro#7 |
 | 9 | Gemini 3.7 Flash (High) | 8.5 | 2 | vision_overall#9 · vision_style_control_overall#8 |
 | 10 | Gemini 3.8 Flash (High) | 8.5 | 2 | vision_overall#6 · vision_style_control_overall#11 |
 | 11 | Claude Fable 5.1 (Max) | 9.0 | 2 | vision_overall#3 · vision_style_control_overall#15 |
-| 12 | Claude Opus 4.7 | 10.0 | 3 | vision_overall#4 · vision_style_control_overall#2 · llmstats_rank_vision#24 |
-| 13 | Kimi K3 | 10.5 | 2 | llmstats_rank_vision#11 · llmstats_bench_mmmu_pro#10 |
+| 12 | Claude Opus 4.7 | 9.3 | 3 | vision_overall#4 · vision_style_control_overall#2 · llmstats_rank_vision#22 |
+| 13 | Kimi K3 | 11.5 | 2 | llmstats_rank_vision#13 · llmstats_bench_mmmu_pro#10 |
 | 14 | Claude Opus 5 (High) | 12.0 | 2 | vision_overall#5 · vision_style_control_overall#19 |
-| 15 | Muse Spark | 12.3 | 3 | vision_overall#14 · vision_style_control_overall#7 · llmstats_bench_mmmu_pro#16 |
-| 16 | Muse Spark 1.2 (xHigh) | 12.5 | 2 | vision_overall#16 · vision_style_control_overall#9 |
-| 17 | Muse Spark 1.3 (Max) | 12.5 | 2 | vision_overall#12 · vision_style_control_overall#13 |
-| 18 | Seed 2.1 Pro | 12.5 | 2 | llmstats_rank_vision#19 · llmstats_bench_mmmu_pro#6 |
-| 19 | GPT-5.6 Sol | 13.5 | 2 | llmstats_rank_vision#22 · llmstats_bench_mmmu_pro#5 |
+| 15 | Seed 2.1 Pro | 12.0 | 2 | llmstats_rank_vision#18 · llmstats_bench_mmmu_pro#6 |
+| 16 | Muse Spark | 12.3 | 3 | vision_overall#14 · vision_style_control_overall#7 · llmstats_bench_mmmu_pro#16 |
+| 17 | Muse Spark 1.2 (xHigh) | 12.5 | 2 | vision_overall#16 · vision_style_control_overall#9 |
+| 18 | Muse Spark 1.3 (Max) | 12.5 | 2 | vision_overall#12 · vision_style_control_overall#13 |
+| 19 | GPT-5.6 Sol | 14.5 | 2 | llmstats_rank_vision#24 · llmstats_bench_mmmu_pro#5 |
 | 20 | Gemini 3 Pro | 14.7 | 3 | vision_overall#17 · vision_style_control_overall#14 · llmstats_bench_mmmu_pro#13 |
 | 21 | GPT-5.5 | 15.2 | 4 | vision_overall#22 · vision_style_control_overall#20 · llmstats_rank_vision#15 · llmstats_bench_mmmu_pro#4 |
 | 22 | Claude Opus 4.6 | 15.3 | 3 | vision_overall#10 · vision_style_control_overall#10 · llmstats_bench_mmmu_pro#26 |
@@ -1804,8 +1798,8 @@
 | 30 | Claude Opus 4.8 | 22.7 | 3 | vision_overall#28 · vision_style_control_overall#30 · llmstats_rank_vision#10 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Fable 5.2（llmstats_rank_vision#1）
-- Claude Opus 5.5（llmstats_rank_vision#2）
-- Claude Fable 5.1（llmstats_rank_vision#3）
+- Claude Fable 5.1（llmstats_rank_vision#2）
+- Claude Opus 5.5（llmstats_rank_vision#3）
 - Gemini 3.5 Flash（llmstats_bench_mmmu_pro#3）
 
 ---

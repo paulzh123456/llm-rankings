@@ -72,8 +72,8 @@ docker compose up -d
 | 📊 能力排行 Top30 | **三级下拉筛选**：分组（8 组：HF 6 组 + LLM Stats + OpenRouter）→ 榜单（318 张，支持关键词过滤；按顶栏时间窗口显示「有效基础」）→ 显示条数（Top10/30/全部）；名次条形图 + 完整表 + 指标/日期/来源/口径说明；⚠️ 陈旧榜、CI 重叠、越低越好、自报未审计等标记；导出 CSV、复制直链 |
 | 🎯 任务场景 Top30 | **场景选择器**（可搜索）→ 合成 Top30（平均名次 + 入选榜数 + 逐榜证据，可点击跳转）；达标不足 30 个时按实际行数展示并标注；单榜突出未达门槛名单；补充证据榜前三 |
 | 🧭 派工速查 | 40 个任务场景 → 首选/第2/第3 + 数据日期 + 信号性质 + 备注；按信号性质筛选、关键词搜索、导出 CSV |
-| 🔀 **多源对照** | **三源覆盖度 + HF × LLM Stats 同基准交叉验证**：覆盖度（HF 862 / LLM Stats 322 / OpenRouter 369 个模型，OR 目录 469 条含 `:free`/`:batch` 端点变体）+ 交集（HF∩LS 165 / HF∩OR 159 / LS∩OR 151 / 三源 116 / ≥2 源 243）+ 15 组配对总览（Spearman ρ）+ 逐模型名次对照（Δ名次）+ 243 个 ≥2 源模型的跨源并列属性表（榜数按不同榜去重、变体计数、价格、AA 三指数、上下文、各源原始名）；导出 CSV。**OR 只并列展示，不与 HF/LS 算 ρ** |
-| 🔍 模型查询 | 输入模型名（1755 个原始名 → 1027 个能力模型 + 167 个仅价格目录条目，支持模糊匹配）→ 不同榜数、前 3/前 10 次数、平均名次、逐榜表现；**支持多模型对比**（4–6 个，指标为行、模型为列） |
+| 🔀 **多源对照** | **三源覆盖度 + HF × LLM Stats 同基准交叉验证**：覆盖度（HF 1400 / LLM Stats 387 / OpenRouter 367 个模型，OR 目录 469 条含 `:free`/`:batch` 端点变体）+ 交集（HF∩LS 242 / HF∩OR 193 / LS∩OR 167 / 三源 146 / ≥2 源 310）+ 15 组配对总览（Spearman ρ）+ 逐模型名次对照（Δ名次）+ 310 个 ≥2 源模型的跨源并列属性表（榜数按不同榜去重、变体计数、价格、AA 三指数、上下文、各源原始名）；导出 CSV。**OR 只并列展示，不与 HF/LS 算 ρ** |
+| 🔍 模型查询 | 输入模型名（2494 个原始名 → 1577 个能力模型 + 121 个仅价格目录条目，支持模糊匹配）→ 不同榜数、前 3/前 10 次数、平均名次、逐榜表现；**支持多模型对比**（4–6 个，指标为行、模型为列） |
 | ℹ️ 数据总览 | 数据规模统计、8 个分组分布、各能力维度冠军速览、数据源清单、未取数来源、口径与可比性、更新记录 |
 
 其他细节：深链（`#tab=cap&id=arena_text_overall` / `#tab=cross`）、快捷键（`1`–`6` 切页 / `/` 聚焦筛选 / `U` 打开更新）、
@@ -137,7 +137,7 @@ llm-rankings/
 │   ├── build_misc.py          #   嵌入/检索与其他专项（MTEB / TabArena / VBench 等）
 │   ├── fetch_llmstats.py      #   ★LLM Stats：30 综合榜 + 40 基准榜（REST / MCP 双传输）
 │   └── fetch_openrouter.py    #   ★OpenRouter：价格目录 + AA 3 指数 + Design Arena 各榜（公开目录，免 key）
-├── 模型能力排行榜-Top30.md     # 主报告（窗口 3 个月口径：308 张表 / 8530 条；全量 318/8764）
+├── 模型能力排行榜-Top30.md     # 主报告（窗口 3 个月口径：308 张表 / 38,401 条；全量 318/38,643）
 ├── 任务派工速查表.md           # 派工速查（40 场景）
 ├── 任务场景Top30.md           # 任务场景合成榜（Top30）
 ├── build_report.py            # 报告 + CSV 生成（含多源对照章节）
@@ -166,15 +166,15 @@ llm-rankings/
 
 | 分组 | 表数 | 条目数 | 覆盖能力 |
 |---|---:|---:|---|
-| **〇、HF 官方基准实测榜** | **53** | **864** | AIME/HMMT/GSM8K（数学）、GPQA/MMLU-Pro/HLE（知识）、SWE-bench 全家族/DeepSWE/CWE（代码）、Terminal-Bench 全家族/Toolathlon（终端 Agent）、olmOCR/MDPBench/ParseBench（文档 OCR）、MMMU-Pro/ScreenSpot/Video-MME（视觉）、ASR 官方聚合、LEXam（法律）、BRIGHT（检索）等 |
-| 一、文本对话与知识推理 | 98 | 2940 | LMArena 文本主榜/风格控制/事实性 × 29 个子类（综合、编程、数学、创意写作、难题、指令遵循、多轮、11 个语种、8 个行业）+ 搜索、文档、Agent 族 |
-| 二、多模态理解与生成 | 47 | 1303 | 视觉理解（综合/OCR/图表/作业/幽默…）、网页开发、图像编辑、文生图、文生视频、图生视频、视频编辑、OpenVLM 交叉参考 |
+| **〇、HF 官方基准实测榜** | **53** | **1291** | AIME/HMMT/GSM8K（数学）、GPQA/MMLU-Pro/HLE（知识）、SWE-bench 全家族/DeepSWE/CWE（代码）、Terminal-Bench 全家族/Toolathlon（终端 Agent）、olmOCR/MDPBench/ParseBench（文档 OCR）、MMMU-Pro/ScreenSpot/Video-MME（视觉）、ASR 官方聚合、LEXam（法律）、BRIGHT（检索）等 |
+| 一、文本对话与知识推理 | 98 | 26999 | LMArena 文本主榜/风格控制/事实性 × 29 个子类（综合、编程、数学、创意写作、难题、指令遵循、多轮、11 个语种、8 个行业）+ 搜索、文档、Agent 族 |
+| 二、多模态理解与生成 | 47 | 4008 | 视觉理解（综合/OCR/图表/作业/幽默…）、网页开发、图像编辑、文生图、文生视频、图生视频、视频编辑、OpenVLM 交叉参考 |
 | 三、代码与软件工程 | 10 | 225 | SWE-Arena（Model/Agent）、BigCodeBench（complete/instruct/Elo）、Big Code Models、Red Hat 编码 Agent 榜（SWE-Bench Verified / Pro Ansible / Terminal-Bench 2）、CWE-bench v2 |
 | 四、语音识别与合成 | 3 | 90 | ASR 英文主榜、ASR 多语言榜、TTS 英文主榜 |
-| 五、嵌入检索与其他专项 | 5 | 150 | MTEB 英文均值、MTEB Retrieval、TabArena（表格）、OpenNLI、VBench（文生视频） |
-| **六、LLM Stats 第二数据源** | **70** | **2003** | **30 张跨榜 TrueSkill 综合榜**（代码/数学/推理/通用/对话/长上下文/指令遵循/写作/Agent/工具调用/视觉/多模态/语音/金融/法律/医疗 + 科学/知识/安全/检索/空间推理/视频/生物/物理/结构化输出/创造力/经济学/图像转文字/视觉定位/前端开发）+ **40 张单基准实测榜**（SWE-Bench 全家族/Terminal-Bench 2.0-2.1/DeepSWE/LiveCodeBench/HumanEval/Aider-Polyglot/SciCode/GPQA/SuperGPQA/MMLU/MMLU-Pro/MMLU-Redux/AIME 2024-2026/HLE/SimpleQA/IFEval/LiveBench/MMMU/MMMU-Pro/CharXiv-R/DocVQA 族/**BFCL v4 函数调用**/MCP Atlas/Toolathlon/tau2-retail/telecom/tau3-banking/OSWorld/Arena-Hard v2/ARC-AGI v2/AA-LCR/BrowseComp/**Finance Agent v2**） |
-| **七、OpenRouter 第三数据源** | **32** | **1189** | **1 张价格目录**（469 个模型全量，按输入价升序；8 个路由模型 `pricing=-1` 哨兵无固定单价，score 置空不编名次）+ **3 张 Artificial Analysis 指数榜**（智能/编码/Agent，Top 30）+ **28 张 Design Arena 榜**（website/codecategories/gamedev/uicomponent/dataviz/3d/svg/asciiart + agents 系列，组合门槛 ≥5 模型）。价格表**越低越好**，其余越高越好 |
-| **合计（全量库）** | **318** | **8764** | 速览覆盖 28 个维度 + 官方基准 53 榜 + LLM Stats 70 榜 + OpenRouter 32 榜；≥2 源可对照模型 243 个（其中三源 116 个）。**窗口 3 个月的有效基础：308 表 / 8530 条（窗口外 10 张）** |
+| 五、嵌入检索与其他专项 | 5 | 217 | MTEB 英文均值、MTEB Retrieval、TabArena（表格）、OpenNLI、VBench（文生视频） |
+| **六、LLM Stats 第二数据源** | **70** | **3782** | **30 张跨榜 TrueSkill 综合榜**（代码/数学/推理/通用/对话/长上下文/指令遵循/写作/Agent/工具调用/视觉/多模态/语音/金融/法律/医疗 + 科学/知识/安全/检索/空间推理/视频/生物/物理/结构化输出/创造力/经济学/图像转文字/视觉定位/前端开发）+ **40 张单基准实测榜**（SWE-Bench 全家族/Terminal-Bench 2.0-2.1/DeepSWE/LiveCodeBench/HumanEval/Aider-Polyglot/SciCode/GPQA/SuperGPQA/MMLU/MMLU-Pro/MMLU-Redux/AIME 2024-2026/HLE/SimpleQA/IFEval/LiveBench/MMMU/MMMU-Pro/CharXiv-R/DocVQA 族/**BFCL v4 函数调用**/MCP Atlas/Toolathlon/tau2-retail/telecom/tau3-banking/OSWorld/Arena-Hard v2/ARC-AGI v2/AA-LCR/BrowseComp/**Finance Agent v2**） |
+| **七、OpenRouter 第三数据源** | **32** | **2031** | **1 张价格目录**（469 个模型全量，按输入价升序；8 个路由模型 `pricing=-1` 哨兵无固定单价，score 置空不编名次）+ **3 张 Artificial Analysis 指数榜**（智能/编码/Agent，Top 30）+ **28 张 Design Arena 榜**（website/codecategories/gamedev/uicomponent/dataviz/3d/svg/asciiart + agents 系列，组合门槛 ≥5 模型）。价格表**越低越好**，其余越高越好 |
+| **合计（全量库）** | **318** | **38643** | 速览覆盖 28 个维度 + 官方基准 53 榜 + LLM Stats 70 榜 + OpenRouter 32 榜；≥2 源可对照模型 310 个（其中三源 146 个）。**窗口 3 个月的有效基础：308 表 / 38,401 条（窗口外 10 张）** |
 
 ## 5. 可复现（命令行）
 
@@ -249,7 +249,7 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 ## 7. 已知局限（请务必与报告「口径与可比性」同读）
 
 - **不可横向比较**：Arena Score（Bradley-Terry）、IPS 分、WER、pass@1、Elo、MTEB mean、**TrueSkill 保守评分**是不同量纲，**跨榜不可比**。
-- **LLM Stats 的边界**：① 仅 322 个模型（HF 862 个），覆盖窄；② 单基准分数全部 `is_self_reported=true / verified=false`，与 HF 官方榜同属自报口径、未经独立审计；③ 综合榜是跨榜 TrueSkill 聚合，不能与单基准分数比数值；④ 小模型可能在某个综合榜排前列（样本/基准数少时 TrueSkill 噪声大）——请同时看 `benchmarks_evaluated` 字段。
+- **LLM Stats 的边界**：① 仅 387 个模型（HF 1400 个），覆盖窄；② 单基准分数全部 `is_self_reported=true / verified=false`，与 HF 官方榜同属自报口径、未经独立审计；③ 综合榜是跨榜 TrueSkill 聚合，不能与单基准分数比数值；④ 小模型可能在某个综合榜排前列（样本/基准数少时 TrueSkill 噪声大）——请同时看 `benchmarks_evaluated` 字段。
 - **部分 HF 榜单已停更**：BigCodeBench（2025-04）、Big Code Models（2024-11）、OpenVLM（2025-04）等；HF 上代码类榜单整体更新慢于 LMArena。
 - **不足 30 条的真实榜单**：image_edit/agentic（23）、multi_image_edit/agentic（17）、text_to_image/agentic（27）、video_edit（11）、swe_arena_agent（8）、swe_arena_model（23）、rh_terminal_bench_2（2）、cwe_bench_v2（11）、text_to_image 三语种子榜（各 8）、LLM Stats audio 综合榜（8）等——均全量收录并在 notes 写明。
 - **`asr_multilingual` 只有 7 条官方名次**：该榜仅对覆盖全部 9 种语言的模型给均值；其余 23 行在报告中单独列出（附每语言真实 WER），**不构成排名**。
@@ -311,5 +311,6 @@ git clean -fd                       # 清理未跟踪的新文件（谨慎）
 | `ui/index.html`、`ui/serve_ui.py`、`ui/preview/*.png` | `__pycache__/`、日志、`.env` 等 |
 
 > 建议每次改完数据管线后 `git add -A && git commit -m "..."`；重新拉数据前先提交，便于对比与回滚。
+
 
 
