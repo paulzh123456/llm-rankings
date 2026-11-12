@@ -456,11 +456,17 @@ details.tech .kv{margin-top:0}
 
   <section class="panel" id="panel-model" hidden>
     <div class="card filters">
-      <label class="field grow"><span data-i18n="model.a">🔍 模型 A</span><input id="modelA" list="modelList" data-i18n-ph="model.aPh" placeholder="输入模型名，如 Gemini 4 Carbon (High)" autocomplete="off"></label>
-      <label class="field grow"><span data-i18n="model.b">🔍 对比模型 B（可选）</span><input id="modelB" list="modelList" data-i18n-ph="model.bPh" placeholder="输入第二个模型名进行对比" autocomplete="off"></label>
-      <datalist id="modelList"></datalist>
+      <div class="field grow">
+        <span data-i18n="model.pickLabel">🔍 选择模型（最多 6 个，≥2 个进入对比）</span>
+        <div class="filter-combo">
+          <input id="modelA" list="modelList" data-i18n-ph="model.aPh" placeholder="输入模型名，如 Claude Opus 5 (High)" autocomplete="off">
+          <button class="btn" id="btnModelAdd" data-i18n="model.add">＋ 加入对比</button>
+        </div>
+      </div>
       <button class="btn" id="btnModelClear" data-i18n="model.clear">清空</button>
+      <datalist id="modelList"></datalist>
     </div>
+    <div id="modelChips"></div>
     <div id="modelProfile"><div class="card empty" data-i18n="model.empty">输入模型名（支持模糊匹配）后查看它在全部榜单上的表现。</div></div>
   </section>
 
@@ -680,6 +686,33 @@ var I18N = {
     "model.b": "🔍 对比模型 B（可选）",
     "model.bPh": "输入第二个模型名进行对比",
     "model.clear": "清空",
+    "model.pickLabel": "🔍 选择模型（最多 6 个，≥2 个进入对比）",
+    "model.add": "＋ 加入对比",
+    "model.maxReached": "最多同时对比 {n} 个模型",
+    "model.chipsHint": "已选 {n} / {max} 个模型（点标签可移除）",
+    "model.chipRemove": "点击移除该模型",
+    "model.noStats": "本构建未提供 model_stats 数据，无法展示模型对比。",
+    "model.cmpTitle": "📊 多模型能力对比（{n} 个）",
+    "model.cmpWindow": "当前窗口：{w}",
+    "model.cmpNote": "「上榜」按<b>不同榜</b>计数（同一张榜里多个变体只算 1 张，名次取该榜最佳）；价格目录的序号<b>不计入</b>前 3 / 前 10 / 平均名次 / 最佳名次；厂商为跨源 org 多数票。三源列口径不同，只看同一模型的单列，不要跨列比大小。",
+    "model.colModel": "模型",
+    "model.colVendor": "厂商",
+    "model.colHF": "HF 榜数",
+    "model.colLS": "LS 榜数",
+    "model.colOR": "OR 榜数",
+    "model.colBoardsWin": "窗口内榜数",
+    "model.colTop3": "前 3",
+    "model.colTop10": "前 10",
+    "model.colAvg": "平均名次",
+    "model.colBest": "最佳名次",
+    "model.colAA": "AA 智/编/Ag",
+    "model.colPrice": "价格 入/出",
+    "model.colCtx": "上下文",
+    "model.commonTitle": "🎯 {k} 个模型共同上榜：{n} 张",
+    "model.commonNone": "所选模型在当前窗口内<b>没有共同上榜的榜</b>——它们没有可直接对照的横截面，上表的单列数字不要互相比较。",
+    "model.commonNote": "「名次跨度」= 该榜上最好的名次与最差的名次之差；越大说明这张榜越能区分这几个模型。",
+    "model.colSpread": "名次跨度",
+    "model.detailTitle": "📋 该模型窗口内上榜：{n} 张",
     "model.empty": "输入模型名（支持模糊匹配）后查看它在全部榜单上的表现。",
     "model.nBoards": "{n} 张榜",
     "model.emptyWindow": "输入模型名（支持模糊与跨源归一化匹配，如 gemini-4-carbon）后查看它在窗口内榜单上的表现。当前窗口：{w}。",
@@ -1122,6 +1155,33 @@ var I18N = {
     "model.b": "🔍 Compare with model B (optional)",
     "model.bPh": "Second model name to compare",
     "model.clear": "Clear",
+    "model.pickLabel": "🔍 Pick models (up to 6; 2 or more enables comparison)",
+    "model.add": "＋ Add to comparison",
+    "model.maxReached": "At most {n} models can be compared at once",
+    "model.chipsHint": "{n} of {max} models selected (click a chip to remove)",
+    "model.chipRemove": "Click to remove this model",
+    "model.noStats": "This build has no model_stats data, so the comparison cannot be shown.",
+    "model.cmpTitle": "📊 Multi-model comparison ({n} models)",
+    "model.cmpWindow": "Current window: {w}",
+    "model.cmpNote": "“Boards” counts <b>distinct boards</b> (several variants on one board count once, using that board's best rank); the price catalog's ordering is <b>excluded</b> from top-3 / top-10 / average / best rank; vendor is a cross-source org majority vote. The three source columns use different scales — read each model's own numbers, do not compare across columns.",
+    "model.colModel": "Model",
+    "model.colVendor": "Vendor",
+    "model.colHF": "HF boards",
+    "model.colLS": "LS boards",
+    "model.colOR": "OR boards",
+    "model.colBoardsWin": "Boards in window",
+    "model.colTop3": "Top 3",
+    "model.colTop10": "Top 10",
+    "model.colAvg": "Avg rank",
+    "model.colBest": "Best rank",
+    "model.colAA": "AA int/cod/ag",
+    "model.colPrice": "Price in/out",
+    "model.colCtx": "Context",
+    "model.commonTitle": "🎯 Boards all {k} models appear on: {n}",
+    "model.commonNone": "The selected models share <b>no board</b> in the current window — there is no head-to-head cross-section, so do not compare their single-column numbers above.",
+    "model.commonNote": "“Rank spread” = best rank minus worst rank on that board; a larger spread means the board separates these models better.",
+    "model.colSpread": "Rank spread",
+    "model.detailTitle": "📋 Boards this model appears on in window: {n}",
     "model.empty": "Enter a model name (fuzzy matching supported) to see it across all boards.",
     "model.nBoards": "{n} boards",
     "model.emptyWindow": "Enter a model name (fuzzy and cross-source normalised matching, e.g. gemini-4-carbon) to see it on in-window boards. Current window: {w}.",
@@ -1406,7 +1466,7 @@ var S = {
   routeQuery: "",
   routeSignal: "all",
   modelA: "",
-  modelB: "",
+  modelSel: [],
   readonly: false,
   serverOk: null,
   updMode: null,
@@ -2255,8 +2315,10 @@ function parseHash() {
     } else if (S.tab === "task") {
       if (D.tasks.some(function (x) { return x.id === params.id; })) S.taskId = params.id;
     } else if (S.tab === "model") {
-      S.modelA = params.id;
-      $("modelA").value = params.id;
+      var mmdl = msFind(params.id);
+      S.modelA = mmdl ? mmdl.k : params.id;
+      S.modelSel = mmdl ? [mmdl.k] : [];
+      $("modelA").value = "";
     }
   }
   switchTab(S.tab, true);
@@ -3038,165 +3100,267 @@ function normModel(name) {
   s = s.replace(/\(.*?\)/g, "");
   return s.replace(/[^a-z0-9]+/g, "");
 }
-function modelHits(name) {
-  var key = normModel(name), hits = [], seen = {};
-  if (!key) return hits;
-  D.tables.forEach(function (t) {
-    t.rows.forEach(function (r) {
-      if (!r.m) return;
-      if (r.m === name || normModel(r.m) === key) {
-        var k = t.id + "|" + r.m;
-        if (!seen[k]) { seen[k] = 1; hits.push({ t: t, r: r }); }
-      }
-    });
+/* ---------- 模型查询 / N 模型对比 ----------
+   数据全部来自构建层的 D.meta.model_stats（口径已统一：上榜=不同榜、价格目录不计入能力统计、
+   厂商按跨源 org 多数票），前端不再自行扫表统计，避免与 Python 归一化再次漂移。 */
+var MODEL_MAX = 6;
+function modelStats() { return (D && D.meta && D.meta.model_stats) || null; }
+function msBoardRow(idx) {
+  var ms = modelStats();
+  var b = ms && ms.boards[idx];
+  if (!b) return null;
+  return { id: b[0], src: b[1], t: tableById(b[0]) };
+}
+function msFind(q) {
+  var ms = modelStats();
+  if (!ms || !q) return null;
+  var raw = String(q).trim(), ql = raw.toLowerCase(), qn = normModel(raw);
+  if (!qn) return null;
+  var exact = null, byKey = null, byNorm = null, part = null;
+  ms.models.forEach(function (m) {
+    var n = String(m.n || "");
+    if (n.toLowerCase() === ql) { if (!exact) exact = m; return; }
+    if (m.k === qn) { if (!byKey) byKey = m; return; }
+    var nn = normModel(n);
+    if (nn === qn) { if (!byNorm) byNorm = m; return; }
+    if (!part && nn.indexOf(qn) >= 0) part = m;
   });
-  hits.sort(function (a, b) {
-    var ra = a.r.r == null ? 999 : a.r.r, rb = b.r.r == null ? 999 : b.r.r;
-    if (ra !== rb) return ra - rb;
-    return a.t.id < b.t.id ? -1 : 1;
+  return exact || byKey || byNorm || part;
+}
+function msSel() {
+  var out = [];
+  (S.modelSel || []).forEach(function (k) {
+    var m = msFind(k);
+    if (m && !out.some(function (x) { return x.k === m.k; })) out.push(m);
   });
-  return hits;
+  return out;
+}
+/* 某个模型在当前窗口内的统计（价格目录已由构建层剔除，不进这里） */
+function msStats(m) {
+  var ms = modelStats();
+  var src = { hf: 0, ls: 0, or: 0 }, rows = [];
+  ((m && m.e) || []).forEach(function (p) {
+    var br = msBoardRow(p[0]);
+    if (!br || !br.t || !inWin(br.t)) return;
+    rows.push({ idx: p[0], id: br.id, src: br.src, rank: p[1], t: br.t });
+    src[br.src] = (src[br.src] || 0) + 1;
+  });
+  var rs = rows.filter(function (r) { return r.rank != null; });
+  var sum = rs.reduce(function (s, r) { return s + r.rank; }, 0);
+  var best = rs.slice().sort(function (a, b) { return a.rank - b.rank; })[0] || null;
+  return {
+    rows: rows, bySrc: src, n: rows.length,
+    top3: rs.filter(function (r) { return r.rank <= 3; }).length,
+    top10: rs.filter(function (r) { return r.rank <= 10; }).length,
+    avg: rs.length ? sum / rs.length : null, best: best
+  };
 }
 function initModel() {
-  var names = {};
-  D.tables.forEach(function (t) {
-    t.rows.forEach(function (r) { if (r.m) names[r.m] = (names[r.m] || 0) + 1; });
-  });
-  var list = Object.keys(names).sort();
-  $("modelList").innerHTML = list.map(function (n) {
-    return '<option value="' + esc(n) + '">' + T("model.nBoards", { n: names[n] }) + "</option>";
+  var ms = modelStats();
+  var names = (ms ? ms.models : []).map(function (m) { return m.n; }).sort();
+  $("modelList").innerHTML = names.map(function (n) {
+    return '<option value="' + esc(n) + '"></option>';
   }).join("");
-  $("modelA").addEventListener("input", debounce(function () { S.modelA = this.value.trim(); renderModelView(); }, 180));
-  $("modelB").addEventListener("input", debounce(function () { S.modelB = this.value.trim(); renderModelView(); }, 180));
+  function add() {
+    var q = $("modelA").value.trim();
+    if (!q) return;
+    var m = msFind(q);
+    if (!m) { renderModelView(); return; }
+    if (!S.modelSel.some(function (k) { return k === m.k; })) {
+      if (S.modelSel.length >= MODEL_MAX) { toast(T("model.maxReached", { n: MODEL_MAX })); return; }
+      S.modelSel.push(m.k);
+    }
+    S.modelA = m.k;
+    $("modelA").value = "";
+    renderModelView();
+    updateHash();
+  }
+  $("btnModelAdd").addEventListener("click", add);
+  $("modelA").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); add(); }
+  });
+  /* 还没加入任何模型时，输入即预览（保留原来「输入就能看」的手感） */
+  $("modelA").addEventListener("input", debounce(function () {
+    var q = this.value.trim();
+    S.modelA = q;
+    if (!q) { if (!S.modelSel.length) renderModelView(); return; }
+    var m = msFind(q);
+    if (m && !S.modelSel.length) { S.modelSel = [m.k]; renderModelView(); }
+    else if (!S.modelSel.length) renderModelView();
+  }, 200));
   $("btnModelClear").addEventListener("click", function () {
-    S.modelA = ""; S.modelB = "";
-    $("modelA").value = ""; $("modelB").value = "";
-    renderModelView(); updateHash();
+    S.modelA = "";
+    S.modelSel = [];
+    $("modelA").value = "";
+    renderModelView();
+    updateHash();
   });
   renderModelView();
 }
 function fuzzyModels(q) {
-  if (!q) return [];
-  var ql = q.toLowerCase(), qn = normModel(q), out = [], seen = {};
-  D.tables.forEach(function (t) {
-    t.rows.forEach(function (r) {
-      if (!r.m) return;
-      if (r.m.toLowerCase().indexOf(ql) >= 0 || (qn && normModel(r.m).indexOf(qn) >= 0)) {
-        if (!seen[r.m]) { seen[r.m] = 1; out.push(r.m); }
-      }
+  var ms = modelStats();
+  if (!q || !ms) return [];
+  var ql = q.toLowerCase(), qn = normModel(q);
+  return ms.models.filter(function (m) {
+    var n = String(m.n || "");
+    return n.toLowerCase().indexOf(ql) >= 0 || (qn && normModel(n).indexOf(qn) >= 0);
+  }).map(function (m) { return m.n; }).slice(0, 20);
+}
+function renderModelChips(models) {
+  var box = $("modelChips");
+  if (!box) return;
+  if (!models.length) { box.innerHTML = ""; return; }
+  box.innerHTML = '<div class="card" style="padding:10px 12px"><div class="small muted" style="margin-bottom:6px">' +
+    T("model.chipsHint", { n: models.length, max: MODEL_MAX }) + "</div>" +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+    models.map(function (m, i) {
+      return '<span class="chip ev" data-rm="' + esc(m.k) + '" title="' + T("model.chipRemove") + '">' +
+        (i + 1) + ". " + esc(m.n) + " ×</span>";
+    }).join("") + "</div></div>";
+  Array.prototype.forEach.call(box.querySelectorAll("[data-rm]"), function (el) {
+    el.addEventListener("click", function () {
+      var k = this.getAttribute("data-rm");
+      S.modelSel = S.modelSel.filter(function (x) { return x !== k; });
+      renderModelView();
+      updateHash();
     });
   });
-  return out.slice(0, 30);
+}
+function msCell(v, cls) {
+  var empty = (v == null || v === "");
+  return "<td class='num" + (empty ? " muted" : "") + (cls ? " " + cls : "") + "'>" + (empty ? "—" : v) + "</td>";
 }
 function renderModelView() {
   var box = $("modelProfile");
-  var a = S.modelA;
-  if (!a) {
-    box.innerHTML = '<div class="card empty">' + T("model.emptyWindow", { w: esc(winLabel()) }) + "</div>";
+  var models = msSel();
+  renderModelChips(models);
+  if (!modelStats()) {
+    box.innerHTML = '<div class="card empty">' + T("model.noStats") + "</div>";
     return;
   }
-  var allHits = modelHits(a);
-  if (!allHits.length) {
-    var cand = fuzzyModels(a);
-    box.innerHTML = '<div class="card"><h3>' + T("model.notFound", { name: esc(a) }) + "</h3>" +
-      (cand.length ? "<div class='muted small' style='margin-bottom:8px'>" + T("model.didYouMean") + "</div><div>" +
-        cand.map(function (m) { return "<span class='chip ev' data-pick='" + esc(m) + "'>" + esc(m) + "</span>"; }).join("") + "</div>"
-        : "<div class='muted small'>" + T("model.tryOther") + "</div>") + "</div>";
+  if (!models.length) {
+    var q = String(S.modelA || "").trim();
+    var cand = q ? fuzzyModels(q) : [];
+    box.innerHTML = q
+      ? '<div class="card"><h3>' + T("model.notFound", { name: esc(q) }) + "</h3>" +
+        (cand.length ? "<div class='muted small' style='margin-bottom:8px'>" + T("model.didYouMean") + "</div><div>" +
+          cand.map(function (n) { return "<span class='chip ev' data-pick='" + esc(n) + "'>" + esc(n) + "</span>"; }).join("") + "</div>"
+          : "<div class='muted small'>" + T("model.tryOther") + "</div>") + "</div>"
+      : '<div class="card empty">' + T("model.emptyWindow", { w: esc(winLabel()) }) + "</div>";
     Array.prototype.forEach.call(box.querySelectorAll("[data-pick]"), function (el) {
       el.addEventListener("click", function () {
-        S.modelA = this.getAttribute("data-pick");
-        $("modelA").value = S.modelA;
-        renderModelView(); updateHash();
+        var m = msFind(this.getAttribute("data-pick"));
+        if (!m) return;
+        S.modelSel = [m.k];
+        S.modelA = m.k;
+        $("modelA").value = "";
+        renderModelView();
+        updateHash();
       });
     });
     return;
   }
-  var hits = allHits.filter(function (h) { return inWin(h.t); });
-  var outHits = allHits.filter(function (h) { return !inWin(h.t); });
-  if (!hits.length) {
-    box.innerHTML = '<div class="card"><h3>' + esc(a) + "</h3>" +
-      '<div class="warnbox">' + T("model.noneInWindow", { w: esc(winLabel()), n: outHits.length }) +
-      '<button class="btn sm" id="btnModelWinAll" style="margin-left:10px">' + T("cap.showAll") + "</button></div></div>";
-    var b0 = $("btnModelWinAll");
-    if (b0) b0.addEventListener("click", function () { setWin("all"); });
-    return;
-  }
-  var ranked = hits.filter(function (h) { return h.r.r != null; });
-  var top3 = ranked.filter(function (h) { return h.r.r <= 3; }).length;
-  var top10 = ranked.filter(function (h) { return h.r.r <= 10; }).length;
-  var avg = ranked.length ? ranked.reduce(function (s, h) { return s + h.r.r; }, 0) / ranked.length : null;
-  var orgs = {};
-  hits.forEach(function (h) { if (h.r.o) orgs[h.r.o] = (orgs[h.r.o] || 0) + 1; });
-  var best = ranked.length ? ranked[0] : null;
-  var names = {};
-  hits.forEach(function (h) { names[h.r.m] = 1; });
-  var nameList = Object.keys(names);
 
-  var b = S.modelB;
-  var bHits = b ? modelHits(b).filter(function (h) { return inWin(h.t); }) : [];
-  var bMap = {};
-  bHits.forEach(function (h) { bMap[h.t.id] = h.r; });
+  var st = models.map(function (m) { return { m: m, s: msStats(m) }; });
+  var winLbl = esc(winLabel());
+  var html = "";
 
-  var html = '<div class="card"><div class="card-head">' +
-    "<div><h2>" + esc(a) + "</h2><div class='badges'>" +
-    Object.keys(orgs).slice(0, 3).map(function (o) { return "<span class='badge'>" + esc(o) + "</span>"; }).join("") +
-    '<span class="badge info">' + T("model.hitsInWin", { n: hits.length }) + "</span>" +
-    '<span class="badge">' + T("task.winBadge", { w: esc(winLabel()) }) + "</span>" +
-    '<span class="badge">' + T("model.top3", { n: top3 }) + "</span>" +
-    '<span class="badge">' + T("model.top10", { n: top10 }) + "</span>" +
-    (avg != null ? '<span class="badge">' + T("model.avgRank") + " " + avg.toFixed(1) + "</span>" : "") +
-    (best ? '<span class="badge ok">' + T("model.best", { name: esc(best.t.name), rank: best.r.r }) + "</span>" : "") +
-    (outHits.length ? '<span class="badge warn">' + T("model.hitsOutWin", { n: outHits.length }) + "</span>" : "") +
-    (nameList.length > 1 ? '<span class="badge" title="' + T("model.variantsTitle") + '">' + T("model.variants", { n: nameList.length }) + "</span>" : "") +
-    "</div></div></div>";
-  html += "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th><th class='num'>" + T("model.colRank") + "</th>" +
-    "<th class='num'>" + T("model.colScore") + "</th>" + (b ? "<th class='num'>" + T("model.colBRank") + "</th><th class='num'>" + T("model.colDelta") + "</th>" : "") +
-    "<th>" + T("model.colDate") + "</th><th>" + T("model.colRel") + "</th></tr></thead><tbody>";
-  hits.forEach(function (h) {
-    var t = h.t, r = h.r;
-    var w = 0;
-    var rr = rankedRows(t);
-    if (r.s != null && rr.length > 1) {
-      var vals = rr.map(function (x) { return x.s; });
-      w = barWidth(r.s, Math.min.apply(null, vals), Math.max.apply(null, vals), t.lower);
-    }
-    var si = staleInfo(t);
-    var scoreFmt = scoreFormatter(t);
-    var bRow = b ? bMap[t.id] : undefined;
-    var bCell = "", deltaCell = "";
-    if (b) {
-      if (bRow && bRow.r != null && r.r != null) {
-        var d = bRow.r - r.r;
-        bCell = "<td class='num'>" + bRow.r + "</td>";
-        deltaCell = "<td class='num' style='color:" + (d > 0 ? "#059669" : (d < 0 ? "#dc2626" : "#64748b")) + "'>" + (d > 0 ? "+" + d : d) + "</td>";
-      } else if (bRow) {
-        bCell = "<td class='num muted'>—</td><td class='num muted'>—</td>";
-      } else {
-        bCell = "<td class='num muted'>" + T("model.notRanked") + "</td><td class='num muted'>—</td>";
-      }
-    }
-    html += "<tr><td><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(boardName(t)) + "</span></td>" +
-      "<td>" + groupBadge(t.group) + "</td>" +
-      "<td class='num rank-cell'>" + (r.r != null ? r.r : "—") + "</td>" +
-      "<td class='num score'>" + scoreFmt(r.s) + "</td>" + bCell + deltaCell +
-      "<td class='small muted nowrap'>" + esc(dateFmt(t.as_of)) + (si.stale ? " ⚠️" : "") + "</td>" +
-      "<td><div class='tiny-bar'><i style='width:" + w.toFixed(1) + "%'></i></div></td></tr>";
+  /* ① 汇总对比表：一行一个模型；列之间量纲不同，不做跨列比较 */
+  html += '<div class="card"><div class="card-head"><h3>' + T("model.cmpTitle", { n: st.length }) +
+    '</h3><div class="actions small muted">' + T("model.cmpWindow", { w: winLbl }) + "</div></div>" +
+    '<div class="scroll-x"><table class="data"><thead><tr>' +
+    "<th>" + T("model.colModel") + "</th><th>" + T("model.colVendor") + "</th>" +
+    "<th class='num'>" + T("model.colHF") + "</th><th class='num'>" + T("model.colLS") + "</th><th class='num'>" + T("model.colOR") + "</th>" +
+    "<th class='num'>" + T("model.colBoardsWin") + "</th>" +
+    "<th class='num'>" + T("model.colTop3") + "</th><th class='num'>" + T("model.colTop10") + "</th>" +
+    "<th class='num'>" + T("model.colAvg") + "</th><th class='num'>" + T("model.colBest") + "</th>" +
+    "<th class='num'>" + T("model.colAA") + "</th><th class='num'>" + T("model.colPrice") + "</th><th class='num'>" + T("model.colCtx") + "</th>" +
+    "</tr></thead><tbody>";
+  st.forEach(function (x) {
+    var m = x.m, s = x.s;
+    var aa = Array.isArray(m.aa) ? m.aa.map(function (v) { return fmtScore(v); }).join(" / ") : null;
+    var price = Array.isArray(m.p) ? fmtPrice(m.p[0]) + " / " + fmtPrice(m.p[1]) : null;
+    html += "<tr><td><span class='model-link' data-model='" + esc(m.n) + "'>" + esc(m.n) + "</span></td>" +
+      "<td><span style='display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:" +
+      vendorColor(m.v || "other") + "'></span>" + esc(vendorLabel(m.v || "other")) + "</td>" +
+      msCell(s.bySrc.hf || null) + msCell(s.bySrc.ls || null) + msCell(s.bySrc.or || null) +
+      msCell(s.n) + msCell(s.top3) + msCell(s.top10) +
+      msCell(s.avg == null ? null : s.avg.toFixed(1)) +
+      msCell(s.best ? "#" + s.best.rank : null) +
+      msCell(aa) + msCell(price) + msCell(m.c == null ? null : fmtCtx(m.c)) +
+      "</tr>";
   });
-  html += "</tbody></table></div>";
-  if (nameList.length > 1) {
-    html += "<div class='small muted' style='margin-top:6px'>" + T("model.variantsNote", { n: nameList.length }) +
-      nameList.slice(0, 6).map(esc).join(" / ") + (nameList.length > 6 ? " …" : "") + "</div>";
+  html += "</tbody></table></div>" +
+    '<div class="small muted" style="margin-top:8px">' + T("model.cmpNote") + "</div></div>";
+
+  /* ② 共同上榜（≥2 个模型）：只有都上过的榜才是可直接对照的横截面 */
+  if (st.length >= 2) {
+    var maps = st.map(function (x) {
+      var o = {};
+      x.s.rows.forEach(function (r) { o[r.id] = r.rank; });
+      return o;
+    });
+    var common = st[0].s.rows.map(function (r) { return r.id; }).filter(function (id) {
+      return maps.every(function (o) { return Object.prototype.hasOwnProperty.call(o, id); });
+    });
+    html += '<div class="card"><h3>' + T("model.commonTitle", { n: common.length, k: st.length }) + "</h3>";
+    if (!common.length) {
+      html += '<div class="muted">' + T("model.commonNone") + "</div>";
+    } else {
+      html += '<div class="scroll-x"><table class="data"><thead><tr><th>' + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th>" +
+        st.map(function (x) { return "<th class='num'>" + esc(x.m.n) + "</th>"; }).join("") +
+        "<th class='num'>" + T("model.colSpread") + "</th></tr></thead><tbody>";
+      common.forEach(function (id) {
+        var t = tableById(id);
+        if (!t) return;
+        var ranks = maps.map(function (o) { return o[id]; });
+        var spread = Math.max.apply(null, ranks) - Math.min.apply(null, ranks);
+        html += "<tr><td><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(boardName(t)) + "</span></td>" +
+          "<td>" + groupBadge(t.group) + "</td>" +
+          ranks.map(function (r) { return "<td class='num rank-cell'>" + (r == null ? "—" : r) + "</td>"; }).join("") +
+          "<td class='num'>" + spread + "</td></tr>";
+      });
+      html += "</tbody></table></div>" +
+        '<div class="small muted" style="margin-top:8px">' + T("model.commonNote") + "</div>";
+    }
+    html += "</div>";
   }
-  html += "<div class='small muted' style='margin-top:8px'>" + T("model.tip") + (b ? T("model.tipDelta") : "") +
-    (outHits.length ? T("model.tipOutWin", { n: outHits.length }) : "") + "</div></div>";
+
+  /* ③ 单模型：列出它上榜的每张榜 */
+  if (st.length === 1) {
+    var s0 = st[0].s;
+    html += '<div class="card"><h3>' + T("model.detailTitle", { n: s0.rows.length }) + "</h3>";
+    if (!s0.rows.length) {
+      html += '<div class="warnbox">' + T("model.noneInWindow", { w: winLbl, n: 0 }) + "</div>";
+    } else {
+      html += '<div class="scroll-x"><table class="data"><thead><tr><th>' + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th>" +
+        "<th class='num'>" + T("model.colRank") + "</th><th>" + T("model.colDate") + "</th></tr></thead><tbody>";
+      s0.rows.slice().sort(function (a, b) {
+        return ((a.rank == null ? 999 : a.rank) - (b.rank == null ? 999 : b.rank));
+      }).forEach(function (r) {
+        html += "<tr><td><span class='chip ev' data-board='" + esc(r.id) + "'>" + esc(boardName(r.t)) + "</span></td>" +
+          "<td>" + groupBadge(r.t.group) + "</td>" +
+          "<td class='num rank-cell'>" + (r.rank != null ? r.rank : "—") + "</td>" +
+          "<td class='small muted nowrap'>" + esc(dateFmt(r.t.as_of)) + "</td></tr>";
+      });
+      html += "</tbody></table></div>";
+    }
+    html += "</div>";
+  }
+
   box.innerHTML = html;
   Array.prototype.forEach.call(box.querySelectorAll("[data-board]"), function (el) {
     el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
   });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-model]"), function (el) {
+    el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
+  });
 }
 function openModel(name) {
-  S.modelA = name;
-  $("modelA").value = name;
+  var m = msFind(name);
+  S.modelA = m ? m.k : name;
+  S.modelSel = m ? [m.k] : [];
+  $("modelA").value = "";
   switchTab("model");
   renderModelView();
   updateHash();
