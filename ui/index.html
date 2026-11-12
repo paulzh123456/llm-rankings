@@ -595,6 +595,7 @@ var I18N = {
     "task.boardsBadge": "窗口内合成榜 {a} / 全量 {b} 张",
     "task.winBadge": "窗口 {w}",
     "task.qualified": "达标模型 {n} 个",
+    "task.qualifiedFew": "达标模型仅 {n} 个（满额 {max}）",
     "task.threshold": "门槛：至少 2 张榜的 Top10",
     "task.methodNote": "综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。窗口内榜单为客户端重算（口径同 build_task_matrix）。",
     "task.notEnough": "⚠️ 窗口内证据不足：该任务在窗口（{w}）内只有 <b>{n}</b> 张可用榜（至少需要 2 张）。可切换「全部」查看全量口径。",
@@ -976,6 +977,7 @@ var I18N = {
     "task.boardsBadge": "{a} of {b} boards in window",
     "task.winBadge": "window {w}",
     "task.qualified": "{n} qualifying models",
+    "task.qualifiedFew": "only {n} qualifying models (max {max})",
     "task.threshold": "Threshold: Top10 on at least 2 boards",
     "task.methodNote": "Combined score = average rank across the relevant boards (lower is better); sorted by average rank, ties broken by more boards. In-window boards are recomputed client-side (same definition as build_task_matrix).",
     "task.notEnough": "⚠️ Not enough evidence in window: this task has only <b>{n}</b> usable boards in the window ({w}), at least 2 are needed. Switch to “All” for the full basis.",
@@ -2501,7 +2503,7 @@ function renderTaskDetail() {
     '<div class="badges"><span class="badge info">' + esc(taskCaliber(t)) + "</span>" +
     '<span class="badge">' + T("task.boardsBadge", { a: vt.nBoards, b: t.n_boards }) + "</span>" +
     '<span class="badge">' + T("task.winBadge", { w: esc(winLabel()) }) + "</span>" +
-    '<span class="badge">' + T("task.qualified", { n: top.length }) + "</span>" +
+    '<span class="badge">' + T(top.length < TASK_TOP_N ? "task.qualifiedFew" : "task.qualified", { n: top.length, max: TASK_TOP_N }) + "</span>" +
     (top.length ? '<span class="badge">' + T("task.threshold") + "</span>" : "") +
     "</div>" +
     '<div class="small muted" style="margin-top:8px">' + T("task.methodNote") + "</div></div>";
