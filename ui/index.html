@@ -3156,10 +3156,46 @@ function renderRouteTable() {
 /* ============================================================
  * ④ 模型查询
  * ============================================================ */
+/* 模型名归一化 —— Python `model_norm.py` 的 JS 镜像（那边是唯一真源，改那边必须同步这里）。
+   顺序：取 / 后最后一段 → 剥 :free/:batch 端点变体 → 剥 (High)/(Max) 推理档 → 剥日期快照后缀
+   → 去非字母数字。日期只认能解析成真实日期的形态；v4.1 / 4.5 / -2501(非法 MM) 不剥；
+   `exp` / `preview` 线的日期是模型身份，同样不剥（否则会把三个实验版本并成假模型）。 */
+var NORM_MIN_BASE = 2;
+var NORM_NO_STRIP = /(?:^|[-_ ])(?:exp|preview)$/;
+/* 顺序与 Python DATE_RULES 完全一致：YYYYMMDD → YYYY-MM-DD → MM-DD-YYYY → MM-YYYY → YYYY-MM → MM-DD → MMDD */
+var NORM_DATE_RULES = [
+  { rx: /[-_ ]((?:19|20)\d{6})$/, guard: null },
+  { rx: /[-_ ]((?:19|20)\d{2})[-_](\d{2})[-_](\d{2})$/, guard: function (m) { return (+m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31); } },
+  { rx: /[-_ ](\d{2})[-_](\d{2})[-_]((?:19|20)\d{2})$/, guard: function (m) { return (+m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31); } },
+  { rx: /[-_ ](\d{2})[-_](\d{4})$/, guard: function (m) { return (+m[1] >= 1 && +m[1] <= 12); } },
+  { rx: /[-_ ](\d{4})[-_](\d{2})$/, guard: function (m) { return (+m[2] >= 1 && +m[2] <= 12); } },
+  { rx: /[-_ ](\d{2})[-_](\d{2})$/, guard: function (m) { return (+m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31); } },
+  { rx: /[-_ ](\d{4})$/, guard: function (m) { return (+m[1].slice(0, 2) >= 1 && +m[1].slice(0, 2) <= 12 && +m[1].slice(2) >= 1 && +m[1].slice(2) <= 31); } }
+];
+function stripDateSuffix(s) {
+  for (var depth = 0; depth < 3; depth++) {
+    var cut = null;
+    for (var i = 0; i < NORM_DATE_RULES.length; i++) {
+      var m = NORM_DATE_RULES[i].rx.exec(s);
+      if (!m || m.index < NORM_MIN_BASE) continue;
+      if (NORM_DATE_RULES[i].guard && !NORM_DATE_RULES[i].guard(m)) continue;
+      var base = s.slice(0, m.index);
+      if (NORM_NO_STRIP.test(base)) return s;
+      cut = base;
+      break;
+    }
+    if (cut == null) return s;
+    s = cut;
+  }
+  return s;
+}
 function normModel(name) {
   var s = String(name || "").trim().toLowerCase();
   if (s.indexOf("/") >= 0) s = s.split("/").pop();
+  s = s.replace(/:.*$/, "");
   s = s.replace(/\(.*?\)/g, "");
+  s = s.trim();
+  s = stripDateSuffix(s);
   return s.replace(/[^a-z0-9]+/g, "");
 }
 /* ---------- 模型查询 / N 模型对比 ----------
