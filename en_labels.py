@@ -393,9 +393,9 @@ def source_en(source: str | None) -> str:
     return s if not CJK_RX.search(s) else _replace_segments(s)
 
 
-# ── 6. 双源对照的配对标签（15 组里 4 个含中文）──────────────────────────────
+# ── 6. 多源对照 B 区（同基准配对）的配对标签（15 组里 4 个含中文）────────────
 PAIR_LABEL_EN: dict[str, str] = {
-    'SWE-Bench Verified（同基准，双源口径对比）': 'SWE-Bench Verified (same benchmark; two sources)',
+    'SWE-Bench Verified（同基准 · HF × LLM Stats）': 'SWE-Bench Verified (same benchmark; HF x LLM Stats)',
     'SWE-Bench Pro（同基准）': 'SWE-Bench Pro (same benchmark)',
     'SWE-Bench Multilingual（同基准）': 'SWE-Bench Multilingual (same benchmark)',
     'Terminal-Bench 2.1（同基准）': 'Terminal-Bench 2.1 (same benchmark)',

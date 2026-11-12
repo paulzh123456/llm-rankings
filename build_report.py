@@ -442,7 +442,7 @@ def _multisource_coverage(tables: list[dict]) -> dict:
 
 
 def build_crosssource(tables: list[dict], all_tables: list[dict] | None = None) -> str:
-    """双源对照章节：同一基准下两个数据源的模型名次是否一致。"""
+    """多源对照章节：同一基准下 HF 与 LLM Stats 的模型名次是否一致（B 区同基准配对）。"""
     by_id = {t.get("category_id"): t for t in tables}
     rows_md = []
     detail_md = []
@@ -556,7 +556,7 @@ def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
                        for i, (v, note) in enumerate(notes)).rstrip("；")
     out.append(
         f"1. **数据来自 {len(notes)} 个独立数据源**：{src_desc}。"
-        "各源口径独立，可互相交叉验证（见「双源对照」章节）。"
+        "各源口径独立，可互相交叉验证（见「多源对照」章节）。"
     )
     out.append(
         "2. **排名一律采用榜单自身的 rank/行序**，未按分数自行重排；不同榜单之间**不可横向比较**"

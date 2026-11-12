@@ -5,7 +5,7 @@
 
 ## 说明（必读）
 
-1. **数据来自 3 个独立数据源**：① HF：Hugging Face 站内的官方基准与权威榜单（Space / 配套 dataset，第〇～五章）；② LLM Stats：LLM Stats（https://llm-stats.com，经 Stats API 获取）的跨榜 TrueSkill 综合榜与单基准实测榜（第六章）；③ OpenRouter：OpenRouter（https://openrouter.ai）模型目录，及其聚合的第三方评测 —— Artificial Analysis 三指数与 Design Arena Elo（属第三方口径，非 OpenRouter 自评测，第七章）。各源口径独立，可互相交叉验证（见「双源对照」章节）。
+1. **数据来自 3 个独立数据源**：① HF：Hugging Face 站内的官方基准与权威榜单（Space / 配套 dataset，第〇～五章）；② LLM Stats：LLM Stats（https://llm-stats.com，经 Stats API 获取）的跨榜 TrueSkill 综合榜与单基准实测榜（第六章）；③ OpenRouter：OpenRouter（https://openrouter.ai）模型目录，及其聚合的第三方评测 —— Artificial Analysis 三指数与 Design Arena Elo（属第三方口径，非 OpenRouter 自评测，第七章）。各源口径独立，可互相交叉验证（见「多源对照」章节）。
 2. **排名一律采用榜单自身的 rank/行序**，未按分数自行重排；不同榜单之间**不可横向比较**（指标口径、评测集、时间点都不同）。
 3. **分数列统一展示精度**（按表判定，与 UI 完全一致）：默认 **1 位小数**；**价格类表**用自适应小数（USD/1M 可低到 `0.006`，固定 1 位会把低价截成 `0.0`）；**整表分数都落在 0–1 的表**用 **3 位小数**（如 Agent IPS 分 `0.191`，用 1 位会压成一片相同数字、看不出差别）。名次 / 条数 / 票数 / CI / 参数 / 相对 Δ 仍为整数或原语义；**未做任何单位换算**，完整原始精度见 `csv/` 导出。`—` 表示来源未提供该字段。
 4. **以下为已明示的精度例外**（其余一律 1 位）：① **Spearman ρ** 保留 3 位（统计量，1 位会失真）；② **备注列**只按白名单格式化三个键 —— `variance` 2 位、`raw_score` 3 位、`completion_price` 价格自适应档，其余键（license / date / url / modalities 等）**原样不动**，避免把非数值字段当数字处理。

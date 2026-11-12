@@ -78,7 +78,7 @@ ROUTES: list[tuple[str, str, str, str]] = [
     ("金融域工具调用 Agent（tau3-banking）", "llmstats_bench_tau3_banking", "客观·LLM Stats 基准（自报）",
      "★补 HF 缺口：真实银行场景工具调用；对照 tau3-bench 总榜"),
     ("编程能力（跨榜综合，看整体实力）", "llmstats_rank_code", "综合·TrueSkill 跨榜",
-     "LLM Stats 跨基准聚合；与 HF 偏好口径对照 ρ≈0.24（口径差异大），见主报告「双源对照」"),
+     "LLM Stats 跨基准聚合；与 HF 偏好口径对照 ρ≈0.24（口径差异大），见主报告「多源对照」"),
 ]
 
 

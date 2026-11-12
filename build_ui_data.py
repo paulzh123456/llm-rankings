@@ -67,7 +67,7 @@ EXTRA_KEEP = registry_extra_keep()
 # (HF board id, LLM Stats table id, 对照说明)
 CROSS_PAIRS = [
     ("official_swe-bench-swe-bench-verified", "llmstats_bench_swe_bench_verified",
-     "SWE-Bench Verified（同基准，双源口径对比）"),
+     "SWE-Bench Verified（同基准 · HF × LLM Stats）"),
     ("official_scaleai-swe-bench-pro", "llmstats_bench_swe_bench_pro",
      "SWE-Bench Pro（同基准）"),
     ("official_swe-bench-swe-bench-multilingual", "llmstats_bench_swe_bench_multilingual",
@@ -314,7 +314,7 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
 
 
 def build_crosssource(by_id: dict[str, dict]) -> dict:
-    """双源对照：同基准/同能力域下，同一模型在两个数据源的名次差与秩相关。"""
+    """多源对照 B 区（同基准配对）：同一模型在 HF 与 LLM Stats 的名次差与秩相关。"""
     pairs = []
     all_models: dict[str, dict] = {}
     for hf_id, ls_id, label in CROSS_PAIRS:
