@@ -752,6 +752,7 @@ var I18N = {
     "model.gCover": "覆盖范围",
     "model.gRank": "名次表现",
     "model.gTask": "任务执行能力（各场景合成名次，越小越好）",
+    "model.colNBoards": "参与 {n} 张榜",
     "model.gSrcBest": "分源最佳名次",
     "model.gAA": "第三方评测（Artificial Analysis）",
     "model.gPrice": "价格与上下文",
@@ -1241,6 +1242,7 @@ var I18N = {
     "model.gCover": "Coverage",
     "model.gRank": "Ranking",
     "model.gTask": "Task performance (combined rank per scenario, lower is better)",
+    "model.colNBoards": "{n} boards",
     "model.gSrcBest": "Best rank per source",
     "model.gAA": "Third-party scores (Artificial Analysis)",
     "model.gPrice": "Price & context",
@@ -3543,6 +3545,7 @@ function renderModelView() {
         var rec = x.m.t && x.m.t[d.id];
         if (!rec || rec.r == null) return cellOf("—", true);
         var tip = T("model.colAvg") + " " + (rec.a == null ? "—" : Number(rec.a).toFixed(1));
+        if (rec.n != null) tip += " · " + T("model.colNBoards", { n: rec.n });
         return "<td class='num' title='" + esc(tip) + "'>" + rec.r + "</td>";
       });
     });
