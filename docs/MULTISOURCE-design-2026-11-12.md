@@ -1,7 +1,8 @@
-# 多源对照 · 页面与数据契约设计（2026-11-12，Architect 定稿）
+# 多源对照 · 页面与数据契约设计（2026-11-12，Architect 定稿 + 交付期修订）
 
 - 范围：用户第 4 项「双源对照 → 多源对照」。Backend 按 §4 扩 `build_ui_data.py`，Frontend 按 §3 改页面；QA 按 §6 验收。
-- 全部数字来自今日实测：`archive/probe-multisource-2026-11-12.py`、`archive/probe-multisource-view-2026-11-12.py`、`archive/probe-multisource-boards-2026-11-12.py`（输出见 §2）。
+- 全部设计期数字来自今日实测：`archive/probe-multisource-2026-11-12.py`、`archive/probe-multisource-view-2026-11-12.py`、`archive/probe-multisource-boards-2026-11-12.py`（输出见 §2）。
+- **⚠️ 数字口径分两层**：§2–§6 正文中的数字是**设计期基线**（归一化仅折叠 `:free`/`:batch` 时）；此后 QA/Backend 加强了归一化（剥离日期快照后缀、YYMM 覆盖、JS↔Python 对齐），**交付期权威实测值见 §8**。引用数字一律以 §8 为准；正文旧值保留作演进证据。
 - **不违反 ADR-001 §4**：ADR 说「OpenRouter 首期不进同基准配对」——本设计仍不做 OR 与 HF/LS 的同基准相关；OR 以**新视图**纳入，属于 ADR-001 留的「新 API/新视图」扩展点。
 
 ## 1. 结论先行
@@ -11,7 +12,9 @@
 3. **OR 不硬配对**：实测 OR 32 表 = 3 张 Artificial Analysis 指数 + 28 张 Design Arena Elo + 1 张价格目录；HF/LS 榜名中**无** AA/Design Arena/Website/Spreadsheet 同类基准（`SWE-Bench` 只出现在 HF/LS 侧，OR 无同基准表）。AA 指数与 HF 基准分、Design Arena Elo 与 LMArena WebDev 偏好分**评测方/口径都不同**，任何 Spearman 或「统一名次」都是伪结论——明确不做。
 4. **单一归一化键**：扩展 `_norm_model()` 增加剥离 `:free`/`:batch` 端点变体（三源共用一把钥匙）。实测 HF/LS 表中含冒号变体的行 **0 条**，因此现有 15 组配对的匹配结果不变；OR 目录 469 个 slug 折叠为 380 个模型 key。
 
-## 2. 实测数据（全部来自 ui/data.json，318 表）
+## 2. 实测数据（设计期基线，全部来自 ui/data.json，318 表；交付期值见 §8）
+
+> 本节及 §3–§6 内出现的 883/326/380、157/160/149/113/240 等均为**归一化加强前**的设计期基线，仅用于说明设计推导；交付后归一化新增「日期快照后缀剥离（含 YYMM）」等规则，数值已变，**权威值以 §8 为准**。
 
 | 口径 | HF | LS | OR |
 |---|---:|---:|---:|
@@ -85,11 +88,18 @@
 规则：
 1. `_norm_model()` 增加 `:free`/`:batch` 折叠（单点修改，现有配对结果不变——HF/LS 无冒号变体行，实测 0 条）。
 2. `models[]` 只收录 ≥2 源；**榜数 = 该源内该 key 的所有变体出现过的不同表 id 并集（去重）**，不是行数、不是变体数、也不取「某一个变体」。理由：C 区问的是「这个基础模型在本源被多少张榜覆盖」，并集才是该问题的正确答案；同一张榜里 3 个变体仍只算 1 张。
+   - **必须按 `t["id"]` 去重，不要用 `by_id` 的键计数**（Backend 首版踩坑实录）：`table_index()` 为 `official_*` / `arena_*` 额外注册了「去前缀别名」，同一张表对象在 `by_id` 里有两个 key，首版把 `gpt6luna` HF 算成 24 榜、`claudefable51` 232 榜（真值 11 / 113）。修复方式：遍历表对象按 `t["id"]` 收集唯一 id 再计数。将来新增任何别名注册时，榜数口径必须重验这 4 个抽查基准。
+   - **抽查基准（Backend `b751d0e` 实跑对齐）**：`claudeopus5` 3/1/2 变体、HF 120 / LS 11 / OR 23 榜；`gpt6luna` 3/1/2、HF 11；`claudefable51` 2/1/2、HF 113；`gpt41` 2/1/2、HF 3。
    - **诚实展示规则（QA 2026-11-12 实测：240 个 ≥2 源 key 中 105 个含同源变体，占 43.8%）**：`variants:{hf,ls,or}` 给出各源折叠的原始名个数；表头/列头必须写「含变体的不同榜数（去重）」；行内展开按源分组列出 `raw_names` 并注明「同一基础模型的不同推理档/日期版本/端点变体合并为一行」。示例（`archive/probe-variants-2026-11-12.py`）：`gpt6luna` HF 3 个变体 / LS 1 / OR 2（含 `:batch`），HF 不同榜 11 张；`claudefable51` HF 2 / LS 1 / OR 2，HF 不同榜 113 张；`gpt41` HF 2（含日期版本）/ LS 1 / OR 2。
    - **不改归一化**：不把语义括号（`Max`/`High`/日期）加回 key——那会同时改变 157/160/149 与现有 15 组配对，返工面大；用上面的展示规则解决误解即可。
 3. 厂商取 `meta.vendors` 归一化 id（Backend 本轮在做）；跨源 org 冲突时不裁决、把原始值放 `raw_names`/hover，不假装一致。
-4. 所有新增短串进 `en_labels` 与构建期 EN 断言（非空 + 无 CJK）；`data.js` 体积预估 +40–60 KB（240 行 × ~200B），可接受。
+4. 所有新增短串进 `en_labels` 与构建期 EN 断言（非空 + 无 CJK）。**体积实测（Backend `b751d0e`）：`data.js` 2550KB / +104KB**，比初估 +40–60KB 大，来源是 240 行 × 三源原始名数组（平均 4–6 个名）。**决策：保留 `raw_names` 全量**——「可人工核对误配」是 QA 的硬性要求，压缩成「只给变体名、前端拼基础名」会牺牲这条；+104KB 对 2.5MB 量级可接受，若将来体积成为瓶颈（>3.5MB）再评估按行懒加载。
 5. 旧 `note`「OpenRouter 首期不纳入（ADR-001 §4）」必须替换，避免与页面新内容自相矛盾。
+6. **构建期断言（采纳 QA 建议，口径修正后）**——目标是把「别名重复计数」变成自动回归，而不是靠人记得复验：
+   - **A1 重算对账**：从 `tables` 原始列表按 `t["id"]` 去重（**不经过 `by_id` 的别名键**）重算整套 `coverage`，与输出逐字段相等；这一步能自动抓住 `table_index()` 再注册别名导致的翻倍。
+   - **A2 集合一致性**：`any_two == len(models)`、`all_three == |{len(sources)==3}|`、`hf_ls == |{"hf","ls"} ⊆ sources|`（`hf_or` / `ls_or` 同理）。注意 **`hf_models/ls_models/or_models/hf_only/ls_only/or_only` 不能从 `models[]` 推导**——`models[]` 只有 ≥2 源的行，单源模型不在其中；它们由 A1 的重算保证。
+   - **A3 行级不变量**：每行 `variants{src} == len(raw_names[src])`；`0 ≤ {hf,ls,or}_boards ≤ 该源全量表数`（**全量口径**，不要写「窗口内表数」——`models[]`/`coverage` 与 md 同基线是全量，用窗口上界会在数据变旧时误判失败）。
+   - **A4 抽查基准不写死进构建断言**：`claudeopus5 120/11/23`、`gpt6luna 11`、`claudefable51 113`、`gpt41 3` 是**当日数据的 QA 外部验收基线**，上游刷新后数值会合法变化；硬编码会让构建在数据更新后误报。A1 的逐行重算已等价提供「别名再注册立刻报错」的保护。
 
 ## 5. 明确不做（防止实现时跑偏）
 
@@ -99,14 +109,17 @@
 
 ## 6. 验收标准（QA）
 
+> **执行时以 §8 的交付期权威数字为准**（覆盖度 862/322/369、`models[]` 243 行、三源 116、≥2 源 243）；本节数值为设计期基线，抽查基准的交付期对应值见 §8 表。
+
 1. 页签 zh/en 名称、README/报告中「双源对照」字样、「说明」文案全部改为多源口径；`#tab=cross` 深链仍可用。
 2. 覆盖度 7 个数字与 §2 实测一致（含 `or_models=380` 与 `or_slugs=469` 的分列说明）；页面出现「启发式归一化 / 未匹配≠没有」说明。
 3. B 区 15 组配对与改动前逐项一致（ρ 与逐模型 Δ 不变）；页面任何位置不出现 OR 与 HF/LS 的 Spearman。
 4. C 区 240 行、三源过滤 113、无相关系数/合成排名；抽查 3 个模型的 `hf_boards` 与 data.js 逐表计数一致；`raw_names` 可展开核对。
-   - **变体规则**（QA 实测 105/240 key 含同源变体）：`variants:{hf,ls,or}` 计数存在且与原始名个数一致；榜数列为「含变体的不同表 id 并集」——抽查 `gpt6luna`（HF 3 变体 / LS 1 / OR 2、HF 11 榜）、`claudefable51`（2/1/2、HF 113 榜）、`gpt41`（2/1/2）；同一张榜内多変体只算 1 张，不按行/变体数计数。
+   - **变体规则**（QA 实测 105/240 key 含同源变体）：`variants:{hf,ls,or}` 计数存在且与原始名个数一致；榜数列为「含变体的不同表 id 并集」——抽查 `claudeopus5`（3/1/2、HF 120 / LS 11 / OR 23）、`gpt6luna`（3/1/2、HF 11 榜）、`claudefable51`（2/1/2、HF 113 榜）、`gpt41`（2/1/2、HF 3 榜）；同一张榜内多変体只算 1 张，不按行/变体数计数，且**不得因 `table_index()` 别名重复计数**（§4 规则 2）。
    - 展开区按源分组列原始名并出现「变体合并为一行」说明；C 区不重复 A 区的归一化说明；15 组 HF×LS 配对结果不因本规则改变。
 5. EN：新表头/说明/标签无 CJK（模型名等专有名词豁免），`assert_en_fields` 通过；console 0 error。
 6. 回归：`--no-fetch` 幂等、`task_defs --verify` 50/50、窗口四档数字不变、csv 哈希不变。
+7. **构建期断言**（§4 规则 6）：A1 按 `t["id"]` 重算 coverage 与输出相等（防别名翻倍）、A2 集合数与 `models[]` 一致、A3 `variants == len(raw_names)` 且榜数上界按**全量**表数；抽查 4 key 作为外部基线，不作为硬编码断言。
 
 ## 7. 风险
 
@@ -116,3 +129,39 @@
 | R2 | 覆盖度随数据刷新变化 | 全部数字在构建期从 `ui/data.json` 实算，禁止写死；QA 按当日实测对照 |
 | R3 | `meta.vendors` 未就绪时 C 区厂商列缺失 | vendor 可空、降级显示原始 org；不与配色功能强耦合 |
 | R4 | 旧文档/注释仍写「双源」 | 頁签、README、报告口径统一改；ADR-001 作为历史决策保留原文（其 §4 仍成立） |
+| R5 | 归一化规则继续演进（日期快照、YYMM、新别名）导致覆盖数变化 | 构建期 `assert_norm_model_safe` + `assert_crosssource_consistent`（A1–A3）自动回归；文档数字以 §8 为准，禁止把任何快照数字写进代码 |
+
+## 8. 交付期修订（2026-11-12 22:50，权威口径）
+
+后续 QA/Backend 对归一化做了增强，`ui/data.json` 的 `crosssource` 实测值更新如下（本次通过 `uv run python` 直接读 `ui/data.json` 复核，非引用汇报）：
+
+| 项 | 设计期基线（§2） | **交付期实测（权威）** |
+|---|---:|---:|
+| HF / LS / OR 模型数 | 883 / 326 / 380 | **862 / 322 / 369** |
+| OR 目录 slug | 469 | **469**（369 模型 + 100 端点/日期变体） |
+| HF∩LS / HF∩OR / LS∩OR | 157 / 160 / 149 | **165 / 159 / 151** |
+| 三源共同 / ≥2 源 | 113 / 240 | **116 / 243** |
+| 仅 HF / 仅 LS / 仅 OR | 679 / 133 / 184 | **654 / 122 / 175** |
+| `models[]` 行数 | 240 | **243**（含变体者 111） |
+| `data.js` 体积 | 2550KB | **2,814,274 B ≈ 2.75MB**（含后续归一化与断言改造） |
+
+**归一化演进（QA R11 `42c6081` / Backend `b954dad`）**：
+- 现规则 = 剥离 owner 前缀 / 推理档括号 / 端点变体（`:free`,`:batch`）/ **日期快照后缀**（`-1017`、`-20240620`、`-08-2024`、裸 4 位 MMDD **与 YYMM**）/ 非字母数字；`exp`/`preview` 线不剥，1–2 位尾号不剥。
+- 合并实证：**33 组 / 75 旧 key**（27 组 MMDD+长日期 + 6 组 YYMM 吸收 8 个后缀 key），64 组「1–2 位尾号若剥就误合」→ 0 误合；JS `normModel()` 与 Python `norm_model()` 对 **1755 个原始名 0 处不一致**。
+- 构建期 `assert_norm_model_safe` 已补 YYMM 覆盖（`len(tok)==8 or is_date_suffix_4(tok)`，`NORM_REGRESSION` 19→21 样例），修复了「只认 MMDD 导致漏报」的虚假安心；`assert_crosssource_consistent` 实现 §4 规则 6 的 A1（按 `t["id"]` 重算 coverage）/ A2（集合一致性）/ A3（`variants == len(raw_names)`、榜数 ≤ 全量表数）。
+
+**交付实现的字段差异（已由 QA 验收，Frontend 按此消费）**：
+- `models[]` 行**没有 `key` 字段**，以 `model`（显示名）为主标识；`sources` 值为 `["hf","llmstats","openrouter"]`（非 §4 示例的 `ls/or` 缩写）；另有 `n_sources`。
+- 价格/上下文字段为 `price_input` / `price_output` / `context_length`；AA 为平铺 `aa_intelligence` / `aa_coding` / `aa_agentic`（分值）；`raw_names` 与 `variants` 按契约输出。
+- `coverage` 交集键以 `hf_ls / hf_or / ls_or` 命名（不是示例中的 `both`）；带 `normalization` / `normalization_en` 双语说明。
+
+**四个抽查基准的交付期对应值**（按 `model` 定位，抽查值仍**不写进构建断言**——见 §4 规则 6 A4）：
+
+| 设计期 key | 交付期显示行 | 变体 | 榜数 HF/LS/OR |
+|---|---|---|---|
+| `claudeopus5` | `Claude Opus 5 (High)` | 3/1/2 | **120 / 11 / 23** |
+| `gpt6luna` | `GPT-6 Luna (Low)` | 3/1/2 | **11 / 1 / 2** |
+| `claudefable51` | `Claude Fable 5.1 (High)` | 2/1/2 | **113 / 7 / 19** |
+| `gpt41` | `GPT-4.1`（日期快照合并后；另有 mini/nano 行） | 4/1/2 | **6 / 3 / 1**（设计期基线 3 已随归一化演进变化，勿再用作硬断言） |
+
+**验收结论**：QA R11 `42c6081` 记录「YYMM 残余扫描未覆盖」为 Fail(Major)，Backend `b954dad` 修复后断言通过、输出哈希零变化；`--verify` 50/50、`build_report --check` exit 0、`--no-fetch` 双跑 4 产物 SHA256 全 SAME。本设计文档据此更新并提交，工作区不留 `M`。
