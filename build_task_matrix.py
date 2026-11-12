@@ -32,7 +32,9 @@ from source_registry import (  # noqa: E402
     WINDOW_DEFAULT_MONTHS, in_window, latest_raw_stamp, months_ago,
     parse_stamp, parse_window_spec,
 )
-from task_defs import TASKS, compute_task, numbered_title  # noqa: E402
+from task_defs import (  # noqa: E402
+    TASKS, caliber_zh, compute_task, domain_zh, numbered_title, strength_zh,
+)
 from display_fmt import score_formatter  # noqa: E402
 
 
@@ -71,17 +73,20 @@ def main(argv: list[str] | None = None) -> int:
              f"> **有效数据基础：{win_txt}**。合成方法：每榜取 Top{TOP} 切片，"
              "模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选；"
              "并列时依次按「入选榜数↓、模型名字典序」决胜。"
+             "场景顺序按目录按域排布（写作 6/语言 4/研究 4/编程 7/数学 5/数据 3/"
+             "行业 6/办公 4/智能体 5/多模态 5/语音 1 = 50），每节标注所属域与证据强度。"
              "窗口外的榜不参与合成，任务因此少榜时显式提示（不静默降级）。", ""]
     missing: list[str] = []
+    dead_rows: list[tuple[str, str]] = []      # (场景, 0 贡献的 cid)
     used_dates: list[str] = []
     out_of_window: list[tuple[str, str, str]] = []   # (task, cid, as_of)
 
     for i, task in enumerate(TASKS, 1):
-        for cid, _label in task["boards"]:
+        for cid in task["boards"]:
             if cid not in tables:
                 missing.append(cid)
         allowed = set()
-        for cid, _label in task["boards"]:
+        for cid in task["boards"]:
             t = tables.get(cid)
             if not t:
                 continue
@@ -94,12 +99,18 @@ def main(argv: list[str] | None = None) -> int:
 
         res = compute_task(tables, task, allowed_cids=allowed)
         n_boards, n_total = res["n_boards"], len(task["boards"])
+        for cid in res["dead_boards"]:
+            dead_rows.append((numbered_title(i, task), cid))
 
         lines += [f"## {numbered_title(i, task)}", "",
-                  f"**口径**：{task['caliber']}　|　**窗口内合成榜**：{n_boards}/{n_total} 张"
-                  f"（全部 Top30 切片）", ""]
+                  f"**域**：{domain_zh(task['domain'])}　|　"
+                  f"**口径**：{caliber_zh(task['caliber'])}　|　"
+                  f"**证据强度**：{strength_zh(task['strength'])}　|　"
+                  f"**窗口内合成榜**：{n_boards}/{n_total} 张" + (f"（有效 {n_boards - len(res['dead_boards'])} 张）"
+                    if res["dead_boards"] else "")
+                  + f"　|　每榜取 Top{TOP} 切片", ""]
         if n_boards < 2:
-            miss_txt = "、".join(f"`{c}`" for c in task["boards"] if c[0] not in allowed)
+            miss_txt = "、".join(f"`{c}`" for c in task["boards"] if c not in allowed)
             lines += [f"**⚠️ 窗口内证据不足**：{n_boards} 张榜在窗口内，低于「≥2 榜」合成门槛；"
                       f"窗口外的榜：{miss_txt}。切到更长的窗口或「全部」可恢复合成。", ""]
             lines += ["---", ""]
@@ -112,7 +123,11 @@ def main(argv: list[str] | None = None) -> int:
             evid = " · ".join(f"{e['b'].removeprefix('official_').removeprefix('arena_')}#{e['rank']}"
                               for e in v["ev"])
             lines.append(f"| {v['rank']} | {v['model']} | {v['avg_exact']:.1f} | {v['n']} | {evid} |")
-        lines.append("")
+        n_ok = len(res["top"])
+        if n_ok < TOP:
+            lines.append(f"**达标模型**：{n_ok} 个（不足 {TOP} 个，按实际数量展示，"
+                         f"不补名次、不虚构下限）")
+            lines.append("")
         if res["single"]:
             lines += ["**⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，"
                       "或该模型只提交了这一个榜）：**"]
@@ -121,10 +136,11 @@ def main(argv: list[str] | None = None) -> int:
                              f"{'#' + str(v['ev'][0]['rank'])}）")
             lines.append("")
         parts = []
-        for label, _label_en, cid in task["extras"]:
+        for cid in task["extras"]:
             t = tables.get(cid)
             if not t or not in_window(t.get("as_of"), cutoff):
                 continue
+            label = t.get("category_name") or cid
             sfmt = score_formatter(t)   # 精度按表判定（价格自适应 / 0–1 表 3 位 / 其余 1 位）
             tops = "；".join(f"{r['model']}（{sfmt(r['score'])}）"
                              for r in (t.get("rows") or [])[:3])
@@ -142,6 +158,16 @@ def main(argv: list[str] | None = None) -> int:
                   "| 任务 | category_id | 数据日期 |", "|---|---|---|"]
         for task_title, cid, as_of in out_of_window:
             lines.append(f"| {task_title} | `{cid}` | {as_of} |")
+        lines.append("")
+    if dead_rows:
+        lines += ["## 附录：无贡献主榜", "",
+                  f"> 共 **{len(dead_rows)}** 张榜随场景列出，但**对合成结果贡献 0 个模型**。原因：合成按模型名"
+                  "精确匹配，HF `org/model`、LLM Stats 裸名、OpenRouter 小写 slug 三族命名互不相交。"
+                  "这些榜不影响名次，只是让上方「窗口内合成榜」的**有效榜数**少于标注总数；"
+                  "换更长窗口无法改善（属命名族问题，非新鲜度问题）。", "",
+                  "| 场景 | 无贡献榜 |", "|---|---|"]
+        for title, cid in dead_rows:
+            lines.append(f"| {title} | `{cid}` |")
         lines.append("")
     if missing:
         lines += ["## ⚠️ 未找到的 category_id（脚本配置错误，需修正）"] + [f"- {m}" for m in missing]

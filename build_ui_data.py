@@ -410,21 +410,23 @@ def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
     for task in TASK_DEFS:
         res = compute_task(tables_by_id, task)
         boards = []
-        for cid, label in task["boards"]:
+        for cid in task["boards"]:
             t = tables_by_id.get(cid)
-            # label 是 ASCII slug（前端可用），name 是中文描述名 → name_en 供 EN 模式使用
-            boards.append({"id": cid, "label": label, "label_en": label, "ok": bool(t),
+            slug = board_label(cid)      # 派生 ASCII slug（目录只给 cid，禁止手抄标签）
+            # name 是中文描述名 → name_en 供 EN 模式使用
+            boards.append({"id": cid, "label": slug, "label_en": slug, "ok": bool(t),
                            "name": t["name"] if t else cid,
-                           "name_en": (t.get("name_en") if t else None) or label,
-                           "as_of": t["as_of"] if t else None})
+                           "name_en": (t.get("name_en") if t else None) or slug,
+                           "as_of": t["as_of"] if t else None,
+                           "hits": res.get("board_hits", {}).get(cid, 0)})
         extras = []
-        for label, label_en, cid in task["extras"]:
+        for cid in task["extras"]:
             t = tables_by_id.get(cid)
             if not t:
                 continue
             extras.append({
-                "label": label,
-                "label_en": label_en,
+                "label": t["name"],
+                "label_en": t.get("name_en") or board_label(cid),
                 "board": cid,
                 "as_of": t["as_of"],
                 "lower": t["lower"],
@@ -435,8 +437,15 @@ def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
             "id": res["id"],
             "title": res["title"],
             "title_en": res.get("title_en") or res["title"],
+            "domain": res["domain"],
+            "domain_zh": res["domain_zh"],
+            "domain_en": res["domain_en"],
             "caliber": res["caliber"],
+            "caliber_zh": res["caliber_zh"],
             "caliber_en": res.get("caliber_en") or res["caliber"],
+            "strength": res["strength"],
+            "strength_zh": res["strength_zh"],
+            "strength_en": res["strength_en"],
             "boards": boards,
             "top": res["top"],
             "single": res["single"],
@@ -556,6 +565,8 @@ def assert_en_fields(data: dict) -> None:
     for task in data["tasks"]:
         need(task.get("title_en"), f"task[{task.get('id')}].title_en")
         need(task.get("caliber_en"), f"task[{task.get('id')}].caliber_en")
+        need(task.get("domain_en"), f"task[{task.get('id')}].domain_en")
+        need(task.get("strength_en"), f"task[{task.get('id')}].strength_en")
         for b in task.get("boards") or []:
             need(b.get("name_en"), f"task[{task.get('id')}].board[{b.get('id')}].name_en")
         for e in task.get("extras") or []:

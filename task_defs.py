@@ -2,32 +2,37 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""任务场景定义的**单一真源** + Top30 合成算法（修 QA Minor① / 审计 b1 同族问题）。
+"""任务场景定义的**单一真源**（50 场景） + Top30 合成算法。
 
-背景
+真源形态
+--------
+`CATALOG_TSV`（本文件内嵌）= `docs/TASK-CATALOG-v2.md` §3 的 TSV（Architect 设计定稿）。
+不在别处再手抄第二份清单：`build_task_matrix.py` 与 `build_ui_data.py` 都从这里 import。
+`--verify-catalog` 会在 docs/ 存在时比对「文档 TSV ↔ 内嵌 TSV」，防两处漂移
+（镜像里 docs/ 被 .dockerignore 排除，因此运行时只依赖内嵌版本）。
+
+目录列（TSV）：`id | zh | en | domain | caliber | strength | boards | extras`
+  * `id`        kebab-case 稳定标识，深链 `#tab=task&id=<id>`
+  * `zh`/`en`   场景短名（≤20 字），EN 页直接用 `en`，不再翻译
+  * `domain`    writing/language/research/code/math/data/industry/office/agent/multimodal/audio
+  * `caliber`   preference / objective / mixed（口径码，展示文案见 *_LABELS）
+  * `strength`  strong / medium / weak（证据强度码）
+  * `boards`    逗号分隔的 category_id（**全部必须存在**；展示名从 tables[cid].name 取，禁止手抄标签）
+  * `extras`    `-` 或逗号分隔 cid（首期全 `-`，字段保留）
+
+算法
 ----
-`build_task_matrix.py`（生成《任务场景Top30.md》）与 `build_ui_data.py`（生成 UI 的
-`tasks`）原先各自手抄一份任务清单（`TASKS` vs `TASK_DEFS`），且**并列决胜键不同**：
-  * md 侧 `sort(key=(avg, -n))` —— 并列时靠 Python 稳定排序保留「首次出现顺序」；
-  * UI 侧 `sort(key=(avg, -n, model))` —— 并列时按模型名字典序。
-结果：真并列位置（如任务 1 第 10 名 avg 8.5/2 榜、任务 2 第 6/7 名）两边选出不同模型。
-
-现在两边都从这里 import：任务清单只有一份，Top30 算法只有一份，
-**第三决胜键明确为模型名（字典序，str 比较）**，两边结果逐项一致。
-
-算法（与历史口径一致，只补第三键）
---------------------------------
-1. 每榜取 **Top30 切片**（`BOARD_SLICE`；实测：切片 10 时多数场景凑不满 30 行，
-   切片 30 后 5 个场景分别可展示 30/30/3/23/29 行——切片深度必须与展示行数匹配）；
+1. 每榜取 **Top30 切片**（`SLICE`；实测切片 10 时多数场景凑不满 30 行）；
 2. 模型综合分 = 在出现的各榜名次的算术平均（**精确值**，不先四舍五入）；
-3. 至少出现在 **2 张榜** 才入选（不用单榜凑数：单榜第一 ≠ 任务最优）；
-4. 排序键 = (平均名次升序, 入选榜数降序, 模型名字典序)；
-5. 窗口过滤（ADR-002）由 `allowed_cids` 传入：不在窗口内的榜不参与合成。
+3. 至少出现在 **2 张榜**（窗口内）才入选（`MIN_BOARDS`）；单榜第一 ≠ 场景最优；
+4. 排序键 = (平均名次升序, 入选榜数降序, **模型名字典序**)；
+5. 窗口过滤（ADR-002）由 `allowed_cids` 传入：不在窗口内的榜不参与合成，<2 榜即「证据不足」。
 
 自检
 ----
-    uv run task_defs.py --verify            # 对比 任务场景Top30.md ↔ ui/data.json ↔ 重算结果
-    uv run task_defs.py --verify --verbose
+    uv run task_defs.py --verify            # 任务场景Top30.md ↔ ui/data.json ↔ 重算 三方一致
+    uv run task_defs.py --verify-catalog    # 文档 TSV ↔ 内嵌 TSV 一致（docs/ 缺失时跳过）
+    uv run task_defs.py --dump              # 打印 50 场景摘要
 """
 
 from __future__ import annotations
@@ -42,136 +47,176 @@ HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
 MD = HERE / "任务场景Top30.md"
 DATA_JSON = HERE / "ui" / "data.json"
+CATALOG_DOC = HERE / "docs" / "TASK-CATALOG-v2.md"
 
 TOP = 30            # 展示行数
-BOARD_SLICE = 30    # 每榜参与合成的切片深度（= TOP：切片浅于展示行数会让 Top30 填不满）
+SLICE = 30          # 每榜参与合成的切片深度（= TOP：切片浅于展示行数会让 Top30 填不满）
+MIN_BOARDS = 2      # 入选门槛：至少出现在 2 张（窗口内）榜
 
-# 任务定义的唯一真源：id / 标题（不带序号）/ 口径 / 参与合成的榜 / 补充证据榜
-TASKS: list[dict] = [
-    {
-        "id": "resume-en",
-        "title": "写英文简历（正式英文写作 + 严格遵循格式要求）",
-        "title_en": "English writing (formal, format-constrained)",
-        "caliber": "偏好口径（LMArena 英文切片；无简历类客观榜）",
-        "caliber_en": "Preference-based (LMArena English slices; no objective writing benchmark)",
-        "boards": [
-            ("arena_text_english", "text_english"),
-            ("arena_text_style_control_english", "text_style_control_english"),
-            ("arena_text_factuality_english", "text_factuality_english"),
-            ("arena_text_instruction_following", "text_instruction_following"),
-        ],
-        "extras": [("英文主切片 前三", "English main slice · top 3", "arena_text_english")],
-    },
-    {
-        "id": "report-zh",
-        "title": "写中文报告（中文长文写作 + 事实性）",
-        "title_en": "Chinese long-form report writing (factuality-aware)",
-        "caliber": "偏好口径（LMArena 中文切片 + 长查询；无中文写作客观榜）",
-        "caliber_en": "Preference-based (LMArena Chinese slices + longer-query)",
-        "boards": [
-            ("arena_text_chinese", "text_chinese"),
-            ("arena_text_style_control_chinese", "text_style_control_chinese"),
-            ("arena_text_factuality_chinese", "text_factuality_chinese"),
-            ("arena_text_longer_query", "text_longer_query"),
-        ],
-        "extras": [("中文主切片 前三", "Chinese main slice · top 3", "arena_text_chinese")],
-    },
-    {
-        "id": "research-collect",
-        "title": "全网搜集资料并整理为结构化数据",
-        "title_en": "Web research → structured data",
-        "caliber": "客观为主（抽取/工具编排官方榜）+ 搜索偏好补充",
-        "caliber_en": "Mostly objective (extraction / tool-orchestration boards) + search preference",
-        "boards": [
-            ("official_llamaindex-extractbench", "llamaindex-extractbench"),
-            ("official_hkust-nlp-toolathlon", "hkust-nlp-toolathlon"),
-            ("official_paddlepaddle-real5-omnidocbench", "paddlepaddle-real5-omnidocbench"),
-        ],
-        "extras": [
-            ("Search Arena 偏好 前三", "Search Arena preference · top 3", "arena_search_overall"),
-            ("Search 事实性偏好 前三", "Search factuality preference · top 3",
-             "arena_search_factuality_overall"),
-            ("Agent 真实会话 IPS 前三", "Agent real-session IPS · top 3", "arena_agent"),
-        ],
-    },
-    {
-        "id": "quant-finance",
-        "title": "金融数据建模与量化分析",
-        "title_en": "Financial data modeling & quantitative analysis",
-        "caliber": "客观为主（数学竞赛 + 决策校准 + 代码）+ 金融行业偏好切片补充",
-        "caliber_en": "Mostly objective (math contests + decision calibration + code) + industry-finance preference slice",
-        "boards": [
-            ("official_matharena-aime-2026", "matharena-aime-2026"),
-            ("official_matharena-hmmt-feb-2026", "matharena-hmmt-feb-2026"),
-            ("official_localllama-typed-decisions", "localllama-typed-decisions"),
-            ("official_swe-bench-swe-bench-verified", "swe-bench-swe-bench-verified"),
-        ],
-        "extras": [
-            ("行业·商业/金融偏好切片 前三",
-             "Industry · business/finance preference slice · top 3",
-             "arena_text_industry_business_and_management_and_financial_operations"),
-            ("综合知识 MMLU-Pro 前三", "General knowledge MMLU-Pro · top 3",
-             "official_tiger-lab-mmlu-pro"),
-        ],
-    },
-    {
-        "id": "long-horizon",
-        "title": "长程任务的协调编排",
-        "title_en": "Long-horizon task orchestration",
-        "caliber": "客观为主（长程/终端/Agent 官方榜族）+ 真实会话 IPS 补充",
-        "caliber_en": "Mostly objective (long-horizon / terminal / agent board family) + real-session IPS supplement",
-        "boards": [
-            ("official_intelligencelab-long-horizon-terminal-bench",
-             "intelligencelab-long-horizon-terminal-bench"),
-            ("official_mercor-apex-agents", "mercor-apex-agents"),
-            ("official_agents-last-exam-agents-last-exam", "agents-last-exam-agents-last-exam"),
-            ("official_harborframework-terminal-bench-2-1", "harborframework-terminal-bench-2-1"),
-            ("official_internlm-wildclawbench", "internlm-wildclawbench"),
-            ("official_hkust-nlp-toolathlon", "hkust-nlp-toolathlon"),
-        ],
-        "extras": [
-            ("Agent 真实会话 IPS 前三", "Agent real-session IPS · top 3", "arena_agent"),
-            ("TB 2.0（上一代）前三", "TB 2.0 (previous generation) · top 3",
-             "official_harborframework-terminal-bench-2-0"),
-        ],
-    },
-]
+# ─────────────────────────────────────────────────────────── 展示文案（码 → 中/英）
+CALIBER_LABELS: dict[str, tuple[str, str]] = {
+    "preference": ("偏好口径", "preference"),
+    "objective": ("客观实测", "objective"),
+    "mixed": ("混合口径", "mixed"),
+}
+STRENGTH_LABELS: dict[str, tuple[str, str]] = {
+    "strong": ("证据强", "strong"),
+    "medium": ("证据中", "medium"),
+    "weak": ("证据弱", "weak"),
+}
+DOMAIN_LABELS: dict[str, tuple[str, str]] = {
+    "writing": ("写作", "Writing"),
+    "language": ("语言", "Language"),
+    "research": ("研究检索", "Research"),
+    "code": ("编程", "Code"),
+    "math": ("数学推理", "Math & Reasoning"),
+    "data": ("数据", "Data"),
+    "industry": ("行业", "Industry"),
+    "office": ("办公", "Office"),
+    "agent": ("智能体", "Agent"),
+    "multimodal": ("多模态", "Multimodal"),
+    "audio": ("语音", "Audio"),
+}
+
+# ────────────────────────────────────────────── 唯一真源：50 场景 TSV（Architect 定稿）
+CATALOG_TSV = """\
+id	zh	en	domain	caliber	strength	boards	extras
+writing-en	英文写作	English Writing	writing	preference	medium	arena_text_english,arena_text_style_control_english,arena_text_factuality_english,arena_text_instruction_following,llmstats_rank_writing	-
+writing-zh	中文写作	Chinese Writing	writing	preference	medium	arena_text_chinese,arena_text_style_control_chinese,arena_text_factuality_chinese,arena_text_longer_query	-
+creative-writing	创意写作	Creative Writing	writing	preference	medium	arena_text_creative_writing,arena_text_style_control_creative_writing,arena_text_factuality_creative_writing,llmstats_rank_creativity	-
+long-form	长文写作与长查询	Long-form Writing & Long Queries	writing	preference	medium	arena_text_longer_query,arena_text_style_control_longer_query,arena_text_factuality_longer_query,llmstats_bench_aa_lcr,llmstats_rank_long_context	-
+instruction-following	指令遵循	Instruction Following	writing	mixed	strong	arena_text_instruction_following,arena_text_style_control_instruction_following,arena_text_factuality_instruction_following,llmstats_bench_ifeval,llmstats_rank_instruction_following,official_liquidai-ifstruct-v1-0	-
+factuality	事实性与纠错	Factuality & Error Correction	writing	mixed	strong	arena_text_factuality_overall,arena_text_factuality_english,arena_search_factuality_overall,llmstats_bench_simpleqa,arena_text_factuality_hard_prompts_english	-
+multilingual-writing	多语言写作	Multilingual Writing	language	preference	strong	arena_text_non_english,arena_text_english,arena_text_chinese,arena_text_french,arena_text_german,arena_text_spanish,arena_text_japanese,arena_text_korean	-
+multilingual-qa	多语言问答	Multilingual Q&A	language	mixed	strong	arena_text_factuality_non_english,arena_text_factuality_french,arena_text_factuality_german,arena_text_factuality_japanese,arena_text_factuality_korean,arena_text_factuality_spanish,arena_text_factuality_russian	-
+east-asian-langs	日韩语言任务	Japanese & Korean Language Tasks	language	preference	medium	arena_text_japanese,arena_text_korean,arena_text_style_control_japanese,arena_text_style_control_korean,arena_text_factuality_japanese,arena_text_factuality_korean	-
+european-langs	欧洲语言任务	European Language Tasks	language	preference	strong	arena_text_french,arena_text_german,arena_text_spanish,arena_text_russian,arena_text_polish,arena_text_style_control_french,arena_text_style_control_german,arena_text_style_control_spanish	-
+web-search	联网检索与研究	Web Search & Research	research	mixed	strong	arena_search_overall,arena_search_style_control_overall,arena_search_factuality_overall,llmstats_rank_search,llmstats_bench_browsecomp	-
+deep-research	复杂浏览与深度研究	Complex Browsing & Deep Research	research	mixed	strong	llmstats_bench_browsecomp,arena_search_factuality_overall,official_hkust-nlp-toolathlon,llmstats_rank_search,official_agents-last-exam-agents-last-exam	-
+document-qa	文档问答与信息抽取	Document Q&A & Extraction	research	objective	strong	official_llamaindex-extractbench,official_llamaindex-parsebench,arena_document_overall,official_allenai-olmocr-bench,official_paddlepaddle-real5-omnidocbench	-
+knowledge-qa	百科知识问答	General Knowledge Q&A	research	objective	strong	official_tiger-lab-mmlu-pro,llmstats_bench_mmlu_pro,official_cais-hle,llmstats_bench_humanity_s_last_exam,llmstats_rank_knowledge,llmstats_bench_mmlu	-
+code-generation	通用代码生成	General Code Generation	code	mixed	strong	llmstats_bench_humaneval,llmstats_bench_livecodebench_v6,llmstats_rank_code,arena_text_coding,arena_text_style_control_coding	-
+code-fix	代码修复与缺陷解决	Bug Fixing & Issue Resolution	code	objective	strong	official_swe-bench-swe-bench-verified,llmstats_bench_swe_bench_verified,official_swe-bench-swe-bench-multilingual,llmstats_bench_swe_bench_multilingual,official_scaleai-swe-bench-pro,llmstats_bench_swe_bench_pro	-
+code-agent	编程与终端 Agent	Coding & Terminal Agents	code	objective	strong	official_datacurve-deep-swe,llmstats_bench_deepswe_1_1,official_harborframework-terminal-bench-2-1,llmstats_bench_terminal_bench_2_1,llmstats_rank_agents	-
+polyglot-code	多语言代码编辑	Polyglot Code Editing	code	objective	medium	llmstats_bench_aider_polyglot,llmstats_bench_swe_bench_multilingual,official_swe-bench-swe-bench-multilingual,rh_swe_bench_verified,cwe_bench_v2,llmstats_rank_code,llmstats_bench_humaneval	-
+code-security	安全编码与漏洞修复	Secure Coding & Vulnerability Fixing	code	objective	medium	official_collinear-ai-cwe-bench,cwe_bench_v2,official_futurema-evasionbench,official_harness-hub-safeagents-judge-bench,llmstats_rank_safety,llmstats_rank_code	-
+frontend-web	前端与网页开发	Frontend & Web Development	code	mixed	strong	arena_webdev_overall,arena_webdev_webdev_react,arena_webdev_webdev_html,llmstats_rank_frontend_development,openrouter_design_arena_models_website	-
+scientific-code	科研与科学计算代码	Scientific & Research Code	code	objective	medium	llmstats_bench_scicode,official_google-physical-engineerings-last-exam,llmstats_rank_science,llmstats_rank_physics,official_harborframework-terminal-bench-science,official_internscience-researchclawbench	-
+math-competition	竞赛数学	Competition Math	math	objective	strong	official_matharena-aime-2026,official_matharena-hmmt-feb-2026,llmstats_bench_aime_2026,llmstats_bench_math,llmstats_rank_math,llmstats_bench_aime_2025	-
+math-basic	基础数学应用	Elementary Math Applications	math	mixed	medium	official_openai-gsm8k,llmstats_bench_gsm8k,arena_text_math,arena_text_factuality_math	-
+science-reasoning	科学推理	Scientific Reasoning	math	objective	strong	official_idavidrein-gpqa,llmstats_bench_gpqa,llmstats_bench_supergpqa,official_cais-hle,llmstats_rank_reasoning,official_google-physical-engineerings-last-exam	-
+abstract-reasoning	抽象与空间推理	Abstract & Spatial Reasoning	math	objective	medium	llmstats_bench_arc_agi_v2,llmstats_bench_livebench,llmstats_rank_spatial_reasoning,official_mbzuai-longshot-bench	-
+general-reasoning	通用推理	General Reasoning	math	mixed	medium	llmstats_rank_reasoning,llmstats_rank_general,llmstats_bench_livebench,arena_text_hard_prompts,arena_text_expert	-
+tabular-analysis	表格数据分析	Tabular Data Analysis	data	mixed	medium	tabarena_elo,official_localllama-typed-decisions,llmstats_rank_structured_output,llmstats_rank_reasoning,llmstats_rank_general	-
+data-viz	数据可视化	Data Visualization	data	mixed	medium	openrouter_design_arena_models_dataviz,openrouter_design_arena_models_svg,arena_vision_diagram,arena_webdev_webdev	-
+retrieval-rag	检索增强与语义召回	Retrieval & Semantic Search	data	objective	medium	mteb_eng_mean,mteb_retrieval_mean,official_mteb-bright,official_mteb-arguana,llmstats_rank_search,llmstats_bench_browsecomp	-
+finance-quant	金融建模与量化分析	Financial Modeling & Quant Analysis	industry	mixed	strong	official_matharena-aime-2026,llmstats_bench_finance_agent_v2,llmstats_rank_finance,arena_text_industry_business_and_management_and_financial_operations,official_localllama-typed-decisions,llmstats_bench_tau3_banking,llmstats_rank_math,llmstats_bench_math,llmstats_rank_economics,llmstats_bench_gsm8k	-
+legal	法律文书与合规	Legal Drafting & Compliance	industry	mixed	strong	arena_text_industry_legal_and_government,arena_text_factuality_industry_legal_and_government,official_joelniklaus-lexam-hard,official_lexam-benchmark-lexam,official_crosbylegal-redlinebench,llmstats_rank_legal	-
+healthcare	医疗健康咨询	Healthcare & Medical Q&A	industry	mixed	medium	arena_text_industry_medicine_and_healthcare,arena_text_factuality_industry_medicine_and_healthcare,llmstats_rank_healthcare,llmstats_rank_biology	-
+education	教学与作业辅导	Tutoring & Homework Help	industry	mixed	medium	arena_vision_homework,arena_vision_style_control_homework,official_tiger-lab-mmlu-pro,llmstats_bench_mmlu_pro,arena_vision_diagram	-
+science-research	科研辅助	Research Assistance	industry	objective	medium	official_internscience-researchclawbench,official_google-physical-engineerings-last-exam,llmstats_rank_science,llmstats_rank_physics,llmstats_bench_scicode	-
+business-ops	商业分析与运营	Business Analysis & Operations	industry	preference	medium	arena_text_industry_business_and_management_and_financial_operations,arena_text_factuality_industry_business_and_management_and_financial_operations,llmstats_rank_economics,official_multimodalart-decision-index-leaderboard	-
+meeting-notes	会议纪要与摘要	Meeting Notes & Summarization	office	mixed	medium	arena_document_overall,arena_document_style_control_overall,arena_search_factuality_overall,official_llamaindex-parsebench	-
+slides	演示文稿生成	Presentation Generation	office	preference	medium	openrouter_design_arena_agents_pptxslides,openrouter_design_arena_agents_htmlslides,openrouter_design_arena_agents_agenticslides,openrouter_design_arena_agents_python_pptxslides,openrouter_design_arena_agents_agentichtmlslides	-
+spreadsheets	电子表格与办公自动化	Spreadsheets & Office Automation	office	preference	medium	openrouter_design_arena_agents_spreadsheet,openrouter_design_arena_agents_pdf,openrouter_design_arena_agents_pptxslides,openrouter_design_arena_agents_webapps	-
+pdf-workflow	PDF 与表单处理	PDF & Form Processing	office	objective	medium	openrouter_design_arena_agents_pdf,official_allenai-olmocr-bench,official_paddlepaddle-real5-omnidocbench,official_delores-lin-mdpbench	-
+tool-calling	函数调用与工具使用	Function Calling & Tool Use	agent	objective	strong	llmstats_bench_bfcl_v4,llmstats_rank_tool_calling,llmstats_bench_mcp_atlas,official_hkust-nlp-toolathlon,llmstats_bench_toolathlon	-
+computer-use	GUI 与计算机操作 Agent	GUI & Computer-use Agents	agent	objective	medium	llmstats_bench_osworld_verified,official_likaixin-screenspot-pro,llmstats_bench_screenspot_pro,arena_webdev_overall,llmstats_rank_agents,official_meituan-longcat-wbench	-
+terminal-agent	终端与系统操作	Terminal & System Operations	agent	objective	strong	official_harborframework-terminal-bench-2-1,official_harborframework-terminal-bench-2-0,official_harborframework-terminal-bench,official_harborframework-terminal-bench-science,llmstats_bench_terminal_bench_2_1,llmstats_bench_terminal_bench_2,official_intelligencelab-long-horizon-terminal-bench,llmstats_rank_agents	-
+long-horizon	长程任务协调编排	Long-horizon Orchestration	agent	mixed	strong	official_intelligencelab-long-horizon-terminal-bench,official_mercor-apex-agents,official_agents-last-exam-agents-last-exam,official_harborframework-terminal-bench-2-1,official_internlm-wildclawbench,official_hkust-nlp-toolathlon,llmstats_rank_agents	-
+customer-service	客服与对话 Agent	Customer Service Agents	agent	mixed	medium	llmstats_bench_tau2_retail,llmstats_bench_tau2_telecom,llmstats_bench_tau3_banking,arena_agent_steerability,arena_agent_praise_complaint	-
+vision-understanding	图像理解与 VQA	Image Understanding & VQA	multimodal	mixed	strong	arena_vision_overall,arena_vision_style_control_overall,llmstats_rank_vision,official_mmmu-mmmu-pro,llmstats_bench_mmmu_pro	-
+ocr-doc	OCR 与图表解析	OCR & Diagram Parsing	multimodal	mixed	strong	arena_vision_ocr,arena_vision_style_control_ocr,official_allenai-olmocr-bench,llmstats_bench_charxiv_r,arena_vision_diagram	-
+image-generation	文生图	Text-to-Image Generation	multimodal	preference	medium	arena_text_to_image_overall,arena_text_to_image_photorealistic,arena_text_to_image_art,arena_text_to_image_commercial_design,arena_text_to_image_cartoon	-
+image-edit	图像编辑	Image Editing	multimodal	preference	medium	arena_image_edit_overall,arena_image_edit_agentic,arena_image_edit_multi_image_edit,arena_image_edit_multi_image_edit_agentic	-
+video	视频生成与理解	Video Generation & Understanding	multimodal	mixed	medium	arena_text_to_video_overall,arena_image_to_video_overall,arena_video_edit_overall,official_mme-benchmarks-video-mme-v2,llmstats_rank_video,vbench_t2v_total	-
+speech	语音识别与理解	Speech Recognition & Understanding	audio	objective	medium	asr_en_main,asr_multilingual,official_hf-audio-open-asr-leaderboard,official_artpark-iisc-vaani-benchmark-v1-0,tts_en_main,llmstats_rank_audio	-
+"""
+
+
+def parse_catalog(tsv: str = CATALOG_TSV) -> list[dict]:
+    """TSV → TASKS（唯一真源解析；字段与目录 §2 契约一一对应）。"""
+    tasks: list[dict] = []
+    for line in tsv.strip().splitlines():
+        line = line.rstrip("\n")
+        if not line.strip() or line.startswith("id\t"):
+            continue
+        cols = line.split("\t")
+        if len(cols) != 8:
+            raise SystemExit(f"目录 TSV 列数不对（{len(cols)}≠8）：{line[:60]}")
+        tid, zh, en, domain, caliber, strength, boards, extras = (c.strip() for c in cols)
+        def _ids(cell: str) -> list[str]:
+            return [] if cell in ("-", "") else [x.strip() for x in cell.split(",") if x.strip()]
+        tasks.append({
+            "id": tid, "title": zh, "title_en": en,
+            "domain": domain, "caliber": caliber, "strength": strength,
+            "boards": _ids(boards), "extras": _ids(extras),
+        })
+    ids = [t["id"] for t in tasks]
+    if len(ids) != len(set(ids)):
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        raise SystemExit(f"目录 id 重复：{dup}")
+    return tasks
+
+
+TASKS: list[dict] = parse_catalog()
 
 
 def numbered_title(index: int, task: dict) -> str:
-    """md 侧标题：`1）写英文简历…`（序号从 1 起，与历史输出一致）。"""
+    """md 侧标题：`1）英文写作`（序号从 1 起）。"""
     return f"{index}）{task['title']}"
+
+
+def _label(table: dict[str, tuple[str, str]], code: str, lang: int = 0) -> str:
+    return table.get(code, (code, code))[lang]
+
+
+def caliber_zh(code: str) -> str:
+    return _label(CALIBER_LABELS, code, 0)
+
+
+def strength_zh(code: str) -> str:
+    return _label(STRENGTH_LABELS, code, 0)
+
+
+def domain_zh(code: str) -> str:
+    return _label(DOMAIN_LABELS, code, 0)
 
 
 def compute_task(tables_by_id: dict[str, dict], task: dict,
                  allowed_cids: set[str] | None = None, top: int = TOP,
-                 board_slice: int = BOARD_SLICE) -> dict:
-    """单任务 Top30 合成。`allowed_cids=None` 表示不过滤（UI 全量预算）；否则只用在集合内的榜。"""
+                 slice_n: int = SLICE) -> dict:
+    """单场景 Top30 合成。`allowed_cids=None` 表示不过滤（UI 全量预算）；否则只用在集合内的榜。"""
     agg: dict[str, dict] = {}
     used: list[str] = []
-    for cid, label in task["boards"]:
+    for cid in task["boards"]:
         if allowed_cids is not None and cid not in allowed_cids:
             continue
         t = tables_by_id.get(cid)
         if not t:
             continue
         used.append(cid)
-        for r in (t.get("rows") or [])[:board_slice]:
+        for r in (t.get("rows") or [])[:slice_n]:
             # 兼容两种行结构：raw 层 (rank/model/organization) 与 data.js 层 (r/m/o)
             rank = r.get("rank", r.get("r"))
             model = r.get("model", r.get("m"))
             org = r.get("organization", r.get("o"))
             if rank is None or model in (None, ""):
                 continue
-            m = model
-            item = agg.setdefault(m, {"model": m, "org": org,
-                                      "ranks": [], "ev": []})
+            item = agg.setdefault(model, {"model": model, "org": org,
+                                          "ranks": [], "ev": []})
             item["ranks"].append(rank)
-            # ev 只留 (榜 id, 该榜名次)：榜名与英文名由前端按 b 查 tasks[].boards[]，
-            # 50 场景 × Top30 下重复的 label 串会白占 ~150KB
+            # ev 只留 (榜 cid, 该榜名次)：榜名由前端按 cid 查 tasks[].boards[]，
+            # 50 场景 × Top30 下重复的榜名字符串会白占百 KB
             item["ev"].append({"b": cid, "rank": rank})
 
-    multi = [v for v in agg.values() if len(v["ev"]) >= 2]
+    # 每个窗口内主榜对**合成结果**贡献了多少条证据（识别「同族不匹配」的死榜）
+    multi = [v for v in agg.values() if len(v["ev"]) >= MIN_BOARDS]
+    hits: dict[str, int] = {cid: 0 for cid in used}
+    for v in multi:
+        for e in v["ev"]:
+            hits[e["b"]] = hits.get(e["b"], 0) + 1
+
     for v in multi:
         v["avg_exact"] = sum(v["ranks"]) / len(v["ranks"])
         v["avg"] = round(v["avg_exact"], 2)
@@ -183,23 +228,31 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
 
     singles = [v for v in agg.values() if len(v["ev"]) == 1 and (v["ev"][0]["rank"] or 99) <= 3]
     singles.sort(key=lambda v: (v["ev"][0]["rank"], str(v["model"])))
-    for v in singles:
+    for v in singles[:5]:                     # 附注限 5 条（Chief 定：只作附注、不凑数）
         v["avg"] = None
         v["n"] = 1
 
     return {
         "id": task["id"],
         "title": task["title"],
-        "title_en": task.get("title_en") or task["title"],
+        "title_en": task["title_en"],
         "caliber": task["caliber"],
-        "caliber_en": task.get("caliber_en") or task["caliber"],
-        "boards": [{"id": cid, "label": label} for cid, label in task["boards"]],
+        "caliber_zh": caliber_zh(task["caliber"]),
+        "caliber_en": _label(CALIBER_LABELS, task["caliber"], 1),
+        "strength": task["strength"],
+        "strength_zh": strength_zh(task["strength"]),
+        "strength_en": _label(STRENGTH_LABELS, task["strength"], 1),
+        "domain": task["domain"],
+        "domain_zh": domain_zh(task["domain"]),
+        "domain_en": _label(DOMAIN_LABELS, task["domain"], 1),
+        "boards": [{"id": cid} for cid in task["boards"]],
         "used_cids": used,
+        "board_hits": hits,
+        "dead_boards": [c for c, n in hits.items() if n == 0],
         "n_boards": len(used),
         "top": multi[:top],
-        "single": singles[:8],
-        "extras": [{"label": label, "label_en": label_en, "board": cid}
-                   for label, label_en, cid in task["extras"]],
+        "single": singles[:5],
+        "extras": [{"board": cid} for cid in task["extras"]],
     }
 
 
@@ -213,14 +266,14 @@ def assert_ui_tasks_consistent(tasks_json: list[dict],
                                tables_by_id: dict[str, dict]) -> None:
     """构建期断言：data.js 的 tasks 必须与「同一真源重算结果」逐项一致，否则失败。
 
-    覆盖：任务清单（id/顺序）、每任务 Top30 的成员与顺序、入选榜数、平均名次、名次。
+    覆盖：场景清单（id/顺序）、每场景 Top30 的成员与顺序、入选榜数、平均名次、名次。
     """
     expected = compute_all(tables_by_id)
     if len(tasks_json) != len(expected):
-        raise SystemExit(f"任务清单不一致：data.js {len(tasks_json)} 个 vs 真源 {len(expected)} 个")
+        raise SystemExit(f"场景清单不一致：data.js {len(tasks_json)} 个 vs 真源 {len(expected)} 个")
     for got, exp in zip(tasks_json, expected):
         if got.get("id") != exp["id"]:
-            raise SystemExit(f"任务顺序不一致：{got.get('id')} vs {exp['id']}")
+            raise SystemExit(f"场景顺序不一致：{got.get('id')} vs {exp['id']}")
         gt, et = got.get("top") or [], exp["top"]
         if len(gt) != len(et):
             raise SystemExit(f"[{exp['id']}] Top 长度不一致：{len(gt)} vs {len(et)}")
@@ -233,7 +286,7 @@ def assert_ui_tasks_consistent(tasks_json: list[dict],
                     f"真源={b['model']}/{b['avg']}/{b['n']}")
         if [x.get("id") for x in (got.get("boards") or [])] != [x["id"] for x in exp["boards"]]:
             raise SystemExit(f"[{exp['id']}] 榜单清单与真源不一致")
-    print(f"  ✓ 任务定义一致性断言通过：{len(expected)} 个任务 Top30 与真源逐项一致")
+    print(f"  ✓ 场景定义一致性断言通过：{len(expected)} 个场景 Top30 与真源逐项一致")
 
 
 # ────────────────────────────────────────────────────────────── 产物级自检
@@ -247,7 +300,7 @@ def _load_tables() -> dict[str, dict]:
 
 
 def _parse_md() -> dict[str, list[str]]:
-    """从《任务场景Top30.md》解析每个任务的 Top30 模型顺序。"""
+    """从《任务场景Top30.md》解析每个场景的 Top30 模型顺序。"""
     if not MD.is_file():
         raise SystemExit(f"找不到 {MD}")
     text = MD.read_text(encoding="utf-8")
@@ -274,7 +327,7 @@ def verify(verbose: bool = False) -> int:
     md = _parse_md()
 
     data = json.loads(DATA_JSON.read_text(encoding="utf-8")) if DATA_JSON.is_file() else {}
-    ui_tasks = {t["title"]: t for t in (data.get("tasks") or [])}
+    ui_tasks = {t.get("title"): t for t in (data.get("tasks") or [])}
 
     bad = 0
     for exp in expected:
@@ -284,26 +337,61 @@ def verify(verbose: bool = False) -> int:
         ui_models = [v["model"] for v in (ui or {}).get("top") or []]
         ok = (md_models == exp_models) and (ui_models == exp_models)
         bad += 0 if ok else 1
-        print(f"{'✓' if ok else '✗'} {title}")
         if verbose or not ok:
-            print(f"    真源({len(exp_models)}): {exp_models}")
-            print(f"    md  ({len(md_models or [])}): {md_models}")
-            print(f"    ui  ({len(ui_models)}): {ui_models}")
-    print(f"\n任务 Top30 一致性：{len(expected) - bad}/{len(expected)} 通过"
+            print(f"{'✓' if ok else '✗'} {title}")
+            print(f"    真源({len(exp_models)}): {exp_models[:6]}…")
+            print(f"    md  ({len(md_models or [])}): {(md_models or [])[:6]}…")
+            print(f"    ui  ({len(ui_models)}): {ui_models[:6]}…")
+        elif verbose:
+            print(f"✓ {title}")
+    print(f"\n任务场景 Top30 一致性：{len(expected) - bad}/{len(expected)} 通过"
           + ("" if bad == 0 else f"，{bad} 个不一致"))
     return 0 if bad == 0 else 1
+
+
+def verify_catalog() -> int:
+    """文档 §3 TSV ↔ 内嵌 CATALOG_TSV 一致（docs/ 缺失时跳过，镜像里不跑）。"""
+    if not CATALOG_DOC.is_file():
+        print(f"跳过：{CATALOG_DOC.name} 不存在（镜像内 docs/ 已排除）")
+        return 0
+    text = CATALOG_DOC.read_text(encoding="utf-8")
+    m = re.search(r"```tsv\n(.*?)```", text, flags=re.S)
+    if not m:
+        print("✗ 文档里没找到 ```tsv 代码块")
+        return 1
+    doc_rows = [ln for ln in m.group(1).strip().splitlines() if ln.strip()]
+    code_rows = [ln for ln in CATALOG_TSV.strip().splitlines() if ln.strip()]
+    if doc_rows == code_rows:
+        print(f"✓ 目录一致：文档 {len(doc_rows) - 1} 行 = 内嵌 {len(code_rows) - 1} 行")
+        return 0
+    only_doc = [r for r in doc_rows if r not in code_rows]
+    only_code = [r for r in code_rows if r not in doc_rows]
+    print(f"✗ 目录不一致：仅文档 {len(only_doc)} 行 / 仅内嵌 {len(only_code)} 行")
+    for r in (only_doc + only_code)[:6]:
+        print(f"    {r.split(chr(9))[0]}")
+    return 1
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="任务场景定义自检（md ↔ data.json ↔ 重算）")
     ap.add_argument("--verify", action="store_true", help="对比三个来源的 Top30 是否逐项一致")
-    ap.add_argument("--verbose", action="store_true", help="打印每个任务的完整列表")
+    ap.add_argument("--verify-catalog", action="store_true", help="文档 TSV ↔ 内嵌 TSV 一致性")
+    ap.add_argument("--dump", action="store_true", help="打印场景摘要")
+    ap.add_argument("--verbose", action="store_true", help="打印每个场景的完整列表")
     a = ap.parse_args(argv)
     if a.verify:
         return verify(a.verbose)
-    print(f"任务定义真源：{len(TASKS)} 个任务")
+    if a.verify_catalog:
+        return verify_catalog()
+
+    print(f"任务场景真源：{len(TASKS)} 个场景（切片 Top{SLICE}，展示 Top{TOP}，"
+          f"门槛 ≥{MIN_BOARDS} 榜）")
+    by_dom: dict[str, int] = {}
     for i, t in enumerate(TASKS, 1):
-        print(f"  {numbered_title(i, t)}　|　{len(t['boards'])} 榜　|　{len(t['extras'])} 补充")
+        by_dom[t["domain"]] = by_dom.get(t["domain"], 0) + 1
+        print(f"  {numbered_title(i, t)}　|　{t['title_en']}　|　{domain_zh(t['domain'])}"
+              f"　|　{caliber_zh(t['caliber'])}　|　{len(t['boards'])} 榜")
+    print("  域分布：" + "、".join(f"{domain_zh(k)} {v}" for k, v in by_dom.items()))
     return 0
 
 
