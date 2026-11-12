@@ -414,6 +414,13 @@ details.tech .kv{margin-top:0}
       <div id="crossPairs"></div>
     </div>
 
+    <div class="card" id="crossModelsCard" hidden>
+      <div class="card-head"><h3 data-i18n="cross.modelsTitle">🔗 同一模型跨源表现</h3></div>
+      <div class="muted small" style="margin-bottom:8px" data-i18n-html="cross.modelsIntro"></div>
+      <div id="crossModelChips" class="vendor-legend" style="margin-bottom:8px"></div>
+      <div id="crossModels"></div>
+    </div>
+
     <div class="card">
       <div class="card-head"><h3 data-i18n="cross.detailTitle">🔬 逐模型名次对照</h3>
         <label class="field" style="margin-left:auto;min-width:320px"><span data-i18n="cross.pick">选择对照基准</span>
@@ -476,7 +483,7 @@ var I18N = {
     "tab.cap": "📊 能力排行 Top30",
     "tab.task": "🎯 任务执行 Top30",
     "tab.route": "🧭 派工速查",
-    "tab.cross": "🔀 双源对照",
+    "tab.cross": "🔀 多源对照",
     "tab.model": "🔍 模型查询",
     "tab.about": "ℹ️ 数据总览",
     "common.all": "全部",
@@ -676,13 +683,13 @@ var I18N = {
     "model.tip": "点击榜单名可跳转到该榜详情",
     "model.tipDelta": "；差值 = B 名次 − A 名次（正数表示 A 更好）",
     "model.tipOutWin": "；另有 {n} 次上榜在窗口外（切「全部」查看）",
-    "cross.title": "🔀 双源对照：Hugging Face × LLM Stats",
-    "cross.intro": "同一份数据用两个独立数据源交叉验证：<b>同基准</b>下名次高度一致 → 数据可信；口径不同（人类偏好 vs 跨榜综合）时名次差异 → 说明选择哪个榜取决于你的决策场景。模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。",
-    "cross.pairsTitle": "配对总览",
-    "cross.rhoNote": "<b>Spearman ρ</b> = 两源名次的秩相关系数（越接近 1 越一致；样本 &lt;3 不计算）。<b>Δ名次</b> = HF 名次 − LLM Stats 名次（正数 = LLM Stats 排得更靠前）。",
+    "cross.title": "🔀 多源对照：Hugging Face × LLM Stats × OpenRouter",
+    "cross.intro": "三个独立数据源并列对照，用来互相校验：<b>同基准</b>下名次高度一致 → 该结果可信；口径不同（人类偏好 / 跨榜综合 / 价格与设计 Elo）时名次差异 → 说明该看哪个榜取决你的决策场景。模型名按「去 owner 前缀 / 去括号 / 去 :free·:batch 变体 / 忽略大小写与符号」归一化后匹配；<b>匹配是启发式的，未匹配上不等于该源没有这个模型</b>，逐模型表列出了各源原始名供核对。",
+    "cross.pairsTitle": "同基准配对总览",
+    "cross.rhoNote": "<b>Spearman ρ</b> = 两源名次的秩相关系数（越接近 1 越一致；样本 &lt;3 不计算）。这一区是唯一计算相关性的地方，且只对<b>同一基准</b>的两源结果计算。<b>Δ名次</b> = HF 名次 − LLM Stats 名次（正数 = LLM Stats 排得更靠前）。",
     "cross.detailTitle": "🔬 逐模型名次对照",
     "cross.pick": "选择对照基准",
-    "cross.notesTitle": "🧭 覆盖度说明",
+    "cross.notesTitle": "🧭 覆盖度与匹配口径说明",
     "cross.rhoLowN": "样本不足",
     "cross.rhoHigh": "高度一致",
     "cross.rhoMid": "基本一致",
@@ -697,6 +704,33 @@ var I18N = {
     "cross.covHfOnlyD": "LLM Stats 未收录",
     "cross.covLsOnly": "仅 LLM Stats",
     "cross.covLsOnlyD": "HF 未收录",
+    "cross.covOrModels": "OpenRouter 模型数",
+    "cross.covOrModelsD": "目录 {n} 条去重后（含 :free/:batch 变体）",
+    "cross.covAllThree": "三源都覆盖",
+    "cross.covAllThreeD": "HF × LLM Stats × OpenRouter（全库口径）",
+    "cross.covAnyTwo": "至少两源覆盖",
+    "cross.covAnyTwoD": "可用于跨源对照的模型（全库口径）",
+    "cross.covHfLs": "HF × LLM Stats",
+    "cross.covHfLsD": "两源都有（全库口径）",
+    "cross.covHfOr": "HF × OpenRouter",
+    "cross.covHfOrD": "两源都有（全库口径）",
+    "cross.covLsOr": "LLM Stats × OpenRouter",
+    "cross.covLsOrD": "两源都有（全库口径）",
+    "cross.modelsTitle": "🔗 同一模型跨源表现",
+    "cross.modelsIntro": "并列展示同一模型在三个源上的上榜规模与可选指标：<b>列之间量纲不同，不能横向比较、也不做相关性计算</b>。HF 与 LLM Stats 给出的是上榜榜数，OpenRouter 给出目录里的价格、上下文与 AA 三指数（有则显示）。",
+    "cross.filterAll": "全部",
+    "cross.filterThree": "仅三源共同",
+    "cross.filterWithOr": "含 OpenRouter",
+    "cross.filterHfLs": "仅 HF × LLM Stats",
+    "cross.colModel": "模型",
+    "cross.colVendor": "厂商",
+    "cross.colHfBoards": "HF 榜数",
+    "cross.colLsBoards": "LLM Stats 榜数",
+    "cross.colOrBoards": "OpenRouter 榜数",
+    "cross.colOrInfo": "OpenRouter 指标（价格 / 上下文 / AA）",
+    "cross.colRawNames": "各源原始名",
+    "cross.modelsCount": "共 {n} 个模型（至少两源覆盖）",
+    "cross.modelsEmpty": "当前筛选下没有可展示的模型。",
     "cross.covOr": "窗口内 OpenRouter 模型数",
     "cross.covOrD": "第 8 组；首期不参与配对",
     "cross.scope": "<b>覆盖范围（明确降级）：</b>本页的配对、Spearman ρ 与逐模型对照<b>只覆盖 Hugging Face × LLM Stats</b>。当前窗口 <b>{win}</b>：窗口内 <b>{inWin} / {total}</b> 组配对可用{out}。",
@@ -872,7 +906,7 @@ var I18N = {
     "tab.cap": "📊 Capability Top30",
     "tab.task": "🎯 Task Performance Top30",
     "tab.route": "🧭 Task Routing",
-    "tab.cross": "🔀 Cross-source",
+    "tab.cross": "🔀 Multi-source Comparison",
     "tab.model": "🔍 Model Lookup",
     "tab.about": "ℹ️ Data Overview",
     "common.all": "All",
@@ -1072,13 +1106,13 @@ var I18N = {
     "model.tip": "Click a board name to open its detail",
     "model.tipDelta": "; Δ = B rank − A rank (positive means A is better)",
     "model.tipOutWin": "; another {n} entries are outside the window (switch to “All”)",
-    "cross.title": "🔀 Cross-source: Hugging Face × LLM Stats",
-    "cross.intro": "The same data, cross-checked against a second independent source: on a <b>shared benchmark</b>, highly consistent ranks → the data is trustworthy; differing ranks where the definitions differ (human preference vs cross-board aggregate) → which board to trust depends on your decision. Model names are matched after removing the owner prefix, parenthesised suffixes, case and punctuation.",
-    "cross.pairsTitle": "Pair overview",
-    "cross.rhoNote": "<b>Spearman ρ</b> = rank correlation between the two sources (closer to 1 = more consistent; not computed below 3 samples). <b>Δ rank</b> = HF rank − LLM Stats rank (positive = LLM Stats ranks it higher).",
+    "cross.title": "🔀 Multi-source Comparison: Hugging Face × LLM Stats × OpenRouter",
+    "cross.intro": "Three independent sources side by side for cross-checking: on a <b>shared benchmark</b>, highly consistent ranks → the result is trustworthy; differing ranks where definitions differ (human preference / cross-board aggregate / price and design Elo) → which board to trust depends on your decision. Names are matched after stripping the owner prefix, parenthesised suffixes, <code class='inline'>:free</code>/<code class='inline'>:batch</code> variants, case and punctuation; <b>matching is heuristic, so no match does not mean the source lacks the model</b> — the per-model table lists each source's raw name for checking.",
+    "cross.pairsTitle": "Same-benchmark pairs",
+    "cross.rhoNote": "<b>Spearman ρ</b> = rank correlation between the two sources (closer to 1 = more consistent; not computed below 3 samples). This is the only place correlation is computed, and only for the <b>same benchmark</b> across two sources. <b>Δ rank</b> = HF rank − LLM Stats rank (positive = LLM Stats ranks it higher).",
     "cross.detailTitle": "🔬 Per-model rank comparison",
     "cross.pick": "Benchmark pair",
-    "cross.notesTitle": "🧭 Coverage notes",
+    "cross.notesTitle": "🧭 Coverage and matching notes",
     "cross.rhoLowN": "too few samples",
     "cross.rhoHigh": "highly consistent",
     "cross.rhoMid": "broadly consistent",
@@ -1093,6 +1127,33 @@ var I18N = {
     "cross.covHfOnlyD": "Not in LLM Stats",
     "cross.covLsOnly": "LLM Stats only",
     "cross.covLsOnlyD": "Not in HF",
+    "cross.covOrModels": "OpenRouter models",
+    "cross.covOrModelsD": "{n} catalog entries de-duplicated (incl. :free/:batch variants)",
+    "cross.covAllThree": "In all three sources",
+    "cross.covAllThreeD": "HF × LLM Stats × OpenRouter (full catalog)",
+    "cross.covAnyTwo": "In at least two sources",
+    "cross.covAnyTwoD": "Models usable for cross-source view (full catalog)",
+    "cross.covHfLs": "HF × LLM Stats",
+    "cross.covHfLsD": "In both (full catalog)",
+    "cross.covHfOr": "HF × OpenRouter",
+    "cross.covHfOrD": "In both (full catalog)",
+    "cross.covLsOr": "LLM Stats × OpenRouter",
+    "cross.covLsOrD": "In both (full catalog)",
+    "cross.modelsTitle": "🔗 One model across sources",
+    "cross.modelsIntro": "The same model's footprint across the three sources: <b>the columns use different scales and cannot be compared across, and no correlation is computed here</b>. HF and LLM Stats show board counts; OpenRouter shows catalog price, context and the AA indices where available.",
+    "cross.filterAll": "All",
+    "cross.filterThree": "In all three",
+    "cross.filterWithOr": "With OpenRouter",
+    "cross.filterHfLs": "HF × LLM Stats only",
+    "cross.colModel": "Model",
+    "cross.colVendor": "Vendor",
+    "cross.colHfBoards": "HF boards",
+    "cross.colLsBoards": "LLM Stats boards",
+    "cross.colOrBoards": "OpenRouter boards",
+    "cross.colOrInfo": "OpenRouter metrics (price / context / AA)",
+    "cross.colRawNames": "Raw names per source",
+    "cross.modelsCount": "{n} models in at least two sources",
+    "cross.modelsEmpty": "No model matches the current filter.",
     "cross.covOr": "OpenRouter models in window",
     "cross.covOrD": "Group 8; not paired in this release",
     "cross.scope": "<b>Coverage (explicitly limited):</b> the pairs, Spearman ρ and per-model comparison on this page <b>cover Hugging Face × LLM Stats only</b>. Current window <b>{win}</b>: <b>{inWin} / {total}</b> pairs usable{out}.",
@@ -3127,14 +3188,21 @@ function rhoBadge(rho) {
 function renderCross() {
   var cs = crossData();
   var cov = windowCoverage();
-  $("crossCoverage").innerHTML = [
-    [T("cross.covHf"), cov.hf, T("cross.covHfD")],
-    [T("cross.covLs"), cov.ls, T("cross.covLsD")],
-    [T("cross.covBoth"), cov.both, T("cross.covBothD")],
-    [T("cross.covHfOnly"), cov.hfOnly, T("cross.covHfOnlyD")],
-    [T("cross.covLsOnly"), cov.lsOnly, T("cross.covLsOnlyD")],
-    [T("cross.covOr"), cov.orTables ? cov.orModels : "—", T("cross.covOrD")]
-  ].map(function (x) {
+  /* 三源覆盖：优先用构建层的新字段（含交集与目录条目数），旧字段兜底 */
+  var c = cs.coverage || {};
+  var orModels = (c.or_models != null) ? c.or_models : cov.orModels;
+  var orSlugs = (c.or_slugs != null) ? c.or_slugs : null;
+  var cells = [
+    [T("cross.covHf"), (c.hf_models != null ? c.hf_models : cov.hf), T("cross.covHfD")],
+    [T("cross.covLs"), (c.ls_models != null ? c.ls_models : cov.ls), T("cross.covLsD")],
+    [T("cross.covOrModels"), orModels, orSlugs ? T("cross.covOrModelsD", { n: orSlugs }) : T("cross.covOrD")],
+    [T("cross.covAllThree"), (c.all_three != null ? c.all_three : "—"), T("cross.covAllThreeD")],
+    [T("cross.covAnyTwo"), (c.any_two != null ? c.any_two : "—"), T("cross.covAnyTwoD")],
+    [T("cross.covHfLs"), (c.hf_ls != null ? c.hf_ls : "—"), T("cross.covHfLsD")],
+    [T("cross.covHfOr"), (c.hf_or != null ? c.hf_or : "—"), T("cross.covHfOrD")],
+    [T("cross.covLsOr"), (c.ls_or != null ? c.ls_or : "—"), T("cross.covLsOrD")]
+  ];
+  $("crossCoverage").innerHTML = cells.map(function (x) {
     return "<div class='stat'><div class='k'>" + x[0] + "</div><div class='v'>" + esc(x[1]) +
       "</div><div class='d'>" + x[2] + "</div></div>";
   }).join("");
@@ -3151,7 +3219,7 @@ function renderCross() {
     T("cross.scope", { win: esc(winLabel()), inWin: inPairs.length, total: allPairs.length,
       out: outPairs.length ? T("cross.scopeOut", { n: outPairs.length }) : "" }) +
     (cov.orTables
-      ? T("cross.scopeOr", { tables: cov.orTables, models: cov.orModels })
+      ? T("cross.scopeOr", { tables: cov.orTables, models: orModels })
       : T("cross.scopeOrNone"));
 
   $("crossPairsTitle").textContent = "📋 " + T("cross.pairsTitleCount", { inWin: inPairs.length, total: allPairs.length });
@@ -3184,6 +3252,89 @@ function renderCross() {
   renderCrossDetail();
 
   $("crossNotes").innerHTML = T("cross.notes", { ls: cov.ls, hf: cov.hf, win: esc(winLabel()) });
+  renderCrossModels(cs);
+}
+/* C 区：同一模型跨源表现（并列属性表，不做排名、不算相关） */
+var CROSS_MODEL_FILTER = "all";
+function crossModelField(m, keys) {
+  for (var i = 0; i < keys.length; i++) {
+    if (m[keys[i]] != null && m[keys[i]] !== "") return m[keys[i]];
+  }
+  return null;
+}
+function crossModelChips() {
+  var opts = [
+    ["all", T("cross.filterAll")],
+    ["three", T("cross.filterThree")],
+    ["with_or", T("cross.filterWithOr")],
+    ["hf_ls", T("cross.filterHfLs")]
+  ];
+  $("crossModelChips").innerHTML = opts.map(function (o) {
+    var cls = "btn sm" + (CROSS_MODEL_FILTER === o[0] ? " primary" : "");
+    return '<button class="' + cls + '" data-cmf="' + o[0] + '">' + esc(o[1]) + "</button>";
+  }).join("");
+  Array.prototype.forEach.call($("crossModelChips").querySelectorAll("[data-cmf]"), function (b) {
+    b.addEventListener("click", function () {
+      CROSS_MODEL_FILTER = this.getAttribute("data-cmf");
+      renderCrossModels(crossData());
+    });
+  });
+}
+function renderCrossModels(cs) {
+  var card = $("crossModelsCard");
+  if (!card) return;
+  var list = (cs && cs.models) || [];
+  if (!list.length) { card.hidden = true; return; }
+  card.hidden = false;
+  crossModelChips();
+  var rows = list.filter(function (m) {
+    var hf = +(crossModelField(m, ["hf_boards", "hf"]) || 0);
+    var ls = +(crossModelField(m, ["ls_boards", "ls"]) || 0);
+    var or = +(crossModelField(m, ["or_boards", "or"]) || 0);
+    var n = (hf > 0 ? 1 : 0) + (ls > 0 ? 1 : 0) + (or > 0 ? 1 : 0);
+    if (CROSS_MODEL_FILTER === "three") return n === 3;
+    if (CROSS_MODEL_FILTER === "with_or") return or > 0;
+    if (CROSS_MODEL_FILTER === "hf_ls") return hf > 0 && ls > 0;
+    return n >= 2;
+  });
+  var head = "<thead><tr><th>" + T("cross.colModel") + "</th><th>" + T("cross.colVendor") + "</th>" +
+    "<th class='num'>" + T("cross.colHfBoards") + "</th><th class='num'>" + T("cross.colLsBoards") + "</th>" +
+    "<th class='num'>" + T("cross.colOrBoards") + "</th><th>" + T("cross.colOrInfo") + "</th>" +
+    "<th>" + T("cross.colRawNames") + "</th></tr></thead>";
+  var body = rows.map(function (m) {
+    var name = crossModelField(m, ["model", "m", "name"]) || "";
+    var vendor = m.vendor || "";
+    var hf = crossModelField(m, ["hf_boards", "hf"]);
+    var ls = crossModelField(m, ["ls_boards", "ls"]);
+    var or = crossModelField(m, ["or_boards", "or"]);
+    var orBits = [];
+    var pin = crossModelField(m, ["price_in", "in_price", "or_price_in"]);
+    var pout = crossModelField(m, ["price_out", "out_price", "or_price_out"]);
+    if (pin != null) orBits.push("in " + fmtPrice(pin));
+    if (pout != null) orBits.push("out " + fmtPrice(pout));
+    var ctx = crossModelField(m, ["context", "context_length", "or_context"]);
+    if (ctx != null) orBits.push("ctx " + fmtCtx(ctx));
+    ["aa_intelligence", "aa_coding", "aa_agentic"].forEach(function (k) {
+      if (m[k] != null) orBits.push(k.replace("aa_", "AA ") + " " + fmtScore(m[k]));
+    });
+    var raws = crossModelField(m, ["raw_names", "raw", "names"]);
+    var rawTxt = "";
+    if (raws && typeof raws === "object") {
+      rawTxt = Object.keys(raws).map(function (k) { return esc(k) + ": " + esc(raws[k]); }).join("<br>");
+    }
+    var dot = '<i style="display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:' +
+      vendorColor(vendor || "other") + '"></i>';
+    return "<tr><td>" + esc(name) + "</td><td>" + dot + esc(vendorLabel(vendor || "other")) + "</td>" +
+      "<td class='num'>" + (hf == null || hf === 0 ? "—" : hf) + "</td>" +
+      "<td class='num'>" + (ls == null || ls === 0 ? "—" : ls) + "</td>" +
+      "<td class='num'>" + (or == null || or === 0 ? "—" : or) + "</td>" +
+      "<td class='small'>" + (orBits.join(" · ") || "—") + "</td>" +
+      "<td class='small muted'>" + (rawTxt || "—") + "</td></tr>";
+  }).join("");
+  $("crossModels").innerHTML = rows.length
+    ? '<div class="small muted" style="margin-bottom:6px">' + T("cross.modelsCount", { n: rows.length }) + "</div>" +
+      "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>"
+    : '<div class="empty">' + T("cross.modelsEmpty") + "</div>";
 }
 function renderCrossDetail() {
   var cs = crossData();
