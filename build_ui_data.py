@@ -56,7 +56,8 @@ from task_defs import (  # noqa: E402
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
 from display_fmt import display_model_name  # noqa: E402  （纯代码名补厂商，见 o1/o3）
 from model_norm import (  # noqa: E402  （归一化唯一真源：日期后缀 / 括号 / 端点变体）
-    NO_STRIP_BASE_RX, norm_model as _norm_model, strip_date_suffix as _strip_date_suffix,
+    NO_STRIP_BASE_RX, is_date_suffix_4, known_base_count, norm_model as _norm_model,
+    register_date_bases, strip_date_suffix as _strip_date_suffix,
 )
 
 TZ = timezone(timedelta(hours=8))
@@ -579,7 +580,8 @@ NORM_REGRESSION = {
     "GPT-4.1": "gpt41",
     "Qwen2.5-72B-Instruct": "qwen2572binstruct",
     "llama-3.1-405b": "llama31405b",
-    "Codestral-2501": "codestral2501",          # 2501 不是合法 MMDD
+    "Codestral-2501": "codestral2501",           # 库里无无日期 `Codestral`，日期即身份 → 不剥
+    "Mistral-Large-2407": "mistrallarge",        # YYMM（24-07），且 `Mistral Large` 存在 → 剥
     "Gemini-Exp-1114": "geminiexp1114",          # exp 线的日期是身份
     "gemini-2.5-flash-preview-09-2025": "gemini25flashpreview092025",
     "ERNIE-5.0-Preview-1220": "ernie50preview1220",
@@ -896,6 +898,9 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
                 "n": len(rows),
                 "rows": rows,
             })
+    # 归一化需要「无日期 base」集合：只有 base 真实存在时，带日期的那条才算快照
+    # （`Mistral-Large-2407` 并入 `mistrallarge`，但 `Codestral-2501` 保留——库里没有无日期版）
+    register_date_bases(r["m"] for t in tables for r in t["rows"])
     # 组内排序：官方基准按能力域名称、其余按 category_id，便于下拉浏览
     order = {gid: i for i, (gid, _, _) in enumerate(GROUP_ORDER)}
     tables.sort(key=lambda t: (order.get(t["group"], 99), t["id"] or ""))

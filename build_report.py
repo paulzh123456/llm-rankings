@@ -46,7 +46,7 @@ from display_fmt import (  # noqa: E402,F401
     fmt_adaptive, fmt_score, fmt_score3, is_price_table, score_formatter, table_all_below_one,
     display_model_name,
 )
-from model_norm import norm_model as _norm_model  # noqa: E402  （归一化唯一真源）
+from model_norm import norm_model as _norm_model, register_date_bases  # noqa: E402  （归一化唯一真源）
 
 TZ = timezone(timedelta(hours=8))
 
@@ -141,6 +141,8 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
         )
     # 公开面卫生：extra 键名/值命中 secret/DLP 形态即失败（详见 source_registry 的断言）
     assert_extra_keys_safe(tables, "build_report")
+    # 归一化：登记「无日期 base」集合，只有 base 存在时日期后缀才算快照可剥
+    register_date_bases(r.get("model") for t in tables for r in t["_rows"])
     return tables, warnings, failed
 
 

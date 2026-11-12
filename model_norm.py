@@ -43,6 +43,60 @@ MIN_BASE_LEN = 2
 NO_STRIP_BASE_RX = re.compile(r"(?:^|[-_ ])(?:exp|preview)$")
 
 
+def is_date_suffix_4(tok: str) -> bool:
+    """裸 4 位数字是否为日期后缀：`MMDD`（01–12 / 01–31）或 `YYMM`（20–30 / 01–12）。
+
+    `YYMM` 是 2025 年后厂商常用的版本日期写法（`Mistral-Large-2407`、`qwen3.5-2507`），
+    QA 实测 8 组「base 已存在却仍重复」全部是它。两种解释取并集，其余一律不算日期。
+    """
+    if len(tok) != 4 or not tok.isdigit():
+        return False
+    mm, dd = int(tok[:2]), int(tok[2:])
+    if 1 <= mm <= 12 and 1 <= dd <= 31:      # MMDD
+        return True
+    yy, mm2 = int(tok[:2]), int(tok[2:])
+    return 20 <= yy <= 30 and 1 <= mm2 <= 12  # YYMM
+
+
+def has_date_suffix(s: str) -> bool:
+    """名字尾部是否有**可识别**的日期后缀（不看 base 是否存在）。"""
+    for rx in (_DATE_YYYYMMDD, _DATE_YYYY_MM_DD, _DATE_MM_DD_YYYY,
+               _DATE_MM_YYYY, _DATE_YYYY_MM, _DATE_MM_DD):
+        if rx.search(s):
+            return True
+    m = _DATE_MMDD.search(s)
+    return bool(m and is_date_suffix_4(m.group(1)))
+
+
+# 「无日期 base」集合：**只有 base 真实存在时**，带日期的那条才算快照可剥。
+# 为什么必须基于数据：`Codestral-2501` / `Codestral-2508` 在库里没有无日期版本，
+# 日期就是模型身份（与 exp/preview 同类），剥了会造出一个从未存在的 `codestral`。
+# 调用方（build_ui_data / build_report）在读入 raw 后必须先 `register_date_bases()`。
+_KNOWN_BASES: frozenset[str] = frozenset()
+
+
+def register_date_bases(names) -> None:
+    """登记「无日期 base」key 集合（每次构建开始时调用一次）。"""
+    global _KNOWN_BASES
+    bases = set()
+    for raw in names:
+        s = str(raw or "").strip().lower()
+        if not s:
+            continue
+        if "/" in s:
+            s = s.rsplit("/", 1)[-1]
+        s = re.sub(r":.*$", "", s)
+        s = re.sub(r"\(.*?\)", "", s).strip()
+        if not s or has_date_suffix(s):
+            continue
+        bases.add(re.sub(r"[^a-z0-9]+", "", s))
+    _KNOWN_BASES = frozenset(b for b in bases if b)
+
+
+def known_base_count() -> int:
+    return len(_KNOWN_BASES)
+
+
 def strip_date_suffix(s: str) -> str:
     """剥掉尾部的日期/版本快照后缀；只认能解析成真实日期的形态。
 
@@ -58,8 +112,7 @@ def strip_date_suffix(s: str) -> str:
                           (_DATE_YYYY_MM, lambda m: 1 <= int(m.group(2)) <= 12),
                           (_DATE_MM_DD,
                            lambda m: 1 <= int(m.group(1)) <= 12 and 1 <= int(m.group(2)) <= 31),
-                          (_DATE_MMDD, lambda m: 1 <= int(m.group(1)[:2]) <= 12
-                           and 1 <= int(m.group(1)[2:]) <= 31)):
+                          (_DATE_MMDD, lambda m: is_date_suffix_4(m.group(1)))):
             m = rx.search(s)
             if not (m and m.start() >= MIN_BASE_LEN):
                 continue
@@ -67,6 +120,10 @@ def strip_date_suffix(s: str) -> str:
                 continue
             base = s[:m.start()]
             if NO_STRIP_BASE_RX.search(base):
+                return s
+            base_key = re.sub(r"[^a-z0-9]+", "", base.lower())
+            # 裸 4 位日期（`-0709` / `-2507`）歧义最大：只有该模型存在无日期版本时才算快照
+            if rx is _DATE_MMDD and base_key not in _KNOWN_BASES:
                 return s
             return strip_date_suffix(base)
     return s
@@ -84,4 +141,7 @@ def norm_model(name) -> str:
     return re.sub(r"[^a-z0-9]+", "", s)
 
 
-__all__ = ["MIN_BASE_LEN", "norm_model", "strip_date_suffix"]
+__all__ = [
+    "MIN_BASE_LEN", "has_date_suffix", "is_date_suffix_4", "known_base_count",
+    "norm_model", "register_date_bases", "strip_date_suffix",
+]
