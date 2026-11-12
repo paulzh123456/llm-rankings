@@ -24,6 +24,7 @@ API：
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import shutil
@@ -181,6 +182,25 @@ def uv_exe() -> str:
     return shutil.which("uv") or "uv"
 
 
+# ── 静态文本响应 gzip（大 data.js/data.json 必压；首次压缩后按 (path,mtime,size) 缓存）──
+_GZIP_CACHE: dict[str, tuple[int, int, bytes]] = {}
+_GZIP_LOCK = threading.Lock()
+_GZIP_TYPES = {".html", ".js", ".json", ".css", ".svg"}
+_GZIP_MIN_BYTES = 1024
+
+
+def _gzip_body(path: Path, st: os.stat_result, data: bytes) -> bytes:
+    """返回 gzip 压缩体；同一文件版本只压一次，refresh 更新后按新 mtime 重压。"""
+    key = str(path)
+    with _GZIP_LOCK:
+        cached = _GZIP_CACHE.get(key)
+        if cached is not None and cached[0] == st.st_mtime_ns and cached[1] == st.st_size:
+            return cached[2]
+        body = gzip.compress(data, compresslevel=9, mtime=0)
+        _GZIP_CACHE[key] = (st.st_mtime_ns, st.st_size, body)
+        return body
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = f"llm-rankings-ui/{APP_VERSION}"
     sys_version = ""            # Nit：Server 头不再附带 Python 版本号
@@ -208,6 +228,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
 
+    def _accepts_gzip(self) -> bool:
+        return "gzip" in (self.headers.get("Accept-Encoding") or "").lower()
+
     def _json(self, obj, code: int = 200) -> None:
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
@@ -231,14 +254,29 @@ class Handler(BaseHTTPRequestHandler):
             ".png": "image/png",
             ".ico": "image/x-icon",
         }.get(path.suffix.lower(), "application/octet-stream")
-        data = path.read_bytes()
+        try:
+            st = path.stat()
+            data = path.read_bytes()
+        except OSError:
+            self.send_error(404, "Not Found")
+            return
+        compressible = path.suffix.lower() in _GZIP_TYPES and len(data) >= _GZIP_MIN_BYTES
+        use_gzip = compressible and self._accepts_gzip()
+        body = _gzip_body(path, st, data) if use_gzip else data
+        etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}'
+        etag += '-gzip"' if use_gzip else '"'
         self.send_response(200)
         self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(data)))
+        if use_gzip:
+            self.send_header("Content-Encoding", "gzip")
+        if compressible:
+            self.send_header("Vary", "Accept-Encoding")
+        self.send_header("ETag", etag)
+        self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store, max-age=0")
         self._security_headers()
         self.end_headers()
-        self.wfile.write(data)
+        self.wfile.write(body)
 
     # ---------- routes ----------
     def do_GET(self) -> None:  # noqa: N802
