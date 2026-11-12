@@ -103,6 +103,11 @@ input,select{font:inherit;color:inherit}
 .cmp-t th.mh{text-align:center;font-size:12px;line-height:1.4;vertical-align:bottom;min-width:104px}
 .cmp-t tr.grp td{background:#f3f5fb;color:#4f46e5;font-weight:700;font-size:11.5px;letter-spacing:.3px;padding:5px 10px;text-align:left}
 .cmp-t td.num{font-variant-numeric:tabular-nums}
+/* 对比表：容器纵向滚动（封顶高度）+ 表头冻结；指标列同时冻结在左侧，两者层级不打架 */
+.cmp-scroll{max-height:min(72vh,640px);overflow:auto}
+.cmp-t thead th{z-index:4}
+.cmp-t thead th.rh{left:0;z-index:6}
+.cmp-t tbody th.rh{z-index:3}
 .vdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
 
 main{padding:14px 22px 60px;max-width:1560px;margin:0 auto}
@@ -3547,7 +3552,7 @@ function renderModelView() {
 
   html += '<div class="card"><div class="card-head"><h3>' + T("model.cmpTitle", { n: st.length }) +
     '</h3><div class="actions small muted">' + T("model.cmpWindow", { w: winLbl }) + "</div></div>" +
-    '<div class="scroll-x"><table class="data cmp-t">' + cmpHead + "<tbody>" + cmpBody + "</tbody></table></div>" +
+    '<div class="scroll-x cmp-scroll"><table class="data cmp-t">' + cmpHead + "<tbody>" + cmpBody + "</tbody></table></div>" +
     '<div class="small muted" style="margin-top:8px">' + T("model.cmpNote") +
     (st.some(function (x) { return x.m.price_only; }) ? "<br>" + T("model.priceOnlyNote") : "") + "</div></div>";
 
