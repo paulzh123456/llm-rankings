@@ -14,10 +14,10 @@
 
 | 文件 | 说明 |
 |---|---|
-| **`ui/index.html`** | **可视化界面（推荐入口）**：能力排行 Top30 / 任务执行 Top10 / 派工速查 / **双源对照** / 模型查询 / 数据总览，含一键更新按钮 |
+| **`ui/index.html`** | **可视化界面（推荐入口）**：能力排行 Top30 / 任务场景 Top30 / 派工速查 / **双源对照** / 模型查询 / 数据总览，含一键更新按钮 |
 | **`模型能力排行榜-Top30.md`** | **最终报告**：核心结论速览 → 数据源总览 → 口径与可比性 → **双源对照** → 目录 → 各能力分类明细表 → 附录（未取数来源 / 数据校验告警） |
 | **`任务派工速查表.md`** | 40 个任务场景 → 首选模型 + 分数 + 信号性质 + CI 显著性标注（含 LLM Stats 补的函数调用场景） |
-| **`五大任务Top10.md`** | 5 个具体任务（英文简历 / 中文报告 / 资料整理 / 金融量化 / 长程编排）的 Top10 合成榜（多榜平均名次，≥2 榜门槛） |
+| **`任务场景Top30.md`** | 任务场景合成榜：每场景取 **Top30**（每榜 Top30 切片 → 平均名次，**≥2 榜**才入选，并列按入选榜数↓、模型名字典序↑） |
 | `csv/all-rankings.csv` | 全部榜单的长表（一行一个模型条目，含来源/日期/口径字段），便于二次分析 |
 | `csv/<group>__<category>.csv` | 按榜单拆分的 318 个 CSV（**全量**，不受时间窗口影响） |
 
@@ -70,7 +70,7 @@ docker compose up -d
 |---|---|
 | ⏱ **时间窗口（全局）** | 顶栏选择器：**1 / 3 / 6 / 12 个月 / 全部** + 自定义（1–36 个月），默认 **3 个月**。状态由单一真源管理，同步到 `localStorage["hfui.win"]` 与 hash（`#win=3` / `#win=all`），分享链接即分享窗口视角。六个 tab 统一按「表集合 → 视图」过滤，页头显示「有效基础 N/M 张榜 · 窗口外 X 张」；窗口外数据不静默消失（计数/折叠/横幅） |
 | 📊 能力排行 Top30 | **三级下拉筛选**：分组（8 组：HF 6 组 + LLM Stats + OpenRouter）→ 榜单（318 张，支持关键词过滤；按顶栏时间窗口显示「有效基础」）→ 显示条数（Top10/30/全部）；名次条形图 + 完整表 + 指标/日期/来源/口径说明；⚠️ 陈旧榜、CI 重叠、越低越好、自报未审计等标记；导出 CSV、复制直链 |
-| 🎯 任务执行 Top10 | **下拉选择 5 大任务** → 合成 Top10（平均名次 + 入选榜数 + 逐榜证据，可点击跳转）；单榜突出未达门槛名单；补充证据榜前三 |
+| 🎯 任务场景 Top30 | **场景选择器**（可搜索）→ 合成 Top30（平均名次 + 入选榜数 + 逐榜证据，可点击跳转）；达标不足 30 个时按实际行数展示并标注；单榜突出未达门槛名单；补充证据榜前三 |
 | 🧭 派工速查 | 40 个任务场景 → 首选/第2/第3 + 数据日期 + 信号性质 + 备注；按信号性质筛选、关键词搜索、导出 CSV |
 | 🔀 **双源对照** | **HF × LLM Stats 同基准交叉验证**：覆盖度（HF 861 / LS 327 / 共同 150 个模型，另有 OpenRouter 469）+ 15 组配对总览（Spearman ρ）+ 逐模型名次对照（Δ名次）；导出 CSV。OpenRouter 首期不配对 |
 | 🔍 模型查询 | 输入模型名（1738 个模型，支持模糊匹配）→ 上榜次数、前 3/前 10 次数、平均名次、逐榜表现；**支持双模型对比**（名次差 + 逐榜并排） |
@@ -84,7 +84,7 @@ docker compose up -d
 界面右上角「🔄 一键更新数据」：
 
 1. 弹窗选择要重拉的分组（默认 = LMArena + HF 官方基准 + **LLM Stats** + **OpenRouter**，约 2–5 分钟）；
-2. 显示逐步进度与实时日志（拉取 → 重建报告 → 重建派工表 → 重建五大任务榜 → 重建界面数据）；
+2. 显示逐步进度与实时日志（拉取 → 重建报告 → 重建派工表 → 重建任务场景榜 → 重建界面数据）；
 3. 完成后自动刷新页面。
 
 命令行等价方式：
@@ -129,7 +129,7 @@ llm-rankings/
 │   ├── data.json              #   同上（JSON 版，便于排查）
 │   ├── serve_ui.py            #   本地服务：静态托管 + 一键更新 API（--host 0.0.0.0 供容器使用）
 │   └── preview/               #   界面截图
-├── build_ui_data.py           # raw/*.json → ui/data.js（含五大任务 Top10 与双源对照程序化重算）
+├── build_ui_data.py           # raw/*.json → ui/data.js（含任务场景 Top30 与双源对照程序化重算）
 ├── refresh_data.py            # 一键更新管线：重拉数据 → 重建报告/派工表/界面数据
 ├── fetchers/                  # 各组取数脚本（PEP 723，可单独 uv run）
 │   ├── fetch_lmarena.py       #   LMArena 全部 22 个 config → arena-text / arena-media
@@ -139,15 +139,16 @@ llm-rankings/
 │   └── fetch_openrouter.py    #   ★OpenRouter：价格目录 + AA 3 指数 + Design Arena 各榜（公开目录，免 key）
 ├── 模型能力排行榜-Top30.md     # 主报告（窗口 3 个月口径：308 张表 / 8530 条；全量 318/8764）
 ├── 任务派工速查表.md           # 派工速查（40 场景）
-├── 五大任务Top10.md           # 五大任务合成榜
+├── 任务场景Top30.md           # 任务场景合成榜（Top30）
 ├── build_report.py            # 报告 + CSV 生成（含双源对照章节）
 ├── build_routing.py           # 派工速查表生成
-├── build_task_matrix.py       # 五大任务 Top10 生成
+├── build_task_matrix.py       # 任务场景 Top30 生成
 ├── fetch_official_bench.py    # 重拉 HF 官方基准榜（按 eval_results 自动发现）
 ├── verify_sample.py           # 独立抽样校验（区分转录错误 vs 上游漂移）
 ├── source_registry.py         # ★数据源单一注册表（分组清单唯一真源，ADR-001；含窗口日期工具 ADR-002）
 ├── task_routes.py             # ★派工 ROUTES 单一真源（40 场景，build_routing / build_ui_data 共用）
-├── task_defs.py               # ★五大任务定义 + Top10 合成单一真源（md 与 UI 共用，含一致性断言）
+├── task_defs.py               # ★任务场景定义 + Top30 合成单一真源（md 与 UI 共用，含一致性断言）
+├── en_labels.py               # ★EN 模式字段单一真源（分组/表名/metric/signal，含「非空且无 CJK」断言）
 ├── inventory.py / family_analysis.py / find_deepseek.py
 ├── raw/                       # 溯源层：8 组原始提取数据（14 个文件，勿手改）
 ├── csv/                       # 318 个 CSV（主报告的机器可读版）
@@ -185,8 +186,8 @@ uv run build_report.py --check             # 只校验（schema/行数/空值/ra
 uv run build_report.py --window-months 3    # 有效数据基础=最近 3 个月（默认）；附录 C 列窗口外表
 uv run build_report.py --window-months 0    # 全量口径（不过滤，318 表）
 uv run build_routing.py --window-months 3    # 派工表按引用榜 as_of 过滤，窗口外行进附录
-uv run build_task_matrix.py --window-months 3  # 五大任务 Top10 只在窗口内榜合成
-uv run task_defs.py --verify               # 校验《五大任务Top10.md》↔ data.json ↔ 重算 Top10 逐项一致
+uv run build_task_matrix.py --window-months 3  # 任务场景 Top30 只在窗口内榜合成
+uv run task_defs.py --verify               # 校验《任务场景Top30.md》↔ data.json ↔ 重算 Top30 逐项一致
 uv run fetch_official_bench.py             # 重新拉取 HF 官方基准榜（写入 raw/official-bench.json）
 uv run fetchers/fetch_lmarena.py           # 重新拉取 LMArena 22 个 config（arena-text/media）
 uv run fetchers/collect_code_bench.py      # 重新拉取代码榜
@@ -208,7 +209,7 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 
 - `raw/*.json` 是**各分组的原始提取结果**（未被报告脚本改动，保留取证记录）。
 - 报告与界面中的每个数字都直接来自 `raw/*.json`，脚本不做任何人工转录或推算。
-- 《五大任务Top10》与 40 场景派工表由脚本**程序化重算**（`build_ui_data.py` / `build_routing.py`），
+- 《任务场景Top30》与 40 场景派工表由脚本**程序化重算**（`build_ui_data.py` / `build_routing.py`），
   数据更新后自动跟着变。
 
 ### LLM Stats 取数的两种传输（同一后端、同一额度池）
@@ -240,7 +241,7 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 3. **空值/名次一致性**：发现并修正了一处「空比较假通过」（校验脚本自身缺陷）；发现 `asr_multilingual` 23 行无官方名次，已在报告中与有名次的行**物理分离**并标注。
 4. **数值合理性**：拦截了 MTEB 聚合中「速度任务吞吐量污染均值」的真实数据 bug（曾使 Top1 达到 9278.96，修正后为 bge-m3 77.75）。
 5. **机器可判定的风险标记**：数据日期距今 >180 天的榜单自动打 **⚠️ 陈旧** 标记（当前 10 张）；无分数行自动分离并告警。
-6. **界面数据一致性**：`build_ui_data.py` 直接消费 `raw/*.json`，五大任务 Top10 与原文逐名一致；一键更新后界面自动重建。
+6. **界面数据一致性**：`build_ui_data.py` 直接消费 `raw/*.json`，任务场景 Top30 与原文逐名一致；一键更新后界面自动重建。
 7. **双源交叉验证（2026-11-11 新增）**：15 组配对中 14 组有可比样本，同基准 Spearman ρ = 0.74–1.00（SWE-Bench Pro / Multilingual / DeepSWE / GPQA / MMLU-Pro / MMMU-Pro / Terminal-Bench 2.0 / ScreenSpot Pro 均 ρ=1.000），
    说明两源在客观基准上高度一致；唯一低相关的是「HF 人类偏好 vs LLM Stats 跨榜综合」的编程能力对照（ρ=0.236），属**口径差异**而非数据错误。
 8. **LLM Stats 数据清洗**：该源对同一模型可能有多个版本/提供方条目（如 Claude Fable 5 出现 3 次同分），管线按模型名**去重后重排名次**（原始 48 条 → 24 个唯一模型），并在表 notes 标注原始条数与去重后条数。
@@ -306,7 +307,7 @@ git clean -fd                       # 清理未跟踪的新文件（谨慎）
 |---|---|
 | 全部源码、Docker/Compose、README、`.gitignore`/`.gitattributes` | `csv/`（318 个 CSV，可由 `raw/` 重建） |
 | `raw/` 全部原始数据与快照（溯源层，数据变更即产生 diff） | `ui/data.js`、`ui/data.json`（`build_ui_data.py` 生成） |
-| 三份 Markdown 交付物（报告 / 派工表 / 五大任务榜） | `archive/`（归档区，可整体删除） |
+| 三份 Markdown 交付物（能力报告 / 派工表 / 任务场景榜） | `archive/`（归档区，可整体删除） |
 | `ui/index.html`、`ui/serve_ui.py`、`ui/preview/*.png` | `__pycache__/`、日志、`.env` 等 |
 
 > 建议每次改完数据管线后 `git add -A && git commit -m "..."`；重新拉数据前先提交，便于对比与回滚。

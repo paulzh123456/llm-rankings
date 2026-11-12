@@ -48,7 +48,8 @@ from source_registry import (  # noqa: E402
     latest_raw_stamp, months_ago, normalize_as_of, parse_stamp, ui_group_order, window_meta,
 )
 from task_routes import ROUTES as ROUTES_SINGLE_SOURCE  # noqa: E402  （派工场景唯一真源）
-from task_defs import TASKS as TASK_DEFS, compute_task, assert_ui_tasks_consistent  # noqa: E402  （任务定义唯一真源）
+from task_defs import TASKS as TASK_DEFS, compute_task, assert_ui_tasks_consistent  # noqa: E402
+import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
 
 TZ = timezone(timedelta(hours=8))
 
@@ -334,7 +335,10 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
                 "id": t.get("category_id"),
                 "group": gid,
                 "name": t.get("category_name") or t.get("category_id"),
+                "name_en": EN.name_en(t.get("category_id") or "",
+                                      t.get("category_name") or t.get("category_id")),
                 "metric": t.get("metric") or "",
+                "metric_en": EN.metric_en(t.get("metric")),
                 "source": t.get("source_name") or "",
                 "url": t.get("source_url") or "",
                 "as_of": as_of,
@@ -397,7 +401,7 @@ def ci_state(rows: list[dict]) -> str:
 
 
 def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
-    """五大任务 Top10 —— 算法与《五大任务Top10.md》共用 `task_defs.compute_task`。
+    """任务场景 Top30 —— 算法与《任务场景Top30.md》共用 `task_defs.compute_task`。
 
     data.js 里存的是**全量口径**（不按窗口裁），窗口过滤由前端在视图期重算；
     两边用同一排序键（avg↑, n↓, 模型名字典序），因此窗口相同时结果逐项一致。
@@ -408,16 +412,19 @@ def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
         boards = []
         for cid, label in task["boards"]:
             t = tables_by_id.get(cid)
-            boards.append({"id": cid, "label": label, "ok": bool(t),
+            # label 是 ASCII slug（前端可用），name 是中文描述名 → name_en 供 EN 模式使用
+            boards.append({"id": cid, "label": label, "label_en": label, "ok": bool(t),
                            "name": t["name"] if t else cid,
+                           "name_en": (t.get("name_en") if t else None) or label,
                            "as_of": t["as_of"] if t else None})
         extras = []
-        for label, cid in task["extras"]:
+        for label, label_en, cid in task["extras"]:
             t = tables_by_id.get(cid)
             if not t:
                 continue
             extras.append({
                 "label": label,
+                "label_en": label_en,
                 "board": cid,
                 "as_of": t["as_of"],
                 "lower": t["lower"],
@@ -427,7 +434,9 @@ def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
         out.append({
             "id": res["id"],
             "title": res["title"],
+            "title_en": res.get("title_en") or res["title"],
             "caliber": res["caliber"],
+            "caliber_en": res.get("caliber_en") or res["caliber"],
             "boards": boards,
             "top": res["top"],
             "single": res["single"],
@@ -451,13 +460,16 @@ def build_routes(tables_by_id: dict[str, dict]) -> list[dict]:
             "board_id": t["id"],
             "board_label": board_label(t["id"]),
             "board_name": t["name"],
+            "board_name_en": t.get("name_en") or board_label(t["id"]),
             "signal": signal,
+            "signal_en": EN.signal_en(signal),
             "note": note,
             "ok": True,
             "as_of": t["as_of"],
             "stale": t["stale"],
             "lower": t["lower"],
             "metric": t["metric"],
+            "metric_en": t.get("metric_en") or EN.metric_en(t["metric"]),
             "ci": ci_state(ranked),
             "top": [{"model": r["m"], "org": r.get("o"), "score": r.get("s")}
                     for r in ranked[:3]],
@@ -520,6 +532,41 @@ def build_stats(tables: list[dict], failed: list[dict]) -> dict:
     }
 
 
+
+def assert_en_fields(data: dict) -> None:
+    """构建期断言：EN 字段必须非空且不含 CJK（EN 模式零中文的底线）。
+
+    Frontend 的消费规则是「`*_en` 为空则回退中文」，所以这里一旦漏译，
+    EN 页立刻露中文 —— 用断言把问题挡在构建期，而不是靠验收时肉眼扫。
+    """
+    bad: list[str] = []
+
+    def need(val, where: str) -> None:
+        if not val:
+            bad.append(f"{where}: 空")
+        elif EN.has_cjk(val):
+            bad.append(f"{where}: 含中文 → {val[:40]}")
+
+    for g in data["meta"].get("groups") or []:
+        need(g.get("title_en"), f"group[{g.get('id')}].title_en")
+        need(g.get("short_en"), f"group[{g.get('id')}].short_en")
+    for t in data["tables"]:
+        need(t.get("name_en"), f"table[{t.get('id')}].name_en")
+        need(t.get("metric_en"), f"table[{t.get('id')}].metric_en")
+    for task in data["tasks"]:
+        need(task.get("title_en"), f"task[{task.get('id')}].title_en")
+        need(task.get("caliber_en"), f"task[{task.get('id')}].caliber_en")
+        for b in task.get("boards") or []:
+            need(b.get("name_en"), f"task[{task.get('id')}].board[{b.get('id')}].name_en")
+        for e in task.get("extras") or []:
+            need(e.get("label_en"), f"task[{task.get('id')}].extra[{e.get('board')}].label_en")
+    for r in data["routes"]:
+        need(r.get("signal_en"), f"route[{r.get('board_id')}].signal_en")
+    if bad:
+        raise SystemExit("[EN 断言失败] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:15]))
+    print(f"  ✓ EN 字段断言通过：{len(data['tables'])} 表 / {len(data['tasks'])} 任务 / "
+          f"{len(data['routes'])} 派工，非空且无 CJK")
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="重建 ui/data.js")
     ap.add_argument("--stamp", default=None,
@@ -542,8 +589,12 @@ def main(argv: list[str] | None = None) -> int:
         "meta": {
             "generated_at": stamp.astimezone(TZ).isoformat(timespec="seconds"),
             "groups": [{"id": gid, "title": title, "short": short,
+                        "title_en": EN.group_title_en(gid),
+                        "short_en": EN.group_short_en(gid),
                         "generated_at": group_meta.get(gid, "")}
                        for gid, title, short in GROUP_ORDER],
+            # 前端兜底用的 signal 译名表（14 组合 + 4 基类）
+            "signal_labels": dict(EN.SIGNAL_EN),
             "window": window_meta(months_ago(stamp.date(), WINDOW_DEFAULT_MONTHS)),
             "stats": build_stats(tables, failed),
             "failed_sources": failed,
@@ -556,6 +607,8 @@ def main(argv: list[str] | None = None) -> int:
     }
     # 构建期断言：data.js 的 tasks 必须与「同一真源重算」逐项一致（QA Minor①）
     assert_ui_tasks_consistent(data["tasks"], by_id)
+    # 构建期断言：EN 字段必须非空且不含 CJK（QA 的 EN 页零中文验收依赖此断言）
+    assert_en_fields(data)
 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     OUT_JS.write_text(

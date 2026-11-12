@@ -90,7 +90,7 @@ STEP_NAMES = {
     **fetch_step_names(),
     "rebuild:report": "重建主报告与 CSV",
     "rebuild:routing": "重建派工速查表",
-    "rebuild:task-matrix": "重建五大任务 Top10",
+    "rebuild:task-matrix": "重建任务场景 Top30",
     "rebuild:ui": "重建界面数据 data.js",
 }
 

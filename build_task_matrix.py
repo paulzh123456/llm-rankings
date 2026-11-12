@@ -2,11 +2,11 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""五大实际任务 × Top10 模型：从 raw/*.json 的对口榜单合成。
+"""任务场景 × Top30 模型：从 raw/*.json 的对口榜单合成。
 
 方法（与 `task_defs.py` 共用同一实现，md 与 UI 必然一致）：
   * 任务定义与合成算法**单一真源** = `task_defs.py`（QA Minor①：曾双份手抄 + 并列决胜不同）；
-  * 每榜取 Top10 切片；模型综合分 = 出现各榜名次的平均值；至少出现在 2 张榜才入选；
+  * 每榜取 Top30 切片（切片深度 = 展示行数，否则 Top30 填不满）；模型综合分 = 出现各榜名次的平均值；至少出现在 2 张榜才入选；
   * 排序键 = (平均名次↑, 入选榜数↓, **模型名字典序**) —— 第三决胜键显式声明；
   * 只报告，不造数：没出现的榜会在「证据」列留空。
 
@@ -23,8 +23,8 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "五大任务Top10.md"
-TOP = 10
+OUT = HERE / "任务场景Top30.md"
+TOP = 30
 
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
@@ -47,7 +47,7 @@ def load() -> dict[str, dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="重建五大任务 Top10")
+    ap = argparse.ArgumentParser(description="重建任务场景 Top30")
     ap.add_argument("--stamp", default=None,
                     help="构建锚定时间（ISO）；默认取 raw/ 最新 generated_at（M4 幂等）")
     ap.add_argument("--window-months", default=str(WINDOW_DEFAULT_MONTHS),
@@ -67,8 +67,8 @@ def main(argv: list[str] | None = None) -> int:
     win_txt = ("全部数据（不过滤）" if cutoff is None
                else f"最近 {window_months} 个月（截止 {cutoff.isoformat()}）")
 
-    lines = ["# 五大实际任务 · Top10 模型", "",
-             f"> **有效数据基础：{win_txt}**。合成方法：每榜取 Top10 切片，"
+    lines = ["# 任务场景 · Top30 模型", "",
+             f"> **有效数据基础：{win_txt}**。合成方法：每榜取 Top{TOP} 切片，"
              "模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选；"
              "并列时依次按「入选榜数↓、模型名字典序」决胜。"
              "窗口外的榜不参与合成，任务因此少榜时显式提示（不静默降级）。", ""]
@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
 
         lines += [f"## {numbered_title(i, task)}", "",
                   f"**口径**：{task['caliber']}　|　**窗口内合成榜**：{n_boards}/{n_total} 张"
-                  f"（全部 Top10 切片）", ""]
+                  f"（全部 Top30 切片）", ""]
         if n_boards < 2:
             miss_txt = "、".join(f"`{c}`" for c in task["boards"] if c[0] not in allowed)
             lines += [f"**⚠️ 窗口内证据不足**：{n_boards} 张榜在窗口内，低于「≥2 榜」合成门槛；"
@@ -121,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
                              f"{'#' + str(v['ev'][0]['rank'])}）")
             lines.append("")
         parts = []
-        for label, cid in task["extras"]:
+        for label, _label_en, cid in task["extras"]:
             t = tables.get(cid)
             if not t or not in_window(t.get("as_of"), cutoff):
                 continue

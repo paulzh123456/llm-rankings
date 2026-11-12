@@ -56,7 +56,7 @@ DEFAULT_GROUPS = registry_default_groups()
 REBUILD = [
     ("rebuild:report", "重建主报告与 CSV", "build_report.py", 600, {"stamp", "window"}),
     ("rebuild:routing", "重建派工速查表", "build_routing.py", 300, {"stamp", "window"}),
-    ("rebuild:task-matrix", "重建五大任务 Top10", "build_task_matrix.py", 300, {"window"}),
+    ("rebuild:task-matrix", "重建任务场景 Top30", "build_task_matrix.py", 300, {"window"}),
     ("rebuild:ui", "重建界面数据 data.js", "build_ui_data.py", 300, {"stamp"}),
 ]
 
@@ -122,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-fetch", action="store_true", help="跳过取数，只重建派生文件")
     ap.add_argument("--window-months", default="3",
                     help="有效数据基础窗口（月，默认 3；0 或 all = 全部）。"
-                         "只影响 md 报告/派工表/五大任务表的生成口径，raw/csv/data.js 始终全量")
+                         "只影响 md 报告/派工表/任务场景表的生成口径，raw/csv/data.js 始终全量")
     args = ap.parse_args(argv)
 
     try:
