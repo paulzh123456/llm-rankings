@@ -56,8 +56,8 @@ from task_defs import (  # noqa: E402
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
 from display_fmt import display_model_name  # noqa: E402  （纯代码名补厂商，见 o1/o3）
 from model_norm import (  # noqa: E402  （归一化唯一真源：日期后缀 / 括号 / 端点变体）
-    NO_STRIP_BASE_RX, is_date_suffix_4, known_base_count, norm_model as _norm_model,
-    register_date_bases, strip_date_suffix as _strip_date_suffix,
+    NO_STRIP_BASE_RX, has_date_suffix, is_date_suffix_4, known_base_count,
+    norm_model as _norm_model, register_date_bases, strip_date_suffix as _strip_date_suffix,
 )
 
 TZ = timezone(timedelta(hours=8))
@@ -485,15 +485,56 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict]) -> dict:
             "h": e["h"],
         })
     models.sort(key=lambda m: (-len(m["e"]), -(m["h"]), m["n"].lower()))
+
+    # ── 仅价格目录存在的模型（QA R12 Minor① / Chief 决定）──
+    # 这些 key 只在 `openrouter_price_catalog` 里出现（`Mistral-Large-2407`、`Codestral-2508` 等），
+    # 不计入任何能力统计（否则价格序号会被当能力名次）。但**必须可检索**，否则用户会以为「查无此模型」。
+    price_tbl = by_id.get(PRICE_BOARD_ID)
+    price_raw: dict[str, dict] = {}
+    if price_tbl:
+        for r in price_tbl["rows"]:
+            k = _norm_model(r.get("m"))
+            if not k:
+                continue
+            e = price_raw.setdefault(k, {"raw": {}, "org": {}})
+            name = str(r.get("m") or "").strip()
+            e["raw"][name] = e["raw"].get(name, 0) + 1
+            v = norm_vendor(r.get("o"))
+            if v:
+                e["org"][v] = e["org"].get(v, 0) + 1
+    price_only = []
+    for k, e in price_raw.items():
+        if k in agg:                       # 有任一能力榜 → 已在 models 里，不重复
+            continue
+        # 名字取「最常见的无日期原始名」（`mistralai/mistral-large` 优于 `…-2407`），
+        # 这样合并进来的多个日期快照展示成基础名，前端再剥掉 `org/` 即可读
+        name = sorted(e["raw"].items(),
+                      key=lambda kv: (-kv[1], has_date_suffix(kv[0].split("/")[-1].lower()),
+                                      -len(kv[0]), kv[0]))[0][0]
+        v = (sorted(e["org"].items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if e["org"] else "other")
+        a = or_attr.get(k) or {}
+        price_only.append({
+            "k": k, "n": name, "v": v,
+            "p": [a.get("price_input"), a.get("price_output")],
+            "c": a.get("context_length"),
+            "aa": [None, None, None],
+            "e": [], "h": 0,
+            "price_only": True,
+        })
+    price_only.sort(key=lambda m: m["n"].lower())
+    models.extend(price_only)
     return {
         "note": ("上榜次数按**不同榜**计数（同一张榜里多个变体只算 1 张，名次取该榜最佳）；"
                  "价格目录的「名次」是输入价升序序号、不代表能力，**不计入**最佳名次与前 N 统计；"
-                 "厂商按跨源 org 多数票归一。"),
+                 "厂商按跨源 org 多数票归一。标记 `price_only` 的条目只在价格目录出现，"
+                 "仅供检索与价格/上下文查看，不参与任何能力统计。"),
         "note_en": ("Board counts are **distinct boards** — multiple variants of the same model "
                     "on one board count once, using that board's best rank. The price catalog's "
                     "`rank` is an input-price ordering, not a capability rank, so it is excluded "
-                    "from best-rank and top-N statistics. Vendor uses cross-source majority vote."),
+                    "from best-rank and top-N statistics. Rows marked `price_only` exist only in "
+                    "the price catalog (searchable, price/context only, never in capability stats)."),
         "price_board": PRICE_BOARD_ID,
+        "counts": {"capability": len(agg), "price_only": len(price_only)},
         "boards": boards,
         "models": models,
     }
@@ -539,12 +580,23 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict) -> None:
                 want_vendor[k][v] = want_vendor[k].get(v, 0) + 1
 
     got = {m["k"]: m for m in stats.get("models") or []}
-    if set(got) != set(want):
-        only_out = sorted(set(want) - set(got))[:5]
-        only_in = sorted(set(got) - set(want))[:5]
-        bad.append(f"模型集合不一致：缺 {len(set(want) - set(got))}（{only_out}）"
-                   f" 多 {len(set(got) - set(want))}（{only_in}）")
-    for k, m in got.items():
+    stat_models = {k: m for k, m in got.items() if not m.get("price_only")}
+    price_models = {k: m for k, m in got.items() if m.get("price_only")}
+    if set(stat_models) != set(want):
+        only_out = sorted(set(want) - set(stat_models))[:5]
+        only_in = sorted(set(stat_models) - set(want))[:5]
+        bad.append(f"模型集合不一致：缺 {len(set(want) - set(stat_models))}（{only_out}）"
+                   f" 多 {len(set(stat_models) - set(want))}（{only_in}）")
+    # price_only 条目：不得出现在能力统计里，且 e 必须为空、h 必须为 0
+    for k, m in price_models.items():
+        if k in want:
+            bad.append(f"{m['n']}: 标了 price_only 但存在能力榜数据")
+        if m.get("e") or m.get("h"):
+            bad.append(f"{m['n']}: price_only 条目不应有榜单/命中（e={len(m.get('e') or [])} h={m.get('h')}）")
+    cnt = stats.get("counts") or {}
+    if cnt.get("capability") != len(want) or cnt.get("price_only") != len(price_models):
+        bad.append(f"counts 不符：{cnt} vs capability {len(want)} / price_only {len(price_models)}")
+    for k, m in stat_models.items():
         e = {bi: rank for bi, rank in m["e"]}
         if e != want.get(k, {}):
             bad.append(f"{m['n']}: 不同榜/最佳名次与重算不一致（{len(e)} vs {len(want.get(k, {}))}）")
@@ -562,7 +614,8 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict) -> None:
     if bad:
         raise SystemExit("[model_stats 断言失败] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:10]))
     print(f"  ✓ model_stats 断言通过：{len(ids)} 张能力榜（已排除价格目录）/ "
-          f"{len(got)} 个模型按不同榜与最佳名次重算一致")
+          f"{len(stat_models)} 个能力模型与 {len(price_models)} 个仅价格目录条目，"
+          f"按不同榜与最佳名次重算一致")
 
 
 NORM_REGRESSION = {
