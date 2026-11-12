@@ -129,9 +129,9 @@
 | R2 | 覆盖度随数据刷新变化 | 全部数字在构建期从 `ui/data.json` 实算，禁止写死；QA 按当日实测对照 |
 | R3 | `meta.vendors` 未就绪时 C 区厂商列缺失 | vendor 可空、降级显示原始 org；不与配色功能强耦合 |
 | R4 | 旧文档/注释仍写「双源」 | 頁签、README、报告口径统一改；ADR-001 作为历史决策保留原文（其 §4 仍成立） |
-| R5 | 归一化规则继续演进（日期快照、YYMM、新别名）导致覆盖数变化 | 构建期 `assert_norm_model_safe` + `assert_crosssource_consistent`（A1–A3）自动回归；文档数字以 §8 为准，禁止把任何快照数字写进代码 |
+| R5 | 归一化规则继续演进（日期快照、YYMM、新别名）导致覆盖数变化 | 构建期 `assert_norm_model_safe` + `assert_crosssource_consistent`（A1–A3）自动回归；文档数字以 §9.1 当前列为准，禁止把任何快照数字写进代码 |
 
-## 8. 交付期修订（2026-11-12 22:50，权威口径）
+## 8. 交付期修订（2026-11-12 22:50，阶段口径；现已被 §9 取代）
 
 后续 QA/Backend 对归一化做了增强，`ui/data.json` 的 `crosssource` 实测值更新如下（本次通过 `uv run python` 直接读 `ui/data.json` 复核，非引用汇报）：
 
@@ -166,43 +166,55 @@
 
 **验收结论**：QA R11 `42c6081` 记录「YYMM 残余扫描未覆盖」为 Fail(Major)，Backend `b954dad` 修复后断言通过、输出哈希零变化；`--verify` 50/50、`build_report --check` exit 0、`--no-fetch` 双跑 4 产物 SHA256 全 SAME。本设计文档据此更新并提交，工作区不留 `M`。
 
-## 9. R13 全量重抓后（2026-11-13 01:04，**当前权威**）
+## 9. R13 全量重抓后（2026-11-13，**当前权威**）
 
-Backend `02bfce2`：5 个 fetcher 默认 `--top 0`（全量），报告/UI 仍按 Top30 展示；全量重抓 343s、6 源全 ok。以下数字由 Architect 直接读 `ui/data.json` / `ui/data.js` 实测复核（`archive/probe-data-size-2026-11-13.py`、`archive/probe-model-stats-2026-11-13.py`），非引用汇报。
+Backend `02bfce2`（首次全量）→ `4d39fc0`（补修 7 张被自身切片的表后二次重抓）；QA `docs/QA-R13c-2026-11-13.md` 独立复核通过。数字由 Architect 直接读 `ui/data.json` / `ui/data.js` 复核（`archive/probe-data-size-2026-11-13.py`、`archive/probe-core-rows-split-2026-11-13.py`），非引用汇报。
 
-### 9.1 规模与覆盖度
+### 9.1 规模与覆盖度（三阶段）
 
-| 项 | §8 值（Top30 时代） | **R13 当前值** |
-|---|---:|---:|
-| raw 表数 / 行数 | 318 / 8,764 | **318 / 38,643**（4.4×） |
-| 恰好 30 行的表 | 234 | **13** |
-| 能力模型 / `model_stats.models` / price_only | 1,027 / 1,194 / 167 | **1,577 / 1,698 / 121** |
-| `meta.stats.n_models` | 1,755 | **2,494** |
-| HF / LS / OR 模型数 | 862 / 322 / 369 | **1,400 / 387 / 367** |
-| OR 目录 slug | 469 | **468** |
-| HF∩LS / HF∩OR / LS∩OR | 165 / 159 / 151 | **242 / 193 / 167** |
-| 三源共同 / ≥2 源（C 区行数） | 116 / 243 | **146 / 310** |
-| 仅 HF / 仅 LS / 仅 OR | 654 / 122 / 175 | **1,111 / 124 / 153** |
-| 窗口 3 个月 | 308 表 / 8,530 行 | **308 表 / 38,401 行**（表数不变） |
-| `data.js` / `data.json` | 2.81MB / — | **8,453,048 B / 8,452,953 B（≈8.06 MiB）** |
+| 项 | §8 Top30 时代 | R13 首次全量 | **R13c 当前权威（`4d39fc0`）** |
+|---|---:|---:|---:|
+| raw 表数 / 行数 | 318 / 8,764 | 318 / 38,643 | **318 / 39,621** |
+| 恰好 30 行的表 | 234 | 13 | **6**（QA 逐张取证：audio 快照 3、rh_* 源结构 2、openvlm 停更 1） |
+| 能力模型 / `model_stats.models` / price_only | 1,027 / 1,194 / 167 | 1,577 / 1,698 / 121 | **2,010 / 2,130 / 120** |
+| `meta.stats.n_models` | 1,755 | 2,494 | **3,018** |
+| HF / LS / OR 模型数 | 862 / 322 / 369 | 1,400 / 387 / 367 | **1,844 / 387 / 367** |
+| OR 目录 slug | 469 | 468 | **468** |
+| HF∩LS / HF∩OR / LS∩OR | 165 / 159 / 151 | 242 / 193 / 167 | **253 / 195 / 167** |
+| 三源共同 / ≥2 源（C 区行数） | 116 / 243 | 146 / 310 | **147 / 321** |
+| 仅 HF / 仅 LS / 仅 OR | 654 / 122 / 175 | 1,111 / 124 / 153 | **1,543 / 114 / 152** |
+| 窗口 3 个月 | 308 / 8,530 | 308 / 38,401 | **308 表 / 39,048 行**（表数不变） |
+| `data.js` / `data.json` | 2.81MB / — | 8,453,048 / 8,452,953 B | **8,641,569 B / 8,641,472 B（≈8.24 MiB，hash `27B0068BE63E`）** |
 
-- `crosssource.models[]` **310 行**；`model_stats.tasks.defs` **50 条**，`models[]` 中带 `t` 任务行的 **267** 个。
-- `failed_sources` 仍 17（源方无可用榜单，如实保留）；official 7 个 dataset 拉取失败入库说明；LLM Stats `rankings` 上限 50、`scores` 已翻页取全（cap 5000）；OR AA/DA 受目录可得范围限制。
-- 构建期全断言（归一化 / crosssource A1–A3 / model_stats / `n==不同榜数` / EN）通过；`--verify` 50/50、`build_report --check` exit 0、全链两跑幂等（Backend `02bfce2` 证据）。
+- `crosssource.models[]` **321 行**；`model_stats.tasks.defs` **50 条**，`models[]` 中带 `t` 任务行的 **267** 个（QA R13c 与 `compute_task` 0 差异）。
+- `failed_sources` 仍 17；official 7 个 dataset 拉取失败入库说明；LLM Stats `rankings` 上限 50、`scores` 已翻页取全（cap 5000）；OR AA/DA 受目录可得范围限制。
+- 构建期全断言（归一化 / crosssource A1–A3 / model_stats / `n==不同榜数` / EN）通过；`--verify` 50/50、`build_report --check` exit 0、全链两跑幂等（`27B0068BE63E` 不变；QA R13c 证据）。
 
 ### 9.2 抽查基准（口径不变，数值随数据刷新变化）
 
 §4 规则 6 A4 的结论继续有效：**抽查值只是外部验收基线，不写进构建断言**；R13 后应按 `model` 显示名重新定位并由 QA 独立复算，不得沿用 §8 的 120/11/23、11、113、6 等旧值。别名防翻倍仍由 `assert_crosssource_consistent` A1 的按 `t["id"]` 重算兜住。
 
-### 9.3 体积决策（越过 §4 规则 4 的 >3.5MB 评估线）
+### 9.3 体积决策（gzip 必要但不充分 → 分片为云端硬前置）
 
-实测体积构成：`tables` **7,957,055 B（94%）**、`meta` 715,140 B（内含 `model_stats`）、`tasks` 465,827 B、`crosssource` 186,065 B、`routes` 34,377 B、`headlines` 16,527 B。体积来自全量 `tables[].rows`，不是跨源视图本身。
+**实测事实（QA/DevOps 更正后）**：本地 `data.js` 8,641,569 B 无 `Content-Encoding`；QA 早报的「252KB」是 `index.html` 的 navigation transferSize，误当 data.js，已更正。`gzip -9` → **1,770,583 B（20.5%）**，`index.html` 251,797→76,151 B。按云端实测 0.26MB/s：裸传 ≈33s、gzip 后仍 ≈6.9s，**均不满足 <2s**。本地 localhost 快（load 456ms、data.js 225ms）与 `file://` Node 代理解析 402ms 只说明本地可接受，**不能作云端证据**。
 
-**决策：先测量、再条件式分块，不在本轮直接改架构**：
-1. **验收门槛**：由 QA/Frontend 在 `http://127.0.0.1:8765` 与 `file://` 各测首屏可交互时间（首屏含 8MB 解析）；**两处均 <2s → 本轮不拆**，仅记录体积；任一 ≥2s → 启动分块。
-2. **若需分块，首选方案**：`data.js` 保留 `meta/routes/headlines/tasks/crosssource`（约 1.4MB），`tables` 按**分组**拆成 `data/tables-<group>.js`，用**动态 `<script>` 注入**而不是 `fetch`——`file://` 静态模式禁用 fetch，script 标签两模式都可用；chunk 注入后仍 append 进 `window.__LLM_DATA__.tables`，保持 Frontend 消费形状不变。能力榜默认只加载所选分组；「显示全部」/模型查询跨组时按需补载。
-3. **硬约束**：分块后 `build_ui_data.py` 必须把 chunk 纳入 `--no-fetch` 幂等断言；`serve_ui.py` 的静态白名单与 `docs/DEPLOY-CLOUD-security.md` §3.3 的 PUBLIC_READONLY 正向白名单需追加 `data/*.js`；Docker 镜像与 bind mount 覆盖新文件；QA 重跑双通道（HTTP + `file://`）。
-4. **云端提示**（当前用户要求不同步云端）：8MB 经 Tailscale Funnel / 0.26MB·s⁻¹ 链路约 30s 首屏，**未来同步云端前必须完成分块或 CDN 化**；否则公开体验不可接受。此项交 Chief/DevOps 排期，不阻塞本地交付。
-5. **不做**：不为减体积回退 `--top 0`（用户要求全量数据基础）；不删 `raw_names`（QA 硬性可核对要求）；不把全量行搬去服务端接口（破坏离线模式与既有生成契约）。
+**Chief 定案**：gzip 现在落地（`serve_ui.py::_file`，默认/只读模式一致，预压缩缓存 + `Vary`/ETag/正确 `Content-Length`）；分片/懒加载列为**用户批准同步云端前必须完成**的前置项，不做「不拆只记录」假设。
 
-**回滚**：分块属新增构建产物，`git reset --hard` 到 R13 提交即回到单文件；`raw/` 全量数据不受任何分块影响（窗口仍是派生视图，ADR-002 不变）。
+**分片方案（按单表，不按分组——实测后修正 §9 初版）**：
+- 体积构成：`tables[].rows` 是 8.64MB 的主体；`meta/tasks/routes/headlines/crosssource` 加 **tables 元数据（去 rows）** = **1,596,548 B / gzip 285,667 B**；单表 rows 最大 **88,270 B**（`openrouter_price_catalog`）、中位 **12,293 B**，318 表合计 7,042,380 B。
+- 关键依据：**能力榜一次只渲染一张表**；任务榜/模型查询/多源对照所需数据已在构建期预计算进 `meta.model_stats` / `tasks` / `crosssource`，不需要 `tables[].rows`。因此按**单表**懒加载即可，首屏 = core（gzip 285,667 B）+ 1 张表 rows（最大 88,270 B，gzip 后更小）≈ **<0.4MB → 按 0.26MB/s ≈1.4s，达 <2s**；按组切分仍会让首屏背 1.16MB（arena-text 组 gzip），故不采用。
+- 形态：`ui/data/rows/<table-id>.js` 内容为 `window.__LLM_ROWS__["<id>"]=[...]`；**动态 `<script>` 注入**，不用 `fetch`（`file://` 禁 fetch，script 两模式都可用）；URL 用**相对路径**（Funnel 子路径 `/llm-rankings/` 下可解析，别写 `/data/...`）；加载后仍回填 `window.__LLM_DATA__.tables[].rows`，Frontend 消费形状不变；加载中的表显示占位，已加载表内存缓存。
+- 不做：不回退 `--top 0`、不删 `raw_names`、不把全量行搬服务端接口（破坏离线与既有生成契约）、不引入前端框架/打包器。
+
+### 9.4 上云前置任务清单（Architect 与 DevOps 对齐，Chief 批准后执行）
+
+| # | 任务 | owner | 验收标准 |
+|---|---|---|---|
+| 1 | `serve_ui.py` gzip（现在做，本地先行） | DevOps | `data.js`/`data.json`/`index.html` 在 `Accept-Encoding: gzip` 下返回 `Content-Encoding: gzip`、解码哈希与原文一致、无 gzip 客户端仍得原文、默认与 `PUBLIC_READONLY` 两模式一致、console 0 error；变更提交但**不重建云端镜像** |
+| 2 | chunk 构建产物 | Backend | `build_ui_data.py` 输出 core `data.js`（无 rows）+ 318 个 `ui/data/rows/<id>.js`；`--no-fetch` 双跑**全部产物**逐字节相同；`--verify` 50/50、全断言不过不改数据语义 |
+| 3 | 前端懒加载器 | Frontend | 选表→注入对应 script→渲染；深链直达、窗口切换、模型查询/多源对照/任务页不回归；`file://` 与 HTTP 双通道实测；console 0 error |
+| 4 | 服务与公开面白名单 | Backend（serve_ui）+ Architect（安全文档复核） | 正向白名单追加 `data/rows/*.js`（前缀 + `relative_to` 防穿越）；`docs/DEPLOY-CLOUD-security.md` §3.3 与 `docs/DEPLOY-CLOUD-plan.md` §3 同步；gzip 分支覆盖新 `.js` chunk；PUBLIC_READONLY 行为矩阵不变 |
+| 5 | 镜像与发布 | DevOps | `COPY . /app` 与 bind mount 覆盖 `ui/data/`；镜像传输仍走本机构 build→save→scp→load（服务器不 --build）；容器内 `source_registry.py` 自检 8 组；不碰 tmeet-ui 8787 / dsh-web 3080 |
+| 6 | 验收与门槛 | QA + Chief | 云端 Funnel **实测首屏 <2s**（资源级 timing，含 core + 首表 chunk，gzip 生效）；HTTP/`file://` 双通道功能回归；「用户批准同步」为执行闸门，未批准前云端维持旧镜像、不宣称达标 |
+
+**回滚**：分片是新增构建产物，`git reset --hard` 到分片前提交即回单文件；`raw/` 全量数据不受任何分片影响（窗口仍是派生视图，ADR-002 不变）。gzip 是服务端可选优化，关闭 `Accept-Encoding` 即回原字节流。
