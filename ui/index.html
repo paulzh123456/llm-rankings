@@ -3372,7 +3372,8 @@ function renderCrossModels(cs) {
   }).join("");
   $("crossModels").innerHTML = rows.length
     ? '<div class="small muted" style="margin-bottom:6px">' + T("cross.modelsCount", { n: rows.length }) + "</div>" +
-      "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>"
+      "<div class='scroll-x'><table class='data'>" + head + "<tbody>" + body + "</tbody></table></div>" +
+      '<div class="small muted" style="margin-top:8px">' + T("cross.variantsNote") + "</div>"
     : '<div class="empty">' + T("cross.modelsEmpty") + "</div>";
 }
 function renderCrossDetail() {
