@@ -32,6 +32,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 from source_registry import latest_raw_stamp, parse_stamp  # noqa: E402
 from task_routes import ROUTES, months_ago, split_routes  # noqa: E402
+from display_fmt import score_formatter  # noqa: E402
 
 WINDOW_DEFAULT = 3
 
@@ -79,15 +80,6 @@ def ci_note(rows: list[dict]) -> str:
         return ""
     overlap = not (ca[1] < cb[0] or cb[1] < ca[0])
     return "　⚠️ 与第2名CI重叠（谁第一不显著）" if overlap else "　✓ 与第2名CI分离（第一显著）"
-
-
-def fmt(v) -> str:
-    if v is None:
-        return "—"
-    if isinstance(v, (int, float)):
-        s = f"{v:.4f}".rstrip("0").rstrip(".")
-        return s or "0"
-    return str(v)
 
 
 def esc(s, limit: int = 60) -> str:
@@ -164,6 +156,7 @@ def main(argv: list[str] | None = None) -> int:
         if not rows:
             lines.append(f"| {esc(r['task'])} | —（未收录） | — | — | {r['signal']} | {esc(r['note'])} |")
             continue
+        fmt = score_formatter(t)      # 精度按表判定（价格自适应 / 0–1 表 3 位 / 其余 1 位）
         top = "；".join(f"{x['model']} ({fmt(x['score'])})" for x in rows[:1])
         rest = "；".join(f"{x['model']} ({fmt(x['score'])})" for x in rows[1:3]) or "—"
         lines.append(

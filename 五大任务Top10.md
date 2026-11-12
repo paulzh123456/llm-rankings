@@ -22,7 +22,7 @@
 | 10 | Claude Opus 4.7 (High) | 8.5 | 2 | text_style_control_english#7 · text_instruction_following#10 |
 
 **补充证据（跨命名体系，不作合成）**：
-- **英文主切片 前三**：Gemini 4 Carbon (High)（1530.831704478223）；Gemini 4 Argon (High)（1529.0920709801771）；Claude Opus 5.5 (High)（1520.6949926429081）
+- **英文主切片 前三**：Gemini 4 Carbon (High)（1530.8）；Gemini 4 Argon (High)（1529.1）；Claude Opus 5.5 (High)（1520.7）
 
 ---
 
@@ -44,7 +44,7 @@
 | 10 | Gemini 3.7 Flash (High) | 8.5 | 2 | text_chinese#8 · text_style_control_chinese#9 |
 
 **补充证据（跨命名体系，不作合成）**：
-- **中文主切片 前三**：Gemini 4 Carbon (High)（1614.0814790836253）；Gemini 4 Argon (High)（1606.0243012583273）；Claude Fable 5.1 (Max)（1580.4362581439757）
+- **中文主切片 前三**：Gemini 4 Carbon (High)（1614.1）；Gemini 4 Argon (High)（1606.0）；Claude Fable 5.1 (Max)（1580.4）
 
 ---
 
@@ -67,9 +67,9 @@
 - mindlab-research/Macaron-V1.1（hkust-nlp-toolathlon#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **Search Arena 偏好 前三**：Qwen3.8-Max（1259.7846063797126）；GPT-5.6 Sol (xHigh)（1257.8409818653483）；Claude Opus 4.6 (Search)（1251.67354288363）
-- **Search 事实性偏好 前三**：GPT-5.6 Sol (xHigh)（1249.491486193739）；GPT-5.5 (Search)（1246.2946904524906）；Qwen3.8-Max（1242.921628040891）
-- **Agent 真实会话 IPS 前三**：Claude Opus 5.5 (Max)（0.1995562589597002）；Gemini 4 Carbon (High)（0.1663061302907077）；Claude Sonnet 5.5 (Max)（0.15994371740491212）
+- **Search Arena 偏好 前三**：Qwen3.8-Max（1259.8）；GPT-5.6 Sol (xHigh)（1257.8）；Claude Opus 4.6 (Search)（1251.7）
+- **Search 事实性偏好 前三**：GPT-5.6 Sol (xHigh)（1249.5）；GPT-5.5 (Search)（1246.3）；Qwen3.8-Max（1242.9）
+- **Agent 真实会话 IPS 前三**：Claude Opus 5.5 (Max)（0.200）；Gemini 4 Carbon (High)（0.166）；Claude Sonnet 5.5 (Max)（0.160）
 
 ---
 
@@ -97,8 +97,8 @@
 - mindlab-research/Macaron-V1-Coding-Venti（swe-bench-swe-bench-verified#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **行业·商业/金融偏好切片 前三**：Gemini 4 Argon (High)（1520.26516889654）；Gemini 4 Carbon (High)（1519.4439476584816）；Claude Opus 5 (Max)（1498.8545507926867）
-- **综合知识 MMLU-Pro 前三**：internlm/Intern-S2-Preview-397B（89.75）；FINAL-Bench/Darwin-180B-RSI（88.12）；MiniMaxAI/MiniMax-M2.1（88）
+- **行业·商业/金融偏好切片 前三**：Gemini 4 Argon (High)（1520.3）；Gemini 4 Carbon (High)（1519.4）；Claude Opus 5 (Max)（1498.9）
+- **综合知识 MMLU-Pro 前三**：internlm/Intern-S2-Preview-397B（89.8）；FINAL-Bench/Darwin-180B-RSI（88.1）；MiniMaxAI/MiniMax-M2.1（88.0）
 
 ---
 
@@ -125,7 +125,7 @@
 - mindlab-research/Macaron-V1.1（hkust-nlp-toolathlon#3）
 
 **补充证据（跨命名体系，不作合成）**：
-- **Agent 真实会话 IPS 前三**：Claude Opus 5.5 (Max)（0.1995562589597002）；Gemini 4 Carbon (High)（0.1663061302907077）；Claude Sonnet 5.5 (Max)（0.15994371740491212）
-- **TB 2.0（上一代）前三**：mindlab-research/Macaron-V1-Venti（87.6）；zai-org/GLM-5.1（69）；INCModel3/GLM-5.1-MXFP4-Mixed-CT-AutoRound（69）
+- **Agent 真实会话 IPS 前三**：Claude Opus 5.5 (Max)（0.200）；Gemini 4 Carbon (High)（0.166）；Claude Sonnet 5.5 (Max)（0.160）
+- **TB 2.0（上一代）前三**：mindlab-research/Macaron-V1-Venti（87.6）；zai-org/GLM-5.1（69.0）；INCModel3/GLM-5.1-MXFP4-Mixed-CT-AutoRound（69.0）
 
 ---

@@ -33,6 +33,7 @@ from source_registry import (  # noqa: E402
     parse_stamp, parse_window_spec,
 )
 from task_defs import TASKS, compute_task, numbered_title  # noqa: E402
+from display_fmt import score_formatter  # noqa: E402
 
 
 def load() -> dict[str, dict]:
@@ -124,7 +125,8 @@ def main(argv: list[str] | None = None) -> int:
             t = tables.get(cid)
             if not t or not in_window(t.get("as_of"), cutoff):
                 continue
-            tops = "；".join(f"{r['model']}（{r['score'] if r['score'] is not None else '—'}）"
+            sfmt = score_formatter(t)   # 精度按表判定（价格自适应 / 0–1 表 3 位 / 其余 1 位）
+            tops = "；".join(f"{r['model']}（{sfmt(r['score'])}）"
                              for r in (t.get("rows") or [])[:3])
             parts.append(f"- **{label}**：{tops}")
         if parts:

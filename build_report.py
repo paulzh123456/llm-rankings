@@ -40,6 +40,11 @@ from source_registry import (  # noqa: E402
     parse_stamp, report_group_order, report_title as registry_title,
     source_notes, vendors,
 )
+# 数值展示精度（三档：价格自适应 / 整表 0–1 用 3 位 / 其余 1 位）
+# 真源在 display_fmt.py，与 ui/index.html 的 scoreFormatter 一一对应
+from display_fmt import (  # noqa: E402,F401
+    fmt_adaptive, fmt_score, fmt_score3, is_price_table, score_formatter, table_all_below_one,
+)
 
 TZ = timezone(timedelta(hours=8))
 
@@ -135,13 +140,10 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
     return tables, warnings, failed
 
 
-def fmt_score(v) -> str:
-    if v is None:
-        return "—"
-    if isinstance(v, (int, float)):
-        s = f"{v:.4f}".rstrip("0").rstrip(".")
-        return s if s else "0"
-    return str(v)
+# ── 数值展示精度：三档规则已抽到 display_fmt.py（build_report / build_routing /
+#    build_task_matrix 共用唯一真源，与 ui/index.html 的 scoreFormatter 一一对应）──
+#   1. 价格类表 → 自适应；2. 整表分数 ∈ [-1,1] → 3 位小数；3. 其余 → 1 位小数
+#   名次/条数/票数/CI/参数/Δ 不走这里；CSV 导出保留 raw 原始精度。
 
 
 def md_escape(s) -> str:
@@ -182,6 +184,7 @@ def freshness_note(as_of, today: "datetime | None" = None) -> str:
 def table_to_markdown(tbl: dict, note_extra_limit: int = 3,
                       today: "datetime | None" = None) -> str:
     rows = tbl["_rows"]
+    fmt = score_formatter(tbl)          # 本表的展示精度（价格 / 0–1 表 / 1 位小数）
     out: list[str] = []
     out.append(f"### {tbl.get('category_name') or tbl.get('category_id')}")
     out.append("")
@@ -217,7 +220,7 @@ def table_to_markdown(tbl: dict, note_extra_limit: int = 3,
     for r in ranked:
         out.append(
             f"| {r.get('rank')} | {md_escape(r.get('model'))} | "
-            f"{md_escape(r.get('organization') or '—')} | {fmt_score(r.get('score'))} | "
+            f"{md_escape(r.get('organization') or '—')} | {fmt(r.get('score'))} | "
             f"{md_escape(_extra(r) or '—')} |"
         )
     out.append("")
@@ -340,9 +343,10 @@ def build_headlines(tables: list[dict]) -> str:
             out.append(f"| {label} | — | — | — | 未收录 |")
             continue
         used += 1
+        fmt = score_formatter(t)
         cells = []
         for r in t["_rows"][:3]:
-            cells.append(f"{md_escape(r.get('model'))} ({fmt_score(r.get('score'))})")
+            cells.append(f"{md_escape(r.get('model'))} ({fmt(r.get('score'))})")
         while len(cells) < 3:
             cells.append("—")
         out.append(f"| {label} | " + " | ".join(cells) + f" | {t.get('as_of') or '—'} |")
@@ -412,6 +416,7 @@ def build_crosssource(tables: list[dict]) -> str:
             f"{'—' if rho is None else f'{rho:.3f}'} | {h.get('as_of') or '—'} / {l.get('as_of') or '—'} |"
         )
         if matched:
+            hf_fmt, ls_fmt = score_formatter(h), score_formatter(l)
             lines = [f"### {label}", "",
                      f"- HF 榜：{h.get('category_name')}（{len(hmap)} 个模型，{h.get('as_of') or '—'}）",
                      f"- LLM Stats 榜：{l.get('category_name')}（{len(lmap)} 个模型，{l.get('as_of') or '—'}）",
@@ -421,8 +426,8 @@ def build_crosssource(tables: list[dict]) -> str:
                      "|---|---:|---:|---:|---:|---:|"]
             for hr, lr in matched:
                 lines.append(
-                    f"| {md_escape(hr.get('model'))} | {hr['rank']} | {fmt_score(hr.get('score'))} | "
-                    f"{lr['rank']} | {fmt_score(lr.get('score'))} | {hr['rank'] - lr['rank']:+d} |"
+                    f"| {md_escape(hr.get('model'))} | {hr['rank']} | {hf_fmt(hr.get('score'))} | "
+                    f"{lr['rank']} | {ls_fmt(lr.get('score'))} | {hr['rank'] - lr['rank']:+d} |"
                 )
             lines.append("")
             detail_md.append("\n".join(lines))
@@ -501,7 +506,11 @@ def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
         "（指标口径、评测集、时间点都不同）。"
     )
     out.append(
-        "3. 分数列保留榜单原始数值（未做单位换算）；`—` 表示来源未提供该字段。"
+        "3. **分数列统一展示精度**（按表判定，与 UI 完全一致）：默认 **1 位小数**；"
+        "**价格类表**用自适应小数（USD/1M 可低到 `0.006`，固定 1 位会把低价截成 `0.0`）；"
+        "**整表分数都落在 0–1 的表**用 **3 位小数**（如 Agent IPS 分 `0.191`，用 1 位会压成一片相同数字、看不出差别）。"
+        "名次 / 条数 / 票数 / CI / 参数 / 相对 Δ 仍为整数或原语义；"
+        "**未做任何单位换算**，完整原始精度见 `csv/` 导出。`—` 表示来源未提供该字段。"
     )
     out.append(
         "4. 每类榜单取前 30 名；**原始榜单不足 30 个模型的**，全量收录并在该表「口径/说明」中写明实际数量。"
