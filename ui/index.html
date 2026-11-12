@@ -143,9 +143,12 @@ main{padding:14px 22px 60px;max-width:1560px;margin:0 auto}
 .bar-main{position:relative;background:#f1f3f9;border-radius:8px;height:30px;overflow:hidden;display:flex;align-items:center}
 .bar-fill{position:absolute;inset:0 auto 0 0;border-radius:8px;
   background:linear-gradient(90deg,#6366f1,#a78bfa);opacity:.9}
-.bar-row.top1 .bar-fill{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
-.bar-row.top2 .bar-fill{background:linear-gradient(90deg,#64748b,#94a3b8)}
-.bar-row.top3 .bar-fill{background:linear-gradient(90deg,#b45309,#d97706)}
+.bar-row.top1 .bar-rank{color:#b45309}
+.bar-row.top2 .bar-rank{color:#475569}
+.bar-row.top3 .bar-rank{color:#9a3412}
+.vendor-legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:2px 0 10px;font-size:11.5px;color:#475569}
+.vendor-chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.vendor-chip i{width:9px;height:9px;border-radius:3px;display:inline-block}
 .bar-label{position:relative;z-index:1;padding:0 10px;font-size:12.5px;font-weight:600;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#111827}
 .bar-val{font-variant-numeric:tabular-nums;font-weight:700;font-size:12.5px;text-align:right;color:#111827}
@@ -347,16 +350,13 @@ details.tech .kv{margin-top:0}
 
   <section class="panel" id="panel-task" hidden>
     <div class="card filters">
-      <label class="field"><span data-i18n="task.filter">筛选场景</span><input id="taskQuery" data-i18n-ph="task.filterPh" placeholder="如：写作 / 代码 / 数学 / 翻译" autocomplete="off"></label>
+      <label class="field grow"><span data-i18n="task.filter">筛选场景</span><input id="taskQuery" data-i18n-ph="task.filterPh" placeholder="如：写作 / 代码 / 数学 / 翻译" autocomplete="off"></label>
       <label class="field grow"><span data-i18n="task.pick">① 选择任务</span><select id="taskSel"></select></label>
-      <div class="field" style="align-self:center">
-        <span class="muted small" data-i18n-html="task.method">合成方法：每榜取 Top10 切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选</span>
-      </div>
     </div>
     <div id="taskInfo"></div>
     <div class="grid-2">
       <div class="card"><h3 data-i18n="task.chartTitle">📈 综合名次条形图（越短越好）</h3><div class="chart" id="taskChart"></div></div>
-      <div class="card"><h3 data-i18n="task.boardsTitle">🧩 合成用的榜单</h3><div id="taskBoards"></div></div>
+      <div class="card"><h3>💡 <span data-i18n="task.explainTitle">这个任务在说什么？</span></h3><div id="taskNotes"></div></div>
     </div>
     <div class="card">
       <div class="card-head"><h3 data-i18n="task.tableTitle">🏆 任务执行 Top30</h3>
@@ -576,15 +576,27 @@ var I18N = {
     "cap.colExtra": "附加信息",
     "cap.truncNote": "仅显示前 {shown} 条（由上方「显示条数」控制）；完整 {total} 条请用「导出 CSV」。",
     "cap.moreChips": "+{n} 项",
+    "cap.vendorOther": "其他",
+    "cap.vendorMore": "其他 {n} 家",
     "cap.noneInWindow": "当前窗口内没有可显示的榜单（窗口 {win}；窗口外 {n} 张，可切「全部」查看）",
     "price.free": "免费",
     "task.filter": "筛选场景",
     "task.filterPh": "如：写作 / 代码 / 数学 / 翻译 / 数据分析",
     "task.noMatch": "没有匹配的任务场景",
     "task.pick": "① 选择任务",
-    "task.method": "合成方法：每榜取前 30 名切片 → 模型综合分 = 各对口榜名次的平均值；<b>至少 2 张榜</b>才入选",
+    "task.method": "每张对口榜取<b>前 30 名</b>作为切片，同一张榜里同名模型只算最好的一次成绩；把各榜的名次取平均，就是模型的综合分。",
     "task.chartTitle": "📈 综合名次条形图（越短越好）",
     "task.boardsTitle": "🧩 合成用的榜单",
+    "task.explainTitle": "这个任务在说什么？",
+    "task.exWhat": "综合分怎么算？",
+    "task.exHow": "名次怎么排？",
+    "task.exGate": "入选门槛",
+    "task.gateOk": "模型必须至少在 2 张不同榜进入前 30 才入选；不足 2 张的模型只进「单榜突出」附注，不参与排名。展示上限 {max} 名，达标不足则按实际数量展示、不补空位。",
+    "task.gateFail": "⚠️ 窗口（{w}）内只有 {n} 张可用榜，不足 2 张，无法合成——请切「全部」查看全量口径。",
+    "task.metaId": "任务 ID",
+    "task.metaDomain": "所属域",
+    "task.metaCaliber": "口径性质",
+    "task.metaStrength": "证据强度",
     "task.tableTitle": "🏆 任务执行 Top30",
     "task.singleTitle": "⚠️ 单榜突出、未达「≥2 榜」门槛",
     "task.singleNote": "这些模型只在 1 张榜进入前 3（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。",
@@ -599,7 +611,7 @@ var I18N = {
     "task.strengthBadge": "{s}",
     "task.boardsEffective": "实际参与 {n} 张",
     "task.threshold": "门槛：至少 2 张榜入选前 30",
-    "task.methodNote": "综合分 = 在各对口榜名次的平均值（越小越好）；排序按平均名次，同分时榜数多者优先。窗口内榜单为客户端重算（口径同 build_task_matrix）。",
+    "task.methodNote": "平均名次越小越靠前；平均名次相同时，入选榜数多的优先，仍相同则按模型名字典序。窗口内的榜在浏览器里按同一口径重算（与 build_task_matrix 一致）。",
     "task.notEnough": "⚠️ 窗口内证据不足：该任务在窗口（{w}）内只有 <b>{n}</b> 张可用榜（至少需要 2 张）。可切换「全部」查看全量口径。",
     "task.noneQualified": "没有达到「≥2 榜」门槛的模型",
     "task.colModel": "模型",
@@ -960,15 +972,27 @@ var I18N = {
     "cap.colExtra": "Details",
     "cap.truncNote": "Showing the first {shown} rows (set by “Rows shown”); use “Export CSV” for all {total}.",
     "cap.moreChips": "+{n} more",
+    "cap.vendorOther": "Other",
+    "cap.vendorMore": "{n} more vendors",
     "cap.noneInWindow": "No board to show in the current window ({win}); {n} outside the window — switch to “All” to see them).",
     "price.free": "Free",
     "task.filter": "Filter scenarios",
     "task.filterPh": "e.g. writing / code / math / translation / data analysis",
     "task.noMatch": "No matching task scenario",
     "task.pick": "① Task",
-    "task.method": "How it is combined: take each board's top 30 → a model's combined score is the average of its ranks across the relevant boards; <b>at least 2 boards</b> are required",
+    "task.method": "Each relevant board contributes its <b>top 30</b>; if one board lists the same model twice, only its best rank counts. A model's combined score is the average of its ranks across those boards.",
     "task.chartTitle": "📈 Combined rank bar chart (shorter is better)",
     "task.boardsTitle": "🧩 Boards used",
+    "task.explainTitle": "What does this task mean?",
+    "task.exWhat": "How is the combined score computed?",
+    "task.exHow": "How are models ranked?",
+    "task.exGate": "Entry threshold",
+    "task.gateOk": "A model must reach the top 30 on at least 2 different boards to qualify; models with only one board go to the single-board note and are not ranked. Up to {max} models are shown — fewer if not enough qualify, with no empty rows.",
+    "task.gateFail": "⚠️ Only {n} usable boards in window ({w}), fewer than 2, so no combination is possible — switch to “All” for the full basis.",
+    "task.metaId": "Task ID",
+    "task.metaDomain": "Domain",
+    "task.metaCaliber": "Signal type",
+    "task.metaStrength": "Evidence strength",
     "task.tableTitle": "🏆 Task performance Top30",
     "task.singleTitle": "⚠️ Standout on a single board (below the ≥2-board threshold)",
     "task.singleNote": "These models reach the top 3 on only one board (they may have submitted just that board, or one model is split across repository names), so they are not combined — shown for reference only.",
@@ -983,7 +1007,7 @@ var I18N = {
     "task.strengthBadge": "evidence: {s}",
     "task.boardsEffective": "{n} boards contribute",
     "task.threshold": "Threshold: top 30 on at least 2 boards",
-    "task.methodNote": "Combined score = average rank across the relevant boards (lower is better); sorted by average rank, ties broken by more boards. In-window boards are recomputed client-side (same definition as build_task_matrix).",
+    "task.methodNote": "A lower average rank ranks higher; ties go to the model with more contributing boards, then to model name in lexicographic order. In-window boards are recomputed in the browser with the same definition as build_task_matrix.",
     "task.notEnough": "⚠️ Not enough evidence in window: this task has only <b>{n}</b> usable boards in the window ({w}), at least 2 are needed. Switch to “All” for the full basis.",
     "task.noneQualified": "No model reaches the ≥2-board threshold",
     "task.colModel": "Model",
@@ -1688,6 +1712,72 @@ function pairSide(p, side) {
                         : (p.ls_name_en || tableNameEn(p.ls) || p.ls_name));
 }
 function tableNameEn(id) { var t = tableById(id); return t ? t.name_en || "" : ""; }
+/* ---------------- 厂商配色（同一厂商全页同色） ---------------- */
+var VENDOR_COLORS = {
+  anthropic: "#C2703F", openai: "#10A37F", google: "#4285F4", meta: "#0866FF",
+  deepseek: "#4D6BFE", alibaba: "#FF6A00", mistral: "#E8590C", xai: "#1F2937",
+  cohere: "#39594D", microsoft: "#00A4EF", nvidia: "#76B900", baidu: "#2932E1",
+  zai: "#7C3AED", moonshotai: "#16A34A", minimax: "#DB2777", tencent: "#0EA5E9",
+  bytedance: "#F43F5E", amazon: "#F59E0B", ibm: "#0F62FE", apple: "#64748B",
+  inclusionai: "#0D9488", "01ai": "#E11D48", stepfun: "#9333EA", baichuan: "#A16207",
+  other: "#94A3B8"
+};
+var VENDOR_PREFIX = [
+  ["claude", "anthropic"], ["gemini", "google"], ["gemma", "google"], ["palm", "google"],
+  ["gpt", "openai"], ["o1", "openai"], ["o3", "openai"], ["chatgpt", "openai"],
+  ["llama", "meta"], ["deepseek", "deepseek"], ["qwen", "alibaba"], ["qwq", "alibaba"],
+  ["mistral", "mistral"], ["mixtral", "mistral"], ["codestral", "mistral"],
+  ["grok", "xai"], ["command", "cohere"], ["phi", "microsoft"], ["nemotron", "nvidia"],
+  ["ernie", "baidu"], ["glm", "zai"], ["kimi", "moonshotai"], ["minimax", "minimax"],
+  ["doubao", "bytedance"], ["hunyuan", "tencent"], ["nova", "amazon"], ["granite", "ibm"]
+];
+function vendorOf(row) {
+  var V = (D && D.meta && D.meta.vendors) || null;
+  var org = row && (row.o != null ? row.o : row.org);
+  if (V && V.of_org && org && V.of_org[org]) return V.of_org[org];
+  if (org) return String(org).toLowerCase().replace(/\s+/g, "");
+  var m = String((row && (row.m != null ? row.m : row.model)) || "").toLowerCase();
+  if (V && V.by_model_prefix && V.by_model_prefix.length) {
+    for (var i = 0; i < V.by_model_prefix.length; i++) {
+      var pair = V.by_model_prefix[i];
+      if (pair && pair[0] && m.indexOf(String(pair[0]).toLowerCase()) === 0) return pair[1];
+    }
+  }
+  for (var j = 0; j < VENDOR_PREFIX.length; j++) {
+    if (m.indexOf(VENDOR_PREFIX[j][0]) === 0) return VENDOR_PREFIX[j][1];
+  }
+  return "other";
+}
+function vendorColor(v) {
+  if (VENDOR_COLORS[v]) return VENDOR_COLORS[v];
+  var h = 0;
+  for (var i = 0; i < v.length; i++) h = (h * 31 + v.charCodeAt(i)) % 360;
+  return "hsl(" + h + ",62%,46%)";
+}
+function vendorLabel(v) {
+  var V = (D && D.meta && D.meta.vendors) || null;
+  if (V && V.labels && V.labels[v]) return V.labels[v];
+  if (v === "other") return T("cap.vendorOther");
+  return v.charAt(0).toUpperCase() + v.slice(1);
+}
+/* 图例：当前视图出现的厂商（按出现次数降序，最多 10 家 + 其他） */
+function vendorLegend(rows) {
+  var seen = {}, order = [];
+  rows.forEach(function (r) {
+    var v = vendorOf(r);
+    if (!seen[v]) { seen[v] = 0; order.push(v); }
+    seen[v]++;
+  });
+  order.sort(function (a, b) { return seen[b] - seen[a]; });
+  var top = order.slice(0, 10), rest = order.slice(10);
+  var html = top.map(function (v) {
+    return '<span class="vendor-chip"><i style="background:' + vendorColor(v) + '"></i>' + esc(vendorLabel(v)) + "</span>";
+  }).join("");
+  if (rest.length) {
+    html += '<span class="vendor-chip"><i style="background:' + vendorColor("other") + '"></i>' + T("cap.vendorMore", { n: rest.length }) + "</span>";
+  }
+  return '<div class="vendor-legend">' + html + "</div>";
+}
 function tableRow(t, model) {
   var rows = (t && t.rows) || [];
   for (var i = 0; i < rows.length; i++) if (rows[i].m === model) return rows[i];
@@ -2327,15 +2417,16 @@ function renderCapDetail() {
   $("chartHint").textContent = t.lower ? T("cap.chartHintLower") : T("cap.chartHint");
   var vals = rr.map(function (r) { return r.s; });
   var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-  $("capChart").innerHTML = shown.map(function (r, i) {
+  $("capChart").innerHTML = vendorLegend(shown) + (shown.map(function (r, i) {
     var w = barWidth(r.s, min, max, t.lower);
     var cls = "bar-row clickable" + (r.r <= 3 ? " top" + r.r : "");
-    return '<div class="' + cls + '" data-model="' + esc(r.m) + '">' +
+    var v = vendorOf(r);
+    return '<div class="' + cls + '" data-model="' + esc(r.m) + '" title="' + esc(vendorLabel(v)) + '">' +
       '<div class="bar-rank">' + (r.r != null ? r.r : i + 1) + "</div>" +
-      '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div>' +
+      '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%;background:' + vendorColor(v) + '"></div>' +
       '<div class="bar-label">' + esc(r.m) + "</div></div>" +
       '<div class="bar-val">' + scoreFmt(r.s) + "</div></div>";
-  }).join("") || '<div class="empty">' + T("cap.noRankable") + "</div>";
+  }).join("") || '<div class="empty">' + T("cap.noRankable") + "</div>");
   Array.prototype.forEach.call($("capChart").querySelectorAll("[data-model]"), function (row) {
     row.addEventListener("click", function () {
       openModel(this.getAttribute("data-model"));
@@ -2554,13 +2645,39 @@ function taskBoardList(boards) {
     var status = !b.ok ? '<span class="badge err">' + T("task.notIncluded") + '</span>'
       : (b.inWin ? '<span class="badge ok">' + T("task.inWin") + '</span>' : '<span class="badge warn">' + T("task.outWin") + '</span>');
     return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eef0f6">' +
-      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(boardDisplay(b)) + "</span>" +
-      (LANG === "en" && !b.name_en ? "" : "<div class='small muted' style='margin-top:2px'>" + esc(LANG === "en" ? (b.name_en || "") : (b.name || "")) + "</div>") + "</div>" +
+      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(boardDisplay(b)) + "</span></div>" +
       status + "<span class='small muted'>" + esc(dateFmt(b.as_of)) + "</span></div>";
   }).join("") || '<div class="muted">' + T("task.noBoards") + "</div>";
 }
+/* 任务说明框：顺序 = 怎么算 → 排序口径 → 门槛 → 合成用的榜单 → 技术细节（折叠） */
+function renderTaskNotes(t, vt) {
+  var eff = effectiveBoards(t, vt.boards);
+  function item(q, a) {
+    return '<div class="ex-item"><div class="ex-q">' + q + '</div><div class="ex-a">' + a + "</div></div>";
+  }
+  var gate = vt.nBoards < 2
+    ? T("task.gateFail", { n: vt.nBoards, w: esc(winLabel()) })
+    : T("task.gateOk", { n: vt.nBoards, eff: eff, max: TASK_TOP_N });
+  var boards = taskBoardList(vt.boards);
+  var meta =
+    '<div class="kv">' +
+    '<span class="k">' + T("task.metaId") + '</span><span class="mono">' + esc(t.id) + "</span>" +
+    '<span class="k">' + T("task.metaDomain") + "</span><span>" + esc(taskDomain(t)) + "</span>" +
+    '<span class="k">' + T("task.metaCaliber") + "</span><span>" + esc(taskCaliber(t)) + "</span>" +
+    '<span class="k">' + T("task.metaStrength") + "</span><span>" + esc(taskStrength(t)) + "</span>" +
+    "</div>";
+  $("taskNotes").innerHTML =
+    '<div class="explain">' +
+    item(T("task.exWhat"), T("task.method")) +
+    item(T("task.exHow"), T("task.methodNote")) +
+    item(T("task.exGate"), gate) +
+    "</div>" +
+    '<div style="margin-top:12px"><div class="ex-q" style="font-size:12px;font-weight:700;color:#4f46e5;margin-bottom:6px">' +
+    T("task.boardsTitle") + "</div>" + boards + "</div>" +
+    '<details class="tech"><summary>' + T("cap.techSummary") + '</summary><div class="tech-body">' + meta + "</div></details>";
+}
 function bindTaskBoards() {
-  Array.prototype.forEach.call($("taskBoards").querySelectorAll("[data-board]"), function (el) {
+  Array.prototype.forEach.call($("taskNotes").querySelectorAll("[data-board]"), function (el) {
     el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
   });
 }
@@ -2569,6 +2686,7 @@ function renderTaskDetail() {
   if (!t) return;
   var vt = windowTaskView(t);
   var top = vt.top;
+  /* 顶部只留状态徽标；口径/方法/榜单清单统一进「这个任务在说什么？」，不重复展示 */
   $("taskInfo").innerHTML =
     '<div class="card"><h2>' + esc(taskTitle(t)) + "</h2>" +
     '<div class="badges"><span class="badge info">' + esc(taskCaliber(t)) + "</span>" +
@@ -2580,13 +2698,12 @@ function renderTaskDetail() {
     '<span class="badge">' + T("task.winBadge", { w: esc(winLabel()) }) + "</span>" +
     '<span class="badge">' + T(top.length < TASK_TOP_N ? "task.qualifiedFew" : "task.qualified", { n: top.length, max: TASK_TOP_N }) + "</span>" +
     (top.length ? '<span class="badge">' + T("task.threshold") + "</span>" : "") +
-    "</div>" +
-    '<div class="small muted" style="margin-top:8px">' + T("task.methodNote") + "</div></div>";
+    "</div></div>";
 
+  renderTaskNotes(t, vt);
   if (vt.nBoards < 2) {
     $("taskChart").innerHTML = '<div class="warnbox">' +
       T("task.notEnough", { w: esc(winLabel()), n: vt.nBoards }) + "</div>";
-    $("taskBoards").innerHTML = taskBoardList(vt.boards);
     bindTaskBoards();
     $("taskTable").innerHTML = "";
     $("taskSingleCard").hidden = true;
@@ -2596,20 +2713,21 @@ function renderTaskDetail() {
 
   var maxAvg = top.length ? Math.max.apply(null, top.map(function (m) { return m.avg; })) : 1;
   var minAvg = top.length ? Math.min.apply(null, top.map(function (m) { return m.avg; })) : 0;
-  $("taskChart").innerHTML = top.map(function (m) {
+  $("taskChart").innerHTML = vendorLegend(top.map(function (m) { return { model: m.model, org: m.org }; })) +
+    (top.map(function (m) {
     var good = maxAvg === minAvg ? 1 : (maxAvg - m.avg) / (maxAvg - minAvg);
     var w = 12 + 88 * Math.max(0, Math.min(1, good));
-    return '<div class="bar-row clickable' + (m.rank <= 3 ? " top" + m.rank : "") + '" data-model="' + esc(m.model) + '">' +
+    var v = vendorOf({ model: m.model, org: m.org });
+    return '<div class="bar-row clickable' + (m.rank <= 3 ? " top" + m.rank : "") + '" data-model="' + esc(m.model) + '" title="' + esc(vendorLabel(v)) + '">' +
       '<div class="bar-rank">' + m.rank + "</div>" +
-      '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div>' +
+      '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%;background:' + vendorColor(v) + '"></div>' +
       '<div class="bar-label">' + esc(m.model) + "</div></div>" +
       '<div class="bar-val">' + m.avg.toFixed(1) + "</div></div>";
-  }).join("") || '<div class="empty">' + T("task.noneQualified") + "</div>";
+  }).join("") || '<div class="empty">' + T("task.noneQualified") + "</div>");
   Array.prototype.forEach.call($("taskChart").querySelectorAll("[data-model]"), function (el) {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
   });
 
-  $("taskBoards").innerHTML = taskBoardList(vt.boards);
   bindTaskBoards();
 
   var head = "<thead><tr><th class='num'>#</th><th>" + T("task.colModel") + "</th><th class='num'>" + T("task.colAvg") + "</th><th class='num'>" + T("task.colN") + "</th><th>" + T("task.colEv") + "</th></tr></thead>";
