@@ -3297,6 +3297,21 @@ function renderCrossModels(cs) {
     if (CROSS_MODEL_FILTER === "hf_ls") return hf > 0 && ls > 0;
     return n >= 2;
   });
+  /* 默认排序（Architect 设计 §5）：源数降序 → HF 榜数降序 → 模型名字典序；不是强度排名 */
+  function cnt(m, keys) { var v = crossModelField(m, keys); return (v == null ? 0 : Number(v) || 0); }
+  function srcCount(m) {
+    return (cnt(m, ["hf_boards", "hf"]) > 0 ? 1 : 0) + (cnt(m, ["ls_boards", "ls"]) > 0 ? 1 : 0) +
+      (cnt(m, ["or_boards", "or"]) > 0 ? 1 : 0);
+  }
+  rows.sort(function (a, b) {
+    var d = srcCount(b) - srcCount(a);
+    if (d) return d;
+    d = cnt(b, ["hf_boards", "hf"]) - cnt(a, ["hf_boards", "hf"]);
+    if (d) return d;
+    var an = String(crossModelField(a, ["model", "m", "name"]) || "");
+    var bn = String(crossModelField(b, ["model", "m", "name"]) || "");
+    return an < bn ? -1 : (an > bn ? 1 : 0);
+  });
   var head = "<thead><tr><th>" + T("cross.colModel") + "</th><th>" + T("cross.colVendor") + "</th>" +
     "<th class='num'>" + T("cross.colHfBoards") + "</th><th class='num'>" + T("cross.colLsBoards") + "</th>" +
     "<th class='num'>" + T("cross.colOrBoards") + "</th><th>" + T("cross.colOrInfo") + "</th>" +
