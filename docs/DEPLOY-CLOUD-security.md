@@ -45,6 +45,7 @@ PUBLIC_HOSTS=algom.pogona-great.ts.net   # 追加进 _host_ok() 白名单（逗�
 | 请求 | 本地默认（两变量未设） | PUBLIC_READONLY=1 |
 |---|---|---|
 | GET `/`、`/index.html`、`/data.js`、`/data.json`、`/preview/*.png` | 200（现状） | 200（正向白名单内） |
+| GET `data/rows/<table-id>.js`（R14 分片产物，见 MULTISOURCE-design §9.3） | （现不存在，404） | 分片落地后 **200**：白名单**按前缀放行 `data/rows/*.js`**，并保留 `resolve()+relative_to` 防穿越（只匹配 `ui/data/rows/` 下、后缀 `.js` 的文件；`..`/绝对路径仍 403/404）；分片未落地前该规则不生效 |
 | GET 其他 `ui/` 静态文件 | 200（负向清单） | **404**（白名单外一律 404，不区分 403/404 以免探测信息） |
 | GET `/api/ping` | 现状（含 pid/mtime） | 精简 `{ok, app, version, readonly:true}`（去 pid/mtime） |
 | GET `/api/status` | 现状（含日志） | **404** |
@@ -106,5 +107,6 @@ csv/
 2. `curl -H 'Host: algom.pogona-great.ts.net' .../` → 200；`-H 'Host: evil.com'` → 403
 3. `GET /serve_ui.py` → 404；`GET /data.js` → 200；`GET /source_registry.py` → 404；`GET /README.md`（ui/ 外）→ 404
 4. 白名单外静态文件（如放一个测试文件进 ui/）→ 404
+4b. 分片落地后：`GET data/rows/<合法表id>.js` → 200（gzip 生效）；`GET data/rows/../../serve_ui.py`、`GET data/rows/x.html`、`GET data/rows/<表id>.json` → 403/404（前缀+后缀+`relative_to` 三重拦截）
 5. 镜像验证：`docker save` 的 tar 内 `grep -r "sk-or-v1-\|sk_ze_"` 0 命中；compose inspect 无三个 key env
 6. 本地回归：不设两变量 → 行为与现状逐项一致（update API 可用、ping 含 pid、静态负向清单）
