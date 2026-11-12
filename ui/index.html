@@ -758,6 +758,8 @@ var I18N = {
     "model.rPriceIn": "输入价（USD/1M）",
     "model.rPriceOut": "输出价（USD/1M）",
     "model.free": "免费",
+    "model.priceOnly": "仅价格目录",
+    "model.priceOnlyNote": "标「仅价格目录」的模型只出现在 OpenRouter 价格目录里：只提供价格与上下文等目录信息，<b>不参与任何能力统计</b>，因此覆盖/名次类指标一律显示「—」。",
     "model.detailTitle": "📋 该模型窗口内上榜：{n} 张",
     "model.empty": "输入模型名（支持模糊匹配）后查看它在全部榜单上的表现。",
     "model.nBoards": "{n} 张榜",
@@ -1244,6 +1246,8 @@ var I18N = {
     "model.rPriceIn": "Input price (USD/1M)",
     "model.rPriceOut": "Output price (USD/1M)",
     "model.free": "Free",
+    "model.priceOnly": "Price catalog only",
+    "model.priceOnlyNote": "Models marked “price catalog only” appear solely in the OpenRouter price catalog: they provide price and context information but take <b>no part in any capability statistic</b>, so coverage and rank metrics always show “—”.",
     "model.detailTitle": "📋 Boards this model appears on in window: {n}",
     "model.empty": "Enter a model name (fuzzy matching supported) to see it across all boards.",
     "model.nBoards": "{n} boards",
@@ -3314,8 +3318,16 @@ function msStats(m) {
 }
 function initModel() {
   var ms = modelStats();
-  var names = (ms ? ms.models : []).map(function (m) { return m.n; }).sort();
-  $("modelList").innerHTML = names.map(function (n) {
+  /* 自动补全也用「去厂商前缀」的展示名（同名去重），输入后 msFind 仍能解析到同一 key */
+  var seen = {}, opts = [];
+  (ms ? ms.models : []).forEach(function (m) {
+    var dn = displayModelName(m.n);
+    if (!dn || seen[dn]) return;
+    seen[dn] = 1;
+    opts.push(dn);
+  });
+  opts.sort();
+  $("modelList").innerHTML = opts.map(function (n) {
     return '<option value="' + esc(n) + '"></option>';
   }).join("");
   function add() {
@@ -3372,7 +3384,7 @@ function renderModelChips(models) {
     '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
     models.map(function (m, i) {
       return '<span class="chip ev" data-rm="' + esc(m.k) + '" title="' + T("model.chipRemove") + '">' +
-        (i + 1) + ". " + esc(displayModelName(m.n)) + " ×</span>";
+        (i + 1) + ". " + esc(displayModelName(m.n)) + (m.price_only ? " · " + T("model.priceOnly") : "") + " ×</span>";
     }).join("") + "</div></div>";
   Array.prototype.forEach.call(box.querySelectorAll("[data-rm]"), function (el) {
     el.addEventListener("click", function () {
@@ -3401,7 +3413,7 @@ function renderModelView() {
     box.innerHTML = q
       ? '<div class="card"><h3>' + T("model.notFound", { name: esc(q) }) + "</h3>" +
         (cand.length ? "<div class='muted small' style='margin-bottom:8px'>" + T("model.didYouMean") + "</div><div>" +
-          cand.map(function (n) { return "<span class='chip ev' data-pick='" + esc(n) + "'>" + esc(n) + "</span>"; }).join("") + "</div>"
+          cand.map(function (n) { return "<span class='chip ev' data-pick='" + esc(n) + "'>" + esc(displayModelName(n)) + "</span>"; }).join("") + "</div>"
           : "<div class='muted small'>" + T("model.tryOther") + "</div>") + "</div>"
       : '<div class="card empty">' + T("model.emptyWindow", { w: esc(winLabel()) }) + "</div>";
     Array.prototype.forEach.call(box.querySelectorAll("[data-pick]"), function (el) {
@@ -3425,6 +3437,13 @@ function renderModelView() {
   /* ① 汇总对比表（转置）：行=指标、列=模型；AA 三指数与输入/出价各占一行，便于逐项对照 */
   function cellOf(txt, muted) {
     return "<td class='num" + (muted ? " muted" : "") + "'>" + txt + "</td>";
+  }
+  /* 能力类数值：`price_only`（仅出现在 OpenRouter 价格目录）的条目没有任何能力榜，
+     一律显示「—」而不是 0，避免被读成「0 张榜 / 名次 0」。 */
+  function abilCell(x, v) {
+    if (x.m && x.m.price_only) return cellOf("—", true);
+    if (v == null) return cellOf("—", true);
+    return cellOf(v, !v);
   }
   function rowOf(label, fn, cls) {
     return "<tr" + (cls ? " class='" + cls + "'" : "") + "><th class='rh'>" + label + "</th>" +
@@ -3468,6 +3487,7 @@ function renderModelView() {
   }
   function srcBestRow(srcKey, src) {
     return rowOf(T(srcKey), function (x) {
+      if (x.m.price_only) return cellOf("—", true);
       var b = bestOf(x.s, src);
       return b == null ? cellOf("—", true) : cellOf("#" + b);
     });
@@ -3476,7 +3496,9 @@ function renderModelView() {
     st.map(function (x) {
       /* 列头不做成 model-link：点它会重置为单模型，容易误触丢失当前对比 */
       return "<th class='mh'><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
-        esc(displayModelName(x.m.n)) + "</th>";
+        esc(displayModelName(x.m.n)) +
+        (x.m.price_only ? "<div><span class='badge warn' style='margin-top:4px'>" + T("model.priceOnly") + "</span></div>" : "") +
+        "</th>";
     }).join("") + "</tr></thead>";
 
   var cmpBody = "";
@@ -3486,22 +3508,20 @@ function renderModelView() {
     return "<td class='num'><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
       esc(vendorLabel(x.m.v || "other")) + "</td>";
   });
-  cmpBody += rowOf(T("model.rBoardsWin"), function (x) { return cellOf(x.s.n, !x.s.n); });
-  cmpBody += rowOf(T("model.colHF"), function (x) { return cellOf(x.s.bySrc.hf, !x.s.bySrc.hf); });
-  cmpBody += rowOf(T("model.colLS"), function (x) { return cellOf(x.s.bySrc.ls, !x.s.bySrc.ls); });
-  cmpBody += rowOf(T("model.colOR"), function (x) { return cellOf(x.s.bySrc.or, !x.s.bySrc.or); });
-  cmpBody += rowOf(T("model.rHits"), function (x) {
-    return (x.m.h == null) ? cellOf("—", true) : cellOf(x.m.h);
-  });
+  cmpBody += rowOf(T("model.rBoardsWin"), function (x) { return abilCell(x, x.s.n); });
+  cmpBody += rowOf(T("model.colHF"), function (x) { return abilCell(x, x.s.bySrc.hf); });
+  cmpBody += rowOf(T("model.colLS"), function (x) { return abilCell(x, x.s.bySrc.ls); });
+  cmpBody += rowOf(T("model.colOR"), function (x) { return abilCell(x, x.s.bySrc.or); });
+  cmpBody += rowOf(T("model.rHits"), function (x) { return abilCell(x, x.m.h); });
 
   cmpBody += grpRow("model.gRank");
-  cmpBody += rowOf(T("model.colTop3"), function (x) { return cellOf(x.s.top3, !x.s.top3); });
-  cmpBody += rowOf(T("model.colTop10"), function (x) { return cellOf(x.s.top10, !x.s.top10); });
+  cmpBody += rowOf(T("model.colTop3"), function (x) { return abilCell(x, x.s.top3); });
+  cmpBody += rowOf(T("model.colTop10"), function (x) { return abilCell(x, x.s.top10); });
   cmpBody += rowOf(T("model.colAvg"), function (x) {
-    return (x.s.avg == null) ? cellOf("—", true) : cellOf(x.s.avg.toFixed(1));
+    return abilCell(x, x.s.avg == null ? null : x.s.avg.toFixed(1));
   });
   cmpBody += rowOf(T("model.colBest"), function (x) {
-    if (!x.s.best) return cellOf("—", true);
+    if (x.m.price_only || !x.s.best) return cellOf("—", true);
     return "<td class='num' title='" + esc(boardName(x.s.best.t)) + "'>#" + x.s.best.rank + "</td>";
   });
 
@@ -3528,7 +3548,8 @@ function renderModelView() {
   html += '<div class="card"><div class="card-head"><h3>' + T("model.cmpTitle", { n: st.length }) +
     '</h3><div class="actions small muted">' + T("model.cmpWindow", { w: winLbl }) + "</div></div>" +
     '<div class="scroll-x"><table class="data cmp-t">' + cmpHead + "<tbody>" + cmpBody + "</tbody></table></div>" +
-    '<div class="small muted" style="margin-top:8px">' + T("model.cmpNote") + "</div></div>";
+    '<div class="small muted" style="margin-top:8px">' + T("model.cmpNote") +
+    (st.some(function (x) { return x.m.price_only; }) ? "<br>" + T("model.priceOnlyNote") : "") + "</div></div>";
 
   /* ② 共同上榜（≥2 个模型）：只有都上过的榜才是可直接对照的横截面 */
   if (st.length >= 2) {
@@ -3563,9 +3584,21 @@ function renderModelView() {
     html += "</div>";
   }
 
-  /* ③ 单模型：列出它上榜的每张榜 */
+  /* ③ 单模型：列出它上榜的每张榜；仅价格目录的条目只展示目录信息 */
   if (st.length === 1) {
-    var s0 = st[0].s;
+    var s0 = st[0].s, m0 = st[0].m;
+    if (m0.price_only) {
+      var p0 = Array.isArray(m0.p) ? m0.p : null;
+      html += '<div class="card"><h3>' + T("model.priceOnly") + " · " + esc(displayModelName(m0.n)) + "</h3>" +
+        '<div class="kv" style="margin-top:6px">' +
+        '<span class="k">' + T("model.rPriceIn") + '</span><span>' + (p0 && p0[0] != null ? (p0[0] === 0 ? T("model.free") : fmtPrice(p0[0])) : "—") + "</span>" +
+        '<span class="k">' + T("model.rPriceOut") + '</span><span>' + (p0 && p0[1] != null ? (p0[1] === 0 ? T("model.free") : fmtPrice(p0[1])) : "—") + "</span>" +
+        '<span class="k">' + T("model.colCtx") + '</span><span>' + (m0.c == null ? "—" : fmtCtx(m0.c)) + "</span>" +
+        "</div>" +
+        '<div class="small muted" style="margin-top:8px">' + T("model.priceOnlyNote") + "</div></div>";
+      box.innerHTML = html;
+      return;
+    }
     html += '<div class="card"><h3>' + T("model.detailTitle", { n: s0.rows.length }) + "</h3>";
     if (!s0.rows.length) {
       html += '<div class="warnbox">' + T("model.noneInWindow", { w: winLbl, n: 0 }) + "</div>";
