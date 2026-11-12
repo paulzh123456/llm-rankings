@@ -1,6 +1,6 @@
 {
   "group": "code-bench",
-  "generated_at": "2026-11-13T00:57:18+08:00",
+  "generated_at": "2026-11-13T01:11:51+08:00",
   "tables": [
     {
       "category_id": "swe_arena_agent",
@@ -947,6 +947,1866 @@
             "complete_solve_rate": 54.9,
             "instruct_solve_rate": 43.9
           }
+        },
+        {
+          "rank": 31,
+          "model": "Llama-3.1-70B-Instruct",
+          "organization": null,
+          "score": 54.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2024-07-23",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3.1-70B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 54.8,
+            "instruct_solve_rate": 46.1
+          }
+        },
+        {
+          "rank": 32,
+          "model": "Hermes-2-Pro-Llama-3-70B",
+          "organization": null,
+          "score": 54.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2024-06-27",
+            "model_url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-70B",
+            "prefill": true,
+            "complete_solve_rate": 54.5,
+            "instruct_solve_rate": 37.2
+          }
+        },
+        {
+          "rank": 33,
+          "model": "Llama-3-70B-Instruct",
+          "organization": null,
+          "score": 54.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2024-04-18",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 54.5,
+            "instruct_solve_rate": 43.6
+          }
+        },
+        {
+          "rank": 34,
+          "model": "QwQ-32B-Preview",
+          "organization": null,
+          "score": 54.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 32.0,
+            "submission_date": "2024-11-28",
+            "model_url": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+            "prefill": true,
+            "complete_solve_rate": 54.4,
+            "instruct_solve_rate": 44.6
+          }
+        },
+        {
+          "rank": 35,
+          "model": "Llama-3-70B-Synthia-v3.5",
+          "organization": null,
+          "score": 54.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/migtissera/Llama-3-70B-Synthia-v3.5",
+            "prefill": true,
+            "complete_solve_rate": 54.1,
+            "instruct_solve_rate": 42.8
+          }
+        },
+        {
+          "rank": 36,
+          "model": "Qwen2-72B-Chat",
+          "organization": null,
+          "score": 54.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 72.0,
+            "submission_date": "2024-06-07",
+            "model_url": "https://huggingface.co/Qwen/Qwen2-72B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 54.0,
+            "instruct_solve_rate": 38.5
+          }
+        },
+        {
+          "rank": 37,
+          "model": "Claude-3-Sonnet-20240229",
+          "organization": null,
+          "score": 53.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": null,
+            "submission_date": "2024-02-29",
+            "model_url": "https://www.anthropic.com/news/claude-3-family",
+            "prefill": false,
+            "complete_solve_rate": 53.8,
+            "instruct_solve_rate": 42.7
+          }
+        },
+        {
+          "rank": 38,
+          "model": "DeepSeek-V2.5-1210",
+          "organization": null,
+          "score": 53.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 236.0,
+            "submission_date": "2024-12-10",
+            "model_url": "deepseek-ai/DeepSeek-V2.5-1210",
+            "prefill": true,
+            "complete_solve_rate": 53.2,
+            "instruct_solve_rate": 48.6
+          }
+        },
+        {
+          "rank": 39,
+          "model": "ReflectionCoder-DS-33B",
+          "organization": null,
+          "score": 52.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 33.0,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/SenseLLM/ReflectionCoder-DS-33B",
+            "prefill": true,
+            "complete_solve_rate": 52.9,
+            "instruct_solve_rate": 42.4
+          }
+        },
+        {
+          "rank": 40,
+          "model": "WhiteRabbitNeo-33B-v1.5",
+          "organization": null,
+          "score": 52.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 33.0,
+            "submission_date": "2024-02-10",
+            "model_url": "https://huggingface.co/WhiteRabbitNeo/WhiteRabbitNeo-33B-v1.5",
+            "prefill": true,
+            "complete_solve_rate": 52.6,
+            "instruct_solve_rate": 41.7
+          }
+        },
+        {
+          "rank": 41,
+          "model": "AutoCoder",
+          "organization": null,
+          "score": 52.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 33.0,
+            "submission_date": "2024-05-23",
+            "model_url": "https://huggingface.co/Bin12345/AutoCoder",
+            "prefill": true,
+            "complete_solve_rate": 52.5,
+            "instruct_solve_rate": 40.7
+          }
+        },
+        {
+          "rank": 42,
+          "model": "Gemma-2-27B-Instruct",
+          "organization": null,
+          "score": 52.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 27.0,
+            "submission_date": "2024-06-19",
+            "model_url": "https://huggingface.co/google/gemma-2-27b-it",
+            "prefill": true,
+            "complete_solve_rate": 52.5,
+            "instruct_solve_rate": 42.8
+          }
+        },
+        {
+          "rank": 43,
+          "model": "Codestral-22B-v0.1",
+          "organization": null,
+          "score": 52.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 22.0,
+            "submission_date": "2024-05-23",
+            "model_url": "https://huggingface.co/mistralai/Codestral-22B-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 52.5,
+            "instruct_solve_rate": 41.8
+          }
+        },
+        {
+          "rank": 44,
+          "model": "Qwen2.5-32B-Instruct",
+          "organization": null,
+          "score": 52.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 32.0,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 52.3,
+            "instruct_solve_rate": 45.0
+          }
+        },
+        {
+          "rank": 45,
+          "model": "Qwen2.5-14B-Instruct",
+          "organization": null,
+          "score": 52.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 14.0,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 52.2,
+            "instruct_solve_rate": 39.8
+          }
+        },
+        {
+          "rank": 46,
+          "model": "Sky-T1-32B-Flash",
+          "organization": null,
+          "score": 51.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 32.0,
+            "submission_date": "2025-01-12",
+            "model_url": "https://huggingface.co/NovaSky-AI/Sky-T1-32B-Flash",
+            "prefill": true,
+            "complete_solve_rate": 51.2,
+            "instruct_solve_rate": 45.1
+          }
+        },
+        {
+          "rank": 47,
+          "model": "DeepSeek-Coder-33B-Instruct",
+          "organization": null,
+          "score": 51.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 33.0,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-33b-instruct",
+            "prefill": true,
+            "complete_solve_rate": 51.1,
+            "instruct_solve_rate": 42.0
+          }
+        },
+        {
+          "rank": 48,
+          "model": "Sky-T1-32B-Preview",
+          "organization": null,
+          "score": 51.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 32.0,
+            "submission_date": "2025-01-12",
+            "model_url": "https://huggingface.co/NovaSky-AI/Sky-T1-32B-Preview",
+            "prefill": true,
+            "complete_solve_rate": 51.1,
+            "instruct_solve_rate": 44.9
+          }
+        },
+        {
+          "rank": 49,
+          "model": "OpenCodeInterpreter-DS-33B",
+          "organization": null,
+          "score": 51.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 33.0,
+            "submission_date": "2024-02-22",
+            "model_url": "https://huggingface.co/m-a-p/OpenCodeInterpreter-DS-33B",
+            "prefill": true,
+            "complete_solve_rate": 51.0,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 50,
+          "model": "OpenCoder-8B-Instruct",
+          "organization": null,
+          "score": 50.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2024-11-09",
+            "model_url": "https://huggingface.co/infly/OpenCoder-8B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 50.9,
+            "instruct_solve_rate": 43.2
+          }
+        },
+        {
+          "rank": 51,
+          "model": "GPT-3.5-Turbo-0125",
+          "organization": null,
+          "score": 50.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": null,
+            "submission_date": "2024-01-25",
+            "model_url": "https://openai.com/index/new-embedding-models-and-api-updates",
+            "prefill": true,
+            "complete_solve_rate": 50.6,
+            "instruct_solve_rate": 39.1
+          }
+        },
+        {
+          "rank": 52,
+          "model": "Mistral-Small-24B-Instruct-2501",
+          "organization": null,
+          "score": 50.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 24.0,
+            "submission_date": "2025-01-31",
+            "model_url": "https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501",
+            "prefill": true,
+            "complete_solve_rate": 50.4,
+            "instruct_solve_rate": 45.3
+          }
+        },
+        {
+          "rank": 53,
+          "model": "Mixtral-8x22B-Instruct",
+          "organization": null,
+          "score": 50.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 176.0,
+            "submission_date": "2024-04-17",
+            "model_url": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 50.2,
+            "instruct_solve_rate": 40.6
+          }
+        },
+        {
+          "rank": 54,
+          "model": "Claude-3-Haiku-20240307",
+          "organization": null,
+          "score": 50.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": null,
+            "submission_date": "2024-03-07",
+            "model_url": "https://www.anthropic.com/news/claude-3-family",
+            "prefill": false,
+            "complete_solve_rate": 50.1,
+            "instruct_solve_rate": 39.4
+          }
+        },
+        {
+          "rank": 55,
+          "model": "KwaiCoder-23B-A4B-v1",
+          "organization": null,
+          "score": 49.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 23.0,
+            "submission_date": "2025-01-25",
+            "model_url": "https://huggingface.co/Kwaipilot/KwaiCoder-23B-A4B-v1",
+            "prefill": true,
+            "complete_solve_rate": 49.9,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 56,
+          "model": "DeepSeek-R1-Distill-Llama-70B",
+          "organization": null,
+          "score": 49.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+            "prefill": true,
+            "complete_solve_rate": 49.9,
+            "instruct_solve_rate": 35.3
+          }
+        },
+        {
+          "rank": 57,
+          "model": "CodeLlama-70B-Instruct",
+          "organization": null,
+          "score": 49.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-70b-Instruct-hf",
+            "prefill": true,
+            "complete_solve_rate": 49.6,
+            "instruct_solve_rate": 40.7
+          }
+        },
+        {
+          "rank": 58,
+          "model": "DeepCoder-14B-Preview",
+          "organization": null,
+          "score": 49.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 14.0,
+            "submission_date": "2025-04-09",
+            "model_url": "https://huggingface.co/agentica-org/DeepCoder-14B-Preview",
+            "prefill": true,
+            "complete_solve_rate": 49.6,
+            "instruct_solve_rate": 38.2
+          }
+        },
+        {
+          "rank": 59,
+          "model": "DeepSeek-V2-Chat",
+          "organization": null,
+          "score": 49.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 236.0,
+            "submission_date": "2024-04-06",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
+            "prefill": true,
+            "complete_solve_rate": 49.0,
+            "instruct_solve_rate": 40.4
+          }
+        },
+        {
+          "rank": 60,
+          "model": "Yi-Coder-9B-Chat",
+          "organization": null,
+          "score": 49.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 9.0,
+            "submission_date": "2024-09-04",
+            "model_url": "https://huggingface.co/01-ai/Yi-Coder-9B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 49.0,
+            "instruct_solve_rate": 38.1
+          }
+        },
+        {
+          "rank": 61,
+          "model": "CodeGeex4-All-9B",
+          "organization": null,
+          "score": 49.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 9.0,
+            "submission_date": "2024-07-05",
+            "model_url": "https://huggingface.co/THUDM/codegeex4-all-9b",
+            "prefill": true,
+            "complete_solve_rate": 49.0,
+            "instruct_solve_rate": 40.0
+          }
+        },
+        {
+          "rank": 62,
+          "model": "Qwen2.5-Coder-7B-Instruct",
+          "organization": null,
+          "score": 48.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-11-12",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 48.8,
+            "instruct_solve_rate": 40.4
+          }
+        },
+        {
+          "rank": 63,
+          "model": "Phi-3-Medium-128K-Instruct",
+          "organization": null,
+          "score": 48.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 14.0,
+            "submission_date": "2024-05-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3-medium-128k-instruct",
+            "prefill": true,
+            "complete_solve_rate": 48.7,
+            "instruct_solve_rate": 37.6
+          }
+        },
+        {
+          "rank": 64,
+          "model": "DeepSeek-R1-Distill-Qwen-14B",
+          "organization": null,
+          "score": 48.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 14.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+            "prefill": true,
+            "complete_solve_rate": 48.4,
+            "instruct_solve_rate": 38.1
+          }
+        },
+        {
+          "rank": 65,
+          "model": "Llama-3.1-Nemotron-70B-Instruct",
+          "organization": null,
+          "score": 48.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2024-09-25",
+            "model_url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+            "prefill": true,
+            "complete_solve_rate": 48.2,
+            "instruct_solve_rate": 38.7
+          }
+        },
+        {
+          "rank": 66,
+          "model": "ReflectionCoder-DS-6.7B",
+          "organization": null,
+          "score": 47.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.7,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/SenseLLM/ReflectionCoder-DS-6.7B",
+            "prefill": true,
+            "complete_solve_rate": 47.8,
+            "instruct_solve_rate": 36.8
+          }
+        },
+        {
+          "rank": 67,
+          "model": "DeepSeek-Coder-V2-Lite-Instruct",
+          "organization": null,
+          "score": 47.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 16.0,
+            "submission_date": "2024-06-17",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 47.6,
+            "instruct_solve_rate": 36.8
+          }
+        },
+        {
+          "rank": 68,
+          "model": "Magicoder-S-DS-6.7B",
+          "organization": null,
+          "score": 47.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.7,
+            "submission_date": "2024-12-04",
+            "model_url": "https://huggingface.co/ise-uiuc/Magicoder-S-DS-6.7B",
+            "prefill": true,
+            "complete_solve_rate": 47.6,
+            "instruct_solve_rate": 36.2
+          }
+        },
+        {
+          "rank": 69,
+          "model": "Phind-CodeLlama-34B-v2",
+          "organization": null,
+          "score": 47.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 34.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/Phind/Phind-CodeLlama-34B-v2",
+            "prefill": true,
+            "complete_solve_rate": 47.5,
+            "instruct_solve_rate": 38.2
+          }
+        },
+        {
+          "rank": 70,
+          "model": "Athene-70B",
+          "organization": null,
+          "score": 47.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2024-07-20",
+            "model_url": "https://huggingface.co/Nexusflow/Athene-70B",
+            "prefill": true,
+            "complete_solve_rate": 47.5,
+            "instruct_solve_rate": 36.8
+          }
+        },
+        {
+          "rank": 71,
+          "model": "Yi-Large",
+          "organization": null,
+          "score": 47.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": null,
+            "submission_date": "2024-05-13",
+            "model_url": "https://www.lingyiwanwu.com/",
+            "prefill": true,
+            "complete_solve_rate": 47.2,
+            "instruct_solve_rate": 37.7
+          }
+        },
+        {
+          "rank": 72,
+          "model": "Artigenz-Coder-DS-6.7B",
+          "organization": null,
+          "score": 47.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.7,
+            "submission_date": "2024-04-16",
+            "model_url": "https://huggingface.co/Artigenz/Artigenz-Coder-DS-6.7B",
+            "prefill": true,
+            "complete_solve_rate": 47.1,
+            "instruct_solve_rate": 38.0
+          }
+        },
+        {
+          "rank": 73,
+          "model": "ReflectionCoder-CL-34B",
+          "organization": null,
+          "score": 46.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 34.0,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/SenseLLM/ReflectionCoder-CL-34B",
+            "prefill": true,
+            "complete_solve_rate": 46.8,
+            "instruct_solve_rate": 37.7
+          }
+        },
+        {
+          "rank": 74,
+          "model": "Qwen2-57B-A14B",
+          "organization": null,
+          "score": 46.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 57.0,
+            "submission_date": "2024-06-07",
+            "model_url": "https://huggingface.co/Qwen/Qwen2-57B-A14B",
+            "prefill": true,
+            "complete_solve_rate": 46.8,
+            "instruct_solve_rate": 36.1
+          }
+        },
+        {
+          "rank": 75,
+          "model": "Mistral-Small-Instruct-2409",
+          "organization": null,
+          "score": 46.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 22.2,
+            "submission_date": "2024-09-18",
+            "model_url": "https://huggingface.co/mistralai/Mistral-Small-Instruct-2409",
+            "prefill": true,
+            "complete_solve_rate": 46.6,
+            "instruct_solve_rate": 36.1
+          }
+        },
+        {
+          "rank": 76,
+          "model": "DeepSeek-Coder-33B-Base",
+          "organization": null,
+          "score": 46.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 33.0,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-33b-base",
+            "prefill": true,
+            "complete_solve_rate": 46.6,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 77,
+          "model": "AutoCoder-S-6.7B",
+          "organization": null,
+          "score": 46.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.7,
+            "submission_date": "2024-05-23",
+            "model_url": "https://huggingface.co/Bin12345/AutoCoder_S_6.7B",
+            "prefill": true,
+            "complete_solve_rate": 46.5,
+            "instruct_solve_rate": 36.1
+          }
+        },
+        {
+          "rank": 78,
+          "model": "Tess-v2.5.2-Qwen2-72B",
+          "organization": null,
+          "score": 46.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 72.0,
+            "submission_date": "2024-07-18",
+            "model_url": "https://huggingface.co/migtissera/Tess-v2.5.2-Qwen2-72B",
+            "prefill": true,
+            "complete_solve_rate": 46.3,
+            "instruct_solve_rate": 37.0
+          }
+        },
+        {
+          "rank": 79,
+          "model": "Phi-3.1-Mini-128K-Instruct",
+          "organization": null,
+          "score": 46.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 3.8,
+            "submission_date": "2024-05-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct",
+            "prefill": true,
+            "complete_solve_rate": 46.2,
+            "instruct_solve_rate": 36.8
+          }
+        },
+        {
+          "rank": 80,
+          "model": "Qwen2.5-7B-Instruct",
+          "organization": null,
+          "score": 46.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 46.1,
+            "instruct_solve_rate": 37.6
+          }
+        },
+        {
+          "rank": 81,
+          "model": "CodeQwen1.5-7B",
+          "organization": null,
+          "score": 45.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-04-16",
+            "model_url": "https://huggingface.co/Qwen/CodeQwen1.5-7B",
+            "prefill": true,
+            "complete_solve_rate": 45.6,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 82,
+          "model": "Mixtral-8x22B-Base",
+          "organization": null,
+          "score": 45.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 176.0,
+            "submission_date": "2024-04-17",
+            "model_url": "https://huggingface.co/mistralai/Mixtral-8x22B-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 45.3,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 83,
+          "model": "C4AI-Command-R-08-2024",
+          "organization": null,
+          "score": 45.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 32.3,
+            "submission_date": "2024-08-30",
+            "model_url": "https://huggingface.co/CohereForAI/c4ai-command-r-08-2024",
+            "prefill": true,
+            "complete_solve_rate": 45.2,
+            "instruct_solve_rate": 37.1
+          }
+        },
+        {
+          "rank": 84,
+          "model": "StarCoder2-15B-Instruct-v0.1",
+          "organization": null,
+          "score": 45.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 15.0,
+            "submission_date": "2024-04-30",
+            "model_url": "https://huggingface.co/bigcode/starcoder2-15b-instruct-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 45.1,
+            "instruct_solve_rate": 37.6
+          }
+        },
+        {
+          "rank": 85,
+          "model": "OpenCodeInterpreter-DS-6.7B",
+          "organization": null,
+          "score": 44.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.7,
+            "submission_date": "2024-02-22",
+            "model_url": "https://huggingface.co/m-a-p/OpenCodeInterpreter-DS-6.7B",
+            "prefill": true,
+            "complete_solve_rate": 44.6,
+            "instruct_solve_rate": 37.1
+          }
+        },
+        {
+          "rank": 86,
+          "model": "Nxcode-CQ-7B-Orpo",
+          "organization": null,
+          "score": 44.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-04-25",
+            "model_url": "https://huggingface.co/NTQAI/Nxcode-CQ-7B-orpo",
+            "prefill": true,
+            "complete_solve_rate": 44.6,
+            "instruct_solve_rate": 39.6
+          }
+        },
+        {
+          "rank": 87,
+          "model": "Codestral-Mamba",
+          "organization": null,
+          "score": 44.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-07-16",
+            "model_url": "https://huggingface.co/mistralai/mamba-codestral-7B-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 44.6,
+            "instruct_solve_rate": 35.9
+          }
+        },
+        {
+          "rank": 88,
+          "model": "Qwen1.5-110B-Chat",
+          "organization": null,
+          "score": 44.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 110.0,
+            "submission_date": "2024-04-26",
+            "model_url": "https://huggingface.co/Qwen/Qwen1.5-110B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 44.4,
+            "instruct_solve_rate": 35.0
+          }
+        },
+        {
+          "rank": 89,
+          "model": "Granite-Code-34B-Instruct",
+          "organization": null,
+          "score": 44.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 34.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-34b-code-instruct",
+            "prefill": true,
+            "complete_solve_rate": 44.4,
+            "instruct_solve_rate": 36.1
+          }
+        },
+        {
+          "rank": 90,
+          "model": "CodeLlama-70B-Base",
+          "organization": null,
+          "score": 44.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-70b-hf",
+            "prefill": true,
+            "complete_solve_rate": 44.0,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 91,
+          "model": "DeepSeek-Coder-6.7B-Instruct",
+          "organization": null,
+          "score": 43.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.7,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct",
+            "prefill": true,
+            "complete_solve_rate": 43.8,
+            "instruct_solve_rate": 35.5
+          }
+        },
+        {
+          "rank": 92,
+          "model": "Yi-1.5-34B-Chat",
+          "organization": null,
+          "score": 43.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 34.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-34B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 43.8,
+            "instruct_solve_rate": 33.9
+          }
+        },
+        {
+          "rank": 93,
+          "model": "WaveCoder-Ultra-6.7B",
+          "organization": null,
+          "score": 43.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.7,
+            "submission_date": "2023-12-26",
+            "model_url": "https://huggingface.co/microsoft/wavecoder-ultra-6.7b",
+            "prefill": true,
+            "complete_solve_rate": 43.7,
+            "instruct_solve_rate": 33.9
+          }
+        },
+        {
+          "rank": 94,
+          "model": "CodeQwen1.5-7B-Chat",
+          "organization": null,
+          "score": 43.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-04-16",
+            "model_url": "https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 43.6,
+            "instruct_solve_rate": 39.6
+          }
+        },
+        {
+          "rank": 95,
+          "model": "Llama-3-70B-Base",
+          "organization": null,
+          "score": 43.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 70.0,
+            "submission_date": "2024-04-18",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B",
+            "prefill": true,
+            "complete_solve_rate": 43.3,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 96,
+          "model": "Llama-4-Scout",
+          "organization": null,
+          "score": 43.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 109.0,
+            "submission_date": "2025-04-05",
+            "model_url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+            "prefill": false,
+            "complete_solve_rate": 43.1,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 97,
+          "model": "Yi-1.5-9B-Chat",
+          "organization": null,
+          "score": 42.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 9.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-9B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 42.4,
+            "instruct_solve_rate": 34.5
+          }
+        },
+        {
+          "rank": 98,
+          "model": "Qwen2-7B-Instruct",
+          "organization": null,
+          "score": 42.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-06-07",
+            "model_url": "https://huggingface.co/Qwen/Qwen2-7B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 42.1,
+            "instruct_solve_rate": 29.1
+          }
+        },
+        {
+          "rank": 99,
+          "model": "Granite-Code-20B-Instruct",
+          "organization": null,
+          "score": 42.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 20.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-20b-code-instruct",
+            "prefill": true,
+            "complete_solve_rate": 42.0,
+            "instruct_solve_rate": 34.0
+          }
+        },
+        {
+          "rank": 100,
+          "model": "Qwen1.5-32B-Chat",
+          "organization": null,
+          "score": 42.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 32.0,
+            "submission_date": "2024-04-26",
+            "model_url": "https://huggingface.co/Qwen/Qwen1.5-32B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 42.0,
+            "instruct_solve_rate": 32.3
+          }
+        },
+        {
+          "rank": 101,
+          "model": "Command R+",
+          "organization": null,
+          "score": 41.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 104.0,
+            "submission_date": "2024-04-04",
+            "model_url": "https://huggingface.co/CohereForAI/c4ai-command-r-plus",
+            "prefill": true,
+            "complete_solve_rate": 41.9,
+            "instruct_solve_rate": 33.8
+          }
+        },
+        {
+          "rank": 102,
+          "model": "AutoCoder-QW-7B",
+          "organization": null,
+          "score": 41.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-05-23",
+            "model_url": "https://huggingface.co/Bin12345/AutoCoder_QW_7B",
+            "prefill": true,
+            "complete_solve_rate": 41.8,
+            "instruct_solve_rate": 32.2
+          }
+        },
+        {
+          "rank": 103,
+          "model": "DeepSeek-Coder-6.7B-Base",
+          "organization": null,
+          "score": 41.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.7,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base",
+            "prefill": true,
+            "complete_solve_rate": 41.8,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 104,
+          "model": "Mistral-Small-2402",
+          "organization": null,
+          "score": 41.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": null,
+            "submission_date": "2024-02-26",
+            "model_url": "https://mistral.ai/news/mistral-large/",
+            "prefill": true,
+            "complete_solve_rate": 41.3,
+            "instruct_solve_rate": 32.1
+          }
+        },
+        {
+          "rank": 105,
+          "model": "Gemma-2-9B-Instruct",
+          "organization": null,
+          "score": 40.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 9.0,
+            "submission_date": "2024-06-19",
+            "model_url": "https://huggingface.co/google/gemma-2-9b-it",
+            "prefill": true,
+            "complete_solve_rate": 40.6,
+            "instruct_solve_rate": 34.7
+          }
+        },
+        {
+          "rank": 106,
+          "model": "Phi-3-Mini-128K-Instruct",
+          "organization": null,
+          "score": 40.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 3.8,
+            "submission_date": "2024-05-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct",
+            "prefill": true,
+            "complete_solve_rate": 40.6,
+            "instruct_solve_rate": 29.6
+          }
+        },
+        {
+          "rank": 107,
+          "model": "Llama-3.1-8B-Instruct",
+          "organization": null,
+          "score": 40.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2024-07-23",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 40.5,
+            "instruct_solve_rate": 32.8
+          }
+        },
+        {
+          "rank": 108,
+          "model": "ReflectionCoder-CL-7B",
+          "organization": null,
+          "score": 40.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/SenseLLM/ReflectionCoder-CL-7B",
+            "prefill": true,
+            "complete_solve_rate": 40.5,
+            "instruct_solve_rate": 28.4
+          }
+        },
+        {
+          "rank": 109,
+          "model": "Qwen1.5-72B-Chat",
+          "organization": null,
+          "score": 40.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 72.0,
+            "submission_date": "2024-04-26",
+            "model_url": "https://huggingface.co/Qwen/Qwen1.5-72B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 40.3,
+            "instruct_solve_rate": 33.2
+          }
+        },
+        {
+          "rank": 110,
+          "model": "Yi-1.5-34B",
+          "organization": null,
+          "score": 40.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 34.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-34B",
+            "prefill": true,
+            "complete_solve_rate": 40.0,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 111,
+          "model": "Granite-Code-8B-Instruct",
+          "organization": null,
+          "score": 39.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-8b-code-instruct",
+            "prefill": true,
+            "complete_solve_rate": 39.7,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 112,
+          "model": "Phi-3-Small-128K-Instruct",
+          "organization": null,
+          "score": 39.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-05-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3-small-128k-instruct",
+            "prefill": true,
+            "complete_solve_rate": 39.4,
+            "instruct_solve_rate": 31.1
+          }
+        },
+        {
+          "rank": 113,
+          "model": "CodeGemma-7B-Instruct",
+          "organization": null,
+          "score": 39.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-04-10",
+            "model_url": "https://huggingface.co/google/codegemma-7b-it",
+            "prefill": true,
+            "complete_solve_rate": 39.3,
+            "instruct_solve_rate": 32.3
+          }
+        },
+        {
+          "rank": 114,
+          "model": "OpenCoder-1.5B-Instruct",
+          "organization": null,
+          "score": 38.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 1.5,
+            "submission_date": "2024-11-09",
+            "model_url": "https://huggingface.co/infly/OpenCoder-1.5B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 38.8,
+            "instruct_solve_rate": 34.9
+          }
+        },
+        {
+          "rank": 115,
+          "model": "Phi-3.5-Mini-Instruct",
+          "organization": null,
+          "score": 38.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 3.8,
+            "submission_date": "2024-08-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+            "prefill": true,
+            "complete_solve_rate": 38.5,
+            "instruct_solve_rate": 32.8
+          }
+        },
+        {
+          "rank": 116,
+          "model": "Granite-Code-34B-Base",
+          "organization": null,
+          "score": 38.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 34.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-34b-code-base",
+            "prefill": true,
+            "complete_solve_rate": 38.4,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 117,
+          "model": "StarCoder2-15B",
+          "organization": null,
+          "score": 38.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 15.0,
+            "submission_date": "2024-02-29",
+            "model_url": "https://huggingface.co/bigcode/starcoder2-15b",
+            "prefill": true,
+            "complete_solve_rate": 38.4,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 118,
+          "model": "Mistral-Large-2402",
+          "organization": null,
+          "score": 38.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": null,
+            "submission_date": "2024-02-26",
+            "model_url": "https://mistral.ai/news/mistral-large/",
+            "prefill": true,
+            "complete_solve_rate": 38.3,
+            "instruct_solve_rate": 30.0
+          }
+        },
+        {
+          "rank": 119,
+          "model": "CodeGemma-7B",
+          "organization": null,
+          "score": 38.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-04-10",
+            "model_url": "https://huggingface.co/google/codegemma-7b",
+            "prefill": true,
+            "complete_solve_rate": 38.3,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 120,
+          "model": "CodeLlama-34B-Base",
+          "organization": null,
+          "score": 37.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 34.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-34b-hf",
+            "prefill": true,
+            "complete_solve_rate": 37.1,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 121,
+          "model": "OpenChat-3.6-8B-20240522",
+          "organization": null,
+          "score": 37.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2024-05-22",
+            "model_url": "https://huggingface.co/openchat/openchat-3.6-8b-20240522",
+            "prefill": true,
+            "complete_solve_rate": 37.1,
+            "instruct_solve_rate": 28.1
+          }
+        },
+        {
+          "rank": 122,
+          "model": "Llama-3-8B-Instruct",
+          "organization": null,
+          "score": 36.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2024-04-18",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 36.9,
+            "instruct_solve_rate": 31.9
+          }
+        },
+        {
+          "rank": 123,
+          "model": "Granite-Code-8B-Base",
+          "organization": null,
+          "score": 35.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-8b-code-base",
+            "prefill": true,
+            "complete_solve_rate": 35.7,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 124,
+          "model": "CodeLlama-34B-Instruct",
+          "organization": null,
+          "score": 35.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 34.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-34b-Instruct-hf",
+            "prefill": true,
+            "complete_solve_rate": 35.6,
+            "instruct_solve_rate": 29.0
+          }
+        },
+        {
+          "rank": 125,
+          "model": "Yi-1.5-9B",
+          "organization": null,
+          "score": 35.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 9.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-9B",
+            "prefill": true,
+            "complete_solve_rate": 35.5,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 126,
+          "model": "Granite-3.0-8B-Instruct",
+          "organization": null,
+          "score": 35.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2024-10-21",
+            "model_url": "https://huggingface.co/ibm-granite/granite-3.0-8b-instruct",
+            "prefill": true,
+            "complete_solve_rate": 35.4,
+            "instruct_solve_rate": 29.3
+          }
+        },
+        {
+          "rank": 127,
+          "model": "Yi-1.5-6B-Chat",
+          "organization": null,
+          "score": 33.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-6B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 33.9,
+            "instruct_solve_rate": 25.6
+          }
+        },
+        {
+          "rank": 128,
+          "model": "InternLM2.5-7B-Chat",
+          "organization": null,
+          "score": 33.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-07-03",
+            "model_url": "https://huggingface.co/internlm/internlm2_5-7b-chat",
+            "prefill": true,
+            "complete_solve_rate": 33.1,
+            "instruct_solve_rate": 25.8
+          }
+        },
+        {
+          "rank": 129,
+          "model": "Qwen2.5-Coder-1.5B-Instruct",
+          "organization": null,
+          "score": 32.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 1.5,
+            "submission_date": "2024-11-12",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 32.7,
+            "instruct_solve_rate": 27.0
+          }
+        },
+        {
+          "rank": 130,
+          "model": "CodeLlama-13B-Base",
+          "organization": null,
+          "score": 32.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 13.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-13b-hf",
+            "prefill": true,
+            "complete_solve_rate": 32.0,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 131,
+          "model": "CodeLlama-13B-Instruct",
+          "organization": null,
+          "score": 31.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 13.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-13b-Instruct-hf",
+            "prefill": true,
+            "complete_solve_rate": 31.7,
+            "instruct_solve_rate": 28.5
+          }
+        },
+        {
+          "rank": 132,
+          "model": "Granite-Code-3B-Instruct",
+          "organization": null,
+          "score": 31.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 3.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-3b-code-instruct",
+            "prefill": true,
+            "complete_solve_rate": 31.4,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 133,
+          "model": "DeepSeek-Coder-V2-Lite-Base",
+          "organization": null,
+          "score": 30.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 16.0,
+            "submission_date": "2024-06-17",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Base",
+            "prefill": true,
+            "complete_solve_rate": 30.6,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 134,
+          "model": "OpenCodeInterpreter-DS-1.3B",
+          "organization": null,
+          "score": 29.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 1.3,
+            "submission_date": "2024-02-22",
+            "model_url": "https://huggingface.co/m-a-p/OpenCodeInterpreter-DS-1.3B",
+            "prefill": true,
+            "complete_solve_rate": 29.8,
+            "instruct_solve_rate": 25.3
+          }
+        },
+        {
+          "rank": 135,
+          "model": "DeepSeek-Coder-1.3B-Instruct",
+          "organization": null,
+          "score": 29.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 1.3,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-instruct",
+            "prefill": true,
+            "complete_solve_rate": 29.6,
+            "instruct_solve_rate": 22.8
+          }
+        },
+        {
+          "rank": 136,
+          "model": "Llama-3-8B-Base",
+          "organization": null,
+          "score": 28.8,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2024-04-18",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
+            "prefill": true,
+            "complete_solve_rate": 28.8,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 137,
+          "model": "CodeLlama-7B-Base",
+          "organization": null,
+          "score": 28.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-7b-hf",
+            "prefill": true,
+            "complete_solve_rate": 28.7,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 138,
+          "model": "Llama-3.2-3B-Instruct",
+          "organization": null,
+          "score": 28.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 3.0,
+            "submission_date": "2024-09-25",
+            "model_url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 28.3,
+            "instruct_solve_rate": 23.4
+          }
+        },
+        {
+          "rank": 139,
+          "model": "StarCoder2-7B",
+          "organization": null,
+          "score": 27.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-02-29",
+            "model_url": "https://huggingface.co/bigcode/starcoder2-7b",
+            "prefill": true,
+            "complete_solve_rate": 27.7,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 140,
+          "model": "Yi-1.5-6B",
+          "organization": null,
+          "score": 27.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 6.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-6B",
+            "prefill": true,
+            "complete_solve_rate": 27.5,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 141,
+          "model": "Mistral-7B-Instruct-v0.3",
+          "organization": null,
+          "score": 27.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-05-22",
+            "model_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+            "prefill": true,
+            "complete_solve_rate": 27.3,
+            "instruct_solve_rate": 19.5
+          }
+        },
+        {
+          "rank": 142,
+          "model": "Qwen2.5-1.5B-Instruct",
+          "organization": null,
+          "score": 27.1,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 1.5,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 27.1,
+            "instruct_solve_rate": 20.3
+          }
+        },
+        {
+          "rank": 143,
+          "model": "CodeLlama-7B-Instruct",
+          "organization": null,
+          "score": 25.7,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-7b-Instruct-hf",
+            "prefill": true,
+            "complete_solve_rate": 25.7,
+            "instruct_solve_rate": 21.9
+          }
+        },
+        {
+          "rank": 144,
+          "model": "Granite-Code-20B-Base",
+          "organization": null,
+          "score": 25.6,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 20.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-20b-code-base",
+            "prefill": true,
+            "complete_solve_rate": 25.6,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 145,
+          "model": "DeepSeek-R1-Distill-Qwen-7B",
+          "organization": null,
+          "score": 24.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+            "prefill": true,
+            "complete_solve_rate": 24.9,
+            "instruct_solve_rate": 17.5
+          }
+        },
+        {
+          "rank": 146,
+          "model": "CodeGemma-2B",
+          "organization": null,
+          "score": 23.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 2.0,
+            "submission_date": "2024-04-10",
+            "model_url": "https://huggingface.co/google/codegemma-2b",
+            "prefill": true,
+            "complete_solve_rate": 23.9,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 147,
+          "model": "Mistral-7B-v0.3",
+          "organization": null,
+          "score": 23.5,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 7.0,
+            "submission_date": "2024-05-22",
+            "model_url": "https://huggingface.co/mistralai/Mistral-7B-v0.3",
+            "prefill": true,
+            "complete_solve_rate": 23.5,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 148,
+          "model": "DeepSeek-Coder-1.3B-Base",
+          "organization": null,
+          "score": 22.2,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 1.3,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base",
+            "prefill": true,
+            "complete_solve_rate": 22.2,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 149,
+          "model": "StarCoder2-3B",
+          "organization": null,
+          "score": 21.4,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 3.0,
+            "submission_date": "2024-02-29",
+            "model_url": "https://huggingface.co/bigcode/starcoder2-3b",
+            "prefill": true,
+            "complete_solve_rate": 21.4,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 150,
+          "model": "Granite-Code-3B-Base",
+          "organization": null,
+          "score": 20.0,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 3.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-3b-code-base",
+            "prefill": true,
+            "complete_solve_rate": 20.0,
+            "instruct_solve_rate": null
+          }
+        },
+        {
+          "rank": 151,
+          "model": "DeepSeek-R1-Distill-Llama-8B",
+          "organization": null,
+          "score": 15.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 8.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+            "prefill": true,
+            "complete_solve_rate": 15.3,
+            "instruct_solve_rate": 10.6
+          }
+        },
+        {
+          "rank": 152,
+          "model": "Qwen2.5-0.5B-Instruct",
+          "organization": null,
+          "score": 11.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 0.5,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 11.3,
+            "instruct_solve_rate": 8.8
+          }
+        },
+        {
+          "rank": 153,
+          "model": "Llama-3.2-1B-Instruct",
+          "organization": null,
+          "score": 11.3,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 1.0,
+            "submission_date": "2024-09-25",
+            "model_url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 11.3,
+            "instruct_solve_rate": 8.2
+          }
+        },
+        {
+          "rank": 154,
+          "model": "DeepSeek-R1-Distill-Qwen-1.5B",
+          "organization": null,
+          "score": 7.9,
+          "extra": {
+            "setting": "Complete",
+            "size_b": 1.5,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+            "prefill": true,
+            "complete_solve_rate": 7.9,
+            "instruct_solve_rate": 7.0
+          }
         }
       ]
     },
@@ -1408,6 +3268,1446 @@
             "complete_solve_rate": 51.2,
             "instruct_solve_rate": 45.1
           }
+        },
+        {
+          "rank": 31,
+          "model": "Qwen2.5-32B-Instruct",
+          "organization": null,
+          "score": 45.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 32.0,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 52.3,
+            "instruct_solve_rate": 45.0
+          }
+        },
+        {
+          "rank": 32,
+          "model": "Sky-T1-32B-Preview",
+          "organization": null,
+          "score": 44.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 32.0,
+            "submission_date": "2025-01-12",
+            "model_url": "https://huggingface.co/NovaSky-AI/Sky-T1-32B-Preview",
+            "prefill": true,
+            "complete_solve_rate": 51.1,
+            "instruct_solve_rate": 44.9
+          }
+        },
+        {
+          "rank": 33,
+          "model": "Claude-3.5-Sonnet-20241022",
+          "organization": null,
+          "score": 44.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-10-22",
+            "model_url": "https://claude.ai/",
+            "prefill": true,
+            "complete_solve_rate": 57.5,
+            "instruct_solve_rate": 44.6
+          }
+        },
+        {
+          "rank": 34,
+          "model": "QwQ-32B-Preview",
+          "organization": null,
+          "score": 44.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 32.0,
+            "submission_date": "2024-11-28",
+            "model_url": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+            "prefill": true,
+            "complete_solve_rate": 54.4,
+            "instruct_solve_rate": 44.6
+          }
+        },
+        {
+          "rank": 35,
+          "model": "DeepSeek-R1-Distill-Qwen-32B",
+          "organization": null,
+          "score": 43.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 32.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+            "prefill": true,
+            "complete_solve_rate": 54.9,
+            "instruct_solve_rate": 43.9
+          }
+        },
+        {
+          "rank": 36,
+          "model": "Gemini-1.5-Pro-API-0514",
+          "organization": null,
+          "score": 43.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-05-14",
+            "model_url": "https://deepmind.google/technologies/gemini/pro",
+            "prefill": true,
+            "complete_solve_rate": 57.5,
+            "instruct_solve_rate": 43.8
+          }
+        },
+        {
+          "rank": 37,
+          "model": "Llama-3-70B-Instruct",
+          "organization": null,
+          "score": 43.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 70.0,
+            "submission_date": "2024-04-18",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 54.5,
+            "instruct_solve_rate": 43.6
+          }
+        },
+        {
+          "rank": 38,
+          "model": "Gemini-1.5-Flash-API-0514",
+          "organization": null,
+          "score": 43.5,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-05-14",
+            "model_url": "https://deepmind.google/technologies/gemini/flash/",
+            "prefill": true,
+            "complete_solve_rate": 55.1,
+            "instruct_solve_rate": 43.5
+          }
+        },
+        {
+          "rank": 39,
+          "model": "OpenCoder-8B-Instruct",
+          "organization": null,
+          "score": 43.2,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 8.0,
+            "submission_date": "2024-11-09",
+            "model_url": "https://huggingface.co/infly/OpenCoder-8B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 50.9,
+            "instruct_solve_rate": 43.2
+          }
+        },
+        {
+          "rank": 40,
+          "model": "Llama-3-70B-Synthia-v3.5",
+          "organization": null,
+          "score": 42.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 70.0,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/migtissera/Llama-3-70B-Synthia-v3.5",
+            "prefill": true,
+            "complete_solve_rate": 54.1,
+            "instruct_solve_rate": 42.8
+          }
+        },
+        {
+          "rank": 41,
+          "model": "Gemma-2-27B-Instruct",
+          "organization": null,
+          "score": 42.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 27.0,
+            "submission_date": "2024-06-19",
+            "model_url": "https://huggingface.co/google/gemma-2-27b-it",
+            "prefill": true,
+            "complete_solve_rate": 52.5,
+            "instruct_solve_rate": 42.8
+          }
+        },
+        {
+          "rank": 42,
+          "model": "Claude-3-Sonnet-20240229",
+          "organization": null,
+          "score": 42.7,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-02-29",
+            "model_url": "https://www.anthropic.com/news/claude-3-family",
+            "prefill": false,
+            "complete_solve_rate": 53.8,
+            "instruct_solve_rate": 42.7
+          }
+        },
+        {
+          "rank": 43,
+          "model": "ReflectionCoder-DS-33B",
+          "organization": null,
+          "score": 42.4,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 33.0,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/SenseLLM/ReflectionCoder-DS-33B",
+            "prefill": true,
+            "complete_solve_rate": 52.9,
+            "instruct_solve_rate": 42.4
+          }
+        },
+        {
+          "rank": 44,
+          "model": "DeepSeek-Coder-33B-Instruct",
+          "organization": null,
+          "score": 42.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 33.0,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-33b-instruct",
+            "prefill": true,
+            "complete_solve_rate": 51.1,
+            "instruct_solve_rate": 42.0
+          }
+        },
+        {
+          "rank": 45,
+          "model": "Codestral-22B-v0.1",
+          "organization": null,
+          "score": 41.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 22.0,
+            "submission_date": "2024-05-23",
+            "model_url": "https://huggingface.co/mistralai/Codestral-22B-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 52.5,
+            "instruct_solve_rate": 41.8
+          }
+        },
+        {
+          "rank": 46,
+          "model": "WhiteRabbitNeo-33B-v1.5",
+          "organization": null,
+          "score": 41.7,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 33.0,
+            "submission_date": "2024-02-10",
+            "model_url": "https://huggingface.co/WhiteRabbitNeo/WhiteRabbitNeo-33B-v1.5",
+            "prefill": true,
+            "complete_solve_rate": 52.6,
+            "instruct_solve_rate": 41.7
+          }
+        },
+        {
+          "rank": 47,
+          "model": "AutoCoder",
+          "organization": null,
+          "score": 40.7,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 33.0,
+            "submission_date": "2024-05-23",
+            "model_url": "https://huggingface.co/Bin12345/AutoCoder",
+            "prefill": true,
+            "complete_solve_rate": 52.5,
+            "instruct_solve_rate": 40.7
+          }
+        },
+        {
+          "rank": 48,
+          "model": "CodeLlama-70B-Instruct",
+          "organization": null,
+          "score": 40.7,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 70.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-70b-Instruct-hf",
+            "prefill": true,
+            "complete_solve_rate": 49.6,
+            "instruct_solve_rate": 40.7
+          }
+        },
+        {
+          "rank": 49,
+          "model": "Mixtral-8x22B-Instruct",
+          "organization": null,
+          "score": 40.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 176.0,
+            "submission_date": "2024-04-17",
+            "model_url": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 50.2,
+            "instruct_solve_rate": 40.6
+          }
+        },
+        {
+          "rank": 50,
+          "model": "DeepSeek-V2-Chat",
+          "organization": null,
+          "score": 40.4,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 236.0,
+            "submission_date": "2024-04-06",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
+            "prefill": true,
+            "complete_solve_rate": 49.0,
+            "instruct_solve_rate": 40.4
+          }
+        },
+        {
+          "rank": 51,
+          "model": "Qwen2.5-Coder-7B-Instruct",
+          "organization": null,
+          "score": 40.4,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-11-12",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 48.8,
+            "instruct_solve_rate": 40.4
+          }
+        },
+        {
+          "rank": 52,
+          "model": "CodeGeex4-All-9B",
+          "organization": null,
+          "score": 40.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 9.0,
+            "submission_date": "2024-07-05",
+            "model_url": "https://huggingface.co/THUDM/codegeex4-all-9b",
+            "prefill": true,
+            "complete_solve_rate": 49.0,
+            "instruct_solve_rate": 40.0
+          }
+        },
+        {
+          "rank": 53,
+          "model": "WarriorCoder-6.7B (Reproduced)",
+          "organization": null,
+          "score": 39.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.7,
+            "submission_date": "2025-02-18",
+            "model_url": "https://arxiv.org/abs/2412.17395",
+            "prefill": true,
+            "complete_solve_rate": null,
+            "instruct_solve_rate": 39.9
+          }
+        },
+        {
+          "rank": 54,
+          "model": "Qwen2.5-14B-Instruct",
+          "organization": null,
+          "score": 39.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 14.0,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 52.2,
+            "instruct_solve_rate": 39.8
+          }
+        },
+        {
+          "rank": 55,
+          "model": "CodeQwen1.5-7B-Chat",
+          "organization": null,
+          "score": 39.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-04-16",
+            "model_url": "https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 43.6,
+            "instruct_solve_rate": 39.6
+          }
+        },
+        {
+          "rank": 56,
+          "model": "Nxcode-CQ-7B-Orpo",
+          "organization": null,
+          "score": 39.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-04-25",
+            "model_url": "https://huggingface.co/NTQAI/Nxcode-CQ-7B-orpo",
+            "prefill": true,
+            "complete_solve_rate": 44.6,
+            "instruct_solve_rate": 39.6
+          }
+        },
+        {
+          "rank": 57,
+          "model": "Claude-3-Haiku-20240307",
+          "organization": null,
+          "score": 39.4,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-03-07",
+            "model_url": "https://www.anthropic.com/news/claude-3-family",
+            "prefill": false,
+            "complete_solve_rate": 50.1,
+            "instruct_solve_rate": 39.4
+          }
+        },
+        {
+          "rank": 58,
+          "model": "GPT-3.5-Turbo-0125",
+          "organization": null,
+          "score": 39.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-01-25",
+            "model_url": "https://openai.com/index/new-embedding-models-and-api-updates",
+            "prefill": true,
+            "complete_solve_rate": 50.6,
+            "instruct_solve_rate": 39.1
+          }
+        },
+        {
+          "rank": 59,
+          "model": "Llama-3.1-Nemotron-70B-Instruct",
+          "organization": null,
+          "score": 38.7,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 70.0,
+            "submission_date": "2024-09-25",
+            "model_url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+            "prefill": true,
+            "complete_solve_rate": 48.2,
+            "instruct_solve_rate": 38.7
+          }
+        },
+        {
+          "rank": 60,
+          "model": "Qwen2-72B-Chat",
+          "organization": null,
+          "score": 38.5,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 72.0,
+            "submission_date": "2024-06-07",
+            "model_url": "https://huggingface.co/Qwen/Qwen2-72B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 54.0,
+            "instruct_solve_rate": 38.5
+          }
+        },
+        {
+          "rank": 61,
+          "model": "Phind-CodeLlama-34B-v2",
+          "organization": null,
+          "score": 38.2,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 34.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/Phind/Phind-CodeLlama-34B-v2",
+            "prefill": true,
+            "complete_solve_rate": 47.5,
+            "instruct_solve_rate": 38.2
+          }
+        },
+        {
+          "rank": 62,
+          "model": "DeepCoder-14B-Preview",
+          "organization": null,
+          "score": 38.2,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 14.0,
+            "submission_date": "2025-04-09",
+            "model_url": "https://huggingface.co/agentica-org/DeepCoder-14B-Preview",
+            "prefill": true,
+            "complete_solve_rate": 49.6,
+            "instruct_solve_rate": 38.2
+          }
+        },
+        {
+          "rank": 63,
+          "model": "Yi-Coder-9B-Chat",
+          "organization": null,
+          "score": 38.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 9.0,
+            "submission_date": "2024-09-04",
+            "model_url": "https://huggingface.co/01-ai/Yi-Coder-9B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 49.0,
+            "instruct_solve_rate": 38.1
+          }
+        },
+        {
+          "rank": 64,
+          "model": "DeepSeek-R1-Distill-Qwen-14B",
+          "organization": null,
+          "score": 38.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 14.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+            "prefill": true,
+            "complete_solve_rate": 48.4,
+            "instruct_solve_rate": 38.1
+          }
+        },
+        {
+          "rank": 65,
+          "model": "Artigenz-Coder-DS-6.7B",
+          "organization": null,
+          "score": 38.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.7,
+            "submission_date": "2024-04-16",
+            "model_url": "https://huggingface.co/Artigenz/Artigenz-Coder-DS-6.7B",
+            "prefill": true,
+            "complete_solve_rate": 47.1,
+            "instruct_solve_rate": 38.0
+          }
+        },
+        {
+          "rank": 66,
+          "model": "Yi-Large",
+          "organization": null,
+          "score": 37.7,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-05-13",
+            "model_url": "https://www.lingyiwanwu.com/",
+            "prefill": true,
+            "complete_solve_rate": 47.2,
+            "instruct_solve_rate": 37.7
+          }
+        },
+        {
+          "rank": 67,
+          "model": "ReflectionCoder-CL-34B",
+          "organization": null,
+          "score": 37.7,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 34.0,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/SenseLLM/ReflectionCoder-CL-34B",
+            "prefill": true,
+            "complete_solve_rate": 46.8,
+            "instruct_solve_rate": 37.7
+          }
+        },
+        {
+          "rank": 68,
+          "model": "Qwen2.5-7B-Instruct",
+          "organization": null,
+          "score": 37.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 46.1,
+            "instruct_solve_rate": 37.6
+          }
+        },
+        {
+          "rank": 69,
+          "model": "Phi-3-Medium-128K-Instruct",
+          "organization": null,
+          "score": 37.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 14.0,
+            "submission_date": "2024-05-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3-medium-128k-instruct",
+            "prefill": true,
+            "complete_solve_rate": 48.7,
+            "instruct_solve_rate": 37.6
+          }
+        },
+        {
+          "rank": 70,
+          "model": "StarCoder2-15B-Instruct-v0.1",
+          "organization": null,
+          "score": 37.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 15.0,
+            "submission_date": "2024-04-30",
+            "model_url": "https://huggingface.co/bigcode/starcoder2-15b-instruct-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 45.1,
+            "instruct_solve_rate": 37.6
+          }
+        },
+        {
+          "rank": 71,
+          "model": "Hermes-2-Pro-Llama-3-70B",
+          "organization": null,
+          "score": 37.2,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 70.0,
+            "submission_date": "2024-06-27",
+            "model_url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-70B",
+            "prefill": true,
+            "complete_solve_rate": 54.5,
+            "instruct_solve_rate": 37.2
+          }
+        },
+        {
+          "rank": 72,
+          "model": "C4AI-Command-R-08-2024",
+          "organization": null,
+          "score": 37.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 32.3,
+            "submission_date": "2024-08-30",
+            "model_url": "https://huggingface.co/CohereForAI/c4ai-command-r-08-2024",
+            "prefill": true,
+            "complete_solve_rate": 45.2,
+            "instruct_solve_rate": 37.1
+          }
+        },
+        {
+          "rank": 73,
+          "model": "OpenCodeInterpreter-DS-6.7B",
+          "organization": null,
+          "score": 37.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.7,
+            "submission_date": "2024-02-22",
+            "model_url": "https://huggingface.co/m-a-p/OpenCodeInterpreter-DS-6.7B",
+            "prefill": true,
+            "complete_solve_rate": 44.6,
+            "instruct_solve_rate": 37.1
+          }
+        },
+        {
+          "rank": 74,
+          "model": "Tess-v2.5.2-Qwen2-72B",
+          "organization": null,
+          "score": 37.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 72.0,
+            "submission_date": "2024-07-18",
+            "model_url": "https://huggingface.co/migtissera/Tess-v2.5.2-Qwen2-72B",
+            "prefill": true,
+            "complete_solve_rate": 46.3,
+            "instruct_solve_rate": 37.0
+          }
+        },
+        {
+          "rank": 75,
+          "model": "DeepSeek-Coder-V2-Lite-Instruct",
+          "organization": null,
+          "score": 36.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 16.0,
+            "submission_date": "2024-06-17",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 47.6,
+            "instruct_solve_rate": 36.8
+          }
+        },
+        {
+          "rank": 76,
+          "model": "ReflectionCoder-DS-6.7B",
+          "organization": null,
+          "score": 36.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.7,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/SenseLLM/ReflectionCoder-DS-6.7B",
+            "prefill": true,
+            "complete_solve_rate": 47.8,
+            "instruct_solve_rate": 36.8
+          }
+        },
+        {
+          "rank": 77,
+          "model": "Phi-3.1-Mini-128K-Instruct",
+          "organization": null,
+          "score": 36.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 3.8,
+            "submission_date": "2024-05-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct",
+            "prefill": true,
+            "complete_solve_rate": 46.2,
+            "instruct_solve_rate": 36.8
+          }
+        },
+        {
+          "rank": 78,
+          "model": "Athene-70B",
+          "organization": null,
+          "score": 36.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 70.0,
+            "submission_date": "2024-07-20",
+            "model_url": "https://huggingface.co/Nexusflow/Athene-70B",
+            "prefill": true,
+            "complete_solve_rate": 47.5,
+            "instruct_solve_rate": 36.8
+          }
+        },
+        {
+          "rank": 79,
+          "model": "Magicoder-S-DS-6.7B",
+          "organization": null,
+          "score": 36.2,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.7,
+            "submission_date": "2024-12-04",
+            "model_url": "https://huggingface.co/ise-uiuc/Magicoder-S-DS-6.7B",
+            "prefill": true,
+            "complete_solve_rate": 47.6,
+            "instruct_solve_rate": 36.2
+          }
+        },
+        {
+          "rank": 80,
+          "model": "Mistral-Small-Instruct-2409",
+          "organization": null,
+          "score": 36.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 22.2,
+            "submission_date": "2024-09-18",
+            "model_url": "https://huggingface.co/mistralai/Mistral-Small-Instruct-2409",
+            "prefill": true,
+            "complete_solve_rate": 46.6,
+            "instruct_solve_rate": 36.1
+          }
+        },
+        {
+          "rank": 81,
+          "model": "Qwen2-57B-A14B",
+          "organization": null,
+          "score": 36.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 57.0,
+            "submission_date": "2024-06-07",
+            "model_url": "https://huggingface.co/Qwen/Qwen2-57B-A14B",
+            "prefill": true,
+            "complete_solve_rate": 46.8,
+            "instruct_solve_rate": 36.1
+          }
+        },
+        {
+          "rank": 82,
+          "model": "Granite-Code-34B-Instruct",
+          "organization": null,
+          "score": 36.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 34.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-34b-code-instruct",
+            "prefill": true,
+            "complete_solve_rate": 44.4,
+            "instruct_solve_rate": 36.1
+          }
+        },
+        {
+          "rank": 83,
+          "model": "AutoCoder-S-6.7B",
+          "organization": null,
+          "score": 36.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.7,
+            "submission_date": "2024-05-23",
+            "model_url": "https://huggingface.co/Bin12345/AutoCoder_S_6.7B",
+            "prefill": true,
+            "complete_solve_rate": 46.5,
+            "instruct_solve_rate": 36.1
+          }
+        },
+        {
+          "rank": 84,
+          "model": "Codestral-Mamba",
+          "organization": null,
+          "score": 35.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-07-16",
+            "model_url": "https://huggingface.co/mistralai/mamba-codestral-7B-v0.1",
+            "prefill": true,
+            "complete_solve_rate": 44.6,
+            "instruct_solve_rate": 35.9
+          }
+        },
+        {
+          "rank": 85,
+          "model": "DeepSeek-Coder-6.7B-Instruct",
+          "organization": null,
+          "score": 35.5,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.7,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct",
+            "prefill": true,
+            "complete_solve_rate": 43.8,
+            "instruct_solve_rate": 35.5
+          }
+        },
+        {
+          "rank": 86,
+          "model": "DeepSeek-R1-Distill-Llama-70B",
+          "organization": null,
+          "score": 35.3,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 70.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+            "prefill": true,
+            "complete_solve_rate": 49.9,
+            "instruct_solve_rate": 35.3
+          }
+        },
+        {
+          "rank": 87,
+          "model": "Qwen1.5-110B-Chat",
+          "organization": null,
+          "score": 35.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 110.0,
+            "submission_date": "2024-04-26",
+            "model_url": "https://huggingface.co/Qwen/Qwen1.5-110B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 44.4,
+            "instruct_solve_rate": 35.0
+          }
+        },
+        {
+          "rank": 88,
+          "model": "OpenCoder-1.5B-Instruct",
+          "organization": null,
+          "score": 34.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 1.5,
+            "submission_date": "2024-11-09",
+            "model_url": "https://huggingface.co/infly/OpenCoder-1.5B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 38.8,
+            "instruct_solve_rate": 34.9
+          }
+        },
+        {
+          "rank": 89,
+          "model": "Gemma-2-9B-Instruct",
+          "organization": null,
+          "score": 34.7,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 9.0,
+            "submission_date": "2024-06-19",
+            "model_url": "https://huggingface.co/google/gemma-2-9b-it",
+            "prefill": true,
+            "complete_solve_rate": 40.6,
+            "instruct_solve_rate": 34.7
+          }
+        },
+        {
+          "rank": 90,
+          "model": "Yi-1.5-9B-Chat",
+          "organization": null,
+          "score": 34.5,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 9.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-9B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 42.4,
+            "instruct_solve_rate": 34.5
+          }
+        },
+        {
+          "rank": 91,
+          "model": "Granite-Code-20B-Instruct",
+          "organization": null,
+          "score": 34.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 20.0,
+            "submission_date": "2024-05-06",
+            "model_url": "https://huggingface.co/ibm-granite/granite-20b-code-instruct",
+            "prefill": true,
+            "complete_solve_rate": 42.0,
+            "instruct_solve_rate": 34.0
+          }
+        },
+        {
+          "rank": 92,
+          "model": "Yi-1.5-34B-Chat",
+          "organization": null,
+          "score": 33.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 34.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-34B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 43.8,
+            "instruct_solve_rate": 33.9
+          }
+        },
+        {
+          "rank": 93,
+          "model": "WaveCoder-Ultra-6.7B",
+          "organization": null,
+          "score": 33.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.7,
+            "submission_date": "2023-12-26",
+            "model_url": "https://huggingface.co/microsoft/wavecoder-ultra-6.7b",
+            "prefill": true,
+            "complete_solve_rate": 43.7,
+            "instruct_solve_rate": 33.9
+          }
+        },
+        {
+          "rank": 94,
+          "model": "Command R+",
+          "organization": null,
+          "score": 33.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 104.0,
+            "submission_date": "2024-04-04",
+            "model_url": "https://huggingface.co/CohereForAI/c4ai-command-r-plus",
+            "prefill": true,
+            "complete_solve_rate": 41.9,
+            "instruct_solve_rate": 33.8
+          }
+        },
+        {
+          "rank": 95,
+          "model": "Qwen1.5-72B-Chat",
+          "organization": null,
+          "score": 33.2,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 72.0,
+            "submission_date": "2024-04-26",
+            "model_url": "https://huggingface.co/Qwen/Qwen1.5-72B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 40.3,
+            "instruct_solve_rate": 33.2
+          }
+        },
+        {
+          "rank": 96,
+          "model": "Llama-3.1-8B-Instruct",
+          "organization": null,
+          "score": 32.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 8.0,
+            "submission_date": "2024-07-23",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 40.5,
+            "instruct_solve_rate": 32.8
+          }
+        },
+        {
+          "rank": 97,
+          "model": "Phi-3.5-Mini-Instruct",
+          "organization": null,
+          "score": 32.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 3.8,
+            "submission_date": "2024-08-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+            "prefill": true,
+            "complete_solve_rate": 38.5,
+            "instruct_solve_rate": 32.8
+          }
+        },
+        {
+          "rank": 98,
+          "model": "CodeGemma-7B-Instruct",
+          "organization": null,
+          "score": 32.3,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-04-10",
+            "model_url": "https://huggingface.co/google/codegemma-7b-it",
+            "prefill": true,
+            "complete_solve_rate": 39.3,
+            "instruct_solve_rate": 32.3
+          }
+        },
+        {
+          "rank": 99,
+          "model": "Qwen1.5-32B-Chat",
+          "organization": null,
+          "score": 32.3,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 32.0,
+            "submission_date": "2024-04-26",
+            "model_url": "https://huggingface.co/Qwen/Qwen1.5-32B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 42.0,
+            "instruct_solve_rate": 32.3
+          }
+        },
+        {
+          "rank": 100,
+          "model": "AutoCoder-QW-7B",
+          "organization": null,
+          "score": 32.2,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-05-23",
+            "model_url": "https://huggingface.co/Bin12345/AutoCoder_QW_7B",
+            "prefill": true,
+            "complete_solve_rate": 41.8,
+            "instruct_solve_rate": 32.2
+          }
+        },
+        {
+          "rank": 101,
+          "model": "Mistral-Small-2402",
+          "organization": null,
+          "score": 32.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-02-26",
+            "model_url": "https://mistral.ai/news/mistral-large/",
+            "prefill": true,
+            "complete_solve_rate": 41.3,
+            "instruct_solve_rate": 32.1
+          }
+        },
+        {
+          "rank": 102,
+          "model": "Llama-3-8B-Instruct",
+          "organization": null,
+          "score": 31.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 8.0,
+            "submission_date": "2024-04-18",
+            "model_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 36.9,
+            "instruct_solve_rate": 31.9
+          }
+        },
+        {
+          "rank": 103,
+          "model": "Phi-3-Small-128K-Instruct",
+          "organization": null,
+          "score": 31.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-05-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3-small-128k-instruct",
+            "prefill": true,
+            "complete_solve_rate": 39.4,
+            "instruct_solve_rate": 31.1
+          }
+        },
+        {
+          "rank": 104,
+          "model": "Mistral-Large-2402",
+          "organization": null,
+          "score": 30.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": null,
+            "submission_date": "2024-02-26",
+            "model_url": "https://mistral.ai/news/mistral-large/",
+            "prefill": true,
+            "complete_solve_rate": 38.3,
+            "instruct_solve_rate": 30.0
+          }
+        },
+        {
+          "rank": 105,
+          "model": "Phi-3-Mini-128K-Instruct",
+          "organization": null,
+          "score": 29.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 3.8,
+            "submission_date": "2024-05-21",
+            "model_url": "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct",
+            "prefill": true,
+            "complete_solve_rate": 40.6,
+            "instruct_solve_rate": 29.6
+          }
+        },
+        {
+          "rank": 106,
+          "model": "Granite-3.0-8B-Instruct",
+          "organization": null,
+          "score": 29.3,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 8.0,
+            "submission_date": "2024-10-21",
+            "model_url": "https://huggingface.co/ibm-granite/granite-3.0-8b-instruct",
+            "prefill": true,
+            "complete_solve_rate": 35.4,
+            "instruct_solve_rate": 29.3
+          }
+        },
+        {
+          "rank": 107,
+          "model": "Qwen2-7B-Instruct",
+          "organization": null,
+          "score": 29.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-06-07",
+            "model_url": "https://huggingface.co/Qwen/Qwen2-7B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 42.1,
+            "instruct_solve_rate": 29.1
+          }
+        },
+        {
+          "rank": 108,
+          "model": "CodeLlama-34B-Instruct",
+          "organization": null,
+          "score": 29.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 34.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-34b-Instruct-hf",
+            "prefill": true,
+            "complete_solve_rate": 35.6,
+            "instruct_solve_rate": 29.0
+          }
+        },
+        {
+          "rank": 109,
+          "model": "CodeLlama-13B-Instruct",
+          "organization": null,
+          "score": 28.5,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 13.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-13b-Instruct-hf",
+            "prefill": true,
+            "complete_solve_rate": 31.7,
+            "instruct_solve_rate": 28.5
+          }
+        },
+        {
+          "rank": 110,
+          "model": "ReflectionCoder-CL-7B",
+          "organization": null,
+          "score": 28.4,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-05-27",
+            "model_url": "https://huggingface.co/SenseLLM/ReflectionCoder-CL-7B",
+            "prefill": true,
+            "complete_solve_rate": 40.5,
+            "instruct_solve_rate": 28.4
+          }
+        },
+        {
+          "rank": 111,
+          "model": "OpenChat-3.6-8B-20240522",
+          "organization": null,
+          "score": 28.1,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 8.0,
+            "submission_date": "2024-05-22",
+            "model_url": "https://huggingface.co/openchat/openchat-3.6-8b-20240522",
+            "prefill": true,
+            "complete_solve_rate": 37.1,
+            "instruct_solve_rate": 28.1
+          }
+        },
+        {
+          "rank": 112,
+          "model": "Qwen2.5-Coder-1.5B-Instruct",
+          "organization": null,
+          "score": 27.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 1.5,
+            "submission_date": "2024-11-12",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 32.7,
+            "instruct_solve_rate": 27.0
+          }
+        },
+        {
+          "rank": 113,
+          "model": "InternLM2.5-7B-Chat",
+          "organization": null,
+          "score": 25.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-07-03",
+            "model_url": "https://huggingface.co/internlm/internlm2_5-7b-chat",
+            "prefill": true,
+            "complete_solve_rate": 33.1,
+            "instruct_solve_rate": 25.8
+          }
+        },
+        {
+          "rank": 114,
+          "model": "Yi-1.5-6B-Chat",
+          "organization": null,
+          "score": 25.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 6.0,
+            "submission_date": "2024-05-20",
+            "model_url": "https://huggingface.co/01-ai/Yi-1.5-6B-Chat",
+            "prefill": true,
+            "complete_solve_rate": 33.9,
+            "instruct_solve_rate": 25.6
+          }
+        },
+        {
+          "rank": 115,
+          "model": "OpenCodeInterpreter-DS-1.3B",
+          "organization": null,
+          "score": 25.3,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 1.3,
+            "submission_date": "2024-02-22",
+            "model_url": "https://huggingface.co/m-a-p/OpenCodeInterpreter-DS-1.3B",
+            "prefill": true,
+            "complete_solve_rate": 29.8,
+            "instruct_solve_rate": 25.3
+          }
+        },
+        {
+          "rank": 116,
+          "model": "Llama-3.2-3B-Instruct",
+          "organization": null,
+          "score": 23.4,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 3.0,
+            "submission_date": "2024-09-25",
+            "model_url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 28.3,
+            "instruct_solve_rate": 23.4
+          }
+        },
+        {
+          "rank": 117,
+          "model": "DeepSeek-Coder-1.3B-Instruct",
+          "organization": null,
+          "score": 22.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 1.3,
+            "submission_date": "2023-10-28",
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-instruct",
+            "prefill": true,
+            "complete_solve_rate": 29.6,
+            "instruct_solve_rate": 22.8
+          }
+        },
+        {
+          "rank": 118,
+          "model": "CodeLlama-7B-Instruct",
+          "organization": null,
+          "score": 21.9,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2023-08-25",
+            "model_url": "https://huggingface.co/codellama/CodeLlama-7b-Instruct-hf",
+            "prefill": true,
+            "complete_solve_rate": 25.7,
+            "instruct_solve_rate": 21.9
+          }
+        },
+        {
+          "rank": 119,
+          "model": "Granite-3.0-2B-Instruct",
+          "organization": null,
+          "score": 20.5,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 2.0,
+            "submission_date": "2024-10-21",
+            "model_url": "https://huggingface.co/ibm-granite/granite-3.0-2b-instruct",
+            "prefill": true,
+            "complete_solve_rate": null,
+            "instruct_solve_rate": 20.5
+          }
+        },
+        {
+          "rank": 120,
+          "model": "Qwen2.5-1.5B-Instruct",
+          "organization": null,
+          "score": 20.3,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 1.5,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 27.1,
+            "instruct_solve_rate": 20.3
+          }
+        },
+        {
+          "rank": 121,
+          "model": "Mistral-7B-Instruct-v0.3",
+          "organization": null,
+          "score": 19.5,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2024-05-22",
+            "model_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+            "prefill": true,
+            "complete_solve_rate": 27.3,
+            "instruct_solve_rate": 19.5
+          }
+        },
+        {
+          "rank": 122,
+          "model": "DeepSeek-R1-Distill-Qwen-7B",
+          "organization": null,
+          "score": 17.5,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 7.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+            "prefill": true,
+            "complete_solve_rate": 24.9,
+            "instruct_solve_rate": 17.5
+          }
+        },
+        {
+          "rank": 123,
+          "model": "DeepSeek-R1-Distill-Llama-8B",
+          "organization": null,
+          "score": 10.6,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 8.0,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+            "prefill": true,
+            "complete_solve_rate": 15.3,
+            "instruct_solve_rate": 10.6
+          }
+        },
+        {
+          "rank": 124,
+          "model": "Qwen2.5-0.5B-Instruct",
+          "organization": null,
+          "score": 8.8,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 0.5,
+            "submission_date": "2024-09-19",
+            "model_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 11.3,
+            "instruct_solve_rate": 8.8
+          }
+        },
+        {
+          "rank": 125,
+          "model": "Llama-3.2-1B-Instruct",
+          "organization": null,
+          "score": 8.2,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 1.0,
+            "submission_date": "2024-09-25",
+            "model_url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
+            "prefill": true,
+            "complete_solve_rate": 11.3,
+            "instruct_solve_rate": 8.2
+          }
+        },
+        {
+          "rank": 126,
+          "model": "DeepSeek-R1-Distill-Qwen-1.5B",
+          "organization": null,
+          "score": 7.0,
+          "extra": {
+            "setting": "Instruct",
+            "size_b": 1.5,
+            "submission_date": "2025-01-20",
+            "model_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+            "prefill": true,
+            "complete_solve_rate": 7.9,
+            "instruct_solve_rate": 7.0
+          }
         }
       ]
     },
@@ -1777,6 +5077,978 @@
             "rating_raw": 1687.383296753435,
             "ci_lower": 1608.7498653817704,
             "ci_upper": 1761.6472062296841,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 31,
+          "model": "Qwen2.5-32B-Instruct",
+          "organization": null,
+          "score": 1647.06,
+          "extra": {
+            "rating_raw": 1647.0569399042386,
+            "ci_lower": 1560.3015725480109,
+            "ci_upper": 1739.1594788039365,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 32,
+          "model": "Claude-3-Sonnet-20240229",
+          "organization": null,
+          "score": 1633.02,
+          "extra": {
+            "rating_raw": 1633.0179833724492,
+            "ci_lower": 1562.2118622987496,
+            "ci_upper": 1711.100822877665,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 33,
+          "model": "Gemma-2-27B-Instruct",
+          "organization": null,
+          "score": 1593.42,
+          "extra": {
+            "rating_raw": 1593.4188842726749,
+            "ci_lower": 1514.7808763565597,
+            "ci_upper": 1651.7970978119183,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 34,
+          "model": "ReflectionCoder-DS-33B",
+          "organization": null,
+          "score": 1590.0,
+          "extra": {
+            "rating_raw": 1590.0037351848168,
+            "ci_lower": 1520.6439255621092,
+            "ci_upper": 1656.1596727696278,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 35,
+          "model": "WhiteRabbitNeo-33B-v1.5",
+          "organization": null,
+          "score": 1533.43,
+          "extra": {
+            "rating_raw": 1533.4289784890416,
+            "ci_lower": 1461.1585969171244,
+            "ci_upper": 1605.1221640988388,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 36,
+          "model": "OpenCoder-8B-Instruct",
+          "organization": null,
+          "score": 1532.69,
+          "extra": {
+            "rating_raw": 1532.6876484538686,
+            "ci_lower": 1462.7010447327254,
+            "ci_upper": 1591.10247501324,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 37,
+          "model": "Codestral-22B-v0.1",
+          "organization": null,
+          "score": 1504.62,
+          "extra": {
+            "rating_raw": 1504.6201589446123,
+            "ci_lower": 1437.2819201862153,
+            "ci_upper": 1571.83065083508,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 38,
+          "model": "AutoCoder",
+          "organization": null,
+          "score": 1491.32,
+          "extra": {
+            "rating_raw": 1491.3151930541908,
+            "ci_lower": 1421.3810401721692,
+            "ci_upper": 1552.6489834972515,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 39,
+          "model": "DeepSeek-Coder-33B-Instruct",
+          "organization": null,
+          "score": 1475.32,
+          "extra": {
+            "rating_raw": 1475.3160167471474,
+            "ci_lower": 1402.5534274686847,
+            "ci_upper": 1548.8655031831847,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 40,
+          "model": "Qwen2-72B-Chat",
+          "organization": null,
+          "score": 1403.82,
+          "extra": {
+            "rating_raw": 1403.8152348654326,
+            "ci_lower": 1303.3211838364232,
+            "ci_upper": 1498.6590841181023,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 41,
+          "model": "Qwen2.5-14B-Instruct",
+          "organization": null,
+          "score": 1369.35,
+          "extra": {
+            "rating_raw": 1369.3457859267455,
+            "ci_lower": 1297.0714415125854,
+            "ci_upper": 1440.299670159868,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 42,
+          "model": "Mixtral-8x22B-Instruct",
+          "organization": null,
+          "score": 1369.05,
+          "extra": {
+            "rating_raw": 1369.0528223098995,
+            "ci_lower": 1309.0455829219106,
+            "ci_upper": 1435.311752671411,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 43,
+          "model": "CodeLlama-70B-Instruct",
+          "organization": null,
+          "score": 1353.36,
+          "extra": {
+            "rating_raw": 1353.356579669019,
+            "ci_lower": 1290.786786724491,
+            "ci_upper": 1419.1578745308811,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 44,
+          "model": "Hermes-2-Pro-Llama-3-70B",
+          "organization": null,
+          "score": 1330.5,
+          "extra": {
+            "rating_raw": 1330.4987423366495,
+            "ci_lower": 1205.705983385655,
+            "ci_upper": 1452.802172501801,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 45,
+          "model": "GPT-3.5-Turbo-0125",
+          "organization": null,
+          "score": 1278.21,
+          "extra": {
+            "rating_raw": 1278.2120706526205,
+            "ci_lower": 1205.0574088596406,
+            "ci_upper": 1348.5914399714572,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 46,
+          "model": "Qwen2.5-Coder-7B-Instruct",
+          "organization": null,
+          "score": 1277.51,
+          "extra": {
+            "rating_raw": 1277.5072394562499,
+            "ci_lower": 1210.2030237239865,
+            "ci_upper": 1344.9335906907097,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 47,
+          "model": "CodeGeex4-All-9B",
+          "organization": null,
+          "score": 1275.21,
+          "extra": {
+            "rating_raw": 1275.2050052525597,
+            "ci_lower": 1210.1597014343142,
+            "ci_upper": 1343.658764641924,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 48,
+          "model": "DeepSeek-V2-Chat",
+          "organization": null,
+          "score": 1274.2,
+          "extra": {
+            "rating_raw": 1274.2019015191236,
+            "ci_lower": 1216.2541800292659,
+            "ci_upper": 1339.9788785733265,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 49,
+          "model": "Claude-3-Haiku-20240307",
+          "organization": null,
+          "score": 1260.12,
+          "extra": {
+            "rating_raw": 1260.123252462397,
+            "ci_lower": 1189.2952463197382,
+            "ci_upper": 1334.7416677366245,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 50,
+          "model": "Yi-Coder-9B-Chat",
+          "organization": null,
+          "score": 1173.84,
+          "extra": {
+            "rating_raw": 1173.8358409036114,
+            "ci_lower": 1107.4847307215628,
+            "ci_upper": 1239.1615984859689,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 51,
+          "model": "Llama-3.1-Nemotron-70B-Instruct",
+          "organization": null,
+          "score": 1148.0,
+          "extra": {
+            "rating_raw": 1148.0043386990699,
+            "ci_lower": 1085.4736829313044,
+            "ci_upper": 1213.5051559962012,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 52,
+          "model": "Phind-CodeLlama-34B-v2",
+          "organization": null,
+          "score": 1062.21,
+          "extra": {
+            "rating_raw": 1062.2083593221498,
+            "ci_lower": 991.8974302345803,
+            "ci_upper": 1132.0824581293286,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 53,
+          "model": "Phi-3-Medium-128K-Instruct",
+          "organization": null,
+          "score": 1061.01,
+          "extra": {
+            "rating_raw": 1061.0086226296792,
+            "ci_lower": 985.7345244147147,
+            "ci_upper": 1129.8467696345872,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 54,
+          "model": "Artigenz-Coder-DS-6.7B",
+          "organization": null,
+          "score": 1013.29,
+          "extra": {
+            "rating_raw": 1013.289477782979,
+            "ci_lower": 933.0542873408892,
+            "ci_upper": 1088.424871882258,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 55,
+          "model": "Yi-Large",
+          "organization": null,
+          "score": 1010.01,
+          "extra": {
+            "rating_raw": 1010.014762056629,
+            "ci_lower": 942.1149469846669,
+            "ci_upper": 1080.0632465028525,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 56,
+          "model": "ReflectionCoder-CL-34B",
+          "organization": null,
+          "score": 974.81,
+          "extra": {
+            "rating_raw": 974.8087831883668,
+            "ci_lower": 905.3538895832858,
+            "ci_upper": 1042.3993366761715,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 57,
+          "model": "ReflectionCoder-DS-6.7B",
+          "organization": null,
+          "score": 958.73,
+          "extra": {
+            "rating_raw": 958.7253622463879,
+            "ci_lower": 883.4489331898955,
+            "ci_upper": 1035.658799331605,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 58,
+          "model": "Nxcode-CQ-7B-Orpo",
+          "organization": null,
+          "score": 957.94,
+          "extra": {
+            "rating_raw": 957.938122374976,
+            "ci_lower": 863.0859467737939,
+            "ci_upper": 1054.3593780752317,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 59,
+          "model": "DeepSeek-Coder-V2-Lite-Instruct",
+          "organization": null,
+          "score": 913.8,
+          "extra": {
+            "rating_raw": 913.8040593712378,
+            "ci_lower": 836.117034902509,
+            "ci_upper": 983.1317543811035,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 60,
+          "model": "Athene-70B",
+          "organization": null,
+          "score": 910.1,
+          "extra": {
+            "rating_raw": 910.1049976442998,
+            "ci_lower": 828.8726295110735,
+            "ci_upper": 987.3444206896843,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 61,
+          "model": "CodeQwen1.5-7B-Chat",
+          "organization": null,
+          "score": 887.53,
+          "extra": {
+            "rating_raw": 887.5259145090026,
+            "ci_lower": 787.4028584783754,
+            "ci_upper": 993.5533500389145,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 62,
+          "model": "Qwen2.5-7B-Instruct",
+          "organization": null,
+          "score": 887.4,
+          "extra": {
+            "rating_raw": 887.3973988669743,
+            "ci_lower": 812.3152194873873,
+            "ci_upper": 962.7875080936191,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 63,
+          "model": "Magicoder-S-DS-6.7B",
+          "organization": null,
+          "score": 886.71,
+          "extra": {
+            "rating_raw": 886.7075706015944,
+            "ci_lower": 819.6459044153286,
+            "ci_upper": 964.1280901482983,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 64,
+          "model": "StarCoder2-15B-Instruct-v0.1",
+          "organization": null,
+          "score": 833.14,
+          "extra": {
+            "rating_raw": 833.1434379614785,
+            "ci_lower": 762.7493885632139,
+            "ci_upper": 912.8476750281741,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 65,
+          "model": "Tess-v2.5.2-Qwen2-72B",
+          "organization": null,
+          "score": 833.11,
+          "extra": {
+            "rating_raw": 833.1069743595943,
+            "ci_lower": 757.6950074769901,
+            "ci_upper": 902.2438992715549,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 66,
+          "model": "C4AI-Command-R-08-2024",
+          "organization": null,
+          "score": 819.86,
+          "extra": {
+            "rating_raw": 819.8591415211314,
+            "ci_lower": 747.9134352292565,
+            "ci_upper": 899.5423247150616,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 67,
+          "model": "OpenCodeInterpreter-DS-6.7B",
+          "organization": null,
+          "score": 786.65,
+          "extra": {
+            "rating_raw": 786.6534095715854,
+            "ci_lower": 708.7408436172947,
+            "ci_upper": 854.8662222212878,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 68,
+          "model": "Mistral-Small-Instruct-2409",
+          "organization": null,
+          "score": 785.21,
+          "extra": {
+            "rating_raw": 785.2087454947707,
+            "ci_lower": 716.0631933324265,
+            "ci_upper": 847.8713021273355,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 69,
+          "model": "Phi-3.1-Mini-128K-Instruct",
+          "organization": null,
+          "score": 782.05,
+          "extra": {
+            "rating_raw": 782.0522174368302,
+            "ci_lower": 710.6128225484113,
+            "ci_upper": 860.393226175469,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 70,
+          "model": "Qwen2-57B-A14B",
+          "organization": null,
+          "score": 769.92,
+          "extra": {
+            "rating_raw": 769.9181567784649,
+            "ci_lower": 702.2405736423361,
+            "ci_upper": 843.5753168740919,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 71,
+          "model": "AutoCoder-S-6.7B",
+          "organization": null,
+          "score": 756.69,
+          "extra": {
+            "rating_raw": 756.6928290453559,
+            "ci_lower": 683.1029709726731,
+            "ci_upper": 820.04784864388,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 72,
+          "model": "Granite-Code-34B-Instruct",
+          "organization": null,
+          "score": 607.85,
+          "extra": {
+            "rating_raw": 607.8516090019978,
+            "ci_lower": 549.9471306569337,
+            "ci_upper": 667.278991944961,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 73,
+          "model": "Codestral-Mamba",
+          "organization": null,
+          "score": 606.26,
+          "extra": {
+            "rating_raw": 606.2636235841749,
+            "ci_lower": 546.6308175363046,
+            "ci_upper": 668.3170504637808,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 74,
+          "model": "Qwen1.5-110B-Chat",
+          "organization": null,
+          "score": 549.23,
+          "extra": {
+            "rating_raw": 549.2271556574865,
+            "ci_lower": 482.89512588036484,
+            "ci_upper": 610.1992852905794,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 75,
+          "model": "DeepSeek-Coder-6.7B-Instruct",
+          "organization": null,
+          "score": 536.49,
+          "extra": {
+            "rating_raw": 536.4937344276889,
+            "ci_lower": 464.08411725136654,
+            "ci_upper": 612.6321925311433,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 76,
+          "model": "Yi-1.5-34B-Chat",
+          "organization": null,
+          "score": 441.47,
+          "extra": {
+            "rating_raw": 441.46703292675545,
+            "ci_lower": 370.5351553045259,
+            "ci_upper": 519.7127184583766,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 77,
+          "model": "Yi-1.5-9B-Chat",
+          "organization": null,
+          "score": 431.55,
+          "extra": {
+            "rating_raw": 431.5471187445778,
+            "ci_lower": 361.61632038843874,
+            "ci_upper": 497.65531468867385,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 78,
+          "model": "WaveCoder-Ultra-6.7B",
+          "organization": null,
+          "score": 427.69,
+          "extra": {
+            "rating_raw": 427.68999875363033,
+            "ci_lower": 357.3324472918775,
+            "ci_upper": 507.33369709551647,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 79,
+          "model": "Granite-Code-20B-Instruct",
+          "organization": null,
+          "score": 383.29,
+          "extra": {
+            "rating_raw": 383.28993597241254,
+            "ci_lower": 315.86719623832965,
+            "ci_upper": 451.3752957862566,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 80,
+          "model": "Gemma-2-9B-Instruct",
+          "organization": null,
+          "score": 322.39,
+          "extra": {
+            "rating_raw": 322.38740608057446,
+            "ci_lower": 240.01848824308627,
+            "ci_upper": 402.5005937510206,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 81,
+          "model": "Command R+",
+          "organization": null,
+          "score": 310.3,
+          "extra": {
+            "rating_raw": 310.30195906771837,
+            "ci_lower": 238.40347609071333,
+            "ci_upper": 377.78745482006343,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 82,
+          "model": "Qwen1.5-32B-Chat",
+          "organization": null,
+          "score": 260.1,
+          "extra": {
+            "rating_raw": 260.09721348751805,
+            "ci_lower": 186.668314923516,
+            "ci_upper": 325.05283369322757,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 83,
+          "model": "OpenCoder-1.5B-Instruct",
+          "organization": null,
+          "score": 247.92,
+          "extra": {
+            "rating_raw": 247.9194803034403,
+            "ci_lower": 151.65119756710965,
+            "ci_upper": 341.67150164965943,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 84,
+          "model": "AutoCoder-QW-7B",
+          "organization": null,
+          "score": 198.17,
+          "extra": {
+            "rating_raw": 198.17189570539796,
+            "ci_lower": 123.88443938221235,
+            "ci_upper": 282.27683926730253,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 85,
+          "model": "Qwen1.5-72B-Chat",
+          "organization": null,
+          "score": 186.49,
+          "extra": {
+            "rating_raw": 186.48767822227893,
+            "ci_lower": 99.72921043531228,
+            "ci_upper": 265.91729444430916,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 86,
+          "model": "Llama-3.1-8B-Instruct",
+          "organization": null,
+          "score": 180.08,
+          "extra": {
+            "rating_raw": 180.08333539528826,
+            "ci_lower": 109.70163689720818,
+            "ci_upper": 262.2684933970429,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 87,
+          "model": "Mistral-Small-2402",
+          "organization": null,
+          "score": 166.36,
+          "extra": {
+            "rating_raw": 166.3593780644249,
+            "ci_lower": 94.86214743772628,
+            "ci_upper": 247.72891794774233,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 88,
+          "model": "Qwen2-7B-Instruct",
+          "organization": null,
+          "score": 149.32,
+          "extra": {
+            "rating_raw": 149.3204036882383,
+            "ci_lower": 49.956027689088856,
+            "ci_upper": 247.74554824581858,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 89,
+          "model": "Phi-3.5-Mini-Instruct",
+          "organization": null,
+          "score": 106.9,
+          "extra": {
+            "rating_raw": 106.89983202522956,
+            "ci_lower": 27.951137411816667,
+            "ci_upper": 189.32349304331066,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 90,
+          "model": "CodeGemma-7B-Instruct",
+          "organization": null,
+          "score": 92.03,
+          "extra": {
+            "rating_raw": 92.02606008445468,
+            "ci_lower": 9.772377655313333,
+            "ci_upper": 167.7164558472909,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 91,
+          "model": "Phi-3-Mini-128K-Instruct",
+          "organization": null,
+          "score": 90.22,
+          "extra": {
+            "rating_raw": 90.21948911626646,
+            "ci_lower": -0.7116365588191271,
+            "ci_upper": 168.68824883245682,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 92,
+          "model": "Phi-3-Small-128K-Instruct",
+          "organization": null,
+          "score": 40.77,
+          "extra": {
+            "rating_raw": 40.76911337286714,
+            "ci_lower": -38.204067036832576,
+            "ci_upper": 118.79949510324779,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 93,
+          "model": "Mistral-Large-2402",
+          "organization": null,
+          "score": -44.67,
+          "extra": {
+            "rating_raw": -44.66868528916507,
+            "ci_lower": -127.75533483919116,
+            "ci_upper": 33.456038116427244,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 94,
+          "model": "ReflectionCoder-CL-7B",
+          "organization": null,
+          "score": -45.58,
+          "extra": {
+            "rating_raw": -45.58038552097673,
+            "ci_lower": -142.57139730027177,
+            "ci_upper": 46.593764920698,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 95,
+          "model": "Llama-3-8B-Instruct",
+          "organization": null,
+          "score": -47.39,
+          "extra": {
+            "rating_raw": -47.3944273461326,
+            "ci_lower": -125.09792492679891,
+            "ci_upper": 37.11939561346875,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 96,
+          "model": "Granite-3.0-8B-Instruct",
+          "organization": null,
+          "score": -154.74,
+          "extra": {
+            "rating_raw": -154.73570090395071,
+            "ci_lower": -234.1176703014302,
+            "ci_upper": -71.14367917385614,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 97,
+          "model": "CodeLlama-34B-Instruct",
+          "organization": null,
+          "score": -178.3,
+          "extra": {
+            "rating_raw": -178.2996029673227,
+            "ci_lower": -253.54318554141588,
+            "ci_upper": -104.36801935491341,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 98,
+          "model": "OpenChat-3.6-8B-20240522",
+          "organization": null,
+          "score": -197.94,
+          "extra": {
+            "rating_raw": -197.94492900454975,
+            "ci_lower": -276.86932817927783,
+            "ci_upper": -113.46810413071678,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 99,
+          "model": "CodeLlama-13B-Instruct",
+          "organization": null,
+          "score": -298.95,
+          "extra": {
+            "rating_raw": -298.94919908516556,
+            "ci_lower": -405.741765514444,
+            "ci_upper": -201.07442455643374,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 100,
+          "model": "Qwen2.5-Coder-1.5B-Instruct",
+          "organization": null,
+          "score": -345.04,
+          "extra": {
+            "rating_raw": -345.0372338141152,
+            "ci_lower": -427.2655752081285,
+            "ci_upper": -267.7278809921439,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 101,
+          "model": "Yi-1.5-6B-Chat",
+          "organization": null,
+          "score": -347.3,
+          "extra": {
+            "rating_raw": -347.3018230551693,
+            "ci_lower": -428.6187639868704,
+            "ci_upper": -267.8693341854188,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 102,
+          "model": "InternLM2.5-7B-Chat",
+          "organization": null,
+          "score": -350.44,
+          "extra": {
+            "rating_raw": -350.43963429937924,
+            "ci_lower": -437.5620672781997,
+            "ci_upper": -265.56854136422294,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 103,
+          "model": "OpenCodeInterpreter-DS-1.3B",
+          "organization": null,
+          "score": -469.5,
+          "extra": {
+            "rating_raw": -469.500224680654,
+            "ci_lower": -542.9679830906649,
+            "ci_upper": -389.01846598740565,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 104,
+          "model": "DeepSeek-Coder-1.3B-Instruct",
+          "organization": null,
+          "score": -549.74,
+          "extra": {
+            "rating_raw": -549.742474462083,
+            "ci_lower": -632.2246069845927,
+            "ci_upper": -464.46495947208325,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 105,
+          "model": "Llama-3.2-3B-Instruct",
+          "organization": null,
+          "score": -550.51,
+          "extra": {
+            "rating_raw": -550.5109556738504,
+            "ci_lower": -635.2607236869744,
+            "ci_upper": -473.5031388242737,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 106,
+          "model": "Granite-3.0-2B-Instruct",
+          "organization": null,
+          "score": -624.33,
+          "extra": {
+            "rating_raw": -624.3279142249384,
+            "ci_lower": -752.2319793613708,
+            "ci_upper": -475.8664992385515,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 107,
+          "model": "CodeLlama-7B-Instruct",
+          "organization": null,
+          "score": -710.53,
+          "extra": {
+            "rating_raw": -710.5314722180178,
+            "ci_lower": -825.5486084412015,
+            "ci_upper": -597.9516219053701,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 108,
+          "model": "Mistral-7B-Instruct-v0.3",
+          "organization": null,
+          "score": -741.35,
+          "extra": {
+            "rating_raw": -741.3451620136884,
+            "ci_lower": -845.2768371657841,
+            "ci_upper": -656.52540367157,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 109,
+          "model": "Qwen2.5-1.5B-Instruct",
+          "organization": null,
+          "score": -743.74,
+          "extra": {
+            "rating_raw": -743.7375564442102,
+            "ci_lower": -849.7304877140588,
+            "ci_upper": -657.7795753701757,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 110,
+          "model": "Llama-3.2-1B-Instruct",
+          "organization": null,
+          "score": -961.02,
+          "extra": {
+            "rating_raw": -961.0240969326303,
+            "ci_lower": -1067.1409397984664,
+            "ci_upper": -834.1878084864074,
+            "split": "benchmark_tie"
+          }
+        },
+        {
+          "rank": 111,
+          "model": "Qwen2.5-0.5B-Instruct",
+          "organization": null,
+          "score": -965.85,
+          "extra": {
+            "rating_raw": -965.8485550020227,
+            "ci_lower": -1060.7038502914777,
+            "ci_upper": -842.2809160393282,
             "split": "benchmark_tie"
           }
         }
@@ -2509,6 +6781,726 @@
             "rust": 29.32,
             "swift": 25.85,
             "model_url": "https://huggingface.co/codellama/CodeLlama-13b-Python-hf"
+          }
+        },
+        {
+          "rank": 31,
+          "model": "CodeLlama-7b-Instruct",
+          "organization": null,
+          "score": 28.46,
+          "extra": {
+            "average_score": 26.45,
+            "size_b": 7.0,
+            "seq_length": 16384.0,
+            "humaneval_python": 45.65,
+            "java": 28.77,
+            "javascript": 33.11,
+            "cpp": 29.03,
+            "php": 28.55,
+            "julia": 27.58,
+            "d": 11.81,
+            "lua": 30.47,
+            "r": 19.7,
+            "racket": 11.81,
+            "rust": 24.27,
+            "swift": 26.66,
+            "model_url": "https://huggingface.co/codellama/CodeLlama-7b-Instruct-hf"
+          }
+        },
+        {
+          "rank": 32,
+          "model": "StarCoder2-7B",
+          "organization": null,
+          "score": 28.25,
+          "extra": {
+            "average_score": 26.1,
+            "size_b": 7.0,
+            "seq_length": 16384.0,
+            "humaneval_python": 34.09,
+            "java": 29.42,
+            "javascript": 35.35,
+            "cpp": 33.63,
+            "php": 30.58,
+            "julia": 20.42,
+            "d": 15.12,
+            "lua": 30.67,
+            "r": 16.72,
+            "racket": 11.58,
+            "rust": 29.62,
+            "swift": 26.06,
+            "model_url": "https://huggingface.co/bigcode/starcoder2-7b"
+          }
+        },
+        {
+          "rank": 33,
+          "model": "CodeGemma-7B-it",
+          "organization": null,
+          "score": 27.0,
+          "extra": {
+            "average_score": 27.76,
+            "size_b": 7.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 52.74,
+            "java": 41.42,
+            "javascript": 47.71,
+            "cpp": 42.6,
+            "php": 19.18,
+            "julia": 19.56,
+            "d": 11.83,
+            "lua": 22.02,
+            "r": 21.64,
+            "racket": 9.22,
+            "rust": 38.31,
+            "swift": 6.91,
+            "model_url": "https://huggingface.co/google/codegemma-7b-it"
+          }
+        },
+        {
+          "rank": 34,
+          "model": "CodeShell-7B",
+          "organization": null,
+          "score": 26.92,
+          "extra": {
+            "average_score": 24.74,
+            "size_b": 7.0,
+            "seq_length": 8194.0,
+            "humaneval_python": 34.32,
+            "java": 30.43,
+            "javascript": 33.17,
+            "cpp": 28.21,
+            "php": 30.87,
+            "julia": 22.08,
+            "d": 8.85,
+            "lua": 22.39,
+            "r": 20.52,
+            "racket": 17.2,
+            "rust": 24.55,
+            "swift": 24.3,
+            "model_url": "https://huggingface.co/WisdomShell/CodeShell-7B"
+          }
+        },
+        {
+          "rank": 35,
+          "model": "CodeLlama-7b",
+          "organization": null,
+          "score": 26.85,
+          "extra": {
+            "average_score": 24.36,
+            "size_b": 7.0,
+            "seq_length": 16384.0,
+            "humaneval_python": 29.98,
+            "java": 29.2,
+            "javascript": 31.8,
+            "cpp": 27.23,
+            "php": 25.17,
+            "julia": 25.6,
+            "d": 11.6,
+            "lua": 30.36,
+            "r": 18.04,
+            "racket": 11.94,
+            "rust": 25.82,
+            "swift": 25.52,
+            "model_url": "https://huggingface.co/codellama/CodeLlama-7b-hf"
+          }
+        },
+        {
+          "rank": 36,
+          "model": "OctoCoder-15B",
+          "organization": null,
+          "score": 25.31,
+          "extra": {
+            "average_score": 24.01,
+            "size_b": 15.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 45.3,
+            "java": 26.03,
+            "javascript": 32.8,
+            "cpp": 29.32,
+            "php": 26.76,
+            "julia": 24.5,
+            "d": 13.35,
+            "lua": 22.56,
+            "r": 14.39,
+            "racket": 10.61,
+            "rust": 24.26,
+            "swift": 18.24,
+            "model_url": "https://huggingface.co/bigcode/octocoder"
+          }
+        },
+        {
+          "rank": 37,
+          "model": "CodeLlama-7b-Python",
+          "organization": null,
+          "score": 25.08,
+          "extra": {
+            "average_score": 23.5,
+            "size_b": 7.0,
+            "seq_length": 16384.0,
+            "humaneval_python": 40.48,
+            "java": 29.15,
+            "javascript": 36.34,
+            "cpp": 30.34,
+            "php": 1.08,
+            "julia": 28.53,
+            "d": 8.94,
+            "lua": 26.15,
+            "r": 18.25,
+            "racket": 9.04,
+            "rust": 26.96,
+            "swift": 26.75,
+            "model_url": "https://huggingface.co/codellama/CodeLlama-7b-Python-hf"
+          }
+        },
+        {
+          "rank": 38,
+          "model": "StarCoder-15B",
+          "organization": null,
+          "score": 24.65,
+          "extra": {
+            "average_score": 22.74,
+            "size_b": 15.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 33.57,
+            "java": 30.22,
+            "javascript": 30.79,
+            "cpp": 31.55,
+            "php": 26.08,
+            "julia": 23.02,
+            "d": 13.57,
+            "lua": 23.89,
+            "r": 15.5,
+            "racket": 0.07,
+            "rust": 21.84,
+            "swift": 22.74,
+            "model_url": "https://huggingface.co/bigcode/starcoder"
+          }
+        },
+        {
+          "rank": 39,
+          "model": "Falcon-180B",
+          "organization": null,
+          "score": 24.2,
+          "extra": {
+            "average_score": 24.08,
+            "size_b": 180.0,
+            "seq_length": 2048.0,
+            "humaneval_python": 35.37,
+            "java": 28.48,
+            "javascript": 31.68,
+            "cpp": 28.57,
+            "php": null,
+            "julia": 24.53,
+            "d": 14.1,
+            "lua": 26.71,
+            "r": null,
+            "racket": 10.56,
+            "rust": 25.0,
+            "swift": 15.82,
+            "model_url": "https://huggingface.co/tiiuae/falcon-180B"
+          }
+        },
+        {
+          "rank": 40,
+          "model": "StarCoderBase-15B",
+          "organization": null,
+          "score": 24.0,
+          "extra": {
+            "average_score": 22.4,
+            "size_b": 15.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 30.35,
+            "java": 28.53,
+            "javascript": 31.7,
+            "cpp": 30.56,
+            "php": 26.75,
+            "julia": 21.09,
+            "d": 10.01,
+            "lua": 26.61,
+            "r": 10.18,
+            "racket": 11.77,
+            "rust": 24.46,
+            "swift": 16.74,
+            "model_url": "https://huggingface.co/bigcode/starcoderbase"
+          }
+        },
+        {
+          "rank": 41,
+          "model": "StarCoder2-3B",
+          "organization": null,
+          "score": 22.75,
+          "extra": {
+            "average_score": 23.43,
+            "size_b": 3.0,
+            "seq_length": 16384.0,
+            "humaneval_python": 31.44,
+            "java": 27.41,
+            "javascript": 35.37,
+            "cpp": 27.24,
+            "php": 27.61,
+            "julia": 19.87,
+            "d": 12.56,
+            "lua": 28.01,
+            "r": 14.22,
+            "racket": 7.8,
+            "rust": 24.52,
+            "swift": 25.09,
+            "model_url": "https://huggingface.co/bigcode/starcoder2-3b"
+          }
+        },
+        {
+          "rank": 42,
+          "model": "CodeGeex2-6B",
+          "organization": null,
+          "score": 20.65,
+          "extra": {
+            "average_score": 21.23,
+            "size_b": 6.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 33.49,
+            "java": 23.46,
+            "javascript": 29.9,
+            "cpp": 28.45,
+            "php": 25.27,
+            "julia": 20.93,
+            "d": 8.44,
+            "lua": 15.94,
+            "r": 14.58,
+            "racket": 11.75,
+            "rust": 20.45,
+            "swift": 22.06,
+            "model_url": "https://huggingface.co/THUDM/codegeex2-6b"
+          }
+        },
+        {
+          "rank": 43,
+          "model": "StarCoderBase-7B",
+          "organization": null,
+          "score": 20.15,
+          "extra": {
+            "average_score": 20.17,
+            "size_b": 7.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 28.37,
+            "java": 24.44,
+            "javascript": 27.35,
+            "cpp": 23.3,
+            "php": 22.12,
+            "julia": 21.77,
+            "d": 8.1,
+            "lua": 23.35,
+            "r": 14.51,
+            "racket": 11.08,
+            "rust": 22.6,
+            "swift": 15.1,
+            "model_url": "https://huggingface.co/bigcode/starcoderbase-7b"
+          }
+        },
+        {
+          "rank": 44,
+          "model": "OctoGeeX-7B",
+          "organization": null,
+          "score": 19.88,
+          "extra": {
+            "average_score": 20.79,
+            "size_b": 7.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 42.28,
+            "java": 19.33,
+            "javascript": 28.5,
+            "cpp": 23.93,
+            "php": 25.85,
+            "julia": 22.94,
+            "d": 9.77,
+            "lua": 16.19,
+            "r": 13.66,
+            "racket": 12.02,
+            "rust": 17.94,
+            "swift": 17.03,
+            "model_url": "https://huggingface.co/bigcode/octogeex"
+          }
+        },
+        {
+          "rank": 45,
+          "model": "WizardCoder-3B-V1.0",
+          "organization": null,
+          "score": 18.65,
+          "extra": {
+            "average_score": 20.15,
+            "size_b": 3.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 32.92,
+            "java": 24.34,
+            "javascript": 26.16,
+            "cpp": 24.94,
+            "php": 24.83,
+            "julia": 19.6,
+            "d": 7.91,
+            "lua": 21.75,
+            "r": 13.64,
+            "racket": 9.44,
+            "rust": 20.56,
+            "swift": 15.7,
+            "model_url": "https://huggingface.co/WizardLM/WizardCoder-3B-V1.0"
+          }
+        },
+        {
+          "rank": 46,
+          "model": "CodeGen25-7B-multi",
+          "organization": null,
+          "score": 18.19,
+          "extra": {
+            "average_score": 20.04,
+            "size_b": 7.0,
+            "seq_length": 2048.0,
+            "humaneval_python": 28.7,
+            "java": 26.01,
+            "javascript": 26.27,
+            "cpp": 25.75,
+            "php": 21.98,
+            "julia": 19.11,
+            "d": 8.84,
+            "lua": 23.44,
+            "r": 11.59,
+            "racket": 10.37,
+            "rust": 21.84,
+            "swift": 16.62,
+            "model_url": "https://huggingface.co/Salesforce/codegen25-7b-multi"
+          }
+        },
+        {
+          "rank": 47,
+          "model": "CodeGemma-2B",
+          "organization": null,
+          "score": 17.5,
+          "extra": {
+            "average_score": 18.95,
+            "size_b": 2.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 27.28,
+            "java": 24.71,
+            "javascript": 29.94,
+            "cpp": 29.33,
+            "php": 28.76,
+            "julia": 0.01,
+            "d": 9.54,
+            "lua": 25.23,
+            "r": 10.71,
+            "racket": 8.77,
+            "rust": 26.81,
+            "swift": 6.3,
+            "model_url": "https://huggingface.co/google/codegemma-2b"
+          }
+        },
+        {
+          "rank": 48,
+          "model": "Refact-1.6B",
+          "organization": null,
+          "score": 17.23,
+          "extra": {
+            "average_score": 17.86,
+            "size_b": 1.6,
+            "seq_length": 4096.0,
+            "humaneval_python": 31.1,
+            "java": 22.78,
+            "javascript": 22.36,
+            "cpp": 21.12,
+            "php": 22.36,
+            "julia": 13.84,
+            "d": 10.26,
+            "lua": 15.53,
+            "r": 13.04,
+            "racket": 4.97,
+            "rust": 18.59,
+            "swift": 18.35,
+            "model_url": "https://huggingface.co/smallcloudai/Refact-1_6B-fim"
+          }
+        },
+        {
+          "rank": 49,
+          "model": "Stable-code-3b",
+          "organization": null,
+          "score": 16.17,
+          "extra": {
+            "average_score": 19.06,
+            "size_b": 3.0,
+            "seq_length": 16384.0,
+            "humaneval_python": 30.72,
+            "java": 28.75,
+            "javascript": 31.64,
+            "cpp": 29.42,
+            "php": 23.68,
+            "julia": 21.41,
+            "d": 10.09,
+            "lua": 17.54,
+            "r": 13.37,
+            "racket": 0.0,
+            "rust": 22.15,
+            "swift": 0.0,
+            "model_url": "https://huggingface.co/stabilityai/stable-code-3b"
+          }
+        },
+        {
+          "rank": 50,
+          "model": "DeepSeek-Coder-1b-base",
+          "organization": null,
+          "score": 16.0,
+          "extra": {
+            "average_score": 19.46,
+            "size_b": 1.0,
+            "seq_length": 16384.0,
+            "humaneval_python": 32.13,
+            "java": 27.16,
+            "javascript": 28.46,
+            "cpp": 27.96,
+            "php": 22.75,
+            "julia": 15.17,
+            "d": 9.91,
+            "lua": 19.44,
+            "r": 11.4,
+            "racket": 9.58,
+            "rust": 18.13,
+            "swift": 11.39,
+            "model_url": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base"
+          }
+        },
+        {
+          "rank": 51,
+          "model": "StarCoderBase-3B",
+          "organization": null,
+          "score": 13.88,
+          "extra": {
+            "average_score": 15.29,
+            "size_b": 3.0,
+            "seq_length": 8192.0,
+            "humaneval_python": 21.5,
+            "java": 19.25,
+            "javascript": 21.32,
+            "cpp": 19.43,
+            "php": 18.55,
+            "julia": 16.1,
+            "d": 4.97,
+            "lua": 18.04,
+            "r": 10.1,
+            "racket": 7.87,
+            "rust": 16.32,
+            "swift": 9.98,
+            "model_url": "https://huggingface.co/bigcode/starcoderbase-3b"
+          }
+        },
+        {
+          "rank": 52,
+          "model": "WizardCoder-1B-V1.0",
+          "organization": null,
+          "score": 12.42,
+          "extra": {
+            "average_score": 13.89,
+            "size_b": 1.1,
+            "seq_length": 8192.0,
+            "humaneval_python": 23.17,
+            "java": 19.68,
+            "javascript": 19.13,
+            "cpp": 15.94,
+            "php": 14.71,
+            "julia": 13.85,
+            "d": 4.64,
+            "lua": 15.52,
+            "r": 10.01,
+            "racket": 6.51,
+            "rust": 13.91,
+            "swift": 9.59,
+            "model_url": "https://huggingface.co/WizardLM/WizardCoder-1B-V1.0"
+          }
+        },
+        {
+          "rank": 53,
+          "model": "Replit-2.7B",
+          "organization": null,
+          "score": 10.46,
+          "extra": {
+            "average_score": 11.62,
+            "size_b": 2.7,
+            "seq_length": 2048.0,
+            "humaneval_python": 20.12,
+            "java": 21.39,
+            "javascript": 20.18,
+            "cpp": 20.37,
+            "php": 16.14,
+            "julia": 1.24,
+            "d": 6.41,
+            "lua": 2.11,
+            "r": 7.2,
+            "racket": 3.22,
+            "rust": 15.19,
+            "swift": 5.88,
+            "model_url": "https://huggingface.co/replit/replit-code-v1-3b"
+          }
+        },
+        {
+          "rank": 54,
+          "model": "CodeGen25-7B-mono",
+          "organization": null,
+          "score": 10.08,
+          "extra": {
+            "average_score": 12.1,
+            "size_b": 7.0,
+            "seq_length": 2048.0,
+            "humaneval_python": 33.08,
+            "java": 19.75,
+            "javascript": 23.22,
+            "cpp": 18.62,
+            "php": 16.75,
+            "julia": 4.65,
+            "d": 4.32,
+            "lua": 6.75,
+            "r": 4.41,
+            "racket": 4.07,
+            "rust": 7.83,
+            "swift": 1.71,
+            "model_url": "https://huggingface.co/Salesforce/codegen25-7b-mono"
+          }
+        },
+        {
+          "rank": 55,
+          "model": "StarCoderBase-1.1B",
+          "organization": null,
+          "score": 10.04,
+          "extra": {
+            "average_score": 9.81,
+            "size_b": 1.1,
+            "seq_length": 8192.0,
+            "humaneval_python": 15.17,
+            "java": 14.2,
+            "javascript": 13.38,
+            "cpp": 11.68,
+            "php": 9.94,
+            "julia": 11.31,
+            "d": 4.65,
+            "lua": 12.52,
+            "r": 5.73,
+            "racket": 5.03,
+            "rust": 10.24,
+            "swift": 3.92,
+            "model_url": "https://huggingface.co/bigcode/starcoderbase-1b"
+          }
+        },
+        {
+          "rank": 56,
+          "model": "CodeGen-16B-Multi",
+          "organization": null,
+          "score": 8.92,
+          "extra": {
+            "average_score": 9.89,
+            "size_b": 16.0,
+            "seq_length": 2048.0,
+            "humaneval_python": 19.26,
+            "java": 22.2,
+            "javascript": 19.15,
+            "cpp": 21.0,
+            "php": 8.37,
+            "julia": 0.0,
+            "d": 7.68,
+            "lua": 8.5,
+            "r": 6.45,
+            "racket": 0.66,
+            "rust": 4.21,
+            "swift": 1.25,
+            "model_url": "https://huggingface.co/Salesforce/codegen-16B-multi"
+          }
+        },
+        {
+          "rank": 57,
+          "model": "StableCode-3B-alpha",
+          "organization": null,
+          "score": 7.88,
+          "extra": {
+            "average_score": 8.1,
+            "size_b": 3.0,
+            "seq_length": 16384.0,
+            "humaneval_python": 20.2,
+            "java": 19.54,
+            "javascript": 18.98,
+            "cpp": 20.77,
+            "php": 3.95,
+            "julia": 0.0,
+            "d": 4.77,
+            "lua": 5.14,
+            "r": 0.8,
+            "racket": 0.008,
+            "rust": 2.03,
+            "swift": 0.98,
+            "model_url": "https://huggingface.co/stabilityai/stablecode-completion-alpha-3b"
+          }
+        },
+        {
+          "rank": 58,
+          "model": "DeciCoder-1B",
+          "organization": null,
+          "score": 7.65,
+          "extra": {
+            "average_score": 5.86,
+            "size_b": 1.0,
+            "seq_length": 2048.0,
+            "humaneval_python": 19.32,
+            "java": 15.3,
+            "javascript": 17.85,
+            "cpp": 6.87,
+            "php": 2.01,
+            "julia": 0.0,
+            "d": 6.08,
+            "lua": 0.0,
+            "r": 0.1,
+            "racket": 0.47,
+            "rust": 1.72,
+            "swift": 0.63,
+            "model_url": "https://huggingface.co/Deci/DeciCoder-1b"
+          }
+        },
+        {
+          "rank": 59,
+          "model": "Phi-1",
+          "organization": null,
+          "score": 6.92,
+          "extra": {
+            "average_score": 12.15,
+            "size_b": 1.0,
+            "seq_length": 2048.0,
+            "humaneval_python": 51.22,
+            "java": 10.76,
+            "javascript": 19.25,
+            "cpp": 14.29,
+            "php": 12.42,
+            "julia": 0.63,
+            "d": 7.05,
+            "lua": 6.21,
+            "r": 6.21,
+            "racket": 3.11,
+            "rust": 4.49,
+            "swift": 10.13,
+            "model_url": "https://huggingface.co/microsoft/phi-1"
+          }
+        },
+        {
+          "rank": 60,
+          "model": "SantaCoder-1.1B",
+          "organization": null,
+          "score": 6.27,
+          "extra": {
+            "average_score": 4.92,
+            "size_b": 1.1,
+            "seq_length": 2048.0,
+            "humaneval_python": 18.12,
+            "java": 15.0,
+            "javascript": 15.47,
+            "cpp": 6.2,
+            "php": 1.5,
+            "julia": 0.0,
+            "d": 0.0,
+            "lua": 0.1,
+            "r": 0.0,
+            "racket": 0.0,
+            "rust": 2.0,
+            "swift": 0.7,
+            "model_url": "https://huggingface.co/bigcode/santacoder"
           }
         }
       ]

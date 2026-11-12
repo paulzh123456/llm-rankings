@@ -1,7 +1,7 @@
 # 大模型能力分类排行榜（Top 30）· HF + LLM Stats + OpenRouter 三数据源
 
-> 汇总生成时间：**2026-11-13 01:01（UTC+8）**　|　共 **308** 张榜单、**38401** 条模型条目
-> **有效数据基础：最近 3 个月（截止 2026-08-13）**　|　全量库 **318** 张 / **38643** 条；窗口外 **10** 张（见附录 C，未删除、可切「全部」找回）
+> 汇总生成时间：**2026-11-13 01:11（UTC+8）**　|　共 **308** 张榜单、**39048** 条模型条目
+> **有效数据基础：最近 3 个月（截止 2026-08-13）**　|　全量库 **318** 张 / **39621** 条；窗口外 **10** 张（见附录 C，未删除、可切「全部」找回）
 
 ## 说明（必读）
 
@@ -21,7 +21,9 @@
 | LLM Stats（单基准实测） | 40 | 2387 | 2026-11-12 | https://llm-stats.com/benchmarks |
 | OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena） | 32 | 2031 | 2026-11-13 | https://openrouter.ai/models |
 | LLM Stats（TrueSkill 跨基准综合） | 30 | 1395 | 2026-11-12 | https://llm-stats.com/leaderboards |
+| MTEB / MMTEB Leaderboard | 2 | 629 | 2026-11-07 | https://huggingface.co/datasets/mteb/results |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 163 | 2026-11-13 | https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro |
+| TabArena Leaderboard | 1 | 108 | 2026-11-06 | https://huggingface.co/spaces/TabArena/leaderboard |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 105 | 2026-11-13 | https://huggingface.co/datasets/Idavidrein/gpqa |
 | VBench Leaderboard | 1 | 74 | 2026-10-19 | https://huggingface.co/spaces/Vchitect/VBench_Leaderboard |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 70 | 2026-11-13 | https://huggingface.co/datasets/cais/hle |
@@ -29,7 +31,6 @@
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 67 | 2026-11-13 | https://huggingface.co/datasets/MBZUAI/longshot-bench |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 65 | 2026-11-13 | https://huggingface.co/datasets/hf-audio/open-asr-leaderboard |
 | Red Hat Coding Agent Leaderboard | 3 | 62 | 2026-11-03 | https://huggingface.co/spaces/red-hat-emerging-technologies/coding-agent-leaderboard |
-| MTEB / MMTEB Leaderboard | 2 | 60 | 2026-11-07 | https://huggingface.co/datasets/mteb/results |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 55 | 2026-11-13 | https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro |
 | OpenNLI Leaderboard | 1 | 53 | 2026-11-09 | https://huggingface.co/spaces/dleemiller/open-nli-leaderboard |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 42 | 2026-11-13 | https://huggingface.co/datasets/harborframework/terminal-bench-2.0 |
@@ -42,7 +43,6 @@
 | Open ASR Leaderboard | 1 | 30 | 2026-11-06 | https://huggingface.co/spaces/hf-audio/open_asr_leaderboard |
 | Open ASR Leaderboard (Multilingual) | 1 | 30 | 2026-11-06 | https://huggingface.co/spaces/hf-audio/open_asr_leaderboard |
 | Open TTS Leaderboard | 1 | 30 | 2026-11-03 | https://huggingface.co/spaces/hf-audio/open_tts_leaderboard |
-| TabArena Leaderboard | 1 | 30 | 2026-11-06 | https://huggingface.co/spaces/TabArena/leaderboard |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 28 | 2026-11-13 | https://huggingface.co/datasets/openai/gsm8k |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 26 | 2026-11-13 | https://huggingface.co/datasets/VCLab-PolyU/OmniCompass |
 | HF 官方基准排行榜（eval_results 自动聚合） | 1 | 25 | 2026-11-13 | https://huggingface.co/datasets/MathArena/hmmt_feb_2026 |
@@ -157,7 +157,7 @@
 
 ## 多源对照：Hugging Face × LLM Stats × OpenRouter
 
-> **三源覆盖度（全量口径，不受上方时间窗口约束）**：HF **1400** 个模型 / LLM Stats **387** 个 / OpenRouter **367** 个模型（468 条目录条目）。两源共有 HF∩LS **242**、HF∩OR **193**、LS∩OR **167**、三源共同 **146** 个。
+> **三源覆盖度（全量口径，不受上方时间窗口约束）**：HF **1844** 个模型 / LLM Stats **387** 个 / OpenRouter **367** 个模型（468 条目录条目）。两源共有 HF∩LS **253**、HF∩OR **195**、LS∩OR **167**、三源共同 **147** 个。
 >
 > **本章只对「同一基准」的 HF × LLM Stats 配对计算 ρ**（下表 15 组）。OpenRouter 侧是 Artificial Analysis 三指数 + Design Arena + 价格目录，与 HF 侧没有同一基准可配对——跨基准算 ρ 属伪结论，故不纳入；跨源并列属性见界面「多源对照」页（同一模型在三源的表现并列展示，不合成排名）。**模型名匹配是启发式归一化，未匹配 ≠ 该源没有该模型。**
 
@@ -789,9 +789,9 @@
   - 语音识别·多语言榜（Language averages）（30 条）
   - 语音合成·英文主榜（TTS，平均 WER）（30 条）
 - **五、嵌入检索、工具调用与其他专项能力**（5 张表）
-  - 文本嵌入/检索（MTEB 英文任务均值）（30 条）
-  - 文本检索（MTEB Retrieval 任务均值）（30 条）
-  - 表格机器学习（TabArena Elo）（30 条）
+  - 文本嵌入/检索（MTEB 英文任务均值）（257 条）
+  - 文本检索（MTEB Retrieval 任务均值）（372 条）
+  - 表格机器学习（TabArena Elo）（108 条）
   - 自然语言推理 NLI（OpenNLI 综合 skill 分）（53 条）
   - 视频生成（VBench 文生视频总分）（74 条）
 - **六、LLM Stats 第二数据源（30 张跨榜综合榜 + 40 张单基准实测榜）**（70 张表）
@@ -8304,6 +8304,7 @@
 | 28 | google/siglip-so400m-patch14-384 | google | 54.7 | n_tasks=181；scope=eng-Latn tasks |
 | 29 | encord-team/ebind-audio-vision | encord-team | 54.4 | n_tasks=182；scope=eng-Latn tasks |
 | 30 | intfloat/multilingual-e5-large-instruct | intfloat | 54.3 | n_tasks=380；scope=eng-Latn tasks |
+| … | *（本榜共 257 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
@@ -8344,6 +8345,7 @@
 | 28 | DataScience-UIBK/Argus-Colqwen3.5-9b-v0 | DataScience-UIBK | 73.8 | n_tasks=62；scope=Retrieval tasks (all languages) |
 | 29 | DataScience-UIBK/Argus-Colqwen3.5-9b-v0-bf16 | DataScience-UIBK | 73.8 | n_tasks=62；scope=Retrieval tasks (all languages) |
 | 30 | DataScience-UIBK/Argus-Colqwen3.5-4b-v0 | DataScience-UIBK | 73.8 | n_tasks=62；scope=Retrieval tasks (all languages) |
+| … | *（本榜共 372 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
@@ -8384,6 +8386,7 @@
 | 28 | TabM (tuned + ensembled) | Yandex Research | 1427.0 | elo_ci_95_band=+43/-35；improvability_pct=16.289；type=Neural Network |
 | 29 | MLP-A (tuned + ensembled) | Yandex Research | 1427.0 | elo_ci_95_band=+32/-30；improvability_pct=16.413；type=Neural Network |
 | 30 | LightPFN (default) | — | 1426.0 | elo_ci_95_band=+49/-53；improvability_pct=16.243；type=Foundation Model |
+| … | *（本榜共 108 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
 
 ---
 
@@ -12389,10 +12392,10 @@
 | arena-media | `openvlm_leaderboard_main` | OpenVLM Leaderboard（OpenCompass）·综合榜 | 2025-04-16 | 30 |
 | arena-media | `arena_vision_creative_writing` | LMArena 视觉理解·创意写作 | 2026-01-09 | 34 |
 | arena-media | `arena_vision_style_control_creative_writing` | LMArena 视觉理解·风格控制·创意写作 | 2026-01-09 | 34 |
-| code-bench | `bigcode_models_multipl_e` | BigCode 模型榜（HumanEval + MultiPL-E 多语言） | 2024-11-11 | 30 |
-| code-bench | `bigcodebench_elo` | BigCodeBench 模型 Elo 总分榜 | 2025-02-04 | 30 |
-| code-bench | `bigcodebench_complete` | BigCodeBench 代码生成·代码补全（Complete） | 2025-04-14 | 30 |
-| code-bench | `bigcodebench_instruct` | BigCodeBench 代码生成·指令式（Instruct） | 2025-04-14 | 30 |
+| code-bench | `bigcode_models_multipl_e` | BigCode 模型榜（HumanEval + MultiPL-E 多语言） | 2024-11-11 | 60 |
+| code-bench | `bigcodebench_elo` | BigCodeBench 模型 Elo 总分榜 | 2025-02-04 | 111 |
+| code-bench | `bigcodebench_complete` | BigCodeBench 代码生成·代码补全（Complete） | 2025-04-14 | 154 |
+| code-bench | `bigcodebench_instruct` | BigCodeBench 代码生成·指令式（Instruct） | 2025-04-14 | 126 |
 
 ## 附录 B：数据校验告警（原样保留，未修正）
 

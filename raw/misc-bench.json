@@ -1,6 +1,6 @@
 {
   "group": "misc-bench",
-  "generated_at": "2026-11-13T00:58:45+08:00",
+  "generated_at": "2026-11-13T01:11:03+08:00",
   "tables": [
     {
       "category_id": "mteb_eng_mean",
@@ -308,6 +308,2276 @@
           "score": 54.33,
           "extra": {
             "n_tasks": 380,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 31,
+          "model": "Haon-Chen/e5-omni-3B",
+          "organization": "Haon-Chen",
+          "score": 53.5,
+          "extra": {
+            "n_tasks": 299,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 32,
+          "model": "Qwen/Qwen3-Embedding-4B",
+          "organization": "Qwen",
+          "score": 53.38,
+          "extra": {
+            "n_tasks": 259,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 33,
+          "model": "codefuse-ai/F2LLM-v2-14B",
+          "organization": "codefuse-ai",
+          "score": 53.36,
+          "extra": {
+            "n_tasks": 245,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 34,
+          "model": "laion/CLIP-ViT-bigG-14-laion2B-39B-b160k",
+          "organization": "laion",
+          "score": 53.02,
+          "extra": {
+            "n_tasks": 173,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 35,
+          "model": "facebook/pe-av-large",
+          "organization": "facebook",
+          "score": 52.94,
+          "extra": {
+            "n_tasks": 182,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 36,
+          "model": "google/siglip-large-patch16-384",
+          "organization": "google",
+          "score": 52.86,
+          "extra": {
+            "n_tasks": 181,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 37,
+          "model": "Tevatron/OmniEmbed-v0.1",
+          "organization": "Tevatron",
+          "score": 52.43,
+          "extra": {
+            "n_tasks": 299,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 38,
+          "model": "royokong/e5-v",
+          "organization": "royokong",
+          "score": 52.27,
+          "extra": {
+            "n_tasks": 136,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 39,
+          "model": "codefuse-ai/F2LLM-v2-8B",
+          "organization": "codefuse-ai",
+          "score": 52.25,
+          "extra": {
+            "n_tasks": 252,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 40,
+          "model": "encord-team/ebind-full",
+          "organization": "encord-team",
+          "score": 51.86,
+          "extra": {
+            "n_tasks": 298,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 41,
+          "model": "facebook/pe-av-base",
+          "organization": "facebook",
+          "score": 51.56,
+          "extra": {
+            "n_tasks": 182,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 42,
+          "model": "google/siglip-base-patch16-512",
+          "organization": "google",
+          "score": 51.49,
+          "extra": {
+            "n_tasks": 181,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 43,
+          "model": "google/gemini-embedding-001",
+          "organization": "google",
+          "score": 51.34,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 44,
+          "model": "google/siglip-large-patch16-256",
+          "organization": "google",
+          "score": 51.32,
+          "extra": {
+            "n_tasks": 173,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 45,
+          "model": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+          "organization": "laion",
+          "score": 51.04,
+          "extra": {
+            "n_tasks": 173,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 46,
+          "model": "facebook/pe-av-small",
+          "organization": "facebook",
+          "score": 51.01,
+          "extra": {
+            "n_tasks": 182,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 47,
+          "model": "codefuse-ai/F2LLM-v2-4B",
+          "organization": "codefuse-ai",
+          "score": 50.86,
+          "extra": {
+            "n_tasks": 246,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 48,
+          "model": "laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+          "organization": "laion",
+          "score": 50.72,
+          "extra": {
+            "n_tasks": 173,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 49,
+          "model": "laion/CLIP-ViT-g-14-laion2B-s34B-b88K",
+          "organization": "laion",
+          "score": 50.46,
+          "extra": {
+            "n_tasks": 173,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 50,
+          "model": "google/siglip-base-patch16-384",
+          "organization": "google",
+          "score": 49.84,
+          "extra": {
+            "n_tasks": 181,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 51,
+          "model": "intfloat/multilingual-e5-large",
+          "organization": "intfloat",
+          "score": 49.77,
+          "extra": {
+            "n_tasks": 413,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 52,
+          "model": "QuanSun/EVA02-CLIP-L-14",
+          "organization": "QuanSun",
+          "score": 49.39,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 53,
+          "model": "hotchpotch/bekko-embedding-v1-a25m",
+          "organization": "hotchpotch",
+          "score": 49.25,
+          "extra": {
+            "n_tasks": 254,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 54,
+          "model": "codefuse-ai/F2LLM-v2-1.7B",
+          "organization": "codefuse-ai",
+          "score": 48.97,
+          "extra": {
+            "n_tasks": 246,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 55,
+          "model": "laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
+          "organization": "laion",
+          "score": 48.72,
+          "extra": {
+            "n_tasks": 173,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 56,
+          "model": "LanguageBind/LanguageBind_Omni",
+          "organization": "LanguageBind",
+          "score": 48.55,
+          "extra": {
+            "n_tasks": 111,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 57,
+          "model": "Qwen/Qwen3-Embedding-0.6B",
+          "organization": "Qwen",
+          "score": 48.01,
+          "extra": {
+            "n_tasks": 267,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 58,
+          "model": "OrdalieTech/Solon-embeddings-large-0.1",
+          "organization": "OrdalieTech",
+          "score": 47.87,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 59,
+          "model": "sentence-transformers/LaBSE",
+          "organization": "sentence-transformers",
+          "score": 47.67,
+          "extra": {
+            "n_tasks": 345,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 60,
+          "model": "hotchpotch/bekko-embedding-v1-a8m",
+          "organization": "hotchpotch",
+          "score": 47.61,
+          "extra": {
+            "n_tasks": 285,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 61,
+          "model": "intfloat/multilingual-e5-base",
+          "organization": "intfloat",
+          "score": 47.46,
+          "extra": {
+            "n_tasks": 388,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 62,
+          "model": "Lajavaness/bilingual-embedding-large",
+          "organization": "Lajavaness",
+          "score": 47.34,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 63,
+          "model": "prdev/mini-gte",
+          "organization": "prdev",
+          "score": 47.28,
+          "extra": {
+            "n_tasks": 177,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 64,
+          "model": "Salesforce/blip-itm-large-coco",
+          "organization": "Salesforce",
+          "score": 47.07,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 65,
+          "model": "openai/clip-vit-large-patch14",
+          "organization": "openai",
+          "score": 46.68,
+          "extra": {
+            "n_tasks": 181,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 66,
+          "model": "google/siglip-base-patch16-256",
+          "organization": "google",
+          "score": 46.27,
+          "extra": {
+            "n_tasks": 181,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 67,
+          "model": "codefuse-ai/F2LLM-v2-0.6B",
+          "organization": "codefuse-ai",
+          "score": 46.21,
+          "extra": {
+            "n_tasks": 247,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 68,
+          "model": "laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K",
+          "organization": "laion",
+          "score": 46.01,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 69,
+          "model": "kakaobrain/align-base",
+          "organization": "kakaobrain",
+          "score": 45.82,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 70,
+          "model": "Alibaba-NLP/gte-Qwen2-7B-instruct",
+          "organization": "Alibaba-NLP",
+          "score": 45.82,
+          "extra": {
+            "n_tasks": 234,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 71,
+          "model": "intfloat/e5-mistral-7b-instruct",
+          "organization": "intfloat",
+          "score": 45.74,
+          "extra": {
+            "n_tasks": 385,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 72,
+          "model": "Salesforce/blip-itm-large-flickr",
+          "organization": "Salesforce",
+          "score": 45.67,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 73,
+          "model": "MongoDB/mdbr-leaf-mt",
+          "organization": "MongoDB",
+          "score": 45.66,
+          "extra": {
+            "n_tasks": 176,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 74,
+          "model": "TIGER-Lab/VLM2Vec-LoRA",
+          "organization": "TIGER-Lab",
+          "score": 45.53,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 75,
+          "model": "laion/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
+          "organization": "laion",
+          "score": 45.5,
+          "extra": {
+            "n_tasks": 173,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 76,
+          "model": "TIGER-Lab/VLM2Vec-Full",
+          "organization": "TIGER-Lab",
+          "score": 45.27,
+          "extra": {
+            "n_tasks": 136,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 77,
+          "model": "Cohere/Cohere-embed-multilingual-v3.0",
+          "organization": "Cohere",
+          "score": 45.15,
+          "extra": {
+            "n_tasks": 178,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 78,
+          "model": "manu/bge-m3-custom-fr",
+          "organization": "manu",
+          "score": 45.08,
+          "extra": {
+            "n_tasks": 152,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 79,
+          "model": "codefuse-ai/F2LLM-v2-330M",
+          "organization": "codefuse-ai",
+          "score": 45.07,
+          "extra": {
+            "n_tasks": 243,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 80,
+          "model": "Salesforce/SFR-Embedding-Mistral",
+          "organization": "Salesforce",
+          "score": 44.99,
+          "extra": {
+            "n_tasks": 216,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 81,
+          "model": "intfloat/multilingual-e5-small",
+          "organization": "intfloat",
+          "score": 44.98,
+          "extra": {
+            "n_tasks": 520,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 82,
+          "model": "jinaai/jina-clip-v1",
+          "organization": "jinaai",
+          "score": 44.89,
+          "extra": {
+            "n_tasks": 136,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 83,
+          "model": "BidirLM/BidirLM-Omni-2.5B-Embedding",
+          "organization": "BidirLM",
+          "score": 44.85,
+          "extra": {
+            "n_tasks": 339,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 84,
+          "model": "google/siglip-base-patch16-224",
+          "organization": "google",
+          "score": 44.79,
+          "extra": {
+            "n_tasks": 181,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 85,
+          "model": "Linq-AI-Research/Linq-Embed-Mistral",
+          "organization": "Linq-AI-Research",
+          "score": 44.73,
+          "extra": {
+            "n_tasks": 195,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 86,
+          "model": "Salesforce/blip-itm-base-coco",
+          "organization": "Salesforce",
+          "score": 44.59,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 87,
+          "model": "google/siglip-base-patch16-256-multilingual",
+          "organization": "google",
+          "score": 44.38,
+          "extra": {
+            "n_tasks": 181,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 88,
+          "model": "GritLM/GritLM-7B",
+          "organization": "GritLM",
+          "score": 44.28,
+          "extra": {
+            "n_tasks": 317,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 89,
+          "model": "Lajavaness/bilingual-embedding-base",
+          "organization": "Lajavaness",
+          "score": 44.07,
+          "extra": {
+            "n_tasks": 167,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 90,
+          "model": "nvidia/omni-embed-nemotron-3b",
+          "organization": "nvidia",
+          "score": 43.94,
+          "extra": {
+            "n_tasks": 182,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 91,
+          "model": "jinaai/jina-embeddings-v5-text-small",
+          "organization": "jinaai",
+          "score": 43.5,
+          "extra": {
+            "n_tasks": 195,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 92,
+          "model": "Salesforce/SFR-Embedding-2_R",
+          "organization": "Salesforce",
+          "score": 43.46,
+          "extra": {
+            "n_tasks": 204,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 93,
+          "model": "ai-sage/Giga-Embeddings-instruct-10B-A1.8B-0826",
+          "organization": "ai-sage",
+          "score": 43.25,
+          "extra": {
+            "n_tasks": 139,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 94,
+          "model": "Alibaba-NLP/gte-multilingual-base",
+          "organization": "Alibaba-NLP",
+          "score": 43.24,
+          "extra": {
+            "n_tasks": 204,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 95,
+          "model": "jinaai/jina-embeddings-v5-omni-small",
+          "organization": "jinaai",
+          "score": 42.62,
+          "extra": {
+            "n_tasks": 483,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 96,
+          "model": "Lajavaness/bilingual-embedding-small",
+          "organization": "Lajavaness",
+          "score": 42.47,
+          "extra": {
+            "n_tasks": 167,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 97,
+          "model": "jinaai/jina-embeddings-v3",
+          "organization": "jinaai",
+          "score": 42.41,
+          "extra": {
+            "n_tasks": 198,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 98,
+          "model": "Salesforce/blip-itm-base-flickr",
+          "organization": "Salesforce",
+          "score": 42.37,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 99,
+          "model": "QuanSun/EVA02-CLIP-B-16",
+          "organization": "QuanSun",
+          "score": 42.23,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 100,
+          "model": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised",
+          "organization": "McGill-NLP",
+          "score": 42.19,
+          "extra": {
+            "n_tasks": 141,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 101,
+          "model": "BAAI/bge-visualized-base",
+          "organization": "BAAI",
+          "score": 42.18,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 102,
+          "model": "ICT-TIME-and-Querit/BOOM_4B_v1",
+          "organization": "ICT-TIME-and-Querit",
+          "score": 42.08,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 103,
+          "model": "ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1",
+          "organization": "ICT-TIME-and-Querit",
+          "score": 41.89,
+          "extra": {
+            "n_tasks": 159,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 104,
+          "model": "Salesforce/blip2-opt-2.7b",
+          "organization": "Salesforce",
+          "score": 41.52,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 105,
+          "model": "jinaai/jina-embeddings-v5-text-nano",
+          "organization": "jinaai",
+          "score": 41.45,
+          "extra": {
+            "n_tasks": 155,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 106,
+          "model": "openai/clip-vit-base-patch16",
+          "organization": "openai",
+          "score": 41.44,
+          "extra": {
+            "n_tasks": 182,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 107,
+          "model": "GritLM/GritLM-8x7B",
+          "organization": "GritLM",
+          "score": 41.4,
+          "extra": {
+            "n_tasks": 163,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 108,
+          "model": "ai-sage/Giga-Embeddings-instruct-3B-0826",
+          "organization": "ai-sage",
+          "score": 41.37,
+          "extra": {
+            "n_tasks": 144,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 109,
+          "model": "Snowflake/snowflake-arctic-embed-l-v2.0",
+          "organization": "Snowflake",
+          "score": 41.32,
+          "extra": {
+            "n_tasks": 210,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 110,
+          "model": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+          "organization": "laion",
+          "score": 41.31,
+          "extra": {
+            "n_tasks": 173,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 111,
+          "model": "BAAI/bge-visualized-m3",
+          "organization": "BAAI",
+          "score": 41.3,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 112,
+          "model": "nomic-ai/nomic-embed-vision-v1.5",
+          "organization": "nomic-ai",
+          "score": 41.22,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 113,
+          "model": "codefuse-ai/F2LLM-v2-160M",
+          "organization": "codefuse-ai",
+          "score": 41.14,
+          "extra": {
+            "n_tasks": 244,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 114,
+          "model": "Salesforce/blip2-opt-6.7b-coco",
+          "organization": "Salesforce",
+          "score": 41.07,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 115,
+          "model": "Omartificial-Intelligence-Space/Arabic-labse-Matryoshka",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 40.68,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 116,
+          "model": "jinaai/jina-embeddings-v5-omni-nano",
+          "organization": "jinaai",
+          "score": 40.64,
+          "extra": {
+            "n_tasks": 513,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 117,
+          "model": "HIT-TMG/KaLM-embedding-multilingual-mini-v1",
+          "organization": "HIT-TMG",
+          "score": 40.52,
+          "extra": {
+            "n_tasks": 186,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 118,
+          "model": "google/embeddinggemma-300m",
+          "organization": "google",
+          "score": 40.48,
+          "extra": {
+            "n_tasks": 237,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 119,
+          "model": "mteb/baseline-bm25s",
+          "organization": "mteb",
+          "score": 40.43,
+          "extra": {
+            "n_tasks": 260,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 120,
+          "model": "Cohere/Cohere-embed-multilingual-light-v3.0",
+          "organization": "Cohere",
+          "score": 39.76,
+          "extra": {
+            "n_tasks": 165,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 121,
+          "model": "google/embeddinggemma-2",
+          "organization": "google",
+          "score": 39.44,
+          "extra": {
+            "n_tasks": 167,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 122,
+          "model": "openai/clip-vit-base-patch32",
+          "organization": "openai",
+          "score": 39.23,
+          "extra": {
+            "n_tasks": 148,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 123,
+          "model": "minishlab/potion-base-32M",
+          "organization": "minishlab",
+          "score": 39.18,
+          "extra": {
+            "n_tasks": 176,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 124,
+          "model": "Alibaba-NLP/gte-Qwen2-1.5B-instruct",
+          "organization": "Alibaba-NLP",
+          "score": 38.62,
+          "extra": {
+            "n_tasks": 232,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 125,
+          "model": "codefuse-ai/F2LLM-v2-80M",
+          "organization": "codefuse-ai",
+          "score": 38.57,
+          "extra": {
+            "n_tasks": 346,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 126,
+          "model": "openai/text-embedding-3-large",
+          "organization": "openai",
+          "score": 38.1,
+          "extra": {
+            "n_tasks": 196,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 127,
+          "model": "VPLabs/SearchMap_Preview",
+          "organization": "VPLabs",
+          "score": 37.94,
+          "extra": {
+            "n_tasks": 306,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 128,
+          "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1",
+          "organization": "HIT-TMG",
+          "score": 37.6,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 129,
+          "model": "nomic-ai/nomic-embed-text-v2-moe",
+          "organization": "nomic-ai",
+          "score": 37.53,
+          "extra": {
+            "n_tasks": 126,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 130,
+          "model": "mongodb/voyage-3",
+          "organization": "mongodb",
+          "score": 36.7,
+          "extra": {
+            "n_tasks": 130,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 131,
+          "model": "nvidia/NV-Embed-v2",
+          "organization": "nvidia",
+          "score": 36.65,
+          "extra": {
+            "n_tasks": 198,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 132,
+          "model": "ibm-granite/granite-embedding-278m-multilingual",
+          "organization": "ibm-granite",
+          "score": 36.51,
+          "extra": {
+            "n_tasks": 194,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 133,
+          "model": "ibm-granite/granite-embedding-311m-multilingual-r2",
+          "organization": "ibm-granite",
+          "score": 36.46,
+          "extra": {
+            "n_tasks": 187,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 134,
+          "model": "NovaSearch/jasper_en_vision_language_v1",
+          "organization": "NovaSearch",
+          "score": 36.04,
+          "extra": {
+            "n_tasks": 168,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 135,
+          "model": "mongodb/voyage-multilingual-2",
+          "organization": "mongodb",
+          "score": 35.22,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 136,
+          "model": "mongodb/voyage-3-lite",
+          "organization": "mongodb",
+          "score": 34.96,
+          "extra": {
+            "n_tasks": 126,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 137,
+          "model": "sentence-transformers/static-retrieval-mrl-en-v1",
+          "organization": "sentence-transformers",
+          "score": 34.85,
+          "extra": {
+            "n_tasks": 117,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 138,
+          "model": "Alibaba-NLP/gte-Qwen1.5-7B-instruct",
+          "organization": "Alibaba-NLP",
+          "score": 34.65,
+          "extra": {
+            "n_tasks": 166,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 139,
+          "model": "omarelshehy/arabic-english-sts-matryoshka",
+          "organization": "omarelshehy",
+          "score": 33.88,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 140,
+          "model": "NovaSearch/stella_en_1.5B_v5",
+          "organization": "NovaSearch",
+          "score": 33.82,
+          "extra": {
+            "n_tasks": 198,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 141,
+          "model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+          "organization": "sentence-transformers",
+          "score": 33.67,
+          "extra": {
+            "n_tasks": 344,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 142,
+          "model": "deepvk/USER-bge-m3",
+          "organization": "deepvk",
+          "score": 33.55,
+          "extra": {
+            "n_tasks": 150,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 143,
+          "model": "ibm-granite/granite-embedding-107m-multilingual",
+          "organization": "ibm-granite",
+          "score": 32.91,
+          "extra": {
+            "n_tasks": 194,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 144,
+          "model": "Snowflake/snowflake-arctic-embed-m-v2.0",
+          "organization": "Snowflake",
+          "score": 32.3,
+          "extra": {
+            "n_tasks": 195,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 145,
+          "model": "Omartificial-Intelligence-Space/Arabic-all-nli-triplet-Matryoshka",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 31.99,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 146,
+          "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "organization": "sentence-transformers",
+          "score": 30.05,
+          "extra": {
+            "n_tasks": 377,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 147,
+          "model": "Gameselo/STS-multilingual-mpnet-base-v2",
+          "organization": "Gameselo",
+          "score": 29.69,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 148,
+          "model": "nvidia/NV-Embed-v1",
+          "organization": "nvidia",
+          "score": 29.49,
+          "extra": {
+            "n_tasks": 154,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 149,
+          "model": "Salesforce/blip-image-captioning-large",
+          "organization": "Salesforce",
+          "score": 28.92,
+          "extra": {
+            "n_tasks": 126,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 150,
+          "model": "openai/text-embedding-3-small",
+          "organization": "openai",
+          "score": 28.52,
+          "extra": {
+            "n_tasks": 191,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 151,
+          "model": "sentence-transformers/static-similarity-mrl-multilingual-v1",
+          "organization": "sentence-transformers",
+          "score": 27.99,
+          "extra": {
+            "n_tasks": 346,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 152,
+          "model": "ibm-granite/granite-embedding-97m-multilingual-r2",
+          "organization": "ibm-granite",
+          "score": 27.86,
+          "extra": {
+            "n_tasks": 187,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 153,
+          "model": "Omartificial-Intelligence-Space/Arabic-MiniLM-L12-v2-all-nli-triplet",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 27.37,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 154,
+          "model": "sergeyzh/LaBSE-ru-turbo",
+          "organization": "sergeyzh",
+          "score": 27.03,
+          "extra": {
+            "n_tasks": 168,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 155,
+          "model": "Salesforce/blip-image-captioning-base",
+          "organization": "Salesforce",
+          "score": 25.4,
+          "extra": {
+            "n_tasks": 126,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 156,
+          "model": "cointegrated/LaBSE-en-ru",
+          "organization": "cointegrated",
+          "score": 25.28,
+          "extra": {
+            "n_tasks": 168,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 157,
+          "model": "hotchpotch/bekko-static-embedding-v1",
+          "organization": "hotchpotch",
+          "score": 24.87,
+          "extra": {
+            "n_tasks": 126,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 158,
+          "model": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse",
+          "organization": "McGill-NLP",
+          "score": 24.44,
+          "extra": {
+            "n_tasks": 141,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 159,
+          "model": "minishlab/potion-multilingual-128M",
+          "organization": "minishlab",
+          "score": 23.7,
+          "extra": {
+            "n_tasks": 342,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 160,
+          "model": "sergeyzh/rubert-tiny-turbo",
+          "organization": "sergeyzh",
+          "score": 23.52,
+          "extra": {
+            "n_tasks": 292,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 161,
+          "model": "mongodb/voyage-large-2-instruct",
+          "organization": "mongodb",
+          "score": 23.07,
+          "extra": {
+            "n_tasks": 128,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 162,
+          "model": "NovaSearch/stella_en_400M_v5",
+          "organization": "NovaSearch",
+          "score": 22.73,
+          "extra": {
+            "n_tasks": 205,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 163,
+          "model": "shibing624/text2vec-base-multilingual",
+          "organization": "shibing624",
+          "score": 20.05,
+          "extra": {
+            "n_tasks": 174,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 164,
+          "model": "deepvk/USER-base",
+          "organization": "deepvk",
+          "score": 19.26,
+          "extra": {
+            "n_tasks": 168,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 165,
+          "model": "intfloat/e5-large-v2",
+          "organization": "intfloat",
+          "score": 19.26,
+          "extra": {
+            "n_tasks": 240,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 166,
+          "model": "intfloat/e5-base-v2",
+          "organization": "intfloat",
+          "score": 17.75,
+          "extra": {
+            "n_tasks": 253,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 167,
+          "model": "intfloat/e5-large",
+          "organization": "intfloat",
+          "score": 17.42,
+          "extra": {
+            "n_tasks": 223,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 168,
+          "model": "ibm-granite/granite-embedding-125m-english",
+          "organization": "ibm-granite",
+          "score": 16.76,
+          "extra": {
+            "n_tasks": 192,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 169,
+          "model": "intfloat/e5-base",
+          "organization": "intfloat",
+          "score": 16.29,
+          "extra": {
+            "n_tasks": 219,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 170,
+          "model": "intfloat/e5-small-v2",
+          "organization": "intfloat",
+          "score": 15.99,
+          "extra": {
+            "n_tasks": 235,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 171,
+          "model": "nomic-ai/nomic-embed-text-v1",
+          "organization": "nomic-ai",
+          "score": 15.88,
+          "extra": {
+            "n_tasks": 219,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 172,
+          "model": "BAAI/bge-large-en-v1.5",
+          "organization": "BAAI",
+          "score": 15.77,
+          "extra": {
+            "n_tasks": 289,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 173,
+          "model": "WhereIsAI/UAE-Large-V1",
+          "organization": "WhereIsAI",
+          "score": 15.68,
+          "extra": {
+            "n_tasks": 206,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 174,
+          "model": "mixedbread-ai/mxbai-embed-large-v1",
+          "organization": "mixedbread-ai",
+          "score": 15.53,
+          "extra": {
+            "n_tasks": 225,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 175,
+          "model": "BAAI/bge-base-en-v1.5",
+          "organization": "BAAI",
+          "score": 15.49,
+          "extra": {
+            "n_tasks": 257,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 176,
+          "model": "thenlper/gte-large",
+          "organization": "thenlper",
+          "score": 15.48,
+          "extra": {
+            "n_tasks": 195,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 177,
+          "model": "sentence-transformers/all-mpnet-base-v2",
+          "organization": "sentence-transformers",
+          "score": 15.45,
+          "extra": {
+            "n_tasks": 410,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 178,
+          "model": "ibm-granite/granite-embedding-30m-english",
+          "organization": "ibm-granite",
+          "score": 15.4,
+          "extra": {
+            "n_tasks": 192,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 179,
+          "model": "avsolatorio/GIST-large-Embedding-v0",
+          "organization": "avsolatorio",
+          "score": 15.35,
+          "extra": {
+            "n_tasks": 196,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 180,
+          "model": "Cohere/Cohere-embed-english-v3.0",
+          "organization": "Cohere",
+          "score": 15.09,
+          "extra": {
+            "n_tasks": 179,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 181,
+          "model": "bigscience/sgpt-bloom-7b1-msmarco",
+          "organization": "bigscience",
+          "score": 15.05,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 182,
+          "model": "intfloat/e5-small",
+          "organization": "intfloat",
+          "score": 15.02,
+          "extra": {
+            "n_tasks": 226,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 183,
+          "model": "nomic-ai/nomic-embed-text-v1.5",
+          "organization": "nomic-ai",
+          "score": 14.78,
+          "extra": {
+            "n_tasks": 221,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 184,
+          "model": "sentence-transformers/all-MiniLM-L12-v2",
+          "organization": "sentence-transformers",
+          "score": 14.77,
+          "extra": {
+            "n_tasks": 358,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 185,
+          "model": "deepfile/embedder-100p",
+          "organization": "deepfile",
+          "score": 14.71,
+          "extra": {
+            "n_tasks": 166,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 186,
+          "model": "thenlper/gte-base",
+          "organization": "thenlper",
+          "score": 14.63,
+          "extra": {
+            "n_tasks": 191,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 187,
+          "model": "sentence-transformers/all-MiniLM-L6-v2",
+          "organization": "sentence-transformers",
+          "score": 14.58,
+          "extra": {
+            "n_tasks": 384,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 188,
+          "model": "avsolatorio/GIST-Embedding-v0",
+          "organization": "avsolatorio",
+          "score": 14.54,
+          "extra": {
+            "n_tasks": 197,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 189,
+          "model": "BAAI/bge-small-en-v1.5",
+          "organization": "BAAI",
+          "score": 14.25,
+          "extra": {
+            "n_tasks": 258,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 190,
+          "model": "manu/sentence_croissant_alpha_v0.2",
+          "organization": "manu",
+          "score": 14.06,
+          "extra": {
+            "n_tasks": 167,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 191,
+          "model": "manu/sentence_croissant_alpha_v0.4",
+          "organization": "manu",
+          "score": 14.06,
+          "extra": {
+            "n_tasks": 167,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 192,
+          "model": "manu/sentence_croissant_alpha_v0.3",
+          "organization": "manu",
+          "score": 14.02,
+          "extra": {
+            "n_tasks": 171,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 193,
+          "model": "avsolatorio/GIST-small-Embedding-v0",
+          "organization": "avsolatorio",
+          "score": 13.94,
+          "extra": {
+            "n_tasks": 247,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 194,
+          "model": "Snowflake/snowflake-arctic-embed-l",
+          "organization": "Snowflake",
+          "score": 13.74,
+          "extra": {
+            "n_tasks": 207,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 195,
+          "model": "thenlper/gte-small",
+          "organization": "thenlper",
+          "score": 13.55,
+          "extra": {
+            "n_tasks": 196,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 196,
+          "model": "Snowflake/snowflake-arctic-embed-s",
+          "organization": "Snowflake",
+          "score": 13.3,
+          "extra": {
+            "n_tasks": 194,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 197,
+          "model": "Snowflake/snowflake-arctic-embed-m",
+          "organization": "Snowflake",
+          "score": 13.01,
+          "extra": {
+            "n_tasks": 207,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 198,
+          "model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+          "organization": "Snowflake",
+          "score": 12.99,
+          "extra": {
+            "n_tasks": 193,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 199,
+          "model": "Qwen/Qwen2.5-Omni-7B",
+          "organization": "Qwen",
+          "score": 12.93,
+          "extra": {
+            "n_tasks": 205,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 200,
+          "model": "Qwen/Qwen2.5-Omni-3B",
+          "organization": "Qwen",
+          "score": 12.8,
+          "extra": {
+            "n_tasks": 205,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 201,
+          "model": "nomic-ai/nomic-embed-text-v1-unsupervised",
+          "organization": "nomic-ai",
+          "score": 12.66,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 202,
+          "model": "sdadas/mmlw-e5-large",
+          "organization": "sdadas",
+          "score": 12.59,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 203,
+          "model": "nomic-ai/nomic-embed-text-v1-ablated",
+          "organization": "nomic-ai",
+          "score": 12.29,
+          "extra": {
+            "n_tasks": 151,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 204,
+          "model": "avsolatorio/GIST-all-MiniLM-L6-v2",
+          "organization": "avsolatorio",
+          "score": 12.28,
+          "extra": {
+            "n_tasks": 192,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 205,
+          "model": "Snowflake/snowflake-arctic-embed-xs",
+          "organization": "Snowflake",
+          "score": 11.89,
+          "extra": {
+            "n_tasks": 207,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 206,
+          "model": "dwzhu/e5-base-4k",
+          "organization": "dwzhu",
+          "score": 11.84,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 207,
+          "model": "Cohere/Cohere-embed-english-light-v3.0",
+          "organization": "Cohere",
+          "score": 11.81,
+          "extra": {
+            "n_tasks": 167,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 208,
+          "model": "sdadas/mmlw-e5-base",
+          "organization": "sdadas",
+          "score": 11.71,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 209,
+          "model": "infgrad/stella-base-en-v2",
+          "organization": "infgrad",
+          "score": 11.61,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 210,
+          "model": "sdadas/mmlw-roberta-large",
+          "organization": "sdadas",
+          "score": 11.07,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 211,
+          "model": "sdadas/mmlw-roberta-base",
+          "organization": "sdadas",
+          "score": 10.79,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 212,
+          "model": "sdadas/mmlw-e5-small",
+          "organization": "sdadas",
+          "score": 10.06,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 213,
+          "model": "Snowflake/snowflake-arctic-embed-m-long",
+          "organization": "Snowflake",
+          "score": 10.01,
+          "extra": {
+            "n_tasks": 165,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 214,
+          "model": "jinaai/jina-embedding-b-en-v1",
+          "organization": "jinaai",
+          "score": 9.9,
+          "extra": {
+            "n_tasks": 161,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 215,
+          "model": "Haon-Chen/speed-embedding-7b-instruct",
+          "organization": "Haon-Chen",
+          "score": 9.82,
+          "extra": {
+            "n_tasks": 163,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 216,
+          "model": "avsolatorio/NoInstruct-small-Embedding-v0",
+          "organization": "avsolatorio",
+          "score": 9.81,
+          "extra": {
+            "n_tasks": 161,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 217,
+          "model": "ai-forever/ru-en-RoSBERTa",
+          "organization": "ai-forever",
+          "score": 9.63,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 218,
+          "model": "abhinand/MedEmbed-small-v0.1",
+          "organization": "abhinand",
+          "score": 9.44,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 219,
+          "model": "izhx/udever-bloom-1b1",
+          "organization": "izhx",
+          "score": 9.41,
+          "extra": {
+            "n_tasks": 139,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 220,
+          "model": "Mihaiii/Ivysaur",
+          "organization": "Mihaiii",
+          "score": 9.33,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 221,
+          "model": "DeepPavlov/rubert-base-cased-sentence",
+          "organization": "DeepPavlov",
+          "score": 9.08,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 222,
+          "model": "Mihaiii/gte-micro-v4",
+          "organization": "Mihaiii",
+          "score": 8.94,
+          "extra": {
+            "n_tasks": 225,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 223,
+          "model": "silma-ai/silma-embeddding-matryoshka-v0.1",
+          "organization": "silma-ai",
+          "score": 8.88,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 224,
+          "model": "brahmairesearch/slx-v0.1",
+          "organization": "brahmairesearch",
+          "score": 8.69,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 225,
+          "model": "DeepPavlov/rubert-base-cased",
+          "organization": "DeepPavlov",
+          "score": 8.62,
+          "extra": {
+            "n_tasks": 167,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 226,
+          "model": "Mihaiii/Bulbasaur",
+          "organization": "Mihaiii",
+          "score": 8.44,
+          "extra": {
+            "n_tasks": 225,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 227,
+          "model": "aari1995/German_Semantic_STS_V2",
+          "organization": "aari1995",
+          "score": 8.42,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 228,
+          "model": "izhx/udever-bloom-7b1",
+          "organization": "izhx",
+          "score": 8.3,
+          "extra": {
+            "n_tasks": 142,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 229,
+          "model": "jinaai/jina-embedding-s-en-v1",
+          "organization": "jinaai",
+          "score": 8.29,
+          "extra": {
+            "n_tasks": 161,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 230,
+          "model": "DeepPavlov/distilrubert-small-cased-conversational",
+          "organization": "DeepPavlov",
+          "score": 7.68,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 231,
+          "model": "Omartificial-Intelligence-Space/Arabert-all-nli-triplet-Matryoshka",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 6.94,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 232,
+          "model": "minishlab/M2V_base_glove",
+          "organization": "minishlab",
+          "score": 6.7,
+          "extra": {
+            "n_tasks": 177,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 233,
+          "model": "Mihaiii/gte-micro",
+          "organization": "Mihaiii",
+          "score": 6.64,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 234,
+          "model": "Mihaiii/Wartortle",
+          "organization": "Mihaiii",
+          "score": 6.4,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 235,
+          "model": "deepvk/deberta-v1-base",
+          "organization": "deepvk",
+          "score": 6.4,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 236,
+          "model": "jinaai/jina-embeddings-v2-small-en",
+          "organization": "jinaai",
+          "score": 6.08,
+          "extra": {
+            "n_tasks": 196,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 237,
+          "model": "Mihaiii/Venusaur",
+          "organization": "Mihaiii",
+          "score": 5.79,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 238,
+          "model": "cointegrated/rubert-tiny2",
+          "organization": "cointegrated",
+          "score": 5.78,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 239,
+          "model": "jinaai/jina-embeddings-v2-base-en",
+          "organization": "jinaai",
+          "score": 5.45,
+          "extra": {
+            "n_tasks": 197,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 240,
+          "model": "minishlab/potion-base-8M",
+          "organization": "minishlab",
+          "score": 5.39,
+          "extra": {
+            "n_tasks": 177,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 241,
+          "model": "consciousAI/cai-lunaris-text-embeddings",
+          "organization": "consciousAI",
+          "score": 5.28,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 242,
+          "model": "Mihaiii/Squirtle",
+          "organization": "Mihaiii",
+          "score": 5.16,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 243,
+          "model": "izhx/udever-bloom-3b",
+          "organization": "izhx",
+          "score": 5.1,
+          "extra": {
+            "n_tasks": 143,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 244,
+          "model": "minishlab/potion-base-4M",
+          "organization": "minishlab",
+          "score": 4.73,
+          "extra": {
+            "n_tasks": 177,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 245,
+          "model": "Hum-Works/lodestone-base-4096-v1",
+          "organization": "Hum-Works",
+          "score": 4.39,
+          "extra": {
+            "n_tasks": 102,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 246,
+          "model": "minishlab/M2V_base_glove_subword",
+          "organization": "minishlab",
+          "score": 4.37,
+          "extra": {
+            "n_tasks": 177,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 247,
+          "model": "minishlab/M2V_base_output",
+          "organization": "minishlab",
+          "score": 4.12,
+          "extra": {
+            "n_tasks": 177,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 248,
+          "model": "minishlab/potion-base-2M",
+          "organization": "minishlab",
+          "score": 3.78,
+          "extra": {
+            "n_tasks": 178,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 249,
+          "model": "Omartificial-Intelligence-Space/Marbert-all-nli-triplet-Matryoshka",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 3.71,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 250,
+          "model": "Omartificial-Intelligence-Space/Arabic-mpnet-base-all-nli-triplet",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 3.23,
+          "extra": {
+            "n_tasks": 170,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 251,
+          "model": "izhx/udever-bloom-560m",
+          "organization": "izhx",
+          "score": 3.19,
+          "extra": {
+            "n_tasks": 139,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 252,
+          "model": "cointegrated/rubert-tiny",
+          "organization": "cointegrated",
+          "score": 2.97,
+          "extra": {
+            "n_tasks": 169,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 253,
+          "model": "ai-forever/sbert_large_mt_nlu_ru",
+          "organization": "ai-forever",
+          "score": 2.36,
+          "extra": {
+            "n_tasks": 167,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 254,
+          "model": "ai-forever/sbert_large_nlu_ru",
+          "organization": "ai-forever",
+          "score": 2.12,
+          "extra": {
+            "n_tasks": 168,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 255,
+          "model": "Jaume/gemma-2b-embeddings",
+          "organization": "Jaume",
+          "score": 1.88,
+          "extra": {
+            "n_tasks": 148,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 256,
+          "model": "malenia1/ternary-weight-embedding",
+          "organization": "malenia1",
+          "score": 1.72,
+          "extra": {
+            "n_tasks": 166,
+            "scope": "eng-Latn tasks"
+          }
+        },
+        {
+          "rank": 257,
+          "model": "mteb/baseline-random-encoder",
+          "organization": "mteb",
+          "score": 0.75,
+          "extra": {
+            "n_tasks": 105,
             "scope": "eng-Latn tasks"
           }
         }
@@ -619,6 +2889,3426 @@
           "score": 73.75,
           "extra": {
             "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 31,
+          "model": "DataScience-UIBK/Argus-Colqwen3.5-4b-v0-bf16",
+          "organization": "DataScience-UIBK",
+          "score": 73.68,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 32,
+          "model": "jinaai/jina-embeddings-v5-text-nano",
+          "organization": "jinaai",
+          "score": 73.61,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 33,
+          "model": "lightonai/GTE-ModernColBERT-v1",
+          "organization": "lightonai",
+          "score": 73.31,
+          "extra": {
+            "n_tasks": 20,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 34,
+          "model": "lightonai/mLateOn",
+          "organization": "lightonai",
+          "score": 73.3,
+          "extra": {
+            "n_tasks": 21,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 35,
+          "model": "microsoft/harrier-oss-v1-0.6b",
+          "organization": "microsoft",
+          "score": 73.27,
+          "extra": {
+            "n_tasks": 78,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 36,
+          "model": "Lajavaness/bilingual-embedding-large",
+          "organization": "Lajavaness",
+          "score": 73.13,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 37,
+          "model": "intfloat/multilingual-e5-large-instruct",
+          "organization": "intfloat",
+          "score": 72.51,
+          "extra": {
+            "n_tasks": 118,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 38,
+          "model": "codefuse-ai/F2LLM-v2-1.7B",
+          "organization": "codefuse-ai",
+          "score": 72.43,
+          "extra": {
+            "n_tasks": 139,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 39,
+          "model": "webAI-Official/webAI-ColVec1-9b",
+          "organization": "webAI-Official",
+          "score": 72.31,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 40,
+          "model": "OrdalieTech/Solon-embeddings-large-0.1",
+          "organization": "OrdalieTech",
+          "score": 72.28,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 41,
+          "model": "infly/inf-retriever-v1",
+          "organization": "infly",
+          "score": 72.02,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 42,
+          "model": "lightonai/mSlideOn",
+          "organization": "lightonai",
+          "score": 71.85,
+          "extra": {
+            "n_tasks": 30,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 43,
+          "model": "ai-sage/Giga-Embeddings-instruct-3B-0826",
+          "organization": "ai-sage",
+          "score": 71.83,
+          "extra": {
+            "n_tasks": 44,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 44,
+          "model": "ApsaraStackMaaS/EvoQwen2.5-VL-Retriever-7B-v1",
+          "organization": "ApsaraStackMaaS",
+          "score": 71.78,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 45,
+          "model": "perplexity-ai/pplx-embed-v2-late-9b",
+          "organization": "perplexity-ai",
+          "score": 71.67,
+          "extra": {
+            "n_tasks": 72,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 46,
+          "model": "webAI-Official/webAI-ColVec1-4b",
+          "organization": "webAI-Official",
+          "score": 71.54,
+          "extra": {
+            "n_tasks": 64,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 47,
+          "model": "DataScience-UIBK/Argus-Colqwen3.5-2b-v0",
+          "organization": "DataScience-UIBK",
+          "score": 71.38,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 48,
+          "model": "DataScience-UIBK/Argus-Colqwen3.5-2b-v0-bf16",
+          "organization": "DataScience-UIBK",
+          "score": 71.37,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 49,
+          "model": "Snowflake/snowflake-arctic-embed-l-v2.0",
+          "organization": "Snowflake",
+          "score": 70.74,
+          "extra": {
+            "n_tasks": 89,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 50,
+          "model": "jinaai/jina-embeddings-v3",
+          "organization": "jinaai",
+          "score": 70.56,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 51,
+          "model": "BAAI/bge-m3",
+          "organization": "BAAI",
+          "score": 70.53,
+          "extra": {
+            "n_tasks": 136,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 52,
+          "model": "manu/bge-m3-custom-fr",
+          "organization": "manu",
+          "score": 70.26,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 53,
+          "model": "mongodb/voyage-3-lite",
+          "organization": "mongodb",
+          "score": 70.11,
+          "extra": {
+            "n_tasks": 35,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 54,
+          "model": "zhibinlan/UME-R1-7B",
+          "organization": "zhibinlan",
+          "score": 69.91,
+          "extra": {
+            "n_tasks": 24,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 55,
+          "model": "nomic-ai/nomic-embed-text-v2-moe",
+          "organization": "nomic-ai",
+          "score": 69.83,
+          "extra": {
+            "n_tasks": 34,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 56,
+          "model": "codefuse-ai/F2LLM-v2-0.6B",
+          "organization": "codefuse-ai",
+          "score": 69.47,
+          "extra": {
+            "n_tasks": 138,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 57,
+          "model": "Alibaba-NLP/gte-Qwen2-7B-instruct",
+          "organization": "Alibaba-NLP",
+          "score": 69.44,
+          "extra": {
+            "n_tasks": 130,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 58,
+          "model": "athrael-soju/colqwen3.5-4.5B-v3",
+          "organization": "athrael-soju",
+          "score": 69.17,
+          "extra": {
+            "n_tasks": 72,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 59,
+          "model": "google/embeddinggemma-300m",
+          "organization": "google",
+          "score": 68.99,
+          "extra": {
+            "n_tasks": 107,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 60,
+          "model": "BAAI/bge-multilingual-gemma2",
+          "organization": "BAAI",
+          "score": 68.97,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 61,
+          "model": "intfloat/multilingual-e5-large",
+          "organization": "intfloat",
+          "score": 68.95,
+          "extra": {
+            "n_tasks": 168,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 62,
+          "model": "BidirLM/BidirLM-Omni-2.5B-Embedding",
+          "organization": "BidirLM",
+          "score": 68.95,
+          "extra": {
+            "n_tasks": 113,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 63,
+          "model": "Lajavaness/bilingual-embedding-base",
+          "organization": "Lajavaness",
+          "score": 68.83,
+          "extra": {
+            "n_tasks": 65,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 64,
+          "model": "nvidia/NV-Embed-v2",
+          "organization": "nvidia",
+          "score": 68.71,
+          "extra": {
+            "n_tasks": 64,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 65,
+          "model": "GritLM/GritLM-8x7B",
+          "organization": "GritLM",
+          "score": 68.54,
+          "extra": {
+            "n_tasks": 49,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 66,
+          "model": "jinaai/jina-embeddings-v5-omni-small",
+          "organization": "jinaai",
+          "score": 67.95,
+          "extra": {
+            "n_tasks": 242,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 67,
+          "model": "nanovdr/ColNanoVDR-Q-Ettin150M-ColVec8B-640-ML",
+          "organization": "nanovdr",
+          "score": 67.94,
+          "extra": {
+            "n_tasks": 64,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 68,
+          "model": "perplexity-ai/pplx-embed-v2-late-0.6b",
+          "organization": "perplexity-ai",
+          "score": 67.91,
+          "extra": {
+            "n_tasks": 78,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 69,
+          "model": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "organization": "nvidia",
+          "score": 67.8,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 70,
+          "model": "Linq-AI-Research/Linq-Embed-Mistral",
+          "organization": "Linq-AI-Research",
+          "score": 67.62,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 71,
+          "model": "nvidia/nemotron-colembed-vl-8b-v2",
+          "organization": "nvidia",
+          "score": 67.6,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 72,
+          "model": "microsoft/harrier-oss-v1-270m",
+          "organization": "microsoft",
+          "score": 67.58,
+          "extra": {
+            "n_tasks": 116,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 73,
+          "model": "Cohere/Cohere-embed-multilingual-light-v3.0",
+          "organization": "Cohere",
+          "score": 66.74,
+          "extra": {
+            "n_tasks": 57,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 74,
+          "model": "openai/text-embedding-3-large",
+          "organization": "openai",
+          "score": 66.71,
+          "extra": {
+            "n_tasks": 73,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 75,
+          "model": "LCO-Embedding/LCO-Embedding-Omni-3B",
+          "organization": "LCO-Embedding",
+          "score": 66.58,
+          "extra": {
+            "n_tasks": 136,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 76,
+          "model": "HIT-TMG/KaLM-embedding-multilingual-mini-v1",
+          "organization": "HIT-TMG",
+          "score": 66.5,
+          "extra": {
+            "n_tasks": 70,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 77,
+          "model": "OpenSearch-AI/Ops-Colqwen3-4B",
+          "organization": "OpenSearch-AI",
+          "score": 66.44,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 78,
+          "model": "BidirLM/BidirLM-0.6B-Embedding",
+          "organization": "BidirLM",
+          "score": 66.42,
+          "extra": {
+            "n_tasks": 23,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 79,
+          "model": "jinaai/jina-embeddings-v4",
+          "organization": "jinaai",
+          "score": 66.38,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 80,
+          "model": "hotchpotch/bekko-embedding-v1-a25m",
+          "organization": "hotchpotch",
+          "score": 66.05,
+          "extra": {
+            "n_tasks": 160,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 81,
+          "model": "TomoroAI/tomoro-colqwen3-embed-8b",
+          "organization": "TomoroAI",
+          "score": 65.96,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 82,
+          "model": "nvidia/nemotron-colembed-vl-4b-v2",
+          "organization": "nvidia",
+          "score": 65.94,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 83,
+          "model": "codefuse-ai/F2LLM-v2-330M",
+          "organization": "codefuse-ai",
+          "score": 65.88,
+          "extra": {
+            "n_tasks": 136,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 84,
+          "model": "Qwen/Qwen3-Embedding-0.6B",
+          "organization": "Qwen",
+          "score": 65.82,
+          "extra": {
+            "n_tasks": 136,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 85,
+          "model": "nanovdr/ColNanoVDR-Q-Ettin150M-ColVec4B-640-ML",
+          "organization": "nanovdr",
+          "score": 65.75,
+          "extra": {
+            "n_tasks": 64,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 86,
+          "model": "codefuse-ai/F2LLM-4B",
+          "organization": "codefuse-ai",
+          "score": 65.72,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 87,
+          "model": "GritLM/GritLM-7B",
+          "organization": "GritLM",
+          "score": 65.53,
+          "extra": {
+            "n_tasks": 106,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 88,
+          "model": "nvidia/NV-Embed-v1",
+          "organization": "nvidia",
+          "score": 65.51,
+          "extra": {
+            "n_tasks": 42,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 89,
+          "model": "Salesforce/SFR-Embedding-Mistral",
+          "organization": "Salesforce",
+          "score": 65.44,
+          "extra": {
+            "n_tasks": 72,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 90,
+          "model": "TencentBAC/Conan-embedding-v2",
+          "organization": "TencentBAC",
+          "score": 65.41,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 91,
+          "model": "codefuse-ai/F2LLM-1.7B",
+          "organization": "codefuse-ai",
+          "score": 65.39,
+          "extra": {
+            "n_tasks": 31,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 92,
+          "model": "LCO-Embedding/LCO-Embedding-Omni-7B",
+          "organization": "LCO-Embedding",
+          "score": 65.12,
+          "extra": {
+            "n_tasks": 132,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 93,
+          "model": "zhibinlan/UME-R1-2B",
+          "organization": "zhibinlan",
+          "score": 65.1,
+          "extra": {
+            "n_tasks": 24,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 94,
+          "model": "ibm-granite/granite-embedding-311m-multilingual-r2",
+          "organization": "ibm-granite",
+          "score": 64.99,
+          "extra": {
+            "n_tasks": 65,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 95,
+          "model": "jinaai/jina-embeddings-v5-omni-nano",
+          "organization": "jinaai",
+          "score": 64.94,
+          "extra": {
+            "n_tasks": 234,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 96,
+          "model": "TomoroAI/tomoro-colqwen3-embed-4b",
+          "organization": "TomoroAI",
+          "score": 64.85,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 97,
+          "model": "intfloat/multilingual-e5-base",
+          "organization": "intfloat",
+          "score": 64.82,
+          "extra": {
+            "n_tasks": 138,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 98,
+          "model": "Alibaba-NLP/gte-Qwen2-1.5B-instruct",
+          "organization": "Alibaba-NLP",
+          "score": 64.63,
+          "extra": {
+            "n_tasks": 95,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 99,
+          "model": "infly/inf-retriever-v1-1.5b",
+          "organization": "infly",
+          "score": 64.53,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 100,
+          "model": "vidore/colqwen2.5-v0.2",
+          "organization": "vidore",
+          "score": 64.53,
+          "extra": {
+            "n_tasks": 64,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 101,
+          "model": "Lajavaness/bilingual-embedding-small",
+          "organization": "Lajavaness",
+          "score": 64.49,
+          "extra": {
+            "n_tasks": 65,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 102,
+          "model": "nvidia/llama-nemotron-colembed-vl-3b-v2",
+          "organization": "nvidia",
+          "score": 64.47,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 103,
+          "model": "Octen/Octen-Embedding-0.6B",
+          "organization": "Octen",
+          "score": 64.45,
+          "extra": {
+            "n_tasks": 25,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 104,
+          "model": "encord-team/ebind-points-vision",
+          "organization": "encord-team",
+          "score": 64.18,
+          "extra": {
+            "n_tasks": 24,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 105,
+          "model": "nvidia/Nemotron-3-Embed-1B-BF16",
+          "organization": "nvidia",
+          "score": 64.14,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 106,
+          "model": "telepix/PIXIE-Rune-v1.0",
+          "organization": "telepix",
+          "score": 63.53,
+          "extra": {
+            "n_tasks": 21,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 107,
+          "model": "VAGOsolutions/SauerkrautLM-ColQwen3-8b-v0.1",
+          "organization": "VAGOsolutions",
+          "score": 63.49,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 108,
+          "model": "topk-io/topk-embed-v1-small",
+          "organization": "topk-io",
+          "score": 63.25,
+          "extra": {
+            "n_tasks": 26,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 109,
+          "model": "Alibaba-NLP/gte-multilingual-base",
+          "organization": "Alibaba-NLP",
+          "score": 63.17,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 110,
+          "model": "Salesforce/SFR-Embedding-2_R",
+          "organization": "Salesforce",
+          "score": 63.04,
+          "extra": {
+            "n_tasks": 81,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 111,
+          "model": "lightonai/mDenseOn",
+          "organization": "lightonai",
+          "score": 62.93,
+          "extra": {
+            "n_tasks": 21,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 112,
+          "model": "Haon-Chen/e5-omni-7B",
+          "organization": "Haon-Chen",
+          "score": 62.78,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 113,
+          "model": "nvidia/llama-nemoretriever-colembed-3b-v1",
+          "organization": "nvidia",
+          "score": 62.48,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 114,
+          "model": "nomic-ai/colnomic-embed-multimodal-7b",
+          "organization": "nomic-ai",
+          "score": 62.28,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 115,
+          "model": "Qwen/Qwen3-VL-Embedding-8B",
+          "organization": "Qwen",
+          "score": 61.97,
+          "extra": {
+            "n_tasks": 46,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 116,
+          "model": "Snowflake/snowflake-arctic-embed-m-v2.0",
+          "organization": "Snowflake",
+          "score": 61.88,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 117,
+          "model": "intfloat/e5-mistral-7b-instruct",
+          "organization": "intfloat",
+          "score": 61.84,
+          "extra": {
+            "n_tasks": 147,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 118,
+          "model": "hotchpotch/bekko-embedding-v1-a8m",
+          "organization": "hotchpotch",
+          "score": 61.68,
+          "extra": {
+            "n_tasks": 161,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 119,
+          "model": "vultr/VultronRetrieverFlash-Qwen3.5-0.8B",
+          "organization": "vultr",
+          "score": 61.41,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 120,
+          "model": "dnotitia/DNA-VL-STEER-2B",
+          "organization": "dnotitia",
+          "score": 61.36,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 121,
+          "model": "VAGOsolutions/SauerkrautLM-ColQwen3-4b-v0.1",
+          "organization": "VAGOsolutions",
+          "score": 61.24,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 122,
+          "model": "nvidia/llama-nemoretriever-colembed-1b-v1",
+          "organization": "nvidia",
+          "score": 61.22,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 123,
+          "model": "NovaSearch/jasper_en_vision_language_v1",
+          "organization": "NovaSearch",
+          "score": 61.17,
+          "extra": {
+            "n_tasks": 56,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 124,
+          "model": "nomic-ai/colnomic-embed-multimodal-3b",
+          "organization": "nomic-ai",
+          "score": 60.92,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 125,
+          "model": "topk-io/topk-embed-v1-xsmall",
+          "organization": "topk-io",
+          "score": 60.17,
+          "extra": {
+            "n_tasks": 26,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 126,
+          "model": "VLM2Vec/VLM2Vec-V2.0",
+          "organization": "VLM2Vec",
+          "score": 60.13,
+          "extra": {
+            "n_tasks": 24,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 127,
+          "model": "google/text-embedding-005",
+          "organization": "google",
+          "score": 60.11,
+          "extra": {
+            "n_tasks": 29,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 128,
+          "model": "codefuse-ai/F2LLM-v2-160M",
+          "organization": "codefuse-ai",
+          "score": 59.91,
+          "extra": {
+            "n_tasks": 137,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 129,
+          "model": "VAGOsolutions/SauerkrautLM-ColQwen3-2b-v0.1",
+          "organization": "VAGOsolutions",
+          "score": 59.62,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 130,
+          "model": "IEITYuan/Yuan-embedding-2.0-en",
+          "organization": "IEITYuan",
+          "score": 59.58,
+          "extra": {
+            "n_tasks": 67,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 131,
+          "model": "Alibaba-NLP/gte-Qwen1.5-7B-instruct",
+          "organization": "Alibaba-NLP",
+          "score": 59.44,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 132,
+          "model": "ibm-granite/granite-embedding-278m-multilingual",
+          "organization": "ibm-granite",
+          "score": 59.34,
+          "extra": {
+            "n_tasks": 77,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 133,
+          "model": "facebook/pe-av-large",
+          "organization": "facebook",
+          "score": 58.31,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 134,
+          "model": "BidirLM/BidirLM-270M-Embedding",
+          "organization": "BidirLM",
+          "score": 57.98,
+          "extra": {
+            "n_tasks": 31,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 135,
+          "model": "vidore/colpali-v1.2",
+          "organization": "vidore",
+          "score": 57.64,
+          "extra": {
+            "n_tasks": 56,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 136,
+          "model": "Haon-Chen/e5-omni-3B",
+          "organization": "Haon-Chen",
+          "score": 57.35,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 137,
+          "model": "Qwen/Qwen3-VL-Embedding-2B",
+          "organization": "Qwen",
+          "score": 57.33,
+          "extra": {
+            "n_tasks": 46,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 138,
+          "model": "encord-team/ebind-audio-vision",
+          "organization": "encord-team",
+          "score": 57.2,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 139,
+          "model": "NovaSearch/stella_en_1.5B_v5",
+          "organization": "NovaSearch",
+          "score": 57.02,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 140,
+          "model": "mongodb/voyage-multimodal-3",
+          "organization": "mongodb",
+          "score": 56.86,
+          "extra": {
+            "n_tasks": 110,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 141,
+          "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1",
+          "organization": "HIT-TMG",
+          "score": 56.78,
+          "extra": {
+            "n_tasks": 75,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 142,
+          "model": "vidore/colpali-v1.3",
+          "organization": "vidore",
+          "score": 56.45,
+          "extra": {
+            "n_tasks": 65,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 143,
+          "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v2",
+          "organization": "HIT-TMG",
+          "score": 56.43,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 144,
+          "model": "intfloat/multilingual-e5-small",
+          "organization": "intfloat",
+          "score": 56.22,
+          "extra": {
+            "n_tasks": 216,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 145,
+          "model": "Alibaba-NLP/gme-Qwen2-VL-7B-Instruct",
+          "organization": "Alibaba-NLP",
+          "score": 56.03,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 146,
+          "model": "infgrad/Jasper-Token-Compression-600M",
+          "organization": "infgrad",
+          "score": 55.82,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 147,
+          "model": "eagerworks/eager-embed-v1",
+          "organization": "eagerworks",
+          "score": 55.8,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 148,
+          "model": "facebook/pe-av-base",
+          "organization": "facebook",
+          "score": 55.55,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 149,
+          "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5",
+          "organization": "HIT-TMG",
+          "score": 55.53,
+          "extra": {
+            "n_tasks": 35,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 150,
+          "model": "openai/text-embedding-3-small",
+          "organization": "openai",
+          "score": 55.16,
+          "extra": {
+            "n_tasks": 76,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 151,
+          "model": "athrael-soju/ColUltraVBERT",
+          "organization": "athrael-soju",
+          "score": 54.71,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 152,
+          "model": "VAGOsolutions/SauerkrautLM-ColQwen3-1.7b-Turbo-v0.1",
+          "organization": "VAGOsolutions",
+          "score": 54.46,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 153,
+          "model": "ibm-granite/granite-embedding-97m-multilingual-r2",
+          "organization": "ibm-granite",
+          "score": 54.33,
+          "extra": {
+            "n_tasks": 81,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 154,
+          "model": "facebook/pe-av-small",
+          "organization": "facebook",
+          "score": 54.25,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 155,
+          "model": "ibm-granite/granite-embedding-107m-multilingual",
+          "organization": "ibm-granite",
+          "score": 54.23,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 156,
+          "model": "Omartificial-Intelligence-Space/Arabic-labse-Matryoshka",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 53.76,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 157,
+          "model": "BAAI/bge-m3-unsupervised",
+          "organization": "BAAI",
+          "score": 53.74,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 158,
+          "model": "nanovdr/NanoVDR-S-Multi",
+          "organization": "nanovdr",
+          "score": 53.48,
+          "extra": {
+            "n_tasks": 64,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 159,
+          "model": "DataScience-UIBK/uibk-embedding-v1",
+          "organization": "DataScience-UIBK",
+          "score": 53.31,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 160,
+          "model": "vidore/colqwen2-v1.0",
+          "organization": "vidore",
+          "score": 52.87,
+          "extra": {
+            "n_tasks": 23,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 161,
+          "model": "Alibaba-NLP/gme-Qwen2-VL-2B-Instruct",
+          "organization": "Alibaba-NLP",
+          "score": 52.87,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 162,
+          "model": "ibm-granite/granite-embedding-english-r2",
+          "organization": "ibm-granite",
+          "score": 52.63,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 163,
+          "model": "codefuse-ai/F2LLM-v2-80M",
+          "organization": "codefuse-ai",
+          "score": 52.46,
+          "extra": {
+            "n_tasks": 200,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 164,
+          "model": "KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5",
+          "organization": "KaLM-Embedding",
+          "score": 52.06,
+          "extra": {
+            "n_tasks": 65,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 165,
+          "model": "royokong/e5-v",
+          "organization": "royokong",
+          "score": 51.87,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 166,
+          "model": "ibm-granite/granite-embedding-small-english-r2",
+          "organization": "ibm-granite",
+          "score": 51.75,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 167,
+          "model": "openai/text-embedding-ada-002",
+          "organization": "openai",
+          "score": 51.29,
+          "extra": {
+            "n_tasks": 29,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 168,
+          "model": "w601sxs/b1ade-embed",
+          "organization": "w601sxs",
+          "score": 50.98,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 169,
+          "model": "mongodb/voyage-large-2-instruct",
+          "organization": "mongodb",
+          "score": 50.83,
+          "extra": {
+            "n_tasks": 33,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 170,
+          "model": "VAGOsolutions/SauerkrautLM-ColLFM2-450M-v0.1",
+          "organization": "VAGOsolutions",
+          "score": 50.29,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 171,
+          "model": "Omartificial-Intelligence-Space/Arabic-all-nli-triplet-Matryoshka",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 50.23,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 172,
+          "model": "sentence-transformers/LaBSE",
+          "organization": "sentence-transformers",
+          "score": 49.31,
+          "extra": {
+            "n_tasks": 127,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 173,
+          "model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+          "organization": "sentence-transformers",
+          "score": 49.0,
+          "extra": {
+            "n_tasks": 103,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 174,
+          "model": "Tevatron/OmniEmbed-v0.1",
+          "organization": "Tevatron",
+          "score": 48.33,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 175,
+          "model": "hotchpotch/bekko-static-embedding-v1",
+          "organization": "hotchpotch",
+          "score": 47.75,
+          "extra": {
+            "n_tasks": 73,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 176,
+          "model": "VAGOsolutions/SauerkrautLM-ColMinistral3-3b-v0.1",
+          "organization": "VAGOsolutions",
+          "score": 47.58,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 177,
+          "model": "omarelshehy/arabic-english-sts-matryoshka",
+          "organization": "omarelshehy",
+          "score": 47.0,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 178,
+          "model": "RiverRider/motherlode-code-small-en-v0.1",
+          "organization": "RiverRider",
+          "score": 46.77,
+          "extra": {
+            "n_tasks": 41,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 179,
+          "model": "sentence-transformers/gtr-t5-large",
+          "organization": "sentence-transformers",
+          "score": 43.52,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 180,
+          "model": "mteb/baseline-bm25s-subword",
+          "organization": "mteb",
+          "score": 43.04,
+          "extra": {
+            "n_tasks": 33,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 181,
+          "model": "Omartificial-Intelligence-Space/Arabic-MiniLM-L12-v2-all-nli-triplet",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 42.67,
+          "extra": {
+            "n_tasks": 66,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 182,
+          "model": "Gameselo/STS-multilingual-mpnet-base-v2",
+          "organization": "Gameselo",
+          "score": 42.2,
+          "extra": {
+            "n_tasks": 64,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 183,
+          "model": "google/text-embedding-004",
+          "organization": "google",
+          "score": 42.0,
+          "extra": {
+            "n_tasks": 29,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 184,
+          "model": "minishlab/potion-base-32M",
+          "organization": "minishlab",
+          "score": 41.18,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 185,
+          "model": "MCINext/Hakim-unsup",
+          "organization": "MCINext",
+          "score": 41.16,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 186,
+          "model": "prdev/mini-gte",
+          "organization": "prdev",
+          "score": 41.15,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 187,
+          "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "organization": "sentence-transformers",
+          "score": 40.91,
+          "extra": {
+            "n_tasks": 151,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 188,
+          "model": "MongoDB/mdbr-leaf-mt",
+          "organization": "MongoDB",
+          "score": 40.45,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 189,
+          "model": "nvidia/omni-embed-nemotron-3b",
+          "organization": "nvidia",
+          "score": 40.36,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 190,
+          "model": "sentence-transformers/sentence-t5-large",
+          "organization": "sentence-transformers",
+          "score": 40.27,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 191,
+          "model": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised",
+          "organization": "McGill-NLP",
+          "score": 40.25,
+          "extra": {
+            "n_tasks": 56,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 192,
+          "model": "VPLabs/SearchMap_Preview",
+          "organization": "VPLabs",
+          "score": 40.15,
+          "extra": {
+            "n_tasks": 37,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 193,
+          "model": "deepvk/USER-bge-m3",
+          "organization": "deepvk",
+          "score": 39.57,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 194,
+          "model": "microsoft/xclip-large-patch14",
+          "organization": "microsoft",
+          "score": 39.47,
+          "extra": {
+            "n_tasks": 24,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 195,
+          "model": "MCINext/Hakim",
+          "organization": "MCINext",
+          "score": 39.15,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 196,
+          "model": "athrael-soju/BiUltraVBERT",
+          "organization": "athrael-soju",
+          "score": 38.82,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 197,
+          "model": "mteb/baseline-bm25s",
+          "organization": "mteb",
+          "score": 38.73,
+          "extra": {
+            "n_tasks": 208,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 198,
+          "model": "PartAI/Tooka-SBERT-V2-Large",
+          "organization": "PartAI",
+          "score": 38.72,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 199,
+          "model": "yibinlei/LENS-d8000",
+          "organization": "yibinlei",
+          "score": 38.2,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 200,
+          "model": "PartAI/Tooka-SBERT-V2-Small",
+          "organization": "PartAI",
+          "score": 37.86,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 201,
+          "model": "yibinlei/LENS-d4000",
+          "organization": "yibinlei",
+          "score": 37.32,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 202,
+          "model": "minishlab/potion-multilingual-128M",
+          "organization": "minishlab",
+          "score": 37.24,
+          "extra": {
+            "n_tasks": 200,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 203,
+          "model": "sentence-transformers/sentence-t5-base",
+          "organization": "sentence-transformers",
+          "score": 37.15,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 204,
+          "model": "sentence-transformers/static-similarity-mrl-multilingual-v1",
+          "organization": "sentence-transformers",
+          "score": 37.03,
+          "extra": {
+            "n_tasks": 202,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 205,
+          "model": "MCINext/Hakim-small",
+          "organization": "MCINext",
+          "score": 36.89,
+          "extra": {
+            "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 206,
+          "model": "Cohere/Cohere-embed-english-v3.0",
+          "organization": "Cohere",
+          "score": 35.72,
+          "extra": {
+            "n_tasks": 66,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 207,
+          "model": "BAAI/bge-base-en",
+          "organization": "BAAI",
+          "score": 35.12,
+          "extra": {
+            "n_tasks": 30,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 208,
+          "model": "manu/sentence_croissant_alpha_v0.3",
+          "organization": "manu",
+          "score": 35.06,
+          "extra": {
+            "n_tasks": 59,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 209,
+          "model": "manu/sentence_croissant_alpha_v0.4",
+          "organization": "manu",
+          "score": 34.93,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 210,
+          "model": "NovaSearch/stella_en_400M_v5",
+          "organization": "NovaSearch",
+          "score": 34.63,
+          "extra": {
+            "n_tasks": 67,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 211,
+          "model": "intfloat/e5-large-v2",
+          "organization": "intfloat",
+          "score": 34.55,
+          "extra": {
+            "n_tasks": 84,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 212,
+          "model": "BAAI/bge-visualized-m3",
+          "organization": "BAAI",
+          "score": 34.5,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 213,
+          "model": "microsoft/xclip-base-patch16",
+          "organization": "microsoft",
+          "score": 33.98,
+          "extra": {
+            "n_tasks": 24,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 214,
+          "model": "manu/sentence_croissant_alpha_v0.2",
+          "organization": "manu",
+          "score": 33.49,
+          "extra": {
+            "n_tasks": 57,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 215,
+          "model": "manveertamber/cadet-embed-base-v1",
+          "organization": "manveertamber",
+          "score": 33.37,
+          "extra": {
+            "n_tasks": 50,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 216,
+          "model": "intfloat/e5-base-v2",
+          "organization": "intfloat",
+          "score": 32.9,
+          "extra": {
+            "n_tasks": 94,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 217,
+          "model": "google/siglip-large-patch16-256",
+          "organization": "google",
+          "score": 32.82,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 218,
+          "model": "nomic-ai/nomic-embed-text-v1-unsupervised",
+          "organization": "nomic-ai",
+          "score": 32.62,
+          "extra": {
+            "n_tasks": 59,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 219,
+          "model": "google/siglip-large-patch16-384",
+          "organization": "google",
+          "score": 32.46,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 220,
+          "model": "Snowflake/snowflake-arctic-embed-l",
+          "organization": "Snowflake",
+          "score": 32.45,
+          "extra": {
+            "n_tasks": 77,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 221,
+          "model": "Alibaba-NLP/gte-base-en-v1.5",
+          "organization": "Alibaba-NLP",
+          "score": 32.44,
+          "extra": {
+            "n_tasks": 25,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 222,
+          "model": "ibm-granite/granite-embedding-125m-english",
+          "organization": "ibm-granite",
+          "score": 32.4,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 223,
+          "model": "PartAI/Tooka-SBERT",
+          "organization": "PartAI",
+          "score": 32.38,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 224,
+          "model": "thenlper/gte-large",
+          "organization": "thenlper",
+          "score": 32.34,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 225,
+          "model": "microsoft/xclip-base-patch32",
+          "organization": "microsoft",
+          "score": 31.63,
+          "extra": {
+            "n_tasks": 24,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 226,
+          "model": "BAAI/bge-large-en-v1.5",
+          "organization": "BAAI",
+          "score": 31.44,
+          "extra": {
+            "n_tasks": 130,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 227,
+          "model": "intfloat/e5-large",
+          "organization": "intfloat",
+          "score": 31.33,
+          "extra": {
+            "n_tasks": 71,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 228,
+          "model": "WhereIsAI/UAE-Large-V1",
+          "organization": "WhereIsAI",
+          "score": 31.16,
+          "extra": {
+            "n_tasks": 78,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 229,
+          "model": "BAAI/bge-large-en",
+          "organization": "BAAI",
+          "score": 30.93,
+          "extra": {
+            "n_tasks": 38,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 230,
+          "model": "avsolatorio/GIST-large-Embedding-v0",
+          "organization": "avsolatorio",
+          "score": 30.91,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 231,
+          "model": "BAAI/bge-base-en-v1.5",
+          "organization": "BAAI",
+          "score": 30.83,
+          "extra": {
+            "n_tasks": 94,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 232,
+          "model": "QuanSun/EVA02-CLIP-bigE-14-plus",
+          "organization": "QuanSun",
+          "score": 30.78,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 233,
+          "model": "Snowflake/snowflake-arctic-embed-m-long",
+          "organization": "Snowflake",
+          "score": 30.75,
+          "extra": {
+            "n_tasks": 49,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 234,
+          "model": "google/siglip-so400m-patch14-384",
+          "organization": "google",
+          "score": 30.68,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 235,
+          "model": "mixedbread-ai/mxbai-embed-large-v1",
+          "organization": "mixedbread-ai",
+          "score": 30.45,
+          "extra": {
+            "n_tasks": 78,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 236,
+          "model": "Snowflake/snowflake-arctic-embed-m",
+          "organization": "Snowflake",
+          "score": 30.39,
+          "extra": {
+            "n_tasks": 81,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 237,
+          "model": "nomic-ai/nomic-embed-text-v1-ablated",
+          "organization": "nomic-ai",
+          "score": 30.39,
+          "extra": {
+            "n_tasks": 35,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 238,
+          "model": "Cohere/Cohere-embed-english-light-v3.0",
+          "organization": "Cohere",
+          "score": 30.25,
+          "extra": {
+            "n_tasks": 56,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 239,
+          "model": "TIGER-Lab/VLM2Vec-Full",
+          "organization": "TIGER-Lab",
+          "score": 30.05,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 240,
+          "model": "thenlper/gte-base",
+          "organization": "thenlper",
+          "score": 30.03,
+          "extra": {
+            "n_tasks": 57,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 241,
+          "model": "TIGER-Lab/VLM2Vec-LoRA",
+          "organization": "TIGER-Lab",
+          "score": 29.97,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 242,
+          "model": "laion/CLIP-ViT-bigG-14-laion2B-39B-b160k",
+          "organization": "laion",
+          "score": 29.78,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 243,
+          "model": "deepfile/embedder-100p",
+          "organization": "deepfile",
+          "score": 29.76,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 244,
+          "model": "google/siglip-base-patch16-512",
+          "organization": "google",
+          "score": 29.5,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 245,
+          "model": "intfloat/e5-small-v2",
+          "organization": "intfloat",
+          "score": 29.21,
+          "extra": {
+            "n_tasks": 83,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 246,
+          "model": "QuanSun/EVA02-CLIP-bigE-14",
+          "organization": "QuanSun",
+          "score": 29.12,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 247,
+          "model": "nomic-ai/nomic-embed-text-v1",
+          "organization": "nomic-ai",
+          "score": 28.98,
+          "extra": {
+            "n_tasks": 61,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 248,
+          "model": "intfloat/e5-base",
+          "organization": "intfloat",
+          "score": 28.94,
+          "extra": {
+            "n_tasks": 70,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 249,
+          "model": "google/siglip-base-patch16-256-multilingual",
+          "organization": "google",
+          "score": 28.84,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 250,
+          "model": "avsolatorio/GIST-Embedding-v0",
+          "organization": "avsolatorio",
+          "score": 28.83,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 251,
+          "model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+          "organization": "Snowflake",
+          "score": 28.48,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 252,
+          "model": "ibm-granite/granite-embedding-30m-english",
+          "organization": "ibm-granite",
+          "score": 28.17,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 253,
+          "model": "sdadas/mmlw-e5-large",
+          "organization": "sdadas",
+          "score": 28.16,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 254,
+          "model": "Snowflake/snowflake-arctic-embed-s",
+          "organization": "Snowflake",
+          "score": 27.96,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 255,
+          "model": "BAAI/bge-small-en-v1.5",
+          "organization": "BAAI",
+          "score": 27.87,
+          "extra": {
+            "n_tasks": 101,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 256,
+          "model": "Haon-Chen/speed-embedding-7b-instruct",
+          "organization": "Haon-Chen",
+          "score": 27.82,
+          "extra": {
+            "n_tasks": 50,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 257,
+          "model": "vidore/colSmol-256M",
+          "organization": "vidore",
+          "score": 27.8,
+          "extra": {
+            "n_tasks": 30,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 258,
+          "model": "sentence-transformers/static-retrieval-mrl-en-v1",
+          "organization": "sentence-transformers",
+          "score": 27.77,
+          "extra": {
+            "n_tasks": 39,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 259,
+          "model": "google/siglip-base-patch16-384",
+          "organization": "google",
+          "score": 27.74,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 260,
+          "model": "thenlper/gte-small",
+          "organization": "thenlper",
+          "score": 27.57,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 261,
+          "model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+          "organization": "sentence-transformers",
+          "score": 27.46,
+          "extra": {
+            "n_tasks": 25,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 262,
+          "model": "infgrad/stella-base-en-v2",
+          "organization": "infgrad",
+          "score": 27.4,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 263,
+          "model": "dwzhu/e5-base-4k",
+          "organization": "dwzhu",
+          "score": 27.37,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 264,
+          "model": "sergeyzh/LaBSE-ru-turbo",
+          "organization": "sergeyzh",
+          "score": 26.93,
+          "extra": {
+            "n_tasks": 70,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 265,
+          "model": "avsolatorio/NoInstruct-small-Embedding-v0",
+          "organization": "avsolatorio",
+          "score": 26.91,
+          "extra": {
+            "n_tasks": 50,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 266,
+          "model": "avsolatorio/GIST-small-Embedding-v0",
+          "organization": "avsolatorio",
+          "score": 26.83,
+          "extra": {
+            "n_tasks": 96,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 267,
+          "model": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+          "organization": "laion",
+          "score": 26.71,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 268,
+          "model": "intfloat/e5-small",
+          "organization": "intfloat",
+          "score": 26.62,
+          "extra": {
+            "n_tasks": 71,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 269,
+          "model": "laion/CLIP-ViT-g-14-laion2B-s34B-b88K",
+          "organization": "laion",
+          "score": 26.55,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 270,
+          "model": "shibing624/text2vec-base-multilingual",
+          "organization": "shibing624",
+          "score": 26.4,
+          "extra": {
+            "n_tasks": 72,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 271,
+          "model": "jinaai/jina-embedding-b-en-v1",
+          "organization": "jinaai",
+          "score": 26.04,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 272,
+          "model": "laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+          "organization": "laion",
+          "score": 25.98,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 273,
+          "model": "nomic-ai/nomic-embed-text-v1.5",
+          "organization": "nomic-ai",
+          "score": 25.95,
+          "extra": {
+            "n_tasks": 66,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 274,
+          "model": "abhinand/MedEmbed-small-v0.1",
+          "organization": "abhinand",
+          "score": 25.75,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 275,
+          "model": "QuanSun/EVA02-CLIP-L-14",
+          "organization": "QuanSun",
+          "score": 25.74,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 276,
+          "model": "kakaobrain/align-base",
+          "organization": "kakaobrain",
+          "score": 25.22,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 277,
+          "model": "cointegrated/LaBSE-en-ru",
+          "organization": "cointegrated",
+          "score": 24.51,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 278,
+          "model": "laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
+          "organization": "laion",
+          "score": 24.49,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 279,
+          "model": "Snowflake/snowflake-arctic-embed-xs",
+          "organization": "Snowflake",
+          "score": 24.22,
+          "extra": {
+            "n_tasks": 81,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 280,
+          "model": "sdadas/mmlw-roberta-large",
+          "organization": "sdadas",
+          "score": 24.17,
+          "extra": {
+            "n_tasks": 65,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 281,
+          "model": "google/siglip-base-patch16-256",
+          "organization": "google",
+          "score": 24.15,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 282,
+          "model": "Mihaiii/Ivysaur",
+          "organization": "Mihaiii",
+          "score": 24.05,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 283,
+          "model": "bigscience/sgpt-bloom-7b1-msmarco",
+          "organization": "bigscience",
+          "score": 23.98,
+          "extra": {
+            "n_tasks": 57,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 284,
+          "model": "sdadas/mmlw-e5-base",
+          "organization": "sdadas",
+          "score": 23.69,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 285,
+          "model": "sentence-transformers/all-mpnet-base-v2",
+          "organization": "sentence-transformers",
+          "score": 23.56,
+          "extra": {
+            "n_tasks": 140,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 286,
+          "model": "sentence-transformers/all-MiniLM-L12-v2",
+          "organization": "sentence-transformers",
+          "score": 23.41,
+          "extra": {
+            "n_tasks": 100,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 287,
+          "model": "google/siglip-base-patch16-224",
+          "organization": "google",
+          "score": 22.89,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 288,
+          "model": "avsolatorio/GIST-all-MiniLM-L6-v2",
+          "organization": "avsolatorio",
+          "score": 22.72,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 289,
+          "model": "ai-forever/ru-en-RoSBERTa",
+          "organization": "ai-forever",
+          "score": 22.65,
+          "extra": {
+            "n_tasks": 65,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 290,
+          "model": "Salesforce/blip-itm-large-coco",
+          "organization": "Salesforce",
+          "score": 22.63,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 291,
+          "model": "laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K",
+          "organization": "laion",
+          "score": 22.41,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 292,
+          "model": "sdadas/mmlw-roberta-base",
+          "organization": "sdadas",
+          "score": 22.09,
+          "extra": {
+            "n_tasks": 65,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 293,
+          "model": "Salesforce/blip-itm-large-flickr",
+          "organization": "Salesforce",
+          "score": 22.01,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 294,
+          "model": "jinaai/jina-embedding-s-en-v1",
+          "organization": "jinaai",
+          "score": 21.99,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 295,
+          "model": "sdadas/mmlw-e5-small",
+          "organization": "sdadas",
+          "score": 21.52,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 296,
+          "model": "brahmairesearch/slx-v0.1",
+          "organization": "brahmairesearch",
+          "score": 21.41,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 297,
+          "model": "QuanSun/EVA02-CLIP-B-16",
+          "organization": "QuanSun",
+          "score": 21.41,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 298,
+          "model": "sentence-transformers/all-MiniLM-L6-v2",
+          "organization": "sentence-transformers",
+          "score": 21.24,
+          "extra": {
+            "n_tasks": 106,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 299,
+          "model": "laion/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
+          "organization": "laion",
+          "score": 21.18,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 300,
+          "model": "Salesforce/blip-itm-base-coco",
+          "organization": "Salesforce",
+          "score": 21.1,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 301,
+          "model": "openai/clip-vit-large-patch14",
+          "organization": "openai",
+          "score": 21.09,
+          "extra": {
+            "n_tasks": 120,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 302,
+          "model": "jinaai/jina-clip-v1",
+          "organization": "jinaai",
+          "score": 20.89,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 303,
+          "model": "Mihaiii/gte-micro-v4",
+          "organization": "Mihaiii",
+          "score": 20.32,
+          "extra": {
+            "n_tasks": 90,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 304,
+          "model": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse",
+          "organization": "McGill-NLP",
+          "score": 20.16,
+          "extra": {
+            "n_tasks": 56,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 305,
+          "model": "Mihaiii/Bulbasaur",
+          "organization": "Mihaiii",
+          "score": 19.82,
+          "extra": {
+            "n_tasks": 90,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 306,
+          "model": "nomic-ai/nomic-embed-vision-v1.5",
+          "organization": "nomic-ai",
+          "score": 19.19,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 307,
+          "model": "encord-team/ebind-full",
+          "organization": "encord-team",
+          "score": 18.55,
+          "extra": {
+            "n_tasks": 105,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 308,
+          "model": "Salesforce/blip-itm-base-flickr",
+          "organization": "Salesforce",
+          "score": 18.24,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 309,
+          "model": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+          "organization": "laion",
+          "score": 17.84,
+          "extra": {
+            "n_tasks": 112,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 310,
+          "model": "Salesforce/blip2-opt-2.7b",
+          "organization": "Salesforce",
+          "score": 17.6,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 311,
+          "model": "deepvk/USER-base",
+          "organization": "deepvk",
+          "score": 17.34,
+          "extra": {
+            "n_tasks": 60,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 312,
+          "model": "BAAI/bge-visualized-base",
+          "organization": "BAAI",
+          "score": 17.07,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 313,
+          "model": "openai/clip-vit-base-patch16",
+          "organization": "openai",
+          "score": 16.68,
+          "extra": {
+            "n_tasks": 121,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 314,
+          "model": "Salesforce/blip2-opt-6.7b-coco",
+          "organization": "Salesforce",
+          "score": 16.66,
+          "extra": {
+            "n_tasks": 58,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 315,
+          "model": "Mihaiii/Wartortle",
+          "organization": "Mihaiii",
+          "score": 16.36,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 316,
+          "model": "sbunlp/fabert",
+          "organization": "sbunlp",
+          "score": 16.33,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 317,
+          "model": "izhx/udever-bloom-1b1",
+          "organization": "izhx",
+          "score": 15.91,
+          "extra": {
+            "n_tasks": 50,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 318,
+          "model": "Mihaiii/Venusaur",
+          "organization": "Mihaiii",
+          "score": 15.05,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 319,
+          "model": "minishlab/potion-base-8M",
+          "organization": "minishlab",
+          "score": 15.01,
+          "extra": {
+            "n_tasks": 67,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 320,
+          "model": "aari1995/German_Semantic_STS_V2",
+          "organization": "aari1995",
+          "score": 14.45,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 321,
+          "model": "izhx/udever-bloom-7b1",
+          "organization": "izhx",
+          "score": 14.25,
+          "extra": {
+            "n_tasks": 41,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 322,
+          "model": "sergeyzh/rubert-tiny-turbo",
+          "organization": "sergeyzh",
+          "score": 14.24,
+          "extra": {
+            "n_tasks": 70,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 323,
+          "model": "Mihaiii/Squirtle",
+          "organization": "Mihaiii",
+          "score": 14.23,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 324,
+          "model": "Mihaiii/gte-micro",
+          "organization": "Mihaiii",
+          "score": 13.73,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 325,
+          "model": "facebook/SONAR",
+          "organization": "facebook",
+          "score": 13.48,
+          "extra": {
+            "n_tasks": 24,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 326,
+          "model": "minishlab/potion-base-4M",
+          "organization": "minishlab",
+          "score": 13.44,
+          "extra": {
+            "n_tasks": 67,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 327,
+          "model": "consciousAI/cai-lunaris-text-embeddings",
+          "organization": "consciousAI",
+          "score": 13.31,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 328,
+          "model": "minishlab/M2V_base_glove_subword",
+          "organization": "minishlab",
+          "score": 12.97,
+          "extra": {
+            "n_tasks": 67,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 329,
+          "model": "LanguageBind/LanguageBind_Omni",
+          "organization": "LanguageBind",
+          "score": 12.79,
+          "extra": {
+            "n_tasks": 44,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 330,
+          "model": "minishlab/M2V_base_glove",
+          "organization": "minishlab",
+          "score": 12.45,
+          "extra": {
+            "n_tasks": 61,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 331,
+          "model": "minishlab/M2V_base_output",
+          "organization": "minishlab",
+          "score": 12.19,
+          "extra": {
+            "n_tasks": 67,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 332,
+          "model": "silma-ai/silma-embeddding-matryoshka-v0.1",
+          "organization": "silma-ai",
+          "score": 12.16,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 333,
+          "model": "openai/clip-vit-base-patch32",
+          "organization": "openai",
+          "score": 11.31,
+          "extra": {
+            "n_tasks": 74,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 334,
+          "model": "m3hrdadfi/roberta-zwnj-wnli-mean-tokens",
+          "organization": "m3hrdadfi",
+          "score": 11.11,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 335,
+          "model": "m3hrdadfi/bert-zwnj-wnli-mean-tokens",
+          "organization": "m3hrdadfi",
+          "score": 11.04,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 336,
+          "model": "PartAI/TookaBERT-Base",
+          "organization": "PartAI",
+          "score": 10.97,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 337,
+          "model": "HooshvareLab/bert-base-parsbert-uncased",
+          "organization": "HooshvareLab",
+          "score": 10.72,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 338,
+          "model": "minishlab/potion-base-2M",
+          "organization": "minishlab",
+          "score": 10.68,
+          "extra": {
+            "n_tasks": 67,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 339,
+          "model": "izhx/udever-bloom-3b",
+          "organization": "izhx",
+          "score": 10.28,
+          "extra": {
+            "n_tasks": 42,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 340,
+          "model": "myrkur/sentence-transformer-parsbert-fa",
+          "organization": "myrkur",
+          "score": 9.88,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 341,
+          "model": "Omartificial-Intelligence-Space/Arabert-all-nli-triplet-Matryoshka",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 9.7,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 342,
+          "model": "cointegrated/rubert-tiny2",
+          "organization": "cointegrated",
+          "score": 7.92,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 343,
+          "model": "Omartificial-Intelligence-Space/Arabic-mpnet-base-all-nli-triplet",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 7.75,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 344,
+          "model": "Jaume/gemma-2b-embeddings",
+          "organization": "Jaume",
+          "score": 6.75,
+          "extra": {
+            "n_tasks": 48,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 345,
+          "model": "DeepPavlov/rubert-base-cased-sentence",
+          "organization": "DeepPavlov",
+          "score": 6.27,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 346,
+          "model": "Omartificial-Intelligence-Space/Marbert-all-nli-triplet-Matryoshka",
+          "organization": "Omartificial-Intelligence-Space",
+          "score": 6.08,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 347,
+          "model": "cointegrated/rubert-tiny",
+          "organization": "cointegrated",
+          "score": 4.95,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 348,
+          "model": "izhx/udever-bloom-560m",
+          "organization": "izhx",
+          "score": 4.94,
+          "extra": {
+            "n_tasks": 50,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 349,
+          "model": "Salesforce/blip-image-captioning-large",
+          "organization": "Salesforce",
+          "score": 4.81,
+          "extra": {
+            "n_tasks": 52,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 350,
+          "model": "ai-forever/sbert_large_mt_nlu_ru",
+          "organization": "ai-forever",
+          "score": 4.48,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 351,
+          "model": "jinaai/jina-embeddings-v2-small-en",
+          "organization": "jinaai",
+          "score": 4.18,
+          "extra": {
+            "n_tasks": 59,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 352,
+          "model": "Salesforce/blip-image-captioning-base",
+          "organization": "Salesforce",
+          "score": 4.18,
+          "extra": {
+            "n_tasks": 52,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 353,
+          "model": "Qwen/Qwen2.5-Omni-3B",
+          "organization": "Qwen",
+          "score": 4.16,
+          "extra": {
+            "n_tasks": 83,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 354,
+          "model": "DeepPavlov/distilrubert-small-cased-conversational",
+          "organization": "DeepPavlov",
+          "score": 4.15,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 355,
+          "model": "DeepPavlov/rubert-base-cased",
+          "organization": "DeepPavlov",
+          "score": 3.78,
+          "extra": {
+            "n_tasks": 63,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 356,
+          "model": "malenia1/ternary-weight-embedding",
+          "organization": "malenia1",
+          "score": 3.76,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 357,
+          "model": "jinaai/jina-embeddings-v2-base-en",
+          "organization": "jinaai",
+          "score": 3.61,
+          "extra": {
+            "n_tasks": 62,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 358,
+          "model": "ai-forever/sbert_large_nlu_ru",
+          "organization": "ai-forever",
+          "score": 3.47,
+          "extra": {
+            "n_tasks": 68,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 359,
+          "model": "laion/larger_clap_general",
+          "organization": "laion",
+          "score": 3.43,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 360,
+          "model": "Qwen/Qwen2-Audio-7B",
+          "organization": "Qwen",
+          "score": 3.28,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 361,
+          "model": "laion/larger_clap_music_and_speech",
+          "organization": "laion",
+          "score": 3.26,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 362,
+          "model": "laion/clap-htsat-unfused",
+          "organization": "laion",
+          "score": 3.25,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 363,
+          "model": "microsoft/msclap-2023",
+          "organization": "microsoft",
+          "score": 3.22,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 364,
+          "model": "Qwen/Qwen2.5-Omni-7B",
+          "organization": "Qwen",
+          "score": 3.19,
+          "extra": {
+            "n_tasks": 83,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 365,
+          "model": "laion/clap-htsat-fused",
+          "organization": "laion",
+          "score": 3.09,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 366,
+          "model": "microsoft/msclap-2022",
+          "organization": "microsoft",
+          "score": 3.01,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 367,
+          "model": "microsoft/speecht5_multimodal",
+          "organization": "microsoft",
+          "score": 2.56,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 368,
+          "model": "OpenMuQ/MuQ-MuLan-large",
+          "organization": "OpenMuQ",
+          "score": 2.45,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 369,
+          "model": "deepvk/deberta-v1-base",
+          "organization": "deepvk",
+          "score": 2.44,
+          "extra": {
+            "n_tasks": 69,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 370,
+          "model": "lyrebird/wav2clip",
+          "organization": "lyrebird",
+          "score": 2.22,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 371,
+          "model": "laion/larger_clap_music",
+          "organization": "laion",
+          "score": 2.07,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 372,
+          "model": "mteb/baseline-random-encoder",
+          "organization": "mteb",
+          "score": 0.9,
+          "extra": {
+            "n_tasks": 34,
             "scope": "Retrieval tasks (all languages)"
           }
         }
@@ -1020,6 +6710,1020 @@
             "improvability_pct": 16.243,
             "type": "Foundation Model",
             "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 31,
+          "model": "TabM-A (tuned)",
+          "organization": "Yandex Research",
+          "score": 1418.0,
+          "extra": {
+            "elo_ci_95_band": "+39/-34",
+            "improvability_pct": 16.471,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 32,
+          "model": "LightGBM (tuned + ensembled)",
+          "organization": "Microsoft",
+          "score": 1411.0,
+          "extra": {
+            "elo_ci_95_band": "+27/-29",
+            "improvability_pct": 17.204,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 33,
+          "model": "RealMLP (tuned)",
+          "organization": "University of Stuttgart & Inria",
+          "score": 1410.0,
+          "extra": {
+            "elo_ci_95_band": "+38/-44",
+            "improvability_pct": 16.41,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 34,
+          "model": "CatBoost (tuned + ensembled)",
+          "organization": "Yandex",
+          "score": 1402.0,
+          "extra": {
+            "elo_ci_95_band": "+35/-36",
+            "improvability_pct": 16.824,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 35,
+          "model": "CatBoost (tuned)",
+          "organization": "Yandex",
+          "score": 1391.0,
+          "extra": {
+            "elo_ci_95_band": "+30/-31",
+            "improvability_pct": 17.042,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 36,
+          "model": "TabDPT (tuned)",
+          "organization": "Layer 6 AI",
+          "score": 1386.0,
+          "extra": {
+            "elo_ci_95_band": "+50/-52",
+            "improvability_pct": 17.096,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 37,
+          "model": "iLTM (tuned + ensembled)",
+          "organization": "Stanford University",
+          "score": 1385.0,
+          "extra": {
+            "elo_ci_95_band": "+36/-40",
+            "improvability_pct": 17.461,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 38,
+          "model": "TabM (tuned)",
+          "organization": "Yandex Research",
+          "score": 1376.0,
+          "extra": {
+            "elo_ci_95_band": "+44/-35",
+            "improvability_pct": 17.123,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 39,
+          "model": "ModernNCA (tuned + ensembled)",
+          "organization": "Nanjing University",
+          "score": 1372.0,
+          "extra": {
+            "elo_ci_95_band": "+60/-49",
+            "improvability_pct": 17.767,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 40,
+          "model": "LightGBM (tuned)",
+          "organization": "Microsoft",
+          "score": 1368.0,
+          "extra": {
+            "elo_ci_95_band": "+24/-25",
+            "improvability_pct": 17.838,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 41,
+          "model": "ChimeraBoost (tuned + ensembled)",
+          "organization": null,
+          "score": 1367.0,
+          "extra": {
+            "elo_ci_95_band": "+42/-49",
+            "improvability_pct": 18.116,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 42,
+          "model": "CatBoost (default)",
+          "organization": "Yandex",
+          "score": 1362.0,
+          "extra": {
+            "elo_ci_95_band": "+39/-38",
+            "improvability_pct": 17.657,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 43,
+          "model": "XGBoost (tuned + ensembled)",
+          "organization": "University of Washington",
+          "score": 1360.0,
+          "extra": {
+            "elo_ci_95_band": "+27/-28",
+            "improvability_pct": 17.924,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 44,
+          "model": "LimiX (default)",
+          "organization": "Stable AI & Tsinghua University",
+          "score": 1350.0,
+          "extra": {
+            "elo_ci_95_band": "+75/-55",
+            "improvability_pct": 17.664,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 45,
+          "model": "ModernNCA (tuned)",
+          "organization": "Nanjing University",
+          "score": 1342.0,
+          "extra": {
+            "elo_ci_95_band": "+35/-36",
+            "improvability_pct": 18.147,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 46,
+          "model": "ChimeraBoost (tuned)",
+          "organization": null,
+          "score": 1340.0,
+          "extra": {
+            "elo_ci_95_band": "+44/-49",
+            "improvability_pct": 18.545,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 47,
+          "model": "xRFM (tuned + ensembled)",
+          "organization": "UC San Diego",
+          "score": 1339.0,
+          "extra": {
+            "elo_ci_95_band": "+44/-47",
+            "improvability_pct": 18.419,
+            "type": "Other",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 48,
+          "model": "XGBoost (tuned)",
+          "organization": "University of Washington",
+          "score": 1336.0,
+          "extra": {
+            "elo_ci_95_band": "+28/-28",
+            "improvability_pct": 18.224,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 49,
+          "model": "TabSwift (default)",
+          "organization": "Nanjing University",
+          "score": 1336.0,
+          "extra": {
+            "elo_ci_95_band": "+62/-46",
+            "improvability_pct": 18.255,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 50,
+          "model": "TabPFNv2 (tuned + ensembled)",
+          "organization": "University of Freiburg",
+          "score": 1333.0,
+          "extra": {
+            "elo_ci_95_band": "+62/-66",
+            "improvability_pct": 18.758,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 51,
+          "model": "CTBoost (tuned + ensembled)",
+          "organization": null,
+          "score": 1327.0,
+          "extra": {
+            "elo_ci_95_band": "+40/-47",
+            "improvability_pct": 18.856,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 52,
+          "model": "Mitra (default)",
+          "organization": "Amazon",
+          "score": 1322.0,
+          "extra": {
+            "elo_ci_95_band": "+63/-62",
+            "improvability_pct": 19.269,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 53,
+          "model": "TabDPT (default)",
+          "organization": "Layer 6 AI",
+          "score": 1315.0,
+          "extra": {
+            "elo_ci_95_band": "+60/-57",
+            "improvability_pct": 19.273,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 54,
+          "model": "TabICL (default)",
+          "organization": "Inria",
+          "score": 1307.0,
+          "extra": {
+            "elo_ci_95_band": "+51/-57",
+            "improvability_pct": 19.171,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 55,
+          "model": "ChimeraBoost (default)",
+          "organization": null,
+          "score": 1305.0,
+          "extra": {
+            "elo_ci_95_band": "+44/-57",
+            "improvability_pct": 19.363,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 56,
+          "model": "MLP-A (tuned)",
+          "organization": "Yandex Research",
+          "score": 1301.0,
+          "extra": {
+            "elo_ci_95_band": "+33/-34",
+            "improvability_pct": 18.94,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 57,
+          "model": "CTBoost (tuned)",
+          "organization": null,
+          "score": 1297.0,
+          "extra": {
+            "elo_ci_95_band": "+39/-51",
+            "improvability_pct": 19.378,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 58,
+          "model": "xRFM (tuned)",
+          "organization": "UC San Diego",
+          "score": 1294.0,
+          "extra": {
+            "elo_ci_95_band": "+42/-46",
+            "improvability_pct": 19.517,
+            "type": "Other",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 59,
+          "model": "TabM (default)",
+          "organization": "Yandex Research",
+          "score": 1285.0,
+          "extra": {
+            "elo_ci_95_band": "+41/-40",
+            "improvability_pct": 19.113,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 60,
+          "model": "iLTM (tuned)",
+          "organization": "Stanford University",
+          "score": 1285.0,
+          "extra": {
+            "elo_ci_95_band": "+36/-36",
+            "improvability_pct": 19.229,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 61,
+          "model": "TabPFNv2 (tuned)",
+          "organization": "University of Freiburg",
+          "score": 1279.0,
+          "extra": {
+            "elo_ci_95_band": "+56/-57",
+            "improvability_pct": 20.196,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 62,
+          "model": "BetaTabPFN (default)",
+          "organization": null,
+          "score": 1273.0,
+          "extra": {
+            "elo_ci_95_band": "+59/-63",
+            "improvability_pct": 20.566,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 63,
+          "model": "SAP-RPT-OSS (default)",
+          "organization": "SAP",
+          "score": 1271.0,
+          "extra": {
+            "elo_ci_95_band": "+64/-61",
+            "improvability_pct": 20.401,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 64,
+          "model": "TorchMLP (tuned + ensembled)",
+          "organization": "Amazon",
+          "score": 1270.0,
+          "extra": {
+            "elo_ci_95_band": "+42/-48",
+            "improvability_pct": 19.279,
+            "type": "Neural Network",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 65,
+          "model": "TabM-A (default)",
+          "organization": "Yandex Research",
+          "score": 1268.0,
+          "extra": {
+            "elo_ci_95_band": "+39/-43",
+            "improvability_pct": 19.358,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 66,
+          "model": "EBM (tuned + ensembled)",
+          "organization": "Microsoft",
+          "score": 1256.0,
+          "extra": {
+            "elo_ci_95_band": "+40/-42",
+            "improvability_pct": 20.714,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 67,
+          "model": "TabPFNv2 (default)",
+          "organization": "University of Freiburg",
+          "score": 1251.0,
+          "extra": {
+            "elo_ci_95_band": "+63/-65",
+            "improvability_pct": 20.991,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 68,
+          "model": "ModernNCA (default)",
+          "organization": "Nanjing University",
+          "score": 1242.0,
+          "extra": {
+            "elo_ci_95_band": "+39/-37",
+            "improvability_pct": 21.198,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 69,
+          "model": "EBM (tuned)",
+          "organization": "Microsoft",
+          "score": 1222.0,
+          "extra": {
+            "elo_ci_95_band": "+47/-42",
+            "improvability_pct": 21.33,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 70,
+          "model": "RealMLP (default)",
+          "organization": "University of Stuttgart & Inria",
+          "score": 1218.0,
+          "extra": {
+            "elo_ci_95_band": "+35/-40",
+            "improvability_pct": 20.608,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 71,
+          "model": "PrismBoost (tuned + ensembled)",
+          "organization": null,
+          "score": 1215.0,
+          "extra": {
+            "elo_ci_95_band": "+48/-47",
+            "improvability_pct": 22.67,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 72,
+          "model": "XGBoost (default)",
+          "organization": "University of Washington",
+          "score": 1208.0,
+          "extra": {
+            "elo_ci_95_band": "+32/-38",
+            "improvability_pct": 20.863,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 73,
+          "model": "MLP-A (default)",
+          "organization": "Yandex Research",
+          "score": 1206.0,
+          "extra": {
+            "elo_ci_95_band": "+41/-47",
+            "improvability_pct": 21.359,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 74,
+          "model": "ExtraTrees (tuned + ensembled)",
+          "organization": "scikit-learn",
+          "score": 1205.0,
+          "extra": {
+            "elo_ci_95_band": "+46/-49",
+            "improvability_pct": 21.763,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 75,
+          "model": "TorchMLP (tuned)",
+          "organization": "Amazon",
+          "score": 1201.0,
+          "extra": {
+            "elo_ci_95_band": "+45/-44",
+            "improvability_pct": 20.91,
+            "type": "Neural Network",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 76,
+          "model": "FastaiMLP (tuned + ensembled)",
+          "organization": "fast.ai",
+          "score": 1194.0,
+          "extra": {
+            "elo_ci_95_band": "+56/-62",
+            "improvability_pct": 21.664,
+            "type": "Neural Network",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 77,
+          "model": "EBM (default)",
+          "organization": "Microsoft",
+          "score": 1193.0,
+          "extra": {
+            "elo_ci_95_band": "+49/-55",
+            "improvability_pct": 22.243,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 78,
+          "model": "APLR (tuned + ensembled)",
+          "organization": null,
+          "score": 1186.0,
+          "extra": {
+            "elo_ci_95_band": "+42/-62",
+            "improvability_pct": 22.337,
+            "type": "Other",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 79,
+          "model": "LightGBM (default)",
+          "organization": "Microsoft",
+          "score": 1183.0,
+          "extra": {
+            "elo_ci_95_band": "+35/-33",
+            "improvability_pct": 21.36,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 80,
+          "model": "PrismBoost (tuned)",
+          "organization": null,
+          "score": 1181.0,
+          "extra": {
+            "elo_ci_95_band": "+43/-45",
+            "improvability_pct": 23.216,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 81,
+          "model": "ExtraTrees (tuned)",
+          "organization": "scikit-learn",
+          "score": 1181.0,
+          "extra": {
+            "elo_ci_95_band": "+46/-60",
+            "improvability_pct": 22.496,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 82,
+          "model": "TabSTAR-v1.1 (default)",
+          "organization": "Technion",
+          "score": 1181.0,
+          "extra": {
+            "elo_ci_95_band": "+67/-86",
+            "improvability_pct": 23.592,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 83,
+          "model": "CTBoost (default)",
+          "organization": null,
+          "score": 1176.0,
+          "extra": {
+            "elo_ci_95_band": "+64/-67",
+            "improvability_pct": 23.237,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 84,
+          "model": "RandomForest (tuned + ensembled)",
+          "organization": "scikit-learn",
+          "score": 1172.0,
+          "extra": {
+            "elo_ci_95_band": "+53/-53",
+            "improvability_pct": 22.744,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 85,
+          "model": "Nori-30M (default)",
+          "organization": "Synthefy",
+          "score": 1168.0,
+          "extra": {
+            "elo_ci_95_band": "+75/-85",
+            "improvability_pct": 24.99,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 86,
+          "model": "Nori (default)",
+          "organization": "Synthefy",
+          "score": 1158.0,
+          "extra": {
+            "elo_ci_95_band": "+71/-81",
+            "improvability_pct": 25.234,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 87,
+          "model": "APLR (tuned)",
+          "organization": null,
+          "score": 1144.0,
+          "extra": {
+            "elo_ci_95_band": "+50/-62",
+            "improvability_pct": 23.423,
+            "type": "Other",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 88,
+          "model": "RandomForest (tuned)",
+          "organization": "scikit-learn",
+          "score": 1138.0,
+          "extra": {
+            "elo_ci_95_band": "+51/-53",
+            "improvability_pct": 23.428,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 89,
+          "model": "FastaiMLP (tuned)",
+          "organization": "fast.ai",
+          "score": 1136.0,
+          "extra": {
+            "elo_ci_95_band": "+57/-65",
+            "improvability_pct": 23.017,
+            "type": "Neural Network",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 90,
+          "model": "PrismBoost (default)",
+          "organization": null,
+          "score": 1125.0,
+          "extra": {
+            "elo_ci_95_band": "+50/-56",
+            "improvability_pct": 24.849,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 91,
+          "model": "PerpetualBooster (tuned + ensembled)",
+          "organization": "Perpetual ML",
+          "score": 1092.0,
+          "extra": {
+            "elo_ci_95_band": "+44/-47",
+            "improvability_pct": 28.079,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 92,
+          "model": "OrionMSP (default)",
+          "organization": "Lexsi Labs",
+          "score": 1087.0,
+          "extra": {
+            "elo_ci_95_band": "+54/-57",
+            "improvability_pct": 25.515,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 93,
+          "model": "iLTM (default)",
+          "organization": "Stanford University",
+          "score": 1084.0,
+          "extra": {
+            "elo_ci_95_band": "+49/-61",
+            "improvability_pct": 24.914,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 94,
+          "model": "APLR (default)",
+          "organization": null,
+          "score": 1077.0,
+          "extra": {
+            "elo_ci_95_band": "+53/-88",
+            "improvability_pct": 26.285,
+            "type": "Other",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 95,
+          "model": "TorchMLP (default)",
+          "organization": "Amazon",
+          "score": 1069.0,
+          "extra": {
+            "elo_ci_95_band": "+40/-51",
+            "improvability_pct": 24.698,
+            "type": "Neural Network",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 96,
+          "model": "PerpetualBooster (tuned)",
+          "organization": "Perpetual ML",
+          "score": 1057.0,
+          "extra": {
+            "elo_ci_95_band": "+40/-49",
+            "improvability_pct": 29.357,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 97,
+          "model": "xRFM (default)",
+          "organization": "UC San Diego",
+          "score": 1044.0,
+          "extra": {
+            "elo_ci_95_band": "+56/-69",
+            "improvability_pct": 28.229,
+            "type": "Other",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 98,
+          "model": "ExtraTrees (default)",
+          "organization": "scikit-learn",
+          "score": 1011.0,
+          "extra": {
+            "elo_ci_95_band": "+48/-64",
+            "improvability_pct": 27.936,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 99,
+          "model": "TabFlex (default)",
+          "organization": "Microsoft",
+          "score": 1010.0,
+          "extra": {
+            "elo_ci_95_band": "+69/-77",
+            "improvability_pct": 29.353,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 100,
+          "model": "FastaiMLP (default)",
+          "organization": "fast.ai",
+          "score": 1004.0,
+          "extra": {
+            "elo_ci_95_band": "+62/-66",
+            "improvability_pct": 27.431,
+            "type": "Neural Network",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 101,
+          "model": "RandomForest (default)",
+          "organization": "scikit-learn",
+          "score": 1000.0,
+          "extra": {
+            "elo_ci_95_band": "+43/-52",
+            "improvability_pct": 28.023,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 102,
+          "model": "KNN (tuned + ensembled)",
+          "organization": "scikit-learn",
+          "score": 993.0,
+          "extra": {
+            "elo_ci_95_band": "+66/-85",
+            "improvability_pct": 29.499,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 103,
+          "model": "Linear (tuned + ensembled)",
+          "organization": "scikit-learn",
+          "score": 990.0,
+          "extra": {
+            "elo_ci_95_band": "+70/-105",
+            "improvability_pct": 33.859,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 104,
+          "model": "Linear (tuned)",
+          "organization": "scikit-learn",
+          "score": 951.0,
+          "extra": {
+            "elo_ci_95_band": "+69/-118",
+            "improvability_pct": 34.652,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 105,
+          "model": "PerpetualBooster (default)",
+          "organization": "Perpetual ML",
+          "score": 934.0,
+          "extra": {
+            "elo_ci_95_band": "+44/-68",
+            "improvability_pct": 33.192,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 106,
+          "model": "KNN (tuned)",
+          "organization": "scikit-learn",
+          "score": 890.0,
+          "extra": {
+            "elo_ci_95_band": "+62/-102",
+            "improvability_pct": 34.268,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 107,
+          "model": "Linear (default)",
+          "organization": "scikit-learn",
+          "score": 862.0,
+          "extra": {
+            "elo_ci_95_band": "+69/-127",
+            "improvability_pct": 38.263,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 108,
+          "model": "KNN (default)",
+          "organization": "scikit-learn",
+          "score": 635.0,
+          "extra": {
+            "elo_ci_95_band": "+92/-109",
+            "improvability_pct": 47.093,
+            "type": "Baseline",
+            "hardware": "CPU",
             "verified": true
           }
         }

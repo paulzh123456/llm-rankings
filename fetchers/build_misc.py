@@ -107,7 +107,7 @@ try:
     print("mteb ranked models:", len(agg))
 
     rows = []
-    for i, r in enumerate(agg.head(30).itertuples(index=False), 1):
+    for i, r in enumerate((agg.head(TOP_N) if TOP_N else agg).itertuples(index=False), 1):
         rows.append(
             {
                 "rank": i,
@@ -154,7 +154,7 @@ try:
     aggr = aggr[aggr["n_tasks"] >= 20].sort_values("score", ascending=False)
     print("retrieval ranked:", len(aggr))
     rows2 = []
-    for i, r in enumerate(aggr.head(30).itertuples(index=False), 1):
+    for i, r in enumerate((aggr.head(TOP_N) if TOP_N else aggr).itertuples(index=False), 1):
         rows2.append(
             {
                 "rank": i,
@@ -222,7 +222,7 @@ try:
     t["_elo"] = pd.to_numeric(t["_elo"], errors="coerce")
     t = t[t["_elo"].notna()].sort_values("_elo", ascending=False).reset_index(drop=True)
     rows = []
-    for i, d in enumerate(t.head(30).to_dict("records"), 1):
+    for i, d in enumerate((t.head(TOP_N) if TOP_N else t).to_dict("records"), 1):
 
         def gv(k):
             v = d.get(k)

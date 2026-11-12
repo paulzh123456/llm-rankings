@@ -1,6 +1,6 @@
 # 代码 / 软件工程 / 终端 Agent 能力榜单 Top 30
 
-- 生成时间：2026-11-13T00:57:18+08:00
+- 生成时间：2026-11-13T01:11:51+08:00
 - 数据组：`code-bench`
 - 表格数：10；取数失败来源数：2
 
@@ -69,7 +69,7 @@
 - 来源：[BigCodeBench Leaderboard](https://huggingface.co/spaces/bigcode/bigcodebench-leaderboard)
 - 指标：solve rate (%) — 任务通过率，越高越好
 - 数据日期（as_of）：2025-04-14
-- 行数：30
+- 行数：154
 - 说明：数据表 bigcode/bigcodebench-results（config=default, split=train，源表 202 行，其中 complete 非空 154 行）。按 complete 列（Complete 代码补全 设定）降序取 Top30。'complete' 与 'instruct' 是两种评测设定，同一模型两个值均保留在 extra。榜上最新提交日期 2025-04-14。**停更警告**：提供该数据的 Space bigcode/bigcodebench-leaderboard 最后更新 2025-02-04，底层 results 表最后一条提交为 2025-04-14，此后无新增，已实质停更（距本次抓取 2026-11-07 约 19 个月）。organization 列源数据未提供，记为 null。
 
 | # | 模型 / Agent | 机构 | 分数 | 备注 |
@@ -104,13 +104,137 @@
 | 28 | Phi-4 |  | 55.4 | setting=Complete；size_b=14.7；submission_date=2024-12-13 |
 | 29 | Gemini-1.5-Flash-API-0514 |  | 55.1 | setting=Complete；submission_date=2024-05-14 |
 | 30 | DeepSeek-R1-Distill-Qwen-32B |  | 54.9 | setting=Complete；size_b=32.0；submission_date=2025-01-20 |
+| 31 | Llama-3.1-70B-Instruct |  | 54.8 | setting=Complete；size_b=70.0；submission_date=2024-07-23 |
+| 32 | Hermes-2-Pro-Llama-3-70B |  | 54.5 | setting=Complete；size_b=70.0；submission_date=2024-06-27 |
+| 33 | Llama-3-70B-Instruct |  | 54.5 | setting=Complete；size_b=70.0；submission_date=2024-04-18 |
+| 34 | QwQ-32B-Preview |  | 54.4 | setting=Complete；size_b=32.0；submission_date=2024-11-28 |
+| 35 | Llama-3-70B-Synthia-v3.5 |  | 54.1 | setting=Complete；size_b=70.0；submission_date=2024-05-27 |
+| 36 | Qwen2-72B-Chat |  | 54.0 | setting=Complete；size_b=72.0；submission_date=2024-06-07 |
+| 37 | Claude-3-Sonnet-20240229 |  | 53.8 | setting=Complete；submission_date=2024-02-29 |
+| 38 | DeepSeek-V2.5-1210 |  | 53.2 | setting=Complete；size_b=236.0；submission_date=2024-12-10 |
+| 39 | ReflectionCoder-DS-33B |  | 52.9 | setting=Complete；size_b=33.0；submission_date=2024-05-27 |
+| 40 | WhiteRabbitNeo-33B-v1.5 |  | 52.6 | setting=Complete；size_b=33.0；submission_date=2024-02-10 |
+| 41 | AutoCoder |  | 52.5 | setting=Complete；size_b=33.0；submission_date=2024-05-23 |
+| 42 | Gemma-2-27B-Instruct |  | 52.5 | setting=Complete；size_b=27.0；submission_date=2024-06-19 |
+| 43 | Codestral-22B-v0.1 |  | 52.5 | setting=Complete；size_b=22.0；submission_date=2024-05-23 |
+| 44 | Qwen2.5-32B-Instruct |  | 52.3 | setting=Complete；size_b=32.0；submission_date=2024-09-19 |
+| 45 | Qwen2.5-14B-Instruct |  | 52.2 | setting=Complete；size_b=14.0；submission_date=2024-09-19 |
+| 46 | Sky-T1-32B-Flash |  | 51.2 | setting=Complete；size_b=32.0；submission_date=2025-01-12 |
+| 47 | DeepSeek-Coder-33B-Instruct |  | 51.1 | setting=Complete；size_b=33.0；submission_date=2023-10-28 |
+| 48 | Sky-T1-32B-Preview |  | 51.1 | setting=Complete；size_b=32.0；submission_date=2025-01-12 |
+| 49 | OpenCodeInterpreter-DS-33B |  | 51.0 | setting=Complete；size_b=33.0；submission_date=2024-02-22 |
+| 50 | OpenCoder-8B-Instruct |  | 50.9 | setting=Complete；size_b=8.0；submission_date=2024-11-09 |
+| 51 | GPT-3.5-Turbo-0125 |  | 50.6 | setting=Complete；submission_date=2024-01-25 |
+| 52 | Mistral-Small-24B-Instruct-2501 |  | 50.4 | setting=Complete；size_b=24.0；submission_date=2025-01-31 |
+| 53 | Mixtral-8x22B-Instruct |  | 50.2 | setting=Complete；size_b=176.0；submission_date=2024-04-17 |
+| 54 | Claude-3-Haiku-20240307 |  | 50.1 | setting=Complete；submission_date=2024-03-07 |
+| 55 | KwaiCoder-23B-A4B-v1 |  | 49.9 | setting=Complete；size_b=23.0；submission_date=2025-01-25 |
+| 56 | DeepSeek-R1-Distill-Llama-70B |  | 49.9 | setting=Complete；size_b=70.0；submission_date=2025-01-20 |
+| 57 | CodeLlama-70B-Instruct |  | 49.6 | setting=Complete；size_b=70.0；submission_date=2023-08-25 |
+| 58 | DeepCoder-14B-Preview |  | 49.6 | setting=Complete；size_b=14.0；submission_date=2025-04-09 |
+| 59 | DeepSeek-V2-Chat |  | 49.0 | setting=Complete；size_b=236.0；submission_date=2024-04-06 |
+| 60 | Yi-Coder-9B-Chat |  | 49.0 | setting=Complete；size_b=9.0；submission_date=2024-09-04 |
+| 61 | CodeGeex4-All-9B |  | 49.0 | setting=Complete；size_b=9.0；submission_date=2024-07-05 |
+| 62 | Qwen2.5-Coder-7B-Instruct |  | 48.8 | setting=Complete；size_b=7.0；submission_date=2024-11-12 |
+| 63 | Phi-3-Medium-128K-Instruct |  | 48.7 | setting=Complete；size_b=14.0；submission_date=2024-05-21 |
+| 64 | DeepSeek-R1-Distill-Qwen-14B |  | 48.4 | setting=Complete；size_b=14.0；submission_date=2025-01-20 |
+| 65 | Llama-3.1-Nemotron-70B-Instruct |  | 48.2 | setting=Complete；size_b=70.0；submission_date=2024-09-25 |
+| 66 | ReflectionCoder-DS-6.7B |  | 47.8 | setting=Complete；size_b=6.7；submission_date=2024-05-27 |
+| 67 | DeepSeek-Coder-V2-Lite-Instruct |  | 47.6 | setting=Complete；size_b=16.0；submission_date=2024-06-17 |
+| 68 | Magicoder-S-DS-6.7B |  | 47.6 | setting=Complete；size_b=6.7；submission_date=2024-12-04 |
+| 69 | Phind-CodeLlama-34B-v2 |  | 47.5 | setting=Complete；size_b=34.0；submission_date=2023-08-25 |
+| 70 | Athene-70B |  | 47.5 | setting=Complete；size_b=70.0；submission_date=2024-07-20 |
+| 71 | Yi-Large |  | 47.2 | setting=Complete；submission_date=2024-05-13 |
+| 72 | Artigenz-Coder-DS-6.7B |  | 47.1 | setting=Complete；size_b=6.7；submission_date=2024-04-16 |
+| 73 | ReflectionCoder-CL-34B |  | 46.8 | setting=Complete；size_b=34.0；submission_date=2024-05-27 |
+| 74 | Qwen2-57B-A14B |  | 46.8 | setting=Complete；size_b=57.0；submission_date=2024-06-07 |
+| 75 | Mistral-Small-Instruct-2409 |  | 46.6 | setting=Complete；size_b=22.2；submission_date=2024-09-18 |
+| 76 | DeepSeek-Coder-33B-Base |  | 46.6 | setting=Complete；size_b=33.0；submission_date=2023-10-28 |
+| 77 | AutoCoder-S-6.7B |  | 46.5 | setting=Complete；size_b=6.7；submission_date=2024-05-23 |
+| 78 | Tess-v2.5.2-Qwen2-72B |  | 46.3 | setting=Complete；size_b=72.0；submission_date=2024-07-18 |
+| 79 | Phi-3.1-Mini-128K-Instruct |  | 46.2 | setting=Complete；size_b=3.8；submission_date=2024-05-21 |
+| 80 | Qwen2.5-7B-Instruct |  | 46.1 | setting=Complete；size_b=7.0；submission_date=2024-09-19 |
+| 81 | CodeQwen1.5-7B |  | 45.6 | setting=Complete；size_b=7.0；submission_date=2024-04-16 |
+| 82 | Mixtral-8x22B-Base |  | 45.3 | setting=Complete；size_b=176.0；submission_date=2024-04-17 |
+| 83 | C4AI-Command-R-08-2024 |  | 45.2 | setting=Complete；size_b=32.3；submission_date=2024-08-30 |
+| 84 | StarCoder2-15B-Instruct-v0.1 |  | 45.1 | setting=Complete；size_b=15.0；submission_date=2024-04-30 |
+| 85 | OpenCodeInterpreter-DS-6.7B |  | 44.6 | setting=Complete；size_b=6.7；submission_date=2024-02-22 |
+| 86 | Nxcode-CQ-7B-Orpo |  | 44.6 | setting=Complete；size_b=7.0；submission_date=2024-04-25 |
+| 87 | Codestral-Mamba |  | 44.6 | setting=Complete；size_b=7.0；submission_date=2024-07-16 |
+| 88 | Qwen1.5-110B-Chat |  | 44.4 | setting=Complete；size_b=110.0；submission_date=2024-04-26 |
+| 89 | Granite-Code-34B-Instruct |  | 44.4 | setting=Complete；size_b=34.0；submission_date=2024-05-06 |
+| 90 | CodeLlama-70B-Base |  | 44.0 | setting=Complete；size_b=70.0；submission_date=2023-08-25 |
+| 91 | DeepSeek-Coder-6.7B-Instruct |  | 43.8 | setting=Complete；size_b=6.7；submission_date=2023-10-28 |
+| 92 | Yi-1.5-34B-Chat |  | 43.8 | setting=Complete；size_b=34.0；submission_date=2024-05-20 |
+| 93 | WaveCoder-Ultra-6.7B |  | 43.7 | setting=Complete；size_b=6.7；submission_date=2023-12-26 |
+| 94 | CodeQwen1.5-7B-Chat |  | 43.6 | setting=Complete；size_b=7.0；submission_date=2024-04-16 |
+| 95 | Llama-3-70B-Base |  | 43.3 | setting=Complete；size_b=70.0；submission_date=2024-04-18 |
+| 96 | Llama-4-Scout |  | 43.1 | setting=Complete；size_b=109.0；submission_date=2025-04-05 |
+| 97 | Yi-1.5-9B-Chat |  | 42.4 | setting=Complete；size_b=9.0；submission_date=2024-05-20 |
+| 98 | Qwen2-7B-Instruct |  | 42.1 | setting=Complete；size_b=7.0；submission_date=2024-06-07 |
+| 99 | Granite-Code-20B-Instruct |  | 42.0 | setting=Complete；size_b=20.0；submission_date=2024-05-06 |
+| 100 | Qwen1.5-32B-Chat |  | 42.0 | setting=Complete；size_b=32.0；submission_date=2024-04-26 |
+| 101 | Command R+ |  | 41.9 | setting=Complete；size_b=104.0；submission_date=2024-04-04 |
+| 102 | AutoCoder-QW-7B |  | 41.8 | setting=Complete；size_b=7.0；submission_date=2024-05-23 |
+| 103 | DeepSeek-Coder-6.7B-Base |  | 41.8 | setting=Complete；size_b=6.7；submission_date=2023-10-28 |
+| 104 | Mistral-Small-2402 |  | 41.3 | setting=Complete；submission_date=2024-02-26 |
+| 105 | Gemma-2-9B-Instruct |  | 40.6 | setting=Complete；size_b=9.0；submission_date=2024-06-19 |
+| 106 | Phi-3-Mini-128K-Instruct |  | 40.6 | setting=Complete；size_b=3.8；submission_date=2024-05-21 |
+| 107 | Llama-3.1-8B-Instruct |  | 40.5 | setting=Complete；size_b=8.0；submission_date=2024-07-23 |
+| 108 | ReflectionCoder-CL-7B |  | 40.5 | setting=Complete；size_b=7.0；submission_date=2024-05-27 |
+| 109 | Qwen1.5-72B-Chat |  | 40.3 | setting=Complete；size_b=72.0；submission_date=2024-04-26 |
+| 110 | Yi-1.5-34B |  | 40.0 | setting=Complete；size_b=34.0；submission_date=2024-05-20 |
+| 111 | Granite-Code-8B-Instruct |  | 39.7 | setting=Complete；size_b=8.0；submission_date=2024-05-06 |
+| 112 | Phi-3-Small-128K-Instruct |  | 39.4 | setting=Complete；size_b=7.0；submission_date=2024-05-21 |
+| 113 | CodeGemma-7B-Instruct |  | 39.3 | setting=Complete；size_b=7.0；submission_date=2024-04-10 |
+| 114 | OpenCoder-1.5B-Instruct |  | 38.8 | setting=Complete；size_b=1.5；submission_date=2024-11-09 |
+| 115 | Phi-3.5-Mini-Instruct |  | 38.5 | setting=Complete；size_b=3.8；submission_date=2024-08-21 |
+| 116 | Granite-Code-34B-Base |  | 38.4 | setting=Complete；size_b=34.0；submission_date=2024-05-06 |
+| 117 | StarCoder2-15B |  | 38.4 | setting=Complete；size_b=15.0；submission_date=2024-02-29 |
+| 118 | Mistral-Large-2402 |  | 38.3 | setting=Complete；submission_date=2024-02-26 |
+| 119 | CodeGemma-7B |  | 38.3 | setting=Complete；size_b=7.0；submission_date=2024-04-10 |
+| 120 | CodeLlama-34B-Base |  | 37.1 | setting=Complete；size_b=34.0；submission_date=2023-08-25 |
+| 121 | OpenChat-3.6-8B-20240522 |  | 37.1 | setting=Complete；size_b=8.0；submission_date=2024-05-22 |
+| 122 | Llama-3-8B-Instruct |  | 36.9 | setting=Complete；size_b=8.0；submission_date=2024-04-18 |
+| 123 | Granite-Code-8B-Base |  | 35.7 | setting=Complete；size_b=8.0；submission_date=2024-05-06 |
+| 124 | CodeLlama-34B-Instruct |  | 35.6 | setting=Complete；size_b=34.0；submission_date=2023-08-25 |
+| 125 | Yi-1.5-9B |  | 35.5 | setting=Complete；size_b=9.0；submission_date=2024-05-20 |
+| 126 | Granite-3.0-8B-Instruct |  | 35.4 | setting=Complete；size_b=8.0；submission_date=2024-10-21 |
+| 127 | Yi-1.5-6B-Chat |  | 33.9 | setting=Complete；size_b=6.0；submission_date=2024-05-20 |
+| 128 | InternLM2.5-7B-Chat |  | 33.1 | setting=Complete；size_b=7.0；submission_date=2024-07-03 |
+| 129 | Qwen2.5-Coder-1.5B-Instruct |  | 32.7 | setting=Complete；size_b=1.5；submission_date=2024-11-12 |
+| 130 | CodeLlama-13B-Base |  | 32.0 | setting=Complete；size_b=13.0；submission_date=2023-08-25 |
+| 131 | CodeLlama-13B-Instruct |  | 31.7 | setting=Complete；size_b=13.0；submission_date=2023-08-25 |
+| 132 | Granite-Code-3B-Instruct |  | 31.4 | setting=Complete；size_b=3.0；submission_date=2024-05-06 |
+| 133 | DeepSeek-Coder-V2-Lite-Base |  | 30.6 | setting=Complete；size_b=16.0；submission_date=2024-06-17 |
+| 134 | OpenCodeInterpreter-DS-1.3B |  | 29.8 | setting=Complete；size_b=1.3；submission_date=2024-02-22 |
+| 135 | DeepSeek-Coder-1.3B-Instruct |  | 29.6 | setting=Complete；size_b=1.3；submission_date=2023-10-28 |
+| 136 | Llama-3-8B-Base |  | 28.8 | setting=Complete；size_b=8.0；submission_date=2024-04-18 |
+| 137 | CodeLlama-7B-Base |  | 28.7 | setting=Complete；size_b=7.0；submission_date=2023-08-25 |
+| 138 | Llama-3.2-3B-Instruct |  | 28.3 | setting=Complete；size_b=3.0；submission_date=2024-09-25 |
+| 139 | StarCoder2-7B |  | 27.7 | setting=Complete；size_b=7.0；submission_date=2024-02-29 |
+| 140 | Yi-1.5-6B |  | 27.5 | setting=Complete；size_b=6.0；submission_date=2024-05-20 |
+| 141 | Mistral-7B-Instruct-v0.3 |  | 27.3 | setting=Complete；size_b=7.0；submission_date=2024-05-22 |
+| 142 | Qwen2.5-1.5B-Instruct |  | 27.1 | setting=Complete；size_b=1.5；submission_date=2024-09-19 |
+| 143 | CodeLlama-7B-Instruct |  | 25.7 | setting=Complete；size_b=7.0；submission_date=2023-08-25 |
+| 144 | Granite-Code-20B-Base |  | 25.6 | setting=Complete；size_b=20.0；submission_date=2024-05-06 |
+| 145 | DeepSeek-R1-Distill-Qwen-7B |  | 24.9 | setting=Complete；size_b=7.0；submission_date=2025-01-20 |
+| 146 | CodeGemma-2B |  | 23.9 | setting=Complete；size_b=2.0；submission_date=2024-04-10 |
+| 147 | Mistral-7B-v0.3 |  | 23.5 | setting=Complete；size_b=7.0；submission_date=2024-05-22 |
+| 148 | DeepSeek-Coder-1.3B-Base |  | 22.2 | setting=Complete；size_b=1.3；submission_date=2023-10-28 |
+| 149 | StarCoder2-3B |  | 21.4 | setting=Complete；size_b=3.0；submission_date=2024-02-29 |
+| 150 | Granite-Code-3B-Base |  | 20.0 | setting=Complete；size_b=3.0；submission_date=2024-05-06 |
+| 151 | DeepSeek-R1-Distill-Llama-8B |  | 15.3 | setting=Complete；size_b=8.0；submission_date=2025-01-20 |
+| 152 | Qwen2.5-0.5B-Instruct |  | 11.3 | setting=Complete；size_b=0.5；submission_date=2024-09-19 |
+| 153 | Llama-3.2-1B-Instruct |  | 11.3 | setting=Complete；size_b=1.0；submission_date=2024-09-25 |
+| 154 | DeepSeek-R1-Distill-Qwen-1.5B |  | 7.9 | setting=Complete；size_b=1.5；submission_date=2025-01-20 |
 
 ## BigCodeBench 代码生成·指令式（Instruct）
 
 - 来源：[BigCodeBench Leaderboard](https://huggingface.co/spaces/bigcode/bigcodebench-leaderboard)
 - 指标：solve rate (%) — 任务通过率，越高越好
 - 数据日期（as_of）：2025-04-14
-- 行数：30
+- 行数：126
 - 说明：数据表 bigcode/bigcodebench-results（config=default, split=train，源表 202 行，其中 instruct 非空 126 行）。按 instruct 列（Instruct 指令式 设定）降序取 Top30。'complete' 与 'instruct' 是两种评测设定，同一模型两个值均保留在 extra。榜上最新提交日期 2025-04-14。**停更警告**：提供该数据的 Space bigcode/bigcodebench-leaderboard 最后更新 2025-02-04，底层 results 表最后一条提交为 2025-04-14，此后无新增，已实质停更（距本次抓取 2026-11-07 约 19 个月）。organization 列源数据未提供，记为 null。
 
 | # | 模型 / Agent | 机构 | 分数 | 备注 |
@@ -145,13 +269,109 @@
 | 28 | Gemini-Exp-1121 |  | 45.4 | setting=Instruct；submission_date=2024-11-21 |
 | 29 | Mistral-Small-24B-Instruct-2501 |  | 45.3 | setting=Instruct；size_b=24.0；submission_date=2025-01-31 |
 | 30 | Sky-T1-32B-Flash |  | 45.1 | setting=Instruct；size_b=32.0；submission_date=2025-01-12 |
+| 31 | Qwen2.5-32B-Instruct |  | 45.0 | setting=Instruct；size_b=32.0；submission_date=2024-09-19 |
+| 32 | Sky-T1-32B-Preview |  | 44.9 | setting=Instruct；size_b=32.0；submission_date=2025-01-12 |
+| 33 | Claude-3.5-Sonnet-20241022 |  | 44.6 | setting=Instruct；submission_date=2024-10-22 |
+| 34 | QwQ-32B-Preview |  | 44.6 | setting=Instruct；size_b=32.0；submission_date=2024-11-28 |
+| 35 | DeepSeek-R1-Distill-Qwen-32B |  | 43.9 | setting=Instruct；size_b=32.0；submission_date=2025-01-20 |
+| 36 | Gemini-1.5-Pro-API-0514 |  | 43.8 | setting=Instruct；submission_date=2024-05-14 |
+| 37 | Llama-3-70B-Instruct |  | 43.6 | setting=Instruct；size_b=70.0；submission_date=2024-04-18 |
+| 38 | Gemini-1.5-Flash-API-0514 |  | 43.5 | setting=Instruct；submission_date=2024-05-14 |
+| 39 | OpenCoder-8B-Instruct |  | 43.2 | setting=Instruct；size_b=8.0；submission_date=2024-11-09 |
+| 40 | Llama-3-70B-Synthia-v3.5 |  | 42.8 | setting=Instruct；size_b=70.0；submission_date=2024-05-27 |
+| 41 | Gemma-2-27B-Instruct |  | 42.8 | setting=Instruct；size_b=27.0；submission_date=2024-06-19 |
+| 42 | Claude-3-Sonnet-20240229 |  | 42.7 | setting=Instruct；submission_date=2024-02-29 |
+| 43 | ReflectionCoder-DS-33B |  | 42.4 | setting=Instruct；size_b=33.0；submission_date=2024-05-27 |
+| 44 | DeepSeek-Coder-33B-Instruct |  | 42.0 | setting=Instruct；size_b=33.0；submission_date=2023-10-28 |
+| 45 | Codestral-22B-v0.1 |  | 41.8 | setting=Instruct；size_b=22.0；submission_date=2024-05-23 |
+| 46 | WhiteRabbitNeo-33B-v1.5 |  | 41.7 | setting=Instruct；size_b=33.0；submission_date=2024-02-10 |
+| 47 | AutoCoder |  | 40.7 | setting=Instruct；size_b=33.0；submission_date=2024-05-23 |
+| 48 | CodeLlama-70B-Instruct |  | 40.7 | setting=Instruct；size_b=70.0；submission_date=2023-08-25 |
+| 49 | Mixtral-8x22B-Instruct |  | 40.6 | setting=Instruct；size_b=176.0；submission_date=2024-04-17 |
+| 50 | DeepSeek-V2-Chat |  | 40.4 | setting=Instruct；size_b=236.0；submission_date=2024-04-06 |
+| 51 | Qwen2.5-Coder-7B-Instruct |  | 40.4 | setting=Instruct；size_b=7.0；submission_date=2024-11-12 |
+| 52 | CodeGeex4-All-9B |  | 40.0 | setting=Instruct；size_b=9.0；submission_date=2024-07-05 |
+| 53 | WarriorCoder-6.7B (Reproduced) |  | 39.9 | setting=Instruct；size_b=6.7；submission_date=2025-02-18 |
+| 54 | Qwen2.5-14B-Instruct |  | 39.8 | setting=Instruct；size_b=14.0；submission_date=2024-09-19 |
+| 55 | CodeQwen1.5-7B-Chat |  | 39.6 | setting=Instruct；size_b=7.0；submission_date=2024-04-16 |
+| 56 | Nxcode-CQ-7B-Orpo |  | 39.6 | setting=Instruct；size_b=7.0；submission_date=2024-04-25 |
+| 57 | Claude-3-Haiku-20240307 |  | 39.4 | setting=Instruct；submission_date=2024-03-07 |
+| 58 | GPT-3.5-Turbo-0125 |  | 39.1 | setting=Instruct；submission_date=2024-01-25 |
+| 59 | Llama-3.1-Nemotron-70B-Instruct |  | 38.7 | setting=Instruct；size_b=70.0；submission_date=2024-09-25 |
+| 60 | Qwen2-72B-Chat |  | 38.5 | setting=Instruct；size_b=72.0；submission_date=2024-06-07 |
+| 61 | Phind-CodeLlama-34B-v2 |  | 38.2 | setting=Instruct；size_b=34.0；submission_date=2023-08-25 |
+| 62 | DeepCoder-14B-Preview |  | 38.2 | setting=Instruct；size_b=14.0；submission_date=2025-04-09 |
+| 63 | Yi-Coder-9B-Chat |  | 38.1 | setting=Instruct；size_b=9.0；submission_date=2024-09-04 |
+| 64 | DeepSeek-R1-Distill-Qwen-14B |  | 38.1 | setting=Instruct；size_b=14.0；submission_date=2025-01-20 |
+| 65 | Artigenz-Coder-DS-6.7B |  | 38.0 | setting=Instruct；size_b=6.7；submission_date=2024-04-16 |
+| 66 | Yi-Large |  | 37.7 | setting=Instruct；submission_date=2024-05-13 |
+| 67 | ReflectionCoder-CL-34B |  | 37.7 | setting=Instruct；size_b=34.0；submission_date=2024-05-27 |
+| 68 | Qwen2.5-7B-Instruct |  | 37.6 | setting=Instruct；size_b=7.0；submission_date=2024-09-19 |
+| 69 | Phi-3-Medium-128K-Instruct |  | 37.6 | setting=Instruct；size_b=14.0；submission_date=2024-05-21 |
+| 70 | StarCoder2-15B-Instruct-v0.1 |  | 37.6 | setting=Instruct；size_b=15.0；submission_date=2024-04-30 |
+| 71 | Hermes-2-Pro-Llama-3-70B |  | 37.2 | setting=Instruct；size_b=70.0；submission_date=2024-06-27 |
+| 72 | C4AI-Command-R-08-2024 |  | 37.1 | setting=Instruct；size_b=32.3；submission_date=2024-08-30 |
+| 73 | OpenCodeInterpreter-DS-6.7B |  | 37.1 | setting=Instruct；size_b=6.7；submission_date=2024-02-22 |
+| 74 | Tess-v2.5.2-Qwen2-72B |  | 37.0 | setting=Instruct；size_b=72.0；submission_date=2024-07-18 |
+| 75 | DeepSeek-Coder-V2-Lite-Instruct |  | 36.8 | setting=Instruct；size_b=16.0；submission_date=2024-06-17 |
+| 76 | ReflectionCoder-DS-6.7B |  | 36.8 | setting=Instruct；size_b=6.7；submission_date=2024-05-27 |
+| 77 | Phi-3.1-Mini-128K-Instruct |  | 36.8 | setting=Instruct；size_b=3.8；submission_date=2024-05-21 |
+| 78 | Athene-70B |  | 36.8 | setting=Instruct；size_b=70.0；submission_date=2024-07-20 |
+| 79 | Magicoder-S-DS-6.7B |  | 36.2 | setting=Instruct；size_b=6.7；submission_date=2024-12-04 |
+| 80 | Mistral-Small-Instruct-2409 |  | 36.1 | setting=Instruct；size_b=22.2；submission_date=2024-09-18 |
+| 81 | Qwen2-57B-A14B |  | 36.1 | setting=Instruct；size_b=57.0；submission_date=2024-06-07 |
+| 82 | Granite-Code-34B-Instruct |  | 36.1 | setting=Instruct；size_b=34.0；submission_date=2024-05-06 |
+| 83 | AutoCoder-S-6.7B |  | 36.1 | setting=Instruct；size_b=6.7；submission_date=2024-05-23 |
+| 84 | Codestral-Mamba |  | 35.9 | setting=Instruct；size_b=7.0；submission_date=2024-07-16 |
+| 85 | DeepSeek-Coder-6.7B-Instruct |  | 35.5 | setting=Instruct；size_b=6.7；submission_date=2023-10-28 |
+| 86 | DeepSeek-R1-Distill-Llama-70B |  | 35.3 | setting=Instruct；size_b=70.0；submission_date=2025-01-20 |
+| 87 | Qwen1.5-110B-Chat |  | 35.0 | setting=Instruct；size_b=110.0；submission_date=2024-04-26 |
+| 88 | OpenCoder-1.5B-Instruct |  | 34.9 | setting=Instruct；size_b=1.5；submission_date=2024-11-09 |
+| 89 | Gemma-2-9B-Instruct |  | 34.7 | setting=Instruct；size_b=9.0；submission_date=2024-06-19 |
+| 90 | Yi-1.5-9B-Chat |  | 34.5 | setting=Instruct；size_b=9.0；submission_date=2024-05-20 |
+| 91 | Granite-Code-20B-Instruct |  | 34.0 | setting=Instruct；size_b=20.0；submission_date=2024-05-06 |
+| 92 | Yi-1.5-34B-Chat |  | 33.9 | setting=Instruct；size_b=34.0；submission_date=2024-05-20 |
+| 93 | WaveCoder-Ultra-6.7B |  | 33.9 | setting=Instruct；size_b=6.7；submission_date=2023-12-26 |
+| 94 | Command R+ |  | 33.8 | setting=Instruct；size_b=104.0；submission_date=2024-04-04 |
+| 95 | Qwen1.5-72B-Chat |  | 33.2 | setting=Instruct；size_b=72.0；submission_date=2024-04-26 |
+| 96 | Llama-3.1-8B-Instruct |  | 32.8 | setting=Instruct；size_b=8.0；submission_date=2024-07-23 |
+| 97 | Phi-3.5-Mini-Instruct |  | 32.8 | setting=Instruct；size_b=3.8；submission_date=2024-08-21 |
+| 98 | CodeGemma-7B-Instruct |  | 32.3 | setting=Instruct；size_b=7.0；submission_date=2024-04-10 |
+| 99 | Qwen1.5-32B-Chat |  | 32.3 | setting=Instruct；size_b=32.0；submission_date=2024-04-26 |
+| 100 | AutoCoder-QW-7B |  | 32.2 | setting=Instruct；size_b=7.0；submission_date=2024-05-23 |
+| 101 | Mistral-Small-2402 |  | 32.1 | setting=Instruct；submission_date=2024-02-26 |
+| 102 | Llama-3-8B-Instruct |  | 31.9 | setting=Instruct；size_b=8.0；submission_date=2024-04-18 |
+| 103 | Phi-3-Small-128K-Instruct |  | 31.1 | setting=Instruct；size_b=7.0；submission_date=2024-05-21 |
+| 104 | Mistral-Large-2402 |  | 30.0 | setting=Instruct；submission_date=2024-02-26 |
+| 105 | Phi-3-Mini-128K-Instruct |  | 29.6 | setting=Instruct；size_b=3.8；submission_date=2024-05-21 |
+| 106 | Granite-3.0-8B-Instruct |  | 29.3 | setting=Instruct；size_b=8.0；submission_date=2024-10-21 |
+| 107 | Qwen2-7B-Instruct |  | 29.1 | setting=Instruct；size_b=7.0；submission_date=2024-06-07 |
+| 108 | CodeLlama-34B-Instruct |  | 29.0 | setting=Instruct；size_b=34.0；submission_date=2023-08-25 |
+| 109 | CodeLlama-13B-Instruct |  | 28.5 | setting=Instruct；size_b=13.0；submission_date=2023-08-25 |
+| 110 | ReflectionCoder-CL-7B |  | 28.4 | setting=Instruct；size_b=7.0；submission_date=2024-05-27 |
+| 111 | OpenChat-3.6-8B-20240522 |  | 28.1 | setting=Instruct；size_b=8.0；submission_date=2024-05-22 |
+| 112 | Qwen2.5-Coder-1.5B-Instruct |  | 27.0 | setting=Instruct；size_b=1.5；submission_date=2024-11-12 |
+| 113 | InternLM2.5-7B-Chat |  | 25.8 | setting=Instruct；size_b=7.0；submission_date=2024-07-03 |
+| 114 | Yi-1.5-6B-Chat |  | 25.6 | setting=Instruct；size_b=6.0；submission_date=2024-05-20 |
+| 115 | OpenCodeInterpreter-DS-1.3B |  | 25.3 | setting=Instruct；size_b=1.3；submission_date=2024-02-22 |
+| 116 | Llama-3.2-3B-Instruct |  | 23.4 | setting=Instruct；size_b=3.0；submission_date=2024-09-25 |
+| 117 | DeepSeek-Coder-1.3B-Instruct |  | 22.8 | setting=Instruct；size_b=1.3；submission_date=2023-10-28 |
+| 118 | CodeLlama-7B-Instruct |  | 21.9 | setting=Instruct；size_b=7.0；submission_date=2023-08-25 |
+| 119 | Granite-3.0-2B-Instruct |  | 20.5 | setting=Instruct；size_b=2.0；submission_date=2024-10-21 |
+| 120 | Qwen2.5-1.5B-Instruct |  | 20.3 | setting=Instruct；size_b=1.5；submission_date=2024-09-19 |
+| 121 | Mistral-7B-Instruct-v0.3 |  | 19.5 | setting=Instruct；size_b=7.0；submission_date=2024-05-22 |
+| 122 | DeepSeek-R1-Distill-Qwen-7B |  | 17.5 | setting=Instruct；size_b=7.0；submission_date=2025-01-20 |
+| 123 | DeepSeek-R1-Distill-Llama-8B |  | 10.6 | setting=Instruct；size_b=8.0；submission_date=2025-01-20 |
+| 124 | Qwen2.5-0.5B-Instruct |  | 8.8 | setting=Instruct；size_b=0.5；submission_date=2024-09-19 |
+| 125 | Llama-3.2-1B-Instruct |  | 8.2 | setting=Instruct；size_b=1.0；submission_date=2024-09-25 |
+| 126 | DeepSeek-R1-Distill-Qwen-1.5B |  | 7.0 | setting=Instruct；size_b=1.5；submission_date=2025-01-20 |
 
 ## BigCodeBench 模型 Elo 总分榜
 
 - 来源：[BigCodeBench Leaderboard (Elo)](https://huggingface.co/datasets/bigcode/bigcodebench-elo)
 - 指标：Elo rating（Bradley-Terry 拟合评分；含 95% 置信区间）
 - 数据日期（as_of）：2025-02-04
-- 行数：30
+- 行数：111
 - 说明：数据表 bigcode/bigcodebench-elo，config=default, split=benchmark_tie（111 行），按 rating 降序取 Top30。score 取源数据 rating_rounded，置信区间放在 extra。**停更警告**：提供该数据的 Space bigcode/bigcodebench-leaderboard 最后更新 2025-02-04，已停更（距本次抓取 2026-11-07 超过 21 个月），榜单不再接收新模型。
 
 | # | 模型 / Agent | 机构 | 分数 | 备注 |
@@ -186,13 +406,94 @@
 | 28 | Gemini-1.5-Flash-API-0514 |  | 1776.6 | rating_raw=1776.5979506362403；ci_lower=1706.0351120615062；ci_upper=1851.272721258537 |
 | 29 | Llama-3-70B-Instruct |  | 1749.88 | rating_raw=1749.882699752248；ci_lower=1680.9304592223466；ci_upper=1820.8753411505104 |
 | 30 | Llama-3-70B-Synthia-v3.5 |  | 1687.38 | rating_raw=1687.383296753435；ci_lower=1608.7498653817704；ci_upper=1761.6472062296841 |
+| 31 | Qwen2.5-32B-Instruct |  | 1647.06 | rating_raw=1647.0569399042386；ci_lower=1560.3015725480109；ci_upper=1739.1594788039365 |
+| 32 | Claude-3-Sonnet-20240229 |  | 1633.02 | rating_raw=1633.0179833724492；ci_lower=1562.2118622987496；ci_upper=1711.100822877665 |
+| 33 | Gemma-2-27B-Instruct |  | 1593.42 | rating_raw=1593.4188842726749；ci_lower=1514.7808763565597；ci_upper=1651.7970978119183 |
+| 34 | ReflectionCoder-DS-33B |  | 1590.0 | rating_raw=1590.0037351848168；ci_lower=1520.6439255621092；ci_upper=1656.1596727696278 |
+| 35 | WhiteRabbitNeo-33B-v1.5 |  | 1533.43 | rating_raw=1533.4289784890416；ci_lower=1461.1585969171244；ci_upper=1605.1221640988388 |
+| 36 | OpenCoder-8B-Instruct |  | 1532.69 | rating_raw=1532.6876484538686；ci_lower=1462.7010447327254；ci_upper=1591.10247501324 |
+| 37 | Codestral-22B-v0.1 |  | 1504.62 | rating_raw=1504.6201589446123；ci_lower=1437.2819201862153；ci_upper=1571.83065083508 |
+| 38 | AutoCoder |  | 1491.32 | rating_raw=1491.3151930541908；ci_lower=1421.3810401721692；ci_upper=1552.6489834972515 |
+| 39 | DeepSeek-Coder-33B-Instruct |  | 1475.32 | rating_raw=1475.3160167471474；ci_lower=1402.5534274686847；ci_upper=1548.8655031831847 |
+| 40 | Qwen2-72B-Chat |  | 1403.82 | rating_raw=1403.8152348654326；ci_lower=1303.3211838364232；ci_upper=1498.6590841181023 |
+| 41 | Qwen2.5-14B-Instruct |  | 1369.35 | rating_raw=1369.3457859267455；ci_lower=1297.0714415125854；ci_upper=1440.299670159868 |
+| 42 | Mixtral-8x22B-Instruct |  | 1369.05 | rating_raw=1369.0528223098995；ci_lower=1309.0455829219106；ci_upper=1435.311752671411 |
+| 43 | CodeLlama-70B-Instruct |  | 1353.36 | rating_raw=1353.356579669019；ci_lower=1290.786786724491；ci_upper=1419.1578745308811 |
+| 44 | Hermes-2-Pro-Llama-3-70B |  | 1330.5 | rating_raw=1330.4987423366495；ci_lower=1205.705983385655；ci_upper=1452.802172501801 |
+| 45 | GPT-3.5-Turbo-0125 |  | 1278.21 | rating_raw=1278.2120706526205；ci_lower=1205.0574088596406；ci_upper=1348.5914399714572 |
+| 46 | Qwen2.5-Coder-7B-Instruct |  | 1277.51 | rating_raw=1277.5072394562499；ci_lower=1210.2030237239865；ci_upper=1344.9335906907097 |
+| 47 | CodeGeex4-All-9B |  | 1275.21 | rating_raw=1275.2050052525597；ci_lower=1210.1597014343142；ci_upper=1343.658764641924 |
+| 48 | DeepSeek-V2-Chat |  | 1274.2 | rating_raw=1274.2019015191236；ci_lower=1216.2541800292659；ci_upper=1339.9788785733265 |
+| 49 | Claude-3-Haiku-20240307 |  | 1260.12 | rating_raw=1260.123252462397；ci_lower=1189.2952463197382；ci_upper=1334.7416677366245 |
+| 50 | Yi-Coder-9B-Chat |  | 1173.84 | rating_raw=1173.8358409036114；ci_lower=1107.4847307215628；ci_upper=1239.1615984859689 |
+| 51 | Llama-3.1-Nemotron-70B-Instruct |  | 1148.0 | rating_raw=1148.0043386990699；ci_lower=1085.4736829313044；ci_upper=1213.5051559962012 |
+| 52 | Phind-CodeLlama-34B-v2 |  | 1062.21 | rating_raw=1062.2083593221498；ci_lower=991.8974302345803；ci_upper=1132.0824581293286 |
+| 53 | Phi-3-Medium-128K-Instruct |  | 1061.01 | rating_raw=1061.0086226296792；ci_lower=985.7345244147147；ci_upper=1129.8467696345872 |
+| 54 | Artigenz-Coder-DS-6.7B |  | 1013.29 | rating_raw=1013.289477782979；ci_lower=933.0542873408892；ci_upper=1088.424871882258 |
+| 55 | Yi-Large |  | 1010.01 | rating_raw=1010.014762056629；ci_lower=942.1149469846669；ci_upper=1080.0632465028525 |
+| 56 | ReflectionCoder-CL-34B |  | 974.81 | rating_raw=974.8087831883668；ci_lower=905.3538895832858；ci_upper=1042.3993366761715 |
+| 57 | ReflectionCoder-DS-6.7B |  | 958.73 | rating_raw=958.7253622463879；ci_lower=883.4489331898955；ci_upper=1035.658799331605 |
+| 58 | Nxcode-CQ-7B-Orpo |  | 957.94 | rating_raw=957.938122374976；ci_lower=863.0859467737939；ci_upper=1054.3593780752317 |
+| 59 | DeepSeek-Coder-V2-Lite-Instruct |  | 913.8 | rating_raw=913.8040593712378；ci_lower=836.117034902509；ci_upper=983.1317543811035 |
+| 60 | Athene-70B |  | 910.1 | rating_raw=910.1049976442998；ci_lower=828.8726295110735；ci_upper=987.3444206896843 |
+| 61 | CodeQwen1.5-7B-Chat |  | 887.53 | rating_raw=887.5259145090026；ci_lower=787.4028584783754；ci_upper=993.5533500389145 |
+| 62 | Qwen2.5-7B-Instruct |  | 887.4 | rating_raw=887.3973988669743；ci_lower=812.3152194873873；ci_upper=962.7875080936191 |
+| 63 | Magicoder-S-DS-6.7B |  | 886.71 | rating_raw=886.7075706015944；ci_lower=819.6459044153286；ci_upper=964.1280901482983 |
+| 64 | StarCoder2-15B-Instruct-v0.1 |  | 833.14 | rating_raw=833.1434379614785；ci_lower=762.7493885632139；ci_upper=912.8476750281741 |
+| 65 | Tess-v2.5.2-Qwen2-72B |  | 833.11 | rating_raw=833.1069743595943；ci_lower=757.6950074769901；ci_upper=902.2438992715549 |
+| 66 | C4AI-Command-R-08-2024 |  | 819.86 | rating_raw=819.8591415211314；ci_lower=747.9134352292565；ci_upper=899.5423247150616 |
+| 67 | OpenCodeInterpreter-DS-6.7B |  | 786.65 | rating_raw=786.6534095715854；ci_lower=708.7408436172947；ci_upper=854.8662222212878 |
+| 68 | Mistral-Small-Instruct-2409 |  | 785.21 | rating_raw=785.2087454947707；ci_lower=716.0631933324265；ci_upper=847.8713021273355 |
+| 69 | Phi-3.1-Mini-128K-Instruct |  | 782.05 | rating_raw=782.0522174368302；ci_lower=710.6128225484113；ci_upper=860.393226175469 |
+| 70 | Qwen2-57B-A14B |  | 769.92 | rating_raw=769.9181567784649；ci_lower=702.2405736423361；ci_upper=843.5753168740919 |
+| 71 | AutoCoder-S-6.7B |  | 756.69 | rating_raw=756.6928290453559；ci_lower=683.1029709726731；ci_upper=820.04784864388 |
+| 72 | Granite-Code-34B-Instruct |  | 607.85 | rating_raw=607.8516090019978；ci_lower=549.9471306569337；ci_upper=667.278991944961 |
+| 73 | Codestral-Mamba |  | 606.26 | rating_raw=606.2636235841749；ci_lower=546.6308175363046；ci_upper=668.3170504637808 |
+| 74 | Qwen1.5-110B-Chat |  | 549.23 | rating_raw=549.2271556574865；ci_lower=482.89512588036484；ci_upper=610.1992852905794 |
+| 75 | DeepSeek-Coder-6.7B-Instruct |  | 536.49 | rating_raw=536.4937344276889；ci_lower=464.08411725136654；ci_upper=612.6321925311433 |
+| 76 | Yi-1.5-34B-Chat |  | 441.47 | rating_raw=441.46703292675545；ci_lower=370.5351553045259；ci_upper=519.7127184583766 |
+| 77 | Yi-1.5-9B-Chat |  | 431.55 | rating_raw=431.5471187445778；ci_lower=361.61632038843874；ci_upper=497.65531468867385 |
+| 78 | WaveCoder-Ultra-6.7B |  | 427.69 | rating_raw=427.68999875363033；ci_lower=357.3324472918775；ci_upper=507.33369709551647 |
+| 79 | Granite-Code-20B-Instruct |  | 383.29 | rating_raw=383.28993597241254；ci_lower=315.86719623832965；ci_upper=451.3752957862566 |
+| 80 | Gemma-2-9B-Instruct |  | 322.39 | rating_raw=322.38740608057446；ci_lower=240.01848824308627；ci_upper=402.5005937510206 |
+| 81 | Command R+ |  | 310.3 | rating_raw=310.30195906771837；ci_lower=238.40347609071333；ci_upper=377.78745482006343 |
+| 82 | Qwen1.5-32B-Chat |  | 260.1 | rating_raw=260.09721348751805；ci_lower=186.668314923516；ci_upper=325.05283369322757 |
+| 83 | OpenCoder-1.5B-Instruct |  | 247.92 | rating_raw=247.9194803034403；ci_lower=151.65119756710965；ci_upper=341.67150164965943 |
+| 84 | AutoCoder-QW-7B |  | 198.17 | rating_raw=198.17189570539796；ci_lower=123.88443938221235；ci_upper=282.27683926730253 |
+| 85 | Qwen1.5-72B-Chat |  | 186.49 | rating_raw=186.48767822227893；ci_lower=99.72921043531228；ci_upper=265.91729444430916 |
+| 86 | Llama-3.1-8B-Instruct |  | 180.08 | rating_raw=180.08333539528826；ci_lower=109.70163689720818；ci_upper=262.2684933970429 |
+| 87 | Mistral-Small-2402 |  | 166.36 | rating_raw=166.3593780644249；ci_lower=94.86214743772628；ci_upper=247.72891794774233 |
+| 88 | Qwen2-7B-Instruct |  | 149.32 | rating_raw=149.3204036882383；ci_lower=49.956027689088856；ci_upper=247.74554824581858 |
+| 89 | Phi-3.5-Mini-Instruct |  | 106.9 | rating_raw=106.89983202522956；ci_lower=27.951137411816667；ci_upper=189.32349304331066 |
+| 90 | CodeGemma-7B-Instruct |  | 92.03 | rating_raw=92.02606008445468；ci_lower=9.772377655313333；ci_upper=167.7164558472909 |
+| 91 | Phi-3-Mini-128K-Instruct |  | 90.22 | rating_raw=90.21948911626646；ci_lower=-0.7116365588191271；ci_upper=168.68824883245682 |
+| 92 | Phi-3-Small-128K-Instruct |  | 40.77 | rating_raw=40.76911337286714；ci_lower=-38.204067036832576；ci_upper=118.79949510324779 |
+| 93 | Mistral-Large-2402 |  | -44.67 | rating_raw=-44.66868528916507；ci_lower=-127.75533483919116；ci_upper=33.456038116427244 |
+| 94 | ReflectionCoder-CL-7B |  | -45.58 | rating_raw=-45.58038552097673；ci_lower=-142.57139730027177；ci_upper=46.593764920698 |
+| 95 | Llama-3-8B-Instruct |  | -47.39 | rating_raw=-47.3944273461326；ci_lower=-125.09792492679891；ci_upper=37.11939561346875 |
+| 96 | Granite-3.0-8B-Instruct |  | -154.74 | rating_raw=-154.73570090395071；ci_lower=-234.1176703014302；ci_upper=-71.14367917385614 |
+| 97 | CodeLlama-34B-Instruct |  | -178.3 | rating_raw=-178.2996029673227；ci_lower=-253.54318554141588；ci_upper=-104.36801935491341 |
+| 98 | OpenChat-3.6-8B-20240522 |  | -197.94 | rating_raw=-197.94492900454975；ci_lower=-276.86932817927783；ci_upper=-113.46810413071678 |
+| 99 | CodeLlama-13B-Instruct |  | -298.95 | rating_raw=-298.94919908516556；ci_lower=-405.741765514444；ci_upper=-201.07442455643374 |
+| 100 | Qwen2.5-Coder-1.5B-Instruct |  | -345.04 | rating_raw=-345.0372338141152；ci_lower=-427.2655752081285；ci_upper=-267.7278809921439 |
+| 101 | Yi-1.5-6B-Chat |  | -347.3 | rating_raw=-347.3018230551693；ci_lower=-428.6187639868704；ci_upper=-267.8693341854188 |
+| 102 | InternLM2.5-7B-Chat |  | -350.44 | rating_raw=-350.43963429937924；ci_lower=-437.5620672781997；ci_upper=-265.56854136422294 |
+| 103 | OpenCodeInterpreter-DS-1.3B |  | -469.5 | rating_raw=-469.500224680654；ci_lower=-542.9679830906649；ci_upper=-389.01846598740565 |
+| 104 | DeepSeek-Coder-1.3B-Instruct |  | -549.74 | rating_raw=-549.742474462083；ci_lower=-632.2246069845927；ci_upper=-464.46495947208325 |
+| 105 | Llama-3.2-3B-Instruct |  | -550.51 | rating_raw=-550.5109556738504；ci_lower=-635.2607236869744；ci_upper=-473.5031388242737 |
+| 106 | Granite-3.0-2B-Instruct |  | -624.33 | rating_raw=-624.3279142249384；ci_lower=-752.2319793613708；ci_upper=-475.8664992385515 |
+| 107 | CodeLlama-7B-Instruct |  | -710.53 | rating_raw=-710.5314722180178；ci_lower=-825.5486084412015；ci_upper=-597.9516219053701 |
+| 108 | Mistral-7B-Instruct-v0.3 |  | -741.35 | rating_raw=-741.3451620136884；ci_lower=-845.2768371657841；ci_upper=-656.52540367157 |
+| 109 | Qwen2.5-1.5B-Instruct |  | -743.74 | rating_raw=-743.7375564442102；ci_lower=-849.7304877140588；ci_upper=-657.7795753701757 |
+| 110 | Llama-3.2-1B-Instruct |  | -961.02 | rating_raw=-961.0240969326303；ci_lower=-1067.1409397984664；ci_upper=-834.1878084864074 |
+| 111 | Qwen2.5-0.5B-Instruct |  | -965.85 | rating_raw=-965.8485550020227；ci_lower=-1060.7038502914777；ci_upper=-842.2809160393282 |
 
 ## BigCode 模型榜（HumanEval + MultiPL-E 多语言）
 
 - 来源：[Big Code Models Leaderboard](https://huggingface.co/spaces/bigcode/bigcode-models-leaderboard)
 - 指标：Win Rate (%) — 相对基线模型的胜率，越高越好
 - 数据日期（as_of）：2024-11-11
-- 行数：30
+- 行数：60
 - 说明：数据取自 Space 仓库内静态文件 data/code_eval_board.csv（共 60 个模型），按 Win Rate 降序取 Top30；Average score 及各语言分数放 extra。评分影像：仅覆盖开放权重代码模型，且以 HumanEval/MultiPL-E 为口径。**停更警告**：Space 最后更新 2024-11-11，已停更（距本次抓取 2026-11-07 约 24 个月）；榜上最新模型为 2024 年的 Qwen2.5-Coder 系列。organization 列源数据未提供，记为 null（可从 model_url 的 owner 推断）。
 
 | # | 模型 / Agent | 机构 | 分数 | 备注 |
@@ -227,6 +528,36 @@
 | 28 | CodeGemma-7B |  | 33.83 | average_score=30.6；size_b=7.0；seq_length=8192.0 |
 | 29 | CodeLlama-13b |  | 32.27 | average_score=28.35；size_b=13.0；seq_length=16384.0 |
 | 30 | CodeLlama-13b-Python |  | 30.19 | average_score=28.67；size_b=13.0；seq_length=16384.0 |
+| 31 | CodeLlama-7b-Instruct |  | 28.46 | average_score=26.45；size_b=7.0；seq_length=16384.0 |
+| 32 | StarCoder2-7B |  | 28.25 | average_score=26.1；size_b=7.0；seq_length=16384.0 |
+| 33 | CodeGemma-7B-it |  | 27.0 | average_score=27.76；size_b=7.0；seq_length=8192.0 |
+| 34 | CodeShell-7B |  | 26.92 | average_score=24.74；size_b=7.0；seq_length=8194.0 |
+| 35 | CodeLlama-7b |  | 26.85 | average_score=24.36；size_b=7.0；seq_length=16384.0 |
+| 36 | OctoCoder-15B |  | 25.31 | average_score=24.01；size_b=15.0；seq_length=8192.0 |
+| 37 | CodeLlama-7b-Python |  | 25.08 | average_score=23.5；size_b=7.0；seq_length=16384.0 |
+| 38 | StarCoder-15B |  | 24.65 | average_score=22.74；size_b=15.0；seq_length=8192.0 |
+| 39 | Falcon-180B |  | 24.2 | average_score=24.08；size_b=180.0；seq_length=2048.0 |
+| 40 | StarCoderBase-15B |  | 24.0 | average_score=22.4；size_b=15.0；seq_length=8192.0 |
+| 41 | StarCoder2-3B |  | 22.75 | average_score=23.43；size_b=3.0；seq_length=16384.0 |
+| 42 | CodeGeex2-6B |  | 20.65 | average_score=21.23；size_b=6.0；seq_length=8192.0 |
+| 43 | StarCoderBase-7B |  | 20.15 | average_score=20.17；size_b=7.0；seq_length=8192.0 |
+| 44 | OctoGeeX-7B |  | 19.88 | average_score=20.79；size_b=7.0；seq_length=8192.0 |
+| 45 | WizardCoder-3B-V1.0 |  | 18.65 | average_score=20.15；size_b=3.0；seq_length=8192.0 |
+| 46 | CodeGen25-7B-multi |  | 18.19 | average_score=20.04；size_b=7.0；seq_length=2048.0 |
+| 47 | CodeGemma-2B |  | 17.5 | average_score=18.95；size_b=2.0；seq_length=8192.0 |
+| 48 | Refact-1.6B |  | 17.23 | average_score=17.86；size_b=1.6；seq_length=4096.0 |
+| 49 | Stable-code-3b |  | 16.17 | average_score=19.06；size_b=3.0；seq_length=16384.0 |
+| 50 | DeepSeek-Coder-1b-base |  | 16.0 | average_score=19.46；size_b=1.0；seq_length=16384.0 |
+| 51 | StarCoderBase-3B |  | 13.88 | average_score=15.29；size_b=3.0；seq_length=8192.0 |
+| 52 | WizardCoder-1B-V1.0 |  | 12.42 | average_score=13.89；size_b=1.1；seq_length=8192.0 |
+| 53 | Replit-2.7B |  | 10.46 | average_score=11.62；size_b=2.7；seq_length=2048.0 |
+| 54 | CodeGen25-7B-mono |  | 10.08 | average_score=12.1；size_b=7.0；seq_length=2048.0 |
+| 55 | StarCoderBase-1.1B |  | 10.04 | average_score=9.81；size_b=1.1；seq_length=8192.0 |
+| 56 | CodeGen-16B-Multi |  | 8.92 | average_score=9.89；size_b=16.0；seq_length=2048.0 |
+| 57 | StableCode-3B-alpha |  | 7.88 | average_score=8.1；size_b=3.0；seq_length=16384.0 |
+| 58 | DeciCoder-1B |  | 7.65 | average_score=5.86；size_b=1.0；seq_length=2048.0 |
+| 59 | Phi-1 |  | 6.92 | average_score=12.15；size_b=1.0；seq_length=2048.0 |
+| 60 | SantaCoder-1.1B |  | 6.27 | average_score=4.92；size_b=1.1；seq_length=2048.0 |
 
 ## Terminal-Bench 2.0（终端 Agent 任务解决率）
 

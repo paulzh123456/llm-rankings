@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -18,6 +19,9 @@ from urllib.parse import quote
 
 import pandas as pd
 import requests
+
+# 0 = 不限（抓全量）；LLM_RANK_TOP_N 可限制。展示层仍只切 Top30
+CODE_TOP = int(os.environ.get("LLM_RANK_TOP_N", "0")) or 0
 
 ROOT = Path(__file__).resolve().parent.parent   # llm-rankings/
 RAW = ROOT / "raw"
@@ -179,7 +183,7 @@ def collect_bigcodebench():
         sub = sub[sub[col].notna()].sort_values(col, ascending=False)
         rows = []
         for i, (_, r) in enumerate(sub.iterrows(), start=1):
-            if i > 30:
+            if CODE_TOP and i > CODE_TOP:
                 break
             rows.append({
                 "rank": i,
@@ -231,7 +235,7 @@ def collect_bigcodebench_elo():
     df = df.sort_values("rating", ascending=False)
     rows = []
     for i, (_, r) in enumerate(df.iterrows(), start=1):
-        if i > 30:
+        if CODE_TOP and i > CODE_TOP:
             break
         rows.append({
             "rank": i,
@@ -277,7 +281,7 @@ def collect_bigcode_models():
     df = df.sort_values("Win Rate", ascending=False)
     rows = []
     for i, (_, r) in enumerate(df.iterrows(), start=1):
-        if i > 30:
+        if CODE_TOP and i > CODE_TOP:
             break
 
         def num(v):
