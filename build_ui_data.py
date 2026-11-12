@@ -489,34 +489,46 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict]) -> dict:
     # ── 仅价格目录存在的模型（QA R12 Minor① / Chief 决定）──
     # 这些 key 只在 `openrouter_price_catalog` 里出现（`Mistral-Large-2407`、`Codestral-2508` 等），
     # 不计入任何能力统计（否则价格序号会被当能力名次）。但**必须可检索**，否则用户会以为「查无此模型」。
+    # 端点变体（`:batch` / `:free`）不是模型身份：展示名优先取**无端点**的那一行，
+    # 且价格/上下文**取自同一行**，避免「标签写 :batch 却显示标准价」（QA R12b Major）。
     price_tbl = by_id.get(PRICE_BOARD_ID)
-    price_raw: dict[str, dict] = {}
+    price_rows: dict[str, list[dict]] = {}
+    price_orgs: dict[str, dict[str, int]] = {}
     if price_tbl:
         for r in price_tbl["rows"]:
             k = _norm_model(r.get("m"))
             if not k:
                 continue
-            e = price_raw.setdefault(k, {"raw": {}, "org": {}})
             name = str(r.get("m") or "").strip()
-            e["raw"][name] = e["raw"].get(name, 0) + 1
+            x = r.get("x") or {}
+            price_rows.setdefault(k, []).append({
+                "n": name,
+                "endpoint": ":" in name.lower(),
+                "p_in": r.get("s") if isinstance(r.get("s"), (int, float)) else None,
+                "p_out": x.get("completion_price") if isinstance(x.get("completion_price"), (int, float)) else None,
+                "ctx": int(x["context_length"]) if isinstance(x.get("context_length"), (int, float)) else None,
+            })
             v = norm_vendor(r.get("o"))
             if v:
-                e["org"][v] = e["org"].get(v, 0) + 1
+                price_orgs.setdefault(k, {})
+                price_orgs[k][v] = price_orgs[k].get(v, 0) + 1
     price_only = []
-    for k, e in price_raw.items():
+    for k, rows in price_rows.items():
         if k in agg:                       # 有任一能力榜 → 已在 models 里，不重复
             continue
-        # 名字取「最常见的无日期原始名」（`mistralai/mistral-large` 优于 `…-2407`），
-        # 这样合并进来的多个日期快照展示成基础名，前端再剥掉 `org/` 即可读
-        name = sorted(e["raw"].items(),
-                      key=lambda kv: (-kv[1], has_date_suffix(kv[0].split("/")[-1].lower()),
-                                      -len(kv[0]), kv[0]))[0][0]
-        v = (sorted(e["org"].items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if e["org"] else "other")
-        a = or_attr.get(k) or {}
+        # 选行：优先无端点；同档优先无日期后缀、名字短的（信息更「基础」）
+        pick = sorted(rows, key=lambda row: (
+            row["endpoint"],
+            has_date_suffix(row["n"].split("/")[-1].lower()),
+            len(row["n"]),
+            row["n"],
+        ))[0]
+        orgs = price_orgs.get(k) or {}
+        v = sorted(orgs.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if orgs else "other"
         price_only.append({
-            "k": k, "n": name, "v": v,
-            "p": [a.get("price_input"), a.get("price_output")],
-            "c": a.get("context_length"),
+            "k": k, "n": pick["n"], "v": v,
+            "p": [pick["p_in"], pick["p_out"]],
+            "c": pick["ctx"],
             "aa": [None, None, None],
             "e": [], "h": 0,
             "price_only": True,
