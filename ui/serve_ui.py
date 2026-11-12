@@ -59,12 +59,20 @@ ALLOWED_HOSTS = set(LOOPBACK_HOSTS) | set(PUBLIC_HOSTS)
 # 公开面静态文件**正向白名单**：只放行只读浏览必需的三个文件 + preview 截图
 PUBLIC_STATIC_FILES = {"index.html", "data.js", "data.json"}
 PUBLIC_STATIC_PREFIX = "preview/"
+# 品牌资源（页头 logo / favicon）：两种模式都放行图片，非图片仍 404
+PUBLIC_ASSET_PREFIX = "assets/"
+PUBLIC_ASSET_EXTS = (".png", ".ico", ".svg")
 
 
 def _public_static_allowed(rel: str) -> bool:
     if rel in PUBLIC_STATIC_FILES:
         return True
-    return rel.startswith(PUBLIC_STATIC_PREFIX) and rel.lower().endswith(".png")
+    if rel.startswith(PUBLIC_STATIC_PREFIX) and rel.lower().endswith(".png"):
+        return True
+    # ui/assets/：仅放行图片（png/ico/svg）；.js/.json/.md 等一律 404
+    return (rel.startswith(PUBLIC_ASSET_PREFIX)
+            and rel.lower().endswith(PUBLIC_ASSET_EXTS))
+
 
 # 分组白名单与取数步骤名来自注册表（唯一真源，ADR-001 §3.1）；本文件不再手写分组清单
 if str(ROOT) not in sys.path:
