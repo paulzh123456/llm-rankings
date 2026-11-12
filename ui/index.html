@@ -307,7 +307,7 @@ details.tech .kv{margin-top:0}
   <button class="tab active" data-tab="cap" data-i18n="tab.cap">📊 能力排行 Top30</button>
   <button class="tab" data-tab="task" data-i18n="tab.task">🎯 任务执行 Top30</button>
   <button class="tab" data-tab="route" data-i18n="tab.route">🧭 派工速查</button>
-  <button class="tab" data-tab="cross" data-i18n="tab.cross">🔀 双源对照</button>
+  <button class="tab" data-tab="cross" data-i18n="tab.cross">🔀 多源对照</button>
   <button class="tab" data-tab="model" data-i18n="tab.model">🔍 模型查询</button>
   <button class="tab" data-tab="about" data-i18n="tab.about">ℹ️ 数据总览</button>
   <div class="win-picker" id="winPicker" data-i18n-title="win.pickerTitle" title="时间窗口：有效数据基础只包含窗口期内更新过的榜单（表级 as_of）">
@@ -393,7 +393,7 @@ details.tech .kv{margin-top:0}
 
   <section class="panel" id="panel-cross" hidden>
     <div class="card">
-      <div class="card-head"><h2 data-i18n="cross.title">🔀 双源对照：Hugging Face × LLM Stats</h2></div>
+      <div class="card-head"><h2 data-i18n="cross.title">🔀 多源对照：Hugging Face × LLM Stats × OpenRouter</h2></div>
       <div class="muted small" style="margin-top:6px" data-i18n-html="cross.intro">
         同一份数据用两个独立数据源交叉验证：<b>同基准</b>下名次高度一致 → 数据可信；
         口径不同（人类偏好 vs 跨榜综合）时名次差异 → 说明选择哪个榜取决于你的决策场景。
@@ -694,10 +694,10 @@ var I18N = {
     "cross.rhoHigh": "高度一致",
     "cross.rhoMid": "基本一致",
     "cross.rhoDiff": "口径差异大",
-    "cross.covHf": "窗口内 HF 模型数",
-    "cross.covHfD": "Hugging Face 6 组 · 当前窗口",
-    "cross.covLs": "窗口内 LLM Stats 模型数",
-    "cross.covLsD": "LLM Stats 第 7 组 · 当前窗口",
+    "cross.covHf": "HF 模型数",
+    "cross.covHfD": "Hugging Face 6 组 · 全库口径（不随窗口变化）",
+    "cross.covLs": "LLM Stats 模型数",
+    "cross.covLsD": "LLM Stats 第 7 组 · 全库口径（不随窗口变化）",
     "cross.covBoth": "两源都覆盖",
     "cross.covBothD": "可直接对照的模型",
     "cross.covHfOnly": "仅 HF",
@@ -735,11 +735,11 @@ var I18N = {
     "cross.variantHint": "该源把多个原始名（推理档 / 日期版本 / 端点变体）合并为这一行，括号里是变体个数",
     "cross.variantsNote": "同一基础模型的不同推理档（Low/Max/Medium）、日期版本或端点变体（:free/:batch）合并为一行；榜数按<b>不同榜</b>去重计数，不是变体数，也不是行数。",
     "cross.covOr": "窗口内 OpenRouter 模型数",
-    "cross.covOrD": "第 8 组；首期不参与配对",
-    "cross.scope": "<b>覆盖范围（明确降级）：</b>本页的配对、Spearman ρ 与逐模型对照<b>只覆盖 Hugging Face × LLM Stats</b>。当前窗口 <b>{win}</b>：窗口内 <b>{inWin} / {total}</b> 组配对可用{out}。",
+    "cross.covOrD": "第 8 组；参与并列展示，不算 ρ",
+    "cross.scope": "<b>覆盖范围（口径分两层）：</b>同基准配对与 Spearman ρ <b>只覆盖 Hugging Face × LLM Stats</b>；<b>三个源</b>（含 OpenRouter）在下方「同一模型跨源表现」里并列展示。当前窗口 <b>{win}</b>：窗口内 <b>{inWin} / {total}</b> 组配对可用{out}。",
     "cross.scopeOut": "（窗口外 {n} 组已隐藏）",
-    "cross.scopeOr": "OpenRouter（本版第 8 组，窗口内 <b>{tables}</b> 张表 / <b>{models}</b> 个模型）<b>首期不参与配对</b>：它是「价格 × 能力 × Arena Elo」的目录型数据源，其 AA 指数 / Design Arena 属第三方聚合口径，跨源配对需先解决模型名对齐与口径映射；当前只在「能力排行 / 模型查询 / 数据总览」中展示。",
-    "cross.scopeOrNone": "OpenRouter（第 8 组）在当前窗口内<b>没有数据</b>：接入后运行 <code class=\"inline\">uv run refresh_data.py --groups openrouter</code> 再重建本页，即可看到它的榜单（配对仍不参与）。",
+    "cross.scopeOr": "OpenRouter（本版第 8 组，窗口内 <b>{tables}</b> 张表 / <b>{models}</b> 个模型）<b>参与并列展示，但不参与 Spearman ρ</b>：它的<b>价格</b>（输入/输出，USD / 1M tokens）、<b>AA 三指数</b>（智能 / 编程 / Agentic）、<b>上下文长度</b>与各源榜数都已列进下方「同一模型跨源表现」（Design Arena Elo 只在其榜单页展示，不并入本表）。不纳入 ρ 的原因是 AA 属<b>第三方聚合口径</b>，与 HF 官方榜、LLM Stats 自报分不同基准、不同量纲，硬配对只会产生假映射。",
+    "cross.scopeOrNone": "OpenRouter（第 8 组）在当前窗口内<b>没有数据</b>：拉取后运行 <code class=\"inline\">uv run refresh_data.py --groups openrouter</code> 再重建本页，即可看到它的榜单与跨源并列列。",
     "cross.pairsTitleCount": "配对总览（窗口内 {inWin} / {total} 组 · HF × LLM Stats）",
     "cross.noPairs": "窗口内无对照：当前窗口（{win}）下没有双板都在窗口内的配对，切「全部」查看全量。",
     "cross.colPair": "对照基准",
@@ -758,7 +758,7 @@ var I18N = {
     "cross.colHfScore": "HF 分数",
     "cross.colLsRank": "LS 名次",
     "cross.colLsScore": "LS 分数",
-    "cross.notes": "<b>为什么要双源：</b>单一数据源无法自证。两个独立来源在同一基准上给出高度一致的名次（ρ≥0.9，如 SWE-Bench Pro、MMLU-Pro、GPQA），说明该基准的结果稳健；名次差异大的地方，通常来自<b>口径不同</b>（HF 侧是人类盲测偏好，LLM Stats 侧是跨榜 TrueSkill 综合）或<b>版本/快照不同</b>。<br><b>LLM Stats 的边界：</b>① 窗口内覆盖 <b>{ls}</b> 个模型，小于 HF 的 <b>{hf}</b> 个；② 单基准分数在 LLM Stats 侧全部标注为<b>自报未审计</b>（is_self_reported=true / verified=false）；③ 综合榜是 TrueSkill 跨榜聚合，<b>不能</b>与单基准分数直接比数值；④ 同一模型在 LLM Stats 可能有多个版本条目，本管线已按模型名去重（保留最优分）。<br><b>窗口口径：</b>本页只统计<b>当前窗口（{win}）内</b>的榜单；窗口外的表不参与覆盖度与配对（上方「窗口外 N 组」会提示差额），切「全部」查看全量口径。<br><b>匹配口径：</b>模型名去掉 owner 前缀（如 <code class=\"inline\">moonshotai/</code>）、括号后缀（如 <code class=\"inline\">(xHigh)</code>）、大小写与符号后比较。同名但实际不同版本的模型可能被误配，逐模型对照页可直接核对原始名次与分数。<br><b>OpenRouter 为什么不在对照里：</b>① 它的分数来自 Artificial Analysis / Design Arena 的<b>第三方聚合</b>，与 HF 官方榜、LLM Stats 自报分不同基准、不同量纲，找不到可直接对齐的基准 id；② 它的模型主键是 <code class=\"inline\">org/model</code>（含 <code class=\"inline\">:free</code> 变体），与另两源命名体系差异更大，直接归一化匹配会产生大量假配对。首期先保证「不误配」：只并列展示，不做配对；待模型名映射与口径对齐方案确定后再扩为多源对照。",
+    "cross.notes": "<b>为什么要多源对照：</b>单一数据源无法自证。两个独立来源在同一基准上给出高度一致的名次（ρ≥0.9，如 SWE-Bench Pro、MMLU-Pro、GPQA），说明该基准的结果稳健；名次差异大的地方，通常来自<b>口径不同</b>（HF 侧是人类盲测偏好，LLM Stats 侧是跨榜 TrueSkill 综合）或<b>版本/快照不同</b>。第三源 OpenRouter 不提供可直接对齐的同基准榜，因此只做并列属性展示（见下）。<br><b>LLM Stats 的边界：</b>① 窗口内覆盖 <b>{ls}</b> 个模型，小于 HF 的 <b>{hf}</b> 个；② 单基准分数在 LLM Stats 侧全部标注为<b>自报未审计</b>（is_self_reported=true / verified=false）；③ 综合榜是 TrueSkill 跨榜聚合，<b>不能</b>与单基准分数直接比数值；④ 同一模型在 LLM Stats 可能有多个版本条目，本管线已按模型名去重（保留最优分）。<br><b>窗口口径：</b>本页只统计<b>当前窗口（{win}）内</b>的榜单；窗口外的表不参与覆盖度与配对（上方「窗口外 N 组」会提示差额），切「全部」查看全量口径。<br><b>匹配口径：</b>模型名去掉 owner 前缀（如 <code class=\"inline\">moonshotai/</code>）、括号后缀（如 <code class=\"inline\">(xHigh)</code>）、大小写与符号后比较。同名但实际不同版本的模型可能被误配，逐模型对照页可直接核对原始名次与分数。<br><b>OpenRouter 在这页的角色（并列，不算 ρ）：</b>① 它的分数来自 Artificial Analysis / Design Arena 的<b>第三方聚合</b>，与 HF 官方榜、LLM Stats 自报分不同基准、不同量纲，找不到可直接对齐的基准 id；② 它的模型主键是 <code class=\"inline\">org/model</code>（含 <code class=\"inline\">:free</code> 变体），与另两源命名体系差异更大，直接归一化匹配会产生大量假配对。因此它<b>已进入</b>「同一模型跨源表现」表的属性列（价格 / AA 三指数 / 上下文 / 各源榜数），但<b>不参与</b> Spearman ρ，也不合成名次；这样既用上了第三源的独立信息，又不会把它伪装成同基准证据。",
     "about.statsTitle": "📦 数据规模",
     "about.groupsTitle": "🧱 分组分布",
     "about.headlinesTitle": "🏁 各能力维度冠军速览",
@@ -1120,10 +1120,10 @@ var I18N = {
     "cross.rhoHigh": "highly consistent",
     "cross.rhoMid": "broadly consistent",
     "cross.rhoDiff": "definitions differ",
-    "cross.covHf": "HF models in window",
-    "cross.covHfD": "Hugging Face groups 1–6 · current window",
-    "cross.covLs": "LLM Stats models in window",
-    "cross.covLsD": "LLM Stats group 7 · current window",
+    "cross.covHf": "HF models",
+    "cross.covHfD": "Hugging Face groups 1–6 · full-library basis (not affected by the window)",
+    "cross.covLs": "LLM Stats models",
+    "cross.covLsD": "LLM Stats group 7 · full-library basis (not affected by the window)",
     "cross.covBoth": "Covered by both",
     "cross.covBothD": "Directly comparable models",
     "cross.covHfOnly": "HF only",
@@ -1161,11 +1161,11 @@ var I18N = {
     "cross.variantHint": "This source merged several raw names (reasoning effort / dated release / endpoint variant) into this row; the number is how many",
     "cross.variantsNote": "Different reasoning efforts (Low/Max/Medium), dated releases or endpoint variants (:free/:batch) of one base model are merged into a single row; board counts are <b>distinct boards</b>, not variants and not rows.",
     "cross.covOr": "OpenRouter models in window",
-    "cross.covOrD": "Group 8; not paired in this release",
-    "cross.scope": "<b>Coverage (explicitly limited):</b> the pairs, Spearman ρ and per-model comparison on this page <b>cover Hugging Face × LLM Stats only</b>. Current window <b>{win}</b>: <b>{inWin} / {total}</b> pairs usable{out}.",
+    "cross.covOrD": "Group 8; shown side by side, never in ρ",
+    "cross.scope": "<b>Coverage (two layers):</b> same-benchmark pairs and Spearman ρ <b>cover Hugging Face × LLM Stats only</b>; <b>all three sources</b> (including OpenRouter) appear side by side in “One model across sources” below. Current window <b>{win}</b>: <b>{inWin} / {total}</b> pairs usable{out}.",
     "cross.scopeOut": " ({n} pairs outside the window are hidden)",
-    "cross.scopeOr": "OpenRouter (group 8 in this release, <b>{tables}</b> boards / <b>{models}</b> models in window) <b>is not paired in this release</b>: it is a catalog source of “price × capability × Arena Elo”, and its AA indices / Design Arena are third-party aggregates, so pairing would first need model-name alignment and metric mapping; for now it appears only in Capability, Model lookup and Data overview.",
-    "cross.scopeOrNone": "OpenRouter (group 8) has <b>no data</b> in the current window: after fetching, run <code class=\"inline\">uv run refresh_data.py --groups openrouter</code> and rebuild to see its boards (pairing still excluded).",
+    "cross.scopeOr": "OpenRouter (group 8 in this release, <b>{tables}</b> boards / <b>{models}</b> models in window) <b>is shown side by side but is never part of Spearman ρ</b>: its <b>price</b> (input/output, USD per 1M tokens), three <b>AA indices</b> (intelligence / coding / agentic), <b>context length</b> and per-source board counts all appear in “One model across sources” below (Design Arena Elo stays on its own board pages and is not merged into this table). It stays out of ρ because those AA indices are <b>third-party aggregates</b>, on different benchmarks and scales from HF official and LLM Stats self-reported scores, so forced pairing would only create false matches.",
+    "cross.scopeOrNone": "OpenRouter (group 8) has <b>no data</b> in the current window: after fetching, run <code class=\"inline\">uv run refresh_data.py --groups openrouter</code> and rebuild to see its boards and cross-source columns.",
     "cross.pairsTitleCount": "Pair overview ({inWin} of {total} pairs in window · HF × LLM Stats)",
     "cross.noPairs": "Nothing to compare in window: no pair has both boards inside the current window ({win}); switch to “All” for the full basis.",
     "cross.colPair": "Benchmark pair",
@@ -1184,7 +1184,7 @@ var I18N = {
     "cross.colHfScore": "HF score",
     "cross.colLsRank": "LS rank",
     "cross.colLsScore": "LS score",
-    "cross.notes": "<b>Why two sources:</b> a single source cannot validate itself. Two independent sources giving highly consistent ranks on the same benchmark (ρ≥0.9, e.g. SWE-Bench Pro, MMLU-Pro, GPQA) suggest the result is robust; large gaps usually come from <b>different definitions</b> (human blind preference on the HF side vs cross-board TrueSkill on the LLM Stats side) or <b>different versions/snapshots</b>.<br><b>Limits of LLM Stats:</b> ① it covers <b>{ls}</b> models in window, fewer than HF's <b>{hf}</b>; ② single-benchmark scores there are all marked <b>self-reported, unaudited</b> (is_self_reported=true / verified=false); ③ the combined board is a cross-board TrueSkill aggregate and <b>cannot</b> be compared numerically with single-benchmark scores; ④ one model may have several version entries in LLM Stats — this pipeline de-duplicates by model name (keeping the best score).<br><b>Window:</b> this page only counts boards <b>inside the current window ({win})</b>; boards outside it do not count toward coverage or pairs (the “outside window” count above shows the difference). Switch to “All” for the full basis.<br><b>Matching:</b> names are compared after stripping the owner prefix (e.g. <code class=\"inline\">moonshotai/</code>), parenthesised suffixes (e.g. <code class=\"inline\">(xHigh)</code>), case and punctuation. Models with the same name but different versions may be mis-paired; the per-model table shows raw ranks and scores so you can check.<br><b>Why OpenRouter is not paired:</b> ① its scores come from Artificial Analysis / Design Arena <b>third-party aggregates</b>, on different benchmarks and scales from HF official and LLM Stats self-reported scores, with no directly alignable benchmark id; ② its model key is <code class=\"inline\">org/model</code> (including <code class=\"inline\">:free</code> variants), further from the other two naming schemes, so naive normalised matching would create many false pairs. This release prioritises “no mis-pairing”: side-by-side display only; multi-source pairing can follow once name mapping and metric alignment are settled.",
+    "cross.notes": "<b>Why compare across sources:</b> a single source cannot validate itself. Two independent sources giving highly consistent ranks on the same benchmark (ρ≥0.9, e.g. SWE-Bench Pro, MMLU-Pro, GPQA) suggest the result is robust; large gaps usually come from <b>different definitions</b> (human blind preference on the HF side vs cross-board TrueSkill on the LLM Stats side) or <b>different versions/snapshots</b>. The third source, OpenRouter, exposes no alignable same-benchmark board, so it only contributes side-by-side attributes (below).<br><b>Limits of LLM Stats:</b> ① it covers <b>{ls}</b> models in window, fewer than HF's <b>{hf}</b>; ② single-benchmark scores there are all marked <b>self-reported, unaudited</b> (is_self_reported=true / verified=false); ③ the combined board is a cross-board TrueSkill aggregate and <b>cannot</b> be compared numerically with single-benchmark scores; ④ one model may have several version entries in LLM Stats — this pipeline de-duplicates by model name (keeping the best score).<br><b>Window:</b> this page only counts boards <b>inside the current window ({win})</b>; boards outside it do not count toward coverage or pairs (the “outside window” count above shows the difference). Switch to “All” for the full basis.<br><b>Matching:</b> names are compared after stripping the owner prefix (e.g. <code class=\"inline\">moonshotai/</code>), parenthesised suffixes (e.g. <code class=\"inline\">(xHigh)</code>), case and punctuation. Models with the same name but different versions may be mis-paired; the per-model table shows raw ranks and scores so you can check.<br><b>What OpenRouter does here (side by side, never in ρ):</b> ① its scores come from Artificial Analysis / Design Arena <b>third-party aggregates</b>, on different benchmarks and scales from HF official and LLM Stats self-reported scores, with no directly alignable benchmark id; ② its model key is <code class=\"inline\">org/model</code> (including <code class=\"inline\">:free</code> variants), further from the other two naming schemes, so naive normalised matching would create many false pairs. It therefore <b>does appear</b> in the “One model across sources” table (price, three AA indices, context length, per-source board counts) but <b>takes no part</b> in Spearman ρ and is never merged into a ranking — third-source signal without dressing it up as same-benchmark evidence.",
     "about.statsTitle": "📦 Scale",
     "about.groupsTitle": "🧱 Group distribution",
     "about.headlinesTitle": "🏁 Leaders by capability",
@@ -1421,7 +1421,7 @@ var METHOD_TEXT_ZH = [
   "<br>⑦ <b>LLM Stats 第二数据源（第六组）</b>：<b>综合榜</b>为 TrueSkill 保守评分（跨多个基准聚合，方法 trueskill），" +
   "与任何单基准分数<b>不同量纲</b>，不可直接比较数值；<b>单基准榜</b>为 LLM Stats 收录的实测/自报分数（0–1 归一化后以百分比展示），" +
   "全部标注 <code class='inline'>is_self_reported=true / verified=false</code>，与 HF 官方榜同属自报口径、未经独立审计。" +
-  "两源交叉验证见「🔀 双源对照」页（同基准 Spearman ρ 多数 ≥0.9，该页<b>不含</b> OpenRouter）。",
+  "两源交叉验证见「🔀 多源对照」页（同基准 Spearman ρ 多数 ≥0.9；该页另含 OpenRouter 的并列属性，但 ρ <b>只用</b> HF × LLM Stats）。",
   "<br>⑧ <b>OpenRouter 第三数据源（第八组）</b>：一次目录请求聚合三类视图——<b>价格目录</b>（USD / 1M tokens，<b>越低越好</b>；本项目的价格「名次」是按单价升序生成的<b>目录序号</b>，源方未提供价格榜，故它只表示单价高低、不代表能力）、" +
   "<b>Artificial Analysis 三指数</b>（智能 / 编程 / Agentic，越高越好）与 <b>Design Arena Elo</b>（29 个设计场景组合，取模型数 ≥5 者，越高越好）。" +
   "AA 与 Design Arena 是 OpenRouter 聚合的<b>第三方评测</b>，与 HF 官方榜、LLM Stats 综合榜<b>不同口径、不同量纲</b>；" +
@@ -2753,18 +2753,17 @@ function renderTaskDetail() {
   if (!t) return;
   var vt = windowTaskView(t);
   var top = vt.top;
-  /* 顶部只留状态徽标；口径/方法/榜单清单统一进「这个任务在说什么？」，不重复展示 */
+  /* 顶部只留状态徽标；口径/方法/门槛/榜单清单统一进「这个任务在说什么？」，不重复展示。
+     门槛、当前窗口在说明框与右上角窗口选择器里已有，这里不再放一圈同名徽标。 */
+  var effBadge = effectiveBoards(t, vt.boards);
   $("taskInfo").innerHTML =
     '<div class="card"><h2>' + esc(taskTitle(t)) + "</h2>" +
     '<div class="badges"><span class="badge info">' + esc(taskCaliber(t)) + "</span>" +
     (taskStrength(t) ? '<span class="badge">' + T("task.strengthBadge", { s: esc(taskStrength(t)) }) + "</span>" : "") +
     '<span class="badge">' + T("task.boardsBadge", { a: vt.nBoards, b: t.n_boards }) + "</span>" +
-    (effectiveBoards(t, vt.boards) < vt.nBoards
-      ? '<span class="badge warn">' + T("task.boardsEffective", { n: effectiveBoards(t, vt.boards) }) + "</span>"
-      : '<span class="badge ok">' + T("task.boardsEffective", { n: effectiveBoards(t, vt.boards) }) + "</span>") +
-    '<span class="badge">' + T("task.winBadge", { w: esc(winLabel()) }) + "</span>" +
+    /* 只有在「收录了模型的榜」少于合成榜数时才提示差额，否则与上一枚徽标同义 */
+    (effBadge < vt.nBoards ? '<span class="badge warn">' + T("task.boardsEffective", { n: effBadge }) + "</span>" : "") +
     '<span class="badge">' + T(top.length < TASK_TOP_N ? "task.qualifiedFew" : "task.qualified", { n: top.length, max: TASK_TOP_N }) + "</span>" +
-    (top.length ? '<span class="badge">' + T("task.threshold") + "</span>" : "") +
     "</div></div>";
 
   renderTaskNotes(t, vt);
@@ -3164,7 +3163,7 @@ function gotoBoard(boardId) {
  * ⑤ 数据总览
  * ============================================================ */
 /* ============================================================
- * ④ 双源对照（HF × LLM Stats）
+ * ④ 多源对照（HF × LLM Stats × OpenRouter）
  * ============================================================ */
 function crossData() {
   return (D && D.crosssource) ? D.crosssource : { pairs: [], coverage: {} };
