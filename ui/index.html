@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ELLM%3C/text%3E%3C/svg%3E">
-<title>大模型能力排行榜 · 可视化控制台</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" sizes="128x128" href="assets/logo-AlgoM-128.png">
+<title>AlgoM · 大模型能力排行榜</title>
 <style>
 :root{
   --bg:#f5f6fa; --card:#fff; --ink:#1c2033; --muted:#6b7280; --line:#e5e7ef;
@@ -33,12 +35,24 @@ input,select{font:inherit;color:inherit}
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .logo{
-  width:40px;height:40px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;
-  font-weight:800;letter-spacing:.5px;box-shadow:0 4px 12px rgba(79,70,229,.35);
+  width:42px;height:42px;border-radius:11px;flex:0 0 auto;display:block;object-fit:cover;
+  border:1px solid var(--line);box-shadow:var(--shadow);
 }
 .brand-text{min-width:0}
 .brand-text h1{margin:0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-name{font-size:21px;font-weight:800;letter-spacing:.3px;color:var(--primary-2);line-height:1}
+.brand-title{font-size:15px;font-weight:700;color:var(--ink);border-left:1px solid var(--line);padding-left:10px;line-height:1.25}
+.info-wrap{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
+.info-btn{border:1px solid var(--line);background:#fff;color:var(--muted);width:22px;height:22px;border-radius:50%;
+  font-size:13px;line-height:1;padding:0;cursor:pointer;display:inline-grid;place-items:center}
+.info-btn:hover{border-color:#c7d2fe;color:var(--primary);background:#f5f3ff}
+.info-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:min(460px,88vw);background:#fff;
+  border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px rgba(16,24,40,.18);
+  padding:12px 14px;font-size:12.5px;line-height:1.7;color:#334155;text-align:left;font-weight:400;white-space:normal}
+.info-pop[hidden]{display:none}
+.info-pop .kv{grid-template-columns:96px minmax(0,1fr);gap:4px 10px;margin-top:8px}
+.info-pop .pop-title{font-size:13px;font-weight:700;color:#111827}
+.info-pop .pop-foot{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)}
 .pill{
   font-size:11px;font-weight:700;color:#4c1d95;background:#ede9fe;
   border:1px solid #ddd6fe;border-radius:999px;padding:1px 8px;letter-spacing:.3px;
@@ -63,7 +77,7 @@ input,select{font:inherit;color:inherit}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
 /* ---------- tabs ---------- */
-.tabs{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap;position:sticky;top:65px;z-index:25;background:linear-gradient(var(--bg) 70%,rgba(245,246,250,0))}
+.tabs{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap;position:sticky;top:67px;z-index:25;background:linear-gradient(var(--bg) 70%,rgba(245,246,250,0))}
 .tab{
   border:1px solid transparent;background:transparent;color:var(--muted);
   padding:8px 14px;border-radius:999px;font-weight:600;transition:.15s;
@@ -221,6 +235,16 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
 details.fold{margin-top:12px;border:1px dashed #dbe1ee;border-radius:10px;padding:8px 12px;background:#fbfdff}
 details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
 
+/* ---------- 榜单通俗说明 ---------- */
+.explain{display:flex;flex-direction:column;gap:10px}
+.explain .ex-item{border-left:3px solid #c7d2fe;padding-left:10px}
+.explain .ex-q{font-size:12px;font-weight:700;color:#4f46e5;margin-bottom:2px}
+.explain .ex-a{font-size:13px;line-height:1.75;color:#374151}
+.explain .ex-caveat{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.7}
+details.tech{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.tech summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
+details.tech .tech-body{margin-top:8px;font-size:12px;color:#475569;line-height:1.7}
+
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;
   padding:9px 16px;border-radius:999px;font-size:13px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -231,6 +255,7 @@ details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#4755
   .topbar{flex-wrap:wrap;gap:10px}
   .topbar .actions{margin-left:0;width:100%;justify-content:flex-end}
   .brand-text h1{white-space:normal;flex-wrap:wrap}
+  .info-pop{position:fixed;left:12px;right:12px;top:120px;width:auto;max-height:60vh;overflow:auto}
   .tabs{top:auto;position:static}
   .win-picker{margin-left:0;width:100%;justify-content:flex-start}
   .bar-row{grid-template-columns:22px minmax(0,1fr) 56px}
@@ -241,10 +266,18 @@ details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#4755
 
 <header class="topbar">
   <div class="brand">
-    <div class="logo">LLM</div>
+    <img class="logo" src="assets/logo-AlgoM-128.png" alt="AlgoM" width="42" height="42">
     <div class="brand-text">
-      <h1>大模型能力排行榜<span class="pill">TOP 30</span><span class="pill" id="srcPill" style="color:#9a3412;background:#fff7ed;border-color:#fed7aa">HF + LLM Stats</span></h1>
-      <div class="sub" id="metaLine">正在加载数据…</div>
+      <h1>
+        <span class="brand-name">AlgoM</span>
+        <span class="brand-title">大模型能力排行榜</span>
+        <span class="info-wrap">
+          <button class="info-btn" id="metaInfoBtn" type="button" title="数据概览"
+                  aria-label="数据概览" aria-haspopup="dialog" aria-expanded="false" aria-controls="metaInfoPop">ⓘ</button>
+          <div class="info-pop" id="metaInfoPop" role="dialog" aria-label="数据概览" hidden></div>
+        </span>
+      </h1>
+      <div class="sub" id="metaLine" hidden></div>
     </div>
   </div>
   <div class="actions">
@@ -286,7 +319,7 @@ details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#4755
     <div id="capInfo"></div>
     <div class="grid-2">
       <div class="card"><h3>📈 名次条形图 <span class="muted small" id="chartHint"></span></h3><div class="chart" id="capChart"></div></div>
-      <div class="card"><h3>📝 榜单口径与提示</h3><div id="capNotes"></div></div>
+      <div class="card"><h3>💡 这个榜单在说什么？<span class="muted small" style="font-weight:500">（通俗解释）</span></h3><div id="capNotes"></div></div>
     </div>
     <div class="card" id="capTableCard">
       <div class="card-head"><h3 id="capTableTitle">🏆 完整榜单</h3>
@@ -504,10 +537,52 @@ function mdLite(s) {
 function fmtScore(v) {
   if (v == null || v === "") return "—";
   if (typeof v !== "number") return esc(v);
+  /* 展示统一固定 1 位小数（价格类另走 fmtPrice，0–1 表另走 fmtScore3） */
+  return v.toFixed(1);
+}
+function fmtInt(v) {
+  if (v == null || v === "") return "—";
+  if (typeof v !== "number") return esc(v);
+  return String(Math.round(v));
+}
+function fmtPrice(v) {
+  if (v == null || v === "") return "—";
+  if (typeof v !== "number") return esc(v);
   /* 价格类数值可到 1e-6 量级（USD/1M tokens），固定 4 位会把它们显示成 0 */
   var nd = (v !== 0 && Math.abs(v) < 1e-3) ? 8 : 4;
   var s = v.toFixed(nd).replace(/0+$/, "").replace(/\.$/, "");
   return s === "" ? "0" : s;
+}
+/* 非展示性数值（CI、方差等）：保留原自适应精度，不强制 1 位 */
+function fmtRaw(v) {
+  if (v == null || v === "") return "—";
+  if (typeof v !== "number") return esc(v);
+  var nd = (v !== 0 && Math.abs(v) < 1e-3) ? 8 : 4;
+  var s = v.toFixed(nd).replace(/0+$/, "").replace(/\.$/, "");
+  return s === "" ? "0" : s;
+}
+/* 价格按「表」判定，不按数值大小判定（0.06 USD/1M 也是价格，不能被截成 0.1） */
+function isPriceTable(t) {
+  if (!t) return false;
+  return t.id === "openrouter_price_catalog" ||
+    /价格|price|USD\/1M|单价/.test((t.metric || "") + " " + (t.name || ""));
+}
+/* 整表分数都在 0–1（IPS / 0–1 归一化分）：1 位小数会把 0.1913/0.0092 压成 0 */
+function tableAllBelowOne(t) {
+  if (!t || !t.rows) return false;
+  var vals = t.rows.filter(function (r) { return r.s != null; }).map(function (r) { return Math.abs(r.s); });
+  return vals.length > 0 && vals.every(function (v) { return v <= 1; });
+}
+function fmtScore3(v) {
+  if (v == null || v === "") return "—";
+  if (typeof v !== "number") return esc(v);
+  if (v === 0) return "0";
+  return v.toFixed(3);
+}
+/* 统一入口：价格表自适应、0–1 表 3 位、其余 1 位 */
+function scoreFormatter(t) {
+  if (isPriceTable(t)) return fmtPrice;
+  return tableAllBelowOne(t) ? fmtScore3 : fmtScore;
 }
 function fmtCtx(n) {
   if (typeof n !== "number") return esc(n);
@@ -709,8 +784,8 @@ function updateWinUI() {
   if (S.win !== "all") {
     parts.push("窗口外 <b>" + st.nOut + "</b> 张" + (st.noDate ? "（含无日期 " + st.noDate + " 张）" : ""));
   }
-  $("winSummary").innerHTML = parts.join("　|　") +
-    "　<span style='color:#94a3b8'>按各榜数据日期 as_of 表级过滤；切「全部」可查看全量</span>";
+  $("winSummary").innerHTML = parts.join("　·　");
+  $("winSummary").title = "按各榜数据日期 as_of 做表级过滤；无日期表在窗口内剔除并计数。切「全部」查看全量数据。";
 }
 function setWin(months, opts) {
   opts = opts || {};
@@ -781,18 +856,57 @@ function showLoadError() {
 }
 
 /* ---------------- 元信息 / 服务状态 ---------------- */
+/* 信息气泡：桌面 hover、触屏/键盘点击展开；Esc/点外部关闭 */
+function bindInfo(trigger, pop) {
+  if (!trigger || !pop) return null;
+  var hover = !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
+  var timer = null;
+  function open() { pop.hidden = false; trigger.setAttribute("aria-expanded", "true"); }
+  function close() { pop.hidden = true; trigger.setAttribute("aria-expanded", "false"); }
+  function scheduleClose() { clearTimeout(timer); timer = setTimeout(close, 240); }
+  if (hover) {
+    trigger.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") open(); });
+    trigger.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") scheduleClose(); });
+    pop.addEventListener("pointerenter", function () { clearTimeout(timer); });
+    pop.addEventListener("pointerleave", scheduleClose);
+  }
+  trigger.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (hover && e.detail > 0) return;   /* 鼠标：hover 已展示，点击不重复切换 */
+    if (pop.hidden) open(); else close();
+  });
+  document.addEventListener("click", function (e) {
+    if (!trigger.contains(e.target) && !pop.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  return { open: open, close: close };
+}
 function initMeta() {
   var st = D.meta.stats;
   var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 16) : "—";
-  $("metaLine").innerHTML =
-    "全量 <b>" + st.n_tables + "</b> 张榜 · <b>" + st.n_rows + "</b> 条条目 · <b>" + st.n_models +
-    "</b> 个模型　|　界面数据生成：" + esc(gen) +
-    (st.stale_tables ? "　|　⚠️ 陈旧榜 " + st.stale_tables + "（构建期）" : "") +
-    (st.n_failed ? "　|　未取数/跳过 " + st.n_failed : "");
-  $("metaLine").title = "数据日期范围：" + dateFmt(st.date_min) + " ~ " + dateFmt(st.date_max);
   var hasOr = groupList().some(function (g) { return g.id === "openrouter"; });
-  var pill = $("srcPill");
-  if (pill) pill.textContent = hasOr ? "HF + LLM Stats + OpenRouter" : "HF + LLM Stats";
+  var srcText = hasOr ? "HF + LLM Stats + OpenRouter（三数据源）" : "HF + LLM Stats（双数据源）";
+  var pop = $("metaInfoPop");
+  if (pop) {
+    pop.innerHTML =
+      '<div class="pop-title">数据概览</div>' +
+      '<div class="kv">' +
+      '<span class="k">全量榜单</span><span><b>' + st.n_tables + "</b> 张 · <b>" + st.n_rows +
+      "</b> 条 · <b>" + st.n_models + "</b> 个模型</span>" +
+      '<span class="k">数据来源</span><span>' + esc(srcText) + "</span>" +
+      '<span class="k">数据日期</span><span>' + esc(dateFmt(st.date_min)) + " ~ " + esc(dateFmt(st.date_max)) + "</span>" +
+      '<span class="k">界面生成</span><span>' + esc(gen) + "</span>" +
+      (st.stale_tables ? '<span class="k">陈旧榜</span><span>' + st.stale_tables + " 张（距构建日 &gt;180 天）</span>" : "") +
+      (st.n_failed ? '<span class="k">未取数/跳过</span><span>' + st.n_failed + " 个</span>" : "") +
+      "</div>" +
+      '<div class="pop-foot">时间窗口只影响视图：默认 3 个月，可在标签栏切换；切「全部」查看全量数据。</div>';
+    bindInfo($("metaInfoBtn"), pop);
+  }
+  var ml = $("metaLine");
+  if (ml) {
+    ml.textContent = "数据生成：" + gen;
+    ml.title = "数据日期范围：" + dateFmt(st.date_min) + " ~ " + dateFmt(st.date_max);
+  }
 }
 function setSrv(ok, detail) {
   S.serverOk = ok;
@@ -1047,6 +1161,135 @@ function renderCapOutOfWindow(t) {
   var b = $("btnWinShowAll");
   if (b) b.addEventListener("click", function () { setWin("all"); });
 }
+/* 面向非专业读者的榜单解释：它测什么 / 怎么看 / 能说明什么 */
+function explainTable(t) {
+  var id = String(t.id || ""), name = String(t.name || ""), metric = String(t.metric || "");
+  var group = String(t.group || ""), lower = !!t.lower;
+  if (isPriceTable(t)) {
+    return {
+      what: "这不是能力榜，而是价格表：列出每个模型每 100 万 tokens 的输入价和输出价（美元）。",
+      how: "按输入价从低到高排；0 表示免费模型，条形越长代表越便宜。",
+      read: "用来做预算和性价比筛选：先圈出能力够用的模型，再在同类里挑便宜的。价格低不等于能力强。",
+      caveat: "表里的「名次」是本项目按价格排的目录序号，不是官方排名；动态定价的模型没有固定单价，单独放在末尾。"
+    };
+  }
+  if (/^openrouter_aa_/.test(id) || /Artificial Analysis/.test(metric)) {
+    return {
+      what: "这是第三方评测机构 Artificial Analysis 汇总多个公开基准算出的能力指数（智能 / 编程 / Agentic 三张）。",
+      how: "指数越高越好；三张指数分别看综合能力、代码能力和多步工具使用，不能相加。",
+      read: "适合快速判断「综合强不强」；同一指数下 1–2 分的差距通常不算明显。",
+      caveat: "指数是第三方聚合口径，不是 OpenRouter 自测；基准更新后分数会变化。"
+    };
+  }
+  if (/^openrouter_design_arena_/.test(id) || /Design Arena/.test(metric)) {
+    return {
+      what: "让人分别给两个模型同一个设计/网页任务，再由真实用户看结果投票，按胜负算成 Elo 分。",
+      how: "Elo 越高越受欢迎；1300 左右通常是第一梯队，相差 10–20 分才有比较明显的区别。",
+      read: "适合挑前端/UI 生成、设计稿能力；它看的是呈现和可用性，不等于后端逻辑一定正确。",
+      caveat: "源方名次有并列，表里的 # 是整理后的位次；同一场景的不同语言/框架会分成多张榜。"
+    };
+  }
+  if (/IPS/i.test(metric) || /^arena_agent/.test(id)) {
+    return {
+      what: "这是 Agent（能调用工具、多步完成任务）的真实会话评测，用 IPS 分数衡量任务完成与过程质量。",
+      how: "IPS 越高越好；它是 0–1 量级的分数，差 0.05 通常就有实际意义。",
+      read: "适合挑「会自己查资料、调工具、把事做完」的模型；和聊天偏好分不是同一把尺子。",
+      caveat: "真实会话的任务集与难度会影响分数；不同 Agent 榜单的任务不同，不能跨榜直接比。"
+    };
+  }
+  if (group === "official-bench") {
+    return {
+      what: "这是模型在公开考试/基准上的成绩，比如数学竞赛题、代码修复、科学知识问答；分数通常是答对率或任务通过率。",
+      how: "分越高越好；不同榜的题目不同，只能在同一张榜里比名次，不能拿 A 榜的 80 分去比 B 榜的 70 分。",
+      read: "适合判断某类任务「行不行」；分数接近时优先看名次，不要把零点几分的差距当成真实差距。",
+      caveat: "多为模型方自行提交的成绩，未经第三方独立审计，可能有选择性提交；新模型多，但可信度低于独立实测。"
+    };
+  }
+  if (group === "llm-stats") {
+    if (/^llmstats_rank_/.test(id)) {
+      return {
+        what: "把许多公开基准的结果放在一起，用 TrueSkill 算法算出的综合实力分，类似棋手的等级分。",
+        how: "分越高综合实力越强；名次是跨榜比较后的位置，和单个考试的百分制不能直接换算。",
+        read: "适合快速看整体强弱；如果只关心写代码、数学等具体能力，要回到对应单榜看。",
+        caveat: "综合分取决于收了哪些基准、怎么加权；收录的模型数量也少于 HF。"
+      };
+    }
+    return {
+      what: "这是 LLM Stats 收录的单个基准成绩，很多已换算成 0–100 的百分比，方便横向看。",
+      how: "分越高越好；不同榜的题目与难度不同，不要跨榜直接比分数。",
+      read: "适合补充 HF 没覆盖的基准；同一模型在多张榜都靠前，说明能力更稳。",
+      caveat: "该源多数成绩标注为自报/未独立验证，且不同榜的评测时间可能不同。"
+    };
+  }
+  if (group === "code-bench") {
+    return {
+      what: "让模型在真实代码仓库里修 bug、补测试或写程序，按任务是否通过来打分（解决率、pass@1 等），部分榜用对战 Elo。",
+      how: "解决率/pass 越高越好，Elo 越高代表相对越强；优先看名次，不要过度解读小分差。",
+      read: "直接对应「能不能干活」；同时留意评测有没有给脚手架、是否允许联网，条件不同结果会差很多。",
+      caveat: "自报成绩和独立实测可能不一致；同一模型在不同评测框架下分数不能直接比。"
+    };
+  }
+  if (group === "audio-bench") {
+    return {
+      what: "语音识别（ASR）看把语音转成文字的错误率 WER，越低越好；语音合成（TTS）看自然度（如 UTMOS）和速度，越高越好。",
+      how: "ASR 看 WER 越小越好；TTS 看音质分越高越自然，RTFx 看合成速度。",
+      read: "选语音产品时优先看目标语言和场景的 WER；音质评分与人耳感受不完全一致。",
+      caveat: "测试集、口音和噪声条件不同，跨榜比较要谨慎。"
+    };
+  }
+  if (group === "misc-bench") {
+    if (/mteb/i.test(id)) {
+      return {
+        what: "文本嵌入模型把文字变成向量，用于搜索、聚类、分类；MTEB 是这类模型的综合考试。",
+        how: "平均分越高，通用嵌入能力越强；检索（Retrieval）子项对 RAG 最相关。",
+        read: "做 RAG 优先看 Retrieval；做分类/聚类看对应子项。对话模型强不代表嵌入模型强，这是两类模型。",
+        caveat: "不同语言/领域子集差别很大，榜上的平均分不一定代表你的语料效果。"
+      };
+    }
+    if (/tabarena/i.test(id)) {
+      return {
+        what: "表格数据（类似 Excel 的结构化数据）上的机器学习任务对战评分（Elo）。",
+        how: "Elo 越高，在表格预测任务上相对越强。",
+        read: "适合表格建模和自动机器学习选型；不能外推到文本、图像或代码任务。",
+        caveat: "任务集合与预处理方式会影响排名。"
+      };
+    }
+    if (/vbench/i.test(id)) {
+      return {
+        what: "文生视频的自动评测总分，从画面质量、运动、语义一致性等多个维度打分。",
+        how: "总分越高整体越好；可以展开子项看具体短板。",
+        read: "适合比较视频生成质量；和人类观感（偏好榜）可能不一致。",
+        caveat: "自动指标与真实观感有差距，重要场景建议人工抽看。"
+      };
+    }
+  }
+  if (group === "arena-text" || group === "arena-media") {
+    return {
+      what: "把同一个问题交给两个模型回答，让真实用户在不知道模型身份的情况下投票选更好的一个，再把胜负关系换算成分数（Arena Score）。",
+      how: "分数越高说明越多人觉得它好；名次越靠前越受欢迎。相邻名次差几分通常不算明显，差 10 分以上才比较稳定。",
+      read: "反映「人觉得好不好用」，适合选聊天、写作、多模态体验；人类偏好不等同于事实准确率或代码能否跑通，专业任务还要看客观榜。",
+      caveat: "风格控制版已尽量剔除「回答更长/格式更花哨」带来的偏好；不同时期的数据不能直接混比。"
+    };
+  }
+  return {
+    what: "这张榜用「" + esc(metric || name) + "」衡量模型在某类任务上的表现。",
+    how: (lower ? "分数越低越好" : "分数越高越好") + "；名次越靠前越强。",
+    read: "先确认它测的任务和你的用途一致，再在同一张榜内比较；不同榜之间不要直接比绝对分。",
+    caveat: "评测题目、时间和方式不同，名次只适合作为选型参考。"
+  };
+}
+function explainHtml(t) {
+  var ex = explainTable(t);
+  function item(q, a) {
+    return '<div class="ex-item"><div class="ex-q">' + q + '</div><div class="ex-a">' + a + "</div></div>";
+  }
+  return '<div class="explain">' +
+    item("这张榜在测什么？", ex.what) +
+    item("数字怎么看？", ex.how) +
+    item("能说明什么？", ex.read) +
+    (ex.caveat ? '<div class="ex-caveat">⚠️ ' + ex.caveat + "</div>" : "") +
+    "</div>";
+}
 function renderCapDetail() {
   var t = S.capTable ? tableById(S.capTable) : null;
   if (!t) {
@@ -1062,6 +1305,8 @@ function renderCapDetail() {
   var ur = nullRows(t);
   var ci = ciBadge(t);
   var si = staleInfo(t);
+  /* 价格表按「表」判定，0–1 表 3 位小数，其余统一 1 位 */
+  var scoreFmt = scoreFormatter(t);
 
   /* 信息卡 */
   var badges = [groupBadge(t.group),
@@ -1096,7 +1341,7 @@ function renderCapDetail() {
       '<div class="bar-rank">' + (r.r != null ? r.r : i + 1) + "</div>" +
       '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div>' +
       '<div class="bar-label">' + esc(r.m) + "</div></div>" +
-      '<div class="bar-val">' + fmtScore(r.s) + "</div></div>";
+      '<div class="bar-val">' + scoreFmt(r.s) + "</div></div>";
   }).join("") || '<div class="empty">无可排名的行</div>';
   Array.prototype.forEach.call($("capChart").querySelectorAll("[data-model]"), function (row) {
     row.addEventListener("click", function () {
@@ -1104,17 +1349,17 @@ function renderCapDetail() {
     });
   });
 
-  /* 口径提示卡 */
+  /* 通俗说明（主）+ 口径提示 + 技术细节（次，折叠） */
   var tips = [];
-  if (t.lower) tips.push('<div class="note" style="margin-bottom:8px">本榜<b>分数越低越好</b>（如 WER / 单价类指标），条形图已按该方向归一化。</div>');
-  if (/目录/.test(t.metric || "")) tips.push('<div class="note" style="margin-bottom:8px">本表的<b>名次是按单价升序生成的目录序号</b>（源方没有价格榜），不是源方排名：它只回答「谁更便宜」，<b>不代表能力高低</b>；能力请看同组的 AA 指数 / Design Arena 榜。</div>');
+  if (t.lower && !isPriceTable(t)) tips.push('<div class="note" style="margin-bottom:8px">本榜<b>分数越低越好</b>（如 WER 类指标），条形图已按该方向归一化。</div>');
   if (si.stale) tips.push('<div class="warnbox" style="margin-bottom:8px">⚠️ 该榜数据日期为 <b>' + esc(dateFmt(t.as_of)) + "</b>，距今 " + (si.days != null ? si.days : ">180") + " 天，疑似已停更，引用请谨慎。</div>");
   if (ci) tips.push('<div class="note" style="margin-bottom:8px">' + ci + "</div>");
   if (rr.length < 30) tips.push('<div class="note" style="margin-bottom:8px">该榜可排名模型 <b>' + rr.length + "</b> 个（不足 30），已全量收录" + (t.notes && t.notes.indexOf("去重") >= 0 ? "；本表已按模型名去重（同一模型在 LLM Stats 可能有多个版本条目）" : "") + "。</div>");
   if (ur.length) tips.push('<div class="note" style="margin-bottom:8px">另有 <b>' + ur.length + '</b> 行没有可用分数（源方未给出该指标，或像 OpenRouter 的动态定价模型），已单独列出，<b>不参与图表与排名</b>。</div>');
-  tips.push('<div class="small muted" style="margin-top:10px">完整说明：<br>' + noteHtml + "</div>");
-  tips.push('<div class="small muted" style="margin-top:8px">💡 点击任意模型名 → 查看它在全部榜上的表现；按 <code class="inline">/</code> 聚焦筛选框。</div>');
-  $("capNotes").innerHTML = tips.join("");
+  var tech = '<details class="tech"><summary>技术口径与原始说明（展开）</summary>' +
+    '<div class="tech-body">' + noteHtml + "</div></details>";
+  $("capNotes").innerHTML = explainHtml(t) + tips.join("") + tech +
+    '<div class="small muted" style="margin-top:8px">💡 点击任意模型名 → 查看它在全部榜上的表现；按 <code class="inline">/</code> 聚焦筛选框。</div>';
 
   /* 榜单明细（表格与图表共用「显示条数」，避免价格目录 469 行全量渲染） */
   $("capTableTitle").textContent = "🏆 榜单明细（显示 " + shown.length + " / 共 " + rr.length + " 条排名" +
@@ -1126,7 +1371,7 @@ function renderCapDetail() {
       "<td class='num rank-cell'>" + (r.r != null ? r.r : "") + "</td>" +
       "<td><span class='model-link' data-model='" + esc(r.m) + "'>" + esc(r.m) + "</span></td>" +
       "<td class='org'>" + esc(r.o || "—") + "</td>" +
-      "<td class='num score'>" + fmtScore(r.s) + "</td>" +
+      "<td class='num score'>" + scoreFmt(r.s) + "</td>" +
       "<td><div class='tiny-bar'><i style='width:" + w.toFixed(1) + "%'></i></div></td>" +
       "<td>" + extraChips(r.x) + "</td></tr>";
   }).join("");
@@ -1157,11 +1402,14 @@ function extraChips(x) {
     if (v == null || v === "") continue;
     var lab = EXTRA_LABELS[k] || k;
     var val;
-    if (Array.isArray(v)) val = v.map(function (a) { return a == null ? "?" : fmtScore(a); }).join(" ~ ");
+    if (Array.isArray(v)) val = v.map(function (a) { return a == null ? "?" : fmtRaw(a); }).join(" ~ ");
     else if (typeof v === "boolean") val = v ? "✓" : "✗";
     else if (typeof v === "number") {
       if (k === "params") val = fmtParam(v);
       else if (k === "context_length") val = fmtCtx(v);
+      else if (/(price|cost|usd)/i.test(k)) val = fmtPrice(v);
+      else if (k === "ci_lower" || k === "ci_upper") val = fmtRaw(v);
+      else if (/^(votes|sessions|observations|n_tasks|n_errors|n_languages|source_rank|rank_delta|combined_board_rank)$/.test(k)) val = fmtInt(v);
       else val = fmtScore(v);
     }
     else val = String(v);
@@ -1301,7 +1549,7 @@ function renderTaskDetail() {
       '<div class="bar-rank">' + m.rank + "</div>" +
       '<div class="bar-main"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div>' +
       '<div class="bar-label">' + esc(m.model) + "</div></div>" +
-      '<div class="bar-val">' + m.avg.toFixed(2) + "</div></div>";
+      '<div class="bar-val">' + m.avg.toFixed(1) + "</div></div>";
   }).join("") || '<div class="empty">没有达到「≥2 榜」门槛的模型</div>';
   Array.prototype.forEach.call($("taskChart").querySelectorAll("[data-model]"), function (el) {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
@@ -1316,7 +1564,7 @@ function renderTaskDetail() {
       "<td class='num rank-cell'>" + m.rank + "</td>" +
       "<td><span class='model-link' data-model='" + esc(m.model) + "'>" + esc(m.model) + "</span>" +
       (m.org ? "<div class='org'>" + esc(m.org) + "</div>" : "") + "</td>" +
-      "<td class='num score'>" + m.avg.toFixed(2) + "</td>" +
+      "<td class='num score'>" + m.avg.toFixed(1) + "</td>" +
       "<td class='num'>" + m.n + "</td>" +
       "<td>" + m.ev.map(function (e) {
         return "<span class='chip ev' data-board='" + esc(e.b) + "'>" + esc(e.label) + "#" + e.rank + "</span>";
@@ -1348,12 +1596,13 @@ function renderTaskDetail() {
 
   /* 补充证据（窗口外补充榜不展示） */
   $("taskExtras").innerHTML = vt.extras.map(function (ex) {
+    var sf = scoreFormatter(tableById(ex.board));
     return '<div class="card"><h3>📎 补充证据 · ' + esc(ex.label) + " <span class='small muted'>（" + esc(dateFmt(ex.as_of)) + "）</span></h3>" +
       "<div class='chart'>" + ex.top.map(function (x, i) {
         return "<div class='bar-row clickable' data-model='" + esc(x.model) + "'>" +
           "<div class='bar-rank'>" + (i + 1) + "</div>" +
           "<div class='bar-main' style='background:#f8fafc'><div class='bar-label'>" + esc(x.model) + "</div></div>" +
-          "<div class='bar-val'>" + fmtScore(x.score) + "</div></div>";
+          "<div class='bar-val'>" + sf(x.score) + "</div></div>";
       }).join("") + "</div>" +
       "<div class='small muted' style='margin-top:6px'>该榜为「补充证据」，<b>不参与合成</b>（跨命名体系，口径不同）。</div></div>";
   }).join("");
@@ -1401,7 +1650,7 @@ function initRoute() {
   $("btnExportRoute").addEventListener("click", function () {
     var lines = ["task,board,signal,top1,top2,top3,as_of,note"];
     routeWindowSplit(filteredRoutes()).win.forEach(function (r) {
-      var top = (r.top || []).map(function (x) { return x.model + " (" + fmtScore(x.score) + ")"; });
+      var top = (r.top || []).map(function (x) { return x.model + " (" + (x.score == null ? "—" : x.score) + ")"; });
       lines.push([q(r.task), q(r.board_label || r.board_id), q(r.signal),
         q(top[0] || ""), q(top[1] || ""), q(top[2] || ""), q(r.as_of || ""), q(r.note || "")].join(","));
     });
@@ -1430,14 +1679,15 @@ function routeRowHtml(r) {
   if (!r.ok) {
     return "<tr><td>" + esc(r.task) + "</td><td colspan='5' class='muted'>—（未收录）</td></tr>";
   }
+  var tb = tableById(r.board_id);
+  var sf = scoreFormatter(tb);
   var top = r.top || [];
-  var t1 = top[0] ? "<span class='model-link' data-model='" + esc(top[0].model) + "'>" + esc(top[0].model) + "</span> <span class='muted'>(" + fmtScore(top[0].score) + ")</span>" : "—";
+  var t1 = top[0] ? "<span class='model-link' data-model='" + esc(top[0].model) + "'>" + esc(top[0].model) + "</span> <span class='muted'>(" + sf(top[0].score) + ")</span>" : "—";
   var rest = top.slice(1).map(function (x) {
-    return "<span class='model-link' data-model='" + esc(x.model) + "'>" + esc(x.model) + "</span> <span class='muted'>(" + fmtScore(x.score) + ")</span>";
+    return "<span class='model-link' data-model='" + esc(x.model) + "'>" + esc(x.model) + "</span> <span class='muted'>(" + sf(x.score) + ")</span>";
   }).join("；") || "—";
   var ci = r.ci === "overlap" ? ' <span class="badge warn" title="与第2名CI重叠">⚠️ CI重叠</span>'
     : (r.ci === "separate" ? ' <span class="badge ok" title="与第2名CI分离">✓ 显著</span>' : "");
-  var tb = tableById(r.board_id);
   var si = tb ? staleInfo(tb) : { stale: false };
   var dt = esc(dateFmt(r.as_of)) + (si.stale ? ' <span class="badge warn">陈旧</span>' : "");
   return "<tr><td><b>" + esc(r.task) + "</b><div class='small muted'>" + esc(r.board_label || "") + "</div></td>" +
@@ -1588,7 +1838,7 @@ function renderModelView() {
     '<span class="badge">窗口 ' + esc(winLabel()) + "</span>" +
     '<span class="badge">前 3 名 ' + top3 + " 次</span>" +
     '<span class="badge">前 10 名 ' + top10 + " 次</span>" +
-    (avg != null ? '<span class="badge">平均名次 ' + avg.toFixed(2) + "</span>" : "") +
+    (avg != null ? '<span class="badge">平均名次 ' + avg.toFixed(1) + "</span>" : "") +
     (best ? '<span class="badge ok">最佳：' + esc(best.t.name) + " #" + best.r.r + "</span>" : "") +
     (outHits.length ? '<span class="badge warn">窗口外上榜 ' + outHits.length + " 次</span>" : "") +
     (nameList.length > 1 ? '<span class="badge" title="按归一化名匹配到的原始 id 数">名称变体 ' + nameList.length + "</span>" : "") +
@@ -1605,6 +1855,7 @@ function renderModelView() {
       w = barWidth(r.s, Math.min.apply(null, vals), Math.max.apply(null, vals), t.lower);
     }
     var si = staleInfo(t);
+    var scoreFmt = scoreFormatter(t);
     var bRow = b ? bMap[t.id] : undefined;
     var bCell = "", deltaCell = "";
     if (b) {
@@ -1621,7 +1872,7 @@ function renderModelView() {
     html += "<tr><td><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(t.name) + "</span></td>" +
       "<td>" + groupBadge(t.group) + "</td>" +
       "<td class='num rank-cell'>" + (r.r != null ? r.r : "—") + "</td>" +
-      "<td class='num score'>" + fmtScore(r.s) + "</td>" + bCell + deltaCell +
+      "<td class='num score'>" + scoreFmt(r.s) + "</td>" + bCell + deltaCell +
       "<td class='small muted nowrap'>" + esc(dateFmt(t.as_of)) + (si.stale ? " ⚠️" : "") + "</td>" +
       "<td><div class='tiny-bar'><i style='width:" + w.toFixed(1) + "%'></i></div></td></tr>";
   });
@@ -1773,13 +2024,15 @@ function renderCrossDetail() {
     $("crossDetail").innerHTML = "<div class='empty'>该对照基准下没有可匹配的模型（两源模型命名/覆盖不同，或该配对已不在当前窗口内）。</div>";
     return;
   }
+  var hfFmt = scoreFormatter(tableById(p.hf));
+  var lsFmt = scoreFormatter(tableById(p.ls));
   var body = p.matched.map(function (m) {
     var d = m.delta;
     var cls = d === 0 ? "" : (d > 0 ? "ok" : "warn");
     var arrow = d === 0 ? "＝" : (d > 0 ? "▲" + d : "▼" + Math.abs(d));
     return "<tr><td>" + esc(m.model) + "</td><td>" + esc(m.org || "—") + "</td>" +
-      "<td class='num'>" + m.hf_rank + "</td><td class='num'>" + fmtScore(m.hf_score) + "</td>" +
-      "<td class='num'>" + m.ls_rank + "</td><td class='num'>" + fmtScore(m.ls_score) + "</td>" +
+      "<td class='num'>" + m.hf_rank + "</td><td class='num'>" + hfFmt(m.hf_score) + "</td>" +
+      "<td class='num'>" + m.ls_rank + "</td><td class='num'>" + lsFmt(m.ls_score) + "</td>" +
       "<td class='num'><span class='badge " + cls + "'>" + arrow + "</span></td></tr>";
   }).join("");
   $("crossDetail").innerHTML =
@@ -1905,7 +2158,7 @@ function renderAbout() {
     return "<div class='headline-card' data-board='" + esc(h.board) + "'>" +
       "<div class='lbl'>" + esc(h.label) + (si.stale ? ' <span class="badge warn">陈旧</span>' : "") + "</div>" +
       "<div class='win'>" + esc(t1.model) + "</div>" +
-      "<div class='sc'>" + fmtScore(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
+      "<div class='sc'>" + scoreFormatter(tb)(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
   }).join("");
   Array.prototype.forEach.call($("aboutHeadlines").querySelectorAll("[data-board]"), function (el) {
     el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
