@@ -547,6 +547,7 @@ var I18N = {
     "tab.about": "ℹ️ 数据总览",
     "common.all": "全部",
     "common.close": "关闭",
+    "common.loadingRows": "正在加载榜单明细…",
     "common.copy": "已复制",
     "srv.checking": "本地更新服务：检测中…",
     "srv.online": "本地更新服务在线{d}",
@@ -1037,6 +1038,7 @@ var I18N = {
     "tab.about": "ℹ️ Data Overview",
     "common.all": "All",
     "common.close": "Close",
+    "common.loadingRows": "Loading board rows…",
     "common.copy": "Copied",
     "srv.checking": "Local update service: checking…",
     "srv.online": "Local update service online{d}",
@@ -1527,6 +1529,50 @@ var I18N = {
  * ============================================================ */
 
 var D = null;
+
+/* ---------- 分片懒加载（build_ui_data.py --split 模式） ----------
+   core data.js 里的 tables 不带 rows，只有 rowsFile；用到哪张榜再注入对应 chunk。
+   chunk 会把「完整表」push 进 window.__LLM_DATA__.tables，这里合并回 core 占位并移除重复项。 */
+function rowsSplit() { return !!(D && D.meta && D.meta.rowsSplit); }
+var ROWS_LOADING = {};
+function loadRowsFor(t) {
+  if (!t || t.rows || !rowsSplit()) return Promise.resolve(t);
+  if (ROWS_LOADING[t.id]) return ROWS_LOADING[t.id];
+  ROWS_LOADING[t.id] = new Promise(function (resolve) {
+    var arr = (window.__LLM_DATA__ && window.__LLM_DATA__.tables) || [];
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = (t.rowsFile || ((D.meta.rowsBase || "data/rows/") + t.id + ".js"));
+    s.onload = function () {
+      for (var i = arr.length - 1; i >= 0; i--) {
+        var x = arr[i];
+        if (x && x.id === t.id && x !== t && x.rows) {
+          t.rows = x.rows;
+          t.n = (x.n != null ? x.n : x.rows.length);
+          arr.splice(i, 1);
+          break;
+        }
+      }
+      NORM_KNOWN_BASES = null;   /* base 集合依赖全部原始名，行到了就失效重建 */
+      resolve(t);
+    };
+    s.onerror = function () { resolve(t); };   /* 加载失败保持无行：对应视图显示占位，不抛错 */
+    document.head.appendChild(s);
+  });
+  return ROWS_LOADING[t.id];
+}
+function ensureRows(list) {
+  if (!rowsSplit()) return Promise.resolve();
+  var seen = {}, need = [];
+  (list || []).forEach(function (t) {
+    if (t && !t.rows && !seen[t.id]) { seen[t.id] = 1; need.push(t); }
+  });
+  return need.length ? Promise.all(need.map(loadRowsFor)) : Promise.resolve();
+}
+function ensureAllRows() { return rowsSplit() ? ensureRows((D && D.tables) || []) : Promise.resolve(); }
+function rowsPlaceholder(el) {
+  if (el) el.innerHTML = '<div class="card empty">' + T("common.loadingRows") + "</div>";
+}
 var TASK_TOP_N = 30;   /* 任务执行榜展示条数（每榜仍取 Top10 切片合成） */
 var SINGLE_NOTE_N = 5;  /* 「单榜突出」附注上限（Chief 决策：≤5 条） */
 var TASK_SLICE_N = 30;  /* 每榜参与合成的切片深度（与 build_task_matrix SLICE 一致） */
@@ -2653,6 +2699,11 @@ function renderCapDetail() {
     $("capTableCard").hidden = true;
     return;
   }
+  if (!t.rows && rowsSplit()) {            /* 分片模式：先取这一张榜的行 */
+    rowsPlaceholder($("capChart"));
+    loadRowsFor(t).then(function () { renderCapDetail(); });
+    return;
+  }
   if (!inWin(t)) { renderCapOutOfWindow(t); return; }
   $("capTableCard").hidden = false;
   var rr = rankedRows(t);
@@ -2956,6 +3007,11 @@ function bindTaskBoards() {
 function renderTaskDetail() {
   var t = currentTask();
   if (!t) return;
+  if (rowsSplit() && (t.boards || []).some(function (b) { var tb = tableById(b.id); return tb && !tb.rows; })) {
+    rowsPlaceholder($("taskChart"));
+    ensureRows((t.boards || []).map(function (b) { return tableById(b.id); })).then(function () { renderTaskDetail(); });
+    return;
+  }
   var vt = windowTaskView(t);
   var top = vt.top;
   /* 页头只留场景标题；口径/强度/合成榜数/达标数等徽标统一进右侧「这个榜单在说什么？」，
@@ -3207,17 +3263,40 @@ function normBaseName(raw) {
 }
 function normKnownBases() {
   if (NORM_KNOWN_BASES) return NORM_KNOWN_BASES;
+  /* 首选构建层下发的精确 base 集合（与 Python 完全同源，分片模式下也无需加载任何分片） */
+  if (D && D.meta && Array.isArray(D.meta.norm_bases) && D.meta.norm_bases.length) {
+    var exact = {};
+    D.meta.norm_bases.forEach(function (k) { if (k) exact[k] = 1; });
+    NORM_KNOWN_BASES = exact;
+    return exact;
+  }
   var set = {};
+  function addName(raw) {
+    var s = normBaseName(raw);
+    if (!s || normHasDateSuffix(s)) return;
+    var k = s.replace(/[^a-z0-9]+/g, "");
+    if (k) set[k] = 1;
+  }
   try {
+    var sawRows = false;
     (D.tables || []).forEach(function (t) {
       (t.rows || []).forEach(function (r) {
         if (!r.m) return;
-        var s = normBaseName(r.m);
-        if (!s || normHasDateSuffix(s)) return;
-        var k = s.replace(/[^a-z0-9]+/g, "");
-        if (k) set[k] = 1;
+        sawRows = true;
+        addName(r.m);
       });
     });
+    /* 分片模式下行还没加载：先用 core 里已有的原始名（model_stats 展示名 + 跨源 raw_names）
+       近似建集合；任一 chunk 加载后会置空重建，最终与 Python 一致。 */
+    if (!sawRows && rowsSplit()) {
+      ((D.meta && D.meta.model_stats && D.meta.model_stats.models) || []).forEach(function (m) { addName(m.n); });
+      ((D.crosssource && D.crosssource.models) || []).forEach(function (m) {
+        var rn = m.raw_names || {};
+        ["hf", "ls", "or"].forEach(function (s) {
+          (Array.isArray(rn[s]) ? rn[s] : []).forEach(addName);
+        });
+      });
+    }
   } catch (e) { /* D 未就绪时按空集处理 */ }
   NORM_KNOWN_BASES = set;
   return set;
@@ -3763,6 +3842,11 @@ function renderCrossOrCard(cov) {
     T("cross.orCardFoot") + "</div>";
 }
 function renderCross() {
+  if (rowsSplit() && ((D && D.tables) || []).some(function (x) { return !x.rows; })) {
+    rowsPlaceholder($("crossModels"));
+    ensureAllRows().then(function () { renderCross(); });
+    return;
+  }
   var cs = crossData();
   var cov = windowCoverage();
   /* 三源覆盖：优先用构建层的新字段（含交集与目录条目数），旧字段兜底 */
@@ -4035,6 +4119,11 @@ function windowStats() {
   };
 }
 function renderAbout() {
+  if (rowsSplit() && ((D && D.tables) || []).some(function (x) { return !x.rows; })) {
+    rowsPlaceholder($("aboutStats"));
+    ensureAllRows().then(function () { renderAbout(); });
+    return;
+  }
   var st = windowStats();
   var nonEmpty = st.by_group;
   var labels = [];
