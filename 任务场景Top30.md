@@ -692,7 +692,7 @@
 
 ## 18）多语言代码编辑
 
-**域**：编程　|　**口径**：客观实测　|　**证据强度**：强　|　**窗口内合成榜**：6/6 张（有效 5 张）　|　每榜取 Top30 切片
+**域**：编程　|　**口径**：客观实测　|　**证据强度**：强　|　**窗口内合成榜**：5/5 张　|　每榜取 Top30 切片
 
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
@@ -713,10 +713,10 @@
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - MiniCPM-SALA（llmstats_bench_humaneval#1）
-- Qwen3.8-27B（rh_swe_bench_verified#1）
 - Gemini 2.5 Pro Preview 06-05（llmstats_bench_aider_polyglot#2）
 - Kimi K2 0905（llmstats_bench_humaneval#2）
-- Qwen3.8-27B-FP8（rh_swe_bench_verified#2）
+- Claude 3.5 Sonnet（llmstats_bench_humaneval#3）
+- o3（llmstats_bench_aider_polyglot#3）
 
 ---
 
@@ -2004,11 +2004,3 @@
 - OtterAI/speech-v3.1（asr_en_main#2）
 
 ---
-
-## 附录：无贡献主榜
-
-> 共 **1** 张榜随场景列出，但**对合成结果贡献 0 个模型**。原因：合成按模型名精确匹配，HF `org/model`、LLM Stats 裸名、OpenRouter 小写 slug 三族命名互不相交。这些榜不影响名次，只是让上方「窗口内合成榜」的**有效榜数**少于标注总数；换更长窗口无法改善（属命名族问题，非新鲜度问题）。
-
-| 场景 | 无贡献榜 |
-|---|---|
-| 18）多语言代码编辑 | `rh_swe_bench_verified` |

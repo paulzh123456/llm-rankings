@@ -100,7 +100,7 @@ knowledge-qa	百科知识问答	General Knowledge Q&A	research	objective	strong	
 code-generation	通用代码生成	General Code Generation	code	mixed	medium	llmstats_rank_code,arena_text_coding,arena_text_style_control_coding	-
 code-fix	代码修复与缺陷解决	Bug Fixing & Issue Resolution	code	objective	strong	official_swe-bench-swe-bench-verified,llmstats_bench_swe_bench_verified,official_swe-bench-swe-bench-multilingual,llmstats_bench_swe_bench_multilingual,official_scaleai-swe-bench-pro,llmstats_bench_swe_bench_pro	-
 code-agent	编程与终端 Agent	Coding & Terminal Agents	code	objective	strong	official_datacurve-deep-swe,llmstats_bench_deepswe_1_1,official_harborframework-terminal-bench-2-1,llmstats_bench_terminal_bench_2_1,llmstats_rank_agents	-
-polyglot-code	多语言代码编辑	Polyglot Code Editing	code	objective	strong	llmstats_bench_aider_polyglot,llmstats_bench_swe_bench_multilingual,rh_swe_bench_verified,cwe_bench_v2,llmstats_rank_code,llmstats_bench_humaneval	-
+polyglot-code	多语言代码编辑	Polyglot Code Editing	code	objective	strong	llmstats_bench_aider_polyglot,llmstats_bench_swe_bench_multilingual,cwe_bench_v2,llmstats_rank_code,llmstats_bench_humaneval	-
 code-security	安全编码与漏洞修复	Secure Coding & Vulnerability Fixing	code	objective	medium	cwe_bench_v2,llmstats_rank_safety,llmstats_rank_code	-
 frontend-web	前端与网页开发	Frontend & Web Development	code	mixed	strong	arena_webdev_overall,arena_webdev_webdev_react,arena_webdev_webdev_html,llmstats_rank_frontend_development	-
 scientific-code	科研与科学计算代码	Scientific & Research Code	code	objective	strong	llmstats_bench_scicode,official_google-physical-engineerings-last-exam,llmstats_rank_science,llmstats_rank_physics,official_internscience-researchclawbench	-
@@ -385,15 +385,22 @@ def report_dupe_board_rows(tables_by_id: dict[str, dict],
         t = tables_by_id.get(cid)
         if not t:
             continue
-        names = [r.get("model", r.get("m")) for r in (t.get("rows") or [])[:SLICE]]
+        rows = (t.get("rows") or [])[:SLICE]
+        names = [r.get("model", r.get("m")) for r in rows]
         names = [n for n in names if n]
         distinct = len(set(names))
         dupe = len(names) - distinct
         if dupe > 0:
-            out.append((cid, distinct, dupe))
+            # 重复行多为「同一模型 × 不同 harness」的合法证据（Claude Code / OpenCode / Pi…），
+            # 把 harness 个数一并报出来，Reviewer 才能判断影响面。
+            # 兼容 raw 层（extra）与 data.js 层（x）两种行结构
+            harness = {((r.get("extra") or r.get("x") or {}).get("harness")) for r in rows}
+            harness = {h for h in harness if h}
+            out.append((cid, distinct, dupe, len(harness) or None))
     if out:
-        print(f"  ! 榜内重复模型行（只告警）：{len(out)} 张榜，"
-              + "、".join(f"{c}({d}模型/{r}重复)" for c, d, r in out))
+        print(f"  ! 榜内重复模型行（只告警，合成层已按模型取最佳名次去重）：{len(out)} 张榜，"
+              + "、".join(f"{c}({d}模型/{r}重复"
+                          + (f"/{h}harness" if h else "") + ")" for c, d, r, h in out))
     return out
 
 
