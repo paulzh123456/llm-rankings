@@ -50,8 +50,8 @@ from source_registry import (  # noqa: E402
 )
 from task_routes import ROUTES as ROUTES_SINGLE_SOURCE  # noqa: E402  （派工场景唯一真源）
 from task_defs import (  # noqa: E402
-    TASKS as TASK_DEFS, assert_n_equals_boards, assert_ui_tasks_consistent,
-    compute_task, report_dupe_board_rows,
+    TASKS as TASK_DEFS, TOP as TASK_TOP_N, assert_n_equals_boards,
+    assert_ui_tasks_consistent, compute_task, report_dupe_board_rows,
 )
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
 from display_fmt import display_model_name  # noqa: E402  （纯代码名补厂商，见 o1/o3）
@@ -399,7 +399,8 @@ def _board_family(cid: str) -> str:
     return "hf"
 
 
-def build_model_stats(tables: list[dict], by_id: dict[str, dict]) -> dict:
+def build_model_stats(tables: list[dict], by_id: dict[str, dict],
+                      tasks_data: list[dict] | None = None) -> dict:
     """模型查询 / 多模型对比的数据侧口径（QA R6 审计的三处失真一次性修正）。
 
     **口径三条**（页面文案必须与之一致）：
@@ -535,6 +536,29 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict]) -> dict:
         })
     price_only.sort(key=lambda m: m["n"].lower())
     models.extend(price_only)
+
+    # ── 任务执行维度（用户 2026-11-13 第 2 项）──
+    # 每个模型在 50 个任务场景里的合成名次，**直接取 `tasks_data`（与《任务场景Top30.md》
+    # 同一 `compute_task` 口径）**，不重新实现排序，避免口径漂移。
+    task_defs_out: list[dict] = []
+    task_by_model: dict[str, dict] = {}
+    if tasks_data:
+        for task in tasks_data:
+            task_defs_out.append({"id": task["id"], "title": task["title"],
+                                  "title_en": task["title_en"]})
+            for v in task.get("top") or []:
+                k = _norm_model(v.get("model"))
+                if not k:
+                    continue
+                task_by_model.setdefault(k, {})[task["id"]] = {
+                    "r": v.get("rank"), "a": v.get("avg"), "n": v.get("n"),
+                }
+        for m in models:
+            if m.get("price_only"):
+                continue
+            t = task_by_model.get(m["k"])
+            if t:
+                m["t"] = t
     return {
         "note": ("上榜次数按**不同榜**计数（同一张榜里多个变体只算 1 张，名次取该榜最佳）；"
                  "价格目录的「名次」是输入价升序序号、不代表能力，**不计入**最佳名次与前 N 统计；"
@@ -547,12 +571,14 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict]) -> dict:
                     "the price catalog (searchable, price/context only, never in capability stats)."),
         "price_board": PRICE_BOARD_ID,
         "counts": {"capability": len(agg), "price_only": len(price_only)},
+        "tasks": {"defs": task_defs_out, "top_n": TASK_TOP_N},
         "boards": boards,
         "models": models,
     }
 
 
-def assert_model_stats_consistent(tables: list[dict], stats: dict) -> None:
+def assert_model_stats_consistent(tables: list[dict], stats: dict,
+                                  tasks_data: list[dict] | None = None) -> None:
     """构建期断言：`model_stats` 必须能从原始 `tables` 独立重算出来（口径不得漂移）。
 
     重算三条口径并逐项比对：不同榜集合、该榜最佳名次、vendor 多数票；
@@ -623,6 +649,31 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict) -> None:
             if not (0 <= bi < len(ids)) or not isinstance(rank, int) or rank < 1:
                 bad.append(f"{m['n']}: e 项非法 index={bi} rank={rank!r}")
                 break
+    # ── 任务维度：models[].t 必须与 tasks_data 的 top 逐项一致（同口径，不重算排序）──
+    if tasks_data is not None:
+        want_t: dict[str, dict[str, tuple]] = {}
+        for task in tasks_data:
+            for v in task.get("top") or []:
+                k = _norm_model(v.get("model"))
+                if k:
+                    want_t.setdefault(k, {})[task["id"]] = (
+                        v.get("rank"), v.get("avg"), v.get("n"))
+        defs = (stats.get("tasks") or {}).get("defs") or []
+        if [d.get("id") for d in defs] != [t["id"] for t in tasks_data]:
+            bad.append("tasks.defs 的 id 序列与 tasks_data 不一致")
+        for k, m in got.items():
+            got_t = m.get("t") or {}
+            wt = want_t.get(k, {})
+            if set(got_t) != set(wt):
+                bad.append(f"{m['n']}: 任务集合不一致 {len(got_t)} vs {len(wt)}")
+                continue
+            for tid, val in got_t.items():
+                if (val.get("r"), val.get("a"), val.get("n")) != wt[tid]:
+                    bad.append(f"{m['n']}/{tid}: 任务名次/平均/榜数不等")
+        for k, m in price_models.items():
+            if m.get("t"):
+                bad.append(f"{m['n']}: price_only 不应有任务行")
+
     if bad:
         raise SystemExit("[model_stats 断言失败] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:10]))
     print(f"  ✓ model_stats 断言通过：{len(ids)} 张能力榜（已排除价格目录）/ "
@@ -1304,6 +1355,9 @@ def main(argv: list[str] | None = None) -> int:
         print("错误：raw/ 下没有可用的榜单数据", file=sys.stderr)
         return 1
     by_id = table_index(tables)
+    # 任务场景先算一遍：既进 data["tasks"]，也供 model_stats 挂「每模型 × 场景」名次，
+    # 保证两处同口径（同一个 compute_task 结果，不重算排序）。
+    tasks_data = build_tasks(by_id)
     data = {
         "meta": {
             "generated_at": stamp.astimezone(TZ).isoformat(timespec="seconds"),
@@ -1316,13 +1370,13 @@ def main(argv: list[str] | None = None) -> int:
             "signal_labels": dict(EN.SIGNAL_EN),
             "vendors": build_vendors(tables),
             # 模型查询 / 多模型对比的权威口径（不同榜 + 排除价格目录 + 厂商多数票）
-            "model_stats": build_model_stats(tables, by_id),
+            "model_stats": build_model_stats(tables, by_id, tasks_data),
             "window": window_meta(months_ago(stamp.date(), WINDOW_DEFAULT_MONTHS)),
             "stats": build_stats(tables, failed),
             "failed_sources": failed,
         },
         "tables": tables,
-        "tasks": build_tasks(by_id),
+        "tasks": tasks_data,
         "routes": build_routes(by_id),
         "headlines": build_headlines(by_id),
         "crosssource": build_crosssource(by_id),
@@ -1332,7 +1386,7 @@ def main(argv: list[str] | None = None) -> int:
     # 构建期断言：crosssource 与「绕过别名、按真实表 id 重算」一致（别名再注册立即报错）
     assert_norm_model_safe(tables)
     assert_crosssource_consistent(tables, data["crosssource"])
-    assert_model_stats_consistent(tables, data["meta"]["model_stats"])
+    assert_model_stats_consistent(tables, data["meta"]["model_stats"], data["tasks"])
     # 构建期断言：EN 字段必须非空且不含 CJK（QA 的 EN 页零中文验收依赖此断言）
     assert_n_equals_boards(data["tasks"])
     report_dupe_board_rows(by_id)
@@ -1359,3 +1413,6 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+
