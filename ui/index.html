@@ -433,6 +433,12 @@ details.tech .kv{margin-top:0}
       <h3 data-i18n="cross.notesTitle">🧭 覆盖度说明</h3>
       <div id="crossNotes" class="note" style="font-size:13px;line-height:1.75"></div>
     </div>
+
+    <div class="card" id="crossOrCard">
+      <h3 data-i18n="cross.orCardTitle">🧾 OpenRouter 源说明（第 8 组）</h3>
+      <div class="note" data-i18n-html="cross.orCardIntro" style="font-size:13px;line-height:1.75;margin-bottom:4px"></div>
+      <div id="crossOrList"></div>
+    </div>
   </section>
 
   <section class="panel" id="panel-model" hidden>
@@ -694,6 +700,16 @@ var I18N = {
     "cross.rhoHigh": "高度一致",
     "cross.rhoMid": "基本一致",
     "cross.rhoDiff": "口径差异大",
+    "cross.orCardTitle": "🧾 OpenRouter 源说明（第 8 组）",
+    "cross.orCardIntro": "OpenRouter 是<b>目录 + 第三方聚合</b>口径，不是 HF / LLM Stats 的同基准榜单。下面三类数据各有独立的榜单页，点「查看榜单」可直接深链过去；它们<b>都不参与</b> Spearman ρ，也不合成名次。",
+    "cross.orCardAa": "Artificial Analysis 三指数",
+    "cross.orCardAaD": "智能 / 编码 / Agentic 各 1 张榜（本窗口内 <b>{n}</b> 张，每榜前 30）。第三方聚合评测分数，与 HF 官方榜、LLM Stats 自报分<b>不同基准、不同量纲</b>。",
+    "cross.orCardDesign": "Design Arena 场景榜",
+    "cross.orCardDesignD": "<b>{n}</b> 个设计场景组合（网页 / 幻灯片 / 游戏等，取模型数 ≥5 者），指标为 Elo，越高越好。与 LMArena WebDev 的偏好分<b>评测方与口径都不同</b>。",
+    "cross.orCardPrice": "价格目录",
+    "cross.orCardPriceD": "<b>{n}</b> 条目录条目（按模型去重后 <b>{m}</b> 个），USD / 1M tokens，<b>越低越好</b>。榜内「名次」是按单价升序生成的<b>目录序号</b>——源方未提供价格榜，它只表示价格高低、不代表能力。",
+    "cross.orCardJump": "查看榜单",
+    "cross.orCardFoot": "三类数据都是 OpenRouter 单源内部口径；它们与其他源的对应关系见上方 C 区「同一模型跨源表现」。",
     "cross.covHf": "HF 模型数",
     "cross.covHfD": "Hugging Face 6 组 · 全库口径（不随窗口变化）",
     "cross.covLs": "LLM Stats 模型数",
@@ -1120,6 +1136,16 @@ var I18N = {
     "cross.rhoHigh": "highly consistent",
     "cross.rhoMid": "broadly consistent",
     "cross.rhoDiff": "definitions differ",
+    "cross.orCardTitle": "🧾 About the OpenRouter source (group 8)",
+    "cross.orCardIntro": "OpenRouter is a <b>catalog + third-party aggregate</b> source, not a same-benchmark board against HF / LLM Stats. Each of the three groups below has its own board pages — “View boards” deep-links straight there, and <b>none of them</b> takes part in Spearman ρ or in any combined ranking.",
+    "cross.orCardAa": "Artificial Analysis indices",
+    "cross.orCardAaD": "One board each for intelligence / coding / agentic (<b>{n}</b> boards in window, top 30 each). Third-party aggregate scores, on <b>different benchmarks and scales</b> from HF official and LLM Stats self-reported scores.",
+    "cross.orCardDesign": "Design Arena scenarios",
+    "cross.orCardDesignD": "<b>{n}</b> design scenario boards (web / slides / games etc., models with ≥5 entries), metric is Elo, higher is better. Evaluated by a different party on a different scale from LMArena WebDev preference scores.",
+    "cross.orCardPrice": "Price catalog",
+    "cross.orCardPriceD": "<b>{n}</b> catalog entries (<b>{m}</b> models after de-duplication), USD per 1M tokens, <b>lower is better</b>. The “rank” shown is a <b>catalog position</b> by ascending price — the source publishes no price board, so it says nothing about capability.",
+    "cross.orCardJump": "View boards",
+    "cross.orCardFoot": "All three groups are internal to OpenRouter; how they line up with the other sources is shown in “One model across sources” above.",
     "cross.covHf": "HF models",
     "cross.covHfD": "Hugging Face groups 1–6 · full-library basis (not affected by the window)",
     "cross.covLs": "LLM Stats models",
@@ -3190,6 +3216,39 @@ function rhoBadge(rho) {
   var txt = rho >= 0.9 ? T("cross.rhoHigh") : (rho >= 0.6 ? T("cross.rhoMid") : T("cross.rhoDiff"));
   return '<span class="badge ' + cls + '">ρ=' + rho.toFixed(3) + " · " + txt + "</span>";
 }
+/* §3 D：OpenRouter 源说明卡。三类数据各给一个深链入口，只解决可发现性，
+   不引入新数据、不做跨源比较（AA/Design Arena 不与 HF/LS 算 ρ，这里也不暗示强弱）。 */
+function renderCrossOrCard(cov) {
+  var list = $("crossOrList");
+  if (!list) return;
+  var all = (D.tables || []).filter(function (t) { return t.group === "openrouter"; });
+  var win = all.filter(function (t) { return inWin(t); });
+  var pool = win.length ? win : all;
+  function byRe(re, src) { return (src || pool).filter(function (t) { return re.test(t.id); }); }
+  var aa = byRe(/^openrouter_aa_/);
+  var design = byRe(/^openrouter_design_arena_/);
+  var price = byRe(/^openrouter_price_/, all)[0];
+  var priceRows = price ? (price.rows || []).length : 0;
+  var priceModels = (cov && (cov.or_models != null ? cov.or_models : cov.orModels)) || priceRows;
+  var rows = [];
+  function row(title, desc, boardId) {
+    if (!boardId) return;
+    rows.push(
+      '<div style="display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)">' +
+      '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">' + title + "</div>" +
+      '<div class="muted small" style="line-height:1.65">' + desc + "</div></div>" +
+      '<a class="btn sm" style="white-space:nowrap;text-decoration:none" href="#tab=cap&id=' +
+      encodeURIComponent(boardId) + '">' + T("cross.orCardJump") + "</a></div>"
+    );
+  }
+  var aaPick = (byRe(/_intelligence$/, aa)[0] || aa[0] || {}).id;
+  row(T("cross.orCardAa"), T("cross.orCardAaD", { n: aa.length }), aaPick);
+  row(T("cross.orCardDesign"), T("cross.orCardDesignD", { n: design.length }), (design[0] || {}).id);
+  row(T("cross.orCardPrice"), T("cross.orCardPriceD", { n: priceRows, m: priceModels }), (price || {}).id);
+  list.innerHTML = rows.join("") +
+    '<div class="muted small" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)">' +
+    T("cross.orCardFoot") + "</div>";
+}
 function renderCross() {
   var cs = crossData();
   var cov = windowCoverage();
@@ -3257,6 +3316,7 @@ function renderCross() {
   renderCrossDetail();
 
   $("crossNotes").innerHTML = T("cross.notes", { ls: cov.ls, hf: cov.hf, win: esc(winLabel()) });
+  renderCrossOrCard(c);
   renderCrossModels(cs);
 }
 /* C 区：同一模型跨源表现（并列属性表，不做排名、不算相关） */
