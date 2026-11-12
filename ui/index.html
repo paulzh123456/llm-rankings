@@ -3163,6 +3163,15 @@ function renderRouteTable() {
 var NORM_MIN_BASE = 2;
 var NORM_NO_STRIP = /(?:^|[-_ ])(?:exp|preview)$/;
 /* 顺序与 Python DATE_RULES 完全一致：YYYYMMDD → YYYY-MM-DD → MM-DD-YYYY → MM-YYYY → YYYY-MM → MM-DD → MMDD */
+/* 裸 4 位后缀：`MMDD`(01–12/01–31) 或 `YYMM`(20–30/01–12) 都算日期快照，
+   两种解释取并集；其余（如 `2501` 之外的非法月日、`235b`）不算日期。 */
+function isDateSuffix4(tok) {
+  if (!tok || tok.length !== 4 || !/^\d{4}$/.test(tok)) return false;
+  var mm = +tok.slice(0, 2), dd = +tok.slice(2);
+  if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) return true;   /* MMDD */
+  var yy = +tok.slice(0, 2), mm2 = +tok.slice(2);
+  return (yy >= 20 && yy <= 30 && mm2 >= 1 && mm2 <= 12);        /* YYMM */
+}
 var NORM_DATE_RULES = [
   { rx: /[-_ ]((?:19|20)\d{6})$/, guard: null },
   { rx: /[-_ ]((?:19|20)\d{2})[-_](\d{2})[-_](\d{2})$/, guard: function (m) { return (+m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31); } },
@@ -3170,7 +3179,7 @@ var NORM_DATE_RULES = [
   { rx: /[-_ ](\d{2})[-_](\d{4})$/, guard: function (m) { return (+m[1] >= 1 && +m[1] <= 12); } },
   { rx: /[-_ ](\d{4})[-_](\d{2})$/, guard: function (m) { return (+m[2] >= 1 && +m[2] <= 12); } },
   { rx: /[-_ ](\d{2})[-_](\d{2})$/, guard: function (m) { return (+m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31); } },
-  { rx: /[-_ ](\d{4})$/, guard: function (m) { return (+m[1].slice(0, 2) >= 1 && +m[1].slice(0, 2) <= 12 && +m[1].slice(2) >= 1 && +m[1].slice(2) <= 31); } }
+  { rx: /[-_ ](\d{4})$/, guard: function (m) { return isDateSuffix4(m[1]); } }
 ];
 function stripDateSuffix(s) {
   for (var depth = 0; depth < 3; depth++) {
