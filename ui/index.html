@@ -77,17 +77,24 @@ input,select{font:inherit;color:inherit}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
 /* ---------- tabs ---------- */
-.tabs{display:flex;gap:6px;padding:12px 22px 0;flex-wrap:wrap;align-items:center;position:sticky;top:67px;z-index:25;background:linear-gradient(var(--bg) 70%,rgba(245,246,250,0))}
+.tabs{display:block;padding:12px 22px 0;position:sticky;top:67px;z-index:25;background:linear-gradient(var(--bg) 82%,rgba(245,246,250,0))}
+/* 第 1 行：导航（左）+ 时间窗口（右），同一行不换行 */
+.tabs-row{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
 .tab{
   border:1px solid transparent;background:transparent;color:var(--muted);
-  padding:8px 14px;border-radius:999px;font-weight:600;transition:.15s;white-space:nowrap;
+  padding:6px 8px;border-radius:999px;font-weight:600;font-size:12px;transition:.15s;white-space:nowrap;
 }
 .tab:hover{color:var(--ink);background:#eceef7}
 .tab.active{background:#fff;color:var(--primary);border-color:var(--line);box-shadow:var(--shadow)}
-/* 中等宽度：优先压缩间距与内边距，保证六个 tab（含英文长标签）仍在一行，不裁切文字 */
+/* 中等宽度：压缩间距与内边距，保证「导航 + 窗口选项」仍在同一行、不裁文字 */
+/* 1280px 以下若仍放不下，宁可让窗口选择器换到下一行，也不要横向溢出或裁字 */
+@media (max-width:1265px){
+  .tabs-row{flex-wrap:wrap}
+  .win-picker{margin-left:auto}
+}
 @media (max-width:1200px){
-  .tabs{gap:3px;padding:12px 14px 0}
-  .tab{padding:8px 10px;font-size:12.5px}
+  .tabs{padding:12px 14px 0}
+  .tab{padding:6px 8px;font-size:11.5px}
 }
 
 main{padding:14px 22px 60px;max-width:1560px;margin:0 auto}
@@ -230,17 +237,23 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
 .log{background:#0f172a;color:#cbd5e1;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.5;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin-top:10px}
 
 /* ---------- 时间窗口选择器 ---------- */
-/* 时间窗口选择器：独占一行并整体右对齐；摘要紧贴其下方、同右对齐 */
-.win-picker{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1 1 100%;margin-left:0;flex-wrap:wrap;min-width:0;padding-top:2px}
-.win-label{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
-.win-chips{display:flex;gap:4px;flex-wrap:wrap}
-.win-chip{border:1px solid var(--line);background:#fff;color:#475569;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5}
+/* 时间窗口选择器：与导航 tab 同一行，margin-left:auto 靠右；摘要绝对定位在正下方右对齐 */
+.win-picker{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:2px;margin-left:auto;flex:0 0 auto;min-width:0}
+.win-label{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.win-chips{display:flex;gap:2px;flex-wrap:nowrap}
+.win-chip{border:1px solid var(--line);background:#fff;color:#475569;padding:2px 4px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.45;white-space:nowrap}
 .win-chip:hover{border-color:#c7cbe0;background:#fafaff}
 .win-chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
-.win-custom{width:70px;border:1px solid var(--line);border-radius:8px;padding:3px 7px;font-size:12px;background:#fff;color:var(--ink)}
+.win-custom{width:58px;min-width:58px;border:1px solid var(--line);border-radius:8px;padding:2px 4px;font-size:11px;background:#fff;color:var(--ink)}
 .win-custom:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
-.win-summary{flex-basis:100%;width:100%;text-align:right;font-size:11.5px;line-height:1.6;letter-spacing:.2px;color:var(--muted);margin-top:1px}
+.win-summary{text-align:right;font-size:11.5px;line-height:1.5;letter-spacing:.2px;color:var(--muted);white-space:nowrap;padding:1px 0 8px}
 .win-summary b{color:#334155}
+@media (max-width:1200px){
+  .win-picker{gap:4px}
+  .win-label{font-size:11.5px}
+  .win-chip{padding:3px 6px;font-size:11.5px}
+  .win-custom{width:54px;font-size:11.5px}
+}
 /* 筛选场景：输入框（可过滤）+ 下拉（可直接选）并列，两者都能看见 */
 .filter-combo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .filter-combo input{flex:1 1 220px;min-width:0}
@@ -318,18 +331,20 @@ details.tech .kv{margin-top:0}
 </header>
 
 <nav class="tabs" id="tabs">
-  <button class="tab active" data-tab="cap" data-i18n="tab.cap">📊 能力排行 Top30</button>
-  <button class="tab" data-tab="task" data-i18n="tab.task">🎯 任务执行 Top30</button>
-  <button class="tab" data-tab="route" data-i18n="tab.route">🧭 派工速查</button>
-  <button class="tab" data-tab="cross" data-i18n="tab.cross">🔀 多源对照</button>
-  <button class="tab" data-tab="model" data-i18n="tab.model">🔍 模型查询</button>
-  <button class="tab" data-tab="about" data-i18n="tab.about">ℹ️ 数据总览</button>
-  <div class="win-picker" id="winPicker" data-i18n-title="win.pickerTitle" title="时间窗口：有效数据基础只包含窗口期内更新过的榜单（表级 as_of）">
-    <span class="win-label" data-i18n="win.label">🗓 时间窗口</span>
-    <div class="win-chips" id="winChips"></div>
-    <input class="win-custom" id="winCustom" type="number" min="1" max="36" step="1" data-i18n-ph="win.custom" placeholder="自定义" data-i18n-title="win.customTitle" title="自定义月数（1–36）" aria-label="自定义时间窗口（月）">
-    <div class="win-summary" id="winSummary" aria-live="polite"></div>
+  <div class="tabs-row">
+    <button class="tab active" data-tab="cap" data-i18n="tab.cap">📊 能力排行 Top30</button>
+    <button class="tab" data-tab="task" data-i18n="tab.task">🎯 任务执行 Top30</button>
+    <button class="tab" data-tab="route" data-i18n="tab.route">🧭 派工速查</button>
+    <button class="tab" data-tab="cross" data-i18n="tab.cross">🔀 多源对照</button>
+    <button class="tab" data-tab="model" data-i18n="tab.model">🔍 模型查询</button>
+    <button class="tab" data-tab="about" data-i18n="tab.about">ℹ️ 数据总览</button>
+    <div class="win-picker" id="winPicker" data-i18n-title="win.pickerTitle" title="时间窗口：有效数据基础只包含窗口期内更新过的榜单（表级 as_of）">
+      <span class="win-label" data-i18n="win.label">🗓 时间窗口</span>
+      <div class="win-chips" id="winChips"></div>
+      <input class="win-custom" id="winCustom" type="number" min="1" max="36" step="1" data-i18n-ph="win.custom" placeholder="自定义" data-i18n-title="win.customTitle" title="自定义月数（1–36）" aria-label="自定义时间窗口（月）">
+    </div>
   </div>
+  <div class="win-summary" id="winSummary" aria-live="polite"></div>
 </nav>
 
 <main>
