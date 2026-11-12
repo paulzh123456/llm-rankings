@@ -162,6 +162,46 @@ def parse_catalog(tsv: str = CATALOG_TSV) -> list[dict]:
 TASKS: list[dict] = parse_catalog()
 
 
+def derive_strength(n_effective: int, has_objective: bool) -> str:
+    """按目录 §1.5 由**实际参与**的榜数派生证据强度（不信任声明值）。
+
+    规则（Architect §1.5）：strong = ≥4 榜且含客观实测；medium = 3 榜，或全偏好但 ≥4 榜；
+    weak = 2–3 榜且无客观榜。`n_effective` 必须是「真有模型进入合成结果」的榜数，
+    否则就会重演「在册不参与 → 强度虚高」。
+    """
+    if n_effective >= 4 and has_objective:
+        return "strong"
+    if n_effective >= 3 or (n_effective >= 4 and not has_objective):
+        return "medium"
+    return "weak"
+
+
+def sync_catalog_from_doc() -> int:
+    """把 docs/TASK-CATALOG-v2.md 的 ```tsv 块写回内嵌 CATALOG_TSV（唯一真源迁移用）。"""
+    if not CATALOG_DOC.is_file():
+        print(f"错误：找不到 {CATALOG_DOC}")
+        return 1
+    text = CATALOG_DOC.read_text(encoding="utf-8")
+    m = re.search(r"```tsv\n(.*?)```", text, flags=re.S)
+    if not m:
+        print("错误：文档里没找到 ```tsv 代码块")
+        return 1
+    rows = [ln for ln in m.group(1).strip("\n").splitlines() if ln.strip()]
+    if len(rows) < 2:
+        print("错误：TSV 为空")
+        return 1
+    new_block = 'CATALOG_TSV = """\\\n' + "\n".join(rows) + '\n"""'
+    src = Path(__file__).read_text(encoding="utf-8")
+    pat = re.compile(r'CATALOG_TSV = """\\\n.*?\n"""', re.S)
+    if not pat.search(src):
+        print("错误：源码里没找到 CATALOG_TSV 块")
+        return 1
+    Path(__file__).write_text(pat.sub(new_block, src, count=1), encoding="utf-8")
+    print(f"已同步：{len(rows) - 1} 个场景（来自 {CATALOG_DOC.name}）")
+    print("请重新运行 build_task_matrix.py 与 build_ui_data.py（或 refresh_data.py --no-fetch）")
+    return 0
+
+
 def numbered_title(index: int, task: dict) -> str:
     """md 侧标题：`1）英文写作`（序号从 1 起）。"""
     return f"{index}）{task['title']}"
@@ -242,6 +282,11 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
         "strength": task["strength"],
         "strength_zh": strength_zh(task["strength"]),
         "strength_en": _label(STRENGTH_LABELS, task["strength"], 1),
+        # 按「实参与榜数」派生的强度：与目录声明值不一致即为数据质量问题（见 md 附录）
+        "strength_derived": derive_strength(
+            len(used) - len([c for c, n in hits.items() if n == 0]),
+            task["caliber"] in ("objective", "mixed")),
+        "strength_basis": len(used) - len([c for c, n in hits.items() if n == 0]),
         "domain": task["domain"],
         "domain_zh": domain_zh(task["domain"]),
         "domain_en": _label(DOMAIN_LABELS, task["domain"], 1),
@@ -376,6 +421,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="任务场景定义自检（md ↔ data.json ↔ 重算）")
     ap.add_argument("--verify", action="store_true", help="对比三个来源的 Top30 是否逐项一致")
     ap.add_argument("--verify-catalog", action="store_true", help="文档 TSV ↔ 内嵌 TSV 一致性")
+    ap.add_argument("--sync-catalog", action="store_true", help="从文档 TSV 重建内嵌 CATALOG_TSV")
     ap.add_argument("--dump", action="store_true", help="打印场景摘要")
     ap.add_argument("--verbose", action="store_true", help="打印每个场景的完整列表")
     a = ap.parse_args(argv)
@@ -383,6 +429,8 @@ def main(argv: list[str] | None = None) -> int:
         return verify(a.verbose)
     if a.verify_catalog:
         return verify_catalog()
+    if a.sync_catalog:
+        return sync_catalog_from_doc()
 
     print(f"任务场景真源：{len(TASKS)} 个场景（切片 Top{SLICE}，展示 Top{TOP}，"
           f"门槛 ≥{MIN_BOARDS} 榜）")

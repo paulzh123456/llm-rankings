@@ -14,7 +14,7 @@
 
 设计原则：
   * 界面上的每个数字都直接来自 raw/*.json，脚本不做人工转录。
-  * 五大任务 Top10 与 37 场景派工表由本脚本**程序化重算**（方法见 TASK_DEFS），
+  * 任务场景 Top30 与 40 场景派工表由本脚本**程序化重算**（方法与定义见 task_defs / task_routes），
     因此数据更新后这两份榜单自动跟着变，不需要手工维护 Markdown。
   * 输出为 window.__LLM_DATA__ = {...}，供 ui/index.html 以 <script> 方式加载，
     这样 file:// 直接双击打开也能用（不受 fetch 的 CORS 限制）。
@@ -199,8 +199,8 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
         },
     }
 
-# 五大任务定义（板块 category_id 与原始《五大任务Top10.md》完全一致）
-# 五大任务定义 —— **单一真源在 `task_defs.py`**（QA Minor①：此处曾手抄一份、并列决胜与 md 不一致）
+# 任务场景定义（50 场景，板块 category_id 与《任务场景Top30.md》完全一致）
+# 任务场景定义 —— **单一真源在 `task_defs.py`**（QA Minor①：此处曾手抄一份、并列决胜与 md 不一致）
 
 # 40 场景派工 —— **单一真源在 `task_routes.py`**（审计 b1：此处曾手抄 37 条、漏 3 条 LLM Stats 行）
 ROUTES = ROUTES_SINGLE_SOURCE
