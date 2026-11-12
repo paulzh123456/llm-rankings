@@ -37,7 +37,7 @@ SRC_URL = f"https://huggingface.co/datasets/{DS}"
 METRIC_ARENA = "Arena Score (Elo 风格；rating 字段，越高越好)"
 METRIC_AGENT = "Arena agent score (越高越好)"
 STALE_CUTOFF = date(2026, 1, 1)
-TOP_N = 30
+TOP_N = 0          # 0 = 不限（抓全量）；`--top N` 可限制。展示层仍只切 Top30
 
 S = requests.Session()
 S.headers.update({"User-Agent": "llm-rankings-fetcher/2.0"})
@@ -227,7 +227,9 @@ def make_table(df: pd.DataFrame, cfg: str, cat: str, cid: str, name: str,
         return None
     sub = sub.copy()
     sub["_rank"] = pd.to_numeric(sub.get("rank"), errors="coerce")
-    sub = sub[sub["_rank"].notna()].sort_values("_rank").head(TOP_N)
+    sub = sub[sub["_rank"].notna()].sort_values("_rank")
+    if TOP_N:
+        sub = sub.head(TOP_N)
 
     publish = sorted({str(x)[:10] for x in sub.get("leaderboard_publish_date", pd.Series(dtype=object)).dropna().unique()})
     as_of = publish[-1] if publish else None
@@ -274,7 +276,7 @@ def make_table(df: pd.DataFrame, cfg: str, cat: str, cid: str, name: str,
          if kind == "agent" else "分数列为 rating（Arena Score / Elo 风格，越高越好）"),
         f"该 category 共有 {total} 个模型，本表取 rank 最小的 {len(rows)} 个",
     ]
-    if len(rows) < TOP_N:
+    if TOP_N and len(rows) < TOP_N:
         notes.append(f"该榜仅 {total} 行，已全量收录（不足 30）")
     if stale:
         notes.append(f"注意：该 category 数据日期停留在 {as_of}，疑似停止更新，非当前最新榜单")
@@ -316,7 +318,7 @@ def preserve_openvlm(media_tables: list[dict]) -> None:
                 return re.sub(r"<[^>]+>", "", str(v)).strip() or None if v is not None else None
 
             rows = []
-            for row in data[:TOP_N]:
+            for row in (data[:TOP_N] if TOP_N else data):
                 rk = row[idx["Rank"]] if "Rank" in idx else None
                 if rk is None:
                     continue
@@ -356,6 +358,12 @@ def preserve_openvlm(media_tables: list[dict]) -> None:
 
 
 def main() -> int:
+    global TOP_N
+    import argparse
+    ap = argparse.ArgumentParser(description="LMArena 榜单抓取")
+    ap.add_argument("--top", type=int, default=0, help="每榜最多保留行数；0=不限（默认全量）")
+    args = ap.parse_args()
+    TOP_N = max(0, args.top)
     print(f"LMArena 数据源：{SRC_URL}")
     try:
         urls = parquet_urls()

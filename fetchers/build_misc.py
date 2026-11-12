@@ -5,6 +5,7 @@
 """Build llm-rankings/raw/misc-bench.json from real, verified HF sources."""
 from __future__ import annotations
 
+import os
 import io
 import json
 import re
@@ -12,6 +13,8 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 import pandas as pd
+
+TOP_N = int(os.environ.get('LLM_RANK_TOP_N', '0')) or 0   # 0 = 不限（抓全量）
 import requests
 
 HERE = Path(__file__).resolve().parent          # llm-rankings/fetchers
@@ -285,7 +288,7 @@ try:
     ms = [m for m in ms if isinstance(m.get("overall"), (int, float))]
     ms.sort(key=lambda m: m["overall"], reverse=True)
     rows = []
-    for i, m in enumerate(ms[:30], 1):
+    for i, m in enumerate(ms[:TOP_N] if TOP_N else ms, 1):
         rows.append(
             {
                 "rank": i,
@@ -373,7 +376,7 @@ def vbench_table(ep, cid, cname, score_col, metric, note_extra):
     recs.sort(key=lambda t: t[1], reverse=True)
 
     rows = []
-    for i, (nm, sc, row) in enumerate(recs[:30], 1):
+    for i, (nm, sc, row) in enumerate(recs[:TOP_N] if TOP_N else recs, 1):
         d = {h: row[k] for k, h in enumerate(headers)}
         extra = {}
         for key, h in [
@@ -599,3 +602,4 @@ for t in tables:
     print(f"  {t['category_id']}: {len(t['rows'])} rows  as_of={t['as_of']}")
 for f_ in failed:
     print("  FAILED:", f_["name"], "|", f_["reason"][:150])
+

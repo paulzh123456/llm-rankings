@@ -90,7 +90,7 @@ USER_AGENT = "llm-rankings/2.1 (+https://openrouter.ai)"
 TIMEOUT = 90
 RETRIES = 4
 
-TOP_DEFAULT = 30
+TOP_DEFAULT = 0    # 0 = 不限（抓全量）；`--top N` 可限制。展示层仍只切 Top30
 DA_MIN_MODELS = 5           # 组合门槛（ADR-001 §3.2 C）：覆盖过少的组合不成榜
 
 # (AA 指数键, category_id 中段, 中文名)
@@ -349,7 +349,7 @@ def build_aa_tables(models: list[dict], as_of: str, top: int) -> list[dict]:
         scored = list(best.values())
         n_after = len(scored)
         scored.sort(key=lambda mv: (-float(mv[1]), str(mv[0].get("id") or "")))
-        picked = scored[:top]
+        picked = scored[:top] if top else scored
         rows = []
         for i, (m, v) in enumerate(picked, 1):
             ex = base_extra(m)
@@ -421,7 +421,7 @@ def build_da_tables(models: list[dict], as_of: str, top: int
             md[1].get("rank") if isinstance(md[1].get("rank"), (int, float)) else 9 ** 9,
             str(md[0].get("id") or ""),
         ))
-        picked = items[:top]
+        picked = items[:top] if top else items
         tie_groups = len({d.get("rank") for _m, d in picked})
         rows = []
         for i, (m, d) in enumerate(picked, 1):
@@ -500,7 +500,7 @@ def write_atomic(path: Path, text: str) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="OpenRouter 数据源取数（第三数据源）")
-    ap.add_argument("--top", type=int, default=TOP_DEFAULT, help="B/C 类每榜取前 N（默认 30）")
+    ap.add_argument("--top", type=int, default=TOP_DEFAULT, help="B/C 类每榜取前 N；0=不限（默认全量）")
     ap.add_argument("--dry-run", action="store_true", help="只打印端点计划，不联网")
     ap.add_argument("--out", default=None, help="输出路径（默认 raw/openrouter.json）")
     ap.add_argument("--models-json", default=None,

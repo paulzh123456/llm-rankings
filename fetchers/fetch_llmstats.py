@@ -542,7 +542,7 @@ def table_from_rankings(cat: str, label: str, mapping: str, data: dict,
     n_raw = len(raw_rows)
     deduped = _dedupe_ranked(raw_rows, "conservative_rating", higher_better=True)
     rows = []
-    for i, m in enumerate(deduped[:top], 1):
+    for i, m in enumerate(deduped[:top] if top else deduped, 1):
         rows.append({
             "rank": i,
             "model": m.get("model_name") or m.get("model_id"),
@@ -582,7 +582,7 @@ def table_from_scores(bench: str, label: str, mapping: str, relation: str,
     # 归一化到「百分比」展示（max_score<=1 时），否则保留原值
     use_pct = all((r.get("max_score") or 1) <= 1.0 for r in deduped[:5]) if deduped else True
     rows = []
-    for i, s in enumerate(deduped[:top], 1):
+    for i, s in enumerate(deduped[:top] if top else deduped, 1):
         raw = s.get("score")
         shown = round(raw * 100, 2) if (use_pct and isinstance(raw, (int, float))) else raw
         rows.append({
@@ -678,7 +678,7 @@ def fetch_all(args, ring: KeyRing) -> tuple[list[dict], list[dict], dict]:
             continue
         print(f"  → 分类榜 {cid}（{transport.name.upper()}）", flush=True)
         try:
-            data = transport.rankings(cid, limit=min(args.top, 50))
+            data = transport.rankings(cid, limit=50 if not args.top else min(args.top, 50))
             tables.append(table_from_rankings(cid, label, mapping, data, args.top, transport.name))
             meta["categories"].append(cid)
             print(f"    ✓ {len(tables[-1]['rows'])} 条", flush=True)
@@ -696,7 +696,7 @@ def fetch_all(args, ring: KeyRing) -> tuple[list[dict], list[dict], dict]:
             continue
         print(f"  → 基准榜 {bid}（REST）", flush=True)
         try:
-            data = rest.scores(bid, cap=max(args.top * 4, 200))
+            data = rest.scores(bid, cap=(args.top * 4) if args.top else 5000)
             if not data.get("scores"):
                 raise RuntimeError("该基准无分数记录")
             tables.append(table_from_scores(bid, label, mapping, relation, data, args.top, "rest"))
@@ -784,7 +784,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="LLM Stats 数据源取数（分类综合榜 + 基准实测榜）")
     ap.add_argument("--transport", choices=["rest", "mcp"], default="rest",
                     help="分类榜传输方式（默认 rest；mcp 走 MCP 端点，基准榜仍用 rest）")
-    ap.add_argument("--top", type=int, default=30, help="每张表取前 N 名（默认 30）")
+    ap.add_argument("--top", type=int, default=0, help="每张表取前 N 名；0=不限（默认全量）")
     ap.add_argument("--only", default="", help="只取指定 id（逗号分隔，分类或基准均可）")
     ap.add_argument("--resume", action="store_true",
                     help="断点续跑：复用 raw/llm-stats.json 中当日已抓取的表，只补缺失（省额度）")

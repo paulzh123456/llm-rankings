@@ -32,6 +32,8 @@ HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
 CSV_DIR = HERE / "csv"
 REPORT = HERE / "模型能力排行榜-Top30.md"
+# 报告里每张榜展示的行数上限（抓取层已放开成全量 raw，报告保持 Top30 展示口径）
+MD_DISPLAY_N = 30
 
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
@@ -243,12 +245,17 @@ def table_to_markdown(tbl: dict, note_extra_limit: int = 3,
 
     out.append("| # | 模型 | 机构 | 分数 | 备注 |")
     out.append("|---:|---|---|---:|---|")
-    for r in ranked:
+    # 报告只展示前 MD_DISPLAY_N 行（抓取层已放开成全量 raw）；完整数据见 csv/ 与界面
+    show = ranked[:MD_DISPLAY_N]
+    for r in show:
         out.append(
             f"| {r.get('rank')} | {md_escape(display_model_name(r.get('model'), r.get('organization')))} | "
             f"{md_escape(r.get('organization') or '—')} | {fmt(r.get('score'))} | "
             f"{md_escape(_extra(r) or '—')} |"
         )
+    if len(ranked) > len(show):
+        out.append(f"| … | *（本榜共 {len(ranked)} 个有名次模型，报告只列前 {MD_DISPLAY_N}；"
+                   f"完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |")
     out.append("")
 
     if unranked:

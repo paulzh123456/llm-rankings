@@ -23,7 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 API = "https://huggingface.co/api"
-TOP_N = 30
+TOP_N = 0          # 0 = 不限（抓全量）；`--top N` 可限制。展示层仍只切 Top30
 TZ = timezone(timedelta(hours=8))
 
 # 能力域映射（id 小写包含 → 中文能力名）
@@ -72,10 +72,16 @@ def get(url: str, retries: int = 4) -> dict | list:
 
 
 def main() -> int:
+    global TOP_N
+    import argparse
+    ap = argparse.ArgumentParser(description="HF 官方基准抓取")
+    ap.add_argument("--top", type=int, default=0, help="每榜最多保留行数；0=不限（默认全量）")
+    args = ap.parse_args()
+    TOP_N = max(0, args.top)
     # 1) 官方基准清单
     ds_list = get(f"{API}/datasets?filter=benchmark:official&limit=100&full=false")
     ids = sorted(d["id"] for d in ds_list)
-    print(f"官方基准 {len(ids)} 个，开始拉取排行榜（每榜 Top{TOP_N}）...")
+    print(f"官方基准 {len(ids)} 个，开始拉取排行榜（每榜 {TOP_N or '全部'}）...")
 
     tables, failed = [], []
     for n, ds_id in enumerate(ids, 1):
@@ -104,7 +110,7 @@ def main() -> int:
             if mid not in best or (e.get("rank") or 9e9) < (best[mid].get("rank") or 9e9):
                 best[mid] = e
         entries = sorted(best.values(), key=lambda e: e.get("rank") or 9e9)
-        entries = entries[:TOP_N]
+        entries = entries[:TOP_N] if TOP_N else entries
 
         # 方向：lower_is_better 任一条目为 True 即整榜按低优（如同一个基准一致）
         lower = any(e.get("lower_is_better") for e in entries)
