@@ -108,6 +108,11 @@ input,select{font:inherit;color:inherit}
 .cmp-t thead th{z-index:4}
 .cmp-t thead th.rh{left:0;z-index:6}
 .cmp-t tbody th.rh{z-index:3}
+/* 共同上榜表：与对比表同一套滚动/冻结行为（首行冻结 + 榜单列左冻结，层级错开） */
+.common-t thead th{z-index:4}
+.common-t thead th:first-child{left:0;z-index:6}
+.common-t td.tbl{position:sticky;left:0;z-index:3;background:#fff}
+.common-t tbody tr:hover td.tbl{background:#fafbff}
 .vdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
 
 main{padding:14px 22px 60px;max-width:1560px;margin:0 auto}
@@ -754,6 +759,7 @@ var I18N = {
     "model.gRank": "名次表现",
     "model.gTask": "任务执行能力（各场景合成名次，越小越好）",
     "model.colNBoards": "参与 {n} 张榜",
+    "model.cmpHidden": "另有 {n} 行未显示：所选模型在这些指标上都没有数据（如文生图 / 图像编辑 / 视频生成与理解）。",
     "model.gSrcBest": "分源最佳名次",
     "model.gAA": "第三方评测（Artificial Analysis）",
     "model.gPrice": "价格与上下文",
@@ -1245,6 +1251,7 @@ var I18N = {
     "model.gRank": "Ranking",
     "model.gTask": "Task performance (combined rank per scenario, lower is better)",
     "model.colNBoards": "{n} boards",
+    "model.cmpHidden": "{n} more rows are hidden: none of the selected models has data on those metrics (e.g. text-to-image, image editing, video generation).",
     "model.gSrcBest": "Best rank per source",
     "model.gAA": "Third-party scores (Artificial Analysis)",
     "model.gPrice": "Price & context",
@@ -3610,71 +3617,94 @@ function renderModelView() {
         "</th>";
     }).join("") + "</tr></thead>";
 
-  var cmpBody = "";
-  cmpBody += grpRow("model.gCover");
-  cmpBody += rowOf(T("model.colVendor"), function (x) {
+  /* 全空行不渲染：某指标行所有已选模型都是「—」时连行带分组标题一起省略
+     （如文生图/图像编辑/视频生成与理解）；任一模型有值就保留。
+     「覆盖范围」组是基础信息行（厂商/榜数），恒展示。 */
+  function allEmptyRow(tr) {
+    var m = tr.match(/>—<\/td>/g);
+    return !!m && m.length >= st.length;
+  }
+  var blocks = [];
+  function block(key, keepAll) {
+    var b = { key: key, rows: [], keepAll: !!keepAll };
+    blocks.push(b);
+    return b;
+  }
+  var hiddenN = 0;
+  function addRow(b, tr) {
+    if (b.keepAll || !allEmptyRow(tr)) b.rows.push(tr);
+    else hiddenN++;
+  }
+
+  var bCover = block("model.gCover", true);
+  addRow(bCover, rowOf(T("model.colVendor"), function (x) {
     /* 厂商行同样右对齐（与其它数据行一致），色点保留在文字前 */
     return "<td class='num'><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
       esc(vendorLabel(x.m.v || "other")) + "</td>";
-  });
-  cmpBody += rowOf(T("model.rBoardsWin"), function (x) { return abilCell(x, x.s.n); });
-  cmpBody += rowOf(T("model.colHF"), function (x) { return abilCell(x, x.s.bySrc.hf); });
-  cmpBody += rowOf(T("model.colLS"), function (x) { return abilCell(x, x.s.bySrc.ls); });
-  cmpBody += rowOf(T("model.colOR"), function (x) { return abilCell(x, x.s.bySrc.or); });
-  cmpBody += rowOf(T("model.rHits"), function (x) { return abilCell(x, x.m.h); });
+  }));
+  addRow(bCover, rowOf(T("model.rBoardsWin"), function (x) { return abilCell(x, x.s.n); }));
+  addRow(bCover, rowOf(T("model.colHF"), function (x) { return abilCell(x, x.s.bySrc.hf); }));
+  addRow(bCover, rowOf(T("model.colLS"), function (x) { return abilCell(x, x.s.bySrc.ls); }));
+  addRow(bCover, rowOf(T("model.colOR"), function (x) { return abilCell(x, x.s.bySrc.or); }));
+  addRow(bCover, rowOf(T("model.rHits"), function (x) { return abilCell(x, x.m.h); }));
 
-  cmpBody += grpRow("model.gRank");
-  cmpBody += rowOf(T("model.colTop3"), function (x) { return abilCell(x, x.s.top3); });
-  cmpBody += rowOf(T("model.colTop10"), function (x) { return abilCell(x, x.s.top10); });
-  cmpBody += rowOf(T("model.colAvg"), function (x) {
+  var bRank = block("model.gRank");
+  addRow(bRank, rowOf(T("model.colTop3"), function (x) { return abilCell(x, x.s.top3); }));
+  addRow(bRank, rowOf(T("model.colTop10"), function (x) { return abilCell(x, x.s.top10); }));
+  addRow(bRank, rowOf(T("model.colAvg"), function (x) {
     return abilCell(x, x.s.avg == null ? null : x.s.avg.toFixed(1));
-  });
-  cmpBody += rowOf(T("model.colBest"), function (x) {
+  }));
+  addRow(bRank, rowOf(T("model.colBest"), function (x) {
     if (x.m.price_only || !x.s.best) return cellOf("—", true);
     return "<td class='num' title='" + esc(boardName(x.s.best.t)) + "'>#" + x.s.best.rank + "</td>";
-  });
+  }));
 
   /* 任务执行能力：按场景逐行，值 = 该场景的合成名次（tooltip 给平均名次）；未达标/无数据显示「—」 */
   var tdefs = (modelStats() && modelStats().tasks && modelStats().tasks.defs) || [];
   if (tdefs.length) {
-    cmpBody += grpRow("model.gTask");
+    var bTask = block("model.gTask");
     tdefs.forEach(function (d) {
       var lab = (LANG === "en" ? (d.title_en || d.title) : (d.title || d.title_en)) || d.id;
-      cmpBody += rowOf(esc(lab), function (x) {
+      addRow(bTask, rowOf(esc(lab), function (x) {
         if (x.m.price_only) return cellOf("—", true);
         var rec = x.m.t && x.m.t[d.id];
         if (!rec || rec.r == null) return cellOf("—", true);
         var tip = T("model.colAvg") + " " + (rec.a == null ? "—" : Number(rec.a).toFixed(1));
         if (rec.n != null) tip += " · " + T("model.colNBoards", { n: rec.n });
         return "<td class='num' title='" + esc(tip) + "'>" + rec.r + "</td>";
-      });
+      }));
     });
   }
 
-  cmpBody += grpRow("model.gSrcBest");
-  cmpBody += srcBestRow("model.rBestHf", "hf");
-  cmpBody += srcBestRow("model.rBestLs", "ls");
-  cmpBody += srcBestRow("model.rBestOr", "or");
+  var bSrc = block("model.gSrcBest");
+  addRow(bSrc, srcBestRow("model.rBestHf", "hf"));
+  addRow(bSrc, srcBestRow("model.rBestLs", "ls"));
+  addRow(bSrc, srcBestRow("model.rBestOr", "or"));
 
-  cmpBody += grpRow("model.gAA");
+  var bAA = block("model.gAA");
   ["model.rAAi", "model.rAAc", "model.rAAa"].forEach(function (key, i) {
-    cmpBody += rowOf(T(key), function (x) {
+    addRow(bAA, rowOf(T(key), function (x) {
       var c = aaAt(x.m, i);
       return cellOf(c.t, c.muted);
-    });
+    }));
   });
 
-  cmpBody += grpRow("model.gPrice");
-  cmpBody += priceRowCells("model.rPriceIn", 0);
-  cmpBody += priceRowCells("model.rPriceOut", 1);
-  cmpBody += rowOf(T("model.colCtx"), function (x) {
+  var bPrice = block("model.gPrice");
+  addRow(bPrice, priceRowCells("model.rPriceIn", 0));
+  addRow(bPrice, priceRowCells("model.rPriceOut", 1));
+  addRow(bPrice, rowOf(T("model.colCtx"), function (x) {
     return (x.m.c == null) ? cellOf("—", true) : cellOf(fmtCtx(x.m.c));
-  });
+  }));
+
+  var cmpBody = blocks.map(function (b) {
+    if (!b.rows.length) return "";
+    return grpRow(b.key) + b.rows.join("");
+  }).join("");
 
   html += '<div class="card"><div class="card-head"><h3>' + T("model.cmpTitle", { n: st.length }) +
     '</h3><div class="actions small muted">' + T("model.cmpWindow", { w: winLbl }) + "</div></div>" +
     '<div class="scroll-x cmp-scroll"><table class="data cmp-t">' + cmpHead + "<tbody>" + cmpBody + "</tbody></table></div>" +
-    '<div class="small muted" style="margin-top:8px">' + T("model.cmpNote") +
+    '<div class="small muted" style="margin-top:8px">' + (hiddenN > 0 ? T("model.cmpHidden", { n: hiddenN }) + "<br>" : "") + T("model.cmpNote") +
     (st.some(function (x) { return x.m.price_only; }) ? "<br>" + T("model.priceOnlyNote") : "") + "</div></div>";
 
   /* ② 共同上榜（≥2 个模型）：只有都上过的榜才是可直接对照的横截面 */
@@ -3691,7 +3721,7 @@ function renderModelView() {
     if (!common.length) {
       html += '<div class="muted">' + T("model.commonNone") + "</div>";
     } else {
-      html += '<div class="scroll-x"><table class="data"><thead><tr><th>' + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th>" +
+      html += '<div class="scroll-x cmp-scroll"><table class="data common-t"><thead><tr><th>' + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th>" +
         st.map(function (x) { return "<th class='num'>" + esc(displayModelName(x.m.n)) + "</th>"; }).join("") +
         "<th class='num'>" + T("model.colSpread") + "</th></tr></thead><tbody>";
       common.forEach(function (id) {
@@ -3699,7 +3729,7 @@ function renderModelView() {
         if (!t) return;
         var ranks = maps.map(function (o) { return o[id]; });
         var spread = Math.max.apply(null, ranks) - Math.min.apply(null, ranks);
-        html += "<tr><td><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(boardName(t)) + "</span></td>" +
+        html += "<tr><td class='tbl'><span class='chip ev' data-board='" + esc(t.id) + "'>" + esc(boardName(t)) + "</span></td>" +
           "<td>" + groupBadge(t.group) + "</td>" +
           ranks.map(function (r) { return "<td class='num rank-cell'>" + (r == null ? "—" : r) + "</td>"; }).join("") +
           "<td class='num'>" + spread + "</td></tr>";
