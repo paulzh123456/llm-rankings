@@ -8354,7 +8354,7 @@
 | 18 | Seed 1.8 | bytedance | 25.1 | model_id=seed-1.8；open_weight=False；min_input_price=0.25 |
 | 19 | LongCat-Flash-Thinking | meituan | 24.6 | model_id=longcat-flash-thinking；open_weight=True |
 | 20 | Nemotron 3 Ultra (550B A55B) | nvidia | 24.3 | model_id=nemotron-3-ultra-550b-a55b；open_weight=True；min_input_price=0.5 |
-| 21 | o3 | openai | 24.1 | model_id=o3-2025-04-16；open_weight=False |
+| 21 | o3 (OpenAI) | openai | 24.1 | model_id=o3-2025-04-16；open_weight=False |
 | 22 | Qwen3.5-35B-A3B | qwen | 24.1 | model_id=qwen3.5-35b-a3b；open_weight=True；min_input_price=0.14 |
 | 23 | Ling 3.0 Flash | inclusionai | 23.9 | model_id=ling-3.0-flash；open_weight=False；min_input_price=0.06 |
 | 24 | Claude Opus 4 | anthropic | 23.8 | model_id=claude-opus-4-20250514；open_weight=False |
@@ -8471,7 +8471,7 @@
 | 15 | Grok-4.1 Thinking | xai | 18.9 | model_id=grok-4.1-thinking-2025-11-17；open_weight=False |
 | 16 | Phi 4 Reasoning Plus | microsoft | 17.5 | model_id=phi-4-reasoning-plus；open_weight=True |
 | 17 | Qwen3 14B | qwen | 17.3 | model_id=qwen3-14b；open_weight=True；min_input_price=0.12 |
-| 18 | o3 | openai | 17.0 | model_id=o3-2025-04-16；open_weight=False |
+| 18 | o3 (OpenAI) | openai | 17.0 | model_id=o3-2025-04-16；open_weight=False |
 | 19 | Nemotron 3 Super (120B A12B) | nvidia | 16.9 | model_id=nemotron-3-super-120b-a12b；open_weight=True；min_input_price=0.085 |
 | 20 | Qwen3 VL 32B Instruct | qwen | 16.7 | model_id=qwen3-vl-32b-instruct；open_weight=True |
 | 21 | Qwen3 VL 32B Thinking | qwen | 16.7 | model_id=qwen3-vl-32b-thinking；open_weight=True |
@@ -8739,7 +8739,7 @@
 | 27 | Nemotron 3 Super (120B A12B) | nvidia | 27.1 | model_id=nemotron-3-super-120b-a12b；open_weight=True；min_input_price=0.085 |
 | 28 | Qwen3 VL 32B Thinking | qwen | 27.1 | model_id=qwen3-vl-32b-thinking；open_weight=True |
 | 29 | Qwen3 VL 235B A22B Instruct | qwen | 26.9 | model_id=qwen3-vl-235b-a22b-instruct；open_weight=True；min_input_price=0.2 |
-| 30 | o1 | openai | 26.8 | model_id=o1-2024-12-17；open_weight=False |
+| 30 | o1 (OpenAI) | openai | 26.8 | model_id=o1-2024-12-17；open_weight=False |
 
 ---
 
@@ -9611,7 +9611,7 @@
 | 21 | Grok-2 | xai | 88.4 | model_id=grok-2；raw_score=0.884；max_score=1.0 |
 | 22 | Qwen2.5 32B Instruct | qwen | 88.4 | model_id=qwen-2.5-32b-instruct；raw_score=0.884；max_score=1.0 |
 | 23 | Llama 3.3 70B Instruct | meta | 88.4 | model_id=llama-3.3-70b-instruct；raw_score=0.884；max_score=1.0 |
-| 24 | o1 | openai | 88.1 | model_id=o1-2024-12-17；raw_score=0.881；max_score=1.0 |
+| 24 | o1 (OpenAI) | openai | 88.1 | model_id=o1-2024-12-17；raw_score=0.881；max_score=1.0 |
 | 25 | Claude 3.5 Haiku | anthropic | 88.1 | model_id=claude-3-5-haiku-20241022；raw_score=0.881；max_score=1.0 |
 | 26 | GPT-4.5 | openai | 88.0 | model_id=gpt-4.5；raw_score=0.880；max_score=1.0 |
 | 27 | Gemma 3 27B | google | 87.8 | model_id=gemma-3-27b-it；raw_score=0.878；max_score=1.0 |
@@ -9708,7 +9708,7 @@
 |---:|---|---|---:|---|
 | 1 | GPT-5 | openai | 92.5 | model_id=gpt-5-2025-08-07；raw_score=0.925；max_score=1.0 |
 | 2 | Seed 1.8 | bytedance | 92.3 | model_id=seed-1.8；raw_score=0.923；max_score=1.0 |
-| 3 | o1 | openai | 91.8 | model_id=o1-2024-12-17；raw_score=0.918；max_score=1.0 |
+| 3 | o1 (OpenAI) | openai | 91.8 | model_id=o1-2024-12-17；raw_score=0.918；max_score=1.0 |
 | 4 | o1-preview | openai | 90.8 | model_id=o1-preview；raw_score=0.908；max_score=1.0 |
 | 5 | GPT-4.5 | openai | 90.8 | model_id=gpt-4.5；raw_score=0.908；max_score=1.0 |
 | 6 | Sarvam-105B | sarvamai | 90.6 | model_id=sarvam-105b；raw_score=0.906；max_score=1.0 |
@@ -9903,7 +9903,7 @@
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | o3-mini | openai | 97.9 | model_id=o3-mini；raw_score=0.979；max_score=1.0 |
-| 2 | o1 | openai | 96.4 | model_id=o1-2024-12-17；raw_score=0.964；max_score=1.0 |
+| 2 | o1 (OpenAI) | openai | 96.4 | model_id=o1-2024-12-17；raw_score=0.964；max_score=1.0 |
 | 3 | Mistral Large 3 | mistral | 90.4 | model_id=mistral-large-3-2509；raw_score=0.904；max_score=1.0 |
 | 4 | MiniStral 3 (14B Instruct 2512) | mistral | 90.4 | model_id=ministral-3-14b-instruct-2512；raw_score=0.904；max_score=1.0 |
 | 5 | Gemini 2.0 Flash | google | 89.7 | model_id=gemini-2.0-flash；raw_score=0.897；max_score=1.0 |
@@ -9984,7 +9984,7 @@
 | 6 | Claude Haiku 4.5 | anthropic | 83.2 | model_id=claude-haiku-4-5-20251001；raw_score=0.832；max_score=1.0 |
 | 7 | GPT-5.2 | openai | 82.0 | model_id=gpt-5.2-2025-12-11；raw_score=0.820；max_score=1.0 |
 | 8 | GPT-5 | openai | 81.1 | model_id=gpt-5-2025-08-07；raw_score=0.811；max_score=1.0 |
-| 9 | o3 | openai | 80.2 | model_id=o3-2025-04-16；raw_score=0.802；max_score=1.0 |
+| 9 | o3 (OpenAI) | openai | 80.2 | model_id=o3-2025-04-16；raw_score=0.802；max_score=1.0 |
 | 10 | Nova 2 Omni | amazon | 78.3 | model_id=nova-2-omni；raw_score=0.783；max_score=1.0 |
 | 11 | EXAONE 4.5 33B | lg | 77.9 | model_id=exaone-4.5-33b；raw_score=0.779；max_score=1.0 |
 | 12 | GPT-5.1 Thinking | openai | 77.9 | model_id=gpt-5.1-thinking-2025-11-12；raw_score=0.779；max_score=1.0 |
@@ -10090,7 +10090,7 @@
 | 14 | Gemini 3 Pro | google | 31.1 | model_id=gemini-3-pro-preview；raw_score=0.311；max_score=1.0 |
 | 15 | Grok-4 | xai | 15.9 | model_id=grok-4；raw_score=0.159；max_score=1.0 |
 | 16 | Claude Opus 4 | anthropic | 8.6 | model_id=claude-opus-4-20250514；raw_score=0.086；max_score=1.0 |
-| 17 | o3 | openai | 6.5 | model_id=o3-2025-04-16；raw_score=0.065；max_score=1.0 |
+| 17 | o3 (OpenAI) | openai | 6.5 | model_id=o3-2025-04-16；raw_score=0.065；max_score=1.0 |
 | 18 | Gemini 2.5 Pro | google | 4.9 | model_id=gemini-2.5-pro；raw_score=0.049；max_score=1.0 |
 | 19 | Seed 2.0 Mini | bytedance | 1.5 | model_id=seed-2.0-mini；raw_score=0.015；max_score=1.0 |
 
@@ -10222,7 +10222,7 @@
 |---:|---|---|---:|---|
 | 1 | MiMo-V2.5-Pro | xiaomi | 99.6 | model_id=mimo-v2.5-pro；raw_score=0.996；max_score=1.0 |
 | 2 | Kimi K2 Instruct | moonshotai | 97.3 | model_id=kimi-k2-instruct；raw_score=0.973；max_score=1.0 |
-| 3 | o1 | openai | 97.1 | model_id=o1-2024-12-17；raw_score=0.971；max_score=1.0 |
+| 3 | o1 (OpenAI) | openai | 97.1 | model_id=o1-2024-12-17；raw_score=0.971；max_score=1.0 |
 | 4 | GPT-4.5 | openai | 97.0 | model_id=gpt-4.5；raw_score=0.970；max_score=1.0 |
 | 5 | Llama 3.1 405B Instruct | meta | 96.8 | model_id=llama-3.1-405b-instruct；raw_score=0.968；max_score=1.0 |
 | 6 | Claude 3.5 Sonnet | anthropic | 96.4 | model_id=claude-3-5-sonnet-20241022；raw_score=0.964；max_score=1.0 |
@@ -10268,7 +10268,7 @@
 | 6 | Qwen3.5-122B-A10B | qwen | 83.9 | model_id=qwen3.5-122b-a10b；raw_score=0.839；max_score=1.0 |
 | 7 | Seed 1.8 | bytedance | 83.4 | model_id=seed-1.8；raw_score=0.834；max_score=1.0 |
 | 8 | Qwen3.6-27B | qwen | 82.9 | model_id=qwen3.6-27b；raw_score=0.829；max_score=1.0 |
-| 9 | o3 | openai | 82.9 | model_id=o3-2025-04-16；raw_score=0.829；max_score=1.0 |
+| 9 | o3 (OpenAI) | openai | 82.9 | model_id=o3-2025-04-16；raw_score=0.829；max_score=1.0 |
 | 10 | Qwen3.5-27B | qwen | 82.3 | model_id=qwen3.5-27b；raw_score=0.823；max_score=1.0 |
 | 11 | Gemini 2.5 Pro Preview 06-05 | google | 82.0 | model_id=gemini-2.5-pro-preview-06-05；raw_score=0.820；max_score=1.0 |
 | 12 | Qwen3.6-35B-A3B | qwen | 81.7 | model_id=qwen3.6-35b-a3b；raw_score=0.817；max_score=1.0 |
@@ -10280,7 +10280,7 @@
 | 18 | EXAONE 4.5 33B | lg | 78.7 | model_id=exaone-4.5-33b；raw_score=0.787；max_score=1.0 |
 | 19 | Step3-VL-10B | stepfun | 78.1 | model_id=step3-vl-10b；raw_score=0.781；max_score=1.0 |
 | 20 | Grok-3 | xai | 78.0 | model_id=grok-3；raw_score=0.780；max_score=1.0 |
-| 21 | o1 | openai | 77.6 | model_id=o1-2024-12-17；raw_score=0.776；max_score=1.0 |
+| 21 | o1 (OpenAI) | openai | 77.6 | model_id=o1-2024-12-17；raw_score=0.776；max_score=1.0 |
 | 22 | Gemini 2.0 Flash Thinking | google | 75.4 | model_id=gemini-2.0-flash-thinking；raw_score=0.754；max_score=1.0 |
 | 23 | GPT-4.5 | openai | 75.2 | model_id=gpt-4.5；raw_score=0.752；max_score=1.0 |
 | 24 | Command A+ | cohere | 75.1 | model_id=command-a-plus-05-2026；raw_score=0.751；max_score=1.0 |
@@ -10500,7 +10500,7 @@
 |---:|---|---|---:|---|
 | 1 | GPT-5 | openai | 88.0 | model_id=gpt-5-2025-08-07；raw_score=0.880；max_score=1.0 |
 | 2 | Gemini 2.5 Pro Preview 06-05 | google | 82.2 | model_id=gemini-2.5-pro-preview-06-05；raw_score=0.822；max_score=1.0 |
-| 3 | o3 | openai | 81.3 | model_id=o3-2025-04-16；raw_score=0.813；max_score=1.0 |
+| 3 | o3 (OpenAI) | openai | 81.3 | model_id=o3-2025-04-16；raw_score=0.813；max_score=1.0 |
 | 4 | Gemini 2.5 Pro | google | 76.5 | model_id=gemini-2.5-pro；raw_score=0.765；max_score=1.0 |
 | 5 | DeepSeek-V3.2-Exp | deepseek | 74.5 | model_id=deepseek-v3.2-exp；raw_score=0.745；max_score=1.0 |
 | 6 | DeepSeek-R1-0528 | deepseek | 71.6 | model_id=deepseek-r1-0528；raw_score=0.716；max_score=1.0 |
@@ -10608,7 +10608,7 @@
 | 3 | Grok-3 | xai | 93.3 | model_id=grok-3；raw_score=0.933；max_score=1.0 |
 | 4 | LongCat-Flash-Thinking | meituan | 93.3 | model_id=longcat-flash-thinking；raw_score=0.933；max_score=1.0 |
 | 5 | Gemini 2.5 Pro | google | 92.0 | model_id=gemini-2.5-pro；raw_score=0.920；max_score=1.0 |
-| 6 | o3 | openai | 91.6 | model_id=o3-2025-04-16；raw_score=0.916；max_score=1.0 |
+| 6 | o3 (OpenAI) | openai | 91.6 | model_id=o3-2025-04-16；raw_score=0.916；max_score=1.0 |
 | 7 | DeepSeek-R1-0528 | deepseek | 91.4 | model_id=deepseek-r1-0528；raw_score=0.914；max_score=1.0 |
 | 8 | GLM-4.5 | zai-org | 91.0 | model_id=glm-4.5；raw_score=0.910；max_score=1.0 |
 | 9 | Ministral 3 (14B Reasoning 2512) | mistral | 89.8 | model_id=ministral-14b-latest；raw_score=0.898；max_score=1.0 |
@@ -10699,7 +10699,7 @@
 | 14 | Gemini 2.5 Pro | google | 50.8 | model_id=gemini-2.5-pro；raw_score=0.508；max_score=1.0 |
 | 15 | Qwen3 VL 8B Thinking | qwen | 49.6 | model_id=qwen3-vl-8b-thinking；raw_score=0.496；max_score=1.0 |
 | 16 | Qwen3 VL 4B Instruct | qwen | 48.0 | model_id=qwen3-vl-4b-instruct；raw_score=0.480；max_score=1.0 |
-| 17 | o1 | openai | 47.0 | model_id=o1-2024-12-17；raw_score=0.470；max_score=1.0 |
+| 17 | o1 (OpenAI) | openai | 47.0 | model_id=o1-2024-12-17；raw_score=0.470；max_score=1.0 |
 | 18 | Qwen3 VL 235B A22B Thinking | qwen | 44.4 | model_id=qwen3-vl-235b-a22b-thinking；raw_score=0.444；max_score=1.0 |
 | 19 | Gemini 3.1 Flash-Lite | google | 43.3 | model_id=gemini-3.1-flash-lite-preview；raw_score=0.433；max_score=1.0 |
 | 20 | o1-preview | openai | 42.4 | model_id=o1-preview；raw_score=0.424；max_score=1.0 |

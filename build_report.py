@@ -44,6 +44,7 @@ from source_registry import (  # noqa: E402
 # 真源在 display_fmt.py，与 ui/index.html 的 scoreFormatter 一一对应
 from display_fmt import (  # noqa: E402,F401
     fmt_adaptive, fmt_score, fmt_score3, is_price_table, score_formatter, table_all_below_one,
+    display_model_name,
 )
 
 TZ = timezone(timedelta(hours=8))
@@ -241,7 +242,7 @@ def table_to_markdown(tbl: dict, note_extra_limit: int = 3,
     out.append("|---:|---|---|---:|---|")
     for r in ranked:
         out.append(
-            f"| {r.get('rank')} | {md_escape(r.get('model'))} | "
+            f"| {r.get('rank')} | {md_escape(display_model_name(r.get('model'), r.get('organization')))} | "
             f"{md_escape(r.get('organization') or '—')} | {fmt(r.get('score'))} | "
             f"{md_escape(_extra(r) or '—')} |"
         )
@@ -257,7 +258,7 @@ def table_to_markdown(tbl: dict, note_extra_limit: int = 3,
         out.append("|---|---|---|---|")
         for r in unranked:
             out.append(
-                f"| {md_escape(r.get('model'))} | "
+                f"| {md_escape(display_model_name(r.get('model'), r.get('organization')))} | "
                 f"{md_escape(r.get('organization') or '—')} | — | "
                 f"{md_escape(_extra(r) or '—')} |"
             )

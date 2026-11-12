@@ -54,6 +54,7 @@ from task_defs import (  # noqa: E402
     compute_task, report_dupe_board_rows,
 )
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
+from display_fmt import display_model_name  # noqa: E402  （纯代码名补厂商，见 o1/o3）
 
 TZ = timezone(timedelta(hours=8))
 
@@ -147,6 +148,44 @@ def _spearman(xs: list[float], ys: list[float]) -> float | None:
 
 
 
+def collect_or_attrs(by_id: dict[str, dict]) -> dict[str, dict]:
+    """OpenRouter 侧属性（价格 / 上下文 / AA 三指数），按归一化 key 索引。
+
+    价格目录的 `rank` 是**输入价升序序号**、不代表能力，因此只取 `s`（价格）与
+    `extra` 里的上下文字段，绝不当作名次使用（QA R6 审计②）。
+    """
+    or_attr: dict[str, dict] = {}
+    price = by_id.get("openrouter_price_catalog")
+    if price:
+        for r in price["rows"]:
+            k = _norm_model(r.get("m"))
+            if not k:
+                continue
+            x = r.get("x") or {}
+            d = or_attr.setdefault(k, {})
+            if isinstance(r.get("s"), (int, float)):
+                d["price_input"] = r["s"]
+            if isinstance(x.get("completion_price"), (int, float)):
+                d["price_output"] = x["completion_price"]
+            if isinstance(x.get("context_length"), (int, float)):
+                d["context_length"] = int(x["context_length"])
+    for cid, key in (("openrouter_aa_intelligence", "aa_intelligence"),
+                     ("openrouter_aa_coding", "aa_coding"),
+                     ("openrouter_aa_agentic", "aa_agentic")):
+        t = by_id.get(cid)
+        if not t:
+            continue
+        for r in t["rows"]:
+            k = _norm_model(r.get("m"))
+            if not k:
+                continue
+            x = r.get("x") or {}
+            val = x.get(key)
+            if isinstance(val, (int, float)):
+                or_attr.setdefault(k, {})[key] = val
+    return or_attr
+
+
 def build_multisource(by_id: dict[str, dict]) -> dict:
     """多源覆盖度 + 「同一模型跨源表现」属性表（Architect 设计 §4）。
 
@@ -180,35 +219,7 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
     ks, kls, kor = set(hf), set(ls), set(orr)
 
     # OpenRouter 侧属性（价格 / 上下文 / AA 三指数）
-    or_attr: dict[str, dict] = {}
-    price = by_id.get("openrouter_price_catalog")
-    if price:
-        for r in price["rows"]:
-            k = _norm_model(r.get("m"))
-            if not k:
-                continue
-            x = r.get("x") or {}
-            d = or_attr.setdefault(k, {})
-            if isinstance(r.get("s"), (int, float)):
-                d["price_input"] = r["s"]
-            if isinstance(x.get("completion_price"), (int, float)):
-                d["price_output"] = x["completion_price"]
-            if isinstance(x.get("context_length"), (int, float)):
-                d["context_length"] = int(x["context_length"])
-    for cid, key in (("openrouter_aa_intelligence", "aa_intelligence"),
-                     ("openrouter_aa_coding", "aa_coding"),
-                     ("openrouter_aa_agentic", "aa_agentic")):
-        t = by_id.get(cid)
-        if not t:
-            continue
-        for r in t["rows"]:
-            k = _norm_model(r.get("m"))
-            if not k:
-                continue
-            x = r.get("x") or {}
-            val = x.get(key)
-            if isinstance(val, (int, float)):
-                or_attr.setdefault(k, {})[key] = val
+    or_attr = collect_or_attrs(by_id)
 
     def display(k: str) -> str:
         for src, e in (("hf", hf), ("llmstats", ls), ("openrouter", orr)):
@@ -365,6 +376,183 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
         "coverage": ms["coverage"],
         "models": ms["models"],
     }
+
+PRICE_BOARD_ID = "openrouter_price_catalog"
+
+
+def _board_family(cid: str) -> str:
+    if str(cid).startswith("openrouter_"):
+        return "or"
+    if str(cid).startswith("llmstats_"):
+        return "ls"
+    return "hf"
+
+
+def build_model_stats(tables: list[dict], by_id: dict[str, dict]) -> dict:
+    """模型查询 / 多模型对比的数据侧口径（QA R6 审计的三处失真一次性修正）。
+
+    **口径三条**（页面文案必须与之一致）：
+    1. **上榜 = 不同榜**：同一模型在同一张榜出现多个变体（`(High)`/`(Max)`、`:batch`）
+       只算 1 张，名次取该榜最佳；**不是行数**（旧实现 241 次 vs 实际 154 张）。
+    2. **价格目录不进能力统计**：`openrouter_price_catalog` 的 rank 是「输入价升序」
+       序号，不进最佳名次 / 前 3 / 前 10 / 平均名次（旧实现 183/1130 个模型的
+       「最佳」指向价格名次）；价格只作属性展示。
+    3. **vendor 用多数票**：与 `meta.vendors`（同公司同色）同一把钥匙，避免
+       `anthropic` 与 `Crosby` 同时出现。
+
+    结构（短键，体积敏感；`data.js` 已 2.6MB）::
+
+        boards: [[board_id, family], ...]     # 已排除价格目录；family ∈ hf/ls/or
+        models: [{k,n,v,p,c,aa,e,h}, ...]
+            k 归一化 key       n 展示名（该模型最常见的原始名）
+            v vendor id        p [输入价, 输出价]   c 上下文长度
+            aa [智能, 编码, Agentic]
+            e [[board_idx, 该榜最佳名次], ...]   h 命中行数（含变体，仅作参考）
+
+    窗口（1/3/12/全部）由前端按 `boards[idx]` 的表过滤后自算，因此**不做窗口预计算**，
+    避免四份重复数据。
+    """
+    boards: list[list] = []
+    board_index: dict[str, int] = {}
+    for t in tables:
+        cid = t["id"]
+        if cid == PRICE_BOARD_ID:      # 价格目录：不是能力榜（口径②）
+            continue
+        board_index[cid] = len(boards)
+        boards.append([cid, _board_family(cid)])
+
+    agg: dict[str, dict] = {}
+    for t in tables:
+        cid = t["id"]
+        if cid == PRICE_BOARD_ID:
+            continue
+        bi = board_index[cid]
+        for r in t["rows"]:
+            name = str(r.get("m") or "").strip()
+            k = _norm_model(name)
+            if not k:
+                continue
+            e = agg.setdefault(k, {"raw": {}, "org": {}, "e": {}, "h": 0})
+            e["raw"][name] = e["raw"].get(name, 0) + 1
+            e["h"] += 1
+            v = norm_vendor(r.get("o"))
+            if v:
+                e["org"][v] = e["org"].get(v, 0) + 1
+            rank = r.get("r")
+            if isinstance(rank, int):
+                cur = e["e"].get(bi)
+                e["e"][bi] = rank if cur is None else min(cur, rank)
+
+    or_attr = collect_or_attrs(by_id)
+
+    def pick_display(raw: dict) -> str:
+        # 最常见的原始名；同票取更长的（信息更全），再按字典序保证确定性
+        return sorted(raw.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))[0][0]
+
+    models = []
+    for k, e in agg.items():
+        name = pick_display(e["raw"])
+        if e["org"]:
+            v = sorted(e["org"].items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        else:
+            v = "other"
+            low = name.lower()
+            for pre, vid in VENDOR_PREFIX_RULES:
+                if low.startswith(pre):
+                    v = vid
+                    break
+        a = or_attr.get(k) or {}
+        p = [a.get("price_input"), a.get("price_output")]
+        models.append({
+            "k": k,
+            "n": name,
+            "v": v,
+            "p": p if p != [None, None] else None,
+            "c": a.get("context_length"),
+            "aa": [a.get("aa_intelligence"), a.get("aa_coding"), a.get("aa_agentic")],
+            "e": sorted(([bi, r] for bi, r in e["e"].items())),
+            "h": e["h"],
+        })
+    models.sort(key=lambda m: (-len(m["e"]), -(m["h"]), m["n"].lower()))
+    return {
+        "note": ("上榜次数按**不同榜**计数（同一张榜里多个变体只算 1 张，名次取该榜最佳）；"
+                 "价格目录的「名次」是输入价升序序号、不代表能力，**不计入**最佳名次与前 N 统计；"
+                 "厂商按跨源 org 多数票归一。"),
+        "note_en": ("Board counts are **distinct boards** — multiple variants of the same model "
+                    "on one board count once, using that board's best rank. The price catalog's "
+                    "`rank` is an input-price ordering, not a capability rank, so it is excluded "
+                    "from best-rank and top-N statistics. Vendor uses cross-source majority vote."),
+        "price_board": PRICE_BOARD_ID,
+        "boards": boards,
+        "models": models,
+    }
+
+
+def assert_model_stats_consistent(tables: list[dict], stats: dict) -> None:
+    """构建期断言：`model_stats` 必须能从原始 `tables` 独立重算出来（口径不得漂移）。
+
+    重算三条口径并逐项比对：不同榜集合、该榜最佳名次、vendor 多数票；
+    另断言价格目录**不在** `boards` 里（QA 审计②的回归保护），
+    以及 `e` 的索引/名次合法。
+    """
+    price = stats.get("price_board")
+    boards = stats.get("boards") or []
+    ids = [b[0] for b in boards]
+    bad = []
+    if price in ids:
+        bad.append(f"价格目录 {price} 出现在能力榜列表里（口径②被破坏）")
+    if len(set(ids)) != len(ids):
+        bad.append("boards 里有重复的表 id")
+
+    idx = {bid: i for i, bid in enumerate(ids)}
+    want: dict[str, dict[int, int]] = {}
+    want_hits: dict[str, int] = {}
+    want_vendor: dict[str, dict[str, int]] = {}
+    for t in tables:
+        cid = t["id"]
+        if cid == price or cid not in idx:
+            continue
+        bi = idx[cid]
+        for r in t["rows"]:
+            k = _norm_model(r.get("m"))
+            if not k:
+                continue
+            d = want.setdefault(k, {})
+            rank = r.get("r")
+            if isinstance(rank, int):
+                d[bi] = min(rank, d.get(bi, rank))
+            want_hits[k] = want_hits.get(k, 0) + 1
+            v = norm_vendor(r.get("o"))
+            if v:
+                want_vendor.setdefault(k, {})
+                want_vendor[k][v] = want_vendor[k].get(v, 0) + 1
+
+    got = {m["k"]: m for m in stats.get("models") or []}
+    if set(got) != set(want):
+        only_out = sorted(set(want) - set(got))[:5]
+        only_in = sorted(set(got) - set(want))[:5]
+        bad.append(f"模型集合不一致：缺 {len(set(want) - set(got))}（{only_out}）"
+                   f" 多 {len(set(got) - set(want))}（{only_in}）")
+    for k, m in got.items():
+        e = {bi: rank for bi, rank in m["e"]}
+        if e != want.get(k, {}):
+            bad.append(f"{m['n']}: 不同榜/最佳名次与重算不一致（{len(e)} vs {len(want.get(k, {}))}）")
+        if m["h"] != want_hits.get(k):
+            bad.append(f"{m['n']}: 命中行数 {m['h']} ≠ 重算 {want_hits.get(k)}")
+        wv = want_vendor.get(k) or {}
+        if wv:
+            best = sorted(wv.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+            if m["v"] != best:
+                bad.append(f"{m['n']}: vendor {m['v']} ≠ 多数票 {best}")
+        for bi, rank in m["e"]:
+            if not (0 <= bi < len(ids)) or not isinstance(rank, int) or rank < 1:
+                bad.append(f"{m['n']}: e 项非法 index={bi} rank={rank!r}")
+                break
+    if bad:
+        raise SystemExit("[model_stats 断言失败] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:10]))
+    print(f"  ✓ model_stats 断言通过：{len(ids)} 张能力榜（已排除价格目录）/ "
+          f"{len(got)} 个模型按不同榜与最佳名次重算一致")
+
 
 def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
     """构建期断言：`crosssource` 必须与「绕过 table_index 别名、按真实表 id 重算」一致。
@@ -602,7 +790,7 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
             for r in t.get("rows") or []:
                 rows.append({
                     "r": r.get("rank"),
-                    "m": r.get("model"),
+                    "m": display_model_name(r.get("model"), r.get("organization")),
                     "o": r.get("organization"),
                     "s": round_num(r.get("score")),
                     "x": trim_extra(r.get("extra"), keep, gid),
@@ -980,6 +1168,8 @@ def main(argv: list[str] | None = None) -> int:
             # 前端兜底用的 signal 译名表（14 组合 + 4 基类）
             "signal_labels": dict(EN.SIGNAL_EN),
             "vendors": build_vendors(tables),
+            # 模型查询 / 多模型对比的权威口径（不同榜 + 排除价格目录 + 厂商多数票）
+            "model_stats": build_model_stats(tables, by_id),
             "window": window_meta(months_ago(stamp.date(), WINDOW_DEFAULT_MONTHS)),
             "stats": build_stats(tables, failed),
             "failed_sources": failed,
@@ -994,6 +1184,7 @@ def main(argv: list[str] | None = None) -> int:
     assert_ui_tasks_consistent(data["tasks"], by_id)
     # 构建期断言：crosssource 与「绕过别名、按真实表 id 重算」一致（别名再注册立即报错）
     assert_crosssource_consistent(tables, data["crosssource"])
+    assert_model_stats_consistent(tables, data["meta"]["model_stats"])
     # 构建期断言：EN 字段必须非空且不含 CJK（QA 的 EN 页零中文验收依赖此断言）
     assert_n_equals_boards(data["tasks"])
     report_dupe_board_rows(by_id)

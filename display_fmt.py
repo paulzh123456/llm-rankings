@@ -99,7 +99,41 @@ def score_formatter(tbl: dict):
     return fmt_score3 if table_all_below_one(tbl) else fmt_score
 
 
+# ── 模型展示名：纯代码名补厂商（用户 2026-11-12 反馈「o1 是啥？」）─────────────
+# 有些模型名本身就是一串小写代码（`o1` / `o3`），与同榜 `Qwen3.5-397B-A17B`、
+# `Ling 3.0 Flash Fin` 并列时读者无法判断厂商。这里只对「全小写字母+数字」的短码
+# 补 `(厂商)` 后缀，其余名字一律不动。
+#
+# **安全性**：后缀用 ASCII 括号，`_norm_model()` 会把 `(...)` 整段剥掉，
+# 因此跨源归一化 key 不变（`o1 (OpenAI)` → `o1`），coverage / 配对结果不受影响。
+CODE_NAME_RX = re.compile(r"^[a-z]{1,3}\d{1,2}(?:\.\d+)?$")
+
+# 只登记会命中 CODE_NAME_RX 的常见厂商；未登记则不改名（宁可不改，也不瞎写）
+VENDOR_LABELS = {
+    "openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "meta": "Meta",
+    "alibaba": "Alibaba", "deepseek": "DeepSeek", "moonshotai": "Moonshot AI",
+    "zai": "Z.ai", "xai": "xAI", "mistral": "Mistral", "microsoft": "Microsoft",
+    "amazon": "Amazon", "nvidia": "NVIDIA", "tencent": "Tencent", "xiaomi": "Xiaomi",
+    "bytedance": "ByteDance", "baidu": "Baidu", "inclusionai": "InclusionAI",
+    "minimax": "MiniMax", "cohere": "Cohere", "ai21": "AI21", "reka": "Reka",
+}
+
+
+def display_model_name(name, org=None) -> str:
+    """展示用模型名：纯代码名（`o1`/`o3`）补 `(厂商)`，其余原样返回。
+
+    实测全库只有 `o1`、`o3` 命中（各 7 行、org 均为 `openai`）；规则是新数据加进来
+    才可能命中新品名，因此这里用规则而不是硬编码名单。
+    """
+    n = str(name or "").strip()
+    if not n or not CODE_NAME_RX.match(n):
+        return n
+    v = VENDOR_LABELS.get(str(org or "").strip().lower())
+    return f"{n} ({v})" if v else n
+
+
 __all__ = [
     "PRICE_TABLE_ID", "is_price_table", "table_all_below_one",
     "fmt_adaptive", "fmt_score", "fmt_score3", "score_formatter",
+    "display_model_name", "CODE_NAME_RX", "VENDOR_LABELS",
 ]
