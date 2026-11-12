@@ -232,7 +232,7 @@ try:
                 "organization": gv("Organization"),
                 "score": float(d["_elo"]),
                 "extra": {
-                    "elo_95ci": gv("Elo 95% CI"),
+                    "elo_ci_95_band": gv("Elo 95% CI"),
                     "improvability_pct": float(d["Improvability (%) [⬇️]"])
                     if gv("Improvability (%) [⬇️]") is not None
                     else None,

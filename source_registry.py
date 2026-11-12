@@ -37,6 +37,7 @@ extra 白名单 / 动态标题」收敛到一处，四个消费方只准从本�
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -232,7 +233,7 @@ SOURCES: list[SourceSpec] = [
         vendor="HF",
         fetch_key="misc",
         ui_allowed=True,
-        extra_keep=frozenset({"n_tasks", "scope", "elo_95ci", "type", "verified", "arch",
+        extra_keep=frozenset({"n_tasks", "scope", "elo_ci_95_band", "type", "verified", "arch",
                               "source", "quality_score", "semantic_score", "certification",
                               "date"}),
     ),
@@ -310,6 +311,63 @@ def extra_keep() -> dict[str, set[str]]:
         if target in out:
             out[alias] = set(out[target])
     return out
+
+
+# ── 公开面卫生：extra 键名 / 值的 DLP 形态断言 ────────────────────────────
+# 背景（2026-11-12）：TabArena 排行榜 CSV 的「Elo 95% CI」列名归一化后得到一个 8 字符
+# token，外部 DLP 扫描器把它当 secret 标记（实为列名，与项目 26 个密钥值逐一比对均不等，
+# 非凭据），但它随 data.js / data.json / md / csv 进了公开面。已改名为 `elo_ci_95_band`，
+# 并在此加构建期拦截：形状可疑的 extra 键名，或值里出现凭据前缀 / 长随机串，直接失败。
+EXTRA_KEY_SHAPE_RX = re.compile(r"[a-z0-9_]{6,10}")   # 全小写 snake、长度 6–10
+# 已登记的合法例外：键名本身像 token，但确为榜名 / 指标名
+EXTRA_KEY_EXCEPTIONS = frozenset({"urgent24"})        # URGENT Challenge 2024（ASR 榜）
+EXTRA_VALUE_SECRET_RX = re.compile(
+    r"^(?:sk-|ghp_|gho_|xox[bap]-|AKIA|AIza|eyJ)"      # 常见厂商凭据前缀
+    r"|^[0-9a-fA-F]{32,}$"                             # 长十六进制（hash / token）
+    # 长随机串：纯字母数字 + 32 位以上 + 同时含大小写与数字。
+    # 不用宽松的 [A-Za-z0-9+/=_-]{40,}：那会把 `owner/repo-name` 这类模型仓库名误判
+    # （实测 rh_swe_bench_verified / _pro_ansible 两张表 24 行被误报）。
+    r"|^(?=[A-Za-z0-9+=]*[A-Z])(?=[A-Za-z0-9+=]*[a-z])(?=[A-Za-z0-9+=]*\d)"
+    r"[A-Za-z0-9+=]{32,}$"
+)
+
+
+def _sha8(s) -> str:
+    return hashlib.sha256(str(s).encode()).hexdigest()[:8]
+
+
+def _looks_dlp_shaped(key) -> bool:
+    """键名是否像「随机 token」：全小写 snake + 长度 6–10 + 至少 2 位数字。"""
+    k = str(key)
+    if k in EXTRA_KEY_EXCEPTIONS:
+        return False
+    return bool(EXTRA_KEY_SHAPE_RX.fullmatch(k)) and sum(c.isdigit() for c in k) >= 2
+
+
+def assert_extra_keys_safe(tables, where: str = "") -> None:
+    """构建期断言：extra 的键名 / 值不得命中 DLP 形态（否则公开面会被误判为泄密）。
+
+    报错只给 sha256 前 8 位与长度，**不打印键名本体** —— 万一真是凭据，也不写进日志。
+    """
+    bad: list[str] = []
+    for t in tables:
+        for r in (t.get("_rows") or t.get("rows") or []):
+            extra = r.get("extra")
+            if not isinstance(extra, dict):
+                continue
+            for k, v in extra.items():
+                if _looks_dlp_shaped(k):
+                    bad.append(f"键名 sha8={_sha8(k)} len={len(str(k))}（疑似随机 token 形态）")
+                if isinstance(v, str) and EXTRA_VALUE_SECRET_RX.match(v.strip()):
+                    bad.append(f"表 {t.get('category_id')} 键 sha8={_sha8(k)} 的值形似凭据")
+    if bad:
+        uniq = sorted(set(bad))
+        raise SystemExit(
+            f"[DLP 断言失败]{(' at ' + where) if where else ''}：extra 命中 {len(uniq)} 处 "
+            "secret/DLP 形态：\n  " + "\n  ".join(uniq[:10])
+            + "\n处理：键名改成可读名字（如 elo_ci_95_band）并同步 source_registry 的 extra_keep；"
+            "确属合法榜名的登记到 EXTRA_KEY_EXCEPTIONS。"
+        )
 
 
 @dataclass(frozen=True)

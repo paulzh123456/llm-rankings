@@ -639,7 +639,7 @@
           "organization": "NVIDIA",
           "score": 1971.0,
           "extra": {
-            "elo_95ci": "+160/-99",
+            "elo_ci_95_band": "+160/-99",
             "improvability_pct": 4.57,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -652,7 +652,7 @@
           "organization": "Stable AI & Tsinghua University",
           "score": 1959.0,
           "extra": {
-            "elo_95ci": "+130/-83",
+            "elo_ci_95_band": "+130/-83",
             "improvability_pct": 3.479,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -665,7 +665,7 @@
           "organization": "NVIDIA",
           "score": 1909.0,
           "extra": {
-            "elo_95ci": "+107/-76",
+            "elo_ci_95_band": "+107/-76",
             "improvability_pct": 6.057,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -678,7 +678,7 @@
           "organization": "Neuralk-AI",
           "score": 1903.0,
           "extra": {
-            "elo_95ci": "+154/-100",
+            "elo_ci_95_band": "+154/-100",
             "improvability_pct": 5.437,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -691,7 +691,7 @@
           "organization": "Prior Labs",
           "score": 1868.0,
           "extra": {
-            "elo_95ci": "+98/-65",
+            "elo_ci_95_band": "+98/-65",
             "improvability_pct": 7.691,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -704,7 +704,7 @@
           "organization": "Neuralk-AI",
           "score": 1819.0,
           "extra": {
-            "elo_95ci": "+86/-65",
+            "elo_ci_95_band": "+86/-65",
             "improvability_pct": 8.39,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -717,7 +717,7 @@
           "organization": "NVIDIA",
           "score": 1803.0,
           "extra": {
-            "elo_95ci": "+79/-55",
+            "elo_ci_95_band": "+79/-55",
             "improvability_pct": 9.04,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -730,7 +730,7 @@
           "organization": "Google Research",
           "score": 1790.0,
           "extra": {
-            "elo_95ci": "+100/-98",
+            "elo_ci_95_band": "+100/-98",
             "improvability_pct": 6.706,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -743,7 +743,7 @@
           "organization": "Nums AI",
           "score": 1786.0,
           "extra": {
-            "elo_95ci": "+80/-49",
+            "elo_ci_95_band": "+80/-49",
             "improvability_pct": 9.207,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -756,7 +756,7 @@
           "organization": "Prior Labs",
           "score": 1780.0,
           "extra": {
-            "elo_95ci": "+87/-55",
+            "elo_ci_95_band": "+87/-55",
             "improvability_pct": 9.094,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -769,7 +769,7 @@
           "organization": "Amazon",
           "score": 1769.0,
           "extra": {
-            "elo_95ci": "+93/-67",
+            "elo_ci_95_band": "+93/-67",
             "improvability_pct": 8.499,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -782,7 +782,7 @@
           "organization": "LG AI Research",
           "score": 1748.0,
           "extra": {
-            "elo_95ci": "+69/-49",
+            "elo_ci_95_band": "+69/-49",
             "improvability_pct": 9.798,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -795,7 +795,7 @@
           "organization": "TabAbax",
           "score": 1674.0,
           "extra": {
-            "elo_95ci": "+73/-59",
+            "elo_ci_95_band": "+73/-59",
             "improvability_pct": 11.272,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -808,7 +808,7 @@
           "organization": "Prior Labs",
           "score": 1631.0,
           "extra": {
-            "elo_95ci": "+60/-47",
+            "elo_ci_95_band": "+60/-47",
             "improvability_pct": 11.825,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -821,7 +821,7 @@
           "organization": "Xiaomi",
           "score": 1590.0,
           "extra": {
-            "elo_95ci": "+58/-55",
+            "elo_ci_95_band": "+58/-55",
             "improvability_pct": 12.306,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -834,7 +834,7 @@
           "organization": "Prior Labs",
           "score": 1583.0,
           "extra": {
-            "elo_95ci": "+50/-38",
+            "elo_ci_95_band": "+50/-38",
             "improvability_pct": 13.089,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -847,7 +847,7 @@
           "organization": "Inria",
           "score": 1568.0,
           "extra": {
-            "elo_95ci": "+54/-51",
+            "elo_ci_95_band": "+54/-51",
             "improvability_pct": 12.58,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -860,7 +860,7 @@
           "organization": "Prior Labs",
           "score": 1567.0,
           "extra": {
-            "elo_95ci": "+55/-44",
+            "elo_ci_95_band": "+55/-44",
             "improvability_pct": 12.809,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -873,7 +873,7 @@
           "organization": "H2O.ai",
           "score": 1566.0,
           "extra": {
-            "elo_95ci": "+51/-52",
+            "elo_ci_95_band": "+51/-52",
             "improvability_pct": 13.213,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -886,7 +886,7 @@
           "organization": "Prior Labs",
           "score": 1533.0,
           "extra": {
-            "elo_95ci": "+50/-42",
+            "elo_ci_95_band": "+50/-42",
             "improvability_pct": 13.477,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -899,7 +899,7 @@
           "organization": "Layer 6 AI",
           "score": 1522.0,
           "extra": {
-            "elo_95ci": "+59/-39",
+            "elo_ci_95_band": "+59/-39",
             "improvability_pct": 14.313,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -912,7 +912,7 @@
           "organization": "Yandex Research",
           "score": 1517.0,
           "extra": {
-            "elo_95ci": "+35/-30",
+            "elo_ci_95_band": "+35/-30",
             "improvability_pct": 14.862,
             "type": "Neural Network",
             "hardware": "GPU",
@@ -925,7 +925,7 @@
           "organization": "Prior Labs",
           "score": 1504.0,
           "extra": {
-            "elo_95ci": "+49/-39",
+            "elo_ci_95_band": "+49/-39",
             "improvability_pct": 14.036,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -938,7 +938,7 @@
           "organization": "University of Technology Nuremberg",
           "score": 1492.0,
           "extra": {
-            "elo_95ci": "+94/-99",
+            "elo_ci_95_band": "+94/-99",
             "improvability_pct": 13.473,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -951,7 +951,7 @@
           "organization": "University of Stuttgart & Inria",
           "score": 1481.0,
           "extra": {
-            "elo_95ci": "+41/-42",
+            "elo_ci_95_band": "+41/-42",
             "improvability_pct": 15.168,
             "type": "Neural Network",
             "hardware": "GPU",
@@ -964,7 +964,7 @@
           "organization": "Layer 6 AI",
           "score": 1437.0,
           "extra": {
-            "elo_95ci": "+50/-42",
+            "elo_ci_95_band": "+50/-42",
             "improvability_pct": 16.184,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -977,7 +977,7 @@
           "organization": "Layer 6 AI",
           "score": 1435.0,
           "extra": {
-            "elo_95ci": "+52/-46",
+            "elo_ci_95_band": "+52/-46",
             "improvability_pct": 16.039,
             "type": "Foundation Model",
             "hardware": "GPU",
@@ -990,7 +990,7 @@
           "organization": "Yandex Research",
           "score": 1427.0,
           "extra": {
-            "elo_95ci": "+43/-35",
+            "elo_ci_95_band": "+43/-35",
             "improvability_pct": 16.289,
             "type": "Neural Network",
             "hardware": "GPU",
@@ -1003,7 +1003,7 @@
           "organization": "Yandex Research",
           "score": 1427.0,
           "extra": {
-            "elo_95ci": "+32/-30",
+            "elo_ci_95_band": "+32/-30",
             "improvability_pct": 16.413,
             "type": "Neural Network",
             "hardware": "GPU",
@@ -1016,7 +1016,7 @@
           "organization": null,
           "score": 1426.0,
           "extra": {
-            "elo_95ci": "+49/-53",
+            "elo_ci_95_band": "+49/-53",
             "improvability_pct": 16.243,
             "type": "Foundation Model",
             "hardware": "GPU",

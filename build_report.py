@@ -36,8 +36,8 @@ REPORT = HERE / "模型能力排行榜-Top30.md"
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 from source_registry import (  # noqa: E402
-    WINDOW_DEFAULT_MONTHS, in_window, latest_raw_stamp, months_ago, normalize_as_of,
-    parse_stamp, report_group_order, report_title as registry_title,
+    WINDOW_DEFAULT_MONTHS, assert_extra_keys_safe, in_window, latest_raw_stamp, months_ago,
+    normalize_as_of, parse_stamp, report_group_order, report_title as registry_title,
     source_notes, vendors,
 )
 # 数值展示精度（三档：价格自适应 / 整表 0–1 用 3 位 / 其余 1 位）
@@ -137,6 +137,8 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
         warnings.append(
             f"共 {len(short_tables)} 张真实小榜不足 30 行（均按全量收录，非截断）：{shown}{more}"
         )
+    # 公开面卫生：extra 键名/值命中 secret/DLP 形态即失败（详见 source_registry 的断言）
+    assert_extra_keys_safe(tables, "build_report")
     return tables, warnings, failed
 
 
@@ -144,6 +146,26 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
 #    build_task_matrix 共用唯一真源，与 ui/index.html 的 scoreFormatter 一一对应）──
 #   1. 价格类表 → 自适应；2. 整表分数 ∈ [-1,1] → 3 位小数；3. 其余 → 1 位小数
 #   名次/条数/票数/CI/参数/Δ 不走这里；CSV 导出保留 raw 原始精度。
+
+# ── 备注列（extra 的 `k=v`）白名单格式化 ──
+# 只处理实测「与 1 位小数主分数并列时明显刺眼」的三个键（QA 实测 4065 行 ≥4 位小数）：
+#   variance=23.69068122786196 → 2 位；raw_score=0.7783051 → 3 位；
+#   completion_price=0.0784 → 价格自适应档（与价格表主列同口径）。
+# 其余键（license / date / url / modalities / verified…）**一律原样**，
+# 避免把非数值字段或指标名当数字格式化。
+EXTRA_FMT = {
+    "variance": lambda v: f"{v:.2f}",
+    "raw_score": lambda v: f"{v:.3f}",
+    "completion_price": fmt_adaptive,
+}
+
+
+def _extra_val(key: str, val):
+    """备注列取值的展示格式：命中白名单的数值键按白名单档，其余原样返回。"""
+    f = EXTRA_FMT.get(key)
+    if f and isinstance(val, (int, float)) and not isinstance(val, bool):
+        return f(val)
+    return val
 
 
 def md_escape(s) -> str:
@@ -212,7 +234,7 @@ def table_to_markdown(tbl: dict, note_extra_limit: int = 3,
         extra = r.get("extra") or {}
         if isinstance(extra, dict):
             items = list(extra.items())[:note_extra_limit]
-            return "；".join(f"{k}={v}" for k, v in items if v not in (None, ""))
+            return "；".join(f"{k}={_extra_val(k, v)}" for k, v in items if v not in (None, ""))
         return str(extra)
 
     out.append("| # | 模型 | 机构 | 分数 | 备注 |")
@@ -511,6 +533,13 @@ def build_report(tables: list[dict], failed: list[dict], warnings: list[str],
         "**整表分数都落在 0–1 的表**用 **3 位小数**（如 Agent IPS 分 `0.191`，用 1 位会压成一片相同数字、看不出差别）。"
         "名次 / 条数 / 票数 / CI / 参数 / 相对 Δ 仍为整数或原语义；"
         "**未做任何单位换算**，完整原始精度见 `csv/` 导出。`—` 表示来源未提供该字段。"
+    )
+    out.append(
+        "4. **以下为已明示的精度例外**（其余一律 1 位）："
+        f"① **Spearman ρ** 保留 3 位（统计量，1 位会失真）；"
+        "② **备注列**只按白名单格式化三个键 —— `variance` 2 位、`raw_score` 3 位、"
+        "`completion_price` 价格自适应档，其余键（license / date / url / modalities 等）**原样不动**，"
+        "避免把非数值字段当数字处理。"
     )
     out.append(
         "4. 每类榜单取前 30 名；**原始榜单不足 30 个模型的**，全量收录并在该表「口径/说明」中写明实际数量。"

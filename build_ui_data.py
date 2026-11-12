@@ -44,8 +44,8 @@ OUT_JSON = UI / "data.json"
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 from source_registry import (  # noqa: E402
-    WINDOW_DEFAULT_MONTHS, extra_keep as registry_extra_keep, latest_raw_stamp,
-    months_ago, normalize_as_of, parse_stamp, ui_group_order, window_meta,
+    WINDOW_DEFAULT_MONTHS, assert_extra_keys_safe, extra_keep as registry_extra_keep,
+    latest_raw_stamp, months_ago, normalize_as_of, parse_stamp, ui_group_order, window_meta,
 )
 from task_routes import ROUTES as ROUTES_SINGLE_SOURCE  # noqa: E402  （派工场景唯一真源）
 from task_defs import TASKS as TASK_DEFS, compute_task, assert_ui_tasks_consistent  # noqa: E402  （任务定义唯一真源）
@@ -348,6 +348,8 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
     # 组内排序：官方基准按能力域名称、其余按 category_id，便于下拉浏览
     order = {gid: i for i, (gid, _, _) in enumerate(GROUP_ORDER)}
     tables.sort(key=lambda t: (order.get(t["group"], 99), t["id"] or ""))
+    # 公开面卫生：extra 键名/值命中 secret/DLP 形态即失败（详见 source_registry 的断言）
+    assert_extra_keys_safe(tables, "build_ui_data")
     return tables, group_meta, failed
 
 
