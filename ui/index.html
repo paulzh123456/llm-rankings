@@ -1642,16 +1642,20 @@ function signalLabel(s) {
 }
 function labelOf(o, base) { return (o ? enField(o, base || "label") : "") || ""; }
 /* ev 精简为 {b, r} 时，按 board id 从当前任务的 boards[] 反查名字 */
+function boardDisplay(b) {
+  if (!b) return "";
+  if (LANG === "en") return b.name_en || b.label || b.name || "";
+  return b.name || b.label || "";
+}
 function boardLabel(task, bid) {
   var list = (task && task.boards) || [];
-  for (var i = 0; i < list.length; i++) if (list[i].id === bid) return labelOf(list[i]);
+  for (var i = 0; i < list.length; i++) if (list[i].id === bid) return boardDisplay(list[i]);
   return bid;
 }
 function evLabel(task, e) {
   if (!e) return "";
-  var own = labelOf(e);
-  if (own) return own;
-  return boardLabel(task, e.b);
+  if (LANG === "en") return e.label_en || boardLabel(task, e.b);
+  return e.label || boardLabel(task, e.b);
 }
 function groupTables(gid) {
   return D.tables.filter(function (t) { return t.group === gid; }).length;
@@ -2444,7 +2448,7 @@ function windowTaskView(t) {
       if (r.r == null) return;
       var item = agg[r.m] || (agg[r.m] = { model: r.m, org: r.o, ranks: [], ev: [] });
       item.ranks.push(r.r);
-      item.ev.push({ b: b.id, label: labelOf(b), rank: r.r });
+      item.ev.push({ b: b.id, label: boardDisplay(b), rank: r.r });
     });
   });
   var multi = Object.keys(agg).map(function (k) { return agg[k]; })
@@ -2477,8 +2481,8 @@ function taskBoardList(boards) {
     var status = !b.ok ? '<span class="badge err">' + T("task.notIncluded") + '</span>'
       : (b.inWin ? '<span class="badge ok">' + T("task.inWin") + '</span>' : '<span class="badge warn">' + T("task.outWin") + '</span>');
     return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eef0f6">' +
-      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(labelOf(b)) + "</span>" +
-      "<div class='small muted' style='margin-top:2px'>" + esc(b.name) + "</div></div>" +
+      "<div style='flex:1;min-width:0'><span class='chip ev' data-board='" + esc(b.id) + "'>" + esc(boardDisplay(b)) + "</span>" +
+      (LANG === "en" && !b.name_en ? "" : "<div class='small muted' style='margin-top:2px'>" + esc(LANG === "en" ? (b.name_en || "") : (b.name || "")) + "</div>") + "</div>" +
       status + "<span class='small muted'>" + esc(dateFmt(b.as_of)) + "</span></div>";
   }).join("") || '<div class="muted">' + T("task.noBoards") + "</div>";
 }
