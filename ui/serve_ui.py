@@ -27,6 +27,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -60,6 +61,9 @@ ALLOWED_HOSTS = set(LOOPBACK_HOSTS) | set(PUBLIC_HOSTS)
 # 公开面静态文件**正向白名单**：只放行只读浏览必需的三个文件 + preview 截图
 PUBLIC_STATIC_FILES = {"index.html", "data.js", "data.json"}
 PUBLIC_STATIC_PREFIX = "preview/"
+# 单表 rows 分片（§9.4 ④）：只放行 ui/data/rows/<安全文件名>.js，见 _public_static_allowed
+PUBLIC_ROWS_PREFIX = "data/rows/"
+PUBLIC_ROWS_NAME_RX = re.compile(r"[A-Za-z0-9._-]+\.js")
 # 品牌资源（页头 logo / favicon）：两种模式都放行图片，非图片仍 404
 PUBLIC_ASSET_PREFIX = "assets/"
 PUBLIC_ASSET_EXTS = (".png", ".ico", ".svg")
@@ -70,6 +74,12 @@ def _public_static_allowed(rel: str) -> bool:
         return True
     if rel.startswith(PUBLIC_STATIC_PREFIX) and rel.lower().endswith(".png"):
         return True
+    # ui/data/rows/*.js：仅一级、仅合法文件名（无子目录、无 ..、必须 .js）。
+    # 越界路径已由调用方 relative_to(HERE) 拦掉，这里再收窄一层。
+    if rel.startswith(PUBLIC_ROWS_PREFIX):
+        rest = rel[len(PUBLIC_ROWS_PREFIX):]
+        return (bool(rest) and "/" not in rest and ".." not in rest
+                and PUBLIC_ROWS_NAME_RX.fullmatch(rest) is not None)
     # ui/assets/：仅放行图片（png/ico/svg）；.js/.json/.md 等一律 404
     return (rel.startswith(PUBLIC_ASSET_PREFIX)
             and rel.lower().endswith(PUBLIC_ASSET_EXTS))

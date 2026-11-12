@@ -41,6 +41,7 @@ RAW = HERE / "raw"
 UI = HERE / "ui"
 OUT_JS = UI / "data.js"
 OUT_JSON = UI / "data.json"
+ROWS_DIR = UI / "data" / "rows"   # §9.4 ② 单表 rows 分片目录
 
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
@@ -1337,10 +1338,72 @@ def assert_en_fields(data: dict) -> None:
     print(f"  ✓ EN 字段断言通过：{len(data['tables'])} 表 / {len(data['tasks'])} 任务 / "
           f"{len(data['routes'])} 派工，非空且无 CJK")
 
+def _write_split(data: dict) -> dict:
+    """§9.4 ②：把 tables[].rows 拆成 ui/data/rows/<id>.js（单表懒加载）。
+
+    - core 的每张表保留除 `rows` 外的全部字段，并加 `rowsFile` 指针；
+    - 分片脚本 append 到 `window.__LLM_DATA__.tables`，保持前端消费形状不变；
+    - 文件名 = 表 id 的安全化版本（仅 [A-Za-z0-9._-]），构建期断言唯一且安全；
+    - 幂等：内容确定，且清理本目录内本次未产出的 *.js（只在 ui/data/rows 下）。
+    """
+    ROWS_DIR.mkdir(parents=True, exist_ok=True)
+    used: set[str] = set()
+    produced: set[str] = set()
+    core_tables: list[dict] = []
+    total_rows = 0
+    for idx, t in enumerate(data["tables"]):
+        cid = str(t.get("id") or f"table-{idx}")
+        safe = re.sub(r"[^A-Za-z0-9._-]+", "_", cid).strip("_") or f"table-{idx}"
+        name = f"{safe}.js"
+        n = 2
+        while name in used:
+            name = f"{safe}-{n}.js"
+            n += 1
+        used.add(name)
+        if not re.fullmatch(r"[A-Za-z0-9._-]+\.js", name):
+            raise SystemExit(f"[split] 分片文件名不安全：{name!r}")
+        chunk = dict(t)
+        rows = chunk.get("rows") or []
+        total_rows += len(rows)
+        core = {k: v for k, v in t.items() if k != "rows"}
+        core["rowsFile"] = f"data/rows/{name}"
+        core_tables.append(core)
+        body = ("/* 自动生成：单表 rows 分片（§9.4 ②），不要手工编辑 */\n"
+                "(function(){var D=window.__LLM_DATA__=window.__LLM_DATA__||{};"
+                "D.tables=D.tables||[];D.tables.push("
+                + json.dumps(chunk, ensure_ascii=False, separators=(",", ":"))
+                + ");})();\n")
+        (ROWS_DIR / name).write_text(body, encoding="utf-8")
+        produced.add(name)
+
+    root = ROWS_DIR.resolve()
+    for p in ROWS_DIR.glob("*.js"):
+        if p.resolve().parent != root:      # 绝不碰目录外文件
+            raise SystemExit(f"[split] 拒绝删除目录外文件：{p}")
+        if p.name not in produced:
+            p.unlink()
+
+    expected = data["meta"]["stats"]["n_rows"]
+    if total_rows != expected:
+        raise SystemExit(f"[split] 分片行数 {total_rows} ≠ stats.n_rows {expected}")
+    if [c["id"] for c in core_tables] != [t.get("id") for t in data["tables"]]:
+        raise SystemExit("[split] core 表顺序/集合与源不一致")
+
+    out = dict(data)
+    out["tables"] = core_tables
+    out["meta"] = dict(data["meta"])
+    out["meta"]["rowsSplit"] = True
+    out["meta"]["rowsBase"] = "data/rows/"
+    print(f"  ✓ 分片断言通过：{len(produced)} 个分片 / 合计 {total_rows} 行 = stats.n_rows")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="重建 ui/data.js")
     ap.add_argument("--stamp", default=None,
                     help="meta.generated_at（ISO）；默认取 raw/ 最新 generated_at（M4：不拉数据则不推进）")
+    ap.add_argument("--split", action="store_true",
+                    help="§9.4②：data.js 输出 core（tables 不含 rows）+ ui/data/rows/<id>.js 单表分片；data.json 仍全量")
     a = ap.parse_args(argv)
     stamp = parse_stamp(a.stamp) if a.stamp else latest_raw_stamp()
     if a.stamp and stamp is None:
@@ -1392,16 +1455,21 @@ def main(argv: list[str] | None = None) -> int:
     report_dupe_board_rows(by_id)
     assert_en_fields(data)
 
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    OUT_JS.write_text(
-        "/* 自动生成：uv run build_ui_data.py —— 请勿手工编辑 */\n"
-        f"window.__LLM_DATA__ = {payload};\n",
-        encoding="utf-8",
-    )
-    OUT_JSON.write_text(payload, encoding="utf-8")
+    full_payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    # data.json 始终是全量（QA/工具的对账基线）；data.js 可选 core+分片（§9.4 ②）
+    OUT_JSON.write_text(full_payload, encoding="utf-8")
+    js_data = _write_split(data) if a.split else data
+    payload = full_payload if not a.split else json.dumps(js_data, ensure_ascii=False, separators=(",", ":"))
+    header = ("/* 自动生成：uv run build_ui_data.py%s —— 请勿手工编辑 */\n"
+              % (" --split" if a.split else ""))
+    OUT_JS.write_text(header + f"window.__LLM_DATA__ = {payload};\n", encoding="utf-8")
     st = data["meta"]["stats"]
-    print(f"已写 {OUT_JS}（{OUT_JS.stat().st_size / 1024:.0f} KB）")
+    print(f"已写 {OUT_JS}（{OUT_JS.stat().st_size / 1024:.0f} KB{'，core' if a.split else ''}）")
     print(f"已写 {OUT_JSON}")
+    if a.split:
+        chunks = sorted(ROWS_DIR.glob("*.js"))
+        print(f"已写 {len(chunks)} 个单表分片到 {ROWS_DIR}"
+              f"（最大 {max((p.stat().st_size for p in chunks), default=0) / 1024:.0f} KB）")
     print(f"  榜单 {st['n_tables']} 张 / 条目 {st['n_rows']} 条 / 模型 {st['n_models']} 个 / "
           f"来源 {st['n_sources']} 个 / 陈旧榜 {st['stale_tables']} 张 / 失败来源 {st['n_failed']} 个")
     for g in st["by_group"]:
