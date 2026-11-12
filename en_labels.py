@@ -31,6 +31,14 @@ import re
 
 CJK_RX = re.compile(r"[\u4e00-\u9fff]")
 CJK_RUN = re.compile(r"[\u4e00-\u9fff]+")
+# 相邻重复词（大小写不敏感，保留首词的写法）：
+# 中文名里「英语」+ 括号里的英文原词会拼出 `Main Board English English`，
+# 中文「综合」+ 括号「Overall」会拼出 `Text Overall Overall`——统一折叠。
+DUP_WORD_RX = re.compile(r"\b([A-Za-z][A-Za-z0-9]*)((?:\s+\1)+)\b", re.IGNORECASE)
+
+
+def _collapse_dup_words(text: str) -> str:
+    return DUP_WORD_RX.sub(r"\1", text)
 # 表名切段分隔符（与 dump 统计一致：·—（）()、,，/| 与 2+ 空格）
 SPLIT_RX = re.compile(r"([·—（）()、,，/|]+|\s{2,})")
 
@@ -357,7 +365,7 @@ def name_en(cid: str, name: str | None) -> str:
         else:
             out.append(_replace_segments(part))
     text = re.sub(r"\s{2,}", " ", "".join(out)).strip(" ·—-")
-    return text
+    return _collapse_dup_words(text)
 
 
 def has_cjk(text: str | None) -> bool:
