@@ -306,7 +306,7 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
                    "OpenRouter lowercase slugs); cross-source matching is heuristic — "
                    "**an unmatched name does not mean the source lacks the model**; raw names are "
                    "shown for manual checks. This view lists attributes side by side, it does not "
-                   "combine rankings. Spearman is computed only for same-benchmark HF x LLM Stats "
+                   "combine rankings. Spearman is computed only for same-benchmark HF × LLM Stats "
                    "pairs; Artificial Analysis and Design Arena use different scales and are not "
                    "correlated with HF/LS benchmarks."),
         },
