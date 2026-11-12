@@ -212,3 +212,17 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
 - 公网断言：`/` 200（tmeet 标记）、`/llm-rankings/` 200、`/api/ping` 200 readonly、`/api/status` 404、`POST /api/update` 404、`/data.js` 200、`/serve_ui.py` 404、`/README.md` 404、`preview/01-capability-top30.png` 200
 - 本地 8765 回归：ping 仍含 `pid=9`，本地 compose 未动
 - Funnel 未改动：`/` → 127.0.0.1:8787（tmeet），`/llm-rankings` → 127.0.0.1:8765
+
+## 14. R14 云端同步（分片 + 前端修复，2026-11-13 02:40 CST）
+
+触发：QA R14 验收 Pass（Frontend `7461432`），用户批准同步云端。
+
+- HEAD：`ec32fc9`（含 `7461432` UI 修复、`7d46014` norm_bases、`2985960` 分片 loader）
+- 打包方式：先 `uv run build_ui_data.py --split` → core **1,650,646 B** + **318** 个 `ui/data/rows/*.js`；再 build 镜像；构建完成后恢复本地默认全量 `ui/data.js`（**8,677,087 B / `15F5B31B`**），本地 8765 不受影响
+- 镜像：`llm-rankings-ui:cloud-20261113-ec32fc9`；`docker save` tar **157.60MB**，SHA256 `FDBFBD989AD07D8F6A090D8A928549097D0ACF2B6ABEE0E51F542AA2EFA412CE`
+- 服务器 `sha256sum` 一致；`docker load` → `Loaded image: llm-rankings-ui:cloud-20261113-ec32fc9`；`docker compose up -d --force-recreate` → **Up (healthy)**，`127.0.0.1:8765`
+- 镜像内：core `1,650,646 B`、chunks `318`、`raw=NO`、`docs=NO`，无数据源 key env，`Mounts=[]`
+- 公网响应头：`Server: llm-rankings-ui/2.1.0`（无 Python）、`Content-Encoding: gzip`、`Content-Length: 286112`、`Vary: Accept-Encoding`、`X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`；单 chunk gzip `2,310 B`
+- 公网断言：`/` 200；`/llm-rankings/` 200；`/api/ping` 200 `readonly:true`；`/api/status` 404；`POST /api/update` 404；`/data.js` 200；`/serve_ui.py`、`/README.md` 404
+- **公网真实首屏**（Playwright，Funnel HTTPS）：`responseStart 118ms`、`DOMContentLoaded 210ms`、`loadEvent 876ms`；core transfer **286,412 B**，初始 **5** 个 chunk transfer 合计 **69,071 B**，`rowsSplit=true`、`tables=318`、console **0 errors / 0 warnings**
+- Funnel 未改动：`/` → tmeet 8787，`/llm-rankings` → 8765；旧镜像 `cloud-20261112-39bd649` 保留作回滚
