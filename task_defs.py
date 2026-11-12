@@ -43,6 +43,8 @@ import re
 import sys
 from pathlib import Path
 
+from display_fmt import display_model_name
+
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
 MD = HERE / "任务场景Top30.md"
@@ -260,7 +262,8 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
             else:
                 board_dupes[cid] = board_dupes.get(cid, 0) + 1
         for model, info in best.items():
-            item = agg.setdefault(model, {"model": model, "org": info["org"],
+            item = agg.setdefault(model, {"model": display_model_name(model, info["org"]),
+                                          "org": info["org"],
                                           "ranks": [], "ev": []})
             item["ranks"].append(info["rank"])
             # ev 只留 (榜 cid, 该榜名次)：榜名由前端按 cid 查 tasks[].boards[]，

@@ -46,6 +46,7 @@ from display_fmt import (  # noqa: E402,F401
     fmt_adaptive, fmt_score, fmt_score3, is_price_table, score_formatter, table_all_below_one,
     display_model_name,
 )
+from model_norm import norm_model as _norm_model  # noqa: E402  （归一化唯一真源）
 
 TZ = timezone(timedelta(hours=8))
 
@@ -377,16 +378,6 @@ def build_headlines(tables: list[dict]) -> str:
     out.append(f"（速览覆盖 {used}/{len(HEADLINES)} 个维度；未收录的维度见「附录 A」或下文各章节。）")
     out.append("")
     return "\n".join(out)
-
-
-def _norm_model(name) -> str:
-    import re
-    s = str(name or "").strip().lower()
-    if "/" in s:
-        s = s.rsplit("/", 1)[-1]
-    s = re.sub(r":.*$", "", s)          # 端点变体 :free / :batch（与 build_ui_data 同口径）
-    s = re.sub(r"\(.*?\)", "", s)
-    return re.sub(r"[^a-z0-9]+", "", s)
 
 
 def _spearman(xs: list[float], ys: list[float]):

@@ -157,7 +157,7 @@
 
 ## 多源对照：Hugging Face × LLM Stats × OpenRouter
 
-> **三源覆盖度（全量口径，不受上方时间窗口约束）**：HF **883** 个模型 / LLM Stats **326** 个 / OpenRouter **380** 个模型（469 条目录条目）。两源共有 HF∩LS **157**、HF∩OR **160**、LS∩OR **149**、三源共同 **113** 个。
+> **三源覆盖度（全量口径，不受上方时间窗口约束）**：HF **864** 个模型 / LLM Stats **323** 个 / OpenRouter **371** 个模型（469 条目录条目）。两源共有 HF∩LS **164**、HF∩OR **158**、LS∩OR **150**、三源共同 **116** 个。
 >
 > **本章只对「同一基准」的 HF × LLM Stats 配对计算 ρ**（下表 15 组）。OpenRouter 侧是 Artificial Analysis 三指数 + Design Arena + 价格目录，与 HF 侧没有同一基准可配对——跨基准算 ρ 属伪结论，故不纳入；跨源并列属性见界面「多源对照」页（同一模型在三源的表现并列展示，不合成排名）。**模型名匹配是启发式归一化，未匹配 ≠ 该源没有该模型。**
 
@@ -166,19 +166,19 @@
 
 | 对照基准 | HF 模型数 | LLM Stats 模型数 | 共同模型 | Spearman ρ | 数据日期（HF / LS） |
 |---|---:|---:|---:|---:|---|
-| SWE-Bench Verified | 30 | 30 | 8 | 0.738 | 2026-11-11 / 2026-11-11 |
+| SWE-Bench Verified | 30 | 30 | 9 | 0.717 | 2026-11-11 / 2026-11-11 |
 | SWE-Bench Pro | 30 | 30 | 9 | 1.000 | 2026-11-11 / 2026-11-11 |
-| SWE-Bench Multilingual | 30 | 30 | 10 | 1.000 | 2026-11-11 / 2026-11-11 |
+| SWE-Bench Multilingual | 30 | 30 | 11 | 0.909 | 2026-11-11 / 2026-11-11 |
 | Terminal-Bench 2.1 | 30 | 30 | 10 | 0.988 | 2026-11-11 / 2026-11-11 |
-| DeepSWE（同族） | 30 | 30 | 5 | 1.000 | 2026-11-11 / 2026-11-11 |
+| DeepSWE（同族） | 29 | 29 | 4 | 1.000 | 2026-11-11 / 2026-11-11 |
 | GPQA | 30 | 30 | 8 | 1.000 | 2026-11-11 / 2026-11-11 |
-| MMLU-Pro | 29 | 28 | 10 | 1.000 | 2026-11-11 / 2026-11-11 |
-| Humanity's Last Exam | 30 | 30 | 9 | 0.750 | 2026-11-11 / 2026-11-11 |
+| MMLU-Pro | 28 | 28 | 11 | 0.973 | 2026-11-11 / 2026-11-11 |
+| Humanity's Last Exam | 29 | 30 | 10 | 0.745 | 2026-11-11 / 2026-11-11 |
 | AIME 2026 | 30 | 28 | 11 | 0.945 | 2026-11-11 / 2026-11-11 |
 | MMMU-Pro | 13 | 30 | 3 | 1.000 | 2026-11-11 / 2026-11-11 |
-| 编程能力（偏好 vs 综合，口径不同） | 26 | 28 | 11 | 0.245 | 2026-11-09 / 2026-11-11 |
+| 编程能力（偏好 vs 综合，口径不同） | 26 | 27 | 12 | 0.245 | 2026-11-09 / 2026-11-11 |
 | Toolathlon（工具编排） | 18 | 30 | 7 | 0.750 | 2026-11-11 / 2026-11-11 |
-| Terminal-Bench 2.0 | 29 | 30 | 7 | 1.000 | 2026-11-11 / 2026-11-11 |
+| Terminal-Bench 2.0 | 29 | 30 | 8 | 1.000 | 2026-11-11 / 2026-11-11 |
 | ScreenSpot Pro（GUI 定位） | 30 | 27 | 7 | 1.000 | 2026-11-11 / 2026-11-11 |
 | GSM8K | 28 | 30 | 2 | — | 2026-11-11 / 2026-11-11 |
 
@@ -186,13 +186,14 @@
 
 - HF 榜：代码与软件工程·SWE-bench/SWE-bench_Verified（30 个模型，2026-11-11）
 - LLM Stats 榜：LLM Stats 基准榜 · SWE-Bench Verified（30 个模型，2026-11-11）
-- 共同模型：8 个；Spearman ρ = 0.738
+- 共同模型：9 个；Spearman ρ = 0.717
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
 | MiniMaxAI/MiniMax-M3 | 7 | 80.5 | 13 | 80.5 | -6 |
 | moonshotai/Kimi-K2.6 | 8 | 80.2 | 16 | 80.2 | -8 |
 | thinkingmachines/Inkling-Small | 9 | 80.2 | 15 | 80.2 | -6 |
+| deepseek-ai/DeepSeek-V4-Flash | 10 | 79.0 | 23 | 78.6 | -13 |
 | XiaomiMiMo/MiMo-V2.5-Pro | 12 | 78.9 | 21 | 78.9 | -9 |
 | tencent/Hy3 | 14 | 78.0 | 24 | 78.0 | -10 |
 | zai-org/GLM-5 | 15 | 77.8 | 27 | 77.8 | -12 |
@@ -221,7 +222,7 @@
 
 - HF 榜：代码与软件工程·SWE-bench/SWE-bench_Multilingual（30 个模型，2026-11-11）
 - LLM Stats 榜：LLM Stats 基准榜 · SWE-Bench Multilingual（30 个模型，2026-11-11）
-- 共同模型：10 个；Spearman ρ = 1.000
+- 共同模型：11 个；Spearman ρ = 0.909
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -230,6 +231,7 @@
 | moonshotai/Kimi-K2.6 | 9 | 76.7 | 15 | 76.7 | -6 |
 | MiniMaxAI/MiniMax-M2.7 | 10 | 76.5 | 16 | 76.5 | -6 |
 | tencent/Hy3 | 12 | 75.8 | 18 | 75.8 | -6 |
+| deepseek-ai/DeepSeek-V4-Flash | 15 | 73.3 | 28 | 70.2 | -13 |
 | moonshotai/Kimi-K2.5 | 16 | 73.0 | 22 | 73.0 | -6 |
 | inclusionAI/Ling-3.0-flash | 17 | 72.4 | 24 | 72.4 | -7 |
 | XiaomiMiMo/MiMo-V2-Flash | 18 | 71.7 | 26 | 71.7 | -8 |
@@ -257,13 +259,12 @@
 
 ### DeepSWE（同族）
 
-- HF 榜：代码与软件工程·datacurve/deep-swe（30 个模型，2026-11-11）
-- LLM Stats 榜：LLM Stats 基准榜 · DeepSWE 1.1（30 个模型，2026-11-11）
-- 共同模型：5 个；Spearman ρ = 1.000
+- HF 榜：代码与软件工程·datacurve/deep-swe（29 个模型，2026-11-11）
+- LLM Stats 榜：LLM Stats 基准榜 · DeepSWE 1.1（29 个模型，2026-11-11）
+- 共同模型：4 个；Spearman ρ = 1.000
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
-| deepseek-ai/DeepSeek-V4.1-Flash-1017 | 2 | 77.0 | 4 | 77.0 | -2 |
 | deepseek-ai/DeepSeek-V4.1-Flash | 4 | 74.2 | 10 | 74.2 | -6 |
 | MiniMaxAI/MiniMax-M3.1-Flash | 5 | 73.7 | 12 | 73.7 | -7 |
 | moonshotai/Kimi-K3 | 10 | 67.5 | 21 | 69.0 | -11 |
@@ -288,9 +289,9 @@
 
 ### MMLU-Pro
 
-- HF 榜：科学与知识·TIGER-Lab/MMLU-Pro（29 个模型，2026-11-11）
+- HF 榜：科学与知识·TIGER-Lab/MMLU-Pro（28 个模型，2026-11-11）
 - LLM Stats 榜：LLM Stats 基准榜 · MMLU-Pro（28 个模型，2026-11-11）
-- 共同模型：10 个；Spearman ρ = 1.000
+- 共同模型：11 个；Spearman ρ = 0.973
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -298,18 +299,19 @@
 | Qwen/Qwen3.5-397B-A17B | 5 | 87.8 | 6 | 87.8 | -1 |
 | moonshotai/Kimi-K2.5 | 7 | 87.1 | 8 | 87.1 | -1 |
 | Qwen/Qwen3.5-122B-A10B | 10 | 86.7 | 11 | 86.7 | -1 |
+| deepseek-ai/DeepSeek-V4-Flash | 13 | 86.4 | 12 | 86.4 | +1 |
 | Qwen/Qwen3.6-27B | 14 | 86.2 | 14 | 86.2 | +0 |
 | Qwen/Qwen3.5-27B | 16 | 86.1 | 16 | 86.1 | +0 |
 | Qwen/Qwen3.6-35B-A3B | 18 | 85.2 | 19 | 85.2 | -1 |
-| deepseek-ai/DeepSeek-R1-0528 | 19 | 85.0 | 22 | 85.0 | -3 |
 | XiaomiMiMo/MiMo-V2-Flash | 20 | 84.9 | 26 | 84.9 | -6 |
 | zai-org/GLM-4.5 | 21 | 84.6 | 28 | 84.6 | -7 |
+| deepseek-ai/DeepSeek-R1 | 24 | 84.0 | 22 | 85.0 | +2 |
 
 ### Humanity's Last Exam
 
-- HF 榜：科学与知识·cais/hle（30 个模型，2026-11-11）
+- HF 榜：科学与知识·cais/hle（29 个模型，2026-11-11）
 - LLM Stats 榜：LLM Stats 基准榜 · Humanity's Last Exam（30 个模型，2026-11-11）
-- 共同模型：9 个；Spearman ρ = 0.750
+- 共同模型：10 个；Spearman ρ = 0.745
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -322,6 +324,7 @@
 | moonshotai/Kimi-K2.5 | 18 | 50.2 | 26 | 50.2 | -8 |
 | Qwen/Qwen3.5-27B | 19 | 48.5 | 28 | 48.5 | -9 |
 | Qwen/Qwen3.5-122B-A10B | 24 | 47.5 | 30 | 47.5 | -6 |
+| moonshotai/Kimi-K2-Thinking | 26 | 44.9 | 24 | 51.0 | +2 |
 
 ### AIME 2026
 
@@ -358,8 +361,8 @@
 ### 编程能力（偏好 vs 综合，口径不同）
 
 - HF 榜：LMArena 文本·主榜·编程(Coding)（26 个模型，2026-11-09）
-- LLM Stats 榜：LLM Stats 综合榜 · 代码与软件工程（28 个模型，2026-11-11）
-- 共同模型：11 个；Spearman ρ = 0.245
+- LLM Stats 榜：LLM Stats 综合榜 · 代码与软件工程（27 个模型，2026-11-11）
+- 共同模型：12 个；Spearman ρ = 0.245
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -372,6 +375,7 @@
 | Muse Wonder (Max) | 12 | 1517.4 | 13 | 40.4 | -1 |
 | Muse Spark 1.3 (Max) | 16 | 1507.9 | 18 | 39.0 | -2 |
 | Kimi K3 (Max) | 18 | 1505.5 | 15 | 40.0 | +3 |
+| DeepSeek-V4.1-Flash-20260910 (Max) | 20 | 1503.4 | 16 | 39.8 | +4 |
 | Claude Sonnet 5.5 (xHigh) | 25 | 1500.2 | 3 | 47.1 | +22 |
 | GLM-5.3 (Max) | 26 | 1499.0 | 17 | 39.1 | +9 |
 
@@ -395,7 +399,7 @@
 
 - HF 榜：终端与技能 Agent·harborframework/terminal-bench-2.0（29 个模型，2026-11-11）
 - LLM Stats 榜：LLM Stats 基准榜 · Terminal-Bench 2.0（30 个模型，2026-11-11）
-- 共同模型：7 个；Spearman ρ = 1.000
+- 共同模型：8 个；Spearman ρ = 1.000
 
 | 模型 | HF 名次 | HF 分数 | LLM Stats 名次 | LLM Stats 分数 | Δ名次 |
 |---|---:|---:|---:|---:|---:|
@@ -405,6 +409,7 @@
 | XiaomiMiMo/MiMo-V2.5 | 7 | 65.8 | 16 | 65.8 | -9 |
 | Qwen/Qwen3.6-27B | 8 | 59.3 | 21 | 59.3 | -13 |
 | MiniMaxAI/MiniMax-M2.7 | 9 | 57.0 | 26 | 57.0 | -17 |
+| deepseek-ai/DeepSeek-V4-Flash | 10 | 56.9 | 28 | 56.6 | -18 |
 | zai-org/GLM-5 | 13 | 52.4 | 29 | 56.2 | -16 |
 
 ### ScreenSpot Pro（GUI 定位）

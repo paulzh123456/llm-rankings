@@ -716,7 +716,7 @@
 - Gemini 2.5 Pro Preview 06-05（llmstats_bench_aider_polyglot#2）
 - Kimi K2 0905（llmstats_bench_humaneval#2）
 - Claude 3.5 Sonnet（llmstats_bench_humaneval#3）
-- o3（llmstats_bench_aider_polyglot#3）
+- o3 (OpenAI)（llmstats_bench_aider_polyglot#3）
 
 ---
 
@@ -912,7 +912,7 @@
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Kimi K2 Instruct（llmstats_bench_gsm8k#2）
-- o1（llmstats_bench_gsm8k#3）
+- o1 (OpenAI)（llmstats_bench_gsm8k#3）
 
 ---
 
@@ -1168,7 +1168,7 @@
 | # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |
 |---:|---|---:|---:|---|
 | 1 | Ling 3.0 Flash Fin | 2.3 | 3 | llmstats_bench_finance_agent_v2#1 · llmstats_rank_finance#5 · llmstats_bench_tau3_banking#1 |
-| 2 | o1 | 2.5 | 2 | llmstats_bench_math#2 · llmstats_bench_gsm8k#3 |
+| 2 | o1 (OpenAI) | 2.5 | 2 | llmstats_bench_math#2 · llmstats_bench_gsm8k#3 |
 | 3 | Qwen3.5-397B-A17B | 3.5 | 2 | llmstats_rank_finance#2 · llmstats_rank_economics#5 |
 | 4 | Qwen3.7 Max | 4.2 | 4 | llmstats_bench_finance_agent_v2#10 · llmstats_rank_finance#1 · llmstats_rank_math#5 · llmstats_rank_economics#1 |
 | 5 | Claude Fable 5 | 6.5 | 2 | llmstats_bench_finance_agent_v2#4 · llmstats_rank_math#9 |

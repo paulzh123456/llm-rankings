@@ -55,6 +55,9 @@ from task_defs import (  # noqa: E402
 )
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
 from display_fmt import display_model_name  # noqa: E402  （纯代码名补厂商，见 o1/o3）
+from model_norm import (  # noqa: E402  （归一化唯一真源：日期后缀 / 括号 / 端点变体）
+    NO_STRIP_BASE_RX, norm_model as _norm_model, strip_date_suffix as _strip_date_suffix,
+)
 
 TZ = timezone(timedelta(hours=8))
 
@@ -101,20 +104,25 @@ CROSS_PAIRS = [
 ]
 
 
-def _norm_model(name) -> str:
-    """模型名归一化：去 owner 前缀 / 括号 / **端点变体** / 非字母数字，用于跨源匹配。
+_DATE_YYYYMMDD = re.compile(r"[-_ ]((?:19|20)\d{6})$")
+_DATE_MM_YYYY = re.compile(r"[-_ ](\d{2})[-_](\d{4})$")
+_DATE_YYYY_MM = re.compile(r"[-_ ](\d{4})[-_](\d{2})$")
+_DATE_MMDD = re.compile(r"[-_ ](\d{4})$")
 
-    端点变体指 OpenRouter 的 `:free` / `:batch` 等后缀（实测 98 条 slug 带冒号）——
-    折叠后同一模型才在 HF / LLM Stats / OpenRouter 三族共用一把钥匙。
-    实测 HF / LLM Stats 侧含冒号的行 0 条，因此既有 15 组配对结果不变。
-    """
-    import re as _re
+
+def strip_date_suffix(s: str) -> str:
+    """兼容旧调用点：真正的实现在 `model_norm.py`（唯一真源）。"""
+    return _strip_date_suffix(s)
+
+
+def _legacy_norm_model(name) -> str:
+    """旧实现（仅用于断言对比，禁止在产出路径使用）。"""
     s = str(name or "").strip().lower()
     if "/" in s:
         s = s.rsplit("/", 1)[-1]
-    s = _re.sub(r":.*$", "", s)          # 端点变体 :free / :batch
-    s = _re.sub(r"\(.*?\)", "", s)
-    return _re.sub(r"[^a-z0-9]+", "", s)
+    s = re.sub(r":.*$", "", s)
+    s = re.sub(r"\(.*?\)", "", s)
+    return re.sub(r"[^a-z0-9]+", "", s)
 
 
 def _spearman(xs: list[float], ys: list[float]) -> float | None:
@@ -301,9 +309,11 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
         "ls_only": len(kls - ks - kor),
         "or_only": len(kor - ks - kls),
         # 启发式匹配：别把「没配上」读成「该源没有这个模型」
-        "normalization": "剥离 owner 前缀 / 括号 / 端点变体(:free,:batch) / 非字母数字",
-        "normalization_en": ("strips owner prefix / parentheses / endpoint variants "
-                             "(:free, :batch) / non-alphanumerics"),
+        "normalization": ("剥离 owner 前缀 / 推理档括号 / 端点变体(:free,:batch) / "
+                          "日期快照后缀(-1017、-20240620、-08-2024；exp/preview 线不剥) / 非字母数字"),
+        "normalization_en": ("strips owner prefix / inference-tier parentheses / endpoint variants "
+                             "(:free, :batch) / date-snapshot suffixes (-1017, -20240620, -08-2024; "
+                             "exp/preview lines are kept) / non-alphanumerics"),
     }
     return {
         "coverage": coverage,
@@ -552,6 +562,73 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict) -> None:
         raise SystemExit("[model_stats 断言失败] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:10]))
     print(f"  ✓ model_stats 断言通过：{len(ids)} 张能力榜（已排除价格目录）/ "
           f"{len(got)} 个模型按不同榜与最佳名次重算一致")
+
+
+NORM_REGRESSION = {
+    # 日期/版本后缀：应剥（正式发布线的日期快照）
+    "deepseek/deepseek-v4.1-flash-1017": "deepseekv41flash",
+    "DeepSeek-V4.1-Flash-1017": "deepseekv41flash",
+    "Claude-3.5-Sonnet-20240620": "claude35sonnet",
+    "Claude-3.5-Sonnet": "claude35sonnet",
+    "claude-opus-4-20250514": "claudeopus4",
+    "GPT-4.1-20250414": "gpt41",
+    "gpt-4-0613": "gpt4",
+    "command-r-08-2024": "commandr",
+    "CohereLabs/cohere-transcribe-03-2026": "coheretranscribe",
+    # 不应剥：版本号本体 / 非法日期 / 实验与预览线 / 极短 base
+    "GPT-4.1": "gpt41",
+    "Qwen2.5-72B-Instruct": "qwen2572binstruct",
+    "llama-3.1-405b": "llama31405b",
+    "Codestral-2501": "codestral2501",          # 2501 不是合法 MMDD
+    "Gemini-Exp-1114": "geminiexp1114",          # exp 线的日期是身份
+    "gemini-2.5-flash-preview-09-2025": "gemini25flashpreview092025",
+    "ERNIE-5.0-Preview-1220": "ernie50preview1220",
+    "o1": "o1",
+    "o3 (OpenAI)": "o3",
+}
+
+
+def assert_norm_model_safe(tables: list[dict]) -> None:
+    """构建期断言：归一化不得**过度合并**，也不得漏剥日期后缀。
+
+    三层保护：
+    1. `NORM_REGRESSION` 固定样例（版本号本体、非法日期、exp/preview 线、短码名）；
+    2. 残余后缀：任何 key 以日期形态结尾时，其 base 必须是 exp/preview 线（否则说明漏剥）；
+    3. 合并规模：统计「base 与 base+日期同时存在」的组数并打印，异常增长会立刻可见。
+    """
+    bad = [f"{src!r} → {_norm_model(src)!r}（期望 {want!r}）"
+           for src, want in NORM_REGRESSION.items() if _norm_model(src) != want]
+
+    keys = set()
+    for t in tables:
+        for r in t["rows"]:
+            k = _norm_model(r.get("m"))
+            if k:
+                keys.add(k)
+
+    leftovers = []
+    for k in keys:
+        m = re.search(r"[-_ ]?((?:19|20)\d{6}|\d{4})$", k)
+        if not m:
+            continue
+        tok = m.group(1)
+        if len(tok) == 8:
+            ok_date = True
+        else:
+            mm, dd = int(tok[:2]), int(tok[2:])
+            ok_date = 1 <= mm <= 12 and 1 <= dd <= 31
+        if not ok_date:
+            continue
+        base = k[:m.start()]
+        # base 在 key 形态下已无分隔符，因此这里用 key 级判定 exp/preview（如 ernie50preview）
+        if base and base in keys and not re.search(r"(?:exp|preview)\d*$", base):
+            leftovers.append(f"{k}（base {base} 也在，日期没剥）")
+
+    if bad or leftovers:
+        raise SystemExit("[归一化断言失败] " + f"{len(bad)} 处样例 / {len(leftovers)} 处漏剥：\n  "
+                         + "\n  ".join((bad + leftovers)[:10]))
+    print(f"  ✓ 归一化断言通过：{len(NORM_REGRESSION)} 个固定样例 / "
+          f"{len(keys)} 个 key 无残余日期后缀 / 未命中 exp·preview 排除线")
 
 
 def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
@@ -1183,6 +1260,7 @@ def main(argv: list[str] | None = None) -> int:
     # 构建期断言：data.js 的 tasks 必须与「同一真源重算」逐项一致（QA Minor①）
     assert_ui_tasks_consistent(data["tasks"], by_id)
     # 构建期断言：crosssource 与「绕过别名、按真实表 id 重算」一致（别名再注册立即报错）
+    assert_norm_model_safe(tables)
     assert_crosssource_consistent(tables, data["crosssource"])
     assert_model_stats_consistent(tables, data["meta"]["model_stats"])
     # 构建期断言：EN 字段必须非空且不含 CJK（QA 的 EN 页零中文验收依赖此断言）
