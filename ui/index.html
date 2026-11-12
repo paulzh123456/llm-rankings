@@ -584,6 +584,30 @@ function scoreFormatter(t) {
   if (isPriceTable(t)) return fmtPrice;
   return tableAllBelowOne(t) ? fmtScore3 : fmtScore;
 }
+/* 附加信息（票数/方差/token 数/小比例分）不该套用主分数精度：
+   整数保持整数，0–1 的小值保留 3 位有效位，其余 1 位。 */
+function fmtExtra(v) {
+  if (v == null || v === "") return "—";
+  if (typeof v !== "number") return esc(v);
+  if (Number.isInteger(v)) return String(v);
+  if (Math.abs(v) < 1) {
+    var s = v.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+    return s === "" || s === "-" ? "0" : s;
+  }
+  return v.toFixed(1);
+}
+/* CI 与所属表的分数同精度（1538.3 旁边不该出现 1528.7371）；
+   若上下界被压成同一个数字，再多保留一位，避免出现 "78.5 ~ 78.5"。 */
+function fmtCiRange(lo, hi, t) {
+  if (typeof lo !== "number" || typeof hi !== "number") return fmtRaw(lo) + " ~ " + fmtRaw(hi);
+  var base = isPriceTable(t) ? 2 : (tableAllBelowOne(t) ? 3 : 1);
+  if (lo === hi) return lo.toFixed(base);
+  for (var d = base; d <= base + 3; d++) {
+    var a = lo.toFixed(d), b = hi.toFixed(d);
+    if (a !== b) return a + " ~ " + b;
+  }
+  return lo.toFixed(base) + " ~ " + hi.toFixed(base);
+}
 function fmtCtx(n) {
   if (typeof n !== "number") return esc(n);
   if (n >= 1e6) {
@@ -1373,7 +1397,7 @@ function renderCapDetail() {
       "<td class='org'>" + esc(r.o || "—") + "</td>" +
       "<td class='num score'>" + scoreFmt(r.s) + "</td>" +
       "<td><div class='tiny-bar'><i style='width:" + w.toFixed(1) + "%'></i></div></td>" +
-      "<td>" + extraChips(r.x) + "</td></tr>";
+      "<td>" + extraChips(r.x, t) + "</td></tr>";
   }).join("");
   var extraTable = "";
   if (ur.length) {
@@ -1382,7 +1406,7 @@ function renderCapDetail() {
       ur.map(function (r) {
         return "<tr><td><span class='model-link' data-model='" + esc(r.m) + "'>" + esc(r.m) + "</span>" +
           (r.r != null ? " <span class='chip' title='源方/目录顺序中的位置，无分数不参与图表'>#" + r.r + "</span>" : "") + "</td>" +
-          "<td class='org'>" + esc(r.o || "—") + "</td><td>" + extraChips(r.x) + "</td></tr>";
+          "<td class='org'>" + esc(r.o || "—") + "</td><td>" + extraChips(r.x, t) + "</td></tr>";
       }).join("") + "</tbody></table></div></div>";
   }
   var truncNote = (S.capTopN !== 0 && rr.length > shown.length)
@@ -1394,7 +1418,7 @@ function renderCapDetail() {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
   });
 }
-function extraChips(x) {
+function extraChips(x, t) {
   if (!x) return "";
   var out = [], keys = Object.keys(x);
   for (var i = 0; i < keys.length && out.length < 8; i++) {
@@ -1402,15 +1426,19 @@ function extraChips(x) {
     if (v == null || v === "") continue;
     var lab = EXTRA_LABELS[k] || k;
     var val;
-    if (Array.isArray(v)) val = v.map(function (a) { return a == null ? "?" : fmtRaw(a); }).join(" ~ ");
+    if (Array.isArray(v)) {
+      val = (v.length === 2 && /ci/i.test(k) && typeof v[0] === "number" && typeof v[1] === "number")
+        ? fmtCiRange(v[0], v[1], t)
+        : v.map(function (a) { return a == null ? "?" : fmtRaw(a); }).join(" ~ ");
+    }
     else if (typeof v === "boolean") val = v ? "✓" : "✗";
     else if (typeof v === "number") {
       if (k === "params") val = fmtParam(v);
       else if (k === "context_length") val = fmtCtx(v);
       else if (/(price|cost|usd)/i.test(k)) val = fmtPrice(v);
-      else if (k === "ci_lower" || k === "ci_upper") val = fmtRaw(v);
+      else if (k === "ci_lower" || k === "ci_upper") val = scoreFormatter(t)(v);
       else if (/^(votes|sessions|observations|n_tasks|n_errors|n_languages|source_rank|rank_delta|combined_board_rank)$/.test(k)) val = fmtInt(v);
-      else val = fmtScore(v);
+      else val = fmtExtra(v);
     }
     else val = String(v);
     if (val.length > 42) val = val.slice(0, 42) + "…";
