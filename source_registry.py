@@ -295,6 +295,33 @@ SOURCES: list[SourceSpec] = [
         }),
         dynamic_title=True,
     ),
+    SourceSpec(
+        id="artificialanalysis",
+        report_title="八、Artificial Analysis 第四数据源（免费档）",
+        ui_title="八、Artificial Analysis 第四数据源",
+        short="AA",
+        fetch_label="Artificial Analysis（免费档：指数 + 价格 + 性能）",
+        report_note=("Artificial Analysis（https://artificialanalysis.ai）Data API 免费档的"
+                     " headline 指数、价格与平均性能；coding/agentic 指数官方已停发（恒 null）"
+                     "不展示（第八章）"),
+        fetcher="fetchers/fetch_artificialanalysis.py",
+        timeout=120,
+        vendor="Artificial Analysis",
+        fetch_key="artificialanalysis",
+        in_default_refresh=True,
+        ui_allowed=True,
+        extra_keep=frozenset({
+            "slug", "model_creator", "release_date",
+            "price_1m_input_tokens", "price_1m_output_tokens",
+            "price_1m_cache_hit_tokens", "price_1m_cache_write_tokens",
+            "mean_output_tokens_per_second", "mean_time_to_first_token_seconds",
+            "mean_time_to_first_answer_token_seconds",
+        }),
+        dynamic_title=True,
+        attribution="数据来自 Artificial Analysis（Data API）",
+        attribution_en="Data from Artificial Analysis (Data API)",
+        attribution_url="https://artificialanalysis.ai",
+    ),
 ]
 
 BY_ID: dict[str, SourceSpec] = {s.id: s for s in SOURCES}

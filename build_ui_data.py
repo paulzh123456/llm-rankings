@@ -4,11 +4,12 @@
 # ///
 """把 raw/*.json 汇总成可视化界面用的 ui/data.js（+ ui/data.json）。
 
-数据源（2026-11-11 起为三源，分组清单见 `source_registry.py`，此处不再手写）：
+数据源（2026-11-14 起为四源，分组清单见 `source_registry.py`，此处不再手写）：
   * Hugging Face（6 组：official-bench / arena-text / arena-media / code-bench /
     audio-bench / misc-bench）
   * LLM Stats（llm-stats 组：跨榜 TrueSkill 综合榜 + 单基准实测榜）
   * OpenRouter（openrouter 组：价格目录 + Artificial Analysis 三指数 + Design Arena 各榜）
+  * Artificial Analysis（artificialanalysis 组：免费档 7 个指数 + 价格目录 + 性能）
   * `crosssource` 块给出前两源在同一基准上的模型名次对照与秩相关（Spearman）；
     OpenRouter 首期不进对照（ADR-001 §4），其覆盖面单列在 coverage.or_models。
 

@@ -12,9 +12,9 @@
 
 覆盖范围（与 Frontend 契约一致）
 --------------------------------
-1. `group_title_en(id)` / `group_short_en(id)`  —— 8 个分组
-2. `metric_en(metric)`                          —— 全部 28 个不同 metric 串
-3. `name_en(cid, name)`                         —— 318 个表名（片段词典 + 逐表覆盖）
+1. `group_title_en(id)` / `group_short_en(id)`  —— 9 个分组
+2. `metric_en(metric)`                          —— 全部 37 个不同 metric 串
+3. `name_en(cid, name)`                         —— 当前 328 个表名（片段词典 + 逐表覆盖）
 4. `SIGNAL_EN`                                  —— 14 个组合 signal + 4 个基类
 5. `tasks[]` 的 `title_en` / `caliber_en` / `boards[].label_en` —— 由 task_defs 提供
 
@@ -52,6 +52,7 @@ GROUP_EN: dict[str, tuple[str, str]] = {
     "misc-bench": ("5. Embedding, Retrieval & Other Specialized", "Specialized"),
     "llm-stats": ("6. LLM Stats (Second Source)", "LLM Stats"),
     "openrouter": ("7. OpenRouter (Third Source)", "OpenRouter"),
+    "artificialanalysis": ("8. Artificial Analysis (Fourth Source)", "Artificial Analysis"),
 }
 
 
@@ -112,6 +113,26 @@ METRIC_EN: dict[str, str] = {
     "输入价 USD/1M tokens（**越低越好**；免费模型为 0）；排序键=本目录按输入价升序，同价按模型 id 字典序":
         "Input price USD/1M tokens (**lower is better**; free models are 0); "
         "sort key = input price ascending, ties by model id",
+    # Artificial Analysis 免费档（v3.1 §7.3）
+    "综合智能指数（Artificial Analysis Index v5，越高越好）":
+        "Overall Intelligence Index (Artificial Analysis Index v5, higher is better)",
+    "金融与会计（Artificial Analysis Index v5，越高越好）":
+        "Finance & Accounting Index (Artificial Analysis Index v5, higher is better)",
+    "战略与运营（Artificial Analysis Index v5，越高越好）":
+        "Strategy & Operations Index (Artificial Analysis Index v5, higher is better)",
+    "法律（Artificial Analysis Index v5，越高越好）":
+        "Legal Index (Artificial Analysis Index v5, higher is better)",
+    "医疗健康（Artificial Analysis Index v5，越高越好）":
+        "Healthcare & Medical Index (Artificial Analysis Index v5, higher is better)",
+    "工程（Artificial Analysis Index v5，越高越好）":
+        "Engineering Index (Artificial Analysis Index v5, higher is better)",
+    "经济（Artificial Analysis Index v5，越高越好）":
+        "Economics Index (Artificial Analysis Index v5, higher is better)",
+    "输出价 USD/1M tokens（越低越好；rank 为本脚本按输出价升序声明的排序键，非 AA 官方名次；无价为 null 排末尾）":
+        "Output price USD/1M tokens (lower is better; rank is this script's declared output-price-ascending key, "
+        "not an AA official rank; unpriced rows are null and sorted last)",
+    "平均输出速度 mean_output_tokens_per_second（tokens/s，越高越好；performance_v3 mean 口径）":
+        "Mean output speed mean_output_tokens_per_second (tokens/s, higher is better; performance_v3 mean caliber)",
 }
 
 
@@ -325,6 +346,17 @@ SEG_EN: dict[str, str] = {
     "智能指数": "Intelligence Index",
     "编码指数": "Coding Index",
     "指数": "Index",
+    # Artificial Analysis 免费档（metric 版本号变化时的兜底）
+    "综合智能指数": "Overall Intelligence Index",
+    "金融与会计": "Finance & Accounting",
+    "战略与运营": "Strategy & Operations",
+    "工程": "Engineering",
+    "经济": "Economics",
+    "平均输出速度": "Mean Output Speed",
+    "输出价": "Output Price",
+    "越高越好": "higher is better",
+    "越低越好": "lower is better",
+    "免费档": "Free Tier",
     # 短语级（含 ASCII 的整段，避免单字全局替换误伤）
     "经 OpenRouter 目录聚合": "via OpenRouter Catalog Aggregation",
     # 括号里已有 `(Exclude Ties)`，中文「去并列」直接略去，避免重复
@@ -332,7 +364,17 @@ SEG_EN: dict[str, str] = {
 }
 
 # 合成后仍不理想的整名覆盖（cid → 完整英文名），由断言反查补齐
-NAME_OVERRIDES: dict[str, str] = {}
+NAME_OVERRIDES: dict[str, str] = {
+    "aa_intelligence": "Artificial Analysis Overall Intelligence (Free Tier)",
+    "aa_finance_and_accounting": "Artificial Analysis Finance & Accounting (Free Tier)",
+    "aa_strategy_and_ops": "Artificial Analysis Strategy & Operations (Free Tier)",
+    "aa_legal": "Artificial Analysis Legal (Free Tier)",
+    "aa_healthcare_and_medical": "Artificial Analysis Healthcare & Medical (Free Tier)",
+    "aa_engineering": "Artificial Analysis Engineering (Free Tier)",
+    "aa_economics": "Artificial Analysis Economics (Free Tier)",
+    "aa_price_catalog": "Artificial Analysis Price Catalog (Output Price Ascending)",
+    "aa_performance": "Artificial Analysis Performance (Mean Speed / TTFT)",
+}
 
 
 def _replace_segments(text: str) -> str:
@@ -380,6 +422,8 @@ SOURCE_EN: dict[str, str] = {
     "LLM Stats（单基准实测）": "LLM Stats (single-benchmark measured)",
     "OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena）":
         "OpenRouter model catalog (incl. aggregated Artificial Analysis / Design Arena)",
+    "Artificial Analysis（Data API 免费档）":
+        "Artificial Analysis (Data API free tier)",
 }
 
 

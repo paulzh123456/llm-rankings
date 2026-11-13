@@ -1,17 +1,17 @@
-# 大模型能力分类排行榜（Top 30）· HF + LLM Stats + OpenRouter 三数据源
+# 大模型能力分类排行榜（Top 30）· HF + LLM Stats + OpenRouter + Artificial Analysis 四数据源
 
-> 汇总生成时间：**2026-11-13 23:01（UTC+8）**　|　共 **287** 张榜单、**38544** 条模型条目
-> **有效数据基础：最近 3 个月（截止 2026-08-13）**　|　全量库 **319** 张 / **39660** 条；窗口外 **32** 张（见附录 C，未删除、可切「全部」找回）
+> 汇总生成时间：**2026-11-14 00:03（UTC+8）**　|　共 **296** 张榜单、**40295** 条模型条目
+> **有效数据基础：最近 3 个月（截止 2026-08-14）**　|　全量库 **328** 张 / **41411** 条；窗口外 **32** 张（见附录 C，未删除、可切「全部」找回）
 
 ## 说明（必读）
 
-1. **数据来自 3 个独立数据源**：① HF：Hugging Face 站内的官方基准与权威榜单（Space / 配套 dataset，第〇～五章）；② LLM Stats：LLM Stats（https://llm-stats.com，经 Stats API 获取）的跨榜 TrueSkill 综合榜与单基准实测榜（第六章）；③ OpenRouter：OpenRouter（https://openrouter.ai）模型目录，及其聚合的第三方评测 —— Artificial Analysis 三指数与 Design Arena Elo（属第三方口径，非 OpenRouter 自评测，第七章）。各源口径独立，可互相交叉验证（见「多源对照」章节）。
+1. **数据来自 4 个独立数据源**：① HF：Hugging Face 站内的官方基准与权威榜单（Space / 配套 dataset，第〇～五章）；② LLM Stats：LLM Stats（https://llm-stats.com，经 Stats API 获取）的跨榜 TrueSkill 综合榜与单基准实测榜（第六章）；③ OpenRouter：OpenRouter（https://openrouter.ai）模型目录，及其聚合的第三方评测 —— Artificial Analysis 三指数与 Design Arena Elo（属第三方口径，非 OpenRouter 自评测，第七章）；④ Artificial Analysis：Artificial Analysis（https://artificialanalysis.ai）Data API 免费档的 headline 指数、价格与平均性能；coding/agentic 指数官方已停发（恒 null）不展示（第八章）。各源口径独立，可互相交叉验证（见「多源对照」章节）。
 2. **排名一律采用榜单自身的 rank/行序**，未按分数自行重排；不同榜单之间**不可横向比较**（指标口径、评测集、时间点都不同）。
 3. **分数列统一展示精度**（按表判定，与 UI 完全一致）：默认 **1 位小数**；**价格类表**用自适应小数（USD/1M 可低到 `0.006`，固定 1 位会把低价截成 `0.0`）；**整表分数都落在 0–1 的表**用 **3 位小数**（如 Agent IPS 分 `0.191`，用 1 位会压成一片相同数字、看不出差别）。名次 / 条数 / 票数 / CI / 参数 / 相对 Δ 仍为整数或原语义；**未做任何单位换算**，完整原始精度见 `csv/` 导出。`—` 表示来源未提供该字段。
 4. **以下为已明示的精度例外**（其余一律 1 位）：① **Spearman ρ** 保留 3 位（统计量，1 位会失真）；② **备注列**只按白名单格式化三个键 —— `variance` 2 位、`raw_score` 3 位、`completion_price` 价格自适应档，其余键（license / date / url / modalities 等）**原样不动**，避免把非数值字段当数字处理。
 4. 每类榜单取前 30 名；**原始榜单不足 30 个模型的**，全量收录并在该表「口径/说明」中写明实际数量。
 5. 部分榜单已停更（HF 上仍可访问但不再更新），其「数据日期」即为最后更新日，请谨慎引用。
-6. **时间窗口（有效数据基础）**：本报告按**表级 `as_of`** 只呈现最近 3 个月（截止 2026-08-13）内更新过的榜单；窗口外的 32 张表不参与任何统计与排序，但**未被删除**——逐张列在附录 C，用 `--window-months 0`（或 `all`）可生成全量口径报告。窗口是派生视图，raw/ 与 csv/ 始终全量。
+6. **时间窗口（有效数据基础）**：本报告按**表级 `as_of`** 只呈现最近 3 个月（截止 2026-08-14）内更新过的榜单；窗口外的 32 张表不参与任何统计与排序，但**未被删除**——逐张列在附录 C，用 `--window-months 0`（或 `all`）可生成全量口径报告。窗口是派生视图，raw/ 与 csv/ 始终全量。
 
 ## 数据源总览
 
@@ -20,6 +20,7 @@
 | LMArena Leaderboard | 139 | 30903 | 2026-11-09 ~ 2026-11-12 | https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset |
 | LLM Stats（单基准实测） | 40 | 2387 | 2026-11-13 | https://llm-stats.com/benchmarks |
 | OpenRouter 模型目录（含聚合的 Artificial Analysis / Design Arena） | 32 | 2038 | 2026-11-13 | https://openrouter.ai/models |
+| Artificial Analysis（Data API 免费档） | 9 | 1751 | 2026-11-13 ~ 2026-11-14 | https://artificialanalysis.ai |
 | LLM Stats（TrueSkill 跨基准综合） | 30 | 1395 | 2026-11-12 ~ 2026-11-13 | https://llm-stats.com/leaderboards |
 | MTEB / MMTEB Leaderboard | 2 | 629 | 2026-11-07 | https://huggingface.co/datasets/mteb/results |
 | TabArena Leaderboard | 1 | 108 | 2026-11-06 | https://huggingface.co/spaces/TabArena/leaderboard |
@@ -136,7 +137,7 @@
 
 ## 多源对照：Hugging Face × LLM Stats × OpenRouter
 
-> **三源覆盖度（全量口径，不受上方时间窗口约束）**：HF **1846** 个模型 / LLM Stats **387** 个 / OpenRouter **367** 个模型（470 条目录条目）。两源共有 HF∩LS **253**、HF∩OR **196**、LS∩OR **166**、三源共同 **147** 个。
+> **三源覆盖度（全量口径，不受上方时间窗口约束）**：HF **1929** 个模型 / LLM Stats **387** 个 / OpenRouter **367** 个模型（470 条目录条目）。两源共有 HF∩LS **271**、HF∩OR **214**、LS∩OR **166**、三源共同 **153** 个。
 >
 > **本章只对「同一基准」的 HF × LLM Stats 配对计算 ρ**（下表 15 组）。OpenRouter 侧是 Artificial Analysis 三指数 + Design Arena + 价格目录，与 HF 侧没有同一基准可配对——跨基准算 ρ 属伪结论，故不纳入；跨源并列属性见界面「多源对照」页（同一模型在三源的表现并列展示，不合成排名）。**模型名匹配是启发式归一化，未匹配 ≠ 该源没有该模型。**
 
@@ -700,13 +701,23 @@
   - Design Arena · models/graphicdesign（5 个模型）（5 条）
   - Design Arena · models/image（5 个模型）（5 条）
   - Design Arena · models/logo（5 个模型）（5 条）
+- **八、Artificial Analysis 第四数据源（免费档）**（9 张表）
+  - Artificial Analysis·综合智能指数（免费档）（126 条）
+  - Artificial Analysis·金融与会计（免费档）（135 条）
+  - Artificial Analysis·战略与运营（免费档）（140 条）
+  - Artificial Analysis·法律（免费档）（135 条）
+  - Artificial Analysis·医疗健康（免费档）（101 条）
+  - Artificial Analysis·工程（免费档）（126 条）
+  - Artificial Analysis·经济（免费档）（135 条）
+  - Artificial Analysis 价格目录（输出价升序）（455 条）
+  - Artificial Analysis 性能（平均输出速度 / 首字延迟）（398 条）
 
 ## 〇、HF 官方基准实测榜（32 个官方基准 · eval_results 实测 · 含数学/知识/Agent/文档）
 
 ### 综合/其他·ARTPARK-IISc/Vaani-Benchmark-V1.0
 
 - **指标**：分数（越低越好）　|　**数据日期**：2026-10-30　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0)
-- **口径/说明**：榜上共 11 条提交 / 11 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 11 条提交 / 11 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -797,7 +808,7 @@
 ### 终端与技能 Agent·IntelligenceLab/Long-Horizon-Terminal-Bench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-10-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench)
-- **口径/说明**：榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -816,7 +827,7 @@
 ### 决策与安全·LocalLLaMA/typed-decisions
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-10　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/LocalLLaMA/typed-decisions)
-- **口径/说明**：榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -835,7 +846,7 @@
 ### 综合/其他·MBZUAI/longshot-bench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-09　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MBZUAI/longshot-bench)
-- **口径/说明**：榜上共 67 条提交 / 67 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 67 条提交 / 67 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -876,7 +887,7 @@
 ### 视觉与视频·MMMU/MMMU_Pro
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-10-05　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MMMU/MMMU_Pro)
-- **口径/说明**：榜上共 14 条提交 / 13 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 14 条提交 / 13 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -899,7 +910,7 @@
 ### 数学·MathArena/aime_2026
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-10-19　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/MathArena/aime_2026)
-- **口径/说明**：榜上共 39 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 39 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -976,7 +987,7 @@
 ### 文档与 OCR·PaddlePaddle/Real5-OmniDocBench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-02　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench)
-- **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1045,7 +1056,7 @@
 ### 代码与软件工程·SWE-bench/SWE-bench_Multimodal
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-08-18　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal)
-- **口径/说明**：榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1056,7 +1067,7 @@
 ### 代码与软件工程·SWE-bench/SWE-bench_Verified
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-08-16　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified)
-- **口径/说明**：榜上共 78 条提交 / 68 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 78 条提交 / 68 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1138,7 +1149,7 @@
 ### 视觉与视频·VCLab-PolyU/OmniCompass
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-10　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/VCLab-PolyU/OmniCompass)
-- **口径/说明**：榜上共 26 条提交 / 26 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 26 条提交 / 26 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1174,7 +1185,7 @@
 ### 长程 Agent·actava/chi-bench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-10-26　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/actava/chi-bench)
-- **口径/说明**：榜上共 3 条提交 / 3 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 3 条提交 / 3 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1187,7 +1198,7 @@
 ### 长程 Agent·agents-last-exam/agents-last-exam
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-10-22　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/agents-last-exam/agents-last-exam)
-- **口径/说明**：榜上共 10 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 10 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1206,7 +1217,7 @@
 ### 代码与软件工程·collinear-ai/cwe-bench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-07　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/collinear-ai/cwe-bench)
-- **口径/说明**：榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1220,7 +1231,7 @@
 ### 视觉与视频·facebook/mmi
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-10-22　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/facebook/mmi)
-- **口径/说明**：榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1259,7 +1270,7 @@
 ### 终端与技能 Agent·harborframework/terminal-bench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harborframework/terminal-bench)
-- **口径/说明**：榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1332,7 +1343,7 @@
 ### 决策与安全·harness-hub/safeagents-judge-bench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/harness-hub/safeagents-judge-bench)
-- **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1360,7 +1371,7 @@
 ### 语音识别·hf-audio/open-asr-leaderboard
 
 - **指标**：分数（越低越好）　|　**数据日期**：2026-10-07　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hf-audio/open-asr-leaderboard)
-- **口径/说明**：榜上共 65 条提交 / 65 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 65 条提交 / 65 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1401,7 +1412,7 @@
 ### 终端与技能 Agent·hkust-nlp/Toolathlon
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-08-31　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hkust-nlp/Toolathlon)
-- **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1429,7 +1440,7 @@
 ### 综合/其他·hongzhuyi/VDEBench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-05　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/hongzhuyi/VDEBench)
-- **口径/说明**：榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1455,7 +1466,7 @@
 ### 视觉与视频·internlm/WildClawBench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-08-15　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/internlm/WildClawBench)
-- **口径/说明**：榜上共 52 条提交 / 23 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 52 条提交 / 23 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1488,7 +1499,7 @@
 ### 法律·joelniklaus/LEXam-hard
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-09-11　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/joelniklaus/LEXam-hard)
-- **口径/说明**：榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1510,7 +1521,7 @@
 ### 文档与 OCR·llamaindex/ExtractBench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-10-21　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/llamaindex/ExtractBench)
-- **口径/说明**：榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1532,7 +1543,7 @@
 ### 视觉与视频·meituan-longcat/WBench
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-10-30　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/meituan-longcat/WBench)
-- **口径/说明**：榜上共 8 条提交 / 8 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 8 条提交 / 8 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -1550,7 +1561,7 @@
 ### 决策与安全·multimodalart/decision-index-leaderboard
 
 - **指标**：分数（越高越好）　|　**数据日期**：2026-11-12　|　**来源**：[HF 官方基准排行榜（eval_results 自动聚合）](https://huggingface.co/datasets/multimodalart/decision-index-leaderboard)
-- **口径/说明**：榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。
+- **口径/说明**：榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）
 
 | # | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -11611,6 +11622,377 @@
 
 ---
 
+## 八、Artificial Analysis 第四数据源（免费档）
+
+### Artificial Analysis·综合智能指数（免费档）
+
+- **指标**：综合智能指数（Artificial Analysis Index v5，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：Artificial Analysis Data API 免费档（tier=free，index_version=5）。全量 739 个模型中该指数非 null 126 个；同 slug 去重后本表 126 行，按指数值降序、同分按 slug 字典序编位次（非源方名次）。免费档本次 739 个模型（4 页分页获取，非完整目录）；as_of=内容变化抓取日（源方无逐榜日期，release_date 只是模型发布日，不作 as_of）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Claude Fable 5.2 (Max, Default Fallback) | Anthropic | 64.6 | slug=claude-fable-5-2；model_creator=Anthropic；release_date=2026-11-09 |
+| 2 | Claude Fable 5.2 (Xhigh, Default Fallback) | Anthropic | 62.2 | slug=claude-fable-5-2-xhigh；model_creator=Anthropic；release_date=2026-11-09 |
+| 3 | Claude Fable 5.2 (High, Default Fallback) | Anthropic | 61.8 | slug=claude-fable-5-2-high；model_creator=Anthropic；release_date=2026-11-09 |
+| 4 | Gemini 4 Carbon (High) | Google | 60.0 | slug=gemini-4-carbon；model_creator=Google；release_date=2026-10-28 |
+| 5 | Claude Opus 5.5 (Max, Default Fallback) | Anthropic | 59.1 | slug=claude-opus-5-5；model_creator=Anthropic；release_date=2026-09-22 |
+| 6 | Gemini 4 Carbon (Medium) | Google | 58.3 | slug=gemini-4-carbon-medium；model_creator=Google；release_date=2026-10-28 |
+| 7 | Claude Opus 5.5 (Xhigh, Default Fallback) | Anthropic | 57.4 | slug=claude-opus-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-22 |
+| 8 | GPT-6 Astra (Max) | OpenAI | 56.9 | slug=gpt-6-astra；model_creator=OpenAI；release_date=2026-09-03 |
+| 9 | Claude Fable 5.2 (Medium, Default Fallback) | Anthropic | 56.4 | slug=claude-fable-5-2-medium；model_creator=Anthropic；release_date=2026-11-09 |
+| 10 | GPT-6 Astra (Xhigh) | OpenAI | 55.3 | slug=gpt-6-astra-xhigh；model_creator=OpenAI；release_date=2026-09-03 |
+| 11 | GPT-6 Astra (High) | OpenAI | 54.8 | slug=gpt-6-astra-high；model_creator=OpenAI；release_date=2026-09-03 |
+| 12 | GPT-6.1 Sol (Max) | OpenAI | 54.6 | slug=gpt-6-1-sol；model_creator=OpenAI；release_date=2026-09-29 |
+| 13 | Claude Sonnet 5.5 (Max, Default Fallback) | Anthropic | 54.5 | slug=claude-sonnet-5-5；model_creator=Anthropic；release_date=2026-09-28 |
+| 14 | Gemini 4 Carbon (Low) | Google | 54.2 | slug=gemini-4-carbon-low；model_creator=Google；release_date=2026-10-28 |
+| 15 | Claude Fable 5.2 (Low, Default Fallback) | Anthropic | 53.9 | slug=claude-fable-5-2-low；model_creator=Anthropic；release_date=2026-11-09 |
+| 16 | Gemini 4 Hydrogen (Xhigh) | Google | 53.9 | slug=gemini-4-hydrogen；model_creator=Google；release_date=2026-11-12 |
+| 17 | GPT-6.1 Sol (Xhigh) | OpenAI | 52.5 | slug=gpt-6-1-sol-xhigh；model_creator=OpenAI；release_date=2026-09-29 |
+| 18 | Claude Opus 5.5 (High, Default Fallback) | Anthropic | 51.8 | slug=claude-opus-5-5-high；model_creator=Anthropic；release_date=2026-09-22 |
+| 19 | GPT-6 Astra (Medium) | OpenAI | 51.6 | slug=gpt-6-astra-medium；model_creator=OpenAI；release_date=2026-09-03 |
+| 20 | GPT-6.1 Terra (Max) | OpenAI | 51.3 | slug=gpt-6-1-terra；model_creator=OpenAI；release_date=2026-10-26 |
+| 21 | Gemini 4 Hydrogen (High) | Google | 50.8 | slug=gemini-4-hydrogen-high；model_creator=Google；release_date=2026-11-12 |
+| 22 | Gemini 4 Argon (High) | Google | 50.4 | slug=gemini-4-argon；model_creator=Google；release_date=2026-09-30 |
+| 23 | GPT-6.1 Sol (High) | OpenAI | 50.3 | slug=gpt-6-1-sol-high；model_creator=OpenAI；release_date=2026-09-29 |
+| 24 | Muse Wonder Full (Max) | Meta | 50.1 | slug=muse-wonder-full；model_creator=Meta；release_date=2026-10-12 |
+| 25 | Claude Fable 5.1 (Xhigh, Default Fallback) | Anthropic | 50.0 | slug=claude-fable-5-1-xhigh；model_creator=Anthropic；release_date=2026-09-01 |
+| 26 | Claude Sonnet 5.5 (Xhigh, Default Fallback) | Anthropic | 49.9 | slug=claude-sonnet-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-28 |
+| 27 | Claude Fable 5.1 (Max, Default Fallback) | Anthropic | 49.2 | slug=claude-fable-5-1；model_creator=Anthropic；release_date=2026-09-01 |
+| 28 | Claude Opus 5.5 (Medium, Default Fallback) | Anthropic | 48.2 | slug=claude-opus-5-5-medium；model_creator=Anthropic；release_date=2026-09-22 |
+| 29 | Claude Fable 5.1 (High, Default Fallback) | Anthropic | 47.2 | slug=claude-fable-5-1-high；model_creator=Anthropic；release_date=2026-09-01 |
+| 30 | Kimi K3.1 Pro | Kimi | 46.5 | slug=kimi-k3-1-pro；model_creator=Kimi；release_date=2026-10-23 |
+| … | *（本榜共 126 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Artificial Analysis·金融与会计（免费档）
+
+- **指标**：金融与会计（Artificial Analysis Index v5，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：Artificial Analysis Data API 免费档（tier=free，index_version=5）。全量 739 个模型中该指数非 null 135 个；同 slug 去重后本表 135 行，按指数值降序、同分按 slug 字典序编位次（非源方名次）。免费档本次 739 个模型（4 页分页获取，非完整目录）；as_of=内容变化抓取日（源方无逐榜日期，release_date 只是模型发布日，不作 as_of）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Claude Fable 5.2 (Max, Default Fallback) | Anthropic | 64.7 | slug=claude-fable-5-2；model_creator=Anthropic；release_date=2026-11-09 |
+| 2 | Claude Fable 5.2 (Xhigh, Default Fallback) | Anthropic | 63.3 | slug=claude-fable-5-2-xhigh；model_creator=Anthropic；release_date=2026-11-09 |
+| 3 | Claude Fable 5.2 (High, Default Fallback) | Anthropic | 62.7 | slug=claude-fable-5-2-high；model_creator=Anthropic；release_date=2026-11-09 |
+| 4 | Gemini 4 Carbon (High) | Google | 62.6 | slug=gemini-4-carbon；model_creator=Google；release_date=2026-10-28 |
+| 5 | Claude Fable 5.2 (Medium, Default Fallback) | Anthropic | 60.0 | slug=claude-fable-5-2-medium；model_creator=Anthropic；release_date=2026-11-09 |
+| 6 | Gemini 4 Carbon (Medium) | Google | 59.6 | slug=gemini-4-carbon-medium；model_creator=Google；release_date=2026-10-28 |
+| 7 | Claude Opus 5.5 (Max, Default Fallback) | Anthropic | 59.4 | slug=claude-opus-5-5；model_creator=Anthropic；release_date=2026-09-22 |
+| 8 | Claude Fable 5.2 (Low, Default Fallback) | Anthropic | 58.4 | slug=claude-fable-5-2-low；model_creator=Anthropic；release_date=2026-11-09 |
+| 9 | Gemini 4 Hydrogen (Xhigh) | Google | 58.1 | slug=gemini-4-hydrogen；model_creator=Google；release_date=2026-11-12 |
+| 10 | GPT-6 Astra (Max) | OpenAI | 57.4 | slug=gpt-6-astra；model_creator=OpenAI；release_date=2026-09-03 |
+| 11 | GPT-6 Astra (Xhigh) | OpenAI | 56.8 | slug=gpt-6-astra-xhigh；model_creator=OpenAI；release_date=2026-09-03 |
+| 12 | GPT-6.1 Sol (Max) | OpenAI | 56.2 | slug=gpt-6-1-sol；model_creator=OpenAI；release_date=2026-09-29 |
+| 13 | Gemini 4 Hydrogen (High) | Google | 56.1 | slug=gemini-4-hydrogen-high；model_creator=Google；release_date=2026-11-12 |
+| 14 | GPT-6 Astra (High) | OpenAI | 56.1 | slug=gpt-6-astra-high；model_creator=OpenAI；release_date=2026-09-03 |
+| 15 | Gemini 4 Carbon (Low) | Google | 56.0 | slug=gemini-4-carbon-low；model_creator=Google；release_date=2026-10-28 |
+| 16 | Gemini 4 Argon (High) | Google | 55.9 | slug=gemini-4-argon；model_creator=Google；release_date=2026-09-30 |
+| 17 | Claude Sonnet 5.5 (Max, Default Fallback) | Anthropic | 55.8 | slug=claude-sonnet-5-5；model_creator=Anthropic；release_date=2026-09-28 |
+| 18 | Claude Opus 5.5 (Xhigh, Default Fallback) | Anthropic | 55.7 | slug=claude-opus-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-22 |
+| 19 | GPT-6.1 Sol (Xhigh) | OpenAI | 55.2 | slug=gpt-6-1-sol-xhigh；model_creator=OpenAI；release_date=2026-09-29 |
+| 20 | Muse Wonder Full (Max) | Meta | 55.2 | slug=muse-wonder-full；model_creator=Meta；release_date=2026-10-12 |
+| 21 | Claude Fable 5.1 (Max, Default Fallback) | Anthropic | 53.8 | slug=claude-fable-5-1；model_creator=Anthropic；release_date=2026-09-01 |
+| 22 | GPT-6 Astra (Medium) | OpenAI | 53.7 | slug=gpt-6-astra-medium；model_creator=OpenAI；release_date=2026-09-03 |
+| 23 | Claude Fable 5.1 (Xhigh, Default Fallback) | Anthropic | 53.5 | slug=claude-fable-5-1-xhigh；model_creator=Anthropic；release_date=2026-09-01 |
+| 24 | Claude Opus 5.5 (High, Default Fallback) | Anthropic | 53.3 | slug=claude-opus-5-5-high；model_creator=Anthropic；release_date=2026-09-22 |
+| 25 | Kimi K3.1 Pro | Kimi | 53.3 | slug=kimi-k3-1-pro；model_creator=Kimi；release_date=2026-10-23 |
+| 26 | GPT-6.1 Sol (High) | OpenAI | 53.2 | slug=gpt-6-1-sol-high；model_creator=OpenAI；release_date=2026-09-29 |
+| 27 | Grok 4.7 (Xhigh) | SpaceXAI | 51.7 | slug=grok-4-7；model_creator=SpaceXAI；release_date=2026-09-21 |
+| 28 | Gemini 4 Hydrogen (Medium) | Google | 51.4 | slug=gemini-4-hydrogen-medium；model_creator=Google；release_date=2026-11-12 |
+| 29 | Muse Wonder (Max) | Meta | 51.1 | slug=muse-wonder；model_creator=Meta；release_date=2026-10-12 |
+| 30 | Claude Opus 5.5 (Medium, Default Fallback) | Anthropic | 50.7 | slug=claude-opus-5-5-medium；model_creator=Anthropic；release_date=2026-09-22 |
+| … | *（本榜共 135 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Artificial Analysis·战略与运营（免费档）
+
+- **指标**：战略与运营（Artificial Analysis Index v5，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：Artificial Analysis Data API 免费档（tier=free，index_version=5）。全量 739 个模型中该指数非 null 140 个；同 slug 去重后本表 140 行，按指数值降序、同分按 slug 字典序编位次（非源方名次）。免费档本次 739 个模型（4 页分页获取，非完整目录）；as_of=内容变化抓取日（源方无逐榜日期，release_date 只是模型发布日，不作 as_of）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Claude Fable 5.2 (Max, Default Fallback) | Anthropic | 67.4 | slug=claude-fable-5-2；model_creator=Anthropic；release_date=2026-11-09 |
+| 2 | Claude Fable 5.2 (Xhigh, Default Fallback) | Anthropic | 65.4 | slug=claude-fable-5-2-xhigh；model_creator=Anthropic；release_date=2026-11-09 |
+| 3 | Claude Fable 5.2 (High, Default Fallback) | Anthropic | 63.8 | slug=claude-fable-5-2-high；model_creator=Anthropic；release_date=2026-11-09 |
+| 4 | Claude Fable 5.2 (Medium, Default Fallback) | Anthropic | 62.1 | slug=claude-fable-5-2-medium；model_creator=Anthropic；release_date=2026-11-09 |
+| 5 | Claude Opus 5.5 (Max, Default Fallback) | Anthropic | 61.4 | slug=claude-opus-5-5；model_creator=Anthropic；release_date=2026-09-22 |
+| 6 | Claude Fable 5.2 (Low, Default Fallback) | Anthropic | 61.3 | slug=claude-fable-5-2-low；model_creator=Anthropic；release_date=2026-11-09 |
+| 7 | Gemini 4 Carbon (High) | Google | 60.9 | slug=gemini-4-carbon；model_creator=Google；release_date=2026-10-28 |
+| 8 | Claude Opus 5.5 (Xhigh, Default Fallback) | Anthropic | 59.0 | slug=claude-opus-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-22 |
+| 9 | Claude Sonnet 5.5 (Max, Default Fallback) | Anthropic | 58.1 | slug=claude-sonnet-5-5；model_creator=Anthropic；release_date=2026-09-28 |
+| 10 | Claude Fable 5.1 (Max, Default Fallback) | Anthropic | 58.0 | slug=claude-fable-5-1；model_creator=Anthropic；release_date=2026-09-01 |
+| 11 | GPT-6 Astra (Max) | OpenAI | 58.0 | slug=gpt-6-astra；model_creator=OpenAI；release_date=2026-09-03 |
+| 12 | GPT-6 Astra (Xhigh) | OpenAI | 57.9 | slug=gpt-6-astra-xhigh；model_creator=OpenAI；release_date=2026-09-03 |
+| 13 | Muse Wonder Full (Max) | Meta | 57.9 | slug=muse-wonder-full；model_creator=Meta；release_date=2026-10-12 |
+| 14 | Gemini 4 Carbon (Medium) | Google | 57.8 | slug=gemini-4-carbon-medium；model_creator=Google；release_date=2026-10-28 |
+| 15 | Gemini 4 Hydrogen (Xhigh) | Google | 57.7 | slug=gemini-4-hydrogen；model_creator=Google；release_date=2026-11-12 |
+| 16 | Claude Opus 5.5 (High, Default Fallback) | Anthropic | 57.6 | slug=claude-opus-5-5-high；model_creator=Anthropic；release_date=2026-09-22 |
+| 17 | GPT-6.1 Sol (Max) | OpenAI | 57.6 | slug=gpt-6-1-sol；model_creator=OpenAI；release_date=2026-09-29 |
+| 18 | Kimi K3.1 Pro | Kimi | 57.6 | slug=kimi-k3-1-pro；model_creator=Kimi；release_date=2026-10-23 |
+| 19 | Gemini 4 Argon (High) | Google | 57.2 | slug=gemini-4-argon；model_creator=Google；release_date=2026-09-30 |
+| 20 | GPT-6.1 Sol (Xhigh) | OpenAI | 57.2 | slug=gpt-6-1-sol-xhigh；model_creator=OpenAI；release_date=2026-09-29 |
+| 21 | GPT-6 Astra (High) | OpenAI | 57.2 | slug=gpt-6-astra-high；model_creator=OpenAI；release_date=2026-09-03 |
+| 22 | Claude Fable 5.1 (Xhigh, Default Fallback) | Anthropic | 56.4 | slug=claude-fable-5-1-xhigh；model_creator=Anthropic；release_date=2026-09-01 |
+| 23 | Claude Opus 5.5 (Medium, Default Fallback) | Anthropic | 56.0 | slug=claude-opus-5-5-medium；model_creator=Anthropic；release_date=2026-09-22 |
+| 24 | GPT-6 Astra (Medium) | OpenAI | 55.7 | slug=gpt-6-astra-medium；model_creator=OpenAI；release_date=2026-09-03 |
+| 25 | Gemini 4 Hydrogen (High) | Google | 55.4 | slug=gemini-4-hydrogen-high；model_creator=Google；release_date=2026-11-12 |
+| 26 | GPT-6.1 Sol (High) | OpenAI | 55.4 | slug=gpt-6-1-sol-high；model_creator=OpenAI；release_date=2026-09-29 |
+| 27 | Grok 4.7 (Xhigh) | SpaceXAI | 54.8 | slug=grok-4-7；model_creator=SpaceXAI；release_date=2026-09-21 |
+| 28 | Muse Wonder (Max) | Meta | 54.5 | slug=muse-wonder；model_creator=Meta；release_date=2026-10-12 |
+| 29 | Claude Sonnet 5.5 (Xhigh, Default Fallback) | Anthropic | 54.1 | slug=claude-sonnet-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-28 |
+| 30 | Muse Wonder (High) | Meta | 54.1 | slug=muse-wonder-high；model_creator=Meta；release_date=2026-10-12 |
+| … | *（本榜共 140 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Artificial Analysis·法律（免费档）
+
+- **指标**：法律（Artificial Analysis Index v5，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：Artificial Analysis Data API 免费档（tier=free，index_version=5）。全量 739 个模型中该指数非 null 135 个；同 slug 去重后本表 135 行，按指数值降序、同分按 slug 字典序编位次（非源方名次）。免费档本次 739 个模型（4 页分页获取，非完整目录）；as_of=内容变化抓取日（源方无逐榜日期，release_date 只是模型发布日，不作 as_of）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Claude Fable 5.2 (Max, Default Fallback) | Anthropic | 63.3 | slug=claude-fable-5-2；model_creator=Anthropic；release_date=2026-11-09 |
+| 2 | Gemini 4 Carbon (High) | Google | 62.0 | slug=gemini-4-carbon；model_creator=Google；release_date=2026-10-28 |
+| 3 | Claude Fable 5.2 (Xhigh, Default Fallback) | Anthropic | 61.8 | slug=claude-fable-5-2-xhigh；model_creator=Anthropic；release_date=2026-11-09 |
+| 4 | Claude Fable 5.2 (High, Default Fallback) | Anthropic | 60.3 | slug=claude-fable-5-2-high；model_creator=Anthropic；release_date=2026-11-09 |
+| 5 | Gemini 4 Carbon (Medium) | Google | 59.5 | slug=gemini-4-carbon-medium；model_creator=Google；release_date=2026-10-28 |
+| 6 | Claude Fable 5.2 (Medium, Default Fallback) | Anthropic | 58.4 | slug=claude-fable-5-2-medium；model_creator=Anthropic；release_date=2026-11-09 |
+| 7 | Claude Opus 5.5 (Max, Default Fallback) | Anthropic | 58.0 | slug=claude-opus-5-5；model_creator=Anthropic；release_date=2026-09-22 |
+| 8 | Claude Fable 5.2 (Low, Default Fallback) | Anthropic | 57.2 | slug=claude-fable-5-2-low；model_creator=Anthropic；release_date=2026-11-09 |
+| 9 | Gemini 4 Hydrogen (Xhigh) | Google | 56.7 | slug=gemini-4-hydrogen；model_creator=Google；release_date=2026-11-12 |
+| 10 | GPT-6 Astra (Xhigh) | OpenAI | 55.7 | slug=gpt-6-astra-xhigh；model_creator=OpenAI；release_date=2026-09-03 |
+| 11 | GPT-6 Astra (Max) | OpenAI | 55.6 | slug=gpt-6-astra；model_creator=OpenAI；release_date=2026-09-03 |
+| 12 | GPT-6 Astra (High) | OpenAI | 55.1 | slug=gpt-6-astra-high；model_creator=OpenAI；release_date=2026-09-03 |
+| 13 | Gemini 4 Hydrogen (High) | Google | 54.8 | slug=gemini-4-hydrogen-high；model_creator=Google；release_date=2026-11-12 |
+| 14 | Claude Opus 5.5 (Xhigh, Default Fallback) | Anthropic | 54.7 | slug=claude-opus-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-22 |
+| 15 | Gemini 4 Argon (High) | Google | 54.6 | slug=gemini-4-argon；model_creator=Google；release_date=2026-09-30 |
+| 16 | Claude Fable 5.1 (Max, Default Fallback) | Anthropic | 54.5 | slug=claude-fable-5-1；model_creator=Anthropic；release_date=2026-09-01 |
+| 17 | Gemini 4 Carbon (Low) | Google | 54.0 | slug=gemini-4-carbon-low；model_creator=Google；release_date=2026-10-28 |
+| 18 | Claude Fable 5.1 (Xhigh, Default Fallback) | Anthropic | 53.7 | slug=claude-fable-5-1-xhigh；model_creator=Anthropic；release_date=2026-09-01 |
+| 19 | GPT-6.1 Sol (Max) | OpenAI | 53.7 | slug=gpt-6-1-sol；model_creator=OpenAI；release_date=2026-09-29 |
+| 20 | GPT-6.1 Sol (Xhigh) | OpenAI | 53.7 | slug=gpt-6-1-sol-xhigh；model_creator=OpenAI；release_date=2026-09-29 |
+| 21 | Claude Sonnet 5.5 (Max, Default Fallback) | Anthropic | 52.2 | slug=claude-sonnet-5-5；model_creator=Anthropic；release_date=2026-09-28 |
+| 22 | Claude Opus 5.5 (High, Default Fallback) | Anthropic | 52.0 | slug=claude-opus-5-5-high；model_creator=Anthropic；release_date=2026-09-22 |
+| 23 | GPT-6.1 Sol (High) | OpenAI | 51.8 | slug=gpt-6-1-sol-high；model_creator=OpenAI；release_date=2026-09-29 |
+| 24 | GPT-6 Astra (Medium) | OpenAI | 51.8 | slug=gpt-6-astra-medium；model_creator=OpenAI；release_date=2026-09-03 |
+| 25 | Gemini 4 Hydrogen (Medium) | Google | 51.4 | slug=gemini-4-hydrogen-medium；model_creator=Google；release_date=2026-11-12 |
+| 26 | Claude Opus 5 (Max) | Anthropic | 50.9 | slug=claude-opus-5；model_creator=Anthropic；release_date=2026-07-24 |
+| 27 | Muse Wonder Full (Max) | Meta | 50.7 | slug=muse-wonder-full；model_creator=Meta；release_date=2026-10-12 |
+| 28 | Claude Fable 5.1 (High, Default Fallback) | Anthropic | 49.8 | slug=claude-fable-5-1-high；model_creator=Anthropic；release_date=2026-09-01 |
+| 29 | Claude Opus 5.5 (Medium, Default Fallback) | Anthropic | 49.7 | slug=claude-opus-5-5-medium；model_creator=Anthropic；release_date=2026-09-22 |
+| 30 | Kimi K3.1 Pro | Kimi | 49.2 | slug=kimi-k3-1-pro；model_creator=Kimi；release_date=2026-10-23 |
+| … | *（本榜共 135 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Artificial Analysis·医疗健康（免费档）
+
+- **指标**：医疗健康（Artificial Analysis Index v5，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：Artificial Analysis Data API 免费档（tier=free，index_version=5）。全量 739 个模型中该指数非 null 101 个；同 slug 去重后本表 101 行，按指数值降序、同分按 slug 字典序编位次（非源方名次）。免费档本次 739 个模型（4 页分页获取，非完整目录）；as_of=内容变化抓取日（源方无逐榜日期，release_date 只是模型发布日，不作 as_of）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Claude Fable 5.2 (Max, Default Fallback) | Anthropic | 65.4 | slug=claude-fable-5-2；model_creator=Anthropic；release_date=2026-11-09 |
+| 2 | Claude Opus 5.5 (Max, Default Fallback) | Anthropic | 57.9 | slug=claude-opus-5-5；model_creator=Anthropic；release_date=2026-09-22 |
+| 3 | Gemini 4 Carbon (High) | Google | 56.8 | slug=gemini-4-carbon；model_creator=Google；release_date=2026-10-28 |
+| 4 | Claude Opus 5.5 (Xhigh, Default Fallback) | Anthropic | 55.5 | slug=claude-opus-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-22 |
+| 5 | Claude Sonnet 5.5 (Max, Default Fallback) | Anthropic | 54.2 | slug=claude-sonnet-5-5；model_creator=Anthropic；release_date=2026-09-28 |
+| 6 | GPT-6 Astra (Max) | OpenAI | 53.7 | slug=gpt-6-astra；model_creator=OpenAI；release_date=2026-09-03 |
+| 7 | GPT-6 Astra (Xhigh) | OpenAI | 52.7 | slug=gpt-6-astra-xhigh；model_creator=OpenAI；release_date=2026-09-03 |
+| 8 | Claude Opus 5.5 (High, Default Fallback) | Anthropic | 52.5 | slug=claude-opus-5-5-high；model_creator=Anthropic；release_date=2026-09-22 |
+| 9 | GPT-6.1 Sol (Max) | OpenAI | 52.0 | slug=gpt-6-1-sol；model_creator=OpenAI；release_date=2026-09-29 |
+| 10 | Muse Wonder Full (Max) | Meta | 51.9 | slug=muse-wonder-full；model_creator=Meta；release_date=2026-10-12 |
+| 11 | GPT-6 Astra (High) | OpenAI | 51.6 | slug=gpt-6-astra-high；model_creator=OpenAI；release_date=2026-09-03 |
+| 12 | Kimi K3.1 Pro | Kimi | 51.6 | slug=kimi-k3-1-pro；model_creator=Kimi；release_date=2026-10-23 |
+| 13 | Claude Opus 5.5 (Medium, Default Fallback) | Anthropic | 51.4 | slug=claude-opus-5-5-medium；model_creator=Anthropic；release_date=2026-09-22 |
+| 14 | Gemini 4 Argon (High) | Google | 51.3 | slug=gemini-4-argon；model_creator=Google；release_date=2026-09-30 |
+| 15 | Claude Fable 5.1 (Max, Default Fallback) | Anthropic | 51.2 | slug=claude-fable-5-1；model_creator=Anthropic；release_date=2026-09-01 |
+| 16 | GPT-6.1 Sol (Xhigh) | OpenAI | 50.8 | slug=gpt-6-1-sol-xhigh；model_creator=OpenAI；release_date=2026-09-29 |
+| 17 | Claude Fable 5.1 (Xhigh, Default Fallback) | Anthropic | 50.5 | slug=claude-fable-5-1-xhigh；model_creator=Anthropic；release_date=2026-09-01 |
+| 18 | GPT-6 Astra (Medium) | OpenAI | 49.6 | slug=gpt-6-astra-medium；model_creator=OpenAI；release_date=2026-09-03 |
+| 19 | GPT-6.1 Sol (High) | OpenAI | 48.8 | slug=gpt-6-1-sol-high；model_creator=OpenAI；release_date=2026-09-29 |
+| 20 | Muse Wonder (Max) | Meta | 48.7 | slug=muse-wonder；model_creator=Meta；release_date=2026-10-12 |
+| 21 | Claude Fable 5.1 (High, Default Fallback) | Anthropic | 47.9 | slug=claude-fable-5-1-high；model_creator=Anthropic；release_date=2026-09-01 |
+| 22 | Claude Sonnet 5.5 (Xhigh, Default Fallback) | Anthropic | 47.4 | slug=claude-sonnet-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-28 |
+| 23 | Claude Opus 5 (Max) | Anthropic | 47.1 | slug=claude-opus-5；model_creator=Anthropic；release_date=2026-07-24 |
+| 24 | Grok 4.7 (Xhigh) | SpaceXAI | 46.6 | slug=grok-4-7；model_creator=SpaceXAI；release_date=2026-09-21 |
+| 25 | Grok 4.7 (High) | SpaceXAI | 46.4 | slug=grok-4-7-high；model_creator=SpaceXAI；release_date=2026-09-21 |
+| 26 | GPT-6.1 Sol (Medium) | OpenAI | 45.8 | slug=gpt-6-1-sol-medium；model_creator=OpenAI；release_date=2026-09-29 |
+| 27 | Claude Fable 5.1 (Medium, Default Fallback) | Anthropic | 45.3 | slug=claude-fable-5-1-medium；model_creator=Anthropic；release_date=2026-09-01 |
+| 28 | Claude Opus 5.5 (Low, Default Fallback) | Anthropic | 45.1 | slug=claude-opus-5-5-low；model_creator=Anthropic；release_date=2026-09-22 |
+| 29 | GPT-6 Sol (Max) | OpenAI | 45.1 | slug=gpt-6-sol；model_creator=OpenAI；release_date=2026-09-22 |
+| 30 | GPT-6 Astra (Low) | OpenAI | 45.0 | slug=gpt-6-astra-low；model_creator=OpenAI；release_date=2026-09-03 |
+| … | *（本榜共 101 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Artificial Analysis·工程（免费档）
+
+- **指标**：工程（Artificial Analysis Index v5，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：Artificial Analysis Data API 免费档（tier=free，index_version=5）。全量 739 个模型中该指数非 null 126 个；同 slug 去重后本表 126 行，按指数值降序、同分按 slug 字典序编位次（非源方名次）。免费档本次 739 个模型（4 页分页获取，非完整目录）；as_of=内容变化抓取日（源方无逐榜日期，release_date 只是模型发布日，不作 as_of）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Claude Fable 5.2 (Max, Default Fallback) | Anthropic | 72.6 | slug=claude-fable-5-2；model_creator=Anthropic；release_date=2026-11-09 |
+| 2 | Claude Fable 5.2 (Xhigh, Default Fallback) | Anthropic | 70.2 | slug=claude-fable-5-2-xhigh；model_creator=Anthropic；release_date=2026-11-09 |
+| 3 | Claude Fable 5.2 (High, Default Fallback) | Anthropic | 69.6 | slug=claude-fable-5-2-high；model_creator=Anthropic；release_date=2026-11-09 |
+| 4 | Claude Opus 5.5 (Max, Default Fallback) | Anthropic | 65.3 | slug=claude-opus-5-5；model_creator=Anthropic；release_date=2026-09-22 |
+| 5 | Gemini 4 Carbon (High) | Google | 65.3 | slug=gemini-4-carbon；model_creator=Google；release_date=2026-10-28 |
+| 6 | Claude Fable 5.2 (Medium, Default Fallback) | Anthropic | 64.8 | slug=claude-fable-5-2-medium；model_creator=Anthropic；release_date=2026-11-09 |
+| 7 | Gemini 4 Carbon (Medium) | Google | 63.9 | slug=gemini-4-carbon-medium；model_creator=Google；release_date=2026-10-28 |
+| 8 | Claude Opus 5.5 (Xhigh, Default Fallback) | Anthropic | 62.9 | slug=claude-opus-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-22 |
+| 9 | GPT-6 Astra (Max) | OpenAI | 61.8 | slug=gpt-6-astra；model_creator=OpenAI；release_date=2026-09-03 |
+| 10 | Claude Fable 5.2 (Low, Default Fallback) | Anthropic | 61.6 | slug=claude-fable-5-2-low；model_creator=Anthropic；release_date=2026-11-09 |
+| 11 | GPT-6 Astra (Xhigh) | OpenAI | 60.4 | slug=gpt-6-astra-xhigh；model_creator=OpenAI；release_date=2026-09-03 |
+| 12 | Gemini 4 Carbon (Low) | Google | 60.2 | slug=gemini-4-carbon-low；model_creator=Google；release_date=2026-10-28 |
+| 13 | Gemini 4 Hydrogen (Xhigh) | Google | 60.1 | slug=gemini-4-hydrogen；model_creator=Google；release_date=2026-11-12 |
+| 14 | GPT-6 Astra (High) | OpenAI | 60.0 | slug=gpt-6-astra-high；model_creator=OpenAI；release_date=2026-09-03 |
+| 15 | GPT-6.1 Sol (Max) | OpenAI | 59.4 | slug=gpt-6-1-sol；model_creator=OpenAI；release_date=2026-09-29 |
+| 16 | Claude Sonnet 5.5 (Max, Default Fallback) | Anthropic | 58.5 | slug=claude-sonnet-5-5；model_creator=Anthropic；release_date=2026-09-28 |
+| 17 | Claude Opus 5.5 (High, Default Fallback) | Anthropic | 57.8 | slug=claude-opus-5-5-high；model_creator=Anthropic；release_date=2026-09-22 |
+| 18 | GPT-6.1 Sol (Xhigh) | OpenAI | 57.5 | slug=gpt-6-1-sol-xhigh；model_creator=OpenAI；release_date=2026-09-29 |
+| 19 | Gemini 4 Argon (High) | Google | 57.3 | slug=gemini-4-argon；model_creator=Google；release_date=2026-09-30 |
+| 20 | Claude Fable 5.1 (Xhigh, Default Fallback) | Anthropic | 57.2 | slug=claude-fable-5-1-xhigh；model_creator=Anthropic；release_date=2026-09-01 |
+| 21 | Gemini 4 Hydrogen (High) | Google | 57.0 | slug=gemini-4-hydrogen-high；model_creator=Google；release_date=2026-11-12 |
+| 22 | GPT-6 Astra (Medium) | OpenAI | 56.8 | slug=gpt-6-astra-medium；model_creator=OpenAI；release_date=2026-09-03 |
+| 23 | Claude Fable 5.1 (Max, Default Fallback) | Anthropic | 56.7 | slug=claude-fable-5-1；model_creator=Anthropic；release_date=2026-09-01 |
+| 24 | GPT-6.1 Sol (High) | OpenAI | 55.4 | slug=gpt-6-1-sol-high；model_creator=OpenAI；release_date=2026-09-29 |
+| 25 | Muse Wonder Full (Max) | Meta | 55.3 | slug=muse-wonder-full；model_creator=Meta；release_date=2026-10-12 |
+| 26 | GPT-6.1 Terra (Max) | OpenAI | 54.7 | slug=gpt-6-1-terra；model_creator=OpenAI；release_date=2026-10-26 |
+| 27 | Claude Fable 5.1 (High, Default Fallback) | Anthropic | 54.3 | slug=claude-fable-5-1-high；model_creator=Anthropic；release_date=2026-09-01 |
+| 28 | Claude Sonnet 5.5 (Xhigh, Default Fallback) | Anthropic | 53.8 | slug=claude-sonnet-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-28 |
+| 29 | Claude Opus 5.5 (Medium, Default Fallback) | Anthropic | 53.7 | slug=claude-opus-5-5-medium；model_creator=Anthropic；release_date=2026-09-22 |
+| 30 | GPT-6.1 Sol (Medium) | OpenAI | 52.1 | slug=gpt-6-1-sol-medium；model_creator=OpenAI；release_date=2026-09-29 |
+| … | *（本榜共 126 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Artificial Analysis·经济（免费档）
+
+- **指标**：经济（Artificial Analysis Index v5，越高越好）　|　**数据日期**：2026-11-13　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：Artificial Analysis Data API 免费档（tier=free，index_version=5）。全量 739 个模型中该指数非 null 135 个；同 slug 去重后本表 135 行，按指数值降序、同分按 slug 字典序编位次（非源方名次）。免费档本次 739 个模型（4 页分页获取，非完整目录）；as_of=内容变化抓取日（源方无逐榜日期，release_date 只是模型发布日，不作 as_of）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Claude Fable 5.2 (Max, Default Fallback) | Anthropic | 66.5 | slug=claude-fable-5-2；model_creator=Anthropic；release_date=2026-11-09 |
+| 2 | Claude Fable 5.2 (Xhigh, Default Fallback) | Anthropic | 64.0 | slug=claude-fable-5-2-xhigh；model_creator=Anthropic；release_date=2026-11-09 |
+| 3 | Claude Fable 5.2 (High, Default Fallback) | Anthropic | 62.7 | slug=claude-fable-5-2-high；model_creator=Anthropic；release_date=2026-11-09 |
+| 4 | Claude Fable 5.2 (Medium, Default Fallback) | Anthropic | 60.3 | slug=claude-fable-5-2-medium；model_creator=Anthropic；release_date=2026-11-09 |
+| 5 | Claude Opus 5.5 (Max, Default Fallback) | Anthropic | 60.3 | slug=claude-opus-5-5；model_creator=Anthropic；release_date=2026-09-22 |
+| 6 | Gemini 4 Carbon (High) | Google | 59.6 | slug=gemini-4-carbon；model_creator=Google；release_date=2026-10-28 |
+| 7 | Claude Fable 5.2 (Low, Default Fallback) | Anthropic | 58.5 | slug=claude-fable-5-2-low；model_creator=Anthropic；release_date=2026-11-09 |
+| 8 | Claude Opus 5.5 (Xhigh, Default Fallback) | Anthropic | 58.1 | slug=claude-opus-5-5-xhigh；model_creator=Anthropic；release_date=2026-09-22 |
+| 9 | Gemini 4 Carbon (Medium) | Google | 57.5 | slug=gemini-4-carbon-medium；model_creator=Google；release_date=2026-10-28 |
+| 10 | Claude Fable 5.1 (Max, Default Fallback) | Anthropic | 57.3 | slug=claude-fable-5-1；model_creator=Anthropic；release_date=2026-09-01 |
+| 11 | GPT-6 Astra (Max) | OpenAI | 57.2 | slug=gpt-6-astra；model_creator=OpenAI；release_date=2026-09-03 |
+| 12 | GPT-6 Astra (Xhigh) | OpenAI | 56.8 | slug=gpt-6-astra-xhigh；model_creator=OpenAI；release_date=2026-09-03 |
+| 13 | Claude Fable 5.1 (Xhigh, Default Fallback) | Anthropic | 56.3 | slug=claude-fable-5-1-xhigh；model_creator=Anthropic；release_date=2026-09-01 |
+| 14 | GPT-6.1 Sol (Max) | OpenAI | 56.3 | slug=gpt-6-1-sol；model_creator=OpenAI；release_date=2026-09-29 |
+| 15 | GPT-6 Astra (High) | OpenAI | 55.7 | slug=gpt-6-astra-high；model_creator=OpenAI；release_date=2026-09-03 |
+| 16 | Claude Opus 5.5 (High, Default Fallback) | Anthropic | 55.3 | slug=claude-opus-5-5-high；model_creator=Anthropic；release_date=2026-09-22 |
+| 17 | Gemini 4 Carbon (Low) | Google | 55.2 | slug=gemini-4-carbon-low；model_creator=Google；release_date=2026-10-28 |
+| 18 | Gemini 4 Hydrogen (Xhigh) | Google | 55.0 | slug=gemini-4-hydrogen；model_creator=Google；release_date=2026-11-12 |
+| 19 | GPT-6.1 Sol (Xhigh) | OpenAI | 54.8 | slug=gpt-6-1-sol-xhigh；model_creator=OpenAI；release_date=2026-09-29 |
+| 20 | Claude Sonnet 5.5 (Max, Default Fallback) | Anthropic | 54.1 | slug=claude-sonnet-5-5；model_creator=Anthropic；release_date=2026-09-28 |
+| 21 | Muse Wonder Full (Max) | Meta | 54.1 | slug=muse-wonder-full；model_creator=Meta；release_date=2026-10-12 |
+| 22 | Gemini 4 Hydrogen (High) | Google | 53.0 | slug=gemini-4-hydrogen-high；model_creator=Google；release_date=2026-11-12 |
+| 23 | GPT-6 Astra (Medium) | OpenAI | 53.0 | slug=gpt-6-astra-medium；model_creator=OpenAI；release_date=2026-09-03 |
+| 24 | Claude Opus 5.5 (Medium, Default Fallback) | Anthropic | 52.8 | slug=claude-opus-5-5-medium；model_creator=Anthropic；release_date=2026-09-22 |
+| 25 | GPT-6.1 Sol (High) | OpenAI | 52.8 | slug=gpt-6-1-sol-high；model_creator=OpenAI；release_date=2026-09-29 |
+| 26 | Gemini 4 Argon (High) | Google | 52.6 | slug=gemini-4-argon；model_creator=Google；release_date=2026-09-30 |
+| 27 | Claude Fable 5.1 (High, Default Fallback) | Anthropic | 52.3 | slug=claude-fable-5-1-high；model_creator=Anthropic；release_date=2026-09-01 |
+| 28 | Claude Opus 5 (Max) | Anthropic | 50.4 | slug=claude-opus-5；model_creator=Anthropic；release_date=2026-07-24 |
+| 29 | Kimi K3.1 Pro | Kimi | 49.9 | slug=kimi-k3-1-pro；model_creator=Kimi；release_date=2026-10-23 |
+| 30 | Claude Fable 5.1 (Medium, Default Fallback) | Anthropic | 49.7 | slug=claude-fable-5-1-medium；model_creator=Anthropic；release_date=2026-09-01 |
+| … | *（本榜共 135 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Artificial Analysis 价格目录（输出价升序）
+
+- **指标**：输出价 USD/1M tokens（越低越好；rank 为本脚本按输出价升序声明的排序键，非 AA 官方名次；无价为 null 排末尾）　|　**数据日期**：2026-11-14　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：Artificial Analysis 免费档 739 个模型中，有公开价格信息的 455 个入目录（输出价非 null 455 个；其余 284 个四个价格字段全 null，无价可报、不虚构价格，故不列入）。价格数值逐字来自 pricing 字段（USD/1M tokens），未换算、未推算；rank=本脚本按 price_1m_output_tokens 升序（同价按 slug 字典序）声明的排序键，不是源方价格榜。as_of=内容变化抓取日（源方无逐榜日期）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Apriel-v1.5-15B-Thinker | ServiceNow | 0 | slug=apriel-v1-5-15b-thinker；model_creator=ServiceNow；release_date=2025-09-30 |
+| 2 | Command A+ | Cohere | 0 | slug=command-a-plus；model_creator=Cohere；release_date=2026-05-20 |
+| 3 | Gemini 2.0 Flash (experimental) | Google | 0 | slug=gemini-2-0-flash-experimental；model_creator=Google；release_date=2024-12-11 |
+| 4 | Gemma 3 12B Instruct | Google | 0 | slug=gemma-3-12b；model_creator=Google；release_date=2025-03-12 |
+| 5 | Gemma 3 1B Instruct | Google | 0 | slug=gemma-3-1b；model_creator=Google；release_date=2025-03-13 |
+| 6 | Gemma 3 27B Instruct | Google | 0 | slug=gemma-3-27b；model_creator=Google；release_date=2025-03-12 |
+| 7 | Gemma 3 4B Instruct | Google | 0 | slug=gemma-3-4b；model_creator=Google；release_date=2025-03-12 |
+| 8 | Gemma 3n E2B Instruct | Google | 0 | slug=gemma-3n-e2b；model_creator=Google；release_date=2025-06-26 |
+| 9 | Gemma 4 31B (Reasoning) | Google | 0 | slug=gemma-4-31b；model_creator=Google；release_date=2026-04-02 |
+| 10 | Grok 3 mini Reasoning (High) | SpaceXAI | 0 | slug=grok-3-mini-reasoning；model_creator=SpaceXAI；release_date=2025-02-19 |
+| 11 | K2 Horizon 375B A23B | Institute of Foundation Models | 0 | slug=k2-horizon-375b-a23b；model_creator=Institute of Foundation Models；release_date=2026-09-03 |
+| 12 | Ling 3.0 Tiny | InclusionAI | 0 | slug=ling-3-0-tiny；model_creator=InclusionAI；release_date=2026-08-06 |
+| 13 | North Mini Code | Cohere | 0 | slug=north-mini-code；model_creator=Cohere；release_date=2026-06-09 |
+| 14 | Sarvam M (Reasoning, Based on Mistral Small 3.1) | Sarvam | 0 | slug=sarvam-m-reasoning；model_creator=Sarvam；release_date=2025-05-23 |
+| 15 | Tiny Aya Global | Cohere | 0 | slug=tiny-aya-global；model_creator=Cohere；release_date=2026-02-17 |
+| 16 | Llama 3.1 Instruct 8B | Meta | 0.065 | slug=llama-3-1-instruct-8b；model_creator=Meta；release_date=2024-07-23 |
+| 17 | Mistral Small 3 | Mistral | 0.08 | slug=mistral-small-3；model_creator=Mistral；release_date=2025-01-30 |
+| 18 | Gemma 4 E4B (Reasoning) | Google | 0.1 | slug=gemma-4-e4b；model_creator=Google；release_date=2026-04-03 |
+| 19 | Gemma 4 E4B (Non-reasoning) | Google | 0.1 | slug=gemma-4-e4b-non-reasoning；model_creator=Google；release_date=2026-04-03 |
+| 20 | Ministral 3 3B | Mistral | 0.1 | slug=ministral-3-3b；model_creator=Mistral；release_date=2025-12-02 |
+| 21 | Mistral Small 3.1 | Mistral | 0.135 | slug=mistral-small-3-1；model_creator=Mistral；release_date=2025-03-17 |
+| 22 | Nova Micro | Amazon | 0.14 | slug=nova-micro；model_creator=Amazon；release_date=2024-12-03 |
+| 23 | Llama 3 Instruct 8B | Meta | 0.145 | slug=llama-3-instruct-8b；model_creator=Meta；release_date=2024-04-18 |
+| 24 | Ministral 3 8B | Mistral | 0.15 | slug=ministral-3-8b；model_creator=Mistral；release_date=2025-12-02 |
+| 25 | Qwen3.5 4B (Reasoning) | Alibaba | 0.15 | slug=qwen3-5-4b；model_creator=Alibaba；release_date=2026-03-02 |
+| 26 | Qwen3.5 4B (Non-reasoning) | Alibaba | 0.15 | slug=qwen3-5-4b-non-reasoning；model_creator=Alibaba；release_date=2026-03-02 |
+| 27 | Solar Mini | Upstage | 0.15 | slug=solar-mini；model_creator=Upstage；release_date=2024-01-25 |
+| 28 | NVIDIA Nemotron Nano 9B V2 (Reasoning) | NVIDIA | 0.16 | slug=nvidia-nemotron-nano-9b-v2-reasoning；model_creator=NVIDIA；release_date=2025-08-18 |
+| 29 | Sarvam 105B (High) | Sarvam | 0.17 | slug=sarvam-105b；model_creator=Sarvam；release_date=2026-03-06 |
+| 30 | DeepSeek V4 Flash 0420 (Non-reasoning) | DeepSeek | 0.1876 | slug=deepseek-v4-flash-0420-non-reasoning；model_creator=DeepSeek；release_date=2026-04-24 |
+| … | *（本榜共 455 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
+### Artificial Analysis 性能（平均输出速度 / 首字延迟）
+
+- **指标**：平均输出速度 mean_output_tokens_per_second（tokens/s，越高越好；performance_v3 mean 口径）　|　**数据日期**：2026-11-13　|　**来源**：[Artificial Analysis（Data API 免费档）](https://artificialanalysis.ai)
+- **口径/说明**：使用 performance_v3（mean 口径：mean_output_tokens_per_second / mean_time_to_first_token_seconds / mean_time_to_first_answer_token_seconds）；单页实测 112/200 ≈ 56%，本次全量 398/739 ≈ 53.9% 非空，属部分覆盖、不是全量。旧 performance 为 median 口径且官方自 2026-12-10 起返回 null，本表不使用。未覆盖模型不参与本表。as_of=内容变化抓取日（源方无逐榜日期）｜内容未变（沿用上次 as_of）
+
+| # | 模型 | 机构 | 分数 | 备注 |
+|---:|---|---|---:|---|
+| 1 | Celeris-1 | Celeris | 754.4 | slug=celeris-1；model_creator=Celeris；release_date=2026-07-24 |
+| 2 | Mercury 2.5 | Inception | 525.2 | slug=mercury-2-5；model_creator=Inception；release_date=2026-09-08 |
+| 3 | Muse Ember (Xhigh) | Meta | 441.9 | slug=muse-ember-xhigh；model_creator=Meta；release_date=2026-11-09 |
+| 4 | Muse Ember (Max) | Meta | 441.7 | slug=muse-ember；model_creator=Meta；release_date=2026-11-09 |
+| 5 | Gemini 2.5 Flash-Lite (Reasoning) | Google | 357.4 | slug=gemini-2-5-flash-lite-reasoning；model_creator=Google；release_date=2025-06-17 |
+| 6 | Mercury 2 | Inception | 328.9 | slug=mercury-2；model_creator=Inception；release_date=2026-02-20 |
+| 7 | Gemini 3.1 Flash-Lite | Google | 299.6 | slug=gemini-3-1-flash-lite-preview；model_creator=Google；release_date=2026-03-03 |
+| 8 | Gemini 3.5 Flash-Lite | Google | 293.4 | slug=gemini-3-5-flash-lite；model_creator=Google；release_date=2026-07-21 |
+| 9 | Gemini 2.5 Flash-Lite (Non-reasoning) | Google | 278.1 | slug=gemini-2-5-flash-lite；model_creator=Google；release_date=2025-06-17 |
+| 10 | Beam 1.0 | Reflection | 273.8 | slug=reflection-beam；model_creator=Reflection；release_date=2026-10-16 |
+| 11 | Claude Haiku 5.5 (Max) | Anthropic | 254.1 | slug=claude-haiku-5-5；model_creator=Anthropic；release_date=2026-10-07 |
+| 12 | Nemotron 3.5 Lightning | NVIDIA | 254.0 | slug=nemotron-3-5-lightning；model_creator=NVIDIA；release_date=2026-08-11 |
+| 13 | Nemotron 3.5 Super VL | NVIDIA | 239.4 | slug=nemotron-3-5-super-vl；model_creator=NVIDIA；release_date=2026-10-15 |
+| 14 | Claude Haiku 5.5 (Xhigh) | Anthropic | 232.8 | slug=claude-haiku-5-5-xhigh；model_creator=Anthropic；release_date=2026-10-07 |
+| 15 | Claude Haiku 5.5 (High) | Anthropic | 225.5 | slug=claude-haiku-5-5-high；model_creator=Anthropic；release_date=2026-10-07 |
+| 16 | K2 Horizon 375B A23B | Institute of Foundation Models | 225.3 | slug=k2-horizon-375b-a23b；model_creator=Institute of Foundation Models；release_date=2026-09-03 |
+| 17 | Muse Spark 1.3 (Xhigh) | Meta | 221.0 | slug=muse-spark-1-3-xhigh；model_creator=Meta；release_date=2026-09-02 |
+| 18 | Claude Haiku 5.5 (Medium) | Anthropic | 219.4 | slug=claude-haiku-5-5-medium；model_creator=Anthropic；release_date=2026-10-07 |
+| 19 | o3-mini (High) | OpenAI | 217.4 | slug=o3-mini-high；model_creator=OpenAI；release_date=2025-01-31 |
+| 20 | Claude Haiku 5.5 (Low) | Anthropic | 212.3 | slug=claude-haiku-5-5-low；model_creator=Anthropic；release_date=2026-10-07 |
+| 21 | DeepSeek V4.1 Flash (Max) | DeepSeek | 211.6 | slug=deepseek-v4-1-flash；model_creator=DeepSeek；release_date=2026-09-10 |
+| 22 | Nova Micro | Amazon | 208.6 | slug=nova-micro；model_creator=Amazon；release_date=2024-12-03 |
+| 23 | Muse Spark 1.2 (Xhigh) | Meta | 204.9 | slug=muse-spark-1-2；model_creator=Meta；release_date=2026-08-05 |
+| 24 | Gemini 2.5 Flash (Reasoning) | Google | 204.0 | slug=gemini-2-5-flash-reasoning；model_creator=Google；release_date=2025-05-20 |
+| 25 | DeepSeek V4.1 Flash (Non-reasoning) | DeepSeek | 203.9 | slug=deepseek-v4-1-flash-non-reasoning；model_creator=DeepSeek；release_date=2026-09-10 |
+| 26 | NVIDIA Nemotron Nano 9B V2 (Reasoning) | NVIDIA | 200.7 | slug=nvidia-nemotron-nano-9b-v2-reasoning；model_creator=NVIDIA；release_date=2025-08-18 |
+| 27 | Gemini 3 Flash Preview (Reasoning) | Google | 198.4 | slug=gemini-3-flash-reasoning；model_creator=Google；release_date=2025-12-17 |
+| 28 | Nemotron 3 Ultra 550B A55B (Reasoning) | NVIDIA | 195.4 | slug=nvidia-nemotron-3-ultra-550b-a55b；model_creator=NVIDIA；release_date=2026-06-04 |
+| 29 | Command A+ | Cohere | 195.0 | slug=command-a-plus；model_creator=Cohere；release_date=2026-05-20 |
+| 30 | Gemini 4 Hydrogen (Xhigh) | Google | 185.3 | slug=gemini-4-hydrogen；model_creator=Google；release_date=2026-11-12 |
+| … | *（本榜共 398 个有名次模型，报告只列前 30；完整榜单见 `csv/` 与界面「全部」选项）* | — | — | — |
+
+---
+
 ## 附录 A：未能取数的来源
 
 | 分组 | 来源 | 链接 | 原因 |
@@ -11636,7 +12018,7 @@
 
 ## 附录 C：窗口外榜单（32 张，未删除）
 
-> 当前窗口：最近 3 个月（截止 2026-08-13）。以下表的 `as_of` 早于窗口起点（或无日期/不可解析），已从正文、统计与对照中移出；用 `--window-months 0` 可查看全量。
+> 当前窗口：最近 3 个月（截止 2026-08-14）。以下表的 `as_of` 早于窗口起点（或无日期/不可解析），已从正文、统计与对照中移出；用 `--window-months 0` 可查看全量。
 
 | 分组 | category_id | 榜单名 | 数据日期 | 行数 |
 |---|---|---|---:|---:|
