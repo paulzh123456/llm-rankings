@@ -1,10 +1,10 @@
 # R14 架构方案（定稿 v3）：增量取数 / 存储选型 / 新源接入框架 / 窗口档位
 
 - 状态：**用户已批准（2026-11-13），实施中**。本文件只改方案文档，零代码 / 零生成物改动。
-- 作者：Architect（2026-11-13）。版本：v1 草案 `51f15af` → v2 细化 `ccd6896` → **v3 定稿**（按用户 D4 纠正重写）。
+- 作者：Architect（2026-11-13）。版本：v1 草案 `51f15af` → v2 细化 `ccd6896` → **v3 定稿** `14122bc`（按用户 D4 纠正重写）→ **v3.1**（追加 §7：署名契约 + AA 注册规格）。
 - 用户批复：**D1 批**（增量 B+D）、**D2 批**（SQLite 派生索引层）、**D3 批**（无 Pro → 免费档；署名放**数据总览页**）、**D4 批**（但纠正方向：**保留整数月制式**，目标是让 1/3/6/12 月四档切出可见差异，且「必须有一定程度的数据更新，不能时间过短导致几乎没有变化」）。
 - v3 相对 v2 的改动：**D4 整段重写**——删除「日级档位 + 单位契约变更」全套；保留整数月制式与全部 46 处消费点零改动；改为「as_of 取上游内容时间戳 + 内容变化门控」。D1 / D2 / L3 / S1 公共层契约**一字未动**，Backend 可继续开工。
-- 探测脚本：`archive/probe-window-freq-2026-11-13.py`、`archive/probe-storage-baseline-2026-11-13.py`、`archive/probe-incremental-headers-2026-11-13.py`、`archive/probe-aa-api-2026-11-13.py`、`archive/probe-aa-free-2026-11-13.py`、`archive/probe-upstream-timestamps-2026-11-13.py`、`archive/probe-asof-backfill-sim-2026-11-13.py`（Architect）；`archive/probe-data-cadence-2026-11-13.py`、`archive/probe-data-size-2026-11-13.py`、原始输出 `archive/probe-cadence-r19.txt`（Backend）
+- 探测脚本：`archive/probe-window-freq-2026-11-13.py`、`archive/probe-storage-baseline-2026-11-13.py`、`archive/probe-incremental-headers-2026-11-13.py`、`archive/probe-aa-api-2026-11-13.py`、`archive/probe-aa-free-2026-11-13.py`、`archive/probe-aa-perf-v3-2026-11-13.py`、`archive/probe-upstream-timestamps-2026-11-13.py`、`archive/probe-asof-backfill-sim-2026-11-13.py`（Architect）；`archive/probe-data-cadence-2026-11-13.py`、`archive/probe-data-size-2026-11-13.py`、原始输出 `archive/probe-cadence-r19.txt`（Backend）
 - 外部依据：[AA Data API 文档](https://artificialanalysis.ai/data-api/docs)、[AA v2 OpenAPI spec](https://artificialanalysis.ai/api/v2/openapi)
 
 ## 0. 结论先行
@@ -258,5 +258,79 @@ else:
 | R12 | **OpenRouter `created` 口径**：它是模型创建时间（470 个模型级分布），不是榜单/数据更新时间；一张表只有一个 `as_of`，无法承载模型级梯度，强行聚合（如 max(created)）会引入「最新收录模型日期」这一新语义 | **建议本轮 openrouter 组保持 L_c 抓取日 + notes 标注，不参与档位差异贡献**；若 Chief/用户要求增强差异，需单独 ADR 定义语义后再做，不在 S3 范围内 |
 | R13 | **门控基线**：回填版必须先写入 `fetch_state.content_hash` 作为「上一版」，否则 S2 首次 L2 diff 会误判内容未变而跳过 as_of 更新 | S3 回填与 S1 状态表初始化需同批验收（§4.3 / §4.6） |
 | R14 | 四档差异幅度：相邻差 13/8/17/7 张，主要由 official 53 张贡献；255 张非 official 表恒定在 1 月内 | 已如实量化（§4.4）；随 S2 把 L2 内容变化日推广到各源后差异会自然扩大，非阻塞 |
+
+## 7. 附录（v3.1）：署名契约与 AA 注册规格（S4 与前端并行的前置契约）
+
+### 7.1 署名契约（数据驱动、通用，不针对任何源写死）
+
+**注册层**：`SourceSpec` 增加三个可选字段（与 `title` / `title_en` 同风格，空 = 不显示）：
+
+```python
+attribution: str = ""         # 数据总览页署名（中文）
+attribution_en: str = ""     # 署名（英文）
+attribution_url: str = ""    # 署名链接（数据来源主页）
+```
+
+**构建层**：`build_ui_data` 的 `meta.groups[]` **始终**输出这三个键，无署名的组为空字符串（键恒在、UI 按空判断；8 组 × 3 键体积成本可忽略，且在 core 不在 rows 分片里）：
+
+```json
+{"id": "…", "title": "…", "short": "…", "title_en": "…", "short_en": "…",
+ "generated_at": "…",
+ "attribution": "数据来自 Artificial Analysis（Data API）",
+ "attribution_en": "Data from Artificial Analysis (Data API)",
+ "attribution_url": "https://artificialanalysis.ai"}
+```
+
+**构建期断言（与现有 EN 校验同层）**：`attribution` 与 `attribution_en` 必须同空同非空；`attribution` 非空时 `attribution_url` 必须非空。防止中英署名单边漂移。
+
+**渲染层（Frontend，数据总览页）**：遍历 `meta.groups[]`，当前语言取 `attribution` / `attribution_en`，非空的组渲染一行；`attribution_url` 非空渲染为链接；全空整行不显示；**不做任何按分组 id / vendor 写死的特判**。
+
+**AA 的署名值（照抄）**：`attribution="数据来自 Artificial Analysis（Data API）"`、`attribution_en="Data from Artificial Analysis (Data API)"`、`attribution_url="https://artificialanalysis.ai"`。官方 Attribution 条款原文：跨所有 tier 展示或分享 API 数据须 credit Artificial Analysis，"A visible byline or footer link is sufficient"——放数据总览页满足条款（R6 的再分发条款确认仍归 Chief/用户）。
+
+### 7.2 AA 注册行规格（S4 照抄；章序在第七章后顺延为「八」）
+
+```python
+SourceSpec(
+    id="artificialanalysis",             # = raw/artificialanalysis.json、CSV 前缀
+    report_title="八、Artificial Analysis 第四数据源（免费档）",
+    ui_title="八、Artificial Analysis 第四数据源",
+    short="AA",
+    fetch_label="Artificial Analysis（免费档：指数 + 价格 + 性能）",
+    report_note="Artificial Analysis（https://artificialanalysis.ai）Data API 免费档的"
+                " headline 指数、价格与平均性能；coding/agentic 指数官方已停发（恒 null）"
+                "不展示（第八章）",
+    fetcher="fetchers/fetch_artificialanalysis.py",
+    timeout=120,
+    vendor="Artificial Analysis",
+    fetch_key="artificialanalysis",     # = id，取数单元键
+    in_default_refresh=True,
+    ui_allowed=True,
+    extra_keep=frozenset({
+        "slug", "model_creator", "release_date",
+        "price_1m_input_tokens", "price_1m_output_tokens",
+        "price_1m_cache_hit_tokens", "price_1m_cache_write_tokens",
+        "mean_output_tokens_per_second", "mean_time_to_first_token_seconds",
+        "mean_time_to_first_answer_token_seconds",
+    }),
+    dynamic_title=True,
+    attribution="数据来自 Artificial Analysis（Data API）",
+    attribution_en="Data from Artificial Analysis (Data API)",
+    attribution_url="https://artificialanalysis.ai",
+)
+```
+
+- **端点**：`GET /api/v2/language/models/free?page=1..4`（实测 `page_size=200`、`total_pages=4`、`pagination.has_more` 驱动翻页，**4 请求/轮**）；`x-api-key` 头。
+- **Key 槽位**：`ArtificialAnalysis_API_KEY` → `_KEY1` → `_KEY2`；**仅 429 quota_exceeded 回退，401/403 记 fatal 不盲切**（走 `source_kit` KeyRing，与 LLM Stats 同规则）；`X-RateLimit-*` 头记入 `runs`。三 key 独立配额（各 100 次/24h）已实测。
+- **`min_interval=1d`**（§1.3 表已定）；`as_of` = **L_c 抓取日 + notes 标注**（AA 无逐榜日期；`release_date` 是模型发布日，只进 extra、不做 as_of——契约 §4.3）。
+- **字段（2026-11-13 实测，`archive/probe-aa-perf-v3-2026-11-13.py`）**：模型级字段 `id / name / slug / model_creator / release_date / evaluations / pricing / performance / performance_v3 / artificial_analysis_intelligence_index_cost`；`evaluations` 9 键（`artificial_analysis_intelligence_index` + 6 个 Capability + `coding_index`/`agentic_index` 恒 null）；`pricing` 4 键（`price_1m_input_tokens / price_1m_output_tokens / price_1m_cache_hit_tokens / price_1m_cache_write_tokens`）。
+- **性能必须用 `performance_v3`**：子键 `mean_output_tokens_per_second / mean_time_to_first_token_seconds / mean_time_to_first_answer_token_seconds`（**mean 口径**，非 v2 的 median）；旧 `performance` 自 **2026-12-10 起返回 null**（官方 Deprecations）；实测 `performance_v3` 覆盖 **112/200（约 56%）**——`aa_performance` 表与 notes 必须注明覆盖口径。
+
+### 7.3 AA 表命名与去重键（定死）
+
+- **表命名（9 表）**：指数榜 `category_id = aa_<evaluation_key 去掉 artificial_analysis_ 前缀与 _index 后缀>` → `aa_intelligence`、`aa_finance_and_accounting`、`aa_strategy_and_ops`、`aa_legal`、`aa_healthcare_and_medical`、`aa_engineering`、`aa_economics`（共 **7 榜**；`coding_index` / `agentic_index` 恒 null **不出榜**）；另加 `aa_price_catalog`（价格目录）与 `aa_performance`（平均速度 / 首字延迟）。
+- **rank 来源声明**（契约 §3.2 #4）：指数榜按指数值降序编号（位次），并列按 `slug` 字典序；`aa_price_catalog` 按 `price_1m_output_tokens` 升序（落地时核 openrouter 价格目录的排序口径并保持一致）；`aa_performance` 按 `mean_output_tokens_per_second` 降序。
+- **去重键**：行身份 = `source_id="artificialanalysis" + AA slug`（slug 缺失回退上游 `id`，首跑统计 slug 空值率）；组内同 slug 只留一条。**不与 `openrouter_aa_*` 任何字段合并**（OpenRouter 目录聚合是另一套口径）；跨源匹配只发生在 `models()` 启发式层（契约 §3.2 #5）。
+- **撞名核查**：实测 `raw/openrouter.json` 无 `aa_` 前缀 `category_id`（2026-11-13 grep），前缀无冲突；构建期现有 category_id 唯一性断言兜底。
+- **覆盖口径（如实标注）**：免费档 ≈ 800 模型（4 页 × 200），**非完整目录**；各指数榜只收非 null 模型；`aa_performance` 只收 `performance_v3` 非 null 模型（≈56%）——均写入表 notes。
 
 *本文档不含任何 key 值；AA 探测只报槽位存在性、长度与响应头计数。*
