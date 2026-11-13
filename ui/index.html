@@ -295,6 +295,14 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
 .group-dist .bar-row{grid-template-columns:104px minmax(0,1fr) 104px}
 .group-dist .bar-rank{width:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:12px;color:#475569}
 .group-dist .bar-val{white-space:nowrap;font-size:11.5px}
+/* 数据来源署名：按 meta.groups[].attribution 数据驱动，无署名时不渲染整块 */
+.attr-row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.attr-row:first-child{border-top:0;padding-top:0}
+.attr-row:last-child{padding-bottom:0}
+.attr-group{flex:0 0 auto;font-weight:700;color:#475569}
+.attr-text{flex:1;min-width:0;color:#374151}
+.attr-text a{color:var(--primary);text-decoration:none;margin-left:6px;word-break:break-all}
+.attr-text a:hover{text-decoration:underline}
 details.fold{margin-top:12px;border:1px dashed #dbe1ee;border-radius:10px;padding:8px 12px;background:#fbfdff}
 details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
 
@@ -527,6 +535,7 @@ details.tech .kv{margin-top:0}
   <section class="panel" id="panel-about" hidden>
     <div class="card"><h3 data-i18n="about.statsTitle">📦 数据规模</h3><div class="stat-grid" id="aboutStats"></div></div>
     <div class="card"><h3 data-i18n="about.groupsTitle">🧱 分组分布</h3><div id="aboutGroups"></div></div>
+    <div class="card" id="aboutAttribCard" hidden><h3 data-i18n="about.attribTitle">🏷️ 数据来源署名</h3><div id="aboutAttrib"></div></div>
     <div class="card"><h3 data-i18n="about.headlinesTitle">🏁 各能力维度冠军速览</h3>
       <div class="muted small" style="margin-bottom:10px" data-i18n-html="about.headlinesNote">每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。</div>
       <div class="grid-3" id="aboutHeadlines"></div>
@@ -906,6 +915,7 @@ var I18N = {
     "cross.notes": "<b>为什么要多源对照：</b>单一数据源无法自证。两个独立来源在同一基准上给出高度一致的名次（ρ≥0.9，如 SWE-Bench Pro、MMLU-Pro、GPQA），说明该基准的结果稳健；名次差异大的地方，通常来自<b>口径不同</b>（HF 侧是人类盲测偏好，LLM Stats 侧是跨榜 TrueSkill 综合）或<b>版本/快照不同</b>。第三源 OpenRouter 不提供可直接对齐的同基准榜，因此只做并列属性展示（见下）。<br><b>LLM Stats 的边界：</b>① 窗口内覆盖 <b>{ls}</b> 个模型，小于 HF 的 <b>{hf}</b> 个；② 单基准分数在 LLM Stats 侧全部标注为<b>自报未审计</b>（is_self_reported=true / verified=false）；③ 综合榜是 TrueSkill 跨榜聚合，<b>不能</b>与单基准分数直接比数值；④ 同一模型在 LLM Stats 可能有多个版本条目，本管线已按模型名去重（保留最优分）。<br><b>窗口口径：</b>本页只统计<b>当前窗口（{win}）内</b>的榜单；窗口外的表不参与覆盖度与配对（上方「窗口外 N 组」会提示差额），切「全部」查看全量口径。<br><b>匹配口径：</b>模型名去掉 owner 前缀（如 <code class=\"inline\">moonshotai/</code>）、括号后缀（如 <code class=\"inline\">(xHigh)</code>）、大小写与符号后比较。同名但实际不同版本的模型可能被误配，逐模型对照页可直接核对原始名次与分数。<br><b>OpenRouter 在这页的角色（并列，不算 ρ）：</b>① 它的分数来自 Artificial Analysis / Design Arena 的<b>第三方聚合</b>，与 HF 官方榜、LLM Stats 自报分不同基准、不同量纲，找不到可直接对齐的基准 id；② 它的模型主键是 <code class=\"inline\">org/model</code>（含 <code class=\"inline\">:free</code> 变体），与另两源命名体系差异更大，直接归一化匹配会产生大量假配对。因此它<b>已进入</b>「同一模型跨源表现」表的属性列（价格 / AA 三指数 / 上下文 / 各源榜数），但<b>不参与</b> Spearman ρ，也不合成名次；这样既用上了第三源的独立信息，又不会把它伪装成同基准证据。",
     "about.statsTitle": "📦 数据规模",
     "about.groupsTitle": "🧱 分组分布",
+    "about.attribTitle": "🏷️ 数据来源署名",
     "about.headlinesTitle": "🏁 各能力维度冠军速览",
     "about.headlinesNote": "每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。",
     "about.sourcesTitle": "🔗 数据源清单",
@@ -1399,6 +1409,7 @@ var I18N = {
     "cross.notes": "<b>Why compare across sources:</b> a single source cannot validate itself. Two independent sources giving highly consistent ranks on the same benchmark (ρ≥0.9, e.g. SWE-Bench Pro, MMLU-Pro, GPQA) suggest the result is robust; large gaps usually come from <b>different definitions</b> (human blind preference on the HF side vs cross-board TrueSkill on the LLM Stats side) or <b>different versions/snapshots</b>. The third source, OpenRouter, exposes no alignable same-benchmark board, so it only contributes side-by-side attributes (below).<br><b>Limits of LLM Stats:</b> ① it covers <b>{ls}</b> models in window, fewer than HF's <b>{hf}</b>; ② single-benchmark scores there are all marked <b>self-reported, unaudited</b> (is_self_reported=true / verified=false); ③ the combined board is a cross-board TrueSkill aggregate and <b>cannot</b> be compared numerically with single-benchmark scores; ④ one model may have several version entries in LLM Stats — this pipeline de-duplicates by model name (keeping the best score).<br><b>Window:</b> this page only counts boards <b>inside the current window ({win})</b>; boards outside it do not count toward coverage or pairs (the “outside window” count above shows the difference). Switch to “All” for the full basis.<br><b>Matching:</b> names are compared after stripping the owner prefix (e.g. <code class=\"inline\">moonshotai/</code>), parenthesised suffixes (e.g. <code class=\"inline\">(xHigh)</code>), case and punctuation. Models with the same name but different versions may be mis-paired; the per-model table shows raw ranks and scores so you can check.<br><b>What OpenRouter does here (side by side, never in ρ):</b> ① its scores come from Artificial Analysis / Design Arena <b>third-party aggregates</b>, on different benchmarks and scales from HF official and LLM Stats self-reported scores, with no directly alignable benchmark id; ② its model key is <code class=\"inline\">org/model</code> (including <code class=\"inline\">:free</code> variants), further from the other two naming schemes, so naive normalised matching would create many false pairs. It therefore <b>does appear</b> in the “One model across sources” table (price, three AA indices, context length, per-source board counts) but <b>takes no part</b> in Spearman ρ and is never merged into a ranking — third-source signal without dressing it up as same-benchmark evidence.",
     "about.statsTitle": "📦 Scale",
     "about.groupsTitle": "🧱 Group distribution",
+    "about.attribTitle": "🏷️ Data attribution",
     "about.headlinesTitle": "🏁 Leaders by capability",
     "about.headlinesNote": "Each card shows the #1 of one representative board; <b>definitions differ between boards, so cards are not comparable</b>. Click a card to open that board.",
     "about.sourcesTitle": "🔗 Source list",
@@ -4258,6 +4269,27 @@ function renderAbout() {
       updateHash();
     });
   });
+
+  /* 数据来源署名：只遍历 meta.groups 里带 attribution 的分组（中/英/URL 三键），
+     非空才渲染一行、URL 非空才成链接；一个都没有时整块卡片不出现。 */
+  var attribGroups = (D.meta.groups || []).filter(function (g) {
+    return (g.attribution || "") !== "" || (g.attribution_en || "") !== "";
+  });
+  var attribCard = $("aboutAttribCard");
+  if (attribCard) {
+    attribCard.hidden = !attribGroups.length;
+    if (attribGroups.length) {
+      $("aboutAttrib").innerHTML = attribGroups.map(function (g) {
+        var txt = LANG === "en" ? (g.attribution_en || g.attribution || "") : (g.attribution || g.attribution_en || "");
+        if (!txt) txt = "";
+        var url = g.attribution_url || "";
+        var link = url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">' +
+          esc(url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + "</a>" : "";
+        return "<div class='attr-row'><span class='attr-group'>" + esc(groupTitle(g.id)) + "</span>" +
+          "<span class='attr-text'>" + esc(txt) + link + "</span></div>";
+      }).join("");
+    }
+  }
 
   $("aboutHeadlines").innerHTML = D.headlines.map(function (h) {
     var tb = h.ok ? tableById(h.board) : null;
