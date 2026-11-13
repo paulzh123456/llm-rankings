@@ -1,7 +1,7 @@
 # R14 架构方案（定稿 v3）：增量取数 / 存储选型 / 新源接入框架 / 窗口档位
 
 - 状态：**用户已批准（2026-11-13），实施中**。本文件只改方案文档，零代码 / 零生成物改动。
-- 作者：Architect（2026-11-13）。版本：v1 草案 `51f15af` → v2 细化 `ccd6896` → **v3 定稿** `14122bc`（按用户 D4 纠正重写）→ **v3.1**（追加 §7：署名契约 + AA 注册规格）。
+- 作者：Architect（2026-11-13）。版本：v1 草案 `51f15af` → v2 细化 `ccd6896` → **v3 定稿** `14122bc`（按用户 D4 纠正重写）→ **v3.1**（追加 §7：署名契约 + AA 注册规格）→ **v3.2**（偏差注：状态文件实际采用 `index/fetch-state.json`，`fetch_state` 不入 SQLite；Chief 拍板）。
 - 用户批复：**D1 批**（增量 B+D）、**D2 批**（SQLite 派生索引层）、**D3 批**（无 Pro → 免费档；署名放**数据总览页**）、**D4 批**（但纠正方向：**保留整数月制式**，目标是让 1/3/6/12 月四档切出可见差异，且「必须有一定程度的数据更新，不能时间过短导致几乎没有变化」）。
 - v3 相对 v2 的改动：**D4 整段重写**——删除「日级档位 + 单位契约变更」全套；保留整数月制式与全部 46 处消费点零改动；改为「as_of 取上游内容时间戳 + 内容变化门控」。D1 / D2 / L3 / S1 公共层契约**一字未动**，Backend 可继续开工。
 - 探测脚本：`archive/probe-window-freq-2026-11-13.py`、`archive/probe-storage-baseline-2026-11-13.py`、`archive/probe-incremental-headers-2026-11-13.py`、`archive/probe-aa-api-2026-11-13.py`、`archive/probe-aa-free-2026-11-13.py`、`archive/probe-aa-perf-v3-2026-11-13.py`、`archive/probe-upstream-timestamps-2026-11-13.py`、`archive/probe-asof-backfill-sim-2026-11-13.py`（Architect）；`archive/probe-data-cadence-2026-11-13.py`、`archive/probe-data-size-2026-11-13.py`、原始输出 `archive/probe-cadence-r19.txt`（Backend）
@@ -44,7 +44,7 @@
 | 耗时 | 343s 实测（串行） | 未变时接近 0；并发后全抓显著低于 343s（**降幅待实测，不预估**） | 343s + 快照写入 |
 | as_of 语义 | 抓取日（失真） | **内容变化日 / 上游内容时间戳**（修正，见 §4.3） | 可回放任意历史时点 |
 | 对 data.js 管线 | 无影响 | **无影响**（raw/ 结构与输出完全不变） | 需引入版本选择参数 |
-| 改动面 | 0 | 中：`source_kit.py` + `index/fetch_state` + 各 fetcher 3 钩子 + `refresh_data` 取数并发 | 大：raw 版本目录、GC、回放、报告口径 |
+| 改动面 | 0 | 中：`source_kit.py` + `index/fetch-state.json` + 各 fetcher 3 钩子 + `refresh_data` 取数并发 | 大：raw 版本目录、GC、回放、报告口径 |
 | 回滚 | — | 删 `index/` + `--jobs 1` 即回现状 | 需迁移 |
 
 **推荐 B+D，并入 C 的最小部分**：`runs` 表只记「哪张表、何时、内容哈希、变化行数」，不存整份历史快照。**替代方法说明（已获用户批准）**：字面意义的「增量逐步下载」在这些上游不可行——返回整体 JSON/parquet 快照，没有 `?since=` 或行级水位线（LLM Stats `/scores` 的游标是分页不是增量）；B 用「条件请求 + 内容哈希 + 表级 diff」达成同等或更好效果且修正 as_of。D 是 Chief 发现的正交优化（§1.5），不依赖上游支持、风险最低。
@@ -69,7 +69,7 @@
 3. **L2 表级 diff**：变化响应按 `category_id` 与上一版逐表比内容哈希；**只对变化的表更新 `as_of` 与 rows**，未变表保留原样、合并写回 `raw/<group>.json`。失败降级沿用现状（warn + 保留旧快照）。**L2 同时是 D4 的 as_of 门控**（§4.3）。
 4. **L3 稳定失败缓存**：17 条 `failed_sources` 逐条归因为「空榜 7 / 非榜单 5 / 鉴权 2（GAIA hf_oauth + VBench 401）/ 404 1 / 门槛不足 1 / 历史遗留 1」= 17，经逐文件核对**无一条 429/额度**，稳定复现、不会自愈。fetch 层**不重试**，把「失败原因 + 首次/最近失败时间」写入状态，仅在 `min_interval` 到期后重探一次；仍失败则保留旧快照并刷新失败时间。
 
-**状态存储**：`index/fetch_state.sqlite`（派生、gitignore、可由 raw 重建）：`fetch_state(source_id, endpoint, etag, content_hash, as_of, last_checked, last_changed, failure_reason, last_failed_at)`、`runs(id, source_id, started_at, status, requests, bytes, changed_tables, error)`。`as_of` 入状态是 v3 新增（D4 门控需要跨轮保留）。
+**状态存储（v3.2 偏差注：实际采用 JSON 状态文件 `index/fetch-state.json`，不建 `fetch_state.sqlite`）**：Chief 拍板——该文件已过 S1/S2/R13/R22 多轮实测（条件跳过 / degraded / as_of 门控全靠它），为形式统一迁入 SQLite 无功能收益、只有回归风险。实测结构（2026-11-14，49,330 B / 7 sources / 328 tables）：顶层 `min_interval_days / note / sources / tables`；`sources[]` 含 `data_sha / degraded_tables / last_run / min_interval_days / raw{文件→sha}`；`tables[]` 含 `as_of / last_changed / last_checked / sha(内容哈希) / unchanged_count`，`as_of` 跨轮保留（D4 门控）即存于此。`runs`（跨轮历史）不在状态文件：每轮抓取元数据记入 `raw/<group>.json`（如 AA 的 `pages / runs` 字段），跨轮汇总由 D2 的 `index/llm-rankings.db` 的 `runs` 表承载（§2.3）。
 
 ### 1.4 对 D4 的联动
 
@@ -111,8 +111,8 @@
 ### 2.3 推荐：混合分层（最小且可回滚）
 
 - **raw/*.json 继续是唯一真源**（溯源层、git 跟踪、所有 build_* 仍按 `raw.glob("*.json")` 读取）——不破坏既有生成模式与 Docker 部署。
-- 新增 `index/llm-rankings.db`（派生、gitignore、一条 `uv run build_index.py` 从 raw 全量重建），只承载：`sources(id, vendor, base_url, min_interval, key_slots_json)`、`tables(id, source_id, name, metric, as_of, content_hash, last_changed_at)`、`rows(id, table_id, rank, model, score, extra_json)`、`models(norm_key, display_name, vendor_id, first_seen, last_seen)`、`runs(...)`、`fetch_state(...)`。
-- 用途边界：增量状态、按模型查询、新源去重、运行历史、AA 接入、**as_of 门控基线**；**不**作为 data.js/csv/md 的输入（避免双层真源）。
+- 新增 `index/llm-rankings.db`（派生、gitignore、一条 `uv run build_index.py` 从 raw 全量重建），只承载：`sources(id, vendor, base_url, min_interval, key_slots_json)`、`tables(id, source_id, name, metric, as_of, content_hash, last_changed_at)`、`rows(id, table_id, rank, model, score, extra_json)`、`models(norm_key, display_name, vendor_id, first_seen, last_seen)`（新源去重 / 跨源匹配用）、`runs(id, source_id, started_at, status, requests, bytes, changed_tables, error)`。**v3.2 偏差注：`fetch_state` 表取消、不迁入 SQLite**——调度与 as_of 门控状态留在 `index/fetch-state.json`（§1.3），Chief 拍板：多轮实测已验证，迁移无功能收益、只有回归风险。
+- 用途边界：按模型查询、新源去重 / 跨源匹配、跨轮运行历史（`runs`）；增量调度与 as_of 门控基线在 `fetch-state.json`（不重复入库）；AA 接入即 §7 规格照抄；**不**作为 data.js/csv/md 的输入（避免双层真源）。
 - 回滚：删 `index/` 即完全回到现状；raw 不受影响。
 - 若用户偏好零新增存储，降级方案 `raw/_fetch_state.json`，但去重/查询仍需全表扫描，前瞻性弱。
 
@@ -228,7 +228,7 @@ else:
 
 | 切片 | 内容 | owner | v2 | **v3** |
 |---|---|---|---|---|
-| S1 公共层 | `source_kit.py`（KeyRing/条件HTTP/状态/emit/断言）+ `index/` 派生 SQLite 与一键重建 | Backend | 1.0 | 1.0（**已开工，契约不变**） |
+| S1 公共层 | `source_kit.py`（KeyRing/条件HTTP/状态/emit/断言）+ `index/fetch-state.json` 状态文件（v3.2：SQLite 索引层归 D2，见 §2.3） | Backend | 1.0 | 1.0（QA R19 Pass） |
 | S2 增量改造 | 5 个 fetcher 接入 L0/L1/L2/L3，保留 `--force`；raw 输出不变；幂等与断言回归 | Backend | 1.25 | 1.25 |
 | S2b 并发 D | `refresh_data` 取数单元 `--jobs`，REBUILD 串行、失败隔离、幂等对比 | Backend | 0.5 | 0.5 |
 | S3 窗口 D4 | v3：as_of 三级契约 + 回填 official + `notes`/ADR-002 + 五处复测（**单位制式零改动**） | Backend + Architect | 1.0 | **0.25** |
@@ -320,7 +320,7 @@ SourceSpec(
 ```
 
 - **端点**：`GET /api/v2/language/models/free?page=1..4`（实测 `page_size=200`、`total_pages=4`、`pagination.has_more` 驱动翻页，**4 请求/轮**）；`x-api-key` 头。
-- **Key 槽位**：`ArtificialAnalysis_API_KEY` → `_KEY1` → `_KEY2`；**仅 429 quota_exceeded 回退，401/403 记 fatal 不盲切**（走 `source_kit` KeyRing，与 LLM Stats 同规则）；`X-RateLimit-*` 头记入 `runs`。三 key 独立配额（各 100 次/24h）已实测。
+- **Key 槽位**：`ArtificialAnalysis_API_KEY` → `_KEY1` → `_KEY2`；**仅 429 quota_exceeded 回退，401/403 记 fatal 不盲切**（走 `source_kit` KeyRing，与 LLM Stats 同规则）；`X-RateLimit-*` 头记入该轮抓取元数据（`raw/<group>.json` 内 `runs` 字段；跨轮历史由 D2 的 `runs` 表承载）。三 key 独立配额（各 100 次/24h）已实测。
 - **`min_interval=1d`**（§1.3 表已定）；`as_of` = **L_c 抓取日 + notes 标注**（AA 无逐榜日期；`release_date` 是模型发布日，只进 extra、不做 as_of——契约 §4.3）。
 - **字段（2026-11-13 实测，`archive/probe-aa-perf-v3-2026-11-13.py`）**：模型级字段 `id / name / slug / model_creator / release_date / evaluations / pricing / performance / performance_v3 / artificial_analysis_intelligence_index_cost`；`evaluations` 9 键（`artificial_analysis_intelligence_index` + 6 个 Capability + `coding_index`/`agentic_index` 恒 null）；`pricing` 4 键（`price_1m_input_tokens / price_1m_output_tokens / price_1m_cache_hit_tokens / price_1m_cache_write_tokens`）。
 - **性能必须用 `performance_v3`**：子键 `mean_output_tokens_per_second / mean_time_to_first_token_seconds / mean_time_to_first_answer_token_seconds`（**mean 口径**，非 v2 的 median）；旧 `performance` 自 **2026-12-10 起返回 null**（官方 Deprecations）；实测 `performance_v3` 覆盖 **112/200（约 56%）**——`aa_performance` 表与 notes 必须注明覆盖口径。
