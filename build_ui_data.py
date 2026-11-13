@@ -207,9 +207,10 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
     页面需展示 `raw_names` 供人工核对。这里只做并列属性，不算相关、不合成排名。
     """
     fam_of = lambda tid: ("openrouter" if str(tid).startswith("openrouter_") else  # noqa: E731
-                          "llmstats" if str(tid).startswith("llmstats_") else "hf")
+                          "llmstats" if str(tid).startswith("llmstats_") else
+                          "aa" if str(tid).startswith("aa_") else "hf")
 
-    per: dict[str, dict[str, dict]] = {"hf": {}, "llmstats": {}, "openrouter": {}}
+    per: dict[str, dict[str, dict]] = {"hf": {}, "llmstats": {}, "openrouter": {}, "aa": {}}
     slugs: set[str] = set()
     for tid, t in by_id.items():
         f = fam_of(tid)
@@ -228,8 +229,8 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
             if f == "openrouter":
                 slugs.add(raw)
 
-    hf, ls, orr = per["hf"], per["llmstats"], per["openrouter"]
-    ks, kls, kor = set(hf), set(ls), set(orr)
+    hf, ls, orr, aa = per["hf"], per["llmstats"], per["openrouter"], per["aa"]
+    ks, kls, kor, kaa = set(hf), set(ls), set(orr), set(aa)
 
     # OpenRouter 侧属性（价格 / 上下文 / AA 三指数）
     or_attr = collect_or_attrs(by_id)
@@ -304,15 +305,22 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
         "ls_models": len(kls),
         "or_models": len(kor),
         "or_slugs": len(slugs),
+        "aa_models": len(kaa),
+        "aa_slugs": len({raw for e in aa.values() for raw in e["raw"]}),
         "hf_ls": len(ks & kls),
         "hf_or": len(ks & kor),
         "ls_or": len(kls & kor),
+        "hf_aa": len(ks & kaa),
+        "ls_aa": len(kls & kaa),
+        "or_aa": len(kor & kaa),
         "all_three": len(ks & kls & kor),
+        "all_four": len(ks & kls & kor & kaa),
         "any_two": len([k for k in ks | kls | kor
                         if sum(1 for e in (hf, ls, orr) if k in e) >= 2]),
         "hf_only": len(ks - kls - kor),
         "ls_only": len(kls - ks - kor),
         "or_only": len(kor - ks - kls),
+        "aa_only": len(kaa - ks - kls - kor),
         # 启发式匹配：别把「没配上」读成「该源没有这个模型」
         "normalization": ("剥离 owner 前缀 / 推理档括号 / 端点变体(:free,:batch) / "
                           "日期快照后缀(-1017、-20240620、-08-2024；exp/preview 线不剥) / 非字母数字"),
@@ -327,14 +335,19 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
             "zh": ("三源模型名格式不互通（HF `org/model`、LLM Stats 裸名、OpenRouter 小写 slug），"
                    "跨源匹配为启发式归一化：**未匹配 ≠ 该源没有该模型**，可展开原始名人工核对。"
                    "本页只做并列属性，不合成排名；只有 HF×LLM Stats 的同基准配对才计算 Spearman，"
-                   "Artificial Analysis 指数与 Design Arena 与 HF/LS 基准不同量纲，不参与相关计算。"),
+                   "Artificial Analysis 指数与 Design Arena 与 HF/LS 基准不同量纲，不参与相关计算。"
+                   "AA 覆盖度单独列出：AA 与 OpenRouter 内嵌的 `openrouter_aa_*` 三指数同源，"
+                   "不构成独立互证；且 AA 指数为上游稀疏覆盖（各指数只收非 null 模型）。"),
             "en": ("Model names differ per source (HF `org/model`, LLM Stats bare names, "
                    "OpenRouter lowercase slugs); cross-source matching is heuristic — "
                    "**an unmatched name does not mean the source lacks the model**; raw names are "
                    "shown for manual checks. This view lists attributes side by side, it does not "
                    "combine rankings. Spearman is computed only for same-benchmark HF × LLM Stats "
                    "pairs; Artificial Analysis and Design Arena use different scales and are not "
-                   "correlated with HF/LS benchmarks."),
+                   "correlated with HF/LS benchmarks. AA coverage is listed separately: AA is "
+                   "co-sourced with the `openrouter_aa_*` indices embedded in OpenRouter and is not "
+                   "independent cross-validation; AA indices are also sparse upstream coverage "
+                   "(only non-null models appear)."),
         },
     }
 
@@ -788,13 +801,16 @@ def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
             return "or"
         if tid.startswith("llmstats_"):
             return "ls"
+        if tid.startswith("aa_"):
+            return "aa"
         return "hf"
 
     # ── A1：从原始表列表重算（不经过 by_id，因此别名键不参与）──
-    keys: dict[str, set[str]] = {"hf": set(), "ls": set(), "or": set()}
-    board_ids: dict[str, set[str]] = {"hf": set(), "ls": set(), "or": set()}
-    key_boards: dict[str, dict[str, set[str]]] = {"hf": {}, "ls": {}, "or": {}}
+    keys: dict[str, set[str]] = {"hf": set(), "ls": set(), "or": set(), "aa": set()}
+    board_ids: dict[str, set[str]] = {"hf": set(), "ls": set(), "or": set(), "aa": set()}
+    key_boards: dict[str, dict[str, set[str]]] = {"hf": {}, "ls": {}, "or": {}, "aa": {}}
     slugs: set[str] = set()
+    aa_slugs: set[str] = set()
     dup_ids: list[str] = []
     seen: set[str] = set()
     for t in tables:
@@ -815,22 +831,31 @@ def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
             key_boards[f].setdefault(k, set()).add(tid)
             if f == "or":
                 slugs.add(raw)
+            elif f == "aa":
+                aa_slugs.add(raw)
 
-    hf, ls, orr = keys["hf"], keys["ls"], keys["or"]
+    hf, ls, orr, aa = keys["hf"], keys["ls"], keys["or"], keys["aa"]
     expected = {
         "hf_models": len(hf),
         "ls_models": len(ls),
         "or_models": len(orr),
         "or_slugs": len(slugs),
+        "aa_models": len(aa),
+        "aa_slugs": len(aa_slugs),
         "hf_ls": len(hf & ls),
         "hf_or": len(hf & orr),
         "ls_or": len(ls & orr),
+        "hf_aa": len(hf & aa),
+        "ls_aa": len(ls & aa),
+        "or_aa": len(orr & aa),
         "all_three": len(hf & ls & orr),
+        "all_four": len(hf & ls & orr & aa),
         "any_two": len({k for k in hf | ls | orr
                         if sum(1 for s in (hf, ls, orr) if k in s) >= 2}),
         "hf_only": len(hf - ls - orr),
         "ls_only": len(ls - hf - orr),
         "or_only": len(orr - hf - ls),
+        "aa_only": len(aa - hf - ls - orr),
     }
     cov = cross.get("coverage") or {}
     bad = [f"{k}: 输出 {cov.get(k)!r} ≠ 重算 {v}" for k, v in expected.items()
