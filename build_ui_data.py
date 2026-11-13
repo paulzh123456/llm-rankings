@@ -1255,6 +1255,38 @@ def build_headlines(tables_by_id: dict[str, dict]) -> list[dict]:
     return out
 
 
+def build_win_models(tables: list[dict], anchor: date) -> dict:
+    """各时间窗口内「不同原始模型名」的个数（分片模式 core 无 rows 时的权威值）。
+
+    口径与 UI 的 `computeWindow` 一致：**按表级 `as_of`** 过滤（缺日期/不可解析的表
+    即使在非 all 窗口也剔除；`all` = 全部表），再对窗口内所有行的**原始模型名去重**计数。
+    """
+    out: dict[str, int] = {}
+    for label, months in (("1", 1), ("3", 3), ("6", 6), ("12", 12), ("all", None)):
+        if months is None:
+            sel = tables
+        else:
+            cutoff = months_ago(anchor, months)
+            sel = [t for t in tables
+                   if (d := parse_date(t.get("as_of"))) and cutoff <= d <= anchor]
+        out[label] = len({r["m"] for t in sel for r in t["rows"] if r.get("m")})
+    vals = [out["1"], out["3"], out["6"], out["12"], out["all"]]
+    if vals != sorted(vals):
+        raise SystemExit(f"[win_models] 窗口越大模型数应不减：{out}")
+    return out
+
+
+def assert_win_models_consistent(tables: list[dict], win_models: dict, anchor: date) -> None:
+    """构建期断言：`meta.win_models` 必须能从原始 tables 独立重算（口径不得漂移）。"""
+    want = build_win_models(tables, anchor)
+    bad = [f"{k}: 输出 {win_models.get(k)} ≠ 重算 {v}" for k, v in want.items()
+           if win_models.get(k) != v]
+    if bad:
+        raise SystemExit("[win_models 断言失败] " + "\n  ".join(bad))
+    print(f"  ✓ win_models 断言通过：1/3/6/12/all = "
+          + " / ".join(str(want[k]) for k in ("1", "3", "6", "12", "all")))
+
+
 def build_stats(tables: list[dict], failed: list[dict]) -> dict:
     by_group = []
     for gid, title, short in GROUP_ORDER:
@@ -1436,6 +1468,8 @@ def main(argv: list[str] | None = None) -> int:
             "model_stats": build_model_stats(tables, by_id, tasks_data),
             # 归一化同源输入：分片模式（data.js 无 rows）下前端也要能判断「base 存在才剥日期」
             "norm_bases": known_base_list(),
+            # 各窗口「不同原始模型名」数（分片模式 core 无 rows 时的权威值，见 build_win_models）
+            "win_models": build_win_models(tables, stamp.date()),
             "window": window_meta(months_ago(stamp.date(), WINDOW_DEFAULT_MONTHS)),
             "stats": build_stats(tables, failed),
             "failed_sources": failed,
@@ -1450,6 +1484,7 @@ def main(argv: list[str] | None = None) -> int:
     assert_ui_tasks_consistent(data["tasks"], by_id)
     # 构建期断言：crosssource 与「绕过别名、按真实表 id 重算」一致（别名再注册立即报错）
     assert_norm_model_safe(tables)
+    assert_win_models_consistent(tables, data["meta"]["win_models"], stamp.date())
     assert_crosssource_consistent(tables, data["crosssource"])
     assert_model_stats_consistent(tables, data["meta"]["model_stats"], data["tasks"])
     # 构建期断言：EN 字段必须非空且不含 CJK（QA 的 EN 页零中文验收依赖此断言）
