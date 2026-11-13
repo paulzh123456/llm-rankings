@@ -137,6 +137,15 @@ class SourceSpec:
     dynamic_title: bool = False
     """True = 报告标题按 raw/ 实况动态计算（见 _TITLE_FNS）。"""
 
+    attribution: str = ""
+    """数据来源署名（中文）；空 = 该分组不显示署名（见 ARCH-R14 v3.1 §7.1）。"""
+
+    attribution_en: str = ""
+    """数据来源署名（英文）；与 `attribution` 必须同空同非空（构建期断言）。"""
+
+    attribution_url: str = ""
+    """署名链接；有署名时必填（构建期断言）。"""
+
 
 SOURCES: list[SourceSpec] = [
     SourceSpec(
@@ -302,6 +311,12 @@ def report_group_order() -> list[tuple[str, str]]:
 def ui_group_order() -> list[tuple[str, str, str]]:
     """build_ui_data.py 的 GROUP_ORDER：[("group-id", UI 标题, 短名)]。"""
     return [(s.id, s.ui_title, s.short) for s in SOURCES]
+
+
+def group_attributions() -> dict[str, dict[str, str]]:
+    """build_ui_data 的 meta.groups[].attribution/_en/_url（三键恒输出，空串=不显示）。"""
+    return {s.id: {"attribution": s.attribution, "attribution_en": s.attribution_en,
+                   "attribution_url": s.attribution_url} for s in SOURCES}
 
 
 def extra_keep() -> dict[str, set[str]]:

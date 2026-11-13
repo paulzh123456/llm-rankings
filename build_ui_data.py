@@ -47,7 +47,8 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 from source_registry import (  # noqa: E402
     WINDOW_DEFAULT_MONTHS, assert_extra_keys_safe, extra_keep as registry_extra_keep,
-    latest_raw_stamp, months_ago, normalize_as_of, parse_stamp, ui_group_order, window_meta,
+    group_attributions, latest_raw_stamp, months_ago, normalize_as_of, parse_stamp,
+    ui_group_order, window_meta,
 )
 from task_routes import ROUTES as ROUTES_SINGLE_SOURCE  # noqa: E402  （派工场景唯一真源）
 from task_defs import (  # noqa: E402
@@ -65,6 +66,7 @@ TZ = timezone(timedelta(hours=8))
 
 # 分组顺序/标题/短名与 extra 白名单来自注册表（唯一真源，ADR-001 §3.1）
 GROUP_ORDER = ui_group_order()
+GROUP_ATTR = group_attributions()   # 署名三键（空串=不显示；见 ARCH-R14 v3.1 §7.1）
 
 # 各组 extra 白名单（其余字段不进 UI，减小 data.js 体积）
 EXTRA_KEEP = registry_extra_keep()
@@ -707,6 +709,23 @@ NORM_REGRESSION = {
     "o1": "o1",
     "o3 (OpenAI)": "o3",
 }
+
+
+def assert_attribution_contract(groups: list[dict]) -> None:
+    """署名契约（ARCH-R14 v3.1 §7.1）：中英同空同非空；有署名必有合法 URL。"""
+    bad = []
+    for g in groups:
+        zh = (g.get("attribution") or "").strip()
+        en = (g.get("attribution_en") or "").strip()
+        url = (g.get("attribution_url") or "").strip()
+        if bool(zh) != bool(en):
+            bad.append(f"{g.get('id')}: attribution/attribution_en 必须同空同非空")
+        if (zh or en) and not url.startswith("http"):
+            bad.append(f"{g.get('id')}: 有署名但 attribution_url 不是 http(s)")
+    if bad:
+        raise SystemExit("[attribution 断言失败] " + "；".join(bad[:8]))
+    n = sum(1 for g in groups if (g.get("attribution") or "").strip())
+    print(f"  ✓ attribution 断言通过：{len(groups)} 组 / {n} 组有署名")
 
 
 def assert_norm_model_safe(tables: list[dict]) -> None:
@@ -1459,7 +1478,11 @@ def main(argv: list[str] | None = None) -> int:
             "groups": [{"id": gid, "title": title, "short": short,
                         "title_en": EN.group_title_en(gid),
                         "short_en": EN.group_short_en(gid),
-                        "generated_at": group_meta.get(gid, "")}
+                        "generated_at": group_meta.get(gid, ""),
+                        # 三键恒输出；全空 = 前端整行不显示
+                        "attribution": GROUP_ATTR.get(gid, {}).get("attribution", ""),
+                        "attribution_en": GROUP_ATTR.get(gid, {}).get("attribution_en", ""),
+                        "attribution_url": GROUP_ATTR.get(gid, {}).get("attribution_url", "")}
                        for gid, title, short in GROUP_ORDER],
             # 前端兜底用的 signal 译名表（14 组合 + 4 基类）
             "signal_labels": dict(EN.SIGNAL_EN),
@@ -1483,6 +1506,7 @@ def main(argv: list[str] | None = None) -> int:
     # 构建期断言：data.js 的 tasks 必须与「同一真源重算」逐项一致（QA Minor①）
     assert_ui_tasks_consistent(data["tasks"], by_id)
     # 构建期断言：crosssource 与「绕过别名、按真实表 id 重算」一致（别名再注册立即报错）
+    assert_attribution_contract(data["meta"]["groups"])
     assert_norm_model_safe(tables)
     assert_win_models_consistent(tables, data["meta"]["win_models"], stamp.date())
     assert_crosssource_consistent(tables, data["crosssource"])
