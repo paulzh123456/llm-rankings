@@ -49,13 +49,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
-from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -162,58 +160,29 @@ SLEEP_DEFAULT = 1.3          # 秒/请求：50 req/min 上限的保守节流
 RETRY_429_MAX = 4
 
 
-# ────────────────────────────────────────────────────────────── 凭据解析
-# 两个槽位：主 key 优先；**仅当主 key 返回 429 quota_exceeded** 时才回退到备用 key。
-# 其它错误码（401/403/5xx/普通 429 限流）一律不回退，避免掩盖真实故障。
+# ────────────────────────────────── 凭据 / KeyRing / Budget：公共层唯一真源（ARCH-R14 S1）
+if str(ROOT) not in sys.path:      # 允许 `uv run fetchers/xxx.py` 时 import 仓库根的 source_kit
+    sys.path.insert(0, str(ROOT))
+from source_kit import (
+    Budget,
+    FetchState,
+    KeyRing,
+    KeySlot,
+    is_quota_exceeded,
+    resolve_key_slots,
+)
+
 KEY_SLOTS: list[tuple[str, str]] = [
     ("primary", "LLMSTAT_API_KEY"),
     ("backup", "LLMSTAT_API_KEY1"),
 ]
-
-
-@dataclass
-class KeySlot:
-    slot: str        # primary / backup
-    name: str        # 环境变量名（可公开）
-    value: str       # 密钥本体（绝不打印）
-    source: str      # 来源说明（可公开）
-
-
-def _read_named_key(name: str, key_file: str | None = None) -> tuple[str | None, str]:
-    """按名字读取一个 key。顺序：--key-file（仅主 key）→ 环境变量 → ~/.dsh/.env → AI-settings。"""
-    if key_file and name == "LLMSTAT_API_KEY":
-        p = Path(key_file).expanduser()
-        if p.is_file():
-            txt = p.read_text(encoding="utf-8", errors="replace")
-            m = re.search(rf"^\s*{re.escape(name)}\s*=\s*(\S+)\s*$", txt, re.M)
-            if m:
-                return m.group(1).strip().strip('"\''), f"--key-file {p}"
-    env = os.environ.get(name, "").strip()
-    if env:
-        return env, f"环境变量 {name}"
-    home_env = Path.home() / ".dsh" / ".env"
-    if home_env.is_file():
-        m = re.search(rf"^\s*{re.escape(name)}\s*=\s*(\S+)\s*$",
-                      home_env.read_text(encoding="utf-8", errors="replace"), re.M)
-        if m:
-            return m.group(1).strip().strip('"\''), "~/.dsh/.env"
-    secrets = ROOT.parent.parent / "AI-settings" / "secrets" / "secrets.env"
-    if secrets.is_file():
-        m = re.search(rf"^\s*{re.escape(name)}\s*=\s*(\S+)\s*$",
-                      secrets.read_text(encoding="utf-8", errors="replace"), re.M)
-        if m:
-            return m.group(1).strip().strip('"\''), "AI-settings/secrets/secrets.env"
-    return None, "未找到"
+SECRETS_ENV = ROOT.parent.parent / "AI-settings" / "secrets" / "secrets.env"
+STATE_FILE = ROOT / "index" / "fetch-state.json"
 
 
 def resolve_keys(key_file: str | None = None) -> list[KeySlot]:
     """解析全部可用 key 槽位（只含解析到的）。绝不打印 key 本体。"""
-    out: list[KeySlot] = []
-    for slot, name in KEY_SLOTS:
-        val, src = _read_named_key(name, key_file)
-        if val:
-            out.append(KeySlot(slot=slot, name=name, value=val, source=src))
-    return out
+    return resolve_key_slots(KEY_SLOTS, key_file, SECRETS_ENV)
 
 
 def resolve_key(key_file: str | None = None) -> tuple[str | None, str]:
@@ -222,85 +191,6 @@ def resolve_key(key_file: str | None = None) -> tuple[str | None, str]:
         if s.slot == "primary":
             return s.value, s.source
     return None, "未找到（LLMSTAT_API_KEY / ~/.dsh/.env / AI-settings）"
-
-
-class KeyRing:
-    """key 槽位环：记录每个槽位的请求数，并在配额耗尽时切到下一个槽位。"""
-
-    def __init__(self, slots: list[KeySlot]) -> None:
-        if not slots:
-            raise ValueError("没有可用的 key 槽位")
-        self.slots = slots
-        self.idx = 0
-        self.used: dict[str, int] = {s.slot: 0 for s in slots}
-        self.fallback: dict | None = None
-        self.exhausted = False
-        self.broken: str | None = None      # 非配额类硬失败（401/403），后续请求直接快速失败
-
-    @property
-    def current(self) -> KeySlot:
-        return self.slots[self.idx]
-
-    def note_request(self) -> None:
-        self.used[self.current.slot] += 1
-
-    def quota_advance(self, detail: str = "") -> bool:
-        """配额耗尽 → 切下一个槽位。无槽位可切时返回 False 并标记 exhausted。"""
-        if self.idx + 1 >= len(self.slots):
-            self.exhausted = True
-            print(f"    ✗ 全部 key 槽位均配额耗尽（当前 {self.current.slot}）", file=sys.stderr)
-            return False
-        old = self.current.slot
-        self.idx += 1
-        self.fallback = {"triggered": True, "from": old, "to": self.current.slot,
-                         "reason": "quota_exceeded", "detail": detail[:200]}
-        print(f"    ⚠️ {old} 配额耗尽（quota_exceeded）→ 切换到 {self.current.slot}"
-              f"（{self.current.source}）", flush=True)
-        return True
-
-    def note_fatal(self, status: int, data: dict | None) -> None:
-        """401/403 属 key 级不可用（如未开通 Stats API）——记录原因，避免逐表重复打 70 次。"""
-        if status in (401, 403) and not self.broken:
-            try:
-                code = ((data or {}).get("error") or {}).get("code") or ""
-            except AttributeError:
-                code = ""
-            self.broken = f"HTTP {status}" + (f" {code}" if code else "")
-
-    def meta(self) -> dict:
-        return {
-            "key_slots": [{"slot": s.slot, "source": s.source, "used": self.used.get(s.slot, 0)}
-                          for s in self.slots],
-            "key_slot_used": self.current.slot,
-            "fallback": self.fallback or {"triggered": False},
-            "requests_by_slot": dict(self.used),
-            "key_error": self.broken,
-        }
-
-
-def is_quota_exceeded(status: int, data: dict | None) -> bool:
-    """是否「配额耗尽」型 429（区别于普通限流）——只有它触发换 key。"""
-    if status != 429:
-        return False
-    txt = json.dumps(data or {}, ensure_ascii=False).lower()
-    return "quota_exceeded" in txt or "quota" in txt and "exceeded" in txt
-
-
-# ────────────────────────────────────────────────────────────── HTTP 基础
-class Budget:
-    """请求计数 + 节流 + 429 退避。"""
-
-    def __init__(self, max_requests: int, sleep: float) -> None:
-        self.max = max_requests
-        self.sleep = sleep
-        self.used = 0
-
-    def spend(self) -> None:
-        if self.max and self.used >= self.max:
-            raise RuntimeError(f"已达本次请求上限 --max-requests={self.max}")
-        self.used += 1
-        if self.sleep:
-            time.sleep(self.sleep)
 
 
 def _request(url: str, headers: dict, body: dict | None = None,
@@ -660,6 +550,39 @@ def fetch_all(args, ring: KeyRing) -> tuple[list[dict], list[dict], dict]:
             "resumed": []}
     today = datetime.now(TZ).strftime("%Y-%m-%d")
     existing = load_existing_today(today) if args.resume else {}
+    # 上一版 raw（用于「内容未变则复用、不重抓、不改 as_of」）；与 --resume 无关
+    prev_tables: dict[str, dict] = {}
+    if OUT_JSON.exists():
+        try:
+            prev_tables = {t["category_id"]: t for t in
+                           json.loads(OUT_JSON.read_text(encoding="utf-8")).get("tables") or []}
+        except Exception:  # noqa: BLE001
+            prev_tables = {}
+    state = FetchState(Path(args.state_file) if args.state_file else STATE_FILE,
+                       min_interval_days=args.min_interval)
+    changed_any = False
+
+    def _reuse_if_unchanged_wait(key: str) -> bool:
+        """min_interval 内且上次不是失败 → 不重抓，复用上一版。返回是否已复用。"""
+        rec = state.get(key)
+        if rec and not rec.get("failure") and not state.due(key) and key in prev_tables:
+            state.note_skip(key)
+            return True
+        return False
+
+    def _apply_state(table: dict) -> bool:
+        """内容 diff：未变 → 沿用旧 as_of（不把表重置成今天）；变/新 → 记录新指纹。"""
+        nonlocal changed_any
+        key = table["category_id"]
+        if state.note_changed(key, table):
+            changed_any = True
+            return True
+        old = (prev_tables.get(key) or {}).get("as_of") or state.get(key).get("as_of")
+        if old:
+            table["as_of"] = str(old)[:10]
+        table["notes"] = (table.get("notes") or "").rstrip("。") + "｜内容未变（沿用上次 as_of）"
+        state.note_unchanged(key, table)
+        return False
 
     cats = CATEGORIES
     if args.only:
@@ -676,14 +599,23 @@ def fetch_all(args, ring: KeyRing) -> tuple[list[dict], list[dict], dict]:
             meta["resumed"].append(tid)
             print(f"  ↺ 复用 {cid}（当日已抓取）", flush=True)
             continue
+        if _reuse_if_unchanged_wait(tid):
+            tables.append(prev_tables[tid])
+            meta["resumed"].append(tid + " (unchanged)")
+            print(f"  ↻ 复用 {cid}（min_interval 内、内容未变，不重抓）", flush=True)
+            continue
         print(f"  → 分类榜 {cid}（{transport.name.upper()}）", flush=True)
         try:
             data = transport.rankings(cid, limit=50 if not args.top else min(args.top, 50))
-            tables.append(table_from_rankings(cid, label, mapping, data, args.top, transport.name))
+            tbl = table_from_rankings(cid, label, mapping, data, args.top, transport.name)
+            _apply_state(tbl)
+            tables.append(tbl)
             meta["categories"].append(cid)
-            print(f"    ✓ {len(tables[-1]['rows'])} 条", flush=True)
+            print(f"    ✓ {len(tbl['rows'])} 条", flush=True)
         except Exception as exc:  # noqa: BLE001
             print(f"    ✗ {exc}", file=sys.stderr)
+            state.note_failure(tid, str(exc))
+            changed_any = True
             failed.append({"name": f"rankings:{cid}", "url": f"{API_BASE}/rankings?category={cid}",
                            "reason": str(exc)[:200]})
 
@@ -694,21 +626,34 @@ def fetch_all(args, ring: KeyRing) -> tuple[list[dict], list[dict], dict]:
             meta["resumed"].append(slug)
             print(f"  ↺ 复用 {bid}（当日已抓取）", flush=True)
             continue
+        if _reuse_if_unchanged_wait(slug):
+            tables.append(prev_tables[slug])
+            meta["resumed"].append(slug + " (unchanged)")
+            print(f"  ↻ 复用 {bid}（min_interval 内、内容未变，不重抓）", flush=True)
+            continue
         print(f"  → 基准榜 {bid}（REST）", flush=True)
         try:
             data = rest.scores(bid, cap=(args.top * 4) if args.top else 5000)
             if not data.get("scores"):
                 raise RuntimeError("该基准无分数记录")
-            tables.append(table_from_scores(bid, label, mapping, relation, data, args.top, "rest"))
+            tbl = table_from_scores(bid, label, mapping, relation, data, args.top, "rest")
+            _apply_state(tbl)
+            tables.append(tbl)
             meta["benchmarks"].append(bid)
-            print(f"    ✓ {len(tables[-1]['rows'])} 条（全站 {data.get('total')}）", flush=True)
+            print(f"    ✓ {len(tbl['rows'])} 条（全站 {data.get('total')}）", flush=True)
         except Exception as exc:  # noqa: BLE001
             print(f"    ✗ {exc}", file=sys.stderr)
+            state.note_failure(slug, str(exc))
+            changed_any = True
             failed.append({"name": f"scores:{bid}", "url": f"{API_BASE}/scores?benchmark={bid}",
                            "reason": str(exc)[:200]})
 
     meta["requests_used"] = budget.used
     meta.update(ring.meta())          # key_slots / key_slot_used / fallback / requests_by_slot
+    state.save()
+    meta["state"] = {"file": str(state.path), "summary": state.summary(),
+                     "stats": state.stats}
+    meta["all_unchanged"] = (not changed_any) and (not failed)
     return tables, failed, meta
 
 
@@ -742,7 +687,7 @@ def probe_keys(ring: KeyRing) -> int:
 
     用途：配额/权限排障与 QA 取证（不写 raw、不改任何文件）。
     """
-    print("")
+    print()
     print("key 槽位探测（GET /rankings?category=code&limit=1，只读）：")
     for s in ring.slots:
         status, _h, data = _request(
@@ -790,6 +735,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="断点续跑：复用 raw/llm-stats.json 中当日已抓取的表，只补缺失（省额度）")
     ap.add_argument("--max-requests", type=int, default=80, help="本次请求上限（默认 80）")
     ap.add_argument("--sleep", type=float, default=SLEEP_DEFAULT, help="请求间隔秒（默认 1.3）")
+    ap.add_argument("--min-interval", type=float, default=1.0,
+                    help="同一张表的最小重探间隔（天）；期间内容未变则复用旧表、不改 as_of")
+    ap.add_argument("--state-file", default=None,
+                    help="条件请求状态文件（默认 index/fetch-state.json，可删）")
     ap.add_argument("--key-file", default=None, help="从指定文件读取 LLMSTAT_API_KEY")
     ap.add_argument("--dry-run", action="store_true", help="只打印计划，不联网")
     ap.add_argument("--verify-mcp", action="store_true", help="MCP vs REST 前 N 名比对")
@@ -831,6 +780,11 @@ def main(argv: list[str] | None = None) -> int:
     if not tables:
         print("错误：一张表都没取到", file=sys.stderr)
         return 1
+
+    if meta.get("all_unchanged"):
+        print(f"\n✓ 全部 {len(tables)} 张表内容未变（{meta['state']['summary']}），"
+              f"未写 raw/md、未改 as_of（条件请求生效）")
+        return 0
 
     RAW.mkdir(parents=True, exist_ok=True)
     doc = {
