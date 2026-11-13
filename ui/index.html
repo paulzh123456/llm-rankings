@@ -1833,6 +1833,14 @@ function scoreFormatter(t) {
   if (isPriceTable(t)) return priceColumnFormatter(t);
   return tableAllBelowOne(t) ? fmtScore3 : fmtScore;
 }
+/* 分片模式（表里没有 rows）时用调用方给的样本判断「整表是否 0–1」，
+   保持与全量构建一致的小数位；无样本则退回 1 位。 */
+function scoreFormatterLite(t, vals) {
+  if (t && t.rows) return scoreFormatter(t);
+  if (isPriceTable(t)) return priceColumnFormatter(t);
+  var xs = (vals || []).filter(function (v) { return typeof v === "number"; });
+  return (xs.length && xs.every(function (v) { return Math.abs(v) <= 1; })) ? fmtScore3 : fmtScore;
+}
 /* 附加信息（票数/方差/token 数/小比例分）不该套用主分数精度：
    整数保持整数，0–1 的小值保留 3 位有效位，其余 1 位。 */
 function fmtExtra(v) {
@@ -3817,10 +3825,22 @@ function crossData() {
   return (D && D.crosssource) ? D.crosssource : { pairs: [], coverage: {} };
 }
 function windowCoverage() {
+  var cs = crossData();
+  var c = cs.coverage || {};
+  /* 分片模式（core 不带 rows）：用构建期预计算的跨源覆盖 + 表 meta 计数，
+     不再为了这几个数字把 318 个 chunk 全量拉下来 */
+  if (rowsSplit() && (D.tables || []).some(function (t) { return !t.rows; })) {
+    return {
+      hf: c.hf_models, ls: c.ls_models, both: c.hf_ls,
+      hfOnly: c.hf_only, lsOnly: c.ls_only,
+      orTables: D.tables.filter(function (t) { return t.group === "openrouter" && inWin(t); }).length,
+      orModels: c.or_models
+    };
+  }
   var hf = {}, ls = {}, or = {};
   winTables().forEach(function (t) {
     var bucket = (t.group === "llm-stats") ? ls : (t.group === "openrouter" ? or : hf);
-    t.rows.forEach(function (r) { if (r.m) bucket[normModel(r.m)] = 1; });
+    (t.rows || []).forEach(function (r) { if (r.m) bucket[normModel(r.m)] = 1; });
   });
   var both = 0, hfOnly = 0, lsOnly = 0;
   Object.keys(hf).forEach(function (k) { if (ls[k]) both++; else hfOnly++; });
@@ -3850,7 +3870,8 @@ function renderCrossOrCard(cov) {
   var aa = byRe(/^openrouter_aa_/);
   var design = byRe(/^openrouter_design_arena_/);
   var price = byRe(/^openrouter_price_/, all)[0];
-  var priceRows = price ? (price.rows || []).length : 0;
+  /* 分片模式下价格目录的 rows 未加载，用表 meta 的 n 兜底（同一口径） */
+  var priceRows = price ? (price.rows ? price.rows.length : (price.n || 0)) : 0;
   var priceModels = (cov && (cov.or_models != null ? cov.or_models : cov.orModels)) || priceRows;
   var rows = [];
   function row(title, desc, boardId) {
@@ -3872,11 +3893,6 @@ function renderCrossOrCard(cov) {
     T("cross.orCardFoot") + "</div>";
 }
 function renderCross() {
-  if (rowsSplit() && ((D && D.tables) || []).some(function (x) { return !x.rows; })) {
-    rowsPlaceholder($("crossModels"));
-    ensureAllRows().then(function () { renderCross(); });
-    return;
-  }
   var cs = crossData();
   var cov = windowCoverage();
   /* 三源覆盖：优先用构建层的新字段（含交集与目录条目数），旧字段兜底 */
@@ -4070,9 +4086,9 @@ function renderCrossDetail() {
     $("crossDetail").innerHTML = "<div class='empty'>" + T("cross.detailEmpty") + "</div>";
     return;
   }
-  var hfFmt = scoreFormatter(tableById(p.hf));
-  var lsFmt = scoreFormatter(tableById(p.ls));
-  var body = p.matched.map(function (m) {
+  var hfFmt = scoreFormatterLite(tableById(p.hf), (p.matched || []).map(function (m) { return m.hf_score; }));
+  var lsFmt = scoreFormatterLite(tableById(p.ls), (p.matched || []).map(function (m) { return m.ls_score; }));
+  var body = (p.matched || []).map(function (m) {
     var d = m.delta;
     var cls = d === 0 ? "" : (d > 0 ? "ok" : "warn");
     var arrow = d === 0 ? "＝" : (d > 0 ? "▲" + d : "▼" + Math.abs(d));
@@ -4114,9 +4130,32 @@ function initCross() {
   var s = $("crossPairSel"); if (s) s.addEventListener("change", renderCrossDetail);
 }
 
+/* 分片模式下 core 不带 rows，「窗口内模型数」没法逐行去重：
+   优先读构建期预计算的 meta.win_models[窗口]，缺失时退化为 model_stats 里
+   命中该窗口任一榜的折叠模型数（数字会略小于逐行原始名口径）。 */
+function windowModelCount() {
+  var wm = (D.meta && D.meta.win_models) || null;
+  var key = String(S.win);
+  if (wm && wm[key] != null) return wm[key];
+  var ms = modelStats();
+  if (!ms) return null;
+  var seen = {};
+  (ms.models || []).forEach(function (mm) {
+    (mm.e || []).some(function (p) {
+      var b = ms.boards[p[0]];
+      if (!b) return false;
+      var t = tableById(b[0]);
+      if (!t || !inWin(t)) return false;
+      seen[mm.k] = 1;
+      return true;
+    });
+  });
+  return Object.keys(seen).length;
+}
 function windowStats() {
   var ts = winTables();
   var models = {}, sources = {}, groups = {}, dates = [], staleN = 0;
+  var hasRows = !rowsSplit() || !ts.some(function (t) { return !t.rows; });
   ts.forEach(function (t) {
     if (staleInfo(t).stale) staleN++;
     var nd = normDay(t.as_of);
@@ -4125,7 +4164,8 @@ function windowStats() {
     var g = groups[t.group] || (groups[t.group] = { n_tables: 0, n_rows: 0, models: {} });
     g.n_tables++;
     g.n_rows += t.n;
-    t.rows.forEach(function (r) {
+    if (!hasRows) return;
+    (t.rows || []).forEach(function (r) {
       if (!r.m) return;
       models[r.m] = 1;
       g.models[r.m] = 1;
@@ -4135,12 +4175,12 @@ function windowStats() {
   var by_group = groupList().filter(function (gr) { return groups[gr.id]; }).map(function (gr) {
     var g = groups[gr.id];
     return { id: gr.id, title: gr.title, short: gr.short, n_tables: g.n_tables,
-             n_rows: g.n_rows, n_models: Object.keys(g.models).length };
+             n_rows: g.n_rows, n_models: hasRows ? Object.keys(g.models).length : null };
   });
   return {
     n_tables: ts.length,
     n_rows: ts.reduce(function (s, t) { return s + t.n; }, 0),
-    n_models: Object.keys(models).length,
+    n_models: hasRows ? Object.keys(models).length : windowModelCount(),
     n_sources: Object.keys(sources).length,
     n_stale: staleN,
     date_min: dates[0] || null,
@@ -4149,11 +4189,6 @@ function windowStats() {
   };
 }
 function renderAbout() {
-  if (rowsSplit() && ((D && D.tables) || []).some(function (x) { return !x.rows; })) {
-    rowsPlaceholder($("aboutStats"));
-    ensureAllRows().then(function () { renderAbout(); });
-    return;
-  }
   var st = windowStats();
   var nonEmpty = st.by_group;
   var labels = [];
@@ -4208,7 +4243,7 @@ function renderAbout() {
     return "<div class='headline-card' data-board='" + esc(h.board) + "'>" +
       "<div class='lbl'>" + esc(headlineLabel(h)) + (si.stale ? ' <span class="badge warn">' + T("route.stale") + '</span>' : "") + "</div>" +
       "<div class='win'>" + esc(t1.model) + "</div>" +
-      "<div class='sc'>" + scoreFormatter(tb)(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
+      "<div class='sc'>" + scoreFormatterLite(tb, (h.top || []).map(function (x) { return x.score; }))(t1.score) + " · " + esc(dateFmt(h.as_of)) + "</div></div>";
   }).join("");
   Array.prototype.forEach.call($("aboutHeadlines").querySelectorAll("[data-board]"), function (el) {
     el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
