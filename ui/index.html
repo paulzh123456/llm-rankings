@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>
+/* 入口自愈：少写末尾斜杠的深链（如 /llm-rankings）会让 data.js / api/ping
+   这类相对路径解析到上一层而 404。这里在解析任何资源之前补上斜杠。 */
+(function () {
+  if (location.protocol !== "http:" && location.protocol !== "https:") return;
+  var p = location.pathname || "";
+  if (!p || p.charAt(p.length - 1) === "/") return;
+  var last = p.slice(p.lastIndexOf("/") + 1);
+  if (last.indexOf(".") >= 0) return;   /* index.html 之类的真实文件不动 */
+  location.replace(p + "/" + location.search + location.hash);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -75,6 +87,9 @@ input,select{font:inherit;color:inherit}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-size:18px;padding:4px 8px}
 .btn.sm{padding:4px 10px;font-size:12px;border-radius:8px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+/* 写入口 fail-closed：默认不出现；只有 /api/ping 明确回报未开启只读才显示 */
+#btnUpdate{display:none}
+body.can-write #btnUpdate{display:inline-flex}
 
 /* ---------- tabs ---------- */
 .tabs{display:block;padding:12px 22px 0;position:sticky;top:67px;z-index:25;background:linear-gradient(var(--bg) 82%,rgba(245,246,250,0))}
@@ -933,6 +948,7 @@ var I18N = {
     "about.updWindowVal": "{w}（有效基础 {inWin}/{total} 张榜 · {rows} 条）",
     "about.updHow": "更新方式",
     "about.updHowVal": "运行 <code class=\"inline\">uv run refresh_data.py</code> 或启动本地服务后点击右上角「一键更新数据」",
+    "about.updHowValRo": "公开只读，数据更新由维护者执行（<code class=\"inline\">uv run refresh_data.py</code>）",
     "about.colGenAt": "原始数据生成时间",
     "update.start": "开始更新",
     "update.checking": "⏳ 正在检测本地更新服务…",
@@ -1425,6 +1441,7 @@ var I18N = {
     "about.updWindowVal": "{w} (effective basis {inWin}/{total} boards · {rows} rows)",
     "about.updHow": "How to update",
     "about.updHowVal": "Run <code class=\"inline\">uv run refresh_data.py</code>, or start the local server and click “Refresh data” at the top right",
+    "about.updHowValRo": "Public read-only; data is refreshed by the maintainer (<code class=\"inline\">uv run refresh_data.py</code>)",
     "about.colGenAt": "Raw data generated",
     "update.start": "Start update",
     "update.checking": "⏳ Checking the local update service…",
@@ -2375,13 +2392,20 @@ function setSrv(ok, detail) {
   dot.className = "srv " + (ok ? "on" : "off");
   dot.title = ok ? T("srv.online", { d: detail ? "：" + detail : "" }) : T("srv.offline");
 }
-/* 云端公开只读：隐藏一键更新入口，本地默认模式保持原行为 */
-function applyReadonly(ro) {
+/* 云端公开只读：隐藏一键更新入口，本地默认模式保持原行为。
+   fail-closed：按钮默认不存在（CSS #btnUpdate display:none），只有 ping 成功
+   且明确回报 readonly !== true 时才挂上 body.can-write 让它出现；
+   ping 404 / 超时 / 非 JSON 一律保持隐藏。 */
+function applyReadonly(ro, pingOk) {
   S.readonly = !!ro;
-  var btn = $("btnUpdate");
-  if (btn) btn.style.display = ro ? "none" : "";
+  var writable = !!(pingOk && ro !== true);
+  if (document.body) document.body.classList.toggle("can-write", writable);
   var dot = $("srvDot");
   if (dot && ro) dot.title = T("srv.readonly");
+  /* 「更新方式」那句文案随只读状态变化，已渲染过数据总览时重画一次 */
+  if (S && S.aboutRendered && D && typeof renderAbout === "function") {
+    try { renderAbout(); } catch (e) { /* D 未就绪时忽略 */ }
+  }
 }
 function checkServer() {
   if (location.protocol === "file:") { setSrv(false, T("srv.fileMode")); return; }
@@ -2392,9 +2416,13 @@ function checkServer() {
     .then(function (j) {
       clearTimeout(timer);
       setSrv(true, j && j.version ? "v" + j.version : "");
-      applyReadonly(j && j.readonly);
+      applyReadonly(j && j.readonly, true);
     })
-    .catch(function () { clearTimeout(timer); setSrv(false); });
+    .catch(function () {
+      clearTimeout(timer);
+      setSrv(false);
+      applyReadonly(true, false);   /* 探测失败 → 按只读处理，写入口保持隐藏 */
+    });
 }
 
 /* ---------------- Tab 切换 / 深链 ---------------- */
@@ -4289,8 +4317,9 @@ function renderAbout() {
   }).join("");
   $("aboutUpdates").innerHTML = "<div class='kv'><span class='k'>" + T("about.updGenerated") + "</span><span class='mono'>" + esc(gen) + "</span>" +
     "<span class='k'>" + T("about.updWindow") + "</span><span>" + T("about.updWindowVal", { w: esc(winLabel()), inWin: WIN.nIn, total: WIN.nTotal, rows: WIN.nRowsIn }) + "</span>" +
-    "<span class='k'>" + T("about.updHow") + "</span><span>" + T("about.updHowVal") + "</span></div>" +
+    "<span class='k'>" + T("about.updHow") + "</span><span>" + (S.readonly ? T("about.updHowValRo") : T("about.updHowVal")) + "</span></div>" +
     "<div class='scroll-x' style='margin-top:10px'><table class='data'><thead><tr><th>" + T("about.colGroup") + "</th><th>" + T("about.colGenAt") + "</th></tr></thead><tbody>" + groupsHtml + "</tbody></table></div>";
+  S.aboutRendered = true;
 }
 
 /* ============================================================
