@@ -200,18 +200,25 @@ class FetchState:
         try:
             doc = json.loads(self.path.read_text(encoding="utf-8"))
             self.records = doc.get("tables") or {}
+            # **不要丢掉别的模块写的顶层键**（refresh_data 的 `sources` 也在这个文件里）
+            self._extra = {k: v for k, v in doc.items()
+                           if k not in ("tables", "note", "min_interval_days")}
         except Exception:  # noqa: BLE001
             self.records = {}
+            self._extra = {}
 
     def save(self) -> None:
         if not self.dirty:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(
-            {"note": "派生状态：可安全删除；删掉后所有表按『新数据』重新抓取",
-             "min_interval_days": self.min_interval.total_seconds() / 86400,
-             "tables": self.records},
-            ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        doc = dict(getattr(self, "_extra", {}))
+        doc.update({
+            "note": "派生状态：可安全删除；删掉后所有表按『新数据』重新抓取",
+            "min_interval_days": self.min_interval.total_seconds() / 86400,
+            "tables": self.records,
+        })
+        self.path.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True),
+                             encoding="utf-8")
         self.dirty = False
 
     # ── 查询 ──
@@ -294,6 +301,32 @@ class FetchState:
                 f"区间内跳过 {s['skipped_interval']} / 稳定失败跳过 {s['cached_failure']}")
 
 
+def seed_state_from_raw(raw_files, state_path: Path, now: datetime | None = None) -> int:
+    """把现有 raw 的每张表指纹写进 `fetch_state`，作为**首跑基线**。
+
+    为什么必须先做：首跑若无指纹，所有表都会被判「新数据」，`as_of` 会整体前移一次
+    （例如 official 回填 lastModified 后又被抓取日覆盖）。先 seed → 首跑即判 unchanged。
+    """
+    state = FetchState(Path(state_path))
+    n = 0
+    for p in raw_files:
+        try:
+            doc = json.loads(Path(p).read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for tb in doc.get("tables") or []:
+            key = tb.get("category_id")
+            if not key:
+                continue
+            rec = state.records.setdefault(key, {})
+            rec["sha"] = table_sha(tb)
+            rec.setdefault("as_of", (tb.get("as_of") or "")[:10])
+            n += 1
+    state.dirty = True
+    state.save()
+    return n
+
+
 __all__ = [
     "TZ",
     "Budget",
@@ -304,5 +337,6 @@ __all__ = [
     "is_quota_exceeded",
     "read_named_key",
     "resolve_key_slots",
+    "seed_state_from_raw",
     "table_sha",
 ]

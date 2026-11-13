@@ -439,30 +439,52 @@ def _parse_md() -> dict[str, list[str]]:
     return out
 
 
+def _md_window_cutoff() -> str | None:
+    """从 md 头部读取窗口截止日（build_task_matrix 会写「窗口 …（截止 YYYY-MM-DD）」）。"""
+    try:
+        head = MD.read_text(encoding="utf-8")[:400]
+    except OSError:
+        return None
+    m = re.search(r"截止\s*(\d{4}-\d{2}-\d{2})", head)
+    return m.group(1) if m else None
+
+
 def verify(verbose: bool = False) -> int:
     tables = _load_tables()
-    expected = compute_all(tables)
+    # md 是**窗口口径**（build_task_matrix 按 --window-months 过滤），ui/data.json 的 tasks 是
+    # **全量口径**（前端切窗口时自己重算）。两者各自与对应口径的重算比对，而不是互相比。
+    expected_full = compute_all(tables)
+    cutoff = _md_window_cutoff()
+    if cutoff:
+        allowed = {cid for cid, tb in tables.items()
+                   if str((tb or {}).get("as_of") or "")[:10] >= cutoff}
+    else:
+        allowed = set(tables)
+    expected_window = compute_all(tables, allowed_cids=allowed)
     md = _parse_md()
 
     data = json.loads(DATA_JSON.read_text(encoding="utf-8")) if DATA_JSON.is_file() else {}
     ui_tasks = {t.get("title"): t for t in (data.get("tasks") or [])}
 
     bad = 0
-    for exp in expected:
-        title, exp_models = exp["title"], [v["model"] for v in exp["top"]]
+    for exp, expw in zip(expected_full, expected_window):
+        title = exp["title"]
+        exp_models = [v["model"] for v in exp["top"]]
+        expw_models = [v["model"] for v in expw["top"]]
         md_models = md.get(title)
         ui = ui_tasks.get(title)
         ui_models = [v["model"] for v in (ui or {}).get("top") or []]
-        ok = (md_models == exp_models) and (ui_models == exp_models)
+        ok = (md_models == expw_models) and (ui_models == exp_models)
         bad += 0 if ok else 1
         if verbose or not ok:
             print(f"{'✓' if ok else '✗'} {title}")
-            print(f"    真源({len(exp_models)}): {exp_models[:6]}…")
+            print(f"    真源·全量({len(exp_models)}): {exp_models[:6]}…")
+            print(f"    真源·窗口({len(expw_models)}): {expw_models[:6]}…")
             print(f"    md  ({len(md_models or [])}): {(md_models or [])[:6]}…")
             print(f"    ui  ({len(ui_models)}): {ui_models[:6]}…")
         elif verbose:
             print(f"✓ {title}")
-    print(f"\n任务场景 Top30 一致性：{len(expected) - bad}/{len(expected)} 通过"
+    print(f"\n任务场景 Top30 一致性：{len(expected_full) - bad}/{len(expected_full)} 通过"
           + ("" if bad == 0 else f"，{bad} 个不一致"))
     return 0 if bad == 0 else 1
 
@@ -518,3 +540,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

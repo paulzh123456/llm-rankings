@@ -27,12 +27,15 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
 import time
-from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent          # llm-rankings/
@@ -42,6 +45,86 @@ if str(HERE) not in sys.path:                   # 允许直接 `uv run refresh_d
     sys.path.insert(0, str(HERE))
 from source_registry import default_groups as registry_default_groups  # noqa: E402
 from source_registry import fetch_units, parse_window_spec, resolve_fetch_keys  # noqa: E402
+
+# ── S2：并发取数（只并发 fetch 单元；REBUILD 仍串行）与源级条件跳过 ──
+STATE_PATH = HERE / "index" / "fetch-state.json"
+FETCH_PARALLEL = max(1, int(os.environ.get("LLM_RANK_FETCH_PARALLEL", "3")))
+MIN_INTERVAL_DAYS = float(os.environ.get("LLM_RANK_MIN_INTERVAL_DAYS", "1"))
+
+
+def _sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _unit_raw_files(unit) -> list[Path]:
+    return [HERE / "raw" / f"{g}.json" for g in unit.groups]
+
+
+def _read_state() -> dict:
+    try:
+        return json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _write_state(doc: dict) -> None:
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATE_PATH.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True),
+                          encoding="utf-8")
+
+
+def _source_skip(key: str, unit, state: dict) -> str | None:
+    rec = (state.get("sources") or {}).get(key) or {}
+    if os.environ.get("LLM_RANK_FORCE_FETCH") == "1":
+        return None
+    last = rec.get("last_run")
+    if not last or rec.get("result") not in ("changed", "unchanged"):
+        return None
+    try:
+        last_t = datetime.fromisoformat(last)
+    except ValueError:
+        return None
+    if datetime.now().astimezone() - last_t.astimezone() < timedelta(days=MIN_INTERVAL_DAYS):
+        files = _unit_raw_files(unit)
+        if files and all(f.is_file() for f in files):
+            return "skipped: unchanged within min_interval（0 请求）"
+    return None
+
+
+def _data_fingerprint(unit) -> str:
+    """按「表内容」而不是文件字节算指纹——generated_at 每次都变，不能作为变更判据。"""
+    h = hashlib.sha256()
+    for f in _unit_raw_files(unit):
+        if not f.is_file():
+            continue
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for tb in sorted(doc.get("tables") or [], key=lambda x: str(x.get("category_id"))):
+            h.update(str(tb.get("category_id")).encode())
+            h.update(json.dumps(tb.get("rows") or [], sort_keys=True, ensure_ascii=False).encode())
+    return h.hexdigest()
+
+
+def _record_source(key: str, unit, before: dict, ok: bool) -> str:
+    after = {f.name: _sha256_file(f) if f.is_file() else "" for f in _unit_raw_files(unit)}
+    fingerprint = _data_fingerprint(unit)
+    result = "failed" if not ok else ("unchanged" if fingerprint == before.get("data_sha") else "changed")
+    state = _read_state()
+    state.setdefault("sources", {})[key] = {
+        "last_run": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "result": result,
+        "raw": after,
+        "data_sha": fingerprint,
+        "min_interval_days": MIN_INTERVAL_DAYS,
+    }
+    _write_state(state)
+    return result
 
 # 取数计划来自注册表（唯一真源）：**按取数单元去重**。
 # 一个 fetcher 可能产出多个分组（LMArena 出 arena-text + arena-media），
@@ -151,20 +234,44 @@ def main(argv: list[str] | None = None) -> int:
 
     results = {"fetch": {}, "rebuild": {}, "ok": True, "groups": groups}
     fetched_any = False
+    fetch_elapsed = 0.0
     if not args.no_fetch:
-        for key in groups:
+        state = _read_state()
+
+        def _do_fetch(key: str) -> tuple[str, dict, str]:
             unit = UNIT_BY_KEY[key]
             sid = f"fetch:{key}"
             if unit.fetcher is None:
-                emit(sid, "warn", "该组暂无自动重拉脚本，保留当前快照")
-                results["fetch"][key] = {"ok": False, "detail": "无自动脚本"}
-                continue
+                return key, {"ok": False, "detail": "无自动脚本"}, ""
             covers = f"（产出 {', '.join(unit.groups)}）" if len(unit.groups) > 1 else ""
+            skip = _source_skip(key, unit, state)
+            if skip:
+                return key, {"ok": True, "detail": skip, "groups": list(unit.groups),
+                             "skipped": True}, skip
+            before = {"data_sha": _data_fingerprint(unit)}
             emit(sid, "running", f"{unit.label}{covers} → {unit.fetcher}")
             ok, detail = run_script(unit.fetcher, unit.timeout)
-            emit(sid, "ok" if ok else "warn", detail)
-            results["fetch"][key] = {"ok": ok, "detail": detail, "groups": list(unit.groups)}
-            fetched_any = fetched_any or ok
+            result = _record_source(key, unit, before, ok)
+            detail = f"{detail}｜条件判定: {result}"
+            return key, {"ok": ok, "detail": detail, "groups": list(unit.groups),
+                         "result": result}, detail
+
+        t_fetch = time.time()
+        with ThreadPoolExecutor(max_workers=FETCH_PARALLEL) as pool:
+            futs = {pool.submit(_do_fetch, k): k for k in groups}
+            for fut in as_completed(futs):
+                key, rec, detail = fut.result()
+                sid = f"fetch:{key}"
+                if rec.get("skipped"):
+                    emit(sid, "ok", rec["detail"])
+                elif UNIT_BY_KEY[key].fetcher is None:
+                    emit(sid, "warn", "该组暂无自动重拉脚本，保留当前快照")
+                else:
+                    emit(sid, "ok" if rec["ok"] else "warn", detail)
+                results["fetch"][key] = rec
+                fetched_any = fetched_any or (rec["ok"] and not rec.get("skipped"))
+        fetch_elapsed = round(time.time() - t_fetch, 1)
+        print(f"取数阶段墙钟：{fetch_elapsed}s（并发度 {FETCH_PARALLEL}）")
 
     # M4：时间戳只在真正拉取成功后推进；--no-fetch 沿用 raw/ 最新 generated_at（各脚本自行解析）
     stamp_args = ["--stamp", stamp_now()] if fetched_any else []
@@ -185,7 +292,9 @@ def main(argv: list[str] | None = None) -> int:
             results["ok"] = False
 
     elapsed = round(time.time() - t0, 1)
-    print(f"=== 完成（{elapsed}s）===")
+    results["fetch_elapsed"] = fetch_elapsed
+    results["rebuild_elapsed"] = round(elapsed - fetch_elapsed, 1)
+    print(f"=== 完成（{elapsed}s，取数 {fetch_elapsed}s / 重建 {results['rebuild_elapsed']}s）===")
     print("__RESULT__ " + json.dumps({**results, "elapsed": elapsed}, ensure_ascii=False),
           flush=True)
     return 0 if results["ok"] else 1

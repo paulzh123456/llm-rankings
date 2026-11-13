@@ -1,6 +1,6 @@
 {
   "group": "misc-bench",
-  "generated_at": "2026-11-13T01:11:03+08:00",
+  "generated_at": "2026-11-13T23:01:25+08:00",
   "tables": [
     {
       "category_id": "mteb_eng_mean",
@@ -9,7 +9,7 @@
       "source_url": "https://huggingface.co/datasets/mteb/results",
       "metric": "Mean task score (0-100)",
       "as_of": "2026-11-07",
-      "notes": "聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1016 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。",
+      "notes": "聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1020 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。",
       "rows": [
         {
           "rank": 1,
@@ -815,9 +815,9 @@
           "rank": 81,
           "model": "intfloat/multilingual-e5-small",
           "organization": "intfloat",
-          "score": 44.98,
+          "score": 44.95,
           "extra": {
-            "n_tasks": 520,
+            "n_tasks": 524,
             "scope": "eng-Latn tasks"
           }
         },
@@ -1195,9 +1195,9 @@
           "rank": 119,
           "model": "mteb/baseline-bm25s",
           "organization": "mteb",
-          "score": 40.43,
+          "score": 40.37,
           "extra": {
-            "n_tasks": 260,
+            "n_tasks": 264,
             "scope": "eng-Latn tasks"
           }
         },
@@ -1515,9 +1515,9 @@
           "rank": 151,
           "model": "sentence-transformers/static-similarity-mrl-multilingual-v1",
           "organization": "sentence-transformers",
-          "score": 27.99,
+          "score": 27.97,
           "extra": {
-            "n_tasks": 346,
+            "n_tasks": 350,
             "scope": "eng-Latn tasks"
           }
         },
@@ -1595,9 +1595,9 @@
           "rank": 159,
           "model": "minishlab/potion-multilingual-128M",
           "organization": "minishlab",
-          "score": 23.7,
+          "score": 23.69,
           "extra": {
-            "n_tasks": 342,
+            "n_tasks": 346,
             "scope": "eng-Latn tasks"
           }
         },
@@ -2577,7 +2577,7 @@
           "organization": "mteb",
           "score": 0.75,
           "extra": {
-            "n_tasks": 105,
+            "n_tasks": 109,
             "scope": "eng-Latn tasks"
           }
         }
@@ -2590,7 +2590,7 @@
       "source_url": "https://huggingface.co/datasets/mteb/results",
       "metric": "Mean retrieval score (0-100)",
       "as_of": "2026-11-07",
-      "notes": "聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 467 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。",
+      "notes": "聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 471 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。",
       "rows": [
         {
           "rank": 1,
@@ -4026,9 +4026,9 @@
           "rank": 144,
           "model": "intfloat/multilingual-e5-small",
           "organization": "intfloat",
-          "score": 56.22,
+          "score": 56.07,
           "extra": {
-            "n_tasks": 216,
+            "n_tasks": 220,
             "scope": "Retrieval tasks (all languages)"
           }
         },
@@ -4554,21 +4554,21 @@
         },
         {
           "rank": 197,
-          "model": "mteb/baseline-bm25s",
-          "organization": "mteb",
-          "score": 38.73,
-          "extra": {
-            "n_tasks": 208,
-            "scope": "Retrieval tasks (all languages)"
-          }
-        },
-        {
-          "rank": 198,
           "model": "PartAI/Tooka-SBERT-V2-Large",
           "organization": "PartAI",
           "score": 38.72,
           "extra": {
             "n_tasks": 27,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 198,
+          "model": "mteb/baseline-bm25s",
+          "organization": "mteb",
+          "score": 38.68,
+          "extra": {
+            "n_tasks": 212,
             "scope": "Retrieval tasks (all languages)"
           }
         },
@@ -4606,9 +4606,9 @@
           "rank": 202,
           "model": "minishlab/potion-multilingual-128M",
           "organization": "minishlab",
-          "score": 37.24,
+          "score": 37.15,
           "extra": {
-            "n_tasks": 200,
+            "n_tasks": 204,
             "scope": "Retrieval tasks (all languages)"
           }
         },
@@ -4626,9 +4626,9 @@
           "rank": 204,
           "model": "sentence-transformers/static-similarity-mrl-multilingual-v1",
           "organization": "sentence-transformers",
-          "score": 37.03,
+          "score": 36.93,
           "extra": {
-            "n_tasks": 202,
+            "n_tasks": 206,
             "scope": "Retrieval tasks (all languages)"
           }
         },
@@ -6306,9 +6306,9 @@
           "rank": 372,
           "model": "mteb/baseline-random-encoder",
           "organization": "mteb",
-          "score": 0.9,
+          "score": 0.91,
           "extra": {
-            "n_tasks": 34,
+            "n_tasks": 38,
             "scope": "Retrieval tasks (all languages)"
           }
         }

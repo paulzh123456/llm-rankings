@@ -1,6 +1,6 @@
 {
   "group": "code-bench",
-  "generated_at": "2026-11-13T01:11:51+08:00",
+  "generated_at": "2026-11-13T22:59:56+08:00",
   "tables": [
     {
       "category_id": "swe_arena_agent",
@@ -8474,8 +8474,8 @@
       "source_name": "CWE-bench Leaderboard",
       "source_url": "https://huggingface.co/spaces/collinear-ai/cwe-bench-leaderboard",
       "metric": "pass@1 (%) — 单次尝试修复率（pass@4 见 extra）",
-      "as_of": "2026-11-11",
-      "notes": "来源为静态 Space 仓库内 results.json（benchmark=CWE-bench v2 (public 100)，tasks=100，rollouts_per_task=4，updated=2026-11-11）。**该榜上就只有 12 个模型**（results.json 的 models 数组共 12 项，已逐条核对，非分页遗漏），不足 30 个，故为全量收录；rank 由本脚本按 pass1 降序编号（源数据未给 rank 字段）。**命名提示**：这是『用大模型修复 CWE 安全漏洞』的评测，属于 AI 安全/代码安全能力，不是通用代码生成能力，引用时请勿与 SWE-bench/代码生成榜混为一谈。organization 源数据未提供，记为 null。",
+      "as_of": "2026-11-12",
+      "notes": "来源为静态 Space 仓库内 results.json（benchmark=CWE-bench v2 (public 100)，tasks=100，rollouts_per_task=4，updated=2026-11-12）。**该榜上就只有 13 个模型**（results.json 的 models 数组共 13 项，已逐条核对，非分页遗漏），不足 30 个，故为全量收录；rank 由本脚本按 pass1 降序编号（源数据未给 rank 字段）。**命名提示**：这是『用大模型修复 CWE 安全漏洞』的评测，属于 AI 安全/代码安全能力，不是通用代码生成能力，引用时请勿与 SWE-bench/代码生成榜混为一谈。organization 源数据未提供，记为 null。",
       "rows": [
         {
           "rank": 1,
@@ -8498,6 +8498,25 @@
         },
         {
           "rank": 2,
+          "model": "Gemini 4 Hydrogen",
+          "organization": null,
+          "score": 69.5,
+          "extra": {
+            "pass4": 82.0,
+            "cost_usd": 2.72,
+            "rollouts": 400,
+            "harness": "Antigravity SDK",
+            "dist": [
+              18,
+              10,
+              6,
+              8,
+              58
+            ]
+          }
+        },
+        {
+          "rank": 3,
           "model": "Gemini 4 Argon",
           "organization": null,
           "score": 67.75,
@@ -8516,7 +8535,7 @@
           }
         },
         {
-          "rank": 3,
+          "rank": 4,
           "model": "Claude Opus 5.5",
           "organization": null,
           "score": 67.25,
@@ -8535,7 +8554,7 @@
           }
         },
         {
-          "rank": 4,
+          "rank": 5,
           "model": "Muse Wonder",
           "organization": null,
           "score": 64.75,
@@ -8554,7 +8573,7 @@
           }
         },
         {
-          "rank": 5,
+          "rank": 6,
           "model": "GPT-6 Astra",
           "organization": null,
           "score": 63.75,
@@ -8573,7 +8592,7 @@
           }
         },
         {
-          "rank": 6,
+          "rank": 7,
           "model": "DeepSeek V4.1 Flash (1017)",
           "organization": null,
           "score": 57.0,
@@ -8592,7 +8611,7 @@
           }
         },
         {
-          "rank": 7,
+          "rank": 8,
           "model": "Grok 4.7",
           "organization": null,
           "score": 55.5,
@@ -8611,7 +8630,7 @@
           }
         },
         {
-          "rank": 8,
+          "rank": 9,
           "model": "Hy4 Preview",
           "organization": null,
           "score": 52.0,
@@ -8630,7 +8649,7 @@
           }
         },
         {
-          "rank": 9,
+          "rank": 10,
           "model": "Mistral Large 4",
           "organization": null,
           "score": 46.25,
@@ -8649,7 +8668,7 @@
           }
         },
         {
-          "rank": 10,
+          "rank": 11,
           "model": "Qwen 3.8 Max (0902)",
           "organization": null,
           "score": 45.0,
@@ -8668,7 +8687,7 @@
           }
         },
         {
-          "rank": 11,
+          "rank": 12,
           "model": "GLM 5.3",
           "organization": null,
           "score": 44.0,
@@ -8687,7 +8706,7 @@
           }
         },
         {
-          "rank": 12,
+          "rank": 13,
           "model": "Kimi K3.1 Pro",
           "organization": null,
           "score": 41.5,

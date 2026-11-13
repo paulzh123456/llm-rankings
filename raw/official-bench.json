@@ -1,6 +1,6 @@
 {
  "group": "official-bench",
- "generated_at": "2026-11-13T00:56:47+08:00",
+ "generated_at": "2026-11-13T23:01:01+08:00",
  "tables": [
   {
    "category_id": "official_artpark-iisc-vaani-benchmark-v1-0",
@@ -8,7 +8,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0",
    "metric": "分数（越低越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-30",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 11 条提交 / 11 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -173,8 +174,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/Delores-Lin/MDPBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-10-07",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 19 条提交 / 19 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -220,11 +222,25 @@
     },
     {
      "rank": 4,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 81.4,
+     "extra": {
+      "source_rank": 4,
+      "verified": false,
+      "external_source": false,
+      "params": 383072987216,
+      "eval_file": ".eval_results/Inkling-2-Small.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 5,
      "model": "dots-studio/dots.mocr",
      "organization": "dots studio",
      "score": 80.5,
      "extra": {
-      "source_rank": 4,
+      "source_rank": 5,
       "verified": false,
       "external_source": true,
       "params": 3039179264,
@@ -233,12 +249,12 @@
      }
     },
     {
-     "rank": 5,
+     "rank": 6,
      "model": "Qwen/Qwen3.8-Flash-Next",
      "organization": "Qwen",
      "score": 80.5,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 6,
       "verified": false,
       "external_source": true,
       "params": 179999981459,
@@ -247,12 +263,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 7,
      "model": "datalab-to/chandra-ocr-2",
      "organization": "Datalab",
      "score": 79.7,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 7,
       "verified": false,
       "external_source": true,
       "params": 5295564288,
@@ -261,24 +277,10 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "PaddlePaddle/PaddleOCR-VL-1.6",
      "organization": "PaddlePaddle",
      "score": 78.9,
-     "extra": {
-      "source_rank": 7,
-      "verified": false,
-      "external_source": true,
-      "params": 958588736,
-      "eval_file": ".eval_results/mdpbench.yaml",
-      "eval_notes": null
-     }
-    },
-    {
-     "rank": 8,
-     "model": "PaddlePaddle/PaddleOCR-VL-1.5",
-     "organization": "PaddlePaddle",
-     "score": 78.3,
      "extra": {
       "source_rank": 8,
       "verified": false,
@@ -290,11 +292,25 @@
     },
     {
      "rank": 9,
+     "model": "PaddlePaddle/PaddleOCR-VL-1.5",
+     "organization": "PaddlePaddle",
+     "score": 78.3,
+     "extra": {
+      "source_rank": 9,
+      "verified": false,
+      "external_source": true,
+      "params": 958588736,
+      "eval_file": ".eval_results/mdpbench.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 10,
      "model": "moonshotai/Kimi-K2.5",
      "organization": "Moonshot AI",
      "score": 77.5,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 10,
       "verified": false,
       "external_source": true,
       "params": 1026879376368,
@@ -303,12 +319,12 @@
      }
     },
     {
-     "rank": 10,
+     "rank": 11,
      "model": "dots-studio/dots.ocr",
      "organization": "dots studio",
      "score": 76.5,
      "extra": {
-      "source_rank": 10,
+      "source_rank": 11,
       "verified": false,
       "external_source": true,
       "params": 3039179264,
@@ -317,12 +333,12 @@
      }
     },
     {
-     "rank": 11,
+     "rank": 12,
      "model": "opendatalab/MinerU2.5-Pro-2605-1.2B",
      "organization": "OpenDataLab",
      "score": 71,
      "extra": {
-      "source_rank": 11,
+      "source_rank": 12,
       "verified": false,
       "external_source": true,
       "params": 1156026624,
@@ -331,12 +347,12 @@
      }
     },
     {
-     "rank": 12,
+     "rank": 13,
      "model": "Qwen/Qwen3-VL-8B-Instruct",
      "organization": "Qwen",
      "score": 68.3,
      "extra": {
-      "source_rank": 12,
+      "source_rank": 13,
       "verified": false,
       "external_source": true,
       "params": 8767123696,
@@ -345,12 +361,12 @@
      }
     },
     {
-     "rank": 13,
+     "rank": 14,
      "model": "tencent/HunyuanOCR",
      "organization": "Tencent",
      "score": 68.3,
      "extra": {
-      "source_rank": 13,
+      "source_rank": 14,
       "verified": false,
       "external_source": true,
       "params": 1119925744,
@@ -359,12 +375,12 @@
      }
     },
     {
-     "rank": 14,
+     "rank": 15,
      "model": "zai-org/GLM-OCR",
      "organization": "Z.ai",
      "score": 67.3,
      "extra": {
-      "source_rank": 14,
+      "source_rank": 15,
       "verified": false,
       "external_source": true,
       "params": 1325258240,
@@ -373,12 +389,12 @@
      }
     },
     {
-     "rank": 15,
+     "rank": 16,
      "model": "lightonai/LightOnOCR-2-1B",
      "organization": "LightOn AI",
      "score": 63.9,
      "extra": {
-      "source_rank": 15,
+      "source_rank": 16,
       "verified": false,
       "external_source": true,
       "params": 1005647872,
@@ -387,12 +403,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 17,
      "model": "tiiuae/Falcon-OCR",
      "organization": "Technology Innovation Institute",
      "score": 56.3,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 17,
       "verified": false,
       "external_source": true,
       "params": 269944416,
@@ -401,12 +417,12 @@
      }
     },
     {
-     "rank": 17,
+     "rank": 18,
      "model": "deepseek-ai/DeepSeek-OCR",
      "organization": "DeepSeek",
      "score": 51.8,
      "extra": {
-      "source_rank": 17,
+      "source_rank": 18,
       "verified": false,
       "external_source": true,
       "params": 3336106240,
@@ -415,12 +431,12 @@
      }
     },
     {
-     "rank": 18,
+     "rank": 19,
      "model": "opendatalab/MinerU2.5-2509-1.2B",
      "organization": "OpenDataLab",
      "score": 46.3,
      "extra": {
-      "source_rank": 18,
+      "source_rank": 19,
       "verified": false,
       "external_source": true,
       "params": 1156026624,
@@ -436,7 +452,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/FutureMa/EvasionBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-02-19",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 5 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -517,8 +534,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/Idavidrein/gpqa",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 123 条提交 / 105 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-09-21",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 124 条提交 / 106 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -578,11 +596,25 @@
     },
     {
      "rank": 5,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 93,
+     "extra": {
+      "source_rank": 5,
+      "verified": false,
+      "external_source": true,
+      "params": 383072987216,
+      "eval_file": ".eval_results/gpqa.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 6,
      "model": "ornith-ai/Ornith-1.5-397B",
      "organization": "Ornith",
      "score": 92.8,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 6,
       "verified": false,
       "external_source": false,
       "params": 403397928944,
@@ -591,12 +623,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 7,
      "model": "Qwen/Qwen3.8-2.4T-A95B",
      "organization": "Qwen",
      "score": 92.6,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 7,
       "verified": false,
       "external_source": false,
       "params": 2446182725504,
@@ -605,12 +637,12 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "tencent/Hy4-preview",
      "organization": "Tencent",
      "score": 92.3,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 8,
       "verified": false,
       "external_source": false,
       "params": 779960992733,
@@ -619,12 +651,12 @@
      }
     },
     {
-     "rank": 8,
+     "rank": 9,
      "model": "Qwen/Qwen3.8-Flash-Next",
      "organization": "Qwen",
      "score": 91.7,
      "extra": {
-      "source_rank": 8,
+      "source_rank": 9,
       "verified": false,
       "external_source": false,
       "params": 179999981459,
@@ -633,12 +665,12 @@
      }
     },
     {
-     "rank": 9,
+     "rank": 10,
      "model": "zai-org/GLM-5.2",
      "organization": "Z.ai",
      "score": 91.2,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 10,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -647,12 +679,12 @@
      }
     },
     {
-     "rank": 10,
+     "rank": 11,
      "model": "FINAL-Bench/Darwin-398B-JGOS",
      "organization": "FINAL_Bench",
      "score": 90.9,
      "extra": {
-      "source_rank": 10,
+      "source_rank": 11,
       "verified": false,
       "external_source": false,
       "params": 403397928944,
@@ -661,12 +693,12 @@
      }
     },
     {
-     "rank": 11,
+     "rank": 12,
      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
      "organization": "DeepSeek",
      "score": 90.9,
      "extra": {
-      "source_rank": 11,
+      "source_rank": 12,
       "verified": false,
       "external_source": false,
       "params": 763205315794,
@@ -675,12 +707,12 @@
      }
     },
     {
-     "rank": 12,
+     "rank": 13,
      "model": "reflection/Beam-1.0-501B-A23B",
      "organization": "Reflection",
      "score": 90.6,
      "extra": {
-      "source_rank": 12,
+      "source_rank": 13,
       "verified": false,
       "external_source": false,
       "params": 501267612352,
@@ -689,12 +721,12 @@
      }
     },
     {
-     "rank": 13,
+     "rank": 14,
      "model": "moonshotai/Kimi-K2.6",
      "organization": "Moonshot AI",
      "score": 90.5,
      "extra": {
-      "source_rank": 13,
+      "source_rank": 14,
       "verified": false,
       "external_source": false,
       "params": 1026879376368,
@@ -703,12 +735,12 @@
      }
     },
     {
-     "rank": 14,
+     "rank": 15,
      "model": "tencent/Hy3",
      "organization": "Tencent",
      "score": 90.4,
      "extra": {
-      "source_rank": 14,
+      "source_rank": 15,
       "verified": false,
       "external_source": false,
       "params": 298786155776,
@@ -717,12 +749,12 @@
      }
     },
     {
-     "rank": 15,
+     "rank": 16,
      "model": "deepseek-ai/DeepSeek-V4-Pro",
      "organization": "DeepSeek",
      "score": 90.1,
      "extra": {
-      "source_rank": 15,
+      "source_rank": 16,
       "verified": false,
       "external_source": false,
       "params": 1598839674782,
@@ -731,12 +763,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 17,
      "model": "nitrai-research/Moderato-V1-Pro",
      "organization": "NitrAI",
      "score": 90,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 17,
       "verified": false,
       "external_source": false,
       "params": 113348359666,
@@ -745,12 +777,12 @@
      }
     },
     {
-     "rank": 17,
+     "rank": 18,
      "model": "MiniMaxAI/MiniMax-M2.7",
      "organization": "MiniMax",
      "score": 89.8,
      "extra": {
-      "source_rank": 17,
+      "source_rank": 18,
       "verified": false,
       "external_source": true,
       "params": 228689764864,
@@ -759,12 +791,12 @@
      }
     },
     {
-     "rank": 18,
+     "rank": 19,
      "model": "thinkingmachines/Inkling-Small",
      "organization": "Thinking Machines Lab",
      "score": 89.5,
      "extra": {
-      "source_rank": 18,
+      "source_rank": 19,
       "verified": false,
       "external_source": false,
       "params": 265956439090,
@@ -773,12 +805,12 @@
      }
     },
     {
-     "rank": 19,
+     "rank": 20,
      "model": "FINAL-Bench/Darwin-28B-REASON",
      "organization": "FINAL_Bench",
      "score": 89.39,
      "extra": {
-      "source_rank": 19,
+      "source_rank": 20,
       "verified": false,
       "external_source": false,
       "params": 26895998464,
@@ -787,12 +819,12 @@
      }
     },
     {
-     "rank": 20,
+     "rank": 21,
      "model": "Qwen/Qwen3.8-27B",
      "organization": "Qwen",
      "score": 89.2,
      "extra": {
-      "source_rank": 20,
+      "source_rank": 21,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -801,12 +833,12 @@
      }
     },
     {
-     "rank": 21,
+     "rank": 22,
      "model": "ornith-ai/Ornith-1.5-35B-A3B",
      "organization": "Ornith",
      "score": 89.2,
      "extra": {
-      "source_rank": 21,
+      "source_rank": 22,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -815,12 +847,12 @@
      }
     },
     {
-     "rank": 22,
+     "rank": 23,
      "model": "meta-models/Muse-Spark-Open-816B-A42B",
      "organization": "Meta Inc.",
      "score": 89,
      "extra": {
-      "source_rank": 22,
+      "source_rank": 23,
       "verified": false,
       "external_source": false,
       "params": 822036529664,
@@ -829,12 +861,12 @@
      }
     },
     {
-     "rank": 23,
+     "rank": 24,
      "model": "meituan-longcat/LongCat-2.0",
      "organization": "LongCat",
      "score": 88.9,
      "extra": {
-      "source_rank": 23,
+      "source_rank": 24,
       "verified": false,
       "external_source": false,
       "params": 1775560491136,
@@ -843,12 +875,12 @@
      }
     },
     {
-     "rank": 24,
+     "rank": 25,
      "model": "Qwen/Qwen3.5-397B-A17B",
      "organization": "Qwen",
      "score": 88.4,
      "extra": {
-      "source_rank": 24,
+      "source_rank": 25,
       "verified": false,
       "external_source": false,
       "params": 403397928944,
@@ -857,12 +889,12 @@
      }
     },
     {
-     "rank": 25,
+     "rank": 26,
      "model": "FINAL-Bench/Darwin-36B-Opus",
      "organization": "FINAL_Bench",
      "score": 88.4,
      "extra": {
-      "source_rank": 25,
+      "source_rank": 26,
       "verified": false,
       "external_source": false,
       "params": 34660610688,
@@ -871,12 +903,12 @@
      }
     },
     {
-     "rank": 26,
+     "rank": 27,
      "model": "FINAL-Bench/Darwin-60B-DUO",
      "organization": "FINAL_Bench",
      "score": 88.38,
      "extra": {
-      "source_rank": 26,
+      "source_rank": 27,
       "verified": false,
       "external_source": false,
       "params": null,
@@ -885,12 +917,12 @@
      }
     },
     {
-     "rank": 27,
+     "rank": 28,
      "model": "inclusionAI/Ring-2.6-1T",
      "organization": "inclusionAI",
      "score": 88.27,
      "extra": {
-      "source_rank": 27,
+      "source_rank": 28,
       "verified": false,
       "external_source": false,
       "params": 1025414425344,
@@ -899,12 +931,12 @@
      }
     },
     {
-     "rank": 28,
+     "rank": 29,
      "model": "deepseek-ai/DeepSeek-V4-Flash",
      "organization": "DeepSeek",
      "score": 88.1,
      "extra": {
-      "source_rank": 28,
+      "source_rank": 29,
       "verified": false,
       "external_source": false,
       "params": 290944616402,
@@ -913,12 +945,12 @@
      }
     },
     {
-     "rank": 29,
+     "rank": 30,
      "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
      "organization": "NVIDIA",
      "score": 87.9,
      "extra": {
-      "source_rank": 29,
+      "source_rank": 30,
       "verified": false,
       "external_source": false,
       "params": 560524603928,
@@ -927,12 +959,12 @@
      }
     },
     {
-     "rank": 30,
+     "rank": 31,
      "model": "zai-org/GLM-4.7-FP8",
      "organization": "Z.ai",
      "score": 87.8787878788,
      "extra": {
-      "source_rank": 30,
+      "source_rank": 31,
       "verified": false,
       "external_source": true,
       "params": 358337791296,
@@ -941,12 +973,12 @@
      }
     },
     {
-     "rank": 31,
+     "rank": 32,
      "model": "Qwen/Qwen3.6-27B",
      "organization": "Qwen",
      "score": 87.8,
      "extra": {
-      "source_rank": 31,
+      "source_rank": 32,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -955,12 +987,12 @@
      }
     },
     {
-     "rank": 32,
+     "rank": 33,
      "model": "moonshotai/Kimi-K2.5",
      "organization": "Moonshot AI",
      "score": 87.6,
      "extra": {
-      "source_rank": 32,
+      "source_rank": 33,
       "verified": false,
       "external_source": false,
       "params": 1026879376368,
@@ -969,12 +1001,12 @@
      }
     },
     {
-     "rank": 33,
+     "rank": 34,
      "model": "tencent/Hy3-preview",
      "organization": "Tencent",
      "score": 87.2,
      "extra": {
-      "source_rank": 34,
+      "source_rank": 35,
       "verified": false,
       "external_source": false,
       "params": 298786155776,
@@ -983,12 +1015,12 @@
      }
     },
     {
-     "rank": 34,
+     "rank": 35,
      "model": "thinkingmachines/Inkling",
      "organization": "Thinking Machines Lab",
      "score": 87.2,
      "extra": {
-      "source_rank": 35,
+      "source_rank": 36,
       "verified": false,
       "external_source": false,
       "params": 952377623626,
@@ -997,12 +1029,12 @@
      }
     },
     {
-     "rank": 35,
+     "rank": 36,
      "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
      "organization": "NVIDIA",
      "score": 87,
      "extra": {
-      "source_rank": 36,
+      "source_rank": 37,
       "verified": false,
       "external_source": false,
       "params": 560524578816,
@@ -1011,12 +1043,12 @@
      }
     },
     {
-     "rank": 36,
+     "rank": 37,
      "model": "FINAL-Bench/Darwin-27B-Opus",
      "organization": "FINAL_Bench",
      "score": 86.9,
      "extra": {
-      "source_rank": 37,
+      "source_rank": 38,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -1025,12 +1057,12 @@
      }
     },
     {
-     "rank": 37,
+     "rank": 38,
      "model": "Qwen/Qwen3.5-122B-A10B",
      "organization": "Qwen",
      "score": 86.6,
      "extra": {
-      "source_rank": 38,
+      "source_rank": 39,
       "verified": false,
       "external_source": false,
       "params": 125086497008,
@@ -1039,12 +1071,12 @@
      }
     },
     {
-     "rank": 38,
+     "rank": 39,
      "model": "ornith-ai/Ornith-1.5-9B",
      "organization": "Ornith",
      "score": 86.4,
      "extra": {
-      "source_rank": 39,
+      "source_rank": 40,
       "verified": false,
       "external_source": false,
       "params": 9653104368,
@@ -1053,12 +1085,12 @@
      }
     },
     {
-     "rank": 39,
+     "rank": 40,
      "model": "FINAL-Bench/Ourbox-35B-JGOS",
      "organization": "FINAL_Bench",
      "score": 86.36,
      "extra": {
-      "source_rank": 40,
+      "source_rank": 41,
       "verified": false,
       "external_source": false,
       "params": 34660610688,
@@ -1067,12 +1099,12 @@
      }
     },
     {
-     "rank": 40,
+     "rank": 41,
      "model": "upstage/Solar-Open2-250B",
      "organization": "upstage",
      "score": 86.3,
      "extra": {
-      "source_rank": 41,
+      "source_rank": 42,
       "verified": false,
       "external_source": false,
       "params": 250287810304,
@@ -1081,12 +1113,12 @@
      }
     },
     {
-     "rank": 41,
+     "rank": 42,
      "model": "zai-org/GLM-5.1",
      "organization": "Z.ai",
      "score": 86.2,
      "extra": {
-      "source_rank": 42,
+      "source_rank": 43,
       "verified": false,
       "external_source": false,
       "params": 753864139008,
@@ -1095,12 +1127,12 @@
      }
     },
     {
-     "rank": 42,
+     "rank": 43,
      "model": "INCModel3/GLM-5.1-MXFP4-Mixed-CT-AutoRound",
      "organization": "INC Optimized Models 3",
      "score": 86.2,
      "extra": {
-      "source_rank": 43,
+      "source_rank": 44,
       "verified": false,
       "external_source": true,
       "params": 753864139008,
@@ -1109,12 +1141,12 @@
      }
     },
     {
-     "rank": 43,
+     "rank": 44,
      "model": "zai-org/GLM-5",
      "organization": "Z.ai",
      "score": 86,
      "extra": {
-      "source_rank": 44,
+      "source_rank": 45,
       "verified": false,
       "external_source": false,
       "params": 753864139008,
@@ -1123,12 +1155,12 @@
      }
     },
     {
-     "rank": 44,
+     "rank": 45,
      "model": "Qwen/Qwen3.6-35B-A3B",
      "organization": "Qwen",
      "score": 86,
      "extra": {
-      "source_rank": 45,
+      "source_rank": 46,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -1137,12 +1169,12 @@
      }
     },
     {
-     "rank": 45,
+     "rank": 46,
      "model": "FINAL-Bench/Darwin-31B-Opus",
      "organization": "FINAL_Bench",
      "score": 85.9,
      "extra": {
-      "source_rank": 46,
+      "source_rank": 47,
       "verified": false,
       "external_source": false,
       "params": 31273088876,
@@ -1151,12 +1183,12 @@
      }
     },
     {
-     "rank": 46,
+     "rank": 47,
      "model": "zai-org/GLM-4.7",
      "organization": "Z.ai",
      "score": 85.7,
      "extra": {
-      "source_rank": 47,
+      "source_rank": 48,
       "verified": false,
       "external_source": false,
       "params": 358337791296,
@@ -1165,12 +1197,12 @@
      }
     },
     {
-     "rank": 47,
+     "rank": 48,
      "model": "skt/A.X-K2",
      "organization": "SK Telecom",
      "score": 85.6,
      "extra": {
-      "source_rank": 48,
+      "source_rank": 49,
       "verified": false,
       "external_source": false,
       "params": 691690231040,
@@ -1179,12 +1211,12 @@
      }
     },
     {
-     "rank": 48,
+     "rank": 49,
      "model": "Qwen/Qwen3.5-27B",
      "organization": "Qwen",
      "score": 85.5,
      "extra": {
-      "source_rank": 49,
+      "source_rank": 50,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -1193,12 +1225,12 @@
      }
     },
     {
-     "rank": 49,
+     "rank": 50,
      "model": "zai-org/GLM-5-FP8",
      "organization": "Z.ai",
      "score": 85.3535353535,
      "extra": {
-      "source_rank": 50,
+      "source_rank": 51,
       "verified": false,
       "external_source": true,
       "params": 753864139008,
@@ -1207,12 +1239,12 @@
      }
     },
     {
-     "rank": 50,
+     "rank": 51,
      "model": "MiniMaxAI/MiniMax-M2.5",
      "organization": "MiniMax",
      "score": 85.2,
      "extra": {
-      "source_rank": 51,
+      "source_rank": 52,
       "verified": false,
       "external_source": false,
       "params": 228689764864,
@@ -1221,12 +1253,12 @@
      }
     },
     {
-     "rank": 51,
+     "rank": 52,
      "model": "FINAL-Bench/Darwin-4B-David",
      "organization": "FINAL_Bench",
      "score": 85,
      "extra": {
-      "source_rank": 52,
+      "source_rank": 53,
       "verified": false,
       "external_source": false,
       "params": 7996156490,
@@ -1235,12 +1267,12 @@
      }
     },
     {
-     "rank": 52,
+     "rank": 53,
      "model": "moonshotai/Kimi-K2-Thinking",
      "organization": "Moonshot AI",
      "score": 84.5,
      "extra": {
-      "source_rank": 54,
+      "source_rank": 55,
       "verified": false,
       "external_source": false,
       "params": 1026408240256,
@@ -1249,12 +1281,12 @@
      }
     },
     {
-     "rank": 53,
+     "rank": 54,
      "model": "FINAL-Bench/Darwin-9B-NEG",
      "organization": "FINAL_Bench",
      "score": 84.34,
      "extra": {
-      "source_rank": 55,
+      "source_rank": 56,
       "verified": false,
       "external_source": false,
       "params": 9653104368,
@@ -1263,12 +1295,12 @@
      }
     },
     {
-     "rank": 54,
+     "rank": 55,
      "model": "JGOS-Model/JGOS-31B-Citizen",
      "organization": "JGOS",
      "score": 84.34,
      "extra": {
-      "source_rank": 56,
+      "source_rank": 57,
       "verified": false,
       "external_source": false,
       "params": 31273086512,
@@ -1277,12 +1309,12 @@
      }
     },
     {
-     "rank": 55,
+     "rank": 56,
      "model": "openpangu/openPangu-2.0-Flash",
      "organization": "openPangu",
      "score": 83.7,
      "extra": {
-      "source_rank": 57,
+      "source_rank": 58,
       "verified": false,
       "external_source": false,
       "params": 100136311993,
@@ -1291,12 +1323,12 @@
      }
     },
     {
-     "rank": 56,
+     "rank": 57,
      "model": "stepfun-ai/Step-3.5-Flash",
      "organization": "StepFun",
      "score": 83.5,
      "extra": {
-      "source_rank": 58,
+      "source_rank": 59,
       "verified": false,
       "external_source": true,
       "params": 199384301376,
@@ -1305,12 +1337,12 @@
      }
     },
     {
-     "rank": 57,
+     "rank": 58,
      "model": "meta-models/Muse-Glimmer-30B",
      "organization": "Meta Inc.",
      "score": 83.5,
      "extra": {
-      "source_rank": 59,
+      "source_rank": 60,
       "verified": false,
       "external_source": false,
       "params": 29776626688,
@@ -1319,12 +1351,12 @@
      }
     },
     {
-     "rank": 58,
+     "rank": 59,
      "model": "XiaomiMiMo/MiMo-V2-Flash",
      "organization": "Xiaomi MiMo",
      "score": 83.3333333333,
      "extra": {
-      "source_rank": 60,
+      "source_rank": 61,
       "verified": false,
       "external_source": true,
       "params": 309766601088,
@@ -1333,12 +1365,12 @@
      }
     },
     {
-     "rank": 59,
+     "rank": 60,
      "model": "zai-org/GLM-5.1-FP8",
      "organization": "Z.ai",
      "score": 83.3333333333,
      "extra": {
-      "source_rank": 61,
+      "source_rank": 62,
       "verified": false,
       "external_source": true,
       "params": 753864139008,
@@ -1347,12 +1379,12 @@
      }
     },
     {
-     "rank": 60,
+     "rank": 61,
      "model": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
      "organization": "NVIDIA",
      "score": 82.7,
      "extra": {
-      "source_rank": 62,
+      "source_rank": 63,
       "verified": false,
       "external_source": false,
       "params": 123611012096,
@@ -1361,12 +1393,12 @@
      }
     },
     {
-     "rank": 61,
+     "rank": 62,
      "model": "RedHatAI/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
      "organization": "Red Hat AI",
      "score": 82.7,
      "extra": {
-      "source_rank": 63,
+      "source_rank": 64,
       "verified": false,
       "external_source": true,
       "params": 123611012096,
@@ -1375,12 +1407,12 @@
      }
     },
     {
-     "rank": 62,
+     "rank": 63,
      "model": "zai-org/GLM-4.6-FP8",
      "organization": "Z.ai",
      "score": 81.3131313131,
      "extra": {
-      "source_rank": 65,
+      "source_rank": 66,
       "verified": false,
       "external_source": true,
       "params": 358337791296,
@@ -1389,12 +1421,12 @@
      }
     },
     {
-     "rank": 63,
+     "rank": 64,
      "model": "openai/gpt-oss-120b",
      "organization": "OpenAI",
      "score": 80.9,
      "extra": {
-      "source_rank": 66,
+      "source_rank": 67,
       "verified": false,
       "external_source": true,
       "params": 116829156672,
@@ -1403,12 +1435,12 @@
      }
     },
     {
-     "rank": 64,
+     "rank": 65,
      "model": "MiniMaxAI/MiniMax-M2.1",
      "organization": "MiniMax",
      "score": 80.8080808081,
      "extra": {
-      "source_rank": 68,
+      "source_rank": 69,
       "verified": false,
       "external_source": true,
       "params": 228689764864,
@@ -1417,12 +1449,12 @@
      }
     },
     {
-     "rank": 65,
+     "rank": 66,
      "model": "meituan-longcat/LongCat-Flash-Thinking-2601",
      "organization": "LongCat",
      "score": 80.5,
      "extra": {
-      "source_rank": 69,
+      "source_rank": 70,
       "verified": false,
       "external_source": false,
       "params": 561862880256,
@@ -1431,12 +1463,12 @@
      }
     },
     {
-     "rank": 66,
+     "rank": 67,
      "model": "LGAI-EXAONE/EXAONE-4.5-33B",
      "organization": "LG AI Research",
      "score": 80.5,
      "extra": {
-      "source_rank": 70,
+      "source_rank": 71,
       "verified": false,
       "external_source": false,
       "params": 34350097664,
@@ -1445,12 +1477,12 @@
      }
     },
     {
-     "rank": 67,
+     "rank": 68,
      "model": "LGAI-EXAONE/K-EXAONE-236B-A23B",
      "organization": "LG AI Research",
      "score": 79.1,
      "extra": {
-      "source_rank": 75,
+      "source_rank": 76,
       "verified": false,
       "external_source": false,
       "params": 237099669632,
@@ -1459,12 +1491,12 @@
      }
     },
     {
-     "rank": 68,
+     "rank": 69,
      "model": "deepseek-ai/DeepSeek-R1-0528",
      "organization": "DeepSeek",
      "score": 78.7878787879,
      "extra": {
-      "source_rank": 76,
+      "source_rank": 77,
       "verified": false,
       "external_source": true,
       "params": 684531386000,
@@ -1473,12 +1505,12 @@
      }
     },
     {
-     "rank": 69,
+     "rank": 70,
      "model": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
      "organization": "NVIDIA",
      "score": 77.2727272727,
      "extra": {
-      "source_rank": 77,
+      "source_rank": 78,
       "verified": false,
       "external_source": true,
       "params": 123611012096,
@@ -1487,12 +1519,12 @@
      }
     },
     {
-     "rank": 70,
+     "rank": 71,
      "model": "nvidia/Nemotron-Cascade-2-30B-A3B",
      "organization": "NVIDIA",
      "score": 76.1,
      "extra": {
-      "source_rank": 78,
+      "source_rank": 79,
       "verified": false,
       "external_source": false,
       "params": 31577937344,
@@ -1501,12 +1533,12 @@
      }
     },
     {
-     "rank": 71,
+     "rank": 72,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
      "organization": "NVIDIA",
      "score": 75.57,
      "extra": {
-      "source_rank": 79,
+      "source_rank": 80,
       "verified": false,
       "external_source": false,
       "params": 32913266252,
@@ -1515,12 +1547,12 @@
      }
     },
     {
-     "rank": 72,
+     "rank": 73,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
      "organization": "NVIDIA",
      "score": 75.44,
      "extra": {
-      "source_rank": 80,
+      "source_rank": 81,
       "verified": false,
       "external_source": false,
       "params": 31577937344,
@@ -1529,12 +1561,12 @@
      }
     },
     {
-     "rank": 73,
+     "rank": 74,
      "model": "zai-org/GLM-4.7-Flash",
      "organization": "Z.ai",
      "score": 75.2,
      "extra": {
-      "source_rank": 81,
+      "source_rank": 82,
       "verified": false,
       "external_source": false,
       "params": 31221488576,
@@ -1543,12 +1575,12 @@
      }
     },
     {
-     "rank": 74,
+     "rank": 75,
      "model": "jdopensource/JoyAI-LLM-Flash",
      "organization": "JD.com Open Source",
      "score": 74.43,
      "extra": {
-      "source_rank": 82,
+      "source_rank": 83,
       "verified": false,
       "external_source": false,
       "params": 49286094592,
@@ -1557,12 +1589,12 @@
      }
     },
     {
-     "rank": 75,
+     "rank": 76,
      "model": "openai/gpt-oss-20b",
      "organization": "OpenAI",
      "score": 74.2,
      "extra": {
-      "source_rank": 83,
+      "source_rank": 84,
       "verified": false,
       "external_source": true,
       "params": 20914757184,
@@ -1571,12 +1603,12 @@
      }
     },
     {
-     "rank": 76,
+     "rank": 77,
      "model": "skt/A.X-K1",
      "organization": "SK Telecom",
      "score": 74,
      "extra": {
-      "source_rank": 84,
+      "source_rank": 85,
       "verified": false,
       "external_source": false,
       "params": 518983059456,
@@ -1585,12 +1617,12 @@
      }
     },
     {
-     "rank": 77,
+     "rank": 78,
      "model": "google/diffusiongemma-26B-A4B-it",
      "organization": "Google",
      "score": 73.2,
      "extra": {
-      "source_rank": 86,
+      "source_rank": 87,
       "verified": false,
       "external_source": false,
       "params": 25823778864,
@@ -1599,12 +1631,12 @@
      }
     },
     {
-     "rank": 78,
+     "rank": 79,
      "model": "Qwen/Qwen3-30B-A3B-Thinking-2507",
      "organization": "Qwen",
      "score": 72.2222222222,
      "extra": {
-      "source_rank": 88,
+      "source_rank": 89,
       "verified": false,
       "external_source": true,
       "params": 30532122624,
@@ -1613,12 +1645,12 @@
      }
     },
     {
-     "rank": 79,
+     "rank": 80,
      "model": "zai-org/GLM-4.5-Air",
      "organization": "Z.ai",
      "score": 71.7171717172,
      "extra": {
-      "source_rank": 89,
+      "source_rank": 90,
       "verified": false,
       "external_source": true,
       "params": 110468824832,
@@ -1627,12 +1659,12 @@
      }
     },
     {
-     "rank": 80,
+     "rank": 81,
      "model": "deepseek-ai/DeepSeek-R1",
      "organization": "DeepSeek",
      "score": 71.5,
      "extra": {
-      "source_rank": 90,
+      "source_rank": 91,
       "verified": false,
       "external_source": false,
       "params": 684489845504,
@@ -1641,12 +1673,12 @@
      }
     },
     {
-     "rank": 81,
+     "rank": 82,
      "model": "mistralai/Mistral-Small-4-119B-2603",
      "organization": "Mistral",
      "score": 71.2,
      "extra": {
-      "source_rank": 92,
+      "source_rank": 93,
       "verified": false,
       "external_source": false,
       "params": 119401317376,
@@ -1655,12 +1687,12 @@
      }
     },
     {
-     "rank": 82,
+     "rank": 83,
      "model": "nvidia/Nemotron-Cascade-14B-Thinking",
      "organization": "NVIDIA",
      "score": 69.6,
      "extra": {
-      "source_rank": 93,
+      "source_rank": 94,
       "verified": false,
       "external_source": false,
       "params": 14768307200,
@@ -1669,12 +1701,12 @@
      }
     },
     {
-     "rank": 83,
+     "rank": 84,
      "model": "XiaomiMiMo/MiMo-V2.5-Pro",
      "organization": "Xiaomi MiMo",
      "score": 66.7,
      "extra": {
-      "source_rank": 97,
+      "source_rank": 98,
       "verified": false,
       "external_source": false,
       "params": 1023182841600,
@@ -1683,24 +1715,10 @@
      }
     },
     {
-     "rank": 84,
+     "rank": 85,
      "model": "Qwen/Qwen3-4B-Thinking-2507",
      "organization": "Qwen",
      "score": 65.8,
-     "extra": {
-      "source_rank": 99,
-      "verified": false,
-      "external_source": false,
-      "params": 4022468096,
-      "eval_file": ".eval_results/gpqa.yaml",
-      "eval_notes": null
-     }
-    },
-    {
-     "rank": 85,
-     "model": "Qwen/Qwen3-4B-Instruct-2507",
-     "organization": "Qwen",
-     "score": 62,
      "extra": {
       "source_rank": 100,
       "verified": false,
@@ -1712,11 +1730,25 @@
     },
     {
      "rank": 86,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "organization": "Qwen",
+     "score": 62,
+     "extra": {
+      "source_rank": 101,
+      "verified": false,
+      "external_source": false,
+      "params": 4022468096,
+      "eval_file": ".eval_results/gpqa.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 87,
      "model": "deepseek-ai/DeepSeek-V3",
      "organization": "DeepSeek",
      "score": 58.2070707071,
      "extra": {
-      "source_rank": 102,
+      "source_rank": 103,
       "verified": false,
       "external_source": true,
       "params": 684489845504,
@@ -1725,12 +1757,12 @@
      }
     },
     {
-     "rank": 87,
+     "rank": 88,
      "model": "JetBrains/Mellum2-12B-A2.5B-Thinking",
      "organization": "JetBrains",
      "score": 57.6,
      "extra": {
-      "source_rank": 104,
+      "source_rank": 105,
       "verified": false,
       "external_source": false,
       "params": 12149923072,
@@ -1739,12 +1771,12 @@
      }
     },
     {
-     "rank": 88,
+     "rank": 89,
      "model": "CohereLabs/c4ai-command-a-03-2025",
      "organization": "Cohere Labs",
      "score": 50.5050505051,
      "extra": {
-      "source_rank": 106,
+      "source_rank": 107,
       "verified": false,
       "external_source": true,
       "params": 111057580032,
@@ -1753,12 +1785,12 @@
      }
     },
     {
-     "rank": 89,
+     "rank": 90,
      "model": "zgcagi/ZGCM-1-7B",
      "organization": "ZGCAGI",
      "score": 47.87,
      "extra": {
-      "source_rank": 107,
+      "source_rank": 108,
       "verified": false,
       "external_source": true,
       "params": 7394832384,
@@ -1767,12 +1799,12 @@
      }
     },
     {
-     "rank": 90,
+     "rank": 91,
      "model": "meta-llama/Llama-3.2-90B-Vision-Instruct",
      "organization": "Meta Llama",
      "score": 46.0858585859,
      "extra": {
-      "source_rank": 108,
+      "source_rank": 109,
       "verified": false,
       "external_source": true,
       "params": 88593355323,
@@ -1781,12 +1813,12 @@
      }
     },
     {
-     "rank": 91,
+     "rank": 92,
      "model": "ibm-granite/granite-4.1-30b",
      "organization": "IBM Granite",
      "score": 45.76,
      "extra": {
-      "source_rank": 109,
+      "source_rank": 110,
       "verified": false,
       "external_source": false,
       "params": 28865728512,
@@ -1795,12 +1827,12 @@
      }
     },
     {
-     "rank": 92,
+     "rank": 93,
      "model": "ibm-granite/granite-4.1-8b",
      "organization": "IBM Granite",
      "score": 41.96,
      "extra": {
-      "source_rank": 110,
+      "source_rank": 111,
       "verified": false,
       "external_source": false,
       "params": 8791592960,
@@ -1809,12 +1841,12 @@
      }
     },
     {
-     "rank": 93,
+     "rank": 94,
      "model": "JetBrains/Mellum2-12B-A2.5B-Instruct",
      "organization": "JetBrains",
      "score": 40.9,
      "extra": {
-      "source_rank": 111,
+      "source_rank": 112,
       "verified": false,
       "external_source": false,
       "params": 12149923072,
@@ -1823,12 +1855,12 @@
      }
     },
     {
-     "rank": 94,
+     "rank": 95,
      "model": "JetBrains/Mellum2-12B-A2.5B-Thinking-SFT",
      "organization": "JetBrains",
      "score": 39.9,
      "extra": {
-      "source_rank": 112,
+      "source_rank": 113,
       "verified": false,
       "external_source": false,
       "params": 12149923072,
@@ -1837,12 +1869,12 @@
      }
     },
     {
-     "rank": 95,
+     "rank": 96,
      "model": "JetBrains/Mellum2-12B-A2.5B-Instruct-SFT",
      "organization": "JetBrains",
      "score": 38.9,
      "extra": {
-      "source_rank": 113,
+      "source_rank": 114,
       "verified": false,
       "external_source": false,
       "params": 12149923072,
@@ -1851,12 +1883,12 @@
      }
     },
     {
-     "rank": 96,
+     "rank": 97,
      "model": "ProKope-AI/ProKope-7B",
      "organization": "ProKope-AI",
      "score": 36.87,
      "extra": {
-      "source_rank": 114,
+      "source_rank": 115,
       "verified": false,
       "external_source": false,
       "params": 7615616512,
@@ -1865,12 +1897,12 @@
      }
     },
     {
-     "rank": 97,
+     "rank": 98,
      "model": "CohereLabs/c4ai-command-r-plus-08-2024",
      "organization": "Cohere Labs",
      "score": 34.3434343434,
      "extra": {
-      "source_rank": 115,
+      "source_rank": 116,
       "verified": false,
       "external_source": true,
       "params": 103810674688,
@@ -1879,12 +1911,12 @@
      }
     },
     {
-     "rank": 98,
+     "rank": 99,
      "model": "ibm-granite/granite-4.1-3b",
      "organization": "IBM Granite",
      "score": 31.7,
      "extra": {
-      "source_rank": 116,
+      "source_rank": 117,
       "verified": false,
       "external_source": false,
       "params": 3402836480,
@@ -1893,22 +1925,8 @@
      }
     },
     {
-     "rank": 99,
-     "model": "JetBrains/Mellum2-12B-A2.5B-Base-Pretrain",
-     "organization": "JetBrains",
-     "score": 31.31,
-     "extra": {
-      "source_rank": 117,
-      "verified": false,
-      "external_source": false,
-      "params": 12149923072,
-      "eval_file": ".eval_results/mellum2.yaml",
-      "eval_notes": "pre-training eval, no-tools"
-     }
-    },
-    {
      "rank": 100,
-     "model": "JetBrains/Mellum2-12B-A2.5B-Base",
+     "model": "JetBrains/Mellum2-12B-A2.5B-Base-Pretrain",
      "organization": "JetBrains",
      "score": 31.31,
      "extra": {
@@ -1917,16 +1935,30 @@
       "external_source": false,
       "params": 12149923072,
       "eval_file": ".eval_results/mellum2.yaml",
-      "eval_notes": "pre-training eval (pre-YaRN), no-tools"
+      "eval_notes": "pre-training eval, no-tools"
      }
     },
     {
      "rank": 101,
+     "model": "JetBrains/Mellum2-12B-A2.5B-Base",
+     "organization": "JetBrains",
+     "score": 31.31,
+     "extra": {
+      "source_rank": 119,
+      "verified": false,
+      "external_source": false,
+      "params": 12149923072,
+      "eval_file": ".eval_results/mellum2.yaml",
+      "eval_notes": "pre-training eval (pre-YaRN), no-tools"
+     }
+    },
+    {
+     "rank": 102,
      "model": "LiquidAI/LFM2-8B-A1B",
      "organization": "Liquid AI",
      "score": 29.29,
      "extra": {
-      "source_rank": 119,
+      "source_rank": 120,
       "verified": false,
       "external_source": false,
       "params": 8339929856,
@@ -1935,12 +1967,12 @@
      }
     },
     {
-     "rank": 102,
+     "rank": 103,
      "model": "CohereLabs/c4ai-command-r-08-2024",
      "organization": "Cohere Labs",
      "score": 26.7676767677,
      "extra": {
-      "source_rank": 120,
+      "source_rank": 121,
       "verified": false,
       "external_source": true,
       "params": 32296476672,
@@ -1949,12 +1981,12 @@
      }
     },
     {
-     "rank": 103,
+     "rank": 104,
      "model": "CohereLabs/c4ai-command-r7b-12-2024",
      "organization": "Cohere Labs",
      "score": 26.7676767677,
      "extra": {
-      "source_rank": 121,
+      "source_rank": 122,
       "verified": false,
       "external_source": true,
       "params": 8028033024,
@@ -1963,12 +1995,12 @@
      }
     },
     {
-     "rank": 104,
+     "rank": 105,
      "model": "openbmb/MiniCPM5-1B",
      "organization": "OpenBMB",
      "score": 26.26,
      "extra": {
-      "source_rank": 122,
+      "source_rank": 123,
       "verified": false,
       "external_source": false,
       "params": 1080632832,
@@ -1977,12 +2009,12 @@
      }
     },
     {
-     "rank": 105,
+     "rank": 106,
      "model": "meta-llama/Llama-3.2-1B-Instruct",
      "organization": "Meta Llama",
      "score": 18.6868686869,
      "extra": {
-      "source_rank": 123,
+      "source_rank": 124,
       "verified": false,
       "external_source": true,
       "params": 1235814400,
@@ -1998,7 +2030,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-11",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -2135,7 +2168,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/InternScience/ResearchClawBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-07-28",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 7 条提交 / 7 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -2244,7 +2278,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/LEXam-Benchmark/LEXam",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-05-21",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -2395,7 +2430,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/LiquidAI/ifstruct-v1.0",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-07-07",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 6 条提交 / 6 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -2490,7 +2526,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/LocalLLaMA/typed-decisions",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-10",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -2627,7 +2664,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MBZUAI/longshot-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-09",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 67 条提交 / 67 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -3576,7 +3614,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MME-Benchmarks/Video-MME-v2",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-08-09",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 7 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -3657,7 +3696,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MMMU/MMMU_Pro",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-05",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 14 条提交 / 13 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -3850,7 +3890,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MathArena/aime_2026",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-19",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 39 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -4393,8 +4434,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/MathArena/hmmt_feb_2026",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 25 条提交 / 25 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-10-19",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 26 条提交 / 26 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -4412,11 +4454,25 @@
     },
     {
      "rank": 2,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 95.8,
+     "extra": {
+      "source_rank": 2,
+      "verified": false,
+      "external_source": true,
+      "params": 383072987216,
+      "eval_file": ".eval_results/hmmt_feb_2026.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 3,
      "model": "deepseek-ai/DeepSeek-V4-Pro",
      "organization": "DeepSeek",
      "score": 95.2,
      "extra": {
-      "source_rank": 2,
+      "source_rank": 3,
       "verified": false,
       "external_source": false,
       "params": 1598839674782,
@@ -4425,12 +4481,12 @@
      }
     },
     {
-     "rank": 3,
+     "rank": 4,
      "model": "moonshotai/Kimi-K2.6",
      "organization": "Moonshot AI",
      "score": 92.7,
      "extra": {
-      "source_rank": 3,
+      "source_rank": 4,
       "verified": false,
       "external_source": false,
       "params": 1026879376368,
@@ -4439,12 +4495,12 @@
      }
     },
     {
-     "rank": 4,
+     "rank": 5,
      "model": "zai-org/GLM-5.2",
      "organization": "Z.ai",
      "score": 92.5,
      "extra": {
-      "source_rank": 4,
+      "source_rank": 5,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -4453,12 +4509,12 @@
      }
     },
     {
-     "rank": 5,
+     "rank": 6,
      "model": "internlm/Intern-S2-Preview-397B",
      "organization": "Intern Large Models",
      "score": 91.57,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 6,
       "verified": false,
       "external_source": true,
       "params": 404096969673,
@@ -4467,12 +4523,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 7,
      "model": "thinkingmachines/Inkling-Small",
      "organization": "Thinking Machines Lab",
      "score": 90.2,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 7,
       "verified": false,
       "external_source": false,
       "params": 265956439090,
@@ -4481,12 +4537,12 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "Qwen/Qwen3.5-397B-A17B",
      "organization": "Qwen",
      "score": 87.88,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 8,
       "verified": false,
       "external_source": true,
       "params": 403397928944,
@@ -4495,12 +4551,12 @@
      }
     },
     {
-     "rank": 8,
+     "rank": 9,
      "model": "internlm/Intern-S2-Preview",
      "organization": "Intern Large Models",
      "score": 87.31,
      "extra": {
-      "source_rank": 8,
+      "source_rank": 9,
       "verified": false,
       "external_source": false,
       "params": 36098254656,
@@ -4509,12 +4565,12 @@
      }
     },
     {
-     "rank": 9,
+     "rank": 10,
      "model": "moonshotai/Kimi-K2.5",
      "organization": "Moonshot AI",
      "score": 87.12,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 10,
       "verified": false,
       "external_source": true,
       "params": 1026879376368,
@@ -4523,12 +4579,12 @@
      }
     },
     {
-     "rank": 10,
+     "rank": 11,
      "model": "inclusionAI/Ling-3.0-flash",
      "organization": "inclusionAI",
      "score": 87,
      "extra": {
-      "source_rank": 10,
+      "source_rank": 11,
       "verified": false,
       "external_source": false,
       "params": 127486405600,
@@ -4537,12 +4593,12 @@
      }
     },
     {
-     "rank": 11,
+     "rank": 12,
      "model": "stepfun-ai/Step-3.5-Flash",
      "organization": "StepFun",
      "score": 86.36,
      "extra": {
-      "source_rank": 11,
+      "source_rank": 12,
       "verified": false,
       "external_source": true,
       "params": 199384301376,
@@ -4551,12 +4607,12 @@
      }
     },
     {
-     "rank": 12,
+     "rank": 13,
      "model": "zai-org/GLM-5",
      "organization": "Z.ai",
      "score": 86.36,
      "extra": {
-      "source_rank": 12,
+      "source_rank": 13,
       "verified": false,
       "external_source": true,
       "params": 753864139008,
@@ -4565,12 +4621,12 @@
      }
     },
     {
-     "rank": 13,
+     "rank": 14,
      "model": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
      "organization": "NVIDIA",
      "score": 84.85,
      "extra": {
-      "source_rank": 13,
+      "source_rank": 14,
       "verified": false,
       "external_source": true,
       "params": 123611012096,
@@ -4579,12 +4635,12 @@
      }
     },
     {
-     "rank": 14,
+     "rank": 15,
      "model": "Qwen/Qwen3.6-27B",
      "organization": "Qwen",
      "score": 84.3,
      "extra": {
-      "source_rank": 14,
+      "source_rank": 15,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -4593,12 +4649,12 @@
      }
     },
     {
-     "rank": 15,
+     "rank": 16,
      "model": "paradigma-inc/limite-1b-violetto",
      "organization": "Paradigma",
      "score": 83.62,
      "extra": {
-      "source_rank": 15,
+      "source_rank": 16,
       "verified": false,
       "external_source": false,
       "params": 1035253888,
@@ -4607,12 +4663,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 17,
      "model": "Qwen/Qwen3.6-35B-A3B",
      "organization": "Qwen",
      "score": 83.6,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 17,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -4621,12 +4677,12 @@
      }
     },
     {
-     "rank": 17,
+     "rank": 18,
      "model": "zai-org/GLM-5.1",
      "organization": "Z.ai",
      "score": 82.6,
      "extra": {
-      "source_rank": 17,
+      "source_rank": 18,
       "verified": false,
       "external_source": false,
       "params": 753864139008,
@@ -4635,12 +4691,12 @@
      }
     },
     {
-     "rank": 18,
+     "rank": 19,
      "model": "INCModel3/GLM-5.1-MXFP4-Mixed-CT-AutoRound",
      "organization": "INC Optimized Models 3",
      "score": 82.6,
      "extra": {
-      "source_rank": 18,
+      "source_rank": 19,
       "verified": false,
       "external_source": true,
       "params": 753864139008,
@@ -4649,12 +4705,12 @@
      }
     },
     {
-     "rank": 19,
+     "rank": 20,
      "model": "Qwen/Qwen3.5-27B",
      "organization": "Qwen",
      "score": 81.06,
      "extra": {
-      "source_rank": 19,
+      "source_rank": 20,
       "verified": false,
       "external_source": true,
       "params": 27781427952,
@@ -4663,12 +4719,12 @@
      }
     },
     {
-     "rank": 20,
+     "rank": 21,
      "model": "nvidia/Nemotron-Cascade-2-30B-A3B",
      "organization": "NVIDIA",
      "score": 81.06,
      "extra": {
-      "source_rank": 20,
+      "source_rank": 21,
       "verified": false,
       "external_source": false,
       "params": 31577937344,
@@ -4677,12 +4733,12 @@
      }
     },
     {
-     "rank": 21,
+     "rank": 22,
      "model": "Qwen/Qwen3-30B-A3B-Thinking-2507",
      "organization": "Qwen",
      "score": 78.79,
      "extra": {
-      "source_rank": 21,
+      "source_rank": 22,
       "verified": false,
       "external_source": true,
       "params": 30532122624,
@@ -4691,12 +4747,12 @@
      }
     },
     {
-     "rank": 22,
+     "rank": 23,
      "model": "openbmb/MiniCPM5-2B",
      "organization": "OpenBMB",
      "score": 63.8,
      "extra": {
-      "source_rank": 22,
+      "source_rank": 23,
       "verified": false,
       "external_source": false,
       "params": 2516756480,
@@ -4705,12 +4761,12 @@
      }
     },
     {
-     "rank": 23,
+     "rank": 24,
      "model": "Qwen/Qwen3-4B-Thinking-2507",
      "organization": "Qwen",
      "score": 53.03,
      "extra": {
-      "source_rank": 23,
+      "source_rank": 24,
       "verified": false,
       "external_source": true,
       "params": 4022468096,
@@ -4719,12 +4775,12 @@
      }
     },
     {
-     "rank": 24,
+     "rank": 25,
      "model": "inclusionAI/Ling-2.6-flash",
      "organization": "inclusionAI",
      "score": 49.29,
      "extra": {
-      "source_rank": 24,
+      "source_rank": 25,
       "verified": false,
       "external_source": false,
       "params": 107494409216,
@@ -4733,12 +4789,12 @@
      }
     },
     {
-     "rank": 25,
+     "rank": 26,
      "model": "openbmb/MiniCPM5-1B",
      "organization": "OpenBMB",
      "score": 25.76,
      "extra": {
-      "source_rank": 25,
+      "source_rank": 26,
       "verified": false,
       "external_source": false,
       "params": 1080632832,
@@ -4754,7 +4810,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-02",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -5017,8 +5074,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 34 条提交 / 34 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-08-17",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 35 条提交 / 35 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -5064,11 +5122,25 @@
     },
     {
      "rank": 4,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 81.2,
+     "extra": {
+      "source_rank": 4,
+      "verified": false,
+      "external_source": true,
+      "params": 383072987216,
+      "eval_file": ".eval_results/swe-bench_multilingual.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 5,
      "model": "Qwen/Qwen3.8-Flash-Next",
      "organization": "Qwen",
      "score": 81,
      "extra": {
-      "source_rank": 4,
+      "source_rank": 5,
       "verified": false,
       "external_source": false,
       "params": 179999981459,
@@ -5077,12 +5149,12 @@
      }
     },
     {
-     "rank": 5,
+     "rank": 6,
      "model": "ornith-ai/Ornith-1.5-397B",
      "organization": "Ornith",
      "score": 79.6,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 6,
       "verified": false,
       "external_source": false,
       "params": 403397928944,
@@ -5091,12 +5163,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 7,
      "model": "ornith-ai/Ornith-1.0-397B",
      "organization": "Ornith",
      "score": 78.9,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 7,
       "verified": false,
       "external_source": false,
       "params": 396802360816,
@@ -5105,12 +5177,12 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "reflection/Beam-1.0-501B-A23B",
      "organization": "Reflection",
      "score": 78.3,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 8,
       "verified": false,
       "external_source": false,
       "params": 501267612352,
@@ -5119,12 +5191,12 @@
      }
     },
     {
-     "rank": 8,
+     "rank": 9,
      "model": "meituan-longcat/LongCat-2.0",
      "organization": "LongCat",
      "score": 77.3,
      "extra": {
-      "source_rank": 8,
+      "source_rank": 9,
       "verified": false,
       "external_source": false,
       "params": 1775560491136,
@@ -5133,12 +5205,12 @@
      }
     },
     {
-     "rank": 9,
+     "rank": 10,
      "model": "moonshotai/Kimi-K2.6",
      "organization": "Moonshot AI",
      "score": 76.7,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 10,
       "verified": false,
       "external_source": false,
       "params": 1026879376368,
@@ -5147,12 +5219,12 @@
      }
     },
     {
-     "rank": 10,
+     "rank": 11,
      "model": "MiniMaxAI/MiniMax-M2.7",
      "organization": "MiniMax",
      "score": 76.5,
      "extra": {
-      "source_rank": 10,
+      "source_rank": 11,
       "verified": false,
       "external_source": false,
       "params": 228689764864,
@@ -5161,12 +5233,12 @@
      }
     },
     {
-     "rank": 11,
+     "rank": 12,
      "model": "deepseek-ai/DeepSeek-V4-Pro",
      "organization": "DeepSeek",
      "score": 76.2,
      "extra": {
-      "source_rank": 11,
+      "source_rank": 12,
       "verified": false,
       "external_source": false,
       "params": 1598839674782,
@@ -5175,12 +5247,12 @@
      }
     },
     {
-     "rank": 12,
+     "rank": 13,
      "model": "tencent/Hy3",
      "organization": "Tencent",
      "score": 75.8,
      "extra": {
-      "source_rank": 12,
+      "source_rank": 13,
       "verified": false,
       "external_source": false,
       "params": 298786155776,
@@ -5189,12 +5261,12 @@
      }
     },
     {
-     "rank": 13,
+     "rank": 14,
      "model": "dots-studio/dots3-note-prev",
      "organization": "dots studio",
      "score": 75.7,
      "extra": {
-      "source_rank": 13,
+      "source_rank": 14,
       "verified": false,
       "external_source": false,
       "params": 288443400864,
@@ -5203,12 +5275,12 @@
      }
     },
     {
-     "rank": 14,
+     "rank": 15,
      "model": "zai-org/GLM-5",
      "organization": "Z.ai",
      "score": 73.3,
      "extra": {
-      "source_rank": 14,
+      "source_rank": 15,
       "verified": false,
       "external_source": false,
       "params": 753864139008,
@@ -5217,12 +5289,12 @@
      }
     },
     {
-     "rank": 15,
+     "rank": 16,
      "model": "deepseek-ai/DeepSeek-V4-Flash",
      "organization": "DeepSeek",
      "score": 73.3,
      "extra": {
-      "source_rank": 15,
+      "source_rank": 16,
       "verified": false,
       "external_source": false,
       "params": 290944616402,
@@ -5231,12 +5303,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 17,
      "model": "moonshotai/Kimi-K2.5",
      "organization": "Moonshot AI",
      "score": 73,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 17,
       "verified": false,
       "external_source": false,
       "params": 1026879376368,
@@ -5245,12 +5317,12 @@
      }
     },
     {
-     "rank": 17,
+     "rank": 18,
      "model": "inclusionAI/Ling-3.0-flash",
      "organization": "inclusionAI",
      "score": 72.4,
      "extra": {
-      "source_rank": 17,
+      "source_rank": 18,
       "verified": false,
       "external_source": false,
       "params": 127486405600,
@@ -5259,12 +5331,12 @@
      }
     },
     {
-     "rank": 18,
+     "rank": 19,
      "model": "XiaomiMiMo/MiMo-V2-Flash",
      "organization": "Xiaomi MiMo",
      "score": 71.7,
      "extra": {
-      "source_rank": 18,
+      "source_rank": 19,
       "verified": false,
       "external_source": false,
       "params": 309766601088,
@@ -5273,12 +5345,12 @@
      }
     },
     {
-     "rank": 19,
+     "rank": 20,
      "model": "ornith-ai/Ornith-1.5-35B-A3B",
      "organization": "Ornith",
      "score": 71.4,
      "extra": {
-      "source_rank": 19,
+      "source_rank": 20,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -5287,12 +5359,12 @@
      }
     },
     {
-     "rank": 20,
+     "rank": 21,
      "model": "Qwen/Qwen3.6-27B",
      "organization": "Qwen",
      "score": 71.3,
      "extra": {
-      "source_rank": 20,
+      "source_rank": 21,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -5301,12 +5373,12 @@
      }
     },
     {
-     "rank": 21,
+     "rank": 22,
      "model": "Qwen/Qwen3.5-397B-A17B",
      "organization": "Qwen",
      "score": 69.3,
      "extra": {
-      "source_rank": 21,
+      "source_rank": 22,
       "verified": false,
       "external_source": false,
       "params": 403397928944,
@@ -5315,12 +5387,12 @@
      }
     },
     {
-     "rank": 22,
+     "rank": 23,
      "model": "ornith-ai/Ornith-1.0-35B",
      "organization": "Ornith",
      "score": 69.3,
      "extra": {
-      "source_rank": 22,
+      "source_rank": 23,
       "verified": false,
       "external_source": false,
       "params": 664944,
@@ -5329,12 +5401,12 @@
      }
     },
     {
-     "rank": 23,
+     "rank": 24,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
      "organization": "NVIDIA",
      "score": 67.72,
      "extra": {
-      "source_rank": 23,
+      "source_rank": 24,
       "verified": false,
       "external_source": false,
       "params": 124453395976,
@@ -5343,12 +5415,12 @@
      }
     },
     {
-     "rank": 24,
+     "rank": 25,
      "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
      "organization": "NVIDIA",
      "score": 67.7,
      "extra": {
-      "source_rank": 24,
+      "source_rank": 25,
       "verified": false,
       "external_source": false,
       "params": 560524578816,
@@ -5357,12 +5429,12 @@
      }
     },
     {
-     "rank": 25,
+     "rank": 26,
      "model": "Qwen/Qwen3.6-35B-A3B",
      "organization": "Qwen",
      "score": 67.2,
      "extra": {
-      "source_rank": 25,
+      "source_rank": 26,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -5371,12 +5443,12 @@
      }
     },
     {
-     "rank": 26,
+     "rank": 27,
      "model": "Qwen/Qwen3-Coder-Next",
      "organization": "Qwen",
      "score": 64.3,
      "extra": {
-      "source_rank": 26,
+      "source_rank": 27,
       "verified": false,
       "external_source": true,
       "params": 79674391296,
@@ -5385,24 +5457,10 @@
      }
     },
     {
-     "rank": 27,
+     "rank": 28,
      "model": "poolside/Laguna-XS-2.1",
      "organization": "Poolside",
      "score": 63.1,
-     "extra": {
-      "source_rank": 27,
-      "verified": false,
-      "external_source": false,
-      "params": 33442617088,
-      "eval_file": ".eval_results/swe-bench_multilingual.yaml",
-      "eval_notes": null
-     }
-    },
-    {
-     "rank": 28,
-     "model": "poolside/Laguna-XS.2",
-     "organization": "Poolside",
-     "score": 57.7,
      "extra": {
       "source_rank": 28,
       "verified": false,
@@ -5414,11 +5472,25 @@
     },
     {
      "rank": 29,
+     "model": "poolside/Laguna-XS.2",
+     "organization": "Poolside",
+     "score": 57.7,
+     "extra": {
+      "source_rank": 29,
+      "verified": false,
+      "external_source": false,
+      "params": 33442617088,
+      "eval_file": ".eval_results/swe-bench_multilingual.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 30,
      "model": "ornith-ai/Ornith-1.5-9B",
      "organization": "Ornith",
      "score": 54.4,
      "extra": {
-      "source_rank": 29,
+      "source_rank": 30,
       "verified": false,
       "external_source": false,
       "params": 9653104368,
@@ -5427,12 +5499,12 @@
      }
     },
     {
-     "rank": 30,
+     "rank": 31,
      "model": "ornith-ai/Ornith-1.0-9B",
      "organization": "Ornith",
      "score": 52,
      "extra": {
-      "source_rank": 30,
+      "source_rank": 31,
       "verified": false,
       "external_source": false,
       "params": 1469680,
@@ -5441,12 +5513,12 @@
      }
     },
     {
-     "rank": 31,
+     "rank": 32,
      "model": "moonshotai/Kimi-K2-Instruct",
      "organization": "Moonshot AI",
      "score": 47.3,
      "extra": {
-      "source_rank": 31,
+      "source_rank": 32,
       "verified": false,
       "external_source": false,
       "params": 1026408235864,
@@ -5455,12 +5527,12 @@
      }
     },
     {
-     "rank": 32,
+     "rank": 33,
      "model": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
      "organization": "NVIDIA",
      "score": 45.8,
      "extra": {
-      "source_rank": 32,
+      "source_rank": 33,
       "verified": false,
       "external_source": false,
       "params": 123611012096,
@@ -5469,12 +5541,12 @@
      }
     },
     {
-     "rank": 33,
+     "rank": 34,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
      "organization": "NVIDIA",
      "score": 39.33,
      "extra": {
-      "source_rank": 33,
+      "source_rank": 34,
       "verified": false,
       "external_source": false,
       "params": 31577937344,
@@ -5483,12 +5555,12 @@
      }
     },
     {
-     "rank": 34,
+     "rank": 35,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
      "organization": "NVIDIA",
      "score": 36.47,
      "extra": {
-      "source_rank": 34,
+      "source_rank": 35,
       "verified": false,
       "external_source": false,
       "params": 32913266252,
@@ -5499,12 +5571,39 @@
    ]
   },
   {
+   "category_id": "official_swe-bench-swe-bench-multimodal",
+   "category_name": "代码与软件工程·SWE-bench/SWE-bench_Multimodal",
+   "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
+   "source_url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal",
+   "metric": "分数（越高越好）",
+   "as_of": "2026-08-18",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "rows": [
+    {
+     "rank": 1,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 43.1,
+     "extra": {
+      "source_rank": 1,
+      "verified": false,
+      "external_source": true,
+      "params": 383072987216,
+      "eval_file": ".eval_results/Inkling-2-Small.yaml",
+      "eval_notes": "SWE-bench Multimodal v2, mini-swe-agent (Vals harness)."
+     }
+    }
+   ]
+  },
+  {
    "category_id": "official_swe-bench-swe-bench-verified",
    "category_name": "代码与软件工程·SWE-bench/SWE-bench_Verified",
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-08-16",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 78 条提交 / 68 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -6467,16 +6566,31 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 55 条提交 / 55 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-09-22",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 56 条提交 / 56 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 97.7,
+     "extra": {
+      "source_rank": 1,
+      "verified": false,
+      "external_source": true,
+      "params": 383072987216,
+      "eval_file": ".eval_results/Inkling-2-Small.yaml",
+      "eval_notes": "SWE-Bench Pro v2 (Full), mini-swe-agent v2.4.6. As reported on the card; higher than the same model's Hard-subset score (86.3), pending confirmation."
+     }
+    },
+    {
+     "rank": 2,
      "model": "PCL-RSI-lab/Seshat-agent",
      "organization": "PCL-RSI-Lab",
      "score": 94.94,
      "extra": {
-      "source_rank": 1,
+      "source_rank": 2,
       "verified": false,
       "external_source": true,
       "params": null,
@@ -6485,12 +6599,12 @@
      }
     },
     {
-     "rank": 2,
+     "rank": 3,
      "model": "inclusionAI/Ling-3.1-flash",
      "organization": "inclusionAI",
      "score": 68.74,
      "extra": {
-      "source_rank": 2,
+      "source_rank": 3,
       "verified": false,
       "external_source": false,
       "params": 572120680768,
@@ -6499,12 +6613,12 @@
      }
     },
     {
-     "rank": 3,
+     "rank": 4,
      "model": "Qwen/Qwen3.8-2.4T-A95B",
      "organization": "Qwen",
      "score": 67.7,
      "extra": {
-      "source_rank": 3,
+      "source_rank": 4,
       "verified": false,
       "external_source": false,
       "params": 2446182725504,
@@ -6513,12 +6627,12 @@
      }
     },
     {
-     "rank": 4,
+     "rank": 5,
      "model": "reflection/Beam-1.0-501B-A23B",
      "organization": "Reflection",
      "score": 66.1,
      "extra": {
-      "source_rank": 4,
+      "source_rank": 5,
       "verified": false,
       "external_source": false,
       "params": 501267612352,
@@ -6527,12 +6641,12 @@
      }
     },
     {
-     "rank": 5,
+     "rank": 6,
      "model": "tencent/Hy4-preview",
      "organization": "Tencent",
      "score": 65.7,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 6,
       "verified": false,
       "external_source": false,
       "params": 779960992733,
@@ -6541,12 +6655,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 7,
      "model": "ornith-ai/Ornith-1.5-397B",
      "organization": "Ornith",
      "score": 65.1,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 7,
       "verified": false,
       "external_source": false,
       "params": 403397928944,
@@ -6555,12 +6669,12 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "nitrai-research/Moderato-V1-Pro",
      "organization": "NitrAI",
      "score": 63.3,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 8,
       "verified": false,
       "external_source": false,
       "params": 113348359666,
@@ -6569,12 +6683,12 @@
      }
     },
     {
-     "rank": 8,
+     "rank": 9,
      "model": "Qwen/Qwen3.8-Flash-Next",
      "organization": "Qwen",
      "score": 62.5,
      "extra": {
-      "source_rank": 8,
+      "source_rank": 9,
       "verified": false,
       "external_source": false,
       "params": 179999981459,
@@ -6583,12 +6697,12 @@
      }
     },
     {
-     "rank": 9,
+     "rank": 10,
      "model": "ornith-ai/Ornith-1.0-397B",
      "organization": "Ornith",
      "score": 62.2,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 10,
       "verified": false,
       "external_source": true,
       "params": 396802360816,
@@ -6597,12 +6711,12 @@
      }
     },
     {
-     "rank": 10,
+     "rank": 11,
      "model": "zai-org/GLM-5.2",
      "organization": "Z.ai",
      "score": 62.1,
      "extra": {
-      "source_rank": 10,
+      "source_rank": 11,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -6611,12 +6725,12 @@
      }
     },
     {
-     "rank": 11,
+     "rank": 12,
      "model": "Qwen/Qwen3.8-27B",
      "organization": "Qwen",
      "score": 61.7,
      "extra": {
-      "source_rank": 11,
+      "source_rank": 12,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -6625,12 +6739,12 @@
      }
     },
     {
-     "rank": 12,
+     "rank": 13,
      "model": "internlm/Intern-S2-Preview-397B",
      "organization": "Intern Large Models",
      "score": 61.56,
      "extra": {
-      "source_rank": 12,
+      "source_rank": 13,
       "verified": false,
       "external_source": true,
       "params": 404096969673,
@@ -6639,12 +6753,12 @@
      }
     },
     {
-     "rank": 13,
+     "rank": 14,
      "model": "nex-agi/Nex-N2.5-Pro",
      "organization": "Nex AGI",
      "score": 61.2,
      "extra": {
-      "source_rank": 13,
+      "source_rank": 14,
       "verified": false,
       "external_source": false,
       "params": 396802360816,
@@ -6653,12 +6767,12 @@
      }
     },
     {
-     "rank": 14,
+     "rank": 15,
      "model": "dots-studio/dots3-note-prev",
      "organization": "dots studio",
      "score": 61,
      "extra": {
-      "source_rank": 14,
+      "source_rank": 15,
       "verified": false,
       "external_source": false,
       "params": 288443400864,
@@ -6667,12 +6781,12 @@
      }
     },
     {
-     "rank": 15,
+     "rank": 16,
      "model": "ornith-ai/Ornith-1.5-35B-A3B",
      "organization": "Ornith",
      "score": 59.6,
      "extra": {
-      "source_rank": 15,
+      "source_rank": 16,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -6681,12 +6795,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 17,
      "model": "internlm/Atria-Dawn-Preview",
      "organization": "Intern Large Models",
      "score": 59.6,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 17,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -6695,12 +6809,12 @@
      }
     },
     {
-     "rank": 17,
+     "rank": 18,
      "model": "meituan-longcat/LongCat-2.0",
      "organization": "LongCat",
      "score": 59.5,
      "extra": {
-      "source_rank": 17,
+      "source_rank": 18,
       "verified": false,
       "external_source": false,
       "params": 1775560491136,
@@ -6709,12 +6823,12 @@
      }
     },
     {
-     "rank": 18,
+     "rank": 19,
      "model": "poolside/Laguna-S-2.1",
      "organization": "Poolside",
      "score": 59.4,
      "extra": {
-      "source_rank": 18,
+      "source_rank": 19,
       "verified": false,
       "external_source": false,
       "params": 117561977600,
@@ -6723,12 +6837,12 @@
      }
     },
     {
-     "rank": 19,
+     "rank": 20,
      "model": "MiniMaxAI/MiniMax-M3",
      "organization": "MiniMax",
      "score": 59,
      "extra": {
-      "source_rank": 19,
+      "source_rank": 20,
       "verified": false,
       "external_source": false,
       "params": 427040140160,
@@ -6737,12 +6851,12 @@
      }
     },
     {
-     "rank": 20,
+     "rank": 21,
      "model": "moonshotai/Kimi-K2.6",
      "organization": "Moonshot AI",
      "score": 58.6,
      "extra": {
-      "source_rank": 20,
+      "source_rank": 21,
       "verified": false,
       "external_source": false,
       "params": 1026879376368,
@@ -6751,12 +6865,12 @@
      }
     },
     {
-     "rank": 21,
+     "rank": 22,
      "model": "zai-org/GLM-5.1",
      "organization": "Z.ai",
      "score": 58.4,
      "extra": {
-      "source_rank": 21,
+      "source_rank": 22,
       "verified": false,
       "external_source": false,
       "params": 753864139008,
@@ -6765,12 +6879,12 @@
      }
     },
     {
-     "rank": 22,
+     "rank": 23,
      "model": "INCModel3/GLM-5.1-MXFP4-Mixed-CT-AutoRound",
      "organization": "INC Optimized Models 3",
      "score": 58.4,
      "extra": {
-      "source_rank": 22,
+      "source_rank": 23,
       "verified": false,
       "external_source": true,
       "params": 753864139008,
@@ -6779,12 +6893,12 @@
      }
     },
     {
-     "rank": 23,
+     "rank": 24,
      "model": "tencent/Hy3",
      "organization": "Tencent",
      "score": 57.9,
      "extra": {
-      "source_rank": 23,
+      "source_rank": 24,
       "verified": false,
       "external_source": false,
       "params": 298786155776,
@@ -6793,12 +6907,12 @@
      }
     },
     {
-     "rank": 24,
+     "rank": 25,
      "model": "XiaomiMiMo/MiMo-V2.5-Pro",
      "organization": "Xiaomi MiMo",
      "score": 57.2,
      "extra": {
-      "source_rank": 24,
+      "source_rank": 25,
       "verified": false,
       "external_source": false,
       "params": 1023182841600,
@@ -6807,12 +6921,12 @@
      }
     },
     {
-     "rank": 25,
+     "rank": 26,
      "model": "inclusionAI/Ling-3.0-flash",
      "organization": "inclusionAI",
      "score": 56.6,
      "extra": {
-      "source_rank": 25,
+      "source_rank": 26,
       "verified": false,
       "external_source": false,
       "params": 127486405600,
@@ -6821,12 +6935,12 @@
      }
     },
     {
-     "rank": 26,
+     "rank": 27,
      "model": "stepfun-ai/Step-3.7-Flash",
      "organization": "StepFun",
      "score": 56.3,
      "extra": {
-      "source_rank": 26,
+      "source_rank": 27,
       "verified": false,
       "external_source": false,
       "params": 201365316160,
@@ -6835,12 +6949,12 @@
      }
     },
     {
-     "rank": 27,
+     "rank": 28,
      "model": "MiniMaxAI/MiniMax-M2.7",
      "organization": "MiniMax",
      "score": 56.2,
      "extra": {
-      "source_rank": 27,
+      "source_rank": 28,
       "verified": false,
       "external_source": false,
       "params": 228689764864,
@@ -6849,12 +6963,12 @@
      }
     },
     {
-     "rank": 28,
+     "rank": 29,
      "model": "XiaomiMiMo/MiMo-V2.5",
      "organization": "Xiaomi MiMo",
      "score": 56.1,
      "extra": {
-      "source_rank": 28,
+      "source_rank": 29,
       "verified": false,
       "external_source": false,
       "params": 310756322688,
@@ -6863,12 +6977,12 @@
      }
     },
     {
-     "rank": 29,
+     "rank": 30,
      "model": "thinkingmachines/Inkling-Small",
      "organization": "Thinking Machines Lab",
      "score": 55.9,
      "extra": {
-      "source_rank": 29,
+      "source_rank": 30,
       "verified": false,
       "external_source": false,
       "params": 265956439090,
@@ -6877,12 +6991,12 @@
      }
     },
     {
-     "rank": 30,
+     "rank": 31,
      "model": "MiniMaxAI/MiniMax-M2.5",
      "organization": "MiniMax",
      "score": 55.4,
      "extra": {
-      "source_rank": 30,
+      "source_rank": 31,
       "verified": false,
       "external_source": false,
       "params": 228689764864,
@@ -6891,12 +7005,12 @@
      }
     },
     {
-     "rank": 31,
+     "rank": 32,
      "model": "deepseek-ai/DeepSeek-V4-Pro",
      "organization": "DeepSeek",
      "score": 55.4,
      "extra": {
-      "source_rank": 31,
+      "source_rank": 32,
       "verified": false,
       "external_source": false,
       "params": 1598839674782,
@@ -6905,12 +7019,12 @@
      }
     },
     {
-     "rank": 32,
+     "rank": 33,
      "model": "thinkingmachines/Inkling",
      "organization": "Thinking Machines Lab",
      "score": 54.3,
      "extra": {
-      "source_rank": 32,
+      "source_rank": 33,
       "verified": false,
       "external_source": false,
       "params": 952377623626,
@@ -6919,12 +7033,12 @@
      }
     },
     {
-     "rank": 33,
+     "rank": 34,
      "model": "inclusionAI/Ring-2.6-1T",
      "organization": "inclusionAI",
      "score": 53.76,
      "extra": {
-      "source_rank": 33,
+      "source_rank": 34,
       "verified": false,
       "external_source": true,
       "params": 1025414425344,
@@ -6933,12 +7047,12 @@
      }
     },
     {
-     "rank": 34,
+     "rank": 35,
      "model": "Qwen/Qwen3.6-27B",
      "organization": "Qwen",
      "score": 53.5,
      "extra": {
-      "source_rank": 34,
+      "source_rank": 35,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -6947,12 +7061,12 @@
      }
     },
     {
-     "rank": 35,
+     "rank": 36,
      "model": "deepseek-ai/DeepSeek-V4-Flash",
      "organization": "DeepSeek",
      "score": 52.6,
      "extra": {
-      "source_rank": 35,
+      "source_rank": 36,
       "verified": false,
       "external_source": false,
       "params": 290944616402,
@@ -6961,12 +7075,12 @@
      }
     },
     {
-     "rank": 36,
+     "rank": 37,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
      "organization": "NVIDIA",
      "score": 51.78,
      "extra": {
-      "source_rank": 36,
+      "source_rank": 37,
       "verified": false,
       "external_source": false,
       "params": 124453395976,
@@ -6975,12 +7089,12 @@
      }
     },
     {
-     "rank": 37,
+     "rank": 38,
      "model": "meta-models/Muse-Glimmer-30B",
      "organization": "Meta Inc.",
      "score": 51.2,
      "extra": {
-      "source_rank": 37,
+      "source_rank": 38,
       "verified": false,
       "external_source": false,
       "params": 29776626688,
@@ -6989,12 +7103,12 @@
      }
     },
     {
-     "rank": 38,
+     "rank": 39,
      "model": "moonshotai/Kimi-K2.5",
      "organization": "Moonshot AI",
      "score": 50.7,
      "extra": {
-      "source_rank": 38,
+      "source_rank": 39,
       "verified": false,
       "external_source": false,
       "params": 1026879376368,
@@ -7003,12 +7117,12 @@
      }
     },
     {
-     "rank": 39,
+     "rank": 40,
      "model": "ornith-ai/Ornith-1.0-35B",
      "organization": "Ornith",
      "score": 50.4,
      "extra": {
-      "source_rank": 39,
+      "source_rank": 40,
       "verified": false,
       "external_source": true,
       "params": 664944,
@@ -7017,12 +7131,12 @@
      }
     },
     {
-     "rank": 40,
+     "rank": 41,
      "model": "Qwen/Qwen3.6-35B-A3B",
      "organization": "Qwen",
      "score": 49.5,
      "extra": {
-      "source_rank": 40,
+      "source_rank": 41,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -7031,12 +7145,12 @@
      }
     },
     {
-     "rank": 41,
+     "rank": 42,
      "model": "poolside/Laguna-M.1",
      "organization": "Poolside",
      "score": 49.2,
      "extra": {
-      "source_rank": 41,
+      "source_rank": 42,
       "verified": false,
       "external_source": false,
       "params": 225795725568,
@@ -7045,12 +7159,12 @@
      }
     },
     {
-     "rank": 42,
+     "rank": 43,
      "model": "poolside/Laguna-XS-2.1",
      "organization": "Poolside",
      "score": 47.6,
      "extra": {
-      "source_rank": 42,
+      "source_rank": 43,
       "verified": false,
       "external_source": false,
       "params": 33442617088,
@@ -7059,12 +7173,12 @@
      }
     },
     {
-     "rank": 43,
+     "rank": 44,
      "model": "ornith-ai/Ornith-1.5-9B",
      "organization": "Ornith",
      "score": 47.5,
      "extra": {
-      "source_rank": 43,
+      "source_rank": 44,
       "verified": false,
       "external_source": false,
       "params": 9653104368,
@@ -7073,12 +7187,12 @@
      }
     },
     {
-     "rank": 44,
+     "rank": 45,
      "model": "poolside/Laguna-XS.2",
      "organization": "Poolside",
      "score": 46.3,
      "extra": {
-      "source_rank": 44,
+      "source_rank": 45,
       "verified": false,
       "external_source": false,
       "params": 33442617088,
@@ -7087,12 +7201,12 @@
      }
     },
     {
-     "rank": 45,
+     "rank": 46,
      "model": "MuVeraAI/Laguna-XS.2",
      "organization": "MuVeraAI Corporation",
      "score": 44.5,
      "extra": {
-      "source_rank": 45,
+      "source_rank": 46,
       "verified": false,
       "external_source": true,
       "params": 33442617088,
@@ -7101,12 +7215,12 @@
      }
     },
     {
-     "rank": 46,
+     "rank": 47,
      "model": "Qwen/Qwen3-Coder-Next",
      "organization": "Qwen",
      "score": 44.3,
      "extra": {
-      "source_rank": 46,
+      "source_rank": 47,
       "verified": false,
       "external_source": true,
       "params": 79674391296,
@@ -7115,12 +7229,12 @@
      }
     },
     {
-     "rank": 47,
+     "rank": 48,
      "model": "ornith-ai/Ornith-1.0-9B",
      "organization": "Ornith",
      "score": 42.9,
      "extra": {
-      "source_rank": 47,
+      "source_rank": 48,
       "verified": false,
       "external_source": true,
       "params": 1469680,
@@ -7129,12 +7243,12 @@
      }
     },
     {
-     "rank": 48,
+     "rank": 49,
      "model": "CohereLabs/North-Mini-Code-1.0",
      "organization": "Cohere Labs",
      "score": 40.2,
      "extra": {
-      "source_rank": 48,
+      "source_rank": 49,
       "verified": false,
       "external_source": false,
       "params": 30484303872,
@@ -7143,12 +7257,12 @@
      }
     },
     {
-     "rank": 49,
+     "rank": 50,
      "model": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
      "organization": "Qwen",
      "score": 38.7,
      "extra": {
-      "source_rank": 49,
+      "source_rank": 50,
       "verified": false,
       "external_source": true,
       "params": 480154875392,
@@ -7157,12 +7271,12 @@
      }
     },
     {
-     "rank": 50,
+     "rank": 51,
      "model": "microsoft/FrogNano-4B-2609",
      "organization": "Microsoft",
      "score": 37.6,
      "extra": {
-      "source_rank": 50,
+      "source_rank": 51,
       "verified": false,
       "external_source": false,
       "params": 4659865088,
@@ -7171,12 +7285,12 @@
      }
     },
     {
-     "rank": 51,
+     "rank": 52,
      "model": "MiniMaxAI/MiniMax-M2.1",
      "organization": "MiniMax",
      "score": 36.81,
      "extra": {
-      "source_rank": 51,
+      "source_rank": 52,
       "verified": false,
       "external_source": true,
       "params": 228689764864,
@@ -7185,12 +7299,12 @@
      }
     },
     {
-     "rank": 52,
+     "rank": 53,
      "model": "moonshotai/Kimi-K2-Instruct",
      "organization": "Moonshot AI",
      "score": 27.67,
      "extra": {
-      "source_rank": 52,
+      "source_rank": 53,
       "verified": false,
       "external_source": true,
       "params": 1026408235864,
@@ -7199,12 +7313,12 @@
      }
     },
     {
-     "rank": 53,
+     "rank": 54,
      "model": "Qwen/Qwen3-235B-A22B",
      "organization": "Qwen",
      "score": 21.41,
      "extra": {
-      "source_rank": 53,
+      "source_rank": 54,
       "verified": false,
       "external_source": true,
       "params": 235093634560,
@@ -7213,12 +7327,12 @@
      }
     },
     {
-     "rank": 54,
+     "rank": 55,
      "model": "openai/gpt-oss-120b",
      "organization": "OpenAI",
      "score": 16.2,
      "extra": {
-      "source_rank": 54,
+      "source_rank": 55,
       "verified": false,
       "external_source": true,
       "params": 116829156672,
@@ -7227,12 +7341,12 @@
      }
     },
     {
-     "rank": 55,
+     "rank": 56,
      "model": "zai-org/GLM-4.6",
      "organization": "Z.ai",
      "score": 9.67,
      "extra": {
-      "source_rank": 55,
+      "source_rank": 56,
       "verified": false,
       "external_source": true,
       "params": 356785898816,
@@ -7248,7 +7362,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-05-02",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 163 条提交 / 163 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -9541,7 +9656,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/VCLab-PolyU/OmniCompass",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-10",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 26 条提交 / 26 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -9916,7 +10032,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-04-23",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -9941,7 +10058,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/actava/chi-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-26",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 3 条提交 / 3 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -9994,7 +10112,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/agents-last-exam/agents-last-exam",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-22",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 10 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -10131,7 +10250,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-02-19",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 24 条提交 / 24 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -10478,7 +10598,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/benchflow/skillsbench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-06-16",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -10657,8 +10778,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/cais/hle",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 103 条提交 / 70 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-01-20",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 104 条提交 / 71 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -11026,11 +11148,25 @@
     },
     {
      "rank": 27,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 44.1,
+     "extra": {
+      "source_rank": 29,
+      "verified": false,
+      "external_source": false,
+      "params": 383072987216,
+      "eval_file": ".eval_results/Inkling-2-Small.yaml",
+      "eval_notes": "Text-only subset."
+     }
+    },
+    {
+     "rank": 28,
      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
      "organization": "DeepSeek",
      "score": 44,
      "extra": {
-      "source_rank": 29,
+      "source_rank": 30,
       "verified": false,
       "external_source": false,
       "params": 763205315794,
@@ -11039,12 +11175,12 @@
      }
     },
     {
-     "rank": 28,
+     "rank": 29,
      "model": "Qwen/Qwen3.8-2.4T-A95B",
      "organization": "Qwen",
      "score": 43.6,
      "extra": {
-      "source_rank": 30,
+      "source_rank": 31,
       "verified": false,
       "external_source": false,
       "params": 2446182725504,
@@ -11053,12 +11189,12 @@
      }
     },
     {
-     "rank": 29,
+     "rank": 30,
      "model": "MiniMaxAI/MiniMax-M3.1-Flash",
      "organization": "MiniMax",
      "score": 43.4,
      "extra": {
-      "source_rank": 32,
+      "source_rank": 33,
       "verified": false,
       "external_source": false,
       "params": 220490854016,
@@ -11067,12 +11203,12 @@
      }
     },
     {
-     "rank": 30,
+     "rank": 31,
      "model": "zai-org/GLM-4.7",
      "organization": "Z.ai",
      "score": 42.8,
      "extra": {
-      "source_rank": 33,
+      "source_rank": 34,
       "verified": false,
       "external_source": false,
       "params": 358337791296,
@@ -11081,12 +11217,12 @@
      }
     },
     {
-     "rank": 31,
+     "rank": 32,
      "model": "nitrai-research/Moderato-V1-Pro",
      "organization": "NitrAI",
      "score": 38.4,
      "extra": {
-      "source_rank": 36,
+      "source_rank": 37,
       "verified": false,
       "external_source": false,
       "params": 113348359666,
@@ -11095,12 +11231,12 @@
      }
     },
     {
-     "rank": 32,
+     "rank": 33,
      "model": "deepseek-ai/DeepSeek-V4-Pro",
      "organization": "DeepSeek",
      "score": 37.7,
      "extra": {
-      "source_rank": 37,
+      "source_rank": 38,
       "verified": false,
       "external_source": false,
       "params": 1598839674782,
@@ -11109,12 +11245,12 @@
      }
     },
     {
-     "rank": 33,
+     "rank": 34,
      "model": "inclusionAI/Ling-3.1-flash",
      "organization": "inclusionAI",
      "score": 37.44,
      "extra": {
-      "source_rank": 38,
+      "source_rank": 39,
       "verified": false,
       "external_source": false,
       "params": 572120680768,
@@ -11123,12 +11259,12 @@
      }
     },
     {
-     "rank": 34,
+     "rank": 35,
      "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
      "organization": "NVIDIA",
      "score": 37.4,
      "extra": {
-      "source_rank": 39,
+      "source_rank": 40,
       "verified": false,
       "external_source": false,
       "params": 560524578816,
@@ -11137,12 +11273,12 @@
      }
     },
     {
-     "rank": 35,
+     "rank": 36,
      "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
      "organization": "NVIDIA",
      "score": 37.4,
      "extra": {
-      "source_rank": 40,
+      "source_rank": 41,
       "verified": false,
       "external_source": false,
       "params": 560524603928,
@@ -11151,12 +11287,12 @@
      }
     },
     {
-     "rank": 36,
+     "rank": 37,
      "model": "osunlp/QUEST-35B-RL",
      "organization": "OSU NLP Group",
      "score": 37.2,
      "extra": {
-      "source_rank": 41,
+      "source_rank": 42,
       "verified": false,
       "external_source": true,
       "params": 35107181936,
@@ -11165,12 +11301,12 @@
      }
     },
     {
-     "rank": 37,
+     "rank": 38,
      "model": "Qwen/Qwen3.8-Flash-Next",
      "organization": "Qwen",
      "score": 35.9,
      "extra": {
-      "source_rank": 44,
+      "source_rank": 45,
       "verified": false,
       "external_source": false,
       "params": 179999981459,
@@ -11179,12 +11315,12 @@
      }
     },
     {
-     "rank": 38,
+     "rank": 39,
      "model": "deepseek-ai/DeepSeek-V4-Flash",
      "organization": "DeepSeek",
      "score": 34.8,
      "extra": {
-      "source_rank": 45,
+      "source_rank": 46,
       "verified": false,
       "external_source": false,
       "params": 290944616402,
@@ -11193,12 +11329,12 @@
      }
     },
     {
-     "rank": 39,
+     "rank": 40,
      "model": "PolarSeeker/OpenSeeker-v2-30B-SFT",
      "organization": "PolarSeeker",
      "score": 34.6,
      "extra": {
-      "source_rank": 47,
+      "source_rank": 48,
       "verified": false,
       "external_source": false,
       "params": 30532122624,
@@ -11207,12 +11343,12 @@
      }
     },
     {
-     "rank": 40,
+     "rank": 41,
      "model": "ornith-ai/Ornith-1.5-35B-A3B",
      "organization": "Ornith",
      "score": 33.4,
      "extra": {
-      "source_rank": 48,
+      "source_rank": 49,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -11221,12 +11357,12 @@
      }
     },
     {
-     "rank": 41,
+     "rank": 42,
      "model": "thinkingmachines/Inkling-Small",
      "organization": "Thinking Machines Lab",
      "score": 31.6,
      "extra": {
-      "source_rank": 49,
+      "source_rank": 50,
       "verified": false,
       "external_source": false,
       "params": 265956439090,
@@ -11235,12 +11371,12 @@
      }
     },
     {
-     "rank": 42,
+     "rank": 43,
      "model": "Qwen/Qwen3.8-27B",
      "organization": "Qwen",
      "score": 30.8,
      "extra": {
-      "source_rank": 52,
+      "source_rank": 53,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -11249,12 +11385,12 @@
      }
     },
     {
-     "rank": 43,
+     "rank": 44,
      "model": "ornith-ai/Ornith-1.5-9B",
      "organization": "Ornith",
      "score": 30.5,
      "extra": {
-      "source_rank": 54,
+      "source_rank": 55,
       "verified": false,
       "external_source": false,
       "params": 9653104368,
@@ -11263,12 +11399,12 @@
      }
     },
     {
-     "rank": 44,
+     "rank": 45,
      "model": "tencent/Hy3-preview",
      "organization": "Tencent",
      "score": 30,
      "extra": {
-      "source_rank": 55,
+      "source_rank": 56,
       "verified": false,
       "external_source": false,
       "params": 298786155776,
@@ -11277,12 +11413,12 @@
      }
     },
     {
-     "rank": 45,
+     "rank": 46,
      "model": "upstage/Solar-Open2-250B",
      "organization": "upstage",
      "score": 28.8,
      "extra": {
-      "source_rank": 56,
+      "source_rank": 57,
       "verified": false,
       "external_source": false,
       "params": 250287810304,
@@ -11291,12 +11427,12 @@
      }
     },
     {
-     "rank": 46,
+     "rank": 47,
      "model": "MiniMaxAI/MiniMax-M2.7",
      "organization": "MiniMax",
      "score": 28,
      "extra": {
-      "source_rank": 58,
+      "source_rank": 59,
       "verified": false,
       "external_source": true,
       "params": 228689764864,
@@ -11305,12 +11441,12 @@
      }
     },
     {
-     "rank": 47,
+     "rank": 48,
      "model": "skt/A.X-K2",
      "organization": "SK Telecom",
      "score": 27.8,
      "extra": {
-      "source_rank": 59,
+      "source_rank": 60,
       "verified": false,
       "external_source": false,
       "params": 691690231040,
@@ -11319,12 +11455,12 @@
      }
     },
     {
-     "rank": 48,
+     "rank": 49,
      "model": "Qwen/Qwen3.6-27B",
      "organization": "Qwen",
      "score": 24,
      "extra": {
-      "source_rank": 67,
+      "source_rank": 68,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -11333,12 +11469,12 @@
      }
     },
     {
-     "rank": 49,
+     "rank": 50,
      "model": "stepfun-ai/Step-3.5-Flash",
      "organization": "StepFun",
      "score": 23.1,
      "extra": {
-      "source_rank": 69,
+      "source_rank": 70,
       "verified": false,
       "external_source": true,
       "params": 199384301376,
@@ -11347,12 +11483,12 @@
      }
     },
     {
-     "rank": 50,
+     "rank": 51,
      "model": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
      "organization": "NVIDIA",
      "score": 22.82,
      "extra": {
-      "source_rank": 70,
+      "source_rank": 71,
       "verified": false,
       "external_source": false,
       "params": 123611012096,
@@ -11361,12 +11497,12 @@
      }
     },
     {
-     "rank": 51,
+     "rank": 52,
      "model": "RedHatAI/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
      "organization": "Red Hat AI",
      "score": 22.82,
      "extra": {
-      "source_rank": 71,
+      "source_rank": 72,
       "verified": false,
       "external_source": true,
       "params": 123611012096,
@@ -11375,12 +11511,12 @@
      }
     },
     {
-     "rank": 52,
+     "rank": 53,
      "model": "inclusionAI/Ling-3.0-flash",
      "organization": "inclusionAI",
      "score": 22.7,
      "extra": {
-      "source_rank": 72,
+      "source_rank": 73,
       "verified": false,
       "external_source": false,
       "params": 127486405600,
@@ -11389,12 +11525,12 @@
      }
     },
     {
-     "rank": 53,
+     "rank": 54,
      "model": "MiniMaxAI/MiniMax-M2.1",
      "organization": "MiniMax",
      "score": 22.2,
      "extra": {
-      "source_rank": 73,
+      "source_rank": 74,
       "verified": false,
       "external_source": false,
       "params": 228689764864,
@@ -11403,12 +11539,12 @@
      }
     },
     {
-     "rank": 54,
+     "rank": 55,
      "model": "XiaomiMiMo/MiMo-V2-Flash",
      "organization": "Xiaomi MiMo",
      "score": 22.1,
      "extra": {
-      "source_rank": 74,
+      "source_rank": 75,
       "verified": false,
       "external_source": false,
       "params": 309766601088,
@@ -11417,12 +11553,12 @@
      }
     },
     {
-     "rank": 55,
+     "rank": 56,
      "model": "meta-models/Muse-Glimmer-30B",
      "organization": "Meta Inc.",
      "score": 22,
      "extra": {
-      "source_rank": 75,
+      "source_rank": 76,
       "verified": false,
       "external_source": false,
       "params": 29776626688,
@@ -11431,12 +11567,12 @@
      }
     },
     {
-     "rank": 56,
+     "rank": 57,
      "model": "internlm/Intern-S2-Preview",
      "organization": "Intern Large Models",
      "score": 21.94,
      "extra": {
-      "source_rank": 76,
+      "source_rank": 77,
       "verified": false,
       "external_source": false,
       "params": 36098254656,
@@ -11445,12 +11581,12 @@
      }
     },
     {
-     "rank": 57,
+     "rank": 58,
      "model": "Qwen/Qwen3.6-35B-A3B",
      "organization": "Qwen",
      "score": 21.4,
      "extra": {
-      "source_rank": 77,
+      "source_rank": 78,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -11459,12 +11595,12 @@
      }
     },
     {
-     "rank": 58,
+     "rank": 59,
      "model": "MiniMaxAI/MiniMax-M2.5",
      "organization": "MiniMax",
      "score": 19.4,
      "extra": {
-      "source_rank": 79,
+      "source_rank": 80,
       "verified": false,
       "external_source": false,
       "params": 228689764864,
@@ -11473,12 +11609,12 @@
      }
     },
     {
-     "rank": 59,
+     "rank": 60,
      "model": "openai/gpt-oss-120b",
      "organization": "OpenAI",
      "score": 19,
      "extra": {
-      "source_rank": 80,
+      "source_rank": 81,
       "verified": false,
       "external_source": true,
       "params": 116829156672,
@@ -11487,12 +11623,12 @@
      }
     },
     {
-     "rank": 60,
+     "rank": 61,
      "model": "openai/gpt-oss-20b",
      "organization": "OpenAI",
      "score": 17.3,
      "extra": {
-      "source_rank": 83,
+      "source_rank": 84,
       "verified": false,
       "external_source": true,
       "params": 20914757184,
@@ -11501,12 +11637,12 @@
      }
     },
     {
-     "rank": 61,
+     "rank": 62,
      "model": "zai-org/GLM-4.7-Flash",
      "organization": "Z.ai",
      "score": 14.4,
      "extra": {
-      "source_rank": 85,
+      "source_rank": 86,
       "verified": false,
       "external_source": false,
       "params": 31221488576,
@@ -11515,12 +11651,12 @@
      }
     },
     {
-     "rank": 62,
+     "rank": 63,
      "model": "LGAI-EXAONE/K-EXAONE-236B-A23B",
      "organization": "LG AI Research",
      "score": 13.6,
      "extra": {
-      "source_rank": 86,
+      "source_rank": 87,
       "verified": false,
       "external_source": false,
       "params": 237099669632,
@@ -11529,12 +11665,12 @@
      }
     },
     {
-     "rank": 63,
+     "rank": 64,
      "model": "MiniMaxAI/MiniMax-M2",
      "organization": "MiniMax",
      "score": 12.5,
      "extra": {
-      "source_rank": 87,
+      "source_rank": 88,
       "verified": false,
       "external_source": false,
       "params": 228689764864,
@@ -11543,12 +11679,12 @@
      }
     },
     {
-     "rank": 64,
+     "rank": 65,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
      "organization": "NVIDIA",
      "score": 11.72,
      "extra": {
-      "source_rank": 88,
+      "source_rank": 89,
       "verified": false,
       "external_source": false,
       "params": 31577937344,
@@ -11557,12 +11693,12 @@
      }
     },
     {
-     "rank": 65,
+     "rank": 66,
      "model": "google/diffusiongemma-26B-A4B-it",
      "organization": "Google",
      "score": 11,
      "extra": {
-      "source_rank": 90,
+      "source_rank": 91,
       "verified": false,
       "external_source": false,
       "params": 25823778864,
@@ -11571,12 +11707,12 @@
      }
     },
     {
-     "rank": 66,
+     "rank": 67,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
      "organization": "NVIDIA",
      "score": 10.47,
      "extra": {
-      "source_rank": 92,
+      "source_rank": 93,
       "verified": false,
       "external_source": false,
       "params": 32913266252,
@@ -11585,12 +11721,12 @@
      }
     },
     {
-     "rank": 67,
+     "rank": 68,
      "model": "HelpingAI/Dhanishtha-2.0-0126",
      "organization": "HelpingAI",
      "score": 9.92,
      "extra": {
-      "source_rank": 93,
+      "source_rank": 94,
       "verified": false,
       "external_source": false,
       "params": 14768307200,
@@ -11599,12 +11735,12 @@
      }
     },
     {
-     "rank": 68,
+     "rank": 69,
      "model": "skt/A.X-K1",
      "organization": "SK Telecom",
      "score": 8.6,
      "extra": {
-      "source_rank": 97,
+      "source_rank": 98,
       "verified": false,
       "external_source": false,
       "params": 518983059456,
@@ -11613,12 +11749,12 @@
      }
     },
     {
-     "rank": 69,
+     "rank": 70,
      "model": "zai-org/GLM-4.5",
      "organization": "Z.ai",
      "score": 8.32,
      "extra": {
-      "source_rank": 98,
+      "source_rank": 99,
       "verified": false,
       "external_source": true,
       "params": 358337791296,
@@ -11627,12 +11763,12 @@
      }
     },
     {
-     "rank": 70,
+     "rank": 71,
      "model": "zai-org/GLM-4.5-Air",
      "organization": "Z.ai",
      "score": 8.12,
      "extra": {
-      "source_rank": 99,
+      "source_rank": 100,
       "verified": false,
       "external_source": true,
       "params": 110468824832,
@@ -11648,7 +11784,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/claw-eval/Claw-Eval",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-05-08",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 22 条提交 / 21 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -11953,7 +12090,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/collinear-ai/cwe-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-07",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -12020,7 +12158,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/collinear-ai/yc-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-03-23",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -12171,7 +12310,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/crosbylegal/RedlineBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-06-18",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 15 条提交 / 15 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -12392,8 +12532,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/datacurve/deep-swe",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 33 条提交 / 33 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-06-02",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 34 条提交 / 34 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -12467,11 +12608,25 @@
     },
     {
      "rank": 6,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 72.1,
+     "extra": {
+      "source_rank": 6,
+      "verified": false,
+      "external_source": false,
+      "params": 383072987216,
+      "eval_file": ".eval_results/Inkling-2-Small.yaml",
+      "eval_notes": "DeepSWE v1.1, mini-swe-agent v2.4.6."
+     }
+    },
+    {
+     "rank": 7,
      "model": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
      "organization": "Xiaomi MiMo",
      "score": 71.9,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 7,
       "verified": false,
       "external_source": false,
       "params": 1024216603392,
@@ -12480,12 +12635,12 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "mindlab-research/Macaron-V1.1",
      "organization": "Mind Lab",
      "score": 71.7,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 8,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -12494,12 +12649,12 @@
      }
     },
     {
-     "rank": 8,
+     "rank": 9,
      "model": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
      "organization": "Xiaomi MiMo",
      "score": 67.9,
      "extra": {
-      "source_rank": 8,
+      "source_rank": 9,
       "verified": false,
       "external_source": false,
       "params": 310756322688,
@@ -12508,12 +12663,12 @@
      }
     },
     {
-     "rank": 9,
+     "rank": 10,
      "model": "stepfun-ai/Step-5-Preview",
      "organization": "StepFun",
      "score": 67.7,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 10,
       "verified": false,
       "external_source": false,
       "params": 604339504832,
@@ -12522,12 +12677,12 @@
      }
     },
     {
-     "rank": 10,
+     "rank": 11,
      "model": "moonshotai/Kimi-K3",
      "organization": "Moonshot AI",
      "score": 67.5,
      "extra": {
-      "source_rank": 10,
+      "source_rank": 11,
       "verified": false,
       "external_source": false,
       "params": 2779931837184,
@@ -12536,12 +12691,12 @@
      }
     },
     {
-     "rank": 11,
+     "rank": 12,
      "model": "zai-org/GLM-5.3",
      "organization": "Z.ai",
      "score": 66.9,
      "extra": {
-      "source_rank": 11,
+      "source_rank": 12,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -12550,12 +12705,12 @@
      }
     },
     {
-     "rank": 12,
+     "rank": 13,
      "model": "tencent/Hy4-preview",
      "organization": "Tencent",
      "score": 64.3,
      "extra": {
-      "source_rank": 12,
+      "source_rank": 13,
       "verified": false,
       "external_source": false,
       "params": 779960992733,
@@ -12564,12 +12719,12 @@
      }
     },
     {
-     "rank": 13,
+     "rank": 14,
      "model": "zai-org/GLM-5.3-Flash",
      "organization": "Z.ai",
      "score": 63.4,
      "extra": {
-      "source_rank": 13,
+      "source_rank": 14,
       "verified": false,
       "external_source": false,
       "params": 321323031390,
@@ -12578,12 +12733,12 @@
      }
     },
     {
-     "rank": 14,
+     "rank": 15,
      "model": "inference-optimization/GLM-5.3-Flash-MXFP4xFP8",
      "organization": "Inference Optimization",
      "score": 63.4,
      "extra": {
-      "source_rank": 14,
+      "source_rank": 15,
       "verified": false,
       "external_source": true,
       "params": 165496249182,
@@ -12592,12 +12747,12 @@
      }
     },
     {
-     "rank": 15,
+     "rank": 16,
      "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
      "organization": "DeepSeek",
      "score": 62.7,
      "extra": {
-      "source_rank": 15,
+      "source_rank": 16,
       "verified": false,
       "external_source": false,
       "params": 1650497936906,
@@ -12606,12 +12761,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 17,
      "model": "meta-models/Muse-Spark-Open-816B-A42B",
      "organization": "Meta Inc.",
      "score": 60,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 17,
       "verified": false,
       "external_source": false,
       "params": 822036529664,
@@ -12620,12 +12775,12 @@
      }
     },
     {
-     "rank": 17,
+     "rank": 18,
      "model": "inclusionAI/Ling-3.1-flash",
      "organization": "inclusionAI",
      "score": 59.7,
      "extra": {
-      "source_rank": 17,
+      "source_rank": 18,
       "verified": false,
       "external_source": false,
       "params": 572120680768,
@@ -12634,12 +12789,12 @@
      }
     },
     {
-     "rank": 18,
+     "rank": 19,
      "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
      "organization": "DeepSeek",
      "score": 59.3,
      "extra": {
-      "source_rank": 18,
+      "source_rank": 19,
       "verified": false,
       "external_source": false,
       "params": 304646824126,
@@ -12648,12 +12803,12 @@
      }
     },
     {
-     "rank": 19,
+     "rank": 20,
      "model": "Qwen/Qwen3.8-Flash-Next",
      "organization": "Qwen",
      "score": 58.7,
      "extra": {
-      "source_rank": 19,
+      "source_rank": 20,
       "verified": false,
       "external_source": false,
       "params": 179999981459,
@@ -12662,12 +12817,12 @@
      }
     },
     {
-     "rank": 20,
+     "rank": 21,
      "model": "mindlab-research/Macaron-V1-Venti",
      "organization": "Mind Lab",
      "score": 58.4,
      "extra": {
-      "source_rank": 20,
+      "source_rank": 21,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -12676,12 +12831,12 @@
      }
     },
     {
-     "rank": 21,
+     "rank": 22,
      "model": "mindlab-research/Macaron-V1-Coding-Venti",
      "organization": "Mind Lab",
      "score": 58.4,
      "extra": {
-      "source_rank": 21,
+      "source_rank": 22,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -12690,12 +12845,12 @@
      }
     },
     {
-     "rank": 22,
+     "rank": 23,
      "model": "Qwen/Qwen3.8-2.4T-A95B",
      "organization": "Qwen",
      "score": 56.6,
      "extra": {
-      "source_rank": 22,
+      "source_rank": 23,
       "verified": false,
       "external_source": false,
       "params": 2446182725504,
@@ -12704,12 +12859,12 @@
      }
     },
     {
-     "rank": 23,
+     "rank": 24,
      "model": "ornith-ai/Ornith-1.5-397B",
      "organization": "Ornith",
      "score": 56,
      "extra": {
-      "source_rank": 23,
+      "source_rank": 24,
       "verified": false,
       "external_source": false,
       "params": 403397928944,
@@ -12718,12 +12873,12 @@
      }
     },
     {
-     "rank": 24,
+     "rank": 25,
      "model": "nex-agi/Nex-N2.5-Pro",
      "organization": "Nex AGI",
      "score": 55.8,
      "extra": {
-      "source_rank": 24,
+      "source_rank": 25,
       "verified": false,
       "external_source": false,
       "params": 396802360816,
@@ -12732,12 +12887,12 @@
      }
     },
     {
-     "rank": 25,
+     "rank": 26,
      "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
      "organization": "DeepSeek",
      "score": 54.4,
      "extra": {
-      "source_rank": 25,
+      "source_rank": 26,
       "verified": false,
       "external_source": false,
       "params": 304180418494,
@@ -12746,12 +12901,12 @@
      }
     },
     {
-     "rank": 26,
+     "rank": 27,
      "model": "nitrai-research/Moderato-V1-Pro",
      "organization": "NitrAI",
      "score": 53.2,
      "extra": {
-      "source_rank": 26,
+      "source_rank": 27,
       "verified": false,
       "external_source": false,
       "params": 113348359666,
@@ -12760,12 +12915,12 @@
      }
     },
     {
-     "rank": 27,
+     "rank": 28,
      "model": "zai-org/GLM-5.2",
      "organization": "Z.ai",
      "score": 46.2,
      "extra": {
-      "source_rank": 27,
+      "source_rank": 28,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -12774,12 +12929,12 @@
      }
     },
     {
-     "rank": 28,
+     "rank": 29,
      "model": "reflection/Beam-1.0-501B-A23B",
      "organization": "Reflection",
      "score": 43.3,
      "extra": {
-      "source_rank": 28,
+      "source_rank": 29,
       "verified": false,
       "external_source": false,
       "params": 501267612352,
@@ -12788,12 +12943,12 @@
      }
     },
     {
-     "rank": 29,
+     "rank": 30,
      "model": "Qwen/Qwen3.8-27B",
      "organization": "Qwen",
      "score": 42.2,
      "extra": {
-      "source_rank": 29,
+      "source_rank": 30,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -12802,12 +12957,12 @@
      }
     },
     {
-     "rank": 30,
+     "rank": 31,
      "model": "poolside/Laguna-S-2.1",
      "organization": "Poolside",
      "score": 40.4,
      "extra": {
-      "source_rank": 30,
+      "source_rank": 31,
       "verified": false,
       "external_source": false,
       "params": 117561977600,
@@ -12816,12 +12971,12 @@
      }
     },
     {
-     "rank": 31,
+     "rank": 32,
      "model": "moonshotai/Kimi-K2.7-Code",
      "organization": "Moonshot AI",
      "score": 30.53,
      "extra": {
-      "source_rank": 31,
+      "source_rank": 32,
       "verified": false,
       "external_source": true,
       "params": 1026879376368,
@@ -12830,12 +12985,12 @@
      }
     },
     {
-     "rank": 32,
+     "rank": 33,
      "model": "tencent/Hy3",
      "organization": "Tencent",
      "score": 28,
      "extra": {
-      "source_rank": 32,
+      "source_rank": 33,
       "verified": false,
       "external_source": false,
       "params": 298786155776,
@@ -12844,12 +12999,12 @@
      }
     },
     {
-     "rank": 33,
+     "rank": 34,
      "model": "ornith-ai/Ornith-1.5-35B-A3B",
      "organization": "Ornith",
      "score": 22,
      "extra": {
-      "source_rank": 33,
+      "source_rank": 34,
       "verified": false,
       "external_source": false,
       "params": 35951822704,
@@ -12865,7 +13020,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/facebook/mmi",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-22",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -13016,8 +13172,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/google/physical-engineerings-last-exam",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 7 条提交 / 7 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-11-12",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -13077,11 +13234,25 @@
     },
     {
      "rank": 5,
+     "model": "google/gemma-4-26B-A4B-it",
+     "organization": "Google",
+     "score": 5.2,
+     "extra": {
+      "source_rank": 5,
+      "verified": false,
+      "external_source": true,
+      "params": 25805936206,
+      "eval_file": ".eval_results/ple.yaml",
+      "eval_notes": "Harness: Antigravity. Mean of 3 runs on the 29 dev tasks (std 1.3)."
+     }
+    },
+    {
+     "rank": 6,
      "model": "MiniMaxAI/MiniMax-M2",
      "organization": "MiniMax",
      "score": 4.8,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 6,
       "verified": false,
       "external_source": true,
       "params": 228689764864,
@@ -13090,12 +13261,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 7,
      "model": "openai/gpt-oss-120b",
      "organization": "OpenAI",
      "score": 3.8,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 7,
       "verified": false,
       "external_source": true,
       "params": 116829156672,
@@ -13104,17 +13275,31 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
      "organization": "Qwen",
      "score": 2.6,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 8,
       "verified": false,
       "external_source": true,
       "params": 81324862720,
       "eval_file": ".eval_results/ple.yaml",
       "eval_notes": "Harness: OpenHands. Mean of 3 runs on the 29 dev tasks (std 0.3)."
+     }
+    },
+    {
+     "rank": 9,
+     "model": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+     "organization": "Meta Llama",
+     "score": 0.7,
+     "extra": {
+      "source_rank": 9,
+      "verified": false,
+      "external_source": true,
+      "params": 401583781376,
+      "eval_file": ".eval_results/ple.yaml",
+      "eval_notes": "Harness: Pi. Mean of 3 runs on the 29 dev tasks (std 0.2)."
      }
     }
    ]
@@ -13125,7 +13310,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-12",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -13164,7 +13350,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-04-24",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 44 条提交 / 42 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -13763,8 +13950,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench-2.1",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 44 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-09-14",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 45 条提交 / 39 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -13964,11 +14152,25 @@
     },
     {
      "rank": 15,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 81.3,
+     "extra": {
+      "source_rank": 16,
+      "verified": false,
+      "external_source": true,
+      "params": 383072987216,
+      "eval_file": ".eval_results/terminal-bench-2.1.yaml",
+      "eval_notes": "Terminus 2 harness"
+     }
+    },
+    {
+     "rank": 16,
      "model": "inclusionAI/Ling-3.1-flash",
      "organization": "inclusionAI",
      "score": 81.18,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 17,
       "verified": false,
       "external_source": false,
       "params": 572120680768,
@@ -13977,12 +14179,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 17,
      "model": "reflection/Beam-1.0-501B-A23B",
      "organization": "Reflection",
      "score": 80.1,
      "extra": {
-      "source_rank": 18,
+      "source_rank": 19,
       "verified": false,
       "external_source": false,
       "params": 501267612352,
@@ -13991,12 +14193,12 @@
      }
     },
     {
-     "rank": 17,
+     "rank": 18,
      "model": "nitrai-research/Moderato-V1-Pro",
      "organization": "NitrAI",
      "score": 79.5,
      "extra": {
-      "source_rank": 19,
+      "source_rank": 20,
       "verified": false,
       "external_source": false,
       "params": 113348359666,
@@ -14005,12 +14207,12 @@
      }
     },
     {
-     "rank": 18,
+     "rank": 19,
      "model": "internlm/Atria-Dawn-Preview",
      "organization": "Intern Large Models",
      "score": 78.3,
      "extra": {
-      "source_rank": 20,
+      "source_rank": 21,
       "verified": false,
       "external_source": false,
       "params": 753329940480,
@@ -14019,12 +14221,12 @@
      }
     },
     {
-     "rank": 19,
+     "rank": 20,
      "model": "ornith-ai/Ornith-1.0-397B",
      "organization": "Ornith",
      "score": 78.2,
      "extra": {
-      "source_rank": 21,
+      "source_rank": 22,
       "verified": false,
       "external_source": false,
       "params": 396802360816,
@@ -14033,12 +14235,12 @@
      }
     },
     {
-     "rank": 20,
+     "rank": 21,
      "model": "meta-models/Muse-Spark-Open-816B-A42B",
      "organization": "Meta Inc.",
      "score": 76.4,
      "extra": {
-      "source_rank": 23,
+      "source_rank": 24,
       "verified": false,
       "external_source": false,
       "params": 822036529664,
@@ -14047,12 +14249,12 @@
      }
     },
     {
-     "rank": 21,
+     "rank": 22,
      "model": "dots-studio/dots3-note-prev",
      "organization": "dots studio",
      "score": 75.1,
      "extra": {
-      "source_rank": 24,
+      "source_rank": 25,
       "verified": false,
       "external_source": false,
       "params": 288443400864,
@@ -14061,12 +14263,12 @@
      }
     },
     {
-     "rank": 22,
+     "rank": 23,
      "model": "Qwen/Qwen3.8-27B",
      "organization": "Qwen",
      "score": 73,
      "extra": {
-      "source_rank": 25,
+      "source_rank": 26,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -14075,12 +14277,12 @@
      }
     },
     {
-     "rank": 23,
+     "rank": 24,
      "model": "tencent/Hy3",
      "organization": "Tencent",
      "score": 71.7,
      "extra": {
-      "source_rank": 26,
+      "source_rank": 27,
       "verified": false,
       "external_source": false,
       "params": 298786155776,
@@ -14089,12 +14291,12 @@
      }
     },
     {
-     "rank": 24,
+     "rank": 25,
      "model": "meituan-longcat/LongCat-2.0",
      "organization": "LongCat",
      "score": 70.8,
      "extra": {
-      "source_rank": 27,
+      "source_rank": 28,
       "verified": false,
       "external_source": false,
       "params": 1775560491136,
@@ -14103,12 +14305,12 @@
      }
     },
     {
-     "rank": 25,
+     "rank": 26,
      "model": "poolside/Laguna-S-2.1",
      "organization": "Poolside",
      "score": 70.2,
      "extra": {
-      "source_rank": 28,
+      "source_rank": 29,
       "verified": false,
       "external_source": false,
       "params": 117561977600,
@@ -14117,12 +14319,12 @@
      }
     },
     {
-     "rank": 26,
+     "rank": 27,
      "model": "internlm/Intern-S2-Preview-397B",
      "organization": "Intern Large Models",
      "score": 67.42,
      "extra": {
-      "source_rank": 29,
+      "source_rank": 30,
       "verified": false,
       "external_source": true,
       "params": 404096969673,
@@ -14131,12 +14333,12 @@
      }
     },
     {
-     "rank": 27,
+     "rank": 28,
      "model": "thinkingmachines/Inkling-Small",
      "organization": "Thinking Machines Lab",
      "score": 64.7,
      "extra": {
-      "source_rank": 30,
+      "source_rank": 31,
       "verified": false,
       "external_source": false,
       "params": 265956439090,
@@ -14145,12 +14347,12 @@
      }
     },
     {
-     "rank": 28,
+     "rank": 29,
      "model": "ornith-ai/Ornith-1.0-35B",
      "organization": "Ornith",
      "score": 64.2,
      "extra": {
-      "source_rank": 31,
+      "source_rank": 32,
       "verified": false,
       "external_source": false,
       "params": 664944,
@@ -14159,12 +14361,12 @@
      }
     },
     {
-     "rank": 29,
+     "rank": 30,
      "model": "thinkingmachines/Inkling",
      "organization": "Thinking Machines Lab",
      "score": 63.8,
      "extra": {
-      "source_rank": 32,
+      "source_rank": 33,
       "verified": false,
       "external_source": false,
       "params": 952377623626,
@@ -14173,12 +14375,12 @@
      }
     },
     {
-     "rank": 30,
+     "rank": 31,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
      "organization": "NVIDIA",
      "score": 60.67,
      "extra": {
-      "source_rank": 34,
+      "source_rank": 35,
       "verified": false,
       "external_source": false,
       "params": 124453395976,
@@ -14187,12 +14389,12 @@
      }
     },
     {
-     "rank": 31,
+     "rank": 32,
      "model": "stepfun-ai/Step-3.7-Flash",
      "organization": "StepFun",
      "score": 59.5,
      "extra": {
-      "source_rank": 35,
+      "source_rank": 36,
       "verified": false,
       "external_source": false,
       "params": 201365316160,
@@ -14201,12 +14403,12 @@
      }
     },
     {
-     "rank": 32,
+     "rank": 33,
      "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
      "organization": "NVIDIA",
      "score": 56.4,
      "extra": {
-      "source_rank": 36,
+      "source_rank": 37,
       "verified": false,
       "external_source": false,
       "params": 560524578816,
@@ -14215,12 +14417,12 @@
      }
     },
     {
-     "rank": 33,
+     "rank": 34,
      "model": "RecursiveSI/flint",
      "organization": "Recursive Superintelligence, Inc. ",
      "score": 54.9,
      "extra": {
-      "source_rank": 37,
+      "source_rank": 38,
       "verified": false,
       "external_source": false,
       "params": 39785287456,
@@ -14229,12 +14431,12 @@
      }
     },
     {
-     "rank": 34,
+     "rank": 35,
      "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
      "organization": "NVIDIA",
      "score": 53.9,
      "extra": {
-      "source_rank": 38,
+      "source_rank": 39,
       "verified": false,
       "external_source": false,
       "params": 560524603928,
@@ -14243,12 +14445,12 @@
      }
     },
     {
-     "rank": 35,
+     "rank": 36,
      "model": "meta-models/Muse-Glimmer-30B",
      "organization": "Meta Inc.",
      "score": 51.7,
      "extra": {
-      "source_rank": 39,
+      "source_rank": 40,
       "verified": false,
       "external_source": false,
       "params": 29776626688,
@@ -14257,12 +14459,12 @@
      }
     },
     {
-     "rank": 36,
+     "rank": 37,
      "model": "ornith-ai/Ornith-1.5-9B",
      "organization": "Ornith",
      "score": 47,
      "extra": {
-      "source_rank": 40,
+      "source_rank": 41,
       "verified": false,
       "external_source": false,
       "params": 9653104368,
@@ -14271,12 +14473,12 @@
      }
     },
     {
-     "rank": 37,
+     "rank": 38,
      "model": "ornith-ai/Ornith-1.0-9B",
      "organization": "Ornith",
      "score": 43.1,
      "extra": {
-      "source_rank": 42,
+      "source_rank": 43,
       "verified": false,
       "external_source": false,
       "params": 1469680,
@@ -14285,12 +14487,12 @@
      }
     },
     {
-     "rank": 38,
+     "rank": 39,
      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
      "organization": "NVIDIA",
      "score": 24.58,
      "extra": {
-      "source_rank": 44,
+      "source_rank": 45,
       "verified": false,
       "external_source": false,
       "params": 31577937344,
@@ -14306,8 +14508,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench-science",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-09-14",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -14353,11 +14556,25 @@
     },
     {
      "rank": 4,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 5.7,
+     "extra": {
+      "source_rank": 4,
+      "verified": false,
+      "external_source": false,
+      "params": 383072987216,
+      "eval_file": ".eval_results/Inkling-2-Small.yaml",
+      "eval_notes": "mini-swe-agent v2.4.6."
+     }
+    },
+    {
+     "rank": 5,
      "model": "mistralai/Mistral-Large-4-1T-A52B",
      "organization": "Mistral",
      "score": 4.3,
      "extra": {
-      "source_rank": 4,
+      "source_rank": 5,
       "verified": false,
       "external_source": true,
       "params": null,
@@ -14366,12 +14583,12 @@
      }
     },
     {
-     "rank": 5,
+     "rank": 6,
      "model": "inclusionAI/Ling-3.1-flash-1019",
      "organization": "inclusionAI",
      "score": 4.3,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 6,
       "verified": false,
       "external_source": true,
       "params": 572120680768,
@@ -14380,12 +14597,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 7,
      "model": "MiniMaxAI/MiniMax-M3.1-Flash",
      "organization": "MiniMax",
      "score": 3.3,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 7,
       "verified": false,
       "external_source": true,
       "params": 220490854016,
@@ -14394,12 +14611,12 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "stepfun-ai/Step-5-Preview",
      "organization": "StepFun",
      "score": 2.4,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 8,
       "verified": false,
       "external_source": true,
       "params": 604339504832,
@@ -14408,12 +14625,12 @@
      }
     },
     {
-     "rank": 8,
+     "rank": 9,
      "model": "Qwen/Qwen3.8-27B",
      "organization": "Qwen",
      "score": 0.5,
      "extra": {
-      "source_rank": 8,
+      "source_rank": 9,
       "verified": false,
       "external_source": true,
       "params": 27781427952,
@@ -14422,12 +14639,12 @@
      }
     },
     {
-     "rank": 9,
+     "rank": 10,
      "model": "reflection/Beam-1.0-501B-A23B",
      "organization": "Reflection",
      "score": 0.5,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 10,
       "verified": false,
       "external_source": true,
       "params": 501267612352,
@@ -14443,7 +14660,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/harness-hub/safeagents-judge-bench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-12",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -14706,7 +14924,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard",
    "metric": "分数（越低越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-07",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 65 条提交 / 65 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -15627,7 +15846,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/hkust-nlp/Toolathlon",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-08-31",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -15890,7 +16110,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/hongzhuyi/VDEBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-05",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -16125,7 +16346,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/internlm/WildClawBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-08-15",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 52 条提交 / 23 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -16458,7 +16680,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/joelniklaus/LEXam-hard",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-09-11",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -16637,8 +16860,9 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
-   "notes": "榜上共 31 条提交 / 31 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "as_of": "2026-03-18",
+   "as_of_source": "upstream_lastModified",
+   "notes": "榜上共 33 条提交 / 32 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
      "rank": 1,
@@ -16670,11 +16894,25 @@
     },
     {
      "rank": 3,
+     "model": "thinkingmachines/Inkling-2-Small",
+     "organization": "Thinking Machines Lab",
+     "score": 92,
+     "extra": {
+      "source_rank": 3,
+      "verified": false,
+      "external_source": false,
+      "params": 383072987216,
+      "eval_file": ".eval_results/Inkling-2-Small.yaml",
+      "eval_notes": "With Python tool. Images with a long side over 4,096 px downsampled to that limit (aspect ratio kept, ground truth rescaled)."
+     }
+    },
+    {
+     "rank": 4,
      "model": "meta-models/Muse-Glimmer-30B",
      "organization": "Meta Inc.",
      "score": 75.4,
      "extra": {
-      "source_rank": 3,
+      "source_rank": 5,
       "verified": false,
       "external_source": false,
       "params": 29776626688,
@@ -16683,12 +16921,12 @@
      }
     },
     {
-     "rank": 4,
+     "rank": 5,
      "model": "beipo-ai/NorthCUA-Nano",
      "organization": "beipo-ai",
      "score": 72.9,
      "extra": {
-      "source_rank": 4,
+      "source_rank": 6,
       "verified": false,
       "external_source": true,
       "params": 9409813744,
@@ -16697,12 +16935,12 @@
      }
     },
     {
-     "rank": 5,
+     "rank": 6,
      "model": "Qwen/Qwen3.5-122B-A10B",
      "organization": "Qwen",
      "score": 70.4,
      "extra": {
-      "source_rank": 5,
+      "source_rank": 7,
       "verified": false,
       "external_source": false,
       "params": 125086497008,
@@ -16711,12 +16949,12 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 7,
      "model": "Qwen/Qwen3.5-27B",
      "organization": "Qwen",
      "score": 70.3,
      "extra": {
-      "source_rank": 6,
+      "source_rank": 8,
       "verified": false,
       "external_source": false,
       "params": 27781427952,
@@ -16725,12 +16963,12 @@
      }
     },
     {
-     "rank": 7,
+     "rank": 8,
      "model": "inclusionAI/UI-Venus-1.5-8B",
      "organization": "inclusionAI",
      "score": 68.4,
      "extra": {
-      "source_rank": 7,
+      "source_rank": 9,
       "verified": false,
       "external_source": true,
       "params": 8767123696,
@@ -16739,12 +16977,12 @@
      }
     },
     {
-     "rank": 8,
+     "rank": 9,
      "model": "Qwen/Qwen3.5-397B-A17B",
      "organization": "Qwen",
      "score": 65.6,
      "extra": {
-      "source_rank": 8,
+      "source_rank": 10,
       "verified": false,
       "external_source": false,
       "params": 403397928944,
@@ -16753,12 +16991,12 @@
      }
     },
     {
-     "rank": 9,
+     "rank": 10,
      "model": "Salesforce/GTA1-32B",
      "organization": "Salesforce AI Research",
      "score": 63.6,
      "extra": {
-      "source_rank": 9,
+      "source_rank": 11,
       "verified": false,
       "external_source": true,
       "params": 33452718336,
@@ -16767,12 +17005,12 @@
      }
     },
     {
-     "rank": 10,
+     "rank": 11,
      "model": "Qwen/Qwen3-VL-235B-A22B-Instruct",
      "organization": "Qwen",
      "score": 62,
      "extra": {
-      "source_rank": 10,
+      "source_rank": 12,
       "verified": false,
       "external_source": false,
       "params": 235670022896,
@@ -16781,12 +17019,12 @@
      }
     },
     {
-     "rank": 11,
+     "rank": 12,
      "model": "inclusionAI/UI-Venus-Ground-72B",
      "organization": "inclusionAI",
      "score": 61.9,
      "extra": {
-      "source_rank": 11,
+      "source_rank": 13,
       "verified": false,
       "external_source": true,
       "params": 73410777344,
@@ -16795,38 +17033,10 @@
      }
     },
     {
-     "rank": 12,
+     "rank": 13,
      "model": "ByteDance-Seed/UI-TARS-1.5-7B",
      "organization": "ByteDance Seed",
      "score": 61.6,
-     "extra": {
-      "source_rank": 12,
-      "verified": false,
-      "external_source": true,
-      "params": 8292166656,
-      "eval_file": ".eval_results/screenspot_pro.yaml",
-      "eval_notes": null
-     }
-    },
-    {
-     "rank": 13,
-     "model": "inclusionAI/UI-Venus-1.5-2B",
-     "organization": "inclusionAI",
-     "score": 57.7,
-     "extra": {
-      "source_rank": 13,
-      "verified": false,
-      "external_source": true,
-      "params": 2438696960,
-      "eval_file": ".eval_results/screenspot_pro.yaml",
-      "eval_notes": null
-     }
-    },
-    {
-     "rank": 14,
-     "model": "Salesforce/GTA1-7B",
-     "organization": "Salesforce AI Research",
-     "score": 55.5,
      "extra": {
       "source_rank": 14,
       "verified": false,
@@ -16837,12 +17047,40 @@
      }
     },
     {
+     "rank": 14,
+     "model": "inclusionAI/UI-Venus-1.5-2B",
+     "organization": "inclusionAI",
+     "score": 57.7,
+     "extra": {
+      "source_rank": 15,
+      "verified": false,
+      "external_source": true,
+      "params": 2438696960,
+      "eval_file": ".eval_results/screenspot_pro.yaml",
+      "eval_notes": null
+     }
+    },
+    {
      "rank": 15,
+     "model": "Salesforce/GTA1-7B",
+     "organization": "Salesforce AI Research",
+     "score": 55.5,
+     "extra": {
+      "source_rank": 16,
+      "verified": false,
+      "external_source": true,
+      "params": 8292166656,
+      "eval_file": ".eval_results/screenspot_pro.yaml",
+      "eval_notes": null
+     }
+    },
+    {
+     "rank": 16,
      "model": "Qwen/Qwen2.5-VL-72B-Instruct",
      "organization": "Qwen",
      "score": 53.3,
      "extra": {
-      "source_rank": 15,
+      "source_rank": 17,
       "verified": false,
       "external_source": true,
       "params": 73410777344,
@@ -16851,12 +17089,12 @@
      }
     },
     {
-     "rank": 16,
+     "rank": 17,
      "model": "inclusionAI/LLaDA-UI",
      "organization": "inclusionAI",
      "score": 52.9,
      "extra": {
-      "source_rank": 16,
+      "source_rank": 18,
       "verified": false,
       "external_source": true,
       "params": 16924344064,
@@ -16865,12 +17103,12 @@
      }
     },
     {
-     "rank": 17,
+     "rank": 18,
      "model": "inclusionAI/UI-Venus-Ground-7B",
      "organization": "inclusionAI",
      "score": 50.8,
      "extra": {
-      "source_rank": 17,
+      "source_rank": 19,
       "verified": false,
       "external_source": true,
       "params": 8292166656,
@@ -16879,12 +17117,12 @@
      }
     },
     {
-     "rank": 18,
+     "rank": 19,
      "model": "Qwen/Qwen2.5-VL-32B-Instruct",
      "organization": "Qwen",
      "score": 48,
      "extra": {
-      "source_rank": 18,
+      "source_rank": 20,
       "verified": false,
       "external_source": true,
       "params": 33452718336,
@@ -16893,12 +17131,12 @@
      }
     },
     {
-     "rank": 19,
+     "rank": 20,
      "model": "inclusionAI/GUI-G2-7B",
      "organization": "inclusionAI",
      "score": 47.5,
      "extra": {
-      "source_rank": 19,
+      "source_rank": 21,
       "verified": false,
       "external_source": true,
       "params": 8292166656,
@@ -16907,12 +17145,12 @@
      }
     },
     {
-     "rank": 20,
+     "rank": 21,
      "model": "KDEGroup/UI-AGILE-3B",
      "organization": "Knowledge and Data Engineering Group at Xiamen University",
      "score": 45,
      "extra": {
-      "source_rank": 20,
+      "source_rank": 22,
       "verified": false,
       "external_source": true,
       "params": 3754622976,
@@ -16921,12 +17159,12 @@
      }
     },
     {
-     "rank": 21,
+     "rank": 22,
      "model": "ByteDance-Seed/UI-TARS-72B-SFT",
      "organization": "ByteDance Seed",
      "score": 38.1,
      "extra": {
-      "source_rank": 21,
+      "source_rank": 23,
       "verified": false,
       "external_source": true,
       "params": 73405560320,
@@ -16935,12 +17173,12 @@
      }
     },
     {
-     "rank": 22,
+     "rank": 23,
      "model": "ByteDance-Seed/UI-TARS-7B-SFT",
      "organization": "ByteDance Seed",
      "score": 35.7,
      "extra": {
-      "source_rank": 22,
+      "source_rank": 24,
       "verified": false,
       "external_source": true,
       "params": 8291375616,
@@ -16949,12 +17187,12 @@
      }
     },
     {
-     "rank": 23,
+     "rank": 24,
      "model": "ProKope-AI/ProKope-VL-7B",
      "organization": "ProKope-AI",
      "score": 28.33,
      "extra": {
-      "source_rank": 23,
+      "source_rank": 25,
       "verified": false,
       "external_source": false,
       "params": 8292166656,
@@ -16963,12 +17201,12 @@
      }
     },
     {
-     "rank": 24,
+     "rank": 25,
      "model": "ByteDance-Seed/UI-TARS-2B-SFT",
      "organization": "ByteDance Seed",
      "score": 27.7,
      "extra": {
-      "source_rank": 24,
+      "source_rank": 26,
       "verified": false,
       "external_source": true,
       "params": 2442359296,
@@ -16977,12 +17215,12 @@
      }
     },
     {
-     "rank": 25,
+     "rank": 26,
      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
      "organization": "Qwen",
      "score": 26.8,
      "extra": {
-      "source_rank": 25,
+      "source_rank": 27,
       "verified": false,
       "external_source": true,
       "params": 8292166656,
@@ -16991,12 +17229,12 @@
      }
     },
     {
-     "rank": 26,
+     "rank": 27,
      "model": "xlangai/Aguvis-7B-720P",
      "organization": "XLang NLP Lab",
      "score": 22.9,
      "extra": {
-      "source_rank": 26,
+      "source_rank": 28,
       "verified": false,
       "external_source": true,
       "params": 8288472576,
@@ -17005,12 +17243,12 @@
      }
     },
     {
-     "rank": 27,
+     "rank": 28,
      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
      "organization": "Qwen",
      "score": 16.1,
      "extra": {
-      "source_rank": 27,
+      "source_rank": 29,
       "verified": false,
       "external_source": true,
       "params": 3754622976,
@@ -17019,12 +17257,12 @@
      }
     },
     {
-     "rank": 28,
+     "rank": 29,
      "model": "zai-org/CogAgent",
      "organization": "Z.ai",
      "score": 7.7,
      "extra": {
-      "source_rank": 28,
+      "source_rank": 30,
       "verified": false,
       "external_source": true,
       "params": null,
@@ -17033,12 +17271,12 @@
      }
     },
     {
-     "rank": 29,
+     "rank": 30,
      "model": "showlab/ShowUI-pi",
      "organization": "Show Lab",
      "score": 6.1,
      "extra": {
-      "source_rank": 29,
+      "source_rank": 31,
       "verified": false,
       "external_source": true,
       "params": 450004387,
@@ -17047,12 +17285,12 @@
      }
     },
     {
-     "rank": 30,
+     "rank": 31,
      "model": "openbmb/MiniCPM-V-2",
      "organization": "OpenBMB",
      "score": 3,
      "extra": {
-      "source_rank": 30,
+      "source_rank": 32,
       "verified": false,
       "external_source": true,
       "params": 3434965792,
@@ -17061,12 +17299,12 @@
      }
     },
     {
-     "rank": 31,
+     "rank": 32,
      "model": "Qwen/Qwen-VL",
      "organization": "Qwen",
      "score": 0.1,
      "extra": {
-      "source_rank": 31,
+      "source_rank": 33,
       "verified": false,
       "external_source": true,
       "params": null,
@@ -17082,7 +17320,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/llamaindex/ExtractBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-21",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -17261,7 +17500,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/llamaindex/ParseBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-04-19",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 35 条提交 / 35 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -17762,7 +18002,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/meituan-longcat/WBench",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-10-30",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 8 条提交 / 8 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -17885,7 +18126,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/mercor/APEX-v1-extended",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-04-22",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -17924,7 +18166,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/mercor/apex-agents",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-06-11",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 14 条提交 / 14 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -18131,7 +18374,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/mteb/BRIGHT",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-04-02",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -18170,7 +18414,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/mteb/arguana",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-04-17",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -18237,7 +18482,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/multimodalart/decision-index-leaderboard",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-11-12",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -18262,7 +18508,8 @@
    "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
    "source_url": "https://huggingface.co/datasets/openai/gsm8k",
    "metric": "分数（越高越好）",
-   "as_of": "2026-11-13",
+   "as_of": "2026-03-23",
+   "as_of_source": "upstream_lastModified",
    "notes": "榜上共 28 条提交 / 28 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
    "rows": [
     {
@@ -18677,8 +18924,8 @@
    "reason": "排行榜为空（尚无 .eval_results 条目）"
   },
   {
-   "name": "SWE-bench/SWE-bench_Multimodal",
-   "url": "https://huggingface.co/api/datasets/SWE-bench/SWE-bench_Multimodal/leaderboard",
+   "name": "llamaindex/ParseBench-2",
+   "url": "https://huggingface.co/api/datasets/llamaindex/ParseBench-2/leaderboard",
    "reason": "排行榜为空（尚无 .eval_results 条目）"
   },
   {

@@ -440,6 +440,29 @@ def main() -> int:
 
     preserve_openvlm(media_tables)
 
+    def preserve_missing(path: Path, tables: list[dict]) -> list[dict]:
+        """本次没返回的表（config 消失/抓取失败）→ 沿用上次快照，不丢历史数据（L3 同思路）。"""
+        if not path.exists():
+            return tables
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            return tables
+        have = {t.get("category_id") for t in tables}
+        kept = []
+        for t in old.get("tables") or []:
+            if t.get("category_id") in have:
+                continue
+            t = dict(t)
+            t["notes"] = (t.get("notes") or "").rstrip("。") + "｜本次抓取未返回该 config，沿用上次快照"
+            kept.append(t)
+        if kept:
+            print(f"  [KEEP] {path.name}: {len(kept)} 张表沿用上次快照（本次未返回）")
+        return tables + kept
+
+    text_tables = preserve_missing(RAW / "arena-text.json", text_tables)
+    media_tables = preserve_missing(RAW / "arena-media.json", media_tables)
+
     text_doc = {"group": "arena-text", "generated_at": NOW,
                 "tables": text_tables, "failed_sources": failures}
     media_failures = [f for f in failures if "openvlm" in (f.get("name") or "").lower()

@@ -81,6 +81,13 @@ def main() -> int:
     # 1) 官方基准清单
     ds_list = get(f"{API}/datasets?filter=benchmark:official&limit=100&full=false")
     ids = sorted(d["id"] for d in ds_list)
+    # as_of 三级取值（ARCH-R14 D4）：上游内容时间戳优先（HF 列表接口自带 lastModified，零额外请求），
+    # 无则回退抓取日。lastModified 是数据集仓库最近改动，不严格等于 eval_results 变化（notes 标注）。
+    lastmod = {}
+    for d in ds_list:
+        lm = str(d.get("lastModified") or d.get("last_modified") or "")[:10]
+        if len(lm) == 10:
+            lastmod[d["id"]] = lm
     print(f"官方基准 {len(ids)} 个，开始拉取排行榜（每榜 {TOP_N or '全部'}）...")
 
     tables, failed = [], []
@@ -141,7 +148,8 @@ def main() -> int:
             "source_name": "HF 官方基准排行榜（eval_results 自动聚合）",
             "source_url": f"https://huggingface.co/datasets/{ds_id}",
             "metric": ("分数（越低越好）" if lower else "分数（越高越好）"),
-            "as_of": datetime.now(TZ).strftime("%Y-%m-%d"),
+            "as_of": lastmod.get(ds_id) or datetime.now(TZ).strftime("%Y-%m-%d"),
+            "as_of_source": ("upstream_lastModified" if ds_id in lastmod else "fetch_date"),
             "notes": (f"榜上共 {len(lb)} 条提交 / {n_total} 个模型（同模型多份评估取最好名次后重编 1..N，"
                       f"原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，"
                       f"由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。"),

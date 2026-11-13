@@ -1,12 +1,12 @@
 # LLM Stats 数据源快照（自动生成，勿手改）
 
-- 生成时间：2026-11-13 01:01:10 +0800
+- 生成时间：2026-11-13 22:57:11 +0800
 - 主传输：rest；请求数：74
 - 表数：70；失败来源：0
 
 ## LLM Stats 综合榜 · 代码与软件工程
 - id: `llmstats_rank_code`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=code，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
+- 说明：LLM Stats TrueSkill 综合榜（category=code，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -60,7 +60,7 @@
 | 48 | Kimi K2.6 | moonshotai | 32.38 |
 
 ## LLM Stats 综合榜 · 数学
-- id: `llmstats_rank_math`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_math`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=math，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -95,8 +95,8 @@
 | 28 | DeepSeek-V4-Pro-0813 | deepseek | 37.96 |
 | 29 | Claude Sonnet 5.5 | anthropic | 37.92 |
 | 30 | Sakana Namazu | sakana | 37.78 |
-| 31 | GPT-5.2 | openai | 37.74 |
-| 32 | GPT-5.5 Pro | openai | 37.74 |
+| 31 | GPT-5.5 Pro | openai | 37.74 |
+| 32 | GPT-5.2 | openai | 37.74 |
 | 33 | Kimi K2-Thinking-0905 | moonshotai | 37.69 |
 | 34 | Claude Sonnet 5 | anthropic | 37.65 |
 | 35 | GLM-5.3-Flash | zai-org | 37.32 |
@@ -118,7 +118,7 @@
 
 ## LLM Stats 综合榜 · 推理
 - id: `llmstats_rank_reasoning`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- 说明：LLM Stats TrueSkill 综合榜（category=reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -175,7 +175,7 @@
 
 ## LLM Stats 综合榜 · 通用能力
 - id: `llmstats_rank_general`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=general，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- 说明：LLM Stats TrueSkill 综合榜（category=general，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -229,7 +229,7 @@
 | 48 | Seed 2.1 Pro | bytedance | 45.08 |
 
 ## LLM Stats 综合榜 · 对话
-- id: `llmstats_rank_chat`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_chat`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=chat，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -239,8 +239,8 @@
 | 3 | Nova 2 Pro | amazon | 29.89 |
 | 4 | Qwen3.5-397B-A17B | qwen | 29.31 |
 | 5 | Nova 2 Lite | amazon | 28.92 |
-| 6 | Qwen3.5-27B | qwen | 28.63 |
-| 7 | Muse Glimmer-30B | meta | 28.63 |
+| 6 | Muse Glimmer-30B | meta | 28.63 |
+| 7 | Qwen3.5-27B | qwen | 28.63 |
 | 8 | Qwen3 Max Thinking | qwen | 28.55 |
 | 9 | Qwen3.7-Plus | qwen | 27.77 |
 | 10 | Claude 3.7 Sonnet | anthropic | 27.71 |
@@ -286,7 +286,7 @@
 | 50 | GLM-4.5 | zai-org | 20.21 |
 
 ## LLM Stats 综合榜 · 长上下文
-- id: `llmstats_rank_long_context`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_long_context`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=long_context，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -322,8 +322,8 @@
 | 29 | MiniCPM-SALA | openbmb | 19.75 |
 | 30 | MiniMax M1 80K | minimax | 19.5 |
 | 31 | Nemotron 3 Ultra (550B A55B) | nvidia | 19.47 |
-| 32 | Mistral Small 4 | mistral | 19.16 |
-| 33 | Gemini 3.6 Flash | google | 19.16 |
+| 32 | Gemini 3.6 Flash | google | 19.16 |
+| 33 | Mistral Small 4 | mistral | 19.16 |
 | 34 | Claude Mythos Preview | anthropic | 18.98 |
 | 35 | Qwen3.8-Flash-Next | qwen | 18.96 |
 | 36 | Qwen3.8 Flash | qwen | 18.92 |
@@ -344,7 +344,7 @@
 
 ## LLM Stats 综合榜 · 指令遵循
 - id: `llmstats_rank_instruction_following`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=instruction_following，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- 说明：LLM Stats TrueSkill 综合榜（category=instruction_following，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -401,7 +401,7 @@
 
 ## LLM Stats 综合榜 · 写作
 - id: `llmstats_rank_writing`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=writing，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- 说明：LLM Stats TrueSkill 综合榜（category=writing，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -456,7 +456,7 @@
 | 49 | Qwen3 VL 4B Instruct | qwen | 6.2 |
 
 ## LLM Stats 综合榜 · Agent
-- id: `llmstats_rank_agents`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_agents`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=agents，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -490,8 +490,8 @@
 | 27 | SWE-2 | cognition | 34.44 |
 | 28 | MiniMax M3.1 Flash | minimax | 34.41 |
 | 29 | GPT-5.6 Terra | openai | 34.16 |
-| 30 | DeepSeek-V4-Pro-0813 | deepseek | 33.36 |
-| 31 | GPT-6 Sol | openai | 33.36 |
+| 30 | GPT-6 Sol | openai | 33.36 |
+| 31 | DeepSeek-V4-Pro-0813 | deepseek | 33.36 |
 | 32 | Hy4 preview | tencent | 33.25 |
 | 33 | Mistral Large 4 | mistral | 33.14 |
 | 34 | Claude Mythos 5.1 | anthropic | 33.06 |
@@ -512,7 +512,7 @@
 
 ## LLM Stats 综合榜 · 工具调用
 - id: `llmstats_rank_tool_calling`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=tool_calling，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- 说明：LLM Stats TrueSkill 综合榜（category=tool_calling，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -568,7 +568,7 @@
 | 50 | Llama 3.1 70B Instruct | meta | 24.5 |
 
 ## LLM Stats 综合榜 · 视觉理解
-- id: `llmstats_rank_vision`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_vision`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=vision，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -615,8 +615,8 @@
 | 40 | Claude Haiku 5.5 | anthropic | 30.45 |
 | 41 | DeepSeek-V4.1-Flash | deepseek | 30.41 |
 | 42 | Seed 2.1 Turbo | bytedance | 29.95 |
-| 43 | GLM-5.2 | zai-org | 29.29 |
-| 44 | GPT-5.4 | openai | 29.29 |
+| 43 | GPT-5.4 | openai | 29.29 |
+| 44 | GLM-5.2 | zai-org | 29.29 |
 | 45 | Inkling 2 Small | thinking-machines | 29.16 |
 | 46 | Muse Wonder Full | meta | 28.97 |
 | 47 | Kimi K2.6 | moonshotai | 28.74 |
@@ -625,7 +625,7 @@
 
 ## LLM Stats 综合榜 · 多模态
 - id: `llmstats_rank_multimodal`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=multimodal，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- 说明：LLM Stats TrueSkill 综合榜（category=multimodal，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -681,7 +681,7 @@
 
 ## LLM Stats 综合榜 · 语音
 - id: `llmstats_rank_audio`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=audio，方法=trueskill，经 REST 获取）。原始返回 8 条，按模型名去重后 8 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 audio-bench。
+- 说明：LLM Stats TrueSkill 综合榜（category=audio，方法=trueskill，经 REST 获取）。原始返回 8 条，按模型名去重后 8 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 audio-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -695,7 +695,7 @@
 | 8 | Qwen2.5-Omni-7B | qwen | -2.54 |
 
 ## LLM Stats 综合榜 · 金融
-- id: `llmstats_rank_finance`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_finance`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=finance，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -745,14 +745,14 @@
 | 43 | GLM-4.5-Air | zai-org | 26.54 |
 | 44 | DeepSeek-V3.2-Exp | deepseek | 26.49 |
 | 45 | Sarvam-105B | sarvamai | 26.47 |
-| 46 | DeepSeek-V3.2 | deepseek | 26.33 |
-| 47 | LongCat-Flash-Chat | meituan | 26.33 |
+| 46 | LongCat-Flash-Chat | meituan | 26.33 |
+| 47 | DeepSeek-V3.2 | deepseek | 26.33 |
 | 48 | Gemma 4 31B | google | 26.31 |
 | 49 | Seed 2.0 Mini | bytedance | 26.29 |
 | 50 | MiMo-V2-Flash | xiaomi | 26.23 |
 
 ## LLM Stats 综合榜 · 法律
-- id: `llmstats_rank_legal`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_legal`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=legal，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -791,8 +791,8 @@
 | 32 | Kimi K2 0905 | moonshotai | 26.69 |
 | 33 | DeepSeek-V3.2-Exp | deepseek | 26.49 |
 | 34 | Sarvam-105B | sarvamai | 26.47 |
-| 35 | LongCat-Flash-Chat | meituan | 26.33 |
-| 36 | DeepSeek-V3.2 | deepseek | 26.33 |
+| 35 | DeepSeek-V3.2 | deepseek | 26.33 |
+| 36 | LongCat-Flash-Chat | meituan | 26.33 |
 | 37 | Gemma 4 31B | google | 26.31 |
 | 38 | Seed 2.0 Mini | bytedance | 26.29 |
 | 39 | MiMo-V2-Flash | xiaomi | 26.23 |
@@ -808,7 +808,7 @@
 | 49 | Claude Fable 5.1 | anthropic | 24.81 |
 
 ## LLM Stats 综合榜 · 医疗健康
-- id: `llmstats_rank_healthcare`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_healthcare`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=healthcare，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -833,8 +833,8 @@
 | 18 | MiniMax M2.1 | minimax | 33.38 |
 | 19 | Qwen3 Max Thinking | qwen | 32.98 |
 | 20 | GPT-5 | openai | 32.41 |
-| 21 | GPT-5.6 Sol | openai | 32.28 |
-| 22 | Seed 2.1 Pro | bytedance | 32.28 |
+| 21 | Seed 2.1 Pro | bytedance | 32.28 |
+| 22 | GPT-5.6 Sol | openai | 32.28 |
 | 23 | Qwen3-235B-A22B-Thinking-2507 | qwen | 32.16 |
 | 24 | Claude Opus 5.5 | anthropic | 32.06 |
 | 25 | Qwen3.5-35B-A3B | qwen | 32.04 |
@@ -866,7 +866,7 @@
 
 ## LLM Stats 综合榜 · 科学
 - id: `llmstats_rank_science`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=science，方法=trueskill，经 REST 获取）。原始返回 39 条，按模型名去重后 39 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- 说明：LLM Stats TrueSkill 综合榜（category=science，方法=trueskill，经 REST 获取）。原始返回 39 条，按模型名去重后 39 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -911,7 +911,7 @@
 | 39 | Nemotron Labs Dory 1.0 (4B) | nvidia | -4.16 |
 
 ## LLM Stats 综合榜 · 知识
-- id: `llmstats_rank_knowledge`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_knowledge`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=knowledge，方法=trueskill，经 REST 获取）。原始返回 39 条，按模型名去重后 37 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -921,8 +921,8 @@
 | 3 | Gemini 4 Argon | google | 20.53 |
 | 4 | Gemini 3.8 Flash | google | 18.22 |
 | 5 | Grok 4.5 | xai | 18.2 |
-| 6 | Kimi K3.1 Pro | moonshotai | 18.18 |
-| 7 | K2 Horizon 375B-A23B | ifm | 18.18 |
+| 6 | K2 Horizon 375B-A23B | ifm | 18.18 |
+| 7 | Kimi K3.1 Pro | moonshotai | 18.18 |
 | 8 | Seed 2.1 Pro | bytedance | 17.54 |
 | 9 | Gemini 3.7 Flash | google | 16.2 |
 | 10 | Muse Wonder | meta | 16.04 |
@@ -955,7 +955,7 @@
 | 37 | Nemotron Labs Dory 1.0 (4B) | nvidia | -4.16 |
 
 ## LLM Stats 综合榜 · 安全与对齐
-- id: `llmstats_rank_safety`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_safety`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=safety，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -975,8 +975,8 @@
 | 13 | DeepSeek-V4-Pro-0813 | deepseek | 17.79 |
 | 14 | Gemini 3.5 Flash Cyber | google | 16.66 |
 | 15 | Gemini 4 Argon | google | 15.09 |
-| 16 | GPT-5.6 Luna | openai | 14.59 |
-| 17 | Mistral Large 4 | mistral | 14.59 |
+| 16 | Mistral Large 4 | mistral | 14.59 |
+| 17 | GPT-5.6 Luna | openai | 14.59 |
 | 18 | MiniMax M3.1 Flash | minimax | 14.51 |
 | 19 | Gemini 1.5 Pro | google | 13.8 |
 | 20 | Qwen3.8 Omni Flash | qwen | 13.8 |
@@ -988,10 +988,10 @@
 | 26 | GPT-5.3 Codex | openai | 11.46 |
 | 27 | Grok 4.7 | xai | 11.32 |
 | 28 | Claude Opus 4.8 | anthropic | 10.22 |
-| 29 | Gemini 1.5 Flash | google | 9.89 |
-| 30 | Inkling | thinking-machines | 9.89 |
-| 31 | Granite 3.3 8B Base | ibm | 9.56 |
-| 32 | Granite 3.3 8B Instruct | ibm | 9.56 |
+| 29 | Inkling | thinking-machines | 9.89 |
+| 30 | Gemini 1.5 Flash | google | 9.89 |
+| 31 | Granite 3.3 8B Instruct | ibm | 9.56 |
+| 32 | Granite 3.3 8B Base | ibm | 9.56 |
 | 33 | Hy4 preview | tencent | 9.08 |
 | 34 | Claude Opus 4.6 | anthropic | 8.87 |
 | 35 | DeepSeek-V4-Flash-0731 | deepseek | 7.89 |
@@ -1007,13 +1007,13 @@
 | 45 | Seed 2.1 Turbo | bytedance | -1.12 |
 | 46 | Phi-4-multimodal-instruct | microsoft | -1.51 |
 | 47 | o1-mini | openai | -1.52 |
-| 48 | Qwen2.5-Omni-7B | qwen | -2.07 |
-| 49 | Gemini 1.5 Flash 8B | google | -2.07 |
+| 48 | Gemini 1.5 Flash 8B | google | -2.07 |
+| 49 | Qwen2.5-Omni-7B | qwen | -2.07 |
 | 50 | Kimi K2.5 | moonshotai | -6.29 |
 
 ## LLM Stats 综合榜 · 检索与联网
 - id: `llmstats_rank_search`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=search，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- 说明：LLM Stats TrueSkill 综合榜（category=search，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1070,7 +1070,7 @@
 
 ## LLM Stats 综合榜 · 空间推理
 - id: `llmstats_rank_spatial_reasoning`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=spatial_reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- 说明：LLM Stats TrueSkill 综合榜（category=spatial_reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1127,7 +1127,7 @@
 
 ## LLM Stats 综合榜 · 视频理解
 - id: `llmstats_rank_video`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=video，方法=trueskill，经 REST 获取）。原始返回 35 条，按模型名去重后 35 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- 说明：LLM Stats TrueSkill 综合榜（category=video，方法=trueskill，经 REST 获取）。原始返回 35 条，按模型名去重后 35 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1168,7 +1168,7 @@
 | 35 | Qwen3 VL 8B Instruct | qwen | 2.83 |
 
 ## LLM Stats 综合榜 · 生物学
-- id: `llmstats_rank_biology`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_biology`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=biology，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1206,8 +1206,8 @@
 | 31 | Inkling-Small | thinking-machines | 32.95 |
 | 32 | DeepSeek-V4.1-Flash | deepseek | 32.65 |
 | 33 | Hy4 preview | tencent | 32.24 |
-| 34 | Kimi K2.5 | moonshotai | 32.23 |
-| 35 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 32.23 |
+| 34 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 32.23 |
+| 35 | Kimi K2.5 | moonshotai | 32.23 |
 | 36 | Qwen3.6 Plus | qwen | 32.12 |
 | 37 | Particle-1 | particle-ai | 31.9 |
 | 38 | Hy3 | tencent | 31.69 |
@@ -1226,7 +1226,7 @@
 
 ## LLM Stats 综合榜 · 物理学
 - id: `llmstats_rank_physics`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=physics，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- 说明：LLM Stats TrueSkill 综合榜（category=physics，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1282,7 +1282,7 @@
 | 50 | Qwen3.8-27B | qwen | 29.75 |
 
 ## LLM Stats 综合榜 · 结构化输出
-- id: `llmstats_rank_structured_output`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_structured_output`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=structured_output，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1302,8 +1302,8 @@
 | 13 | Ling 3.0 Flash | inclusionai | 24.51 |
 | 14 | Qwen3.5-35B-A3B | qwen | 24.46 |
 | 15 | Claude 3.7 Sonnet | anthropic | 24.44 |
-| 16 | Qwen3 VL 235B A22B Thinking | qwen | 24.36 |
-| 17 | Qwen3-235B-A22B-Thinking-2507 | qwen | 24.36 |
+| 16 | Qwen3-235B-A22B-Thinking-2507 | qwen | 24.36 |
+| 17 | Qwen3 VL 235B A22B Thinking | qwen | 24.36 |
 | 18 | Qwen3.8-27B | qwen | 24.02 |
 | 19 | GLM-4.5 | zai-org | 23.71 |
 | 20 | MAI-Thinking-1 | microsoft | 23.54 |
@@ -1340,7 +1340,7 @@
 
 ## LLM Stats 综合榜 · 创造力
 - id: `llmstats_rank_creativity`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=creativity，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- 说明：LLM Stats TrueSkill 综合榜（category=creativity，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1396,7 +1396,7 @@
 
 ## LLM Stats 综合榜 · 经济学
 - id: `llmstats_rank_economics`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=economics，方法=trueskill，经 REST 获取）。原始返回 40 条，按模型名去重后 40 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- 说明：LLM Stats TrueSkill 综合榜（category=economics，方法=trueskill，经 REST 获取）。原始返回 40 条，按模型名去重后 40 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1442,7 +1442,7 @@
 | 40 | Qwen3.5-0.8B | qwen | -8.18 |
 
 ## LLM Stats 综合榜 · 图像转文字（OCR/VQA）
-- id: `llmstats_rank_image_to_text`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_image_to_text`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=image_to_text，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1487,8 +1487,8 @@
 | 38 | Nova Pro | amazon | 16.43 |
 | 39 | DeepSeek VL2 | deepseek | 16.0 |
 | 40 | Qwen3.6-35B-A3B | qwen | 15.84 |
-| 41 | DeepSeek VL2 Small | deepseek | 15.28 |
-| 42 | LFM2.5-VL-3B | liquid | 15.28 |
+| 41 | LFM2.5-VL-3B | liquid | 15.28 |
+| 42 | DeepSeek VL2 Small | deepseek | 15.28 |
 | 43 | Phi-4-multimodal-instruct | microsoft | 14.98 |
 | 44 | Grok-2 mini | xai | 13.84 |
 | 45 | Nova 2 Omni | amazon | 13.67 |
@@ -1500,7 +1500,7 @@
 
 ## LLM Stats 综合榜 · 视觉定位
 - id: `llmstats_rank_grounding`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=grounding，方法=trueskill，经 REST 获取）。原始返回 47 条，按模型名去重后 47 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- 说明：LLM Stats TrueSkill 综合榜（category=grounding，方法=trueskill，经 REST 获取）。原始返回 47 条，按模型名去重后 47 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1554,7 +1554,7 @@
 
 ## LLM Stats 综合榜 · 前端开发
 - id: `llmstats_rank_frontend_development`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=frontend_development，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
+- 说明：LLM Stats TrueSkill 综合榜（category=frontend_development，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1610,7 +1610,7 @@
 | 50 | Qwen3.6-35B-A3B | qwen | 17.6 |
 
 ## LLM Stats 基准榜 · SWE-Bench Verified
-- id: `llmstats_bench_swe_bench_verified`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_swe_bench_verified`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=swe-bench-verified，全站 372 条，本次取回 372 条，按模型名去重后 123 个模型，本表取前 123）。与 HF 官方榜 official_swe-bench-swe-bench-verified 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1740,7 +1740,7 @@
 | 123 | GPT-4o mini | openai | 8.7 |
 
 ## LLM Stats 基准榜 · SWE-Bench Pro
-- id: `llmstats_bench_swe_bench_pro`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_swe_bench_pro`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=swe-bench-pro，全站 192 条，本次取回 192 条，按模型名去重后 64 个模型，本表取前 64）。与 HF 官方榜 scaleai-swe-bench-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1811,7 +1811,7 @@
 | 64 | IBM Granite 4.2 8B | ibm | 19.11 |
 
 ## LLM Stats 基准榜 · SWE-Bench Multilingual
-- id: `llmstats_bench_swe_bench_multilingual`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_swe_bench_multilingual`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=swe-bench-multilingual，全站 104 条，本次取回 104 条，按模型名去重后 51 个模型，本表取前 51）。与 HF 官方榜 swe-bench-multilingual 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1869,7 +1869,7 @@
 | 51 | LFM3-1.7B | liquid | 23.0 |
 
 ## LLM Stats 基准榜 · Terminal-Bench 2.1
-- id: `llmstats_bench_terminal_bench_2_1`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_terminal_bench_2_1`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=terminal-bench-2.1，全站 224 条，本次取回 224 条，按模型名去重后 56 个模型，本表取前 56）。与 HF 官方榜 harborframework-terminal-bench-2-1 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1932,7 +1932,7 @@
 | 56 | LFM3-1.7B | liquid | 12.92 |
 
 ## LLM Stats 基准榜 · DeepSWE 1.1
-- id: `llmstats_bench_deepswe_1_1`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_deepswe_1_1`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=deepswe-1.1，全站 112 条，本次取回 112 条，按模型名去重后 54 个模型，本表取前 54）。与 HF 官方榜 datacurve-deep-swe 同族。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1993,7 +1993,7 @@
 | 54 | Gemini 3.1 Pro | google | 12.0 |
 
 ## LLM Stats 基准榜 · LiveCodeBench v6
-- id: `llmstats_bench_livecodebench_v6`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_livecodebench_v6`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=livecodebench-v6，全站 138 条，本次取回 138 条，按模型名去重后 69 个模型，本表取前 69）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2069,7 +2069,7 @@
 | 69 | Kimi K2 Base | moonshotai | 26.3 |
 
 ## LLM Stats 基准榜 · HumanEval
-- id: `llmstats_bench_humaneval`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_humaneval`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=humaneval，全站 132 条，本次取回 132 条，按模型名去重后 65 个模型，本表取前 65）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2141,7 +2141,7 @@
 | 65 | Ministral 8B Instruct | mistral | 34.8 |
 
 ## LLM Stats 基准榜 · GPQA
-- id: `llmstats_bench_gpqa`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_gpqa`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=gpqa，全站 325 条，本次取回 1325 条，按模型名去重后 257 个模型，本表取前 257）。与 HF 官方榜 idavidrein-gpqa 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2405,7 +2405,7 @@
 | 257 | Qwen3.5-0.8B | qwen | 11.9 |
 
 ## LLM Stats 基准榜 · MMLU-Pro
-- id: `llmstats_bench_mmlu_pro`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_mmlu_pro`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=mmlu-pro，全站 490 条，本次取回 990 条，按模型名去重后 139 个模型，本表取前 139）。与 HF 官方榜 tiger-lab-mmlu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2551,7 +2551,7 @@
 | 139 | Gemma 3 1B | google | 14.7 |
 
 ## LLM Stats 基准榜 · MMLU
-- id: `llmstats_bench_mmlu`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_mmlu`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=mmlu，全站 224 条，本次取回 724 条，按模型名去重后 100 个模型，本表取前 100）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2658,7 +2658,7 @@
 | 100 | ERNIE 4.5 | baidu | 41.9 |
 
 ## LLM Stats 基准榜 · AIME 2025
-- id: `llmstats_bench_aime_2025`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aime_2025`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aime-2025，全站 246 条，本次取回 246 条，按模型名去重后 120 个模型，本表取前 120）。HF 侧为 MathArena 口径，可交叉。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2785,7 +2785,7 @@
 | 120 | Gemma 3n E2B Instructed | google | 6.7 |
 
 ## LLM Stats 基准榜 · AIME 2026
-- id: `llmstats_bench_aime_2026`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aime_2026`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aime-2026，全站 56 条，本次取回 56 条，按模型名去重后 28 个模型，本表取前 28）。与 HF 官方榜 matharena-aime-2026 同赛事。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2820,7 +2820,7 @@
 | 28 | Gemma 4 E2B | google | 37.5 |
 
 ## LLM Stats 基准榜 · Humanity's Last Exam
-- id: `llmstats_bench_humanity_s_last_exam`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_humanity_s_last_exam`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=humanity's-last-exam，全站 354 条，本次取回 354 条，按模型名去重后 117 个模型，本表取前 117）。与 HF 官方榜 cais-hle 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2944,7 +2944,7 @@
 | 117 | GPT-4.1 mini | openai | 3.7 |
 
 ## LLM Stats 基准榜 · MMMU-Pro
-- id: `llmstats_bench_mmmu_pro`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_mmmu_pro`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=mmmu-pro，全站 304 条，本次取回 304 条，按模型名去重后 76 个模型，本表取前 76）。与 HF 官方榜 mmmu-mmmu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3027,7 +3027,7 @@
 | 76 | LFM2.5-VL-3B | liquid | 30.5 |
 
 ## LLM Stats 基准榜 · MATH
-- id: `llmstats_bench_math`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_math`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=math，全站 142 条，本次取回 142 条，按模型名去重后 68 个模型，本表取前 68）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3102,7 +3102,7 @@
 | 68 | ERNIE 4.5 | baidu | 12.4 |
 
 ## LLM Stats 基准榜 · BFCL v4（函数调用）
-- id: `llmstats_bench_bfcl_v4`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_bfcl_v4`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=bfcl-v4，全站 48 条，本次取回 48 条，按模型名去重后 24 个模型，本表取前 24）。★补缺口：HF 侧无含分数的函数调用官方榜。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3133,7 +3133,7 @@
 | 24 | Qwen3.5-0.8B | qwen | 25.3 |
 
 ## LLM Stats 基准榜 · tau2-bench Retail
-- id: `llmstats_bench_tau2_retail`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_tau2_retail`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=tau2-retail，全站 84 条，本次取回 84 条，按模型名去重后 28 个模型，本表取前 28）。★补缺口：工具调用 Agent 真实场景。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3168,7 +3168,7 @@
 | 28 | Nemotron 3 Nano (30B A3B) | nvidia | 56.9 |
 
 ## LLM Stats 基准榜 · tau3-bench Banking
-- id: `llmstats_bench_tau3_banking`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_tau3_banking`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=tau3-banking，全站 63 条，本次取回 63 条，按模型名去重后 21 个模型，本表取前 21）。★补缺口：金融域工具调用 Agent。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3196,7 +3196,7 @@
 | 21 | LFM2.5-2.6B | liquid | 5.67 |
 
 ## LLM Stats 基准榜 · Arena-Hard v2
-- id: `llmstats_bench_arena_hard_v2`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_arena_hard_v2`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=arena-hard-v2，全站 76 条，本次取回 76 条，按模型名去重后 19 个模型，本表取前 19）。与 HF LMArena 偏好榜口径互补。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3222,7 +3222,7 @@
 | 19 | IBM Granite 4.2 3B | ibm | 34.96 |
 
 ## LLM Stats 基准榜 · ARC-AGI v2
-- id: `llmstats_bench_arc_agi_v2`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_arc_agi_v2`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=arc-agi-v2，全站 57 条，本次取回 57 条，按模型名去重后 19 个模型，本表取前 19）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3248,7 +3248,7 @@
 | 19 | Seed 2.0 Mini | bytedance | 1.5 |
 
 ## LLM Stats 基准榜 · Toolathlon（工具编排）
-- id: `llmstats_bench_toolathlon`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_toolathlon`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=toolathlon，全站 126 条，本次取回 126 条，按模型名去重后 41 个模型，本表取前 41）。与 HF 官方榜 hkust-nlp-toolathlon 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3296,7 +3296,7 @@
 | 41 | Qwen3 Max Thinking | qwen | 18.8 |
 
 ## LLM Stats 基准榜 · Terminal-Bench 2.0
-- id: `llmstats_bench_terminal_bench_2`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_terminal_bench_2`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=terminal-bench-2，全站 212 条，本次取回 212 条，按模型名去重后 52 个模型，本表取前 52）。与 HF 官方榜 harborframework-terminal-bench-2-0 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3355,7 +3355,7 @@
 | 52 | Qwen3 Max Thinking | qwen | 22.5 |
 
 ## LLM Stats 基准榜 · ScreenSpot Pro（GUI 定位）
-- id: `llmstats_bench_screenspot_pro`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_screenspot_pro`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=screenspot-pro，全站 108 条，本次取回 108 条，按模型名去重后 27 个模型，本表取前 27）。与 HF 官方榜 likaixin-screenspot-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3389,7 +3389,7 @@
 | 27 | Qwen2.5 VL 7B Instruct | qwen | 29.0 |
 
 ## LLM Stats 基准榜 · GSM8K
-- id: `llmstats_bench_gsm8k`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_gsm8k`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=gsm8k，全站 96 条，本次取回 96 条，按模型名去重后 47 个模型，本表取前 47）。与 HF 官方榜 openai-gsm8k 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3443,7 +3443,7 @@
 | 47 | ERNIE 4.5 | baidu | 25.2 |
 
 ## LLM Stats 基准榜 · MMMU
-- id: `llmstats_bench_mmmu`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_mmmu`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=mmmu，全站 330 条，本次取回 330 条，按模型名去重后 66 个模型，本表取前 66）。与 HF MMMU-Pro 同族（不同拆分）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3516,7 +3516,7 @@
 | 66 | GPT-3.5 Turbo | openai | 0.0 |
 
 ## LLM Stats 基准榜 · BrowseComp（联网检索）
-- id: `llmstats_bench_browsecomp`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_browsecomp`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=browsecomp，全站 228 条，本次取回 228 条，按模型名去重后 75 个模型，本表取前 75）。★补缺口：HF 侧只有 Search 偏好榜，无客观检索分。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3598,7 +3598,7 @@
 | 75 | DeepSeek-R1-0528 | deepseek | 8.9 |
 
 ## LLM Stats 基准榜 · MCP Atlas（MCP 工具生态）
-- id: `llmstats_bench_mcp_atlas`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_mcp_atlas`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=mcp-atlas，全站 172 条，本次取回 172 条，按模型名去重后 43 个模型，本表取前 43）。★补缺口：MCP 工具调用专榜，HF 侧无。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3648,7 +3648,7 @@
 | 43 | Nova 2 Lite | amazon | 24.6 |
 
 ## LLM Stats 基准榜 · OSWorld-Verified（GUI Agent）
-- id: `llmstats_bench_osworld_verified`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_osworld_verified`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=osworld-verified，全站 112 条，本次取回 112 条，按模型名去重后 28 个模型，本表取前 28）。★补缺口：整机 GUI 操作 Agent。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3683,7 +3683,7 @@
 | 28 | GPT-5.4 nano | openai | 39.0 |
 
 ## LLM Stats 基准榜 · tau2-bench Telecom
-- id: `llmstats_bench_tau2_telecom`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_tau2_telecom`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=tau2-telecom，全站 111 条，本次取回 111 条，按模型名去重后 37 个模型，本表取前 37）。tau2 家族补充（retail/airline/telecom 三域）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3727,7 +3727,7 @@
 | 37 | Qwen3-Next-80B-A3B-Instruct | qwen | 13.2 |
 
 ## LLM Stats 基准榜 · SciCode（科学计算代码）
-- id: `llmstats_bench_scicode`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_scicode`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=scicode，全站 222 条，本次取回 222 条，按模型名去重后 37 个模型，本表取前 37）。★补缺口：科研代码生成。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3771,7 +3771,7 @@
 | 37 | IBM Granite 4.2 3B | ibm | 24.11 |
 
 ## LLM Stats 基准榜 · Aider-Polyglot（多语言代码编辑）
-- id: `llmstats_bench_aider_polyglot`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aider_polyglot`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aider-polyglot，全站 44 条，本次取回 44 条，按模型名去重后 22 个模型，本表取前 22）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3800,7 +3800,7 @@
 | 22 | GPT-4.1 nano | openai | 9.8 |
 
 ## LLM Stats 基准榜 · SuperGPQA（跨学科专家题）
-- id: `llmstats_bench_supergpqa`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_supergpqa`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=supergpqa，全站 333 条，本次取回 333 条，按模型名去重后 37 个模型，本表取前 37）。比 GPQA 更广的学科覆盖。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3844,7 +3844,7 @@
 | 37 | Qwen3.5-0.8B | qwen | 21.3 |
 
 ## LLM Stats 基准榜 · MMLU-Redux
-- id: `llmstats_bench_mmlu_redux`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_mmlu_redux`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=mmlu-redux，全站 200 条，本次取回 200 条，按模型名去重后 48 个模型，本表取前 48）。MMLU 数据修正版（对照 mmlu）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3899,7 +3899,7 @@
 | 48 | ERNIE 4.5 | baidu | 43.2 |
 
 ## LLM Stats 基准榜 · AIME 2024
-- id: `llmstats_bench_aime_2024`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aime_2024`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aime-2024，全站 108 条，本次取回 108 条，按模型名去重后 52 个模型，本表取前 52）。与 AIME 2025/2026 构成时间序列。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3958,7 +3958,7 @@
 | 52 | GPT-4o | openai | 13.1 |
 
 ## LLM Stats 基准榜 · LiveBench（动态更新）
-- id: `llmstats_bench_livebench`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_livebench`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=livebench，全站 114 条，本次取回 114 条，按模型名去重后 38 个模型，本表取前 38）。抗污染动态基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4003,7 +4003,7 @@
 | 38 | Qwen2.5-Omni-7B | qwen | 29.6 |
 
 ## LLM Stats 基准榜 · SimpleQA（事实性）
-- id: `llmstats_bench_simpleqa`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_simpleqa`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=simpleqa，全站 141 条，本次取回 141 条，按模型名去重后 44 个模型，本表取前 44）。★补缺口：短事实问答准确率。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4054,7 +4054,7 @@
 | 44 | ERNIE 4.5 | baidu | 1.8 |
 
 ## LLM Stats 基准榜 · IFEval（指令遵循）
-- id: `llmstats_bench_ifeval`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_ifeval`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=ifeval，全站 284 条，本次取回 284 条，按模型名去重后 71 个模型，本表取前 71）。★补缺口：可验证指令遵循（HF 侧仅偏好切片）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4132,7 +4132,7 @@
 | 71 | Qwen3.5-0.8B | qwen | 44.0 |
 
 ## LLM Stats 基准榜 · CharXiv-R（图表推理）
-- id: `llmstats_bench_charxiv_r`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_charxiv_r`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=charxiv-r，全站 192 条，本次取回 192 条，按模型名去重后 64 个模型，本表取前 64）。★补缺口：论文图表理解。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4203,7 +4203,7 @@
 | 64 | Qwen3 VL 4B Instruct | qwen | 39.7 |
 
 ## LLM Stats 基准榜 · AA-LCR（长上下文推理）
-- id: `llmstats_bench_aa_lcr`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aa_lcr`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aa-lcr，全站 64 条，本次取回 64 条，按模型名去重后 32 个模型，本表取前 32）。★补缺口：长上下文客观评测。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4242,7 +4242,7 @@
 | 32 | Qwen3.5-0.8B | qwen | 4.7 |
 
 ## LLM Stats 基准榜 · Finance Agent v2（金融 Agent）
-- id: `llmstats_bench_finance_agent_v2`；日期：2026-11-12；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_finance_agent_v2`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=finance-agent-v2，全站 84 条，本次取回 84 条，按模型名去重后 28 个模型，本表取前 28）。★金融域 Agent 专榜。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |

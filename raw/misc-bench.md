@@ -1,7 +1,7 @@
 # misc-bench — 嵌入/检索与其他专项能力榜单 Top 30
 
 - group: `misc-bench`
-- 生成时间: 2026-11-13T01:11:03+08:00
+- 生成时间: 2026-11-13T23:01:25+08:00
 - 数据表数: 5；失败来源数: 7
 
 ## 总览
@@ -21,7 +21,7 @@
 - **指标**: Mean task score (0-100)
 - **数据日期 (as_of)**: 2026-11-07
 - **行数**: 257
-- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1016 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。
+- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1020 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -105,7 +105,7 @@
 | 78 | manu/bge-m3-custom-fr | manu | 45.08 | n_tasks=152; scope=eng-Latn tasks |
 | 79 | codefuse-ai/F2LLM-v2-330M | codefuse-ai | 45.07 | n_tasks=243; scope=eng-Latn tasks |
 | 80 | Salesforce/SFR-Embedding-Mistral | Salesforce | 44.99 | n_tasks=216; scope=eng-Latn tasks |
-| 81 | intfloat/multilingual-e5-small | intfloat | 44.98 | n_tasks=520; scope=eng-Latn tasks |
+| 81 | intfloat/multilingual-e5-small | intfloat | 44.95 | n_tasks=524; scope=eng-Latn tasks |
 | 82 | jinaai/jina-clip-v1 | jinaai | 44.89 | n_tasks=136; scope=eng-Latn tasks |
 | 83 | BidirLM/BidirLM-Omni-2.5B-Embedding | BidirLM | 44.85 | n_tasks=339; scope=eng-Latn tasks |
 | 84 | google/siglip-base-patch16-224 | google | 44.79 | n_tasks=181; scope=eng-Latn tasks |
@@ -143,7 +143,7 @@
 | 116 | jinaai/jina-embeddings-v5-omni-nano | jinaai | 40.64 | n_tasks=513; scope=eng-Latn tasks |
 | 117 | HIT-TMG/KaLM-embedding-multilingual-mini-v1 | HIT-TMG | 40.52 | n_tasks=186; scope=eng-Latn tasks |
 | 118 | google/embeddinggemma-300m | google | 40.48 | n_tasks=237; scope=eng-Latn tasks |
-| 119 | mteb/baseline-bm25s | mteb | 40.43 | n_tasks=260; scope=eng-Latn tasks |
+| 119 | mteb/baseline-bm25s | mteb | 40.37 | n_tasks=264; scope=eng-Latn tasks |
 | 120 | Cohere/Cohere-embed-multilingual-light-v3.0 | Cohere | 39.76 | n_tasks=165; scope=eng-Latn tasks |
 | 121 | google/embeddinggemma-2 | google | 39.44 | n_tasks=167; scope=eng-Latn tasks |
 | 122 | openai/clip-vit-base-patch32 | openai | 39.23 | n_tasks=148; scope=eng-Latn tasks |
@@ -175,7 +175,7 @@
 | 148 | nvidia/NV-Embed-v1 | nvidia | 29.49 | n_tasks=154; scope=eng-Latn tasks |
 | 149 | Salesforce/blip-image-captioning-large | Salesforce | 28.92 | n_tasks=126; scope=eng-Latn tasks |
 | 150 | openai/text-embedding-3-small | openai | 28.52 | n_tasks=191; scope=eng-Latn tasks |
-| 151 | sentence-transformers/static-similarity-mrl-multilingual-v1 | sentence-transformers | 27.99 | n_tasks=346; scope=eng-Latn tasks |
+| 151 | sentence-transformers/static-similarity-mrl-multilingual-v1 | sentence-transformers | 27.97 | n_tasks=350; scope=eng-Latn tasks |
 | 152 | ibm-granite/granite-embedding-97m-multilingual-r2 | ibm-granite | 27.86 | n_tasks=187; scope=eng-Latn tasks |
 | 153 | Omartificial-Intelligence-Space/Arabic-MiniLM-L12-v2-all-nli-triplet | Omartificial-Intelligence-Space | 27.37 | n_tasks=170; scope=eng-Latn tasks |
 | 154 | sergeyzh/LaBSE-ru-turbo | sergeyzh | 27.03 | n_tasks=168; scope=eng-Latn tasks |
@@ -183,7 +183,7 @@
 | 156 | cointegrated/LaBSE-en-ru | cointegrated | 25.28 | n_tasks=168; scope=eng-Latn tasks |
 | 157 | hotchpotch/bekko-static-embedding-v1 | hotchpotch | 24.87 | n_tasks=126; scope=eng-Latn tasks |
 | 158 | McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse | McGill-NLP | 24.44 | n_tasks=141; scope=eng-Latn tasks |
-| 159 | minishlab/potion-multilingual-128M | minishlab | 23.7 | n_tasks=342; scope=eng-Latn tasks |
+| 159 | minishlab/potion-multilingual-128M | minishlab | 23.69 | n_tasks=346; scope=eng-Latn tasks |
 | 160 | sergeyzh/rubert-tiny-turbo | sergeyzh | 23.52 | n_tasks=292; scope=eng-Latn tasks |
 | 161 | mongodb/voyage-large-2-instruct | mongodb | 23.07 | n_tasks=128; scope=eng-Latn tasks |
 | 162 | NovaSearch/stella_en_400M_v5 | NovaSearch | 22.73 | n_tasks=205; scope=eng-Latn tasks |
@@ -281,7 +281,7 @@
 | 254 | ai-forever/sbert_large_nlu_ru | ai-forever | 2.12 | n_tasks=168; scope=eng-Latn tasks |
 | 255 | Jaume/gemma-2b-embeddings | Jaume | 1.88 | n_tasks=148; scope=eng-Latn tasks |
 | 256 | malenia1/ternary-weight-embedding | malenia1 | 1.72 | n_tasks=166; scope=eng-Latn tasks |
-| 257 | mteb/baseline-random-encoder | mteb | 0.75 | n_tasks=105; scope=eng-Latn tasks |
+| 257 | mteb/baseline-random-encoder | mteb | 0.75 | n_tasks=109; scope=eng-Latn tasks |
 
 ## 2. 文本检索（MTEB Retrieval 任务均值）
 
@@ -290,7 +290,7 @@
 - **指标**: Mean retrieval score (0-100)
 - **数据日期 (as_of)**: 2026-11-07
 - **行数**: 372
-- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 467 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。
+- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 471 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -437,7 +437,7 @@
 | 141 | HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1 | HIT-TMG | 56.78 | n_tasks=75; scope=Retrieval tasks (all languages) |
 | 142 | vidore/colpali-v1.3 | vidore | 56.45 | n_tasks=65; scope=Retrieval tasks (all languages) |
 | 143 | HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v2 | HIT-TMG | 56.43 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 144 | intfloat/multilingual-e5-small | intfloat | 56.22 | n_tasks=216; scope=Retrieval tasks (all languages) |
+| 144 | intfloat/multilingual-e5-small | intfloat | 56.07 | n_tasks=220; scope=Retrieval tasks (all languages) |
 | 145 | Alibaba-NLP/gme-Qwen2-VL-7B-Instruct | Alibaba-NLP | 56.03 | n_tasks=22; scope=Retrieval tasks (all languages) |
 | 146 | infgrad/Jasper-Token-Compression-600M | infgrad | 55.82 | n_tasks=74; scope=Retrieval tasks (all languages) |
 | 147 | eagerworks/eager-embed-v1 | eagerworks | 55.8 | n_tasks=22; scope=Retrieval tasks (all languages) |
@@ -490,14 +490,14 @@
 | 194 | microsoft/xclip-large-patch14 | microsoft | 39.47 | n_tasks=24; scope=Retrieval tasks (all languages) |
 | 195 | MCINext/Hakim | MCINext | 39.15 | n_tasks=27; scope=Retrieval tasks (all languages) |
 | 196 | athrael-soju/BiUltraVBERT | athrael-soju | 38.82 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 197 | mteb/baseline-bm25s | mteb | 38.73 | n_tasks=208; scope=Retrieval tasks (all languages) |
-| 198 | PartAI/Tooka-SBERT-V2-Large | PartAI | 38.72 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 197 | PartAI/Tooka-SBERT-V2-Large | PartAI | 38.72 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 198 | mteb/baseline-bm25s | mteb | 38.68 | n_tasks=212; scope=Retrieval tasks (all languages) |
 | 199 | yibinlei/LENS-d8000 | yibinlei | 38.2 | n_tasks=22; scope=Retrieval tasks (all languages) |
 | 200 | PartAI/Tooka-SBERT-V2-Small | PartAI | 37.86 | n_tasks=27; scope=Retrieval tasks (all languages) |
 | 201 | yibinlei/LENS-d4000 | yibinlei | 37.32 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 202 | minishlab/potion-multilingual-128M | minishlab | 37.24 | n_tasks=200; scope=Retrieval tasks (all languages) |
+| 202 | minishlab/potion-multilingual-128M | minishlab | 37.15 | n_tasks=204; scope=Retrieval tasks (all languages) |
 | 203 | sentence-transformers/sentence-t5-base | sentence-transformers | 37.15 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 204 | sentence-transformers/static-similarity-mrl-multilingual-v1 | sentence-transformers | 37.03 | n_tasks=202; scope=Retrieval tasks (all languages) |
+| 204 | sentence-transformers/static-similarity-mrl-multilingual-v1 | sentence-transformers | 36.93 | n_tasks=206; scope=Retrieval tasks (all languages) |
 | 205 | MCINext/Hakim-small | MCINext | 36.89 | n_tasks=27; scope=Retrieval tasks (all languages) |
 | 206 | Cohere/Cohere-embed-english-v3.0 | Cohere | 35.72 | n_tasks=66; scope=Retrieval tasks (all languages) |
 | 207 | BAAI/bge-base-en | BAAI | 35.12 | n_tasks=30; scope=Retrieval tasks (all languages) |
@@ -665,7 +665,7 @@
 | 369 | deepvk/deberta-v1-base | deepvk | 2.44 | n_tasks=69; scope=Retrieval tasks (all languages) |
 | 370 | lyrebird/wav2clip | lyrebird | 2.22 | n_tasks=36; scope=Retrieval tasks (all languages) |
 | 371 | laion/larger_clap_music | laion | 2.07 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 372 | mteb/baseline-random-encoder | mteb | 0.9 | n_tasks=34; scope=Retrieval tasks (all languages) |
+| 372 | mteb/baseline-random-encoder | mteb | 0.91 | n_tasks=38; scope=Retrieval tasks (all languages) |
 
 ## 3. 表格机器学习（TabArena Elo）
 
