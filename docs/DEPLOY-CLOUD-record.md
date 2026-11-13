@@ -242,7 +242,7 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
 - 资源：`free -h` used **761→716Mi**（free 95→140Mi；系统级差异含缓存，未做容器级 stats 快照）；`docker system df` images 1.928GB（3 个 llm 历史镜像保留回滚）
 - 回滚（未执行）：如需恢复 tmeet，先从本地/备份 `docker load` tmeet 镜像，再在 `/opt/tmeet-ui` 执行 `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`，最后恢复 Funnel 根 `sudo tailscale funnel --bg --yes http://127.0.0.1:8787`；文件目录未删
 
-## 15. R17 云端同步（cross/about 提速 + keep-alive + win_models，2026-11-13 15:40 CST）
+## 16. R17 云端同步（cross/about 提速 + keep-alive + win_models，2026-11-13 15:40 CST）
 
 - 代码：本机 HEAD `fc8ec1e`（含 `d849a90` 两页去全量 gate、`4844874` win_models、`fc8ec1e` HTTP/1.1 keep-alive）
 - 构建：`uv run build_ui_data.py --split` → core **1,650,709 B** + **318** chunks；`docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261113-fc8ec1e`，`docker save` tar **157.7MB**，SHA256 `91EEE2E7...581B451`
@@ -252,3 +252,17 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
   - 本次链路实测较慢（core gzip **286,431 B / 7.9s**，单 chunk 3.6–5.5s），属公网链路带宽（约 36KB/s）而非代码；load ~14s，其中分片请求为默认能力页首屏所需
   - console **0 errors / 0 warnings**
 - 本地已恢复全量 `ui/data.js`（8,677,150 B），8765 不受影响；云端旧镜像 `ec32fc9` 保留可回滚（改 `.env` 后 `up -d --force-recreate`）
+
+## 17. R17b 入口自愈 + fail-closed 切换（2026-11-13 17:15 CST）
+
+- 代码：HEAD `ad90242`（`fix(ui): 入口补末尾斜杠自愈 + 写入口 fail-closed`）；QA 报告 `03dda00`
+- 构建：`uv run build_ui_data.py --split` → core **1,650,709 B** + **318** chunks；`docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261113-ad90242`；`docker save` tar **157.67MB**，SHA256 `08CEF2F9AF8AFC1D8CC3D7BD70DE4B395769071C4F9DD3D216B0CE1C24F24B64`
+- 部署：`scp` → 服务器 SHA 一致 → `docker load` → `/opt/llm-rankings/.env` 切 tag → `docker compose up -d --force-recreate` → 容器 **Up (healthy)**，`127.0.0.1:8765`
+- 镜像内：core `1,650,709 B`、chunks `318`、`index.html` 含入口自愈脚本（`location.replace`）
+- 公网真机（Playwright，Funnel HTTPS）：
+  - `https://…/llm-rankings?x=1#tab=model&win=3` → 自动变 `/llm-rankings/?x=1#tab=model&win=3`，**search + hash 保留**；`data.js` 与 `api/ping` 均 200
+  - `#btnUpdate` `display:none`、`body.can-write=false`（fail-closed）；318 表渲染；console **0 errors / 0 warnings**
+  - `#tab=cross&win=3`：**5 个 chunks**、load **1,597ms**、覆盖度区渲染、console 0
+  - `#tab=about&win=3`：**5 个 chunks**、load **1,119ms**、不同模型 **2,750**、console 0
+- 只读断言：`/api/ping` 200 `readonly:true`、`/api/status` 404、匿名 `POST /api/update` 404、`/serve_ui.py` 404；chunk `data/rows/arena_agent.js` 200；根 `/` 404（tmeet 已撤下）
+- 回滚：旧镜像 `cloud-20261113-fc8ec1e` / `ec32fc9` 等保留，改 `.env` 后 `docker compose up -d --force-recreate` 即回
