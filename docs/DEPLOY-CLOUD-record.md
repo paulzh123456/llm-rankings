@@ -226,3 +226,18 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
 - 公网断言：`/` 200；`/llm-rankings/` 200；`/api/ping` 200 `readonly:true`；`/api/status` 404；`POST /api/update` 404；`/data.js` 200；`/serve_ui.py`、`/README.md` 404
 - **公网真实首屏**（Playwright，Funnel HTTPS）：`responseStart 118ms`、`DOMContentLoaded 210ms`、`loadEvent 876ms`；core transfer **286,412 B**，初始 **5** 个 chunk transfer 合计 **69,071 B**，`rowsSplit=true`、`tables=318`、console **0 errors / 0 warnings**
 - Funnel 未改动：`/` → tmeet 8787，`/llm-rankings` → 8765；旧镜像 `cloud-20261112-39bd649` 保留作回滚
+
+## 15. tmeet-UI 云端撤下（2026-11-13 09:30 CST）
+
+用户明确授权：只清理云端容器/镜像与 Funnel 根路径指向；本地及云端文件目录保留。
+
+- 撤下前：`tmeet-ui` 容器 Up 8 days (healthy)，`tmeet-ui:latest` 457MB；Funnel `/` → `127.0.0.1:8787`、`/llm-rankings` → `127.0.0.1:8765`；`free -h` used 761Mi / free 95Mi；`/opt/tmeet-ui` 文件数 70、980K
+- 操作：
+  - `cd /opt/tmeet-ui && docker compose -f docker-compose.yml -f docker-compose.prod.yml down` → 容器/网络移除
+  - `docker rmi tmeet-ui:latest` → `Untagged` / `Deleted`
+  - `sudo tailscale serve --set-path / off` → 仅移除根 handler，保留 `/llm-rankings`
+- 撤下后：`docker ps -a` 仅 `llm-rankings-ui`；`docker images` 仅 3 个 llm-rankings 镜像；`127.0.0.1:8787` 已释放；Funnel 仅 `|-- /llm-rankings proxy http://127.0.0.1:8765`
+- 公网：`https://algom.pogona-great.ts.net/` → **404**（无根 handler）；`/llm-rankings/` → **200**、`/api/ping` 200 readonly、`/api/status` 404、匿名 `POST /api/update` 404
+- 文件保留：`/opt/tmeet-ui` 仍存在，文件数 **70**（与撤下前一致），`data`/`tmeet-data` 目录存在且 mtime 未变
+- 资源：`free -h` used **761→716Mi**（free 95→140Mi；系统级差异含缓存，未做容器级 stats 快照）；`docker system df` images 1.928GB（3 个 llm 历史镜像保留回滚）
+- 回滚（未执行）：如需恢复 tmeet，先从本地/备份 `docker load` tmeet 镜像，再在 `/opt/tmeet-ui` 执行 `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`，最后恢复 Funnel 根 `sudo tailscale funnel --bg --yes http://127.0.0.1:8787`；文件目录未删
