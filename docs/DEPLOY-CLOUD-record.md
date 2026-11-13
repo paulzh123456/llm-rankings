@@ -241,3 +241,14 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
 - 文件保留：`/opt/tmeet-ui` 仍存在，文件数 **70**（与撤下前一致），`data`/`tmeet-data` 目录存在且 mtime 未变
 - 资源：`free -h` used **761→716Mi**（free 95→140Mi；系统级差异含缓存，未做容器级 stats 快照）；`docker system df` images 1.928GB（3 个 llm 历史镜像保留回滚）
 - 回滚（未执行）：如需恢复 tmeet，先从本地/备份 `docker load` tmeet 镜像，再在 `/opt/tmeet-ui` 执行 `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`，最后恢复 Funnel 根 `sudo tailscale funnel --bg --yes http://127.0.0.1:8787`；文件目录未删
+
+## 15. R17 云端同步（cross/about 提速 + keep-alive + win_models，2026-11-13 15:40 CST）
+
+- 代码：本机 HEAD `fc8ec1e`（含 `d849a90` 两页去全量 gate、`4844874` win_models、`fc8ec1e` HTTP/1.1 keep-alive）
+- 构建：`uv run build_ui_data.py --split` → core **1,650,709 B** + **318** chunks；`docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261113-fc8ec1e`，`docker save` tar **157.7MB**，SHA256 `91EEE2E7...581B451`
+- 传输：`scp` → 服务器 SHA256 一致 → `docker load`；`/opt/llm-rankings/.env` 的 `LLM_RANKINGS_IMAGE` 更新为新 tag → `docker compose up -d --force-recreate`；容器 **Up (healthy)**、`127.0.0.1:8765`
+- 验证（公网 `https://algom.pogona-great.ts.net/llm-rankings/`）：
+  - `#tab=cross&win=3` 与 `#tab=about&win=3` 均只发起 **5 个 rows chunk**（此前 318 个全量，约 56s）；数据总览实测 **39,048 行 / 2,750 个不同模型**，多源对照覆盖度文案正常渲染
+  - 本次链路实测较慢（core gzip **286,431 B / 7.9s**，单 chunk 3.6–5.5s），属公网链路带宽（约 36KB/s）而非代码；load ~14s，其中分片请求为默认能力页首屏所需
+  - console **0 errors / 0 warnings**
+- 本地已恢复全量 `ui/data.js`（8,677,150 B），8765 不受影响；云端旧镜像 `ec32fc9` 保留可回滚（改 `.env` 后 `up -d --force-recreate`）
