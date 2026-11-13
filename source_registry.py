@@ -16,8 +16,9 @@ extra 白名单 / 动态标题」收敛到一处，四个消费方只准从本�
 两层契约（ADR-001 §3.1）
 ------------------------
 * **第一层 · 文件级**：`raw/<group>.json` 的 schema（group / generated_at / source /
-  transport / tables / failed_sources），由各 fetcher 产出，由 build_report 的
-  REQUIRED_TABLE_KEYS 校验。本模块不参与。
+  transport / tables / failed_sources；可选 `degraded` / `degraded_tables` —— 部分表
+  本次未返回、沿用旧快照时由 fetcher 写 true + 表 id 列表），由各 fetcher 产出，由
+  build_report 的 REQUIRED_TABLE_KEYS 校验。本模块不参与。
 * **第二层 · 注册级**：本模块。只管**顺序 / 白名单 / 元数据**；
   数据存在性以 `raw/` 为准（缺失组 → 未交付警告，不报错）。
 

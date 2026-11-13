@@ -1,6 +1,8 @@
 {
   "group": "arena-media",
   "generated_at": "2026-11-13T22:59:52+08:00",
+  "degraded": false,
+  "degraded_tables": [],
   "tables": [
     {
       "category_id": "arena_vision_overall",

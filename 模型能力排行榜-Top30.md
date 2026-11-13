@@ -11675,6 +11675,7 @@
 
 ## 附录 B：数据校验告警（原样保留，未修正）
 
+- arena-text.json: degraded — 29 张表本次未返回，沿用上次快照（数据可用但非最新）
 - arena-text.json/arena_agent_tool_hallucination: rank 非 1..N 连续（前5个=[1, 2, 3, 4, 5]，共59行）
 - audio-bench.json/asr_multilingual: 23/30 行 score 为空（该行在来源榜单上无指标名次，请核对是否应保留）
 - openrouter.json/openrouter_price_catalog: 8/470 行 score 为空（该行在来源榜单上无指标名次，请核对是否应保留）

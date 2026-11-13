@@ -21,7 +21,8 @@
   [step] <id> | <pending|running|ok|warn|err> | <detail>
   __RESULT__ {json}
 
-退出码：重建步骤全部成功 → 0；否则 1。取数失败只记 warn（该组保留旧快照）。
+退出码：重建步骤全部成功 → 0；否则 1。取数失败只记 warn（该组保留旧快照）；
+部分表未返回时自动从抓取前快照补回，raw 标 `degraded` 且 step 升为 warn（不静默通过）。
 """
 
 from __future__ import annotations
@@ -111,10 +112,80 @@ def _data_fingerprint(unit) -> str:
     return h.hexdigest()
 
 
-def _record_source(key: str, unit, before: dict, ok: bool) -> str:
+def _unit_degraded(unit) -> list[str]:
+    """本单元产出的 raw 里被 fetcher 标为 degraded 的表 id（本次未返回、沿用旧快照）。"""
+    ids: list[str] = []
+    for f in _unit_raw_files(unit):
+        if not f.is_file():
+            continue
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001, S112
+            continue
+        if doc.get("degraded"):
+            ids.extend(str(x) for x in doc.get("degraded_tables") or [])
+    return ids
+
+
+def _snapshot_unit_raw(unit) -> dict[str, dict]:
+    """取数前快照本单元的 raw 文档（内存），用于部分失败时 per-table 补回。"""
+    snap: dict[str, dict] = {}
+    for f in _unit_raw_files(unit):
+        if not f.is_file():
+            continue
+        try:
+            snap[f.name] = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001, S112
+            continue
+    return snap
+
+
+def _restore_missing_tables(unit, snapshot: dict[str, dict]) -> list[str]:
+    """通用护栏（per-table）：fetcher 写回后若少了抓取前存在的表，从快照补回并标 degraded。
+
+    不依赖各 fetcher 自己实现保旧逻辑——单源部分失败（429 / config 消失 / 解析异常）
+    即使脚本退出 0，也不会缩表。补回的表 notes 标 degraded，raw 顶层写
+    `degraded=true` + `degraded_tables`；下轮 `result=degraded` 会重探。
+    """
+    kept: list[str] = []
+    for f in _unit_raw_files(unit):
+        old = snapshot.get(f.name)
+        if not old or not f.is_file():
+            continue
+        try:
+            new = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001, S112
+            continue
+        new_tables = list(new.get("tables") or [])
+        have = {t.get("category_id") for t in new_tables}
+        missing = [t for t in old.get("tables") or [] if t.get("category_id") not in have]
+        if not missing:
+            continue
+        ids: list[str] = []
+        for t in missing:
+            t = dict(t)
+            t["notes"] = (t.get("notes") or "").rstrip("。") + \
+                "｜本次抓取未返回该表，沿用上次快照（degraded）"
+            new_tables.append(t)
+            ids.append(str(t.get("category_id")))
+        new["tables"] = new_tables
+        new["degraded"] = True
+        new["degraded_tables"] = sorted(set(list(new.get("degraded_tables") or []) + ids))
+        f.write_text(json.dumps(new, ensure_ascii=False, indent=2), encoding="utf-8")
+        kept.extend(ids)
+    return kept
+
+
+def _record_source(key: str, unit, before: dict, ok: bool,
+                   degraded: list[str] | None = None) -> str:
     after = {f.name: _sha256_file(f) if f.is_file() else "" for f in _unit_raw_files(unit)}
     fingerprint = _data_fingerprint(unit)
-    result = "failed" if not ok else ("unchanged" if fingerprint == before.get("data_sha") else "changed")
+    if not ok:
+        result = "failed"
+    elif degraded:
+        result = "degraded"          # 部分表沿用旧快照：下一轮必须重探，不进入 min_interval 跳过
+    else:
+        result = "unchanged" if fingerprint == before.get("data_sha") else "changed"
     state = _read_state()
     state.setdefault("sources", {})[key] = {
         "last_run": datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -122,6 +193,7 @@ def _record_source(key: str, unit, before: dict, ok: bool) -> str:
         "raw": after,
         "data_sha": fingerprint,
         "min_interval_days": MIN_INTERVAL_DAYS,
+        "degraded_tables": degraded or [],
     }
     _write_state(state)
     return result
@@ -249,12 +321,20 @@ def main(argv: list[str] | None = None) -> int:
                 return key, {"ok": True, "detail": skip, "groups": list(unit.groups),
                              "skipped": True}, skip
             before = {"data_sha": _data_fingerprint(unit)}
+            snapshot = _snapshot_unit_raw(unit)
             emit(sid, "running", f"{unit.label}{covers} → {unit.fetcher}")
             ok, detail = run_script(unit.fetcher, unit.timeout)
-            result = _record_source(key, unit, before, ok)
+            restored = _restore_missing_tables(unit, snapshot)
+            degraded = _unit_degraded(unit)
+            result = _record_source(key, unit, before, ok, degraded)
             detail = f"{detail}｜条件判定: {result}"
+            if restored:
+                detail += f"｜自动补回 {len(restored)} 张表"
+            if degraded:
+                detail += f"｜degraded: {len(degraded)} 张表沿用旧快照"
             return key, {"ok": ok, "detail": detail, "groups": list(unit.groups),
-                         "result": result}, detail
+                         "result": result, "degraded": bool(degraded),
+                         "degraded_tables": degraded}, detail
 
         t_fetch = time.time()
         with ThreadPoolExecutor(max_workers=FETCH_PARALLEL) as pool:
@@ -267,7 +347,7 @@ def main(argv: list[str] | None = None) -> int:
                 elif UNIT_BY_KEY[key].fetcher is None:
                     emit(sid, "warn", "该组暂无自动重拉脚本，保留当前快照")
                 else:
-                    emit(sid, "ok" if rec["ok"] else "warn", detail)
+                    emit(sid, "ok" if rec["ok"] and not rec.get("degraded") else "warn", detail)
                 results["fetch"][key] = rec
                 fetched_any = fetched_any or (rec["ok"] and not rec.get("skipped"))
         fetch_elapsed = round(time.time() - t_fetch, 1)

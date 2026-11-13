@@ -96,6 +96,10 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
             warnings.append(f"{path.name}: JSON 解析失败 → {exc}")
             continue
         group = doc.get("group") or path.stem
+        if doc.get("degraded"):
+            warnings.append(
+                f"{path.name}: degraded — {len(doc.get('degraded_tables') or [])} 张表本次未返回，"
+                "沿用上次快照（数据可用但非最新）")
         for fs in doc.get("failed_sources") or []:
             failed.append({"group": group, **fs})
         for tbl in doc.get("tables") or []:

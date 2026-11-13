@@ -357,6 +357,38 @@ def preserve_openvlm(media_tables: list[dict]) -> None:
                      "reason": "无历史快照可沿用（该 Space 为静态评测榜，本次未重新抓取）"})
 
 
+def preserve_missing(path: Path, tables: list[dict]) -> tuple[list[dict], list[str]]:
+    """本次没返回的表（config 消失 / category 缺失 / 抓取失败）→ 沿用上次快照。
+
+    粒度 = **per-table（category_id）**，不是整源级：单个 config 或 category 缺失只补
+    对应表，其余表照常更新，避免「部分失败把整份 raw 缩表」。
+    返回 (合并后的表, 被沿用的 category_id 列表)，调用方据此写 `degraded` 标记。
+    """
+    if not path.exists():
+        return tables, []
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return tables, []
+    have = {t.get("category_id") for t in tables}
+    kept: list[dict] = []
+    kept_ids: list[str] = []
+    for t in old.get("tables") or []:
+        cid = t.get("category_id")
+        if cid in have:
+            continue
+        t = dict(t)
+        t["notes"] = (t.get("notes") or "").rstrip("。") + \
+            "｜本次抓取未返回该表，沿用上次快照（degraded）"
+        kept.append(t)
+        kept_ids.append(str(cid))
+    if kept:
+        preview = ", ".join(kept_ids[:5]) + (" …" if len(kept_ids) > 5 else "")
+        print(f"  [DEGRADED] {path.name}: {len(kept)} 张表沿用上次快照"
+              f"（degraded；本次未返回：{preview}）")
+    return tables + kept, kept_ids
+
+
 def main() -> int:
     global TOP_N
     import argparse
@@ -440,35 +472,17 @@ def main() -> int:
 
     preserve_openvlm(media_tables)
 
-    def preserve_missing(path: Path, tables: list[dict]) -> list[dict]:
-        """本次没返回的表（config 消失/抓取失败）→ 沿用上次快照，不丢历史数据（L3 同思路）。"""
-        if not path.exists():
-            return tables
-        try:
-            old = json.loads(path.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001
-            return tables
-        have = {t.get("category_id") for t in tables}
-        kept = []
-        for t in old.get("tables") or []:
-            if t.get("category_id") in have:
-                continue
-            t = dict(t)
-            t["notes"] = (t.get("notes") or "").rstrip("。") + "｜本次抓取未返回该 config，沿用上次快照"
-            kept.append(t)
-        if kept:
-            print(f"  [KEEP] {path.name}: {len(kept)} 张表沿用上次快照（本次未返回）")
-        return tables + kept
-
-    text_tables = preserve_missing(RAW / "arena-text.json", text_tables)
-    media_tables = preserve_missing(RAW / "arena-media.json", media_tables)
+    text_tables, text_kept = preserve_missing(RAW / "arena-text.json", text_tables)
+    media_tables, media_kept = preserve_missing(RAW / "arena-media.json", media_tables)
 
     text_doc = {"group": "arena-text", "generated_at": NOW,
+                "degraded": bool(text_kept), "degraded_tables": text_kept,
                 "tables": text_tables, "failed_sources": failures}
     media_failures = [f for f in failures if "openvlm" in (f.get("name") or "").lower()
                       or f.get("name", "").startswith("LMArena config=") and
                       f.get("name", "").split("=")[-1].split(" ")[0] in MEDIA_CONFIGS]
     media_doc = {"group": "arena-media", "generated_at": NOW,
+                 "degraded": bool(media_kept), "degraded_tables": media_kept,
                  "tables": media_tables, "failed_sources": media_failures}
     (RAW / "arena-text.json").write_text(json.dumps(text_doc, ensure_ascii=False, indent=2),
                                          encoding="utf-8")
@@ -477,6 +491,9 @@ def main() -> int:
     n_rows = sum(len(t["rows"]) for t in text_tables + media_tables)
     print(f"已写 raw/arena-text.json（{len(text_tables)} 表）与 raw/arena-media.json"
           f"（{len(media_tables)} 表），共 {n_rows} 条；失败 {len(failures)} 项")
+    if text_kept or media_kept:
+        print(f"[DEGRADED] 本次共 {len(text_kept) + len(media_kept)} 张表沿用旧快照，"
+              "raw 表数未缩减，产物可用但已标记降级")
     if failures:
         for f in failures:
             print(f"  FAIL {f['name']}: {f['reason']}")
