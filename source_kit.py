@@ -301,30 +301,62 @@ class FetchState:
                 f"区间内跳过 {s['skipped_interval']} / 稳定失败跳过 {s['cached_failure']}")
 
 
-def seed_state_from_raw(raw_files, state_path: Path, now: datetime | None = None) -> int:
+def seed_state_from_raw(raw_files, state_path: Path, now: datetime | None = None,
+                        only_missing: bool = True) -> int:
     """把现有 raw 的每张表指纹写进 `fetch_state`，作为**首跑基线**。
 
     为什么必须先做：首跑若无指纹，所有表都会被判「新数据」，`as_of` 会整体前移一次
     （例如 official 回填 lastModified 后又被抓取日覆盖）。先 seed → 首跑即判 unchanged。
+
+    `only_missing=True`（默认）只补 state 里还没有指纹的表，不会覆盖已有进度。
     """
     state = FetchState(Path(state_path))
     n = 0
     for p in raw_files:
         try:
             doc = json.loads(Path(p).read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001, S112
             continue
         for tb in doc.get("tables") or []:
             key = tb.get("category_id")
             if not key:
                 continue
             rec = state.records.setdefault(key, {})
+            if only_missing and rec.get("sha"):
+                continue
             rec["sha"] = table_sha(tb)
-            rec.setdefault("as_of", (tb.get("as_of") or "")[:10])
+            rec["as_of"] = (tb.get("as_of") or "")[:10]
             n += 1
     state.dirty = True
     state.save()
     return n
+
+
+def preserve_missing_tables(path: Path, tables: list[dict]) -> tuple[list[dict], list[str]]:
+    """本次没返回的表（config / 数据集消失或抓取失败）→ 沿用上次快照（per-table）。
+
+    与 `fetchers/fetch_lmarena.py` 的同类逻辑一致：粒度按 `category_id`，返回
+    (合并后的表, 被沿用的 id 列表)，由调用方写 `degraded` 标记。
+    """
+    if not path.exists():
+        return tables, []
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return tables, []
+    have = {t.get("category_id") for t in tables}
+    kept: list[dict] = []
+    kept_ids: list[str] = []
+    for t in old.get("tables") or []:
+        cid = t.get("category_id")
+        if cid in have:
+            continue
+        t = dict(t)
+        t["notes"] = (t.get("notes") or "").rstrip("。") + \
+            "｜本次抓取未返回该表，沿用上次快照（degraded）"
+        kept.append(t)
+        kept_ids.append(str(cid))
+    return tables + kept, kept_ids
 
 
 __all__ = [
@@ -335,6 +367,7 @@ __all__ = [
     "KeySlot",
     "content_sha",
     "is_quota_exceeded",
+    "preserve_missing_tables",
     "read_named_key",
     "resolve_key_slots",
     "seed_state_from_raw",

@@ -1,6 +1,8 @@
 {
  "group": "official-bench",
- "generated_at": "2026-11-13T23:01:01+08:00",
+ "generated_at": "2026-11-14T00:03:57+08:00",
+ "degraded": false,
+ "degraded_tables": [],
  "tables": [
   {
    "category_id": "official_artpark-iisc-vaani-benchmark-v1-0",
@@ -10,7 +12,7 @@
    "metric": "分数（越低越好）",
    "as_of": "2026-10-30",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 11 条提交 / 11 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 11 条提交 / 11 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -454,7 +456,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-02-19",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 5 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 5 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -2032,7 +2034,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-10-11",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -2170,7 +2172,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-07-28",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 7 条提交 / 7 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 7 条提交 / 7 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -2280,7 +2282,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-05-21",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -2432,7 +2434,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-07-07",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 6 条提交 / 6 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 6 条提交 / 6 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -2528,7 +2530,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-10",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 9 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -2666,7 +2668,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-09",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 67 条提交 / 67 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 67 条提交 / 67 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -3616,7 +3618,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-08-09",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 7 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 7 条提交 / 5 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -3698,7 +3700,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-10-05",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 14 条提交 / 13 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 14 条提交 / 13 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -3892,7 +3894,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-10-19",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 39 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 39 条提交 / 38 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -4812,7 +4814,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-02",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -5578,7 +5580,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-08-18",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -5604,7 +5606,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-08-16",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 78 条提交 / 68 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 78 条提交 / 68 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -7364,7 +7366,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-05-02",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 163 条提交 / 163 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 163 条提交 / 163 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -9658,7 +9660,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-10",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 26 条提交 / 26 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 26 条提交 / 26 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -10034,7 +10036,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-04-23",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -10060,7 +10062,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-10-26",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 3 条提交 / 3 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 3 条提交 / 3 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -10114,7 +10116,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-10-22",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 10 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 10 条提交 / 9 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -10252,7 +10254,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-02-19",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 24 条提交 / 24 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 24 条提交 / 24 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -10600,7 +10602,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-06-16",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -11786,7 +11788,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-05-08",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 22 条提交 / 21 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 22 条提交 / 21 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -12092,7 +12094,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-07",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -12160,7 +12162,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-03-23",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -12312,7 +12314,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-06-18",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 15 条提交 / 15 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 15 条提交 / 15 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -13022,7 +13024,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-10-22",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 10 条提交 / 10 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -13312,7 +13314,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-12",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -13352,7 +13354,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-04-24",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 44 条提交 / 42 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 44 条提交 / 42 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -14662,7 +14664,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-12",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -14926,7 +14928,7 @@
    "metric": "分数（越低越好）",
    "as_of": "2026-10-07",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 65 条提交 / 65 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 65 条提交 / 65 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -15848,7 +15850,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-08-31",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 18 条提交 / 18 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -16112,7 +16114,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-05",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 16 条提交 / 16 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -16348,7 +16350,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-08-15",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 52 条提交 / 23 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 52 条提交 / 23 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -16682,7 +16684,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-09-11",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -17322,7 +17324,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-10-21",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 12 条提交 / 12 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -17502,7 +17504,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-04-19",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 35 条提交 / 35 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 35 条提交 / 35 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -18004,7 +18006,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-10-30",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 8 条提交 / 8 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 8 条提交 / 8 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -18128,7 +18130,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-04-22",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -18168,7 +18170,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-06-11",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 14 条提交 / 14 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 14 条提交 / 14 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -18376,7 +18378,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-04-02",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 2 条提交 / 2 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -18416,7 +18418,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-04-17",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 4 条提交 / 4 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -18484,7 +18486,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-11-12",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 1 条提交 / 1 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
@@ -18510,7 +18512,7 @@
    "metric": "分数（越高越好）",
    "as_of": "2026-03-23",
    "as_of_source": "upstream_lastModified",
-   "notes": "榜上共 28 条提交 / 28 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录。",
+   "notes": "榜上共 28 条提交 / 28 个模型（同模型多份评估取最好名次后重编 1..N，原始名次见 extra.source_rank）；数据来自模型仓库自报 .eval_results，由 HF 自动聚合、未经审计；条目含 extra.verified 与评估协议摘录｜内容未变（沿用上次 as_of）",
    "rows": [
     {
      "rank": 1,
