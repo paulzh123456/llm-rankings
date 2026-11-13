@@ -213,6 +213,10 @@ def _gzip_body(path: Path, st: os.stat_result, data: bytes) -> bytes:
 
 class Handler(BaseHTTPRequestHandler):
     server_version = f"llm-rankings-ui/{APP_VERSION}"
+    # HTTP/1.1 = 持久连接（keep-alive）。分片模式下能力榜/任务页要按需取几张 chunk，
+    # 默认 HTTP/1.0 会让每个 chunk 都新建一次连接（Funnel 上实测中位 3.3s/个，318 个 ≈56s）。
+    # 所有响应都已带 Content-Length，满足 1.1 的帧定界要求。
+    protocol_version = "HTTP/1.1"
     sys_version = ""            # Nit：Server 头不再附带 Python 版本号
 
     # ---------- helpers ----------
