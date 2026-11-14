@@ -126,7 +126,17 @@ def main() -> int:
         # data.json 保留 tasks[].top 作对账源；ui/data.js 必须已移除（体积优化）
         leftover = [t.get("id") for t in (js.get("tasks") or []) if "top" in (t or {})]
         assert not leftover, f"ui/data.js 的 tasks[].top 未移除：{leftover[:3]}"
-        return f"ui/data.js {size:,} B / {len(js['tables'])} 表 / 无 tasks[].top"
+        # 分片形态：split 模式必须有 meta.shards 且分片文件存在；full 模式必须自带 crosssource
+        shards = ((js.get("meta") or {}).get("shards")) or None
+        if shards:
+            missing = [k for k, v in shards.items() if not (ROOT / "ui" / v).is_file()]
+            assert not missing, f"split 模式缺分片文件：{missing}"
+            assert "crosssource" not in js, "split 模式的 data.js 不应再内嵌 crosssource"
+            mode = "split（分片 " + ", ".join(sorted(shards)) + "）"
+        else:
+            assert js.get("crosssource"), "full 模式缺 crosssource（且无 meta.shards）"
+            mode = "full（内嵌 crosssource）"
+        return f"ui/data.js {size:,} B / {len(js['tables'])} 表 / 无 tasks[].top / {mode}"
 
     check("UI 产物结构", ui_data)
 
@@ -139,6 +149,27 @@ def main() -> int:
         return f"blocked {len(blocked)} / approved {len(approved)} / 无冲突"
 
     check("裸名别名名单", alias_guard)
+
+    # ---------- 6. Python↔JS 短路判据一致（防漂移） ----------
+    def cross_side_parity():
+        # 形态完整的 key 必须原样返回（幂等）
+        for good in ("qwen35|p=397b_a17b", "nemotron3nano|p=30b_a3b|v=base", "gpt5|d=0813|v=high"):
+            assert mn.norm_model(good) == good, f"well-formed key 未原样返回：{good}"
+        # 畸形串必须落回解析（不能原样穿透成幽灵身份）
+        for bad in ("foo|p=7b extra", "foo|x=1|p=7b"):
+            assert mn.norm_model(bad) != bad, f"畸形串被原样放行：{bad}"
+        # JS 侧必须是同一判据（严格整串匹配），不是宽松的包含判定
+        js = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")
+        strict = r"^[a-z0-9]+(?:\|(?:d=\d{3,8}|p=[a-z0-9_.]+|v=[a-z0-9.]+))*$"
+        assert strict in js, (
+            "ui/index.html 的 normModel 短路判据与 Python 不一致："
+            "应使用严格整串匹配 " + strict
+        )
+        loose = r"/\|(?:d|p|v)=/"
+        assert loose not in js, "ui/index.html 仍存在宽松的包含判定 /\\|(?:d|p|v)=/"
+        return "两侧判据一致（严格整串匹配）+ 畸形串 fail-safe"
+
+    check("Python↔JS 短路判据", cross_side_parity)
 
     # ---------- 汇总 ----------
     width = max(len(n) for n, _, _ in RESULTS)
