@@ -240,9 +240,22 @@ class FetchState:
         return (now or datetime.now(TZ)) - t >= self.min_interval
 
     def failure_active(self, key: str, now: datetime | None = None) -> bool:
-        """L3：稳定失败在 `min_interval` 内不重试（到期后重探一次）。"""
+        """L3：稳定失败在 `min_interval` 内不重试（到期后重探一次）。
+
+        稳定性门槛：`LLM_RANK_L3_MIN_FAILURES`（默认 2，连续失败次数）。
+        整体开关：`LLM_RANK_L3=0` 时无条件返回 False（保留 failure 记录但不跳过）。
+        """
+        if os.environ.get("LLM_RANK_L3", "1") == "0":
+            return False
         rec = self.get(key)
-        if not rec.get("failure"):
+        failure = rec.get("failure") or {}
+        if not failure:
+            return False
+        try:
+            min_failures = max(1, int(os.environ.get("LLM_RANK_L3_MIN_FAILURES", "2")))
+        except ValueError:
+            min_failures = 2
+        if int(failure.get("count") or 0) < min_failures:
             return False
         if self.due(key, now):
             return False

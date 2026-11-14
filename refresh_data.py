@@ -34,6 +34,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
@@ -46,11 +47,14 @@ if str(HERE) not in sys.path:                   # 允许直接 `uv run refresh_d
     sys.path.insert(0, str(HERE))
 from source_registry import default_groups as registry_default_groups  # noqa: E402
 from source_registry import fetch_units, min_interval_days, parse_window_spec, resolve_fetch_keys  # noqa: E402
+from source_kit import FetchState
 
 # ── S2：并发取数（只并发 fetch 单元；REBUILD 仍串行）与源级条件跳过 ──
 STATE_PATH = HERE / "index" / "fetch-state.json"
 FETCH_PARALLEL = max(1, int(os.environ.get("LLM_RANK_FETCH_PARALLEL", "3")))
 MIN_INTERVAL_DAYS = float(os.environ.get("LLM_RANK_MIN_INTERVAL_DAYS", "1"))
+_STATE_LOCK = threading.Lock()          # fetch 单元并发时保护 fetch-state.json
+L3_PREFIX = "fail::"                    # L3 表级失败键前缀
 
 
 def _sha256_file(p: Path) -> str:
@@ -99,6 +103,67 @@ def _source_skip(key: str, unit, state: dict) -> str | None:
         if files and all(f.is_file() for f in files):
             return f"skipped: unchanged within min_interval（{days:g}d，0 请求）"
     return None
+
+
+def _l3_unit_interval(key: str) -> float | None:
+    """取数单元的实际调度间隔（天）；None = 不做时间跳过（audio 快照组）。"""
+    return min_interval_days(key, default=MIN_INTERVAL_DAYS)
+
+
+def _l3_table_keys(unit) -> list[str]:
+    """本单元 raw 里已知的表级 L3 键（`fail::<group>::<category_id>`）。"""
+    keys: list[str] = []
+    for f in _unit_raw_files(unit):
+        if not f.is_file():
+            continue
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001, S112
+            continue
+        group = str(doc.get("group") or f.stem)
+        for t in doc.get("tables") or []:
+            cid = str(t.get("category_id") or "")
+            if cid:
+                keys.append(f"{L3_PREFIX}{group}::{cid}")
+    return keys
+
+
+def _l3_skip(unit, key: str) -> str | None:
+    """取数前查 L3：本单元**所有已知表**都达到稳定失败门槛且在间隔内 → 跳过。
+
+    修订口径（Chief 2026-11-15）：`count >= 2`（`LLM_RANK_L3_MIN_FAILURES`）才算稳定；
+    `LLM_RANK_L3=0` 整体关闭（只记录不跳过）；`--force` / `LLM_RANK_FORCE_FETCH=1` 绕过。
+    单张表失败不跳过整个单元，避免一个新表/空榜把整组挡在门外。
+    """
+    if os.environ.get("LLM_RANK_FORCE_FETCH") == "1":
+        return None
+    days = _l3_unit_interval(key)
+    if days is None:
+        return None
+    with _STATE_LOCK:
+        fs = FetchState(STATE_PATH, min_interval_days=days)
+        keys = _l3_table_keys(unit)
+        if keys and all(fs.failure_active(k) for k in keys):
+            return f"skipped: cached_failure within min_interval（{days:g}d，稳定失败，0 请求）"
+    return None
+
+
+def _l3_update(unit, key: str, ok: bool, detail: str) -> None:
+    """L3 写状态：失败给**表级 key** 记 failure；成功清 failure（并刷新 last_checked）。"""
+    days = _l3_unit_interval(key) or MIN_INTERVAL_DAYS
+    with _STATE_LOCK:
+        state = _read_state()
+        fs = FetchState(STATE_PATH, min_interval_days=days)
+        fs.records = state.get("tables") or {}
+        keys = _l3_table_keys(unit)
+        if not ok:
+            for k in keys or [f"{L3_PREFIX}unit::{key}"]:
+                fs.note_failure(k, detail)
+        else:
+            for k in keys:
+                fs.note_changed(k, {"category_id": k.split("::")[-1], "rows": [], "as_of": ""})
+        state["tables"] = fs.records
+        _write_state(state)
 
 
 def _data_fingerprint(unit) -> str:
@@ -191,24 +256,25 @@ def _record_source(key: str, unit, before: dict, ok: bool,
         result = "degraded"          # 部分表沿用旧快照：下一轮必须重探，不进入 min_interval 跳过
     else:
         result = "unchanged" if fingerprint == before.get("data_sha") else "changed"
-    state = _read_state()
-    last_run = datetime.now().astimezone().isoformat(timespec="seconds")
-    old = (state.get("sources") or {}).get(key) or {}
-    history = list(old.get("history") or [])
-    history.append({"at": last_run, "result": result, "data_sha": fingerprint,
-                    "degraded": list(degraded or [])})
-    history = history[-120:]
-    state.setdefault("sources", {})[key] = {
-        "last_run": last_run,
-        "result": result,
-        "raw": after,
-        "data_sha": fingerprint,
-        "min_interval_days": min_interval_days(key, default=MIN_INTERVAL_DAYS),
-        "degraded_tables": degraded or [],
-        # 真实更新节奏报表用：保留最近 120 次取数结果（很小；不包含数据本体）
-        "history": history,
-    }
-    _write_state(state)
+    with _STATE_LOCK:
+        state = _read_state()
+        last_run = datetime.now().astimezone().isoformat(timespec="seconds")
+        old = (state.get("sources") or {}).get(key) or {}
+        history = list(old.get("history") or [])
+        history.append({"at": last_run, "result": result, "data_sha": fingerprint,
+                        "degraded": list(degraded or [])})
+        history = history[-120:]
+        state.setdefault("sources", {})[key] = {
+            "last_run": last_run,
+            "result": result,
+            "raw": after,
+            "data_sha": fingerprint,
+            "min_interval_days": min_interval_days(key, default=MIN_INTERVAL_DAYS),
+            "degraded_tables": degraded or [],
+            # 真实更新节奏报表用：保留最近 120 次取数结果（很小；不包含数据本体）
+            "history": history,
+        }
+        _write_state(state)
     return result
 
 # 取数计划来自注册表（唯一真源）：**按取数单元去重**。
@@ -333,6 +399,10 @@ def main(argv: list[str] | None = None) -> int:
             if skip:
                 return key, {"ok": True, "detail": skip, "groups": list(unit.groups),
                              "skipped": True}, skip
+            l3_skip = _l3_skip(unit, key)
+            if l3_skip:
+                return key, {"ok": True, "detail": l3_skip, "groups": list(unit.groups),
+                             "skipped": True, "cached_failure": True}, l3_skip
             before = {"data_sha": _data_fingerprint(unit)}
             snapshot = _snapshot_unit_raw(unit)
             emit(sid, "running", f"{unit.label}{covers} → {unit.fetcher}")
@@ -340,6 +410,7 @@ def main(argv: list[str] | None = None) -> int:
             restored = _restore_missing_tables(unit, snapshot)
             degraded = _unit_degraded(unit)
             result = _record_source(key, unit, before, ok, degraded)
+            _l3_update(unit, key, ok, detail)
             detail = f"{detail}｜条件判定: {result}"
             if restored:
                 detail += f"｜自动补回 {len(restored)} 张表"
