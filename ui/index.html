@@ -749,6 +749,7 @@ var I18N = {
     "model.add": "＋ 加入对比",
     "model.maxReached": "最多同时对比 {n} 个模型",
     "model.chipsHint": "已选 {n} / {max} 个模型（点标签可移除）",
+    "model.boardsHint": "仅 {n} 张榜",
     "model.chipRemove": "点击移除该模型",
     "model.noStats": "本构建未提供 model_stats 数据，无法展示模型对比。",
     "model.cmpTitle": "📊 多模型能力对比（{n} 个）",
@@ -1256,6 +1257,7 @@ var I18N = {
     "model.add": "＋ Add to comparison",
     "model.maxReached": "At most {n} models can be compared at once",
     "model.chipsHint": "{n} of {max} models selected (click a chip to remove)",
+    "model.boardsHint": "{n} board(s) only",
     "model.chipRemove": "Click to remove this model",
     "model.noStats": "This build has no model_stats data, so the comparison cannot be shown.",
     "model.cmpTitle": "📊 Multi-model comparison ({n} models)",
@@ -2304,7 +2306,7 @@ function setWin(months, opts) {
   updateWinUI();
   try { localStorage.setItem("hfui.win", String(months)); } catch (e) { /* 忽略 */ }
   if (!opts.noHash) updateHash();
-  if (!opts.noRender && D) { fillCapGroupSelect(); rerenderAll(); }
+  if (!opts.noRender && D) { fillCapGroupSelect(); if (typeof fillModelOptions === "function") fillModelOptions(); rerenderAll(); }
 }
 function initWinBar() {
   var saved = readSavedWin();
@@ -3600,7 +3602,11 @@ function normBareAliases() {
   return out;
 }
 function normModel(name) {
-  var p = normParts(name);
+  var s = String(name || "").trim();
+  /* 幂等短路：已是归一化 key（含 |d= / |p= / |v= 段）时不再二次解析，
+     否则 `deepseekv41flash|d=0910|v=max` 会被当成原始名再拆一遍。 */
+  if (/\|(?:d|p|v)=/.test(s)) return s;
+  var p = normParts(s);
   if (!p.base) return "";
   return normKeyFromParts(p, true);
 }
@@ -3713,7 +3719,12 @@ function msBoardRow(idx) {
 function msFind(q) {
   var ms = modelStats();
   if (!ms || !q) return null;
-  var raw = String(q).trim(), ql = raw.toLowerCase(), qn = normModel(raw);
+  var raw = String(q).trim();
+  /* ① 精确匹配：key（S.modelSel 里存的就是 key）或显示名直接命中，不再过归一化 */
+  for (var i = 0; i < ms.models.length; i++) {
+    if (ms.models[i].k === raw) return ms.models[i];
+  }
+  var ql = raw.toLowerCase(), qn = normModel(raw);
   if (!qn) return null;
   var exact = null, byKey = null, byNorm = null, part = null;
   ms.models.forEach(function (m) {
@@ -3754,20 +3765,37 @@ function msStats(m) {
     avg: rs.length ? sum / rs.length : null, best: best
   };
 }
-function initModel() {
+/* 当前窗口内该模型有几张有数据的榜（候选列表只收 >0 的条目） */
+function msBoardsInWin(m) {
+  var n = 0;
+  ((m && m.e) || []).forEach(function (p) {
+    var br = msBoardRow(p[0]);
+    if (br && br.t && inWin(br.t)) n++;
+  });
+  return n;
+}
+/* 候选列表：当前窗口内至少 1 张榜有数据；1–2 张的用 label 给轻提示 */
+function fillModelOptions() {
   var ms = modelStats();
-  /* 自动补全也用「去厂商前缀」的展示名（同名去重），输入后 msFind 仍能解析到同一 key */
+  if (!ms) return;
   var seen = {}, opts = [];
-  (ms ? ms.models : []).forEach(function (m) {
+  ms.models.forEach(function (m) {
+    var n = msBoardsInWin(m);
+    if (!n) return;
     var dn = displayModelName(m.n);
     if (!dn || seen[dn]) return;
     seen[dn] = 1;
-    opts.push(dn);
+    opts.push({ name: dn, n: n });
   });
-  opts.sort();
-  $("modelList").innerHTML = opts.map(function (n) {
-    return '<option value="' + esc(n) + '"></option>';
+  opts.sort(function (a, b) { return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0); });
+  $("modelList").innerHTML = opts.map(function (o) {
+    var lab = o.n <= 2 ? o.name + " · " + T("model.boardsHint", { n: o.n }) : o.name;
+    return '<option value="' + esc(o.name) + '" label="' + esc(lab) + '"></option>';
   }).join("");
+}
+function initModel() {
+  var ms = modelStats();
+  fillModelOptions();
   function add() {
     var q = $("modelA").value.trim();
     if (!q) return;
@@ -3807,8 +3835,11 @@ function initModel() {
 function fuzzyModels(q) {
   var ms = modelStats();
   if (!q || !ms) return [];
-  var ql = q.toLowerCase(), qn = normModel(q);
+  var raw = String(q).trim();
+  var ql = raw.toLowerCase(), qn = normModel(raw);
   return ms.models.filter(function (m) {
+    if (m.k === raw) return true;
+    if (!msBoardsInWin(m)) return false;
     var n = String(m.n || "");
     return n.toLowerCase().indexOf(ql) >= 0 || (qn && normModel(n).indexOf(qn) >= 0);
   }).map(function (m) { return m.n; }).slice(0, 20);
