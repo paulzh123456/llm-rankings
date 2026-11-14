@@ -320,6 +320,12 @@ details.tech .kv{margin-top:0}
 /* 语言切换 */
 .lang-sel{border:1px solid var(--line);background:#fff;color:#475569;border-radius:10px;padding:6px 8px;font-size:12.5px;font-weight:600}
 .lang-sel:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+/* 语言切换：中文 | EN 同框分段控件（对齐参考样式） */
+.lang-seg{display:inline-flex;align-items:center;background:#eef1f7;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.lang-opt{border:0;background:transparent;color:#64748b;padding:4px 13px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.4;cursor:pointer;transition:.15s;font-family:inherit}
+.lang-opt:hover{color:#334155}
+.lang-opt.active{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.lang-opt:focus-visible{outline:2px solid #a5b4fc;outline-offset:1px}
 
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;
@@ -357,18 +363,18 @@ details.tech .kv{margin-top:0}
     </div>
   </div>
   <div class="actions">
-    <select class="lang-sel" id="langSel" aria-label="Language / 语言" title="Language / 语言">
-      <option value="zh">中文</option>
-      <option value="en">English</option>
-    </select>
-    <button class="btn primary" id="btnUpdate">🔄 <span data-i18n="top.update">一键更新数据</span></button>
+    <div class="lang-seg" id="langSeg" role="group" aria-label="Language / 语言">
+      <button type="button" class="lang-opt active" data-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" class="lang-opt" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="btn primary" id="btnUpdate" data-i18n-title="top.update" title="一键更新数据" aria-label="一键更新数据">🔄</button>
   </div>
 </header>
 
 <nav class="tabs" id="tabs">
   <div class="tabs-row">
-    <button class="tab active" data-tab="cap" data-i18n="tab.cap">📊 能力排行 Top30</button>
-    <button class="tab" data-tab="task" data-i18n="tab.task">🎯 任务执行 Top30</button>
+    <button class="tab active" data-tab="cap" data-i18n="tab.cap">📊 能力排行</button>
+    <button class="tab" data-tab="task" data-i18n="tab.task">🎯 任务执行</button>
     <button class="tab" data-tab="route" data-i18n="tab.route">🧭 派工速查</button>
     <button class="tab" data-tab="cross" data-i18n="tab.cross">🔀 多源对照</button>
     <button class="tab" data-tab="model" data-i18n="tab.model">🔍 模型查询</button>
@@ -421,6 +427,13 @@ details.tech .kv{margin-top:0}
           <select id="taskSel" data-i18n-title="task.pickTitle" title="从下拉菜单直接选择场景"></select>
         </div>
       </div>
+      <label class="field"><span data-i18n="cap.topN">显示条数</span>
+        <select id="taskTopN">
+          <option value="10">Top 10</option>
+          <option value="30" selected>Top 30</option>
+          <option value="0" data-i18n="common.all">全部</option>
+        </select>
+      </label>
     </div>
     <div class="cap-head" id="taskInfo"></div>
     <div class="grid-2">
@@ -428,7 +441,8 @@ details.tech .kv{margin-top:0}
       <div class="card"><h3>💡 <span data-i18n="task.explainTitle">这个榜单在说什么？</span></h3><div id="taskNotes"></div></div>
     </div>
     <div class="card">
-      <div class="card-head"><h3 data-i18n="task.tableTitle">🏆 任务执行 Top30</h3>
+      <div class="card-head"><h3 data-i18n="task.tableTitle">🏆 任务执行合成榜</h3>
+        <span class="small muted" id="taskTableCount"></span>
         <div class="actions"><button class="btn sm" id="btnExportTask">⬇ <span data-i18n="cap.export">导出 CSV</span></button></div>
       </div>
       <div id="taskTable"></div>
@@ -561,8 +575,8 @@ var I18N = {
     "app.title": "大模型能力排行榜",
     "top.update": "一键更新数据",
     "top.updateTitle": "🔄 一键更新数据",
-    "tab.cap": "📊 能力排行 Top30",
-    "tab.task": "🎯 任务执行 Top30",
+    "tab.cap": "📊 能力排行",
+    "tab.task": "🎯 任务执行",
     "tab.route": "🧭 派工速查",
     "tab.cross": "🔀 多源对照",
     "tab.model": "🔍 模型查询",
@@ -601,8 +615,9 @@ var I18N = {
     "meta.tables": "全量榜单",
     "meta.tablesVal": "<b>{t}</b> 张 · <b>{r}</b> 条 · <b>{m}</b> 个模型",
     "meta.sources": "数据来源",
-    "meta.src3": "HF + LLM Stats + OpenRouter（三数据源）",
-    "meta.src2": "HF + LLM Stats（双数据源）",
+    "meta.src3": "HF + LLM Stats + OpenRouter",
+    "meta.src4": "Hugging Face + LLM Stats + OpenRouter + Artificial Analysis（四数据源）",
+    "meta.src2": "HF + LLM Stats",
     "meta.date": "数据日期",
     "meta.generated": "界面生成",
     "meta.stale": "陈旧榜",
@@ -675,7 +690,7 @@ var I18N = {
     "task.filterPh": "如：写作 / 代码 / 数学 / 翻译 / 数据分析",
     "task.noMatch": "没有匹配的任务场景",
     "task.pick": "① 选择任务",
-    "task.method": "每张对口榜取<b>前 30 名</b>作为切片，同一张榜里同名模型只算最好的一次成绩；把各榜的名次取平均，就是模型的综合分。",
+    "task.method": "每张对口榜的<b>全量名次</b>都参与合成（不再只取前 30），同一张榜里同名模型只算最好的一次成绩；把各榜的名次取平均，就是模型的综合分。",
     "task.chartTitle": "📈 综合名次条形图（越短越好）",
     "task.boardsTitle": "🧩 这些榜各测什么？",
     "task.explainTitle": "这个榜单在说什么？",
@@ -688,13 +703,13 @@ var I18N = {
     "task.exWhat": "综合分怎么算？",
     "task.exHow": "名次怎么排？",
     "task.exGate": "入选门槛",
-    "task.gateOk": "模型必须至少在 2 张不同榜进入前 30 才入选；不足 2 张的模型只进「单榜突出」附注，不参与排名。展示上限 {max} 名，达标不足则按实际数量展示、不补空位。",
+    "task.gateOk": "模型必须至少在 2 张不同榜上有名次才入选；不足 2 张的模型只进「单榜突出」附注，不参与排名。「显示条数」只决定展示多少行，不影响合成分。",
     "task.gateFail": "⚠️ 窗口（{w}）内只有 {n} 张可用榜，不足 2 张，无法合成——请切「全部」查看全量口径。",
     "task.metaId": "任务 ID",
     "task.metaDomain": "所属域",
     "task.metaCaliber": "口径性质",
     "task.metaStrength": "证据强度",
-    "task.tableTitle": "🏆 任务执行 Top30",
+    "task.tableTitle": "🏆 任务执行合成榜",
     "task.singleTitle": "⚠️ 单榜突出、未达「≥2 榜」门槛",
     "task.singleNote": "这些模型只在 1 张榜进入前 3（可能只提交了这一个榜，或同名模型被拆成多个仓库名），因此不进入合成榜，仅供参考。",
     "task.notIncluded": "未收录",
@@ -707,7 +722,9 @@ var I18N = {
     "task.qualifiedFew": "达标模型仅 {n} 个（满额 {max}）",
     "task.strengthBadge": "{s}",
     "task.boardsEffective": "实际参与 {n} 张",
-    "task.threshold": "门槛：至少 2 张榜入选前 30",
+    "task.threshold": "门槛：至少 2 张榜有名次",
+    "task.showing": "展示 {shown} / 达标 {n}",
+    "task.chartCap": "条形图仅显示前 {shown} 条（表格仍为全部 {n} 条）",
     "task.methodNote": "平均名次越小越靠前；平均名次相同时，入选榜数多的优先，仍相同则按模型名字典序。窗口内的榜在浏览器里按同一口径重算（与 build_task_matrix 一致）。",
     "task.notEnough": "⚠️ 窗口内证据不足：该任务在窗口（{w}）内只有 <b>{n}</b> 张可用榜（至少需要 2 张）。可切换「全部」查看全量口径。",
     "task.noneQualified": "没有达到「≥2 榜」门槛的模型",
@@ -1069,8 +1086,8 @@ var I18N = {
     "app.title": "LLM Capability Leaderboard",
     "top.update": "Refresh data",
     "top.updateTitle": "🔄 Refresh data",
-    "tab.cap": "📊 Capability Top30",
-    "tab.task": "🎯 Task Performance Top30",
+    "tab.cap": "📊 Capability",
+    "tab.task": "🎯 Task Performance",
     "tab.route": "🧭 Task Routing",
     "tab.cross": "🔀 Multi-source Comparison",
     "tab.model": "🔍 Model Lookup",
@@ -1109,8 +1126,9 @@ var I18N = {
     "meta.tables": "All leaderboards",
     "meta.tablesVal": "<b>{t}</b> boards · <b>{r}</b> rows · <b>{m}</b> models",
     "meta.sources": "Sources",
-    "meta.src3": "HF + LLM Stats + OpenRouter (three sources)",
-    "meta.src2": "HF + LLM Stats (two sources)",
+    "meta.src3": "HF + LLM Stats + OpenRouter",
+    "meta.src4": "Hugging Face + LLM Stats + OpenRouter + Artificial Analysis (four sources)",
+    "meta.src2": "HF + LLM Stats",
     "meta.date": "Data dates",
     "meta.generated": "UI generated",
     "meta.stale": "Stale boards",
@@ -1183,7 +1201,7 @@ var I18N = {
     "task.filterPh": "e.g. writing / code / math / translation / data analysis",
     "task.noMatch": "No matching task scenario",
     "task.pick": "① Task",
-    "task.method": "Each relevant board contributes its <b>top 30</b>; if one board lists the same model twice, only its best rank counts. A model's combined score is the average of its ranks across those boards.",
+    "task.method": "Every rank from each relevant board feeds the combination (no longer just the top 30); if one board lists the same model twice, only its best rank counts. A model's combined score is the average of its ranks across those boards.",
     "task.chartTitle": "📈 Combined rank bar chart (shorter is better)",
     "task.boardsTitle": "🧩 What each board measures",
     "task.explainTitle": "What do these leaderboards mean?",
@@ -1196,13 +1214,13 @@ var I18N = {
     "task.exWhat": "How is the combined score computed?",
     "task.exHow": "How are models ranked?",
     "task.exGate": "Entry threshold",
-    "task.gateOk": "A model must reach the top 30 on at least 2 different boards to qualify; models with only one board go to the single-board note and are not ranked. Up to {max} models are shown — fewer if not enough qualify, with no empty rows.",
+    "task.gateOk": "A model must have a rank on at least 2 different boards to qualify; models with only one board go to the single-board note and are not ranked. “Rows to show” only controls how many rows are displayed and never changes the combination.",
     "task.gateFail": "⚠️ Only {n} usable boards in window ({w}), fewer than 2, so no combination is possible — switch to “All” for the full basis.",
     "task.metaId": "Task ID",
     "task.metaDomain": "Domain",
     "task.metaCaliber": "Signal type",
     "task.metaStrength": "Evidence strength",
-    "task.tableTitle": "🏆 Task performance Top30",
+    "task.tableTitle": "🏆 Combined task ranking",
     "task.singleTitle": "⚠️ Standout on a single board (below the ≥2-board threshold)",
     "task.singleNote": "These models reach the top 3 on only one board (they may have submitted just that board, or one model is split across repository names), so they are not combined — shown for reference only.",
     "task.notIncluded": "Not included",
@@ -1215,7 +1233,9 @@ var I18N = {
     "task.qualifiedFew": "only {n} qualifying models (max {max})",
     "task.strengthBadge": "evidence: {s}",
     "task.boardsEffective": "{n} boards contribute",
-    "task.threshold": "Threshold: top 30 on at least 2 boards",
+    "task.threshold": "Threshold: a rank on at least 2 boards",
+    "task.showing": "Showing {shown} / {n} qualified",
+    "task.chartCap": "Chart shows the first {shown} rows only (the table still lists all {n})",
     "task.methodNote": "A lower average rank ranks higher; ties go to the model with more contributing boards, then to model name in lexicographic order. In-window boards are recomputed in the browser with the same definition as build_task_matrix.",
     "task.notEnough": "⚠️ Not enough evidence in window: this task has only <b>{n}</b> usable boards in the window ({w}), at least 2 are needed. Switch to “All” for the full basis.",
     "task.noneQualified": "No model reaches the ≥2-board threshold",
@@ -1629,9 +1649,10 @@ function ensureAllRows() { return rowsSplit() ? ensureRows((D && D.tables) || []
 function rowsPlaceholder(el) {
   if (el) el.innerHTML = '<div class="card empty">' + T("common.loadingRows") + "</div>";
 }
-var TASK_TOP_N = 30;   /* 任务执行榜展示条数（每榜仍取 Top10 切片合成） */
+var TASK_TOP_N = 30;   /* 任务执行页默认展示条数（可用「显示条数」切换 10 / 30 / 全部） */
 var SINGLE_NOTE_N = 5;  /* 「单榜突出」附注上限（Chief 决策：≤5 条） */
-var TASK_SLICE_N = 30;  /* 每榜参与合成的切片深度（与 build_task_matrix SLICE 一致） */
+var TASK_SLICE_N = 0;   /* 每榜参与合成的切片深度：0 = 取全表（与 build_task_matrix SLICE=0 一致） */
+var TASK_CHART_MAX = 100; /* 条形图最多画多少条（表格不受限），避免「全部」时 DOM 过大 */
 var S = {
   tab: "cap",
   win: 3,
@@ -1641,6 +1662,7 @@ var S = {
   capTopN: 30,
   taskId: null,
   taskQuery: "",
+  taskTopN: 30,
   routeQuery: "",
   routeSignal: "all",
   modelA: "",
@@ -1782,8 +1804,14 @@ function applyStaticI18n() {
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-title]"), function (el) {
     el.setAttribute("title", T(el.getAttribute("data-i18n-title")));
   });
-  var sel = $("langSel");
-  if (sel) sel.value = LANG;
+  var seg = $("langSeg");
+  if (seg) {
+    Array.prototype.forEach.call(seg.querySelectorAll(".lang-opt"), function (b) {
+      var on = b.getAttribute("data-lang") === LANG;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
 }
 /* 语言状态：localStorage ↔ #lang= ↔ 下拉框；切换后重渲染全部动态区域 */
 function initLang() {
@@ -2397,7 +2425,8 @@ function initMeta() {
   var st = D.meta.stats;
   var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 16) : "—";
   var hasOr = groupList().some(function (g) { return g.id === "openrouter"; });
-  var srcText = hasOr ? T("meta.src3") : T("meta.src2");
+  var hasAa = groupList().some(function (g) { return g.id === "artificialanalysis"; });
+  var srcText = hasAa ? T("meta.src4") : (hasOr ? T("meta.src3") : T("meta.src2"));
   var pop = $("metaInfoPop");
   if (pop) {
     pop.innerHTML =
@@ -2535,7 +2564,7 @@ function bindKeys() {
 }
 
 /* ============================================================
- * ① 能力排行 Top30
+ * ① 能力排行
  * ============================================================ */
 function saveCapState() {
   try {
@@ -2914,7 +2943,7 @@ function download(name, text) {
 }
 
 /* ============================================================
- * ② 任务执行 Top30
+ * ② 任务执行
  * ============================================================ */
 function taskMatch(t, q) {
   if (!q) return true;
@@ -2953,6 +2982,14 @@ function initTask() {
   var sel = $("taskSel");
   fillTaskSelect();
   sel.addEventListener("change", function () { S.taskId = sel.value; renderTaskDetail(); updateHash(); });
+  var tn = $("taskTopN");
+  if (tn) {
+    tn.value = String(S.taskTopN);
+    tn.addEventListener("change", function () {
+      S.taskTopN = parseInt(this.value, 10) || 0;
+      renderTaskDetail();
+    });
+  }
   $("taskQuery").addEventListener("input", debounce(function () {
     S.taskQuery = this.value.trim();
     fillTaskSelect();
@@ -2980,7 +3017,8 @@ function windowTaskView(t) {
      ③ 同一榜内同名模型只保留最佳名次一行，再做 ≥2 榜门槛与精确均值排序。 */
   var agg = {};
   winBoards.forEach(function (b) {
-    var rows = ((b.table && b.table.rows) || []).slice(0, TASK_SLICE_N);
+    var allRows = (b.table && b.table.rows) || [];
+    var rows = TASK_SLICE_N > 0 ? allRows.slice(0, TASK_SLICE_N) : allRows;   /* 0 = 全表 */
     var best = {};
     var orgOf = {};
     rows.forEach(function (r) {
@@ -3010,7 +3048,8 @@ function windowTaskView(t) {
     return (a.avgExact - b.avgExact) || (b.n - a.n) ||
       (String(a.model) < String(b.model) ? -1 : (String(a.model) > String(b.model) ? 1 : 0));
   });
-  multi.slice(0, TASK_TOP_N).forEach(function (v, i) { v.rank = i + 1; v.avg = Number(v.avgExact.toFixed(1)); });
+  /* 全部达标模型都参与排名（不再只给前 30 赋 rank/avg），展示条数由页面选择决定 */
+  multi.forEach(function (v, i) { v.rank = i + 1; v.avg = Number(v.avgExact.toFixed(1)); });
   var single = Object.keys(agg).map(function (k) { return agg[k]; })
     .filter(function (v) { return v.ev.length === 1 && (v.ev[0].rank || 99) <= 3; });
   single.sort(function (a, b) {
@@ -3022,7 +3061,7 @@ function windowTaskView(t) {
     var tb = tableById(ex.board);
     return tb && inWin(tb);
   });
-  return { boards: boards, winBoards: winBoards, top: multi.slice(0, TASK_TOP_N),
+  return { boards: boards, winBoards: winBoards, top: multi,
            single: single.slice(0, SINGLE_NOTE_N), extras: extras, nBoards: winBoards.length };
 }
 /* 任务说明框：与能力榜说明框同构 —— 徽标条（原页头徽标移入）+ 通俗解释 + 逐榜说明 + 技术细节 */
@@ -3033,13 +3072,13 @@ function renderTaskNotes(t, vt) {
   }
   var gate = vt.nBoards < 2
     ? T("task.gateFail", { n: vt.nBoards, w: esc(winLabel()) })
-    : T("task.gateOk", { n: vt.nBoards, eff: eff, max: TASK_TOP_N });
+    : T("task.gateOk", { n: vt.nBoards, eff: eff });
   /* 页头不再放徽标：口径 / 强度 / 合成榜数 / 达标数全部收进说明框顶部（与能力榜同一套 .ex-meta） */
   var meta = ['<span class="badge info">' + esc(taskCaliber(t)) + "</span>"];
   if (taskStrength(t)) meta.push('<span class="badge">' + T("task.strengthBadge", { s: esc(taskStrength(t)) }) + "</span>");
   meta.push('<span class="badge">' + T("task.boardsBadge", { a: vt.nBoards, b: t.n_boards }) + "</span>");
   if (eff < vt.nBoards) meta.push('<span class="badge warn">' + T("task.boardsEffective", { n: eff }) + "</span>");
-  meta.push('<span class="badge">' + T(vt.top.length < TASK_TOP_N ? "task.qualifiedFew" : "task.qualified", { n: vt.top.length, max: TASK_TOP_N }) + "</span>");
+  meta.push('<span class="badge">' + T("task.qualified", { n: vt.top.length }) + "</span>");
 
   /* 逐榜说明：解释左侧图表与表格实际用到的每一张榜 —— 测什么、怎么看、谁给的、哪天的 */
   var boardItems = vt.boards.map(function (b) {
@@ -3092,7 +3131,12 @@ function renderTaskDetail() {
     return;
   }
   var vt = windowTaskView(t);
-  var top = vt.top;
+  var allTop = vt.top;
+  /* 「显示条数」只影响展示：0 = 全部；名次取自全量合成榜，切片不会重排名次 */
+  var top = (S.taskTopN > 0) ? allTop.slice(0, S.taskTopN) : allTop;
+  var chartRows = top.slice(0, TASK_CHART_MAX);
+  var cntEl = $("taskTableCount");
+  if (cntEl) cntEl.textContent = T("task.showing", { shown: top.length, n: allTop.length });
   /* 页头只留场景标题；口径/强度/合成榜数/达标数等徽标统一进右侧「这个榜单在说什么？」，
      与能力榜的做法一致，两处不重复展示。 */
   $("taskInfo").innerHTML = '<h2>' + esc(taskTitle(t)) + "</h2>";
@@ -3108,10 +3152,10 @@ function renderTaskDetail() {
     return;
   }
 
-  var maxAvg = top.length ? Math.max.apply(null, top.map(function (m) { return m.avg; })) : 1;
-  var minAvg = top.length ? Math.min.apply(null, top.map(function (m) { return m.avg; })) : 0;
-  $("taskChart").innerHTML = vendorLegend(top.map(function (m) { return { model: m.model, org: m.org }; })) +
-    (top.map(function (m) {
+  var maxAvg = chartRows.length ? Math.max.apply(null, chartRows.map(function (m) { return m.avg; })) : 1;
+  var minAvg = chartRows.length ? Math.min.apply(null, chartRows.map(function (m) { return m.avg; })) : 0;
+  $("taskChart").innerHTML = vendorLegend(chartRows.map(function (m) { return { model: m.model, org: m.org }; })) +
+    (chartRows.map(function (m) {
     var good = maxAvg === minAvg ? 1 : (maxAvg - m.avg) / (maxAvg - minAvg);
     var w = 12 + 88 * Math.max(0, Math.min(1, good));
     var v = vendorOf({ model: m.model, org: m.org });
@@ -3121,6 +3165,10 @@ function renderTaskDetail() {
       '<div class="bar-label">' + esc(m.model) + "</div></div>" +
       '<div class="bar-val">' + m.avg.toFixed(1) + "</div></div>";
   }).join("") || '<div class="empty">' + T("task.noneQualified") + "</div>");
+  if (chartRows.length < top.length) {
+    $("taskChart").innerHTML += '<div class="small muted" style="margin-top:6px">' +
+      T("task.chartCap", { shown: chartRows.length, n: top.length }) + "</div>";
+  }
   Array.prototype.forEach.call($("taskChart").querySelectorAll("[data-model]"), function (el) {
     el.addEventListener("click", function () { openModel(this.getAttribute("data-model")); });
   });
@@ -3183,12 +3231,13 @@ function exportTaskCsv() {
   var t = currentTask();
   if (!t) return;
   var vt = windowTaskView(t);
+  var shown = (S.taskTopN > 0) ? vt.top.slice(0, S.taskTopN) : vt.top;   /* 导出当前显示条数 */
   var lines = ["rank,model,organization,avg_rank,n_boards,evidence"];
-  vt.top.forEach(function (m) {
+  shown.forEach(function (m) {
     lines.push([m.rank, q(m.model), q(m.org || ""), m.avg, m.n,
-      q(m.ev.map(function (e) { return e.label + "#" + e.rank; }).join(" | "))].join(","));
+      q((m.ev || []).map(function (e) { return e.label + "#" + e.rank; }).join(" | "))].join(","));
   });
-  download("task-" + t.id + "-top" + TASK_TOP_N + (S.win === "all" ? "" : "-win" + S.win + "m") + ".csv", lines.join("\r\n"));
+  download("task-" + t.id + "-top" + (S.taskTopN > 0 ? S.taskTopN : "all") + (S.win === "all" ? "" : "-win" + S.win + "m") + ".csv", lines.join("\r\n"));
 }
 
 /* ============================================================
@@ -4825,7 +4874,12 @@ function boot() {
       b.addEventListener("click", function () { switchTab(this.getAttribute("data-tab")); });
     });
     $("btnUpdate").addEventListener("click", openUpdate);
-    $("langSel").addEventListener("change", function () { setLang(this.value); });
+    var seg = $("langSeg");
+    if (seg) seg.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-lang]") : null;
+      if (!b) return;
+      setLang(b.getAttribute("data-lang"));
+    });
     $("btnCloseModal").addEventListener("click", closeUpdate);
     $("btnCancelUpdate").addEventListener("click", closeUpdate);
     $("btnStartUpdate").addEventListener("click", startUpdate);
