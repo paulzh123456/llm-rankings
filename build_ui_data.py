@@ -1622,6 +1622,59 @@ def _write_split(data: dict) -> dict:
     return out
 
 
+def _write_meta_shards(data: dict) -> dict:
+    """S4：把「首屏不需要的大块元数据」拆成按需加载的分片。
+
+    - `ui/data/model_stats.js`：`window.__LLM_DATA__.meta.model_stats.models = [...]`（core 保留其余键）
+    - `ui/data/crosssource.js`：`window.__LLM_DATA__.crosssource = {...}`
+    - core 增加 `meta.shards` 指针；断言两文件非空、core 不再内嵌这两块。
+    """
+    meta = dict(data.get("meta") or {})
+    ms = dict(meta.get("model_stats") or {})
+    models = ms.pop("models", None)
+    cross = data.get("crosssource")
+    if models is None:
+        raise SystemExit("[shards] meta.model_stats.models 缺失，无法产出分片")
+    if cross is None:
+        raise SystemExit("[shards] crosssource 缺失，无法产出分片")
+
+    ROWS_DIR.parent.mkdir(parents=True, exist_ok=True)
+    ms_path = ROWS_DIR.parent / "model_stats.js"
+    cs_path = ROWS_DIR.parent / "crosssource.js"
+    ms_path.write_text(
+        "/* 自动生成：S4 元数据分片（model_stats.models），不要手工编辑 */\n"
+        "window.__LLM_DATA__.meta.model_stats.models = "
+        + json.dumps(models, ensure_ascii=False, separators=(",", ":"))
+        + ";\n",
+        encoding="utf-8",
+    )
+    cs_path.write_text(
+        "/* 自动生成：S4 元数据分片（crosssource），不要手工编辑 */\n"
+        "window.__LLM_DATA__.crosssource = "
+        + json.dumps(cross, ensure_ascii=False, separators=(",", ":"))
+        + ";\n",
+        encoding="utf-8",
+    )
+    if ms_path.stat().st_size == 0 or cs_path.stat().st_size == 0:
+        raise SystemExit("[shards] 分片文件为空")
+
+    out = dict(data)
+    out["meta"] = dict(meta)
+    out["meta"]["model_stats"] = ms
+    out["meta"]["shards"] = {
+        "model_stats": "data/model_stats.js",
+        "crosssource": "data/crosssource.js",
+    }
+    out.pop("crosssource", None)
+    if "models" in out["meta"]["model_stats"]:
+        raise SystemExit("[shards] core 仍内嵌 model_stats.models")
+    if "crosssource" in out:
+        raise SystemExit("[shards] core 仍内嵌 crosssource")
+    print(f"  ✓ S4 元数据分片：model_stats.js {ms_path.stat().st_size / 1024:.0f} KB / "
+          f"crosssource.js {cs_path.stat().st_size / 1024:.0f} KB")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="重建 ui/data.js")
     ap.add_argument("--stamp", default=None,
@@ -1701,6 +1754,8 @@ def main(argv: list[str] | None = None) -> int:
     OUT_JSON.write_text(full_payload, encoding="utf-8")
     js_source = _without_task_top(data)
     js_data = _write_split(js_source) if a.split else js_source
+    if a.split:
+        js_data = _write_meta_shards(js_data)
     payload = json.dumps(js_data, ensure_ascii=False, separators=(",", ":"))
     header = ("/* 自动生成：uv run build_ui_data.py%s —— 请勿手工编辑 */\n"
               % (" --split" if a.split else ""))
