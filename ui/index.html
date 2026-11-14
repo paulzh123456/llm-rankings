@@ -3410,42 +3410,294 @@ function stripDateSuffix(s) {
   }
   return s;
 }
-function normModel(name) {
-  var s = String(name || "").trim().toLowerCase();
-  if (s.indexOf("/") >= 0) s = s.split("/").pop();
-  s = s.replace(/:.*$/, "");
-  s = s.replace(/\(.*?\)/g, "");
-  s = s.trim();
-  s = stripDateSuffix(s);
-  return s.replace(/[^a-z0-9]+/g, "");
+/* ===== 五段式身份解析：model_norm.py 的 JS 镜像（R25；改 Python 必须同步这里） =====
+   段：base / date / params / variant / packaging，只有五段全同才同 key。
+   Python 侧还有「裸名并入唯一参数变体」后处理：构建层把结果放进
+   meta.norm_bare_aliases（bare_key → {p:[参数], d, df}），这里直接消费，保证分片模式也同源。 */
+var NORM_VENDOR_RX = /^(?:nvidia|redhatai)[-_ ]+/i;
+var NORM_PACKAGING = { bf16: 1, fp8: 1, fp16: 1, fp32: 1, fp4: 1, nvfp4: 1, int8: 1, int4: 1, awq: 1, gptq: 1, gguf: 1, w4a16: 1, free: 1, batch: 1 };
+var NORM_VARIANT_WORDS = {
+  high: "high", xhigh: "xhigh", max: "max", low: "low", medium: "medium",
+  thinking: "thinking", reasoning: "reasoning", nonreasoning: "nonreasoning",
+  nonthinking: "nonthinking", base: "base", codexharness: "codexharness",
+  search: "search", instant: "instant", detail: "detail", "default": "default", fallback: "fallback"
+};
+var NORM_PAREN_BASE = { instruct: 1, chat: 1, vision: 1, vl: 1, coder: 1, it: 1 };
+var NORM_PARAM_RX = /^(?:\d+(?:\.\d+)?[bmk]|a\d+(?:\.\d+)?b|\d+x\d+b)$/i;
+var NORM_DATE_TOKEN_RX = /^\d{4,8}$/;
+var NORM_MONTH_NAME = {
+  jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+  may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8, sep: 9, sept: 9,
+  september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12
+};
+var NORM_MONTH_RX = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*['’]?\s*(\d{2})\b/i;
+function normPrepDateSeparators(s) {
+  s = s.replace(/(?<!\d)((?:19|20)\d{2})[-_/](\d{2})[-_/](\d{2})(?!\d)/g, function (m, a, b, c) { return a + b + c; });
+  s = s.replace(/(?<!\d)(\d{2})[-_/](\d{2})[-_/]((?:19|20)\d{2})(?!\d)/g, function (m, a, b, c) { return c + a + b; });
+  s = s.replace(/(?<!\d)((?:19|20)\d{2})[-_/](\d{2})(?!\d)/g, function (m, a, b) { return a + b; });
+  s = s.replace(/(?<!\d)(\d{2})[-_/]((?:19|20)\d{2})(?!\d)/g, function (m, a, b) { return b + a; });
+  s = s.replace(/(?<!\d)(\d{2})[-_/](\d{2})(?!\d)/g, function (m, a, b) {
+    return (+a >= 1 && +a <= 12 && +b >= 1 && +b <= 31) ? a + b : m;
+  });
+  return s;
 }
+function normTokens(s) {
+  s = s.toLowerCase();
+  s = s.replace(/non[-_ ]reasoning/g, "nonreasoning").replace(/non[-_ ]thinking/g, "nonthinking").replace(/codex[-_ ]harness/g, "codexharness");
+  return s.split(/[^a-z0-9.]+/).filter(Boolean);
+}
+function normDateKey(tok) {
+  if (!NORM_DATE_TOKEN_RX.test(tok)) return null;
+  if (tok.length === 8) {
+    if (!((tok.slice(0, 2) === "19" || tok.slice(0, 2) === "20") &&
+      +tok.slice(4, 6) >= 1 && +tok.slice(4, 6) <= 12 && +tok.slice(6, 8) >= 1 && +tok.slice(6, 8) <= 31)) return null;
+    return tok.slice(4, 8);
+  }
+  if (tok.length === 6) {
+    if (+tok.slice(0, 2) >= 20 && +tok.slice(0, 2) <= 30 && +tok.slice(2, 4) >= 1 && +tok.slice(2, 4) <= 12 &&
+      +tok.slice(4, 6) >= 1 && +tok.slice(4, 6) <= 31) return tok.slice(2, 6);
+    if ((tok.slice(0, 4) === "19" || tok.slice(0, 4) === "20" || (+tok.slice(0, 4) >= 1900 && +tok.slice(0, 4) <= 2099)) &&
+      +tok.slice(4, 6) >= 1 && +tok.slice(4, 6) <= 12) return tok.slice(2, 6);
+    return null;
+  }
+  if (tok.length === 4) return isDateSuffix4(tok) ? tok : null;
+  return null;
+}
+function normDateFull(tok) {
+  if (tok.length === 8) return tok;
+  if (tok.length === 6) {
+    if (+tok.slice(0, 4) >= 1900 && +tok.slice(0, 4) <= 2099 && +tok.slice(4, 6) >= 1 && +tok.slice(4, 6) <= 12) return tok;
+    if (+tok.slice(0, 2) >= 20 && +tok.slice(0, 2) <= 30) return "20" + tok;
+    return tok;
+  }
+  return tok;
+}
+function normScanTokens(text, fromParen) {
+  var out = { date: [], date_full: [], params: [], variant: [], base: [] };
+  var mm = NORM_MONTH_RX.exec(text);
+  if (mm) {
+    var mon = NORM_MONTH_NAME[mm[1].toLowerCase()];
+    if (mon) {
+      var mmStr = ("0" + mon).slice(-2);
+      out.date.push(mm[2] + mmStr);
+      out.date_full.push("20" + mm[2] + mmStr);
+      text = text.slice(0, mm.index) + " " + text.slice(mm.index + mm[0].length);
+    }
+  }
+  var unknown = [];
+  normTokens(text).forEach(function (tok) {
+    var dk = normDateKey(tok);
+    if (dk) { out.date.push(dk); out.date_full.push(normDateFull(tok) || dk); return; }
+    if (NORM_PARAM_RX.test(tok)) { out.params.push(tok); return; }
+    if (NORM_PACKAGING[tok] || tok === "default" || tok === "fallback") return;
+    if (NORM_VARIANT_WORDS[tok]) { out.variant.push(NORM_VARIANT_WORDS[tok]); return; }
+    unknown.push(tok);
+  });
+  if (fromParen) {
+    if (out.variant.length) out.variant = [out.variant.concat(unknown).join("")];
+    else out.base = unknown.filter(function (t) { return NORM_PAREN_BASE[t]; });
+  } else {
+    out.base = unknown;
+  }
+  return out;
+}
+function normMerge(dst, src) {
+  ["date", "date_full", "params", "variant", "base"].forEach(function (k) { dst[k] = dst[k].concat(src[k]); });
+}
+function normPartsCore(name) {
+  var s = String(name || "").trim().toLowerCase();
+  if (!s) return { base: "", date: null, date_full: null, params: [], variant: null };
+  s = s.replace(/:.*$/, "");
+  s = s.replace(/^[^()]+\//, "");          /* 只剥 owner/ 前缀；括号里的 w/o 不算路径 */
+  s = s.replace(NORM_VENDOR_RX, "");
+  s = normPrepDateSeparators(s);
+  var fields = { date: [], date_full: [], params: [], variant: [], base: [] };
+  var sClean = s.replace(/\([^()]*\)/g, " ").replace(/\[[^\]]*\]/g, " ");
+  normMerge(fields, normScanTokens(sClean, false));
+  var m, re = /\(([^()]*)\)/g;
+  while ((m = re.exec(s))) normMerge(fields, normScanTokens(m[1], true));
+  re = /\[([^\]]*)\]/g;
+  while ((m = re.exec(s))) normMerge(fields, normScanTokens(m[1], false));
+  var base = fields.base.join("").replace(/^nvidia$/, "").replace(/[^a-z0-9]+/g, "");
+  if (!base) base = s.replace(/[^a-z0-9]+/g, "");
+  var dates = Array.from(new Set(fields.date)).sort();
+  var date = dates.length ? dates[0] : null;
+  var dateFull = null;
+  if (date) {
+    for (var i = 0; i < fields.date.length; i++) { if (fields.date[i] === date) { dateFull = fields.date_full[i]; break; } }
+    var hints = (D && D.meta && D.meta.norm_month_hints) || {};
+    var hint = hints[base + "|" + date];
+    if (hint) { dateFull = hint; if (hint.length === 8) date = hint.slice(4, 8); }
+    var dhints = (D && D.meta && D.meta.norm_date_hints) || {};
+    var dHint = dhints[base + "|" + date];
+    if (dHint) { dateFull = dHint; if (dHint.length === 8) date = dHint.slice(4, 8); }
+  }
+  var params = Array.from(new Set(fields.params.map(function (p) { return p.toLowerCase(); }))).sort();
+  var variant = Array.from(new Set(fields.variant)).sort().join("") || null;
+  return { base: base, date: date, date_full: dateFull, params: params, variant: variant };
+}
+function normKeyFromParts(p, withParams) {
+  var parts = [p.base];
+  if (p.date) parts.push("d=" + p.date);
+  if (withParams !== false && p.params && p.params.length) parts.push("p=" + p.params.join("_"));
+  if (p.variant) parts.push("v=" + p.variant);
+  return parts.join("|");
+}
+function normParts(name) {
+  var p = normPartsCore(name);
+  if (!p.base || (p.params && p.params.length)) return p;
+  var aliasMap = (D && D.meta && D.meta.norm_bare_aliases) || normBareAliases();
+  if (!aliasMap) return p;
+  var a = aliasMap[normKeyFromParts(p, false)];
+  if (!a) return p;
+  p = { base: p.base, date: p.date, date_full: p.date_full, params: (a.p || []).slice(), variant: p.variant };
+  if (!p.date && a.d) { p.date = a.d; p.date_full = a.df || null; }
+  return p;
+}
+/* 裸名并入唯一参数变体：优先消费构建层 meta.norm_bare_aliases；
+   没有该字段时（旧产物）按同样规则从 tables 行自算，供本地对照。 */
+var NORM_BARE_ALIASES = null;
+var NORM_BARE_APPROVED = {
+  "beam10": 1, "codestral": 1, "gemini3proimage": 1, "mistral35|v=medium": 1,
+  "mistralsmall4": 1, "museglimmer": 1, "musesparkopen": 1, "nemotron3ultra": 1,
+  "nemotron35lightning": 1, "nemotron35supervl": 1
+};
+var NORM_BARE_BLOCKED = { gemini15flash: 1, glm4: 1, gpt35turbo: 1, "e5|v=base": 1, ltx2: 1 };
+function normBareAliases() {
+  if (NORM_BARE_ALIASES) return NORM_BARE_ALIASES;
+  var fams = {};
+  var sawRows = false;
+  function add(name) {
+    var p = normPartsCore(name);
+    if (!p.base) return;
+    var fam = p.base + (p.variant ? "|v=" + p.variant : "");
+    var e = fams[fam] || (fams[fam] = { bare: [], param: [], configs: {}, paramKeys: {} });
+    if (p.params && p.params.length) {
+      e.param.push(name);
+      e.configs[p.params.join("_")] = p.params.slice();
+      e.paramKeys[normKeyFromParts(p, true)] = 1;
+    } else {
+      e.bare.push(name);
+    }
+  }
+  try { (D.tables || []).forEach(function (t) { (t.rows || []).forEach(function (r) { if (r.m) { sawRows = true; add(r.m); } }); }); } catch (e) { /* ignore */ }
+  if (!sawRows) return {};   /* 分片模式行未加载：不缓存空表，等 meta 或后续加载 */
+  var out = {};
+  Object.keys(fams).forEach(function (fam) {
+    var e = fams[fam];
+    if (!e.bare.length) return;
+    var cfgs = Object.keys(e.configs);
+    if (cfgs.length !== 1) return;
+    if (NORM_BARE_BLOCKED[fam] || !NORM_BARE_APPROVED[fam]) return;
+    if (Object.keys(e.paramKeys).length !== 1) return;
+    var target = normPartsCore(e.param[0]);
+    e.bare.forEach(function (bareName) {
+      var bp = normPartsCore(bareName);
+      out[normKeyFromParts(bp, false)] = { p: e.configs[cfgs[0]].slice(), d: target.date, df: target.date_full };
+    });
+  });
+  NORM_BARE_ALIASES = out;
+  return out;
+}
+function normModel(name) {
+  var p = normParts(name);
+  if (!p.base) return "";
+  return normKeyFromParts(p, true);
+}
+
 /* 括号里是不是「纯日期/版本快照」：2024 / 20250514 / 2402 / 2024-12-17 / 12-2024 / 2024-12 / 12-17。
    只认这些形态，(Max)/(High)/(14B Instruct)/(OpenAI) 一律不算。 */
-function isDateishParen(t) {
-  var x = String(t || "").trim();
-  if (/^(19|20)\d{2}$/.test(x)) return true;                      /* 年份 2024 */
-  if (/^\d{8}$/.test(x)) return /^(19|20)\d{6}$/.test(x);         /* YYYYMMDD */
-  if (/^\d{6}$/.test(x)) return /^(19|20)\d{2}(0[1-9]|1[0-2])$/.test(x); /* YYYYMM（202506） */
-  if (/^\d{4}$/.test(x)) return isDateSuffix4(x);                 /* YYMM / MMDD */
-  if (/^\d{2}[-_/]\d{2}[-_/]\d{4}$/.test(x)) return true;         /* DD-MM-YYYY */
-  if (/^\d{4}[-_/]\d{2}[-_/]\d{2}$/.test(x)) return true;         /* YYYY-MM-DD */
-  if (/^\d{2}[-_/]\d{4}$/.test(x)) return true;                   /* MM-YYYY */
-  if (/^\d{4}[-_/]\d{2}$/.test(x)) return true;                   /* YYYY-MM */
-  if (/^\d{2}[-_/]\d{2}$/.test(x)) return true;                   /* MM-DD */
-  return false;
-}
-/* 展示用模型名：去厂商前缀 `MiniMaxAI/`；再去掉尾部的纯日期/版本括号（`(2402)`、`(2024-12-17)`）。
-   模型名本体、`(Max)/(High)` 推理档、`o1 (OpenAI)` 这类厂商括注都保留；只影响显示，不改 key 与匹配。 */
-function displayModelName(name) {
+/* 展示用模型名：与 Python `display_fmt.display_model_name()`（委托 `model_norm.display_name`）逐字镜像。
+   保留身份标记：日期 (YYYYMMDD)、参数量 (550B A55B)、推理档 (High)；省略打包形态（BF16/FP8/NVFP4、:free/:batch）；
+   剥厂商前缀（NVIDIA/、RedHatAI/、nvidia-）。 */
+var NORM_DISPLAY_HINTS = null;
+function normDisplayBase(name) {
   var s = String(name || "").trim();
-  var i = s.indexOf("/");
-  if (i >= 0) s = s.slice(i + 1);
-  for (var n = 0; n < 2; n++) {                                   /* 最多剥两层，如 (Max) (2402) 之外的连续日期 */
-    s = s.replace(/\s*[\(\[]([^()\[\]]{1,14})[\)\]]\s*$/, function (m, inner) {
-      return isDateishParen(inner) ? "" : m;
-    });
+  s = s.replace(/:.*$/, "");
+  s = s.replace(/^[^()]+\//, "");
+  s = s.replace(NORM_VENDOR_RX, "");
+  s = normPrepDateSeparators(s);
+  s = s.replace(/\([^()]*\)/g, " ");
+  s = s.replace(/\[([^\]]*)\]/g, " $1 ");
+  s = s.replace(/(?<![a-z0-9])(?:bf16|fp8|fp16|fp32|fp4|nvfp4|int8|int4|awq|gptq|gguf)(?![a-z0-9])/gi, " ");
+  s = s.replace(/(?<![a-z0-9])(?:\d+(?:\.\d+)?[bmk]|a\d+(?:\.\d+)?b|\d+x\d+b)(?![a-z0-9])/gi, " ");
+  s = s.replace(/(?<![a-z0-9])(?:high|xhigh|max|low|medium|thinking|reasoning|non[-_ ]?reasoning|base|search|instant)(?![a-z0-9.])/gi, " ");
+  s = s.replace(/(?<![a-z0-9])(?:\d{8}|\d{6})(?![a-z0-9])/gi, " ");
+  s = s.replace(/(?<![a-z0-9])(\d{4})(?![a-z0-9])/gi, function (m, d) { return isDateSuffix4(d) ? " " : m; });
+  s = s.replace(/[\s\-_]+/g, " ").replace(/^[\s\-_]+|[\s\-_]+$/g, "");
+  return s;
+}
+function normDisplayHints() {
+  if (NORM_DISPLAY_HINTS) return NORM_DISPLAY_HINTS;
+  var h = {};
+  function rank(d) {
+    var up = 0;
+    for (var i = 0; i < d.length; i++) { var c = d.charAt(i); if (c >= "A" && c <= "Z") up++; }
+    return [up, d.length, d.toLowerCase(), d];
   }
-  return s.trim();
+  function better(a, b) {
+    if (b == null) return true;
+    for (var i = 0; i < 3; i++) { if (a[i] !== b[i]) return a[i] > b[i]; }
+    return a[3] > b[3];
+  }
+  function add(raw) {
+    var p = normPartsCore(raw);
+    if (!p.base) return;
+    var d = normDisplayBase(raw);
+    if (!d) return;
+    var cur = h[p.base];
+    var rk = rank(d);
+    if (cur == null || better(rk, rank(cur))) h[p.base] = d;
+  }
+  try {
+    (D.tables || []).forEach(function (t) { (t.rows || []).forEach(function (r) { if (r.m) add(r.m); }); });
+    ((D.crosssource && D.crosssource.models) || []).forEach(function (m) {
+      var rn = m.raw_names || {};
+      ["hf", "ls", "or", "aa"].forEach(function (k) { (Array.isArray(rn[k]) ? rn[k] : []).forEach(add); });
+    });
+  } catch (e) { /* D 未就绪时按空表处理 */ }
+  NORM_DISPLAY_HINTS = h;
+  return h;
+}
+var NORM_VARIANT_DISPLAY = {
+  high: "High", xhigh: "Xhigh", max: "Max", low: "Low", medium: "Medium",
+  thinking: "Thinking", reasoning: "Reasoning", nonreasoning: "Non-reasoning",
+  nonthinking: "Non-thinking", base: "Base", codexharness: "Codex Harness",
+  search: "Search", instant: "Instant", detailhigh: "Detail High",
+  detaillow: "Detail Low", highcodexharness: "High, Codex Harness",
+  mediumcodexharness: "Medium, Codex Harness", xhighcodexharness: "Xhigh, Codex Harness"
+};
+function normTitleCase(s) {
+  /* 镜像 Python str.title()：每个字母段首字母大写、其余小写（数字是分隔符） */
+  return String(s).replace(/[A-Za-z]+/g, function (w) {
+    return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  });
+}
+function normVariantDisplay(v) {
+  if (NORM_VARIANT_DISPLAY[v]) return NORM_VARIANT_DISPLAY[v];
+  var pieces = [], rem = v;
+  var keys = Object.keys(NORM_VARIANT_DISPLAY).sort(function (a, b) { return b.length - a.length; });
+  while (rem) {
+    var key = null;
+    for (var i = 0; i < keys.length; i++) { if (rem.indexOf(keys[i]) === 0) { key = keys[i]; break; } }
+    if (!key) { pieces.push(normTitleCase(rem)); break; }
+    pieces.push(NORM_VARIANT_DISPLAY[key]);
+    rem = rem.slice(key.length);
+  }
+  return pieces.length ? pieces.join(", ") : v;
+}
+function displayModelName(name) {
+  var p = normParts(name);
+  var base = normDisplayHints()[p.base] || normDisplayBase(name) || p.base;
+  var low = base.toLowerCase().replace(/\s+/g, "");
+  ["instruct", "chat", "vision", "coder"].forEach(function (w) {
+    if (p.base.indexOf(w) >= 0 && low.indexOf(w) < 0) base += " " + w.charAt(0).toUpperCase() + w.slice(1);
+  });
+  var parts = [base];
+  if (p.date_full) parts.push("(" + p.date_full + ")");
+  if (p.params && p.params.length) parts.push("(" + p.params.map(function (x) { return x.toUpperCase(); }).join(" ") + ")");
+  if (p.variant) parts.push("(" + normVariantDisplay(p.variant) + ")");
+  return parts.join(" ").trim();
 }
 /* ---------- 模型查询 / N 模型对比 ----------
    数据全部来自构建层的 D.meta.model_stats（口径已统一：上榜=不同榜、价格目录不计入能力统计、
