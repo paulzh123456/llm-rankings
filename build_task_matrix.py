@@ -6,7 +6,7 @@
 
 方法（与 `task_defs.py` 共用同一实现，md 与 UI 必然一致）：
   * 任务定义与合成算法**单一真源** = `task_defs.py`（QA Minor①：曾双份手抄 + 并列决胜不同）；
-  * 每榜取 Top30 切片（切片深度 = 展示行数，否则 Top30 填不满）；模型综合分 = 出现各榜名次的平均值；至少出现在 2 张榜才入选；
+  * 每榜取**全量行**（`SLICE=0`，不再切片）；模型综合分 = 出现各榜名次的平均值；至少出现在 2 张榜才入选；
   * 排序键 = (平均名次↑, 入选榜数↓, **模型名字典序**) —— 第三决胜键显式声明；
   * 只报告，不造数：没出现的榜会在「证据」列留空。
 
@@ -28,15 +28,28 @@ TOP = 30
 
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+from display_fmt import score_formatter  # noqa: E402
+from model_norm import (  # noqa: E402
+    BARE_ALIAS_APPROVED,
+    register_bare_param_aliases,
+    register_date_bases,
+)
 from source_registry import (  # noqa: E402
-    WINDOW_DEFAULT_MONTHS, in_window, latest_raw_stamp, months_ago,
-    parse_stamp, parse_window_spec,
+    WINDOW_DEFAULT_MONTHS,
+    in_window,
+    latest_raw_stamp,
+    months_ago,
+    parse_stamp,
+    parse_window_spec,
 )
 from task_defs import (  # noqa: E402
-    TASKS, caliber_zh, compute_task, domain_zh, numbered_title, strength_zh,
+    TASKS,
+    caliber_zh,
+    compute_task,
+    domain_zh,
+    numbered_title,
+    strength_zh,
 )
-from display_fmt import score_formatter  # noqa: E402
-from model_norm import BARE_ALIAS_APPROVED, register_bare_param_aliases, register_date_bases  # noqa: E402
 
 
 def load() -> dict[str, dict]:
@@ -85,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
                else f"最近 {window_months} 个月（截止 {cutoff.isoformat()}）")
 
     lines = ["# 任务场景 · Top30 模型", "",
-             f"> **有效数据基础：{win_txt}**。合成方法：每榜取 Top{TOP} 切片，"
+             f"> **有效数据基础：{win_txt}**。合成方法：每榜取**全量行**（不切片），"
              "模型综合分 = 在各对口榜名次的平均值；**至少出现在 2 张榜**才入选；"
              "并列时依次按「入选榜数↓、模型名字典序」决胜。"
              "场景顺序按目录按域排布（写作 6/语言 4/研究 4/编程 7/数学 5/数据 3/"
@@ -123,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
                   f"**证据强度**：{strength_zh(task['strength'])}　|　"
                   f"**窗口内合成榜**：{n_boards}/{n_total} 张" + (f"（有效 {n_boards - len(res['dead_boards'])} 张）"
                     if res["dead_boards"] else "")
-                  + f"　|　每榜取 Top{TOP} 切片", ""]
+                  + "　|　每榜取全量行", ""]
         if n_boards < 2:
             miss_txt = "、".join(f"`{c}`" for c in task["boards"] if c not in allowed)
             lines += [f"**⚠️ 窗口内证据不足**：{n_boards} 张榜在窗口内，低于「≥2 榜」合成门槛；"
@@ -134,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
             lines += ["（无模型满足 ≥2 榜入选条件）", "", "---", ""]
             continue
         lines += ["| # | 模型 | 平均名次 | 入选榜数 | 各榜证据（榜#名次） |", "|---:|---|---:|---:|---|"]
-        for v in res["top"]:
+        for v in res["top"][:TOP]:
             evid = " · ".join(f"{e['b'].removeprefix('official_').removeprefix('arena_')}#{e['rank']}"
                               for e in v["ev"])
             lines.append(f"| {v['rank']} | {v['model']} | {v['avg_exact']:.1f} | {v['n']} | {evid} |")
@@ -142,6 +155,10 @@ def main(argv: list[str] | None = None) -> int:
         if n_ok < TOP:
             lines.append(f"**达标模型**：{n_ok} 个（不足 {TOP} 个，按实际数量展示，"
                          f"不补名次、不虚构下限）")
+            lines.append("")
+        else:
+            lines.append(f"**达标模型**：{n_ok} 个（本报告展示前 {TOP} 名；"
+                         f"完整名次见界面「任务执行」页的「显示条数」）")
             lines.append("")
         if res["single"]:
             lines += ["**⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，"

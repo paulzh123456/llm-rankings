@@ -22,7 +22,7 @@
 
 算法
 ----
-1. 每榜取 **Top30 切片**（`SLICE`；实测切片 10 时多数场景凑不满 30 行）；
+1. 每榜取 **全量行**（`SLICE=0` 表示不切片；`slice_n>0` 时只取前 N 行）；
 2. 模型综合分 = 在出现的各榜名次的算术平均（**精确值**，不先四舍五入）；
 3. 至少出现在 **2 张榜**（窗口内）才入选（`MIN_BOARDS`）；单榜第一 ≠ 场景最优；
 4. 排序键 = (平均名次升序, 入选榜数降序, **模型名字典序**)；
@@ -56,8 +56,9 @@ MD = HERE / "任务场景Top30.md"
 DATA_JSON = HERE / "ui" / "data.json"
 CATALOG_DOC = HERE / "docs" / "TASK-CATALOG-v2.md"
 
-TOP = 30            # 展示行数
-SLICE = 30          # 每榜参与合成的切片深度（= TOP：切片浅于展示行数会让 Top30 填不满）
+TOP = 30            # 报告展示行数（md 仍只写 Top30）
+SLICE = 0           # 每榜参与合成的行数；0 = 全量（2026-11-14 Chief：不再切片）
+DETAIL_N = TOP      # data.js 中保留 ev 明细的行数；第 31 名起只留 model/org/avg/n/rank
 MIN_BOARDS = 2      # 入选门槛：至少出现在 2 张（窗口内）榜
 
 # ─────────────────────────────────────────────────────────── 展示文案（码 → 中/英）
@@ -235,9 +236,13 @@ def domain_zh(code: str) -> str:
 
 
 def compute_task(tables_by_id: dict[str, dict], task: dict,
-                 allowed_cids: set[str] | None = None, top: int = TOP,
+                 allowed_cids: set[str] | None = None, top: int = DETAIL_N,
                  slice_n: int = SLICE) -> dict:
-    """单场景 Top30 合成。`allowed_cids=None` 表示不过滤（UI 全量预算）；否则只用在集合内的榜。"""
+    """单场景合成榜（全量达标模型）。`allowed_cids=None` 表示不过滤（UI 全量预算）。
+
+    `slice_n=0` 表示每榜取全量行；`top` 是**明细阈值**：第 1..top 名保留 `ev` 证据，
+    第 top+1 名起压缩为 `model/org/avg/n/rank`（data.js 体积控制）。
+    """
     agg: dict[str, dict] = {}
     used: list[str] = []
     board_dupes: dict[str, int] = {}
@@ -253,13 +258,19 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
         # 30 行仅 11 个模型）。先按模型只保留**最佳名次**一行，再进入合成，
         # 这样 `n = len(ev)` 就是「不同榜数」，MIN_BOARDS 门槛才真实。
         best: dict[str, dict] = {}
-        for r in (t.get("rows") or [])[:slice_n]:
+        board_rows = t.get("rows") or []
+        if slice_n:
+            board_rows = board_rows[:slice_n]
+        for r in board_rows:
             # 兼容 raw 层 (rank/model/organization) 与 data.js 层 (r/m/o)；UI 层优先 raw 原名，
             # 避免 display 名再做一次归一化造成任务合成与 md 真源不一致。
             rank = r.get("rank", r.get("r"))
-            model = r.get("model", r.get("raw") or r.get("m"))
-            if rank is None or model in (None, ""):
+            raw_model = r.get("model", r.get("raw") or r.get("m"))
+            if rank is None or raw_model in (None, ""):
                 continue
+            # 与 JS windowTaskView 同口径：按**展示名**聚合（不同 org/raw 的同一展示名先合并），
+            # 同一榜内只保留最佳名次；这样 Python 与浏览器逐行一致。
+            model = display_model_name(raw_model, r.get("organization", r.get("o")))
             prev = best.get(model)
             if prev is None or rank < prev.get("rank", 10 ** 9):
                 if prev is not None:
@@ -268,7 +279,7 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
             else:
                 board_dupes[cid] = board_dupes.get(cid, 0) + 1
         for model, info in best.items():
-            item = agg.setdefault(model, {"model": display_model_name(model, info["org"]),
+            item = agg.setdefault(model, {"model": model,
                                           "org": info["org"],
                                           "ranks": [], "ev": []})
             item["ranks"].append(info["rank"])
@@ -289,8 +300,16 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
         v["n"] = len(v["ev"])
     # 第三决胜键 = 模型名字典序：显式声明，md 与 UI 共用，杜绝「并列时各选各的」
     multi.sort(key=lambda v: (v["avg_exact"], -v["n"], str(v["model"])))
-    for i, v in enumerate(multi[:top], 1):
+    for i, v in enumerate(multi, 1):
         v["rank"] = i
+    # data.js：全部达标模型都发；第 top+1 名起去掉 ev 明细（体积控制），名次仍然是全量的。
+    top_out = []
+    for v in multi:
+        if v["rank"] <= top:
+            top_out.append(v)
+        else:
+            top_out.append({"model": v["model"], "org": v.get("org"),
+                            "avg": v["avg"], "n": v["n"], "rank": v["rank"]})
 
     singles = [v for v in agg.values() if len(v["ev"]) == 1 and (v["ev"][0]["rank"] or 99) <= 3]
     singles.sort(key=lambda v: (v["ev"][0]["rank"], str(v["model"])))
@@ -321,7 +340,8 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
         "board_dupes": {k: v for k, v in board_dupes.items() if v},
         "dead_boards": [c for c, n in hits.items() if n == 0],
         "n_boards": len(used),
-        "top": multi[:top],
+        "top": top_out,
+        "top_total": len(multi),
         "single": singles[:5],
         "extras": [{"board": cid} for cid in task["extras"]],
     }
@@ -337,7 +357,8 @@ def assert_ui_tasks_consistent(tasks_json: list[dict],
                                tables_by_id: dict[str, dict]) -> None:
     """构建期断言：data.js 的 tasks 必须与「同一真源重算结果」逐项一致，否则失败。
 
-    覆盖：场景清单（id/顺序）、每场景 Top30 的成员与顺序、入选榜数、平均名次、名次。
+    覆盖：场景清单（id/顺序）、每场景**全量**合成榜的成员与顺序、平均名次、榜数、名次；
+    前 `DETAIL_N` 名逐字段（含 ev 证据）比对，其余为紧凑行（只比 model/org/avg/n/rank）。
     """
     expected = compute_all(tables_by_id)
     if len(tasks_json) != len(expected):
@@ -347,7 +368,7 @@ def assert_ui_tasks_consistent(tasks_json: list[dict],
             raise SystemExit(f"场景顺序不一致：{got.get('id')} vs {exp['id']}")
         gt, et = got.get("top") or [], exp["top"]
         if len(gt) != len(et):
-            raise SystemExit(f"[{exp['id']}] Top 长度不一致：{len(gt)} vs {len(et)}")
+            raise SystemExit(f"[{exp['id']}] 合成榜长度不一致：{len(gt)} vs {len(et)}")
         for a, b in zip(gt, et):
             if (a.get("model") != b["model"] or a.get("rank") != b["rank"]
                     or a.get("n") != b["n"] or abs(float(a.get("avg") or 0) - b["avg"]) > 1e-9):
@@ -355,27 +376,47 @@ def assert_ui_tasks_consistent(tasks_json: list[dict],
                     f"[{exp['id']}] 第 {b['rank']} 名不一致："
                     f"data.js={a.get('model')}/{a.get('avg')}/{a.get('n')} vs "
                     f"真源={b['model']}/{b['avg']}/{b['n']}")
+            if b["rank"] <= DETAIL_N:
+                if (a.get("ev") or []) != (b.get("ev") or []):
+                    raise SystemExit(f"[{exp['id']}] 第 {b['rank']} 名 ev 证据不一致")
+                if a.get("org") != b.get("org"):
+                    raise SystemExit(f"[{exp['id']}] 第 {b['rank']} 名 org 不一致")
+            elif a.get("ev"):
+                raise SystemExit(f"[{exp['id']}] 第 {b['rank']} 名不应带 ev 明细（体积契约）")
+        if got.get("top_total") not in (None, exp.get("top_total")):
+            raise SystemExit(f"[{exp['id']}] top_total 不一致："
+                             f"{got.get('top_total')} vs {exp.get('top_total')}")
         if [x.get("id") for x in (got.get("boards") or [])] != [x["id"] for x in exp["boards"]]:
             raise SystemExit(f"[{exp['id']}] 榜单清单与真源不一致")
-    print(f"  ✓ 场景定义一致性断言通过：{len(expected)} 个场景 Top30 与真源逐项一致")
+    print(f"  ✓ 场景定义一致性断言通过：{len(expected)} 个场景全量合成榜与真源逐项一致"
+          f"（前 {DETAIL_N} 名含证据 / 其余紧凑）")
 
 
 
 def assert_n_equals_boards(tasks_json: list[dict]) -> None:
-    """构建期断言：每条 Top 记录的 `n` 必须等于其证据里**不同榜**的个数。
+    """构建期断言：带证据行的 `n` 必须等于其证据里**不同榜**的个数。
 
     这只是不变量（去重后应当恒成立），真正的价值是防止未来有人把 `n` 改回「行数」。
+    第 31 名起的紧凑行没有 ev，只能校验 `n >= MIN_BOARDS`（入选门槛）。
     """
     bad = []
+    checked = compact = 0
     for t in tasks_json:
         for v in t.get("top") or []:
             ev = v.get("ev") or []
+            if not ev:
+                compact += 1
+                if (v.get("n") or 0) < MIN_BOARDS:
+                    bad.append(f"{t.get('id')}/{v.get('model')}: 紧凑行 n={v.get('n')} "
+                               f"低于门槛 {MIN_BOARDS}")
+                continue
+            checked += 1
             if v.get("n") != len({e.get("b") for e in ev}):
                 bad.append(f"{t.get('id')}/{v.get('model')}: n={v.get('n')} "
                            f"distinct={len({e.get('b') for e in ev})}")
     if bad:
         raise SystemExit("[n≠不同榜数] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:10]))
-    print("  ✓ n == 不同榜数 断言通过")
+    print(f"  ✓ n == 不同榜数 断言通过（{checked} 条带证据 / {compact} 条紧凑行按门槛校验）")
 
 
 def report_dupe_board_rows(tables_by_id: dict[str, dict],
@@ -394,7 +435,9 @@ def report_dupe_board_rows(tables_by_id: dict[str, dict],
         t = tables_by_id.get(cid)
         if not t:
             continue
-        rows = (t.get("rows") or [])[:SLICE]
+        rows = (t.get("rows") or [])
+        if SLICE:
+            rows = rows[:SLICE]
         names = [r.get("model", r.get("m")) for r in rows]
         names = [n for n in names if n]
         distinct = len(set(names))
@@ -407,9 +450,11 @@ def report_dupe_board_rows(tables_by_id: dict[str, dict],
             harness = {h for h in harness if h}
             out.append((cid, distinct, dupe, len(harness) or None))
     if out:
+        shown = "、".join(f"{c}({d}模型/{r}重复"
+                          + (f"/{h}harness" if h else "") + ")" for c, d, r, h in out[:8])
+        more = f" 等 {len(out)} 张" if len(out) > 8 else ""
         print(f"  ! 榜内重复模型行（只告警，合成层已按模型取最佳名次去重）：{len(out)} 张榜，"
-              + "、".join(f"{c}({d}模型/{r}重复"
-                          + (f"/{h}harness" if h else "") + ")" for c, d, r, h in out))
+              + shown + more)
     return out
 
 
@@ -489,22 +534,42 @@ def verify(verbose: bool = False) -> int:
     bad = 0
     for exp, expw in zip(expected_full, expected_window):
         title = exp["title"]
-        exp_models = [v["model"] for v in exp["top"]]
-        expw_models = [v["model"] for v in expw["top"]]
+        exp_top = exp["top"]
+        expw_top = expw["top"]
+        exp_models = [v["model"] for v in exp_top]
+        expw_models = [v["model"] for v in expw_top]
         md_models = md.get(title)
         ui = ui_tasks.get(title)
-        ui_models = [v["model"] for v in (ui or {}).get("top") or []]
-        ok = (md_models == expw_models) and (ui_models == exp_models)
+        ui_top = (ui or {}).get("top") or []
+        ui_models = [v["model"] for v in ui_top]
+        ok = True
+        # md 是窗口口径的 Top30 报告（报告口径未变）
+        if md_models != expw_models[:TOP]:
+            ok = False
+        # data.json 是**全量口径**：逐项比对全部达标模型（前 DETAIL_N 名含 ev）
+        if len(ui_top) != len(exp_top) or ui_models != exp_models:
+            ok = False
+        else:
+            for a, b in zip(ui_top, exp_top):
+                if (a.get("rank") != b["rank"] or a.get("n") != b["n"]
+                        or abs(float(a.get("avg") or 0) - b["avg"]) > 1e-9):
+                    ok = False
+                    break
+                if b["rank"] <= DETAIL_N:
+                    if (a.get("ev") or []) != (b.get("ev") or []):
+                        ok = False
+                        break
+                elif a.get("ev"):
+                    ok = False
+                    break
         bad += 0 if ok else 1
         if verbose or not ok:
             print(f"{'✓' if ok else '✗'} {title}")
             print(f"    真源·全量({len(exp_models)}): {exp_models[:6]}…")
-            print(f"    真源·窗口({len(expw_models)}): {expw_models[:6]}…")
+            print(f"    真源·窗口 Top{TOP}({len(expw_models)}): {expw_models[:6]}…")
             print(f"    md  ({len(md_models or [])}): {(md_models or [])[:6]}…")
             print(f"    ui  ({len(ui_models)}): {ui_models[:6]}…")
-        elif verbose:
-            print(f"✓ {title}")
-    print(f"\n任务场景 Top30 一致性：{len(expected_full) - bad}/{len(expected_full)} 通过"
+    print(f"\n任务场景合成榜一致性：{len(expected_full) - bad}/{len(expected_full)} 通过"
           + ("" if bad == 0 else f"，{bad} 个不一致"))
     return 0 if bad == 0 else 1
 
@@ -547,7 +612,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.sync_catalog:
         return sync_catalog_from_doc()
 
-    print(f"任务场景真源：{len(TASKS)} 个场景（切片 Top{SLICE}，展示 Top{TOP}，"
+    slice_txt = f"切片 Top{SLICE}" if SLICE else "全量行"
+    print(f"任务场景真源：{len(TASKS)} 个场景（每榜{slice_txt}，报告展示 Top{TOP}，"
           f"门槛 ≥{MIN_BOARDS} 榜）")
     by_dom: dict[str, int] = {}
     for i, t in enumerate(TASKS, 1):

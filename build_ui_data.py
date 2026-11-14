@@ -46,22 +46,54 @@ ROWS_DIR = UI / "data" / "rows"   # §9.4 ② 单表 rows 分片目录
 
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
-from source_registry import (  # noqa: E402
-    WINDOW_DEFAULT_MONTHS, assert_extra_keys_safe, extra_keep as registry_extra_keep,
-    group_attributions, latest_raw_stamp, months_ago, normalize_as_of, parse_stamp,
-    ui_group_order, window_meta,
-)
-from task_routes import ROUTES as ROUTES_SINGLE_SOURCE  # noqa: E402  （派工场景唯一真源）
-from task_defs import (  # noqa: E402
-    TASKS as TASK_DEFS, TOP as TASK_TOP_N, assert_n_equals_boards,
-    assert_ui_tasks_consistent, compute_task, report_dupe_board_rows,
-)
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
-from display_fmt import display_model_name  # noqa: E402  （显示名唯一真源：model_norm.display_name）
+from display_fmt import (
+    display_model_name,  # noqa: E402  （显示名唯一真源：model_norm.display_name）
+)
 from model_norm import (  # noqa: E402  （归一化唯一真源：五段式身份 / 显示名）
-    BARE_ALIAS_APPROVED, bare_param_aliases, has_date_suffix, known_base_list,
-    month_hints, date_hints, norm_model as _norm_model, register_bare_param_aliases,
-    register_date_bases, strip_date_suffix as _strip_date_suffix,
+    BARE_ALIAS_APPROVED,
+    bare_param_aliases,
+    date_hints,
+    has_date_suffix,
+    known_base_list,
+    month_hints,
+    register_bare_param_aliases,
+    register_date_bases,
+)
+from model_norm import (
+    norm_model as _norm_model,
+)
+from model_norm import (
+    strip_date_suffix as _strip_date_suffix,
+)
+from source_registry import (  # noqa: E402
+    WINDOW_DEFAULT_MONTHS,
+    assert_extra_keys_safe,
+    group_attributions,
+    latest_raw_stamp,
+    months_ago,
+    normalize_as_of,
+    parse_stamp,
+    ui_group_order,
+    window_meta,
+)
+from source_registry import (
+    extra_keep as registry_extra_keep,
+)
+from task_defs import (  # noqa: E402
+    TASKS as TASK_DEFS,
+)
+from task_defs import (
+    TOP as TASK_TOP_N,
+)
+from task_defs import (
+    assert_n_equals_boards,
+    assert_ui_tasks_consistent,
+    compute_task,
+    report_dupe_board_rows,
+)
+from task_routes import (
+    ROUTES as ROUTES_SINGLE_SOURCE,  # noqa: E402  （派工场景唯一真源）
 )
 
 TZ = timezone(timedelta(hours=8))
@@ -1289,10 +1321,11 @@ def build_vendors(tables: list[dict]) -> dict:
 
 
 def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
-    """任务场景 Top30 —— 算法与《任务场景Top30.md》共用 `task_defs.compute_task`。
+    """任务场景全量合成榜 —— 算法与《任务场景Top30.md》共用 `task_defs.compute_task`。
 
-    data.js 里存的是**全量口径**（不按窗口裁），窗口过滤由前端在视图期重算；
+    data.js 里存的是**全量口径**（不按窗口裁、不截 30），窗口过滤与展示条数由前端在视图期处理；
     两边用同一排序键（avg↑, n↓, 模型名字典序），因此窗口相同时结果逐项一致。
+    第 31 名起只保留 model/org/avg/n/rank（无 ev 明细），见 `compute_task(top=DETAIL_N)`。
     """
     out = []
     for task in TASK_DEFS:
@@ -1336,6 +1369,7 @@ def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
             "strength_en": res["strength_en"],
             "boards": boards,
             "top": res["top"],
+            "top_total": res.get("top_total", len(res["top"])),
             "single": res["single"],
             "extras": extras,
             "n_boards": len([b for b in boards if b["ok"]]),
