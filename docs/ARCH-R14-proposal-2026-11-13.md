@@ -1,7 +1,7 @@
 # R14 架构方案（定稿 v3）：增量取数 / 存储选型 / 新源接入框架 / 窗口档位
 
 - 状态：**用户已批准（2026-11-13），实施中**。本文件只改方案文档，零代码 / 零生成物改动。
-- 作者：Architect（2026-11-13）。版本：v1 草案 `51f15af` → v2 细化 `ccd6896` → **v3 定稿** `14122bc`（按用户 D4 纠正重写）→ **v3.1**（追加 §7：署名契约 + AA 注册规格）→ **v3.2**（偏差注：状态文件实际采用 `index/fetch-state.json`，`fetch_state` 不入 SQLite；Chief 拍板）→ **v3.3**（§1.3.1 实现说明：分源 `min_interval` 已落地）→ **v3.4**（L3 按 Chief 修订裁定重写为「已接线：稳定失败门槛 + opt-in 关闭」）。
+- 作者：Architect（2026-11-13）。版本：v1 草案 `51f15af` → v2 细化 `ccd6896` → **v3 定稿** `14122bc`（按用户 D4 纠正重写）→ **v3.1**（追加 §7：署名契约 + AA 注册规格）→ **v3.2**（偏差注：状态文件实际采用 `index/fetch-state.json`，`fetch_state` 不入 SQLite；Chief 拍板）→ **v3.3**（§1.3.1 实现说明：分源 `min_interval` 已落地）→ **v3.4**（L3 按 Chief 修订裁定重写为「已接线：稳定失败门槛 + opt-in 关闭」）→ **v3.5**（L3 实现 `54ea377` 提交，HEAD 一致性解除；Architect 复跑 selfcheck 10/10）。
 - 用户批复：**D1 批**（增量 B+D）、**D2 批**（SQLite 派生索引层）、**D3 批**（无 Pro → 免费档；署名放**数据总览页**）、**D4 批**（但纠正方向：**保留整数月制式**，目标是让 1/3/6/12 月四档切出可见差异，且「必须有一定程度的数据更新，不能时间过短导致几乎没有变化」）。
 - v3 相对 v2 的改动：**D4 整段重写**——删除「日级档位 + 单位契约变更」全套；保留整数月制式与全部 46 处消费点零改动；改为「as_of 取上游内容时间戳 + 内容变化门控」。D1 / D2 / L3 / S1 公共层契约**一字未动**，Backend 可继续开工。
 - 探测脚本：`archive/probe-window-freq-2026-11-13.py`、`archive/probe-storage-baseline-2026-11-13.py`、`archive/probe-incremental-headers-2026-11-13.py`、`archive/probe-aa-api-2026-11-13.py`、`archive/probe-aa-free-2026-11-13.py`、`archive/probe-aa-perf-v3-2026-11-13.py`、`archive/probe-upstream-timestamps-2026-11-13.py`、`archive/probe-asof-backfill-sim-2026-11-13.py`（Architect）；`archive/probe-data-cadence-2026-11-13.py`、`archive/probe-data-size-2026-11-13.py`、原始输出 `archive/probe-cadence-r19.txt`（Backend）
@@ -99,8 +99,8 @@
   - `refresh_data._l3_update()`（`:151`）：失败时对**表级 key** 记 `note_failure`；成功/未变时由 `note_changed` / `note_unchanged` 清除 failure。
 - **Architect 独立验证（临时状态文件，不触碰真实状态）**：1 次失败 → `False`（仍取数）；2 次失败 → `True`（间隔内跳过）；`LLM_RANK_L3_MIN_FAILURES=3` 时 2 次失败 → `False`；`LLM_RANK_L3=0` 时 2 次失败 → `False`；成功一次后 → `False`（failure 已清）。
 - **行为门槛已锁进自检**：`selfcheck.py` 新增 7 项 L3 断言（`6705679`）——单次失败**不得**跳过、连续 2 次才跳过、`LLM_RANK_L3_MIN_FAILURES` 可调、`LLM_RANK_L3=0` 永不跳过、成功取数后 failure 必须清除。以后谁把门槛改回「一次就跳过」会立刻变红。
-- **端到端实测（单次失败→下一轮仍取数 / 连续两次→间隔内跳过、到期重探）由 Backend 提交时给出、QA 按修订口径验收**；本节不预写未跑的结论。
-- **⚠️ 仓库一致性警告（撰写时状态）**：`6705679` **只改了 `selfcheck.py`**；`source_kit.py` / `refresh_data.py` 的 L3 实现仍在工作区未提交（`git show HEAD:source_kit.py` 无任何 `LLM_RANK_L3*` 符号）。后果：**在 HEAD 做干净检出时，selfcheck 的 L3 项会红**（测试已提交、实现缺失）。Backend 提交这两个文件后本警告解除，同时回填实现提交号。
+- **端到端实测**（单次失败→下一轮仍取数 / 连续两次→间隔内跳过、到期重探 / `L3=0`）：**由 QA 按修订口径独立验收**（Backend 的实测矩阵另行贴出）；本节不预写未跑的结论。
+- **仓库一致性（已解除）**：`6705679` 只提交了自检，实现曾短暂留在工作区——当时 HEAD 的干净检出会在 L3 项变红。实现已于 **`54ea377`**（`refresh_data.py` / `source_kit.py`，+104/−20）提交，HEAD 恢复自洽。**Architect 在 `54ea377` 上复跑**：`selfcheck.py` **10/10 PASS（exit 0）**（含「Python↔JS 短路判据」「L3 稳定失败门槛」两项新护栏），门槛语义复验一致：1 次失败→不跳、2 次→跳、`L3=0`→不跳、成功后清除。
 - 与 §1.3 第 4 条原设计的关系：原设计「失败不重试」被替换为「**稳定失败**（连续两次）才在间隔内跳过」；保留旧快照、记录失败原因与时间这两点不变。
 
 **状态存储（v3.2 偏差注：实际采用 JSON 状态文件 `index/fetch-state.json`，不建 `fetch_state.sqlite`）**：Chief 拍板——该文件已过 S1/S2/R13/R22 多轮实测（条件跳过 / degraded / as_of 门控全靠它），为形式统一迁入 SQLite 无功能收益、只有回归风险。实测结构（2026-11-14，49,330 B / 7 sources / 328 tables）：顶层 `min_interval_days / note / sources / tables`；`sources[]` 含 `data_sha / degraded_tables / last_run / min_interval_days / raw{文件→sha}`；`tables[]` 含 `as_of / last_changed / last_checked / sha(内容哈希) / unchanged_count`，`as_of` 跨轮保留（D4 门控）即存于此。`runs`（跨轮历史）不在状态文件：每轮抓取元数据记入 `raw/<group>.json`（如 AA 的 `pages / runs` 字段），跨轮汇总由 D2 的 `index/llm-rankings.db` 的 `runs` 表承载（§2.3）。
@@ -292,7 +292,7 @@ else:
 | R12 | **OpenRouter `created` 口径**：它是模型创建时间（470 个模型级分布），不是榜单/数据更新时间；一张表只有一个 `as_of`，无法承载模型级梯度，强行聚合（如 max(created)）会引入「最新收录模型日期」这一新语义 | **建议本轮 openrouter 组保持 L_c 抓取日 + notes 标注，不参与档位差异贡献**；若 Chief/用户要求增强差异，需单独 ADR 定义语义后再做，不在 S3 范围内 |
 | R13 | **门控基线**：回填版必须先写入 `fetch_state.content_hash` 作为「上一版」，否则 S2 首次 L2 diff 会误判内容未变而跳过 as_of 更新 | S3 回填与 S1 状态表初始化需同批验收（§4.3 / §4.6） |
 | R14 | 四档差异幅度：相邻差 13/8/17/7 张，主要由 official 53 张贡献；255 张非 official 表恒定在 1 月内 | 已如实量化（§4.4）；随 S2 把 L2 内容变化日推广到各源后差异会自然扩大，非阻塞 |
-| R15 | **L3 稳定失败缓存**（口径已于 2026-11-15 修订） | **已接线**：`failure_active` 门槛 `count >= LLM_RANK_L3_MIN_FAILURES`（默认 2）+ `LLM_RANK_L3=0` 可整体关闭；`_l3_skip` 要求**整单元全表**达门槛才跳过；**单次失败仍取数**（QA 口径）。行为门槛已由 selfcheck 锁定（`6705679`）；Architect 已独立验门槛语义（临时状态文件）。**残留**：端到端实测待 Backend 提交 + QA 验收；实现提交号待回填；**实现未提交前，HEAD 干净检出会因 selfcheck 的 L3 项而红** |
+| R15 | **L3 稳定失败缓存**（口径已于 2026-11-15 修订） | **已接线**：`failure_active` 门槛 `count >= LLM_RANK_L3_MIN_FAILURES`（默认 2）+ `LLM_RANK_L3=0` 可整体关闭；`_l3_skip` 要求**整单元全表**达门槛才跳过；**单次失败仍取数**（QA 口径）。行为门槛已由 selfcheck 锁定（`6705679`）；Architect 已独立验门槛语义（临时状态文件）。**残留**：端到端矩阵与 QA 独立验收待完成；实现 `54ea377` + 行为自检 `6705679` 均已提交，HEAD 自洽（Architect 在 `54ea377` 复跑 selfcheck **10/10**） |
 | R16 | **`norm_model` 幂等 / 跨侧判据一致性**：Python 侧已修（`_KEY_RX` 整串匹配，2,597/2,597 幂等，`selfcheck` 8/8 PASS）；JS 侧 `ui/index.html:3749` 仍为包含式 `/\|(?:d\|p\|v)=/` | 待 Frontend 改为同一整串判据（畸形串落回解析，fail-safe）；可选加固：selfcheck 断言该正则字面量两侧各出现一次 + 固定 fixture（well-formed 幂等 / malformed 归一），防两侧漂移 |
 
 ## 7. 附录（v3.1）：署名契约与 AA 注册规格（S4 与前端并行的前置契约）
