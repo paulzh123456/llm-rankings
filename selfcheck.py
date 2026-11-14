@@ -184,6 +184,57 @@ def main() -> int:
 
     check("Python↔JS 短路判据", cross_side_parity)
 
+    # ---------- 7. L3 稳定失败门槛（Chief 裁定：连续 ≥2 次才跳过） ----------
+    def l3_threshold():
+        import os
+        import tempfile
+
+        import source_kit
+
+        with tempfile.TemporaryDirectory() as td:
+            key = "l3probe::table"
+
+            def fresh() -> object:
+                fs = source_kit.FetchState(Path(td) / "s.json", min_interval_days=7)
+                fs.records = {}
+                return fs
+
+            os.environ.pop("LLM_RANK_L3", None)
+            os.environ.pop("LLM_RANK_L3_MIN_FAILURES", None)
+            fs = fresh()
+            fs.note_failure(key, "boom-1")
+            assert fs.failure_active(key) is False, "单次失败不应触发跳过（必须下一轮重试）"
+            fs.note_failure(key, "boom-2")
+            assert fs.failure_active(key) is True, "连续两次失败应触发跳过（稳定失败）"
+
+            os.environ["LLM_RANK_L3"] = "0"
+            fs2 = fresh()
+            fs2.note_failure(key, "b1")
+            fs2.note_failure(key, "b2")
+            assert fs2.failure_active(key) is False, "LLM_RANK_L3=0 时必须永不跳过"
+            os.environ.pop("LLM_RANK_L3", None)
+
+            os.environ["LLM_RANK_L3_MIN_FAILURES"] = "3"
+            fs3 = fresh()
+            for i in range(2):
+                fs3.note_failure(key, f"b{i}")
+            assert fs3.failure_active(key) is False, "阈值=3 时两次失败不应跳过"
+            fs3.note_failure(key, "b3")
+            assert fs3.failure_active(key) is True, "阈值=3 时三次失败应跳过"
+            os.environ.pop("LLM_RANK_L3_MIN_FAILURES", None)
+
+            # 内容恢复正常后必须清除 failure，避免旧失败把好数据挡在门外
+            fs4 = fresh()
+            fs4.note_failure(key, "b1")
+            fs4.note_failure(key, "b2")
+            assert fs4.failure_active(key) is True
+            fs4.note_changed(key, {"category_id": "t", "rows": [], "as_of": "2026-01-01"})
+            assert fs4.failure_active(key) is False, "成功取数后必须清除 failure"
+
+        return "单次失败不跳过 / 连续 2 次跳过 / 阈值与开关可调 / 成功清除"
+
+    check("L3 稳定失败门槛", l3_threshold)
+
     # ---------- 汇总 ----------
     width = max(len(n) for n, _, _ in RESULTS)
     print()
