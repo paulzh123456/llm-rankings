@@ -36,13 +36,24 @@ from task_defs import (  # noqa: E402
     TASKS, caliber_zh, compute_task, domain_zh, numbered_title, strength_zh,
 )
 from display_fmt import score_formatter  # noqa: E402
+from model_norm import register_date_bases  # noqa: E402
 
 
 def load() -> dict[str, dict]:
     import json
     out = {}
+    docs = []
+    names = []
     for p in sorted((HERE / "raw").glob("*.json")):
         doc = json.loads(p.read_text(encoding="utf-8"))
+        docs.append(doc)
+        for t in doc.get("tables") or []:
+            for r in t.get("rows") or []:
+                n = str(r.get("model") or "").strip()
+                if n:
+                    names.append(n)
+    register_date_bases(names)
+    for doc in docs:
         for t in doc.get("tables") or []:
             out[t["category_id"]] = t
     return out

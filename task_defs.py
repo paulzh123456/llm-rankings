@@ -44,6 +44,7 @@ import sys
 from pathlib import Path
 
 from display_fmt import display_model_name
+from model_norm import register_date_bases
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
@@ -249,9 +250,10 @@ def compute_task(tables_by_id: dict[str, dict], task: dict,
         # 这样 `n = len(ev)` 就是「不同榜数」，MIN_BOARDS 门槛才真实。
         best: dict[str, dict] = {}
         for r in (t.get("rows") or [])[:slice_n]:
-            # 兼容两种行结构：raw 层 (rank/model/organization) 与 data.js 层 (r/m/o)
+            # 兼容 raw 层 (rank/model/organization) 与 data.js 层 (r/m/o)；UI 层优先 raw 原名，
+            # 避免 display 名再做一次归一化造成任务合成与 md 真源不一致。
             rank = r.get("rank", r.get("r"))
-            model = r.get("model", r.get("m"))
+            model = r.get("model", r.get("raw") or r.get("m"))
             if rank is None or model in (None, ""):
                 continue
             prev = best.get(model)
@@ -410,8 +412,18 @@ def report_dupe_board_rows(tables_by_id: dict[str, dict],
 # ────────────────────────────────────────────────────────────── 产物级自检
 def _load_tables() -> dict[str, dict]:
     out = {}
+    docs = []
+    names = []
     for p in sorted(RAW.glob("*.json")):
         doc = json.loads(p.read_text(encoding="utf-8"))
+        docs.append(doc)
+        for t in doc.get("tables") or []:
+            for r in t.get("rows") or []:
+                n = str(r.get("model") or "").strip()
+                if n:
+                    names.append(n)
+    register_date_bases(names)
+    for doc in docs:
         for t in doc.get("tables") or []:
             out[t.get("category_id")] = t
     return out

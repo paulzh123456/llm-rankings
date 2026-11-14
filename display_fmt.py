@@ -27,6 +27,8 @@ from __future__ import annotations
 
 import re
 
+from model_norm import display_name as _identity_display_name
+
 PRICE_TABLE_ID = "openrouter_price_catalog"
 # 与 ui/index.html 的 /价格|price|USD\/1M|单价/ 保持一致
 PRICE_RX = re.compile(r"价格|price|USD/1M|单价", re.IGNORECASE)
@@ -120,20 +122,16 @@ VENDOR_LABELS = {
 
 
 def display_model_name(name, org=None) -> str:
-    """展示用模型名：纯代码名（`o1`/`o3`）补 `(厂商)`，其余原样返回。
+    """展示用模型名：五段式身份展示名（`model_norm.display_name` 唯一真源）。
 
-    实测全库只有 `o1`、`o3` 命中（各 7 行、org 均为 `openai`）；规则是新数据加进来
-    才可能命中新品名，因此这里用规则而不是硬编码名单。
+    日期/参数量/推理档保留并规范化，打包形态省略、厂商前缀剥离；`org` 保留参数
+    兼容旧调用，不再给 `o1/o3` 追加厂商后缀（否则同一身份两种写法会显示成两个名字）。
     """
-    n = str(name or "").strip()
-    if not n or not CODE_NAME_RX.match(n):
-        return n
-    v = VENDOR_LABELS.get(str(org or "").strip().lower())
-    return f"{n} ({v})" if v else n
+    return _identity_display_name(name)
 
 
 __all__ = [
-    "PRICE_TABLE_ID", "is_price_table", "table_all_below_one",
-    "fmt_adaptive", "fmt_score", "fmt_score3", "score_formatter",
-    "display_model_name", "CODE_NAME_RX", "VENDOR_LABELS",
+    "CODE_NAME_RX", "PRICE_TABLE_ID", "VENDOR_LABELS", "display_model_name",
+    "fmt_adaptive", "fmt_score", "fmt_score3", "is_price_table", "score_formatter",
+    "table_all_below_one",
 ]

@@ -57,9 +57,9 @@ from task_defs import (  # noqa: E402
     assert_ui_tasks_consistent, compute_task, report_dupe_board_rows,
 )
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
-from display_fmt import display_model_name  # noqa: E402  （纯代码名补厂商，见 o1/o3）
-from model_norm import (  # noqa: E402  （归一化唯一真源：日期后缀 / 括号 / 端点变体）
-    NO_STRIP_BASE_RX, has_date_suffix, is_date_suffix_4, known_base_count, known_base_list,
+from display_fmt import display_model_name  # noqa: E402  （显示名唯一真源：model_norm.display_name）
+from model_norm import (  # noqa: E402  （归一化唯一真源：五段式身份 / 显示名）
+    has_date_suffix, known_base_list, month_hints, date_hints,
     norm_model as _norm_model, register_date_bases, strip_date_suffix as _strip_date_suffix,
 )
 
@@ -171,7 +171,7 @@ def collect_or_attrs(by_id: dict[str, dict]) -> dict[str, dict]:
     price = by_id.get("openrouter_price_catalog")
     if price:
         for r in price["rows"]:
-            k = _norm_model(r.get("m"))
+            k = _norm_model(r.get("raw") or r.get("m"))
             if not k:
                 continue
             x = r.get("x") or {}
@@ -189,7 +189,7 @@ def collect_or_attrs(by_id: dict[str, dict]) -> dict[str, dict]:
         if not t:
             continue
         for r in t["rows"]:
-            k = _norm_model(r.get("m"))
+            k = _norm_model(r.get("raw") or r.get("m"))
             if not k:
                 continue
             x = r.get("x") or {}
@@ -215,7 +215,7 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
     for tid, t in by_id.items():
         f = fam_of(tid)
         for r in t["rows"]:
-            raw = r.get("m") or ""
+            raw = r.get("raw") or r.get("m") or ""
             k = _norm_model(raw)
             if not k:
                 continue
@@ -238,7 +238,7 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
     def display(k: str) -> str:
         for src, e in (("hf", hf), ("llmstats", ls), ("openrouter", orr)):
             if k in e:
-                return sorted(e[k]["raw"])[0]
+                return display_model_name(sorted(e[k]["raw"])[0])
         return k
 
     def vendor(k: str) -> str:
@@ -322,11 +322,13 @@ def build_multisource(by_id: dict[str, dict]) -> dict:
         "or_only": len(kor - ks - kls),
         "aa_only": len(kaa - ks - kls - kor),
         # 启发式匹配：别把「没配上」读成「该源没有这个模型」
-        "normalization": ("剥离 owner 前缀 / 推理档括号 / 端点变体(:free,:batch) / "
-                          "日期快照后缀(-1017、-20240620、-08-2024；exp/preview 线不剥) / 非字母数字"),
-        "normalization_en": ("strips owner prefix / inference-tier parentheses / endpoint variants "
-                             "(:free, :batch) / date-snapshot suffixes (-1017, -20240620, -08-2024; "
-                             "exp/preview lines are kept) / non-alphanumerics"),
+        "normalization": ("五段式身份：base / 日期(YYYYMMDD) / 参数量(550B A55B) / "
+                          "推理档(High·Thinking·Non-reasoning) / 打包形态；仅合并打包形态"
+                          "（BF16、FP8、NVFP4、:free、:batch）并剥厂商前缀，其余段逐段相同才视为同一模型"),
+        "normalization_en": ("five-part identity: base / date (YYYYMMDD) / params (550B A55B) / "
+                             "variant (High, Thinking, Non-reasoning) / packaging; only packaging "
+                             "(BF16, FP8, NVFP4, :free, :batch) is merged and vendor prefixes are "
+                             "stripped — every other segment must match exactly"),
     }
     return {
         "coverage": coverage,
@@ -363,8 +365,8 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
                           "hf": hf_id, "ls": ls_id, "ok": False,
                           "n_matched": 0, "matched": []})
             continue
-        hmap = {_norm_model(r["m"]): r for r in h["rows"] if r.get("m")}
-        lmap = {_norm_model(r["m"]): r for r in l["rows"] if r.get("m")}
+        hmap = {_norm_model(r.get("raw") or r["m"]): r for r in h["rows"] if r.get("m")}
+        lmap = {_norm_model(r.get("raw") or r["m"]): r for r in l["rows"] if r.get("m")}
         matched = []
         for k in hmap.keys() & lmap.keys():
             hr, lr = hmap[k], lmap[k]
@@ -457,7 +459,7 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict],
             continue
         bi = board_index[cid]
         for r in t["rows"]:
-            name = str(r.get("m") or "").strip()
+            name = str(r.get("raw") or r.get("m") or "").strip()
             k = _norm_model(name)
             if not k:
                 continue
@@ -494,7 +496,7 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict],
         p = [a.get("price_input"), a.get("price_output")]
         models.append({
             "k": k,
-            "n": name,
+            "n": display_model_name(name),
             "v": v,
             "p": p if p != [None, None] else None,
             "c": a.get("context_length"),
@@ -514,10 +516,10 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict],
     price_orgs: dict[str, dict[str, int]] = {}
     if price_tbl:
         for r in price_tbl["rows"]:
-            k = _norm_model(r.get("m"))
+            k = _norm_model(r.get("raw") or r.get("m"))
             if not k:
                 continue
-            name = str(r.get("m") or "").strip()
+            name = str(r.get("raw") or r.get("m") or "").strip()
             x = r.get("x") or {}
             price_rows.setdefault(k, []).append({
                 "n": name,
@@ -544,7 +546,7 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict],
         orgs = price_orgs.get(k) or {}
         v = sorted(orgs.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if orgs else "other"
         price_only.append({
-            "k": k, "n": pick["n"], "v": v,
+            "k": k, "n": display_model_name(pick["n"]), "v": v,
             "p": [pick["p_in"], pick["p_out"]],
             "c": pick["ctx"],
             "aa": [None, None, None],
@@ -621,7 +623,7 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict,
             continue
         bi = idx[cid]
         for r in t["rows"]:
-            k = _norm_model(r.get("m"))
+            k = _norm_model(r.get("raw") or r.get("m"))
             if not k:
                 continue
             d = want.setdefault(k, {})
@@ -698,31 +700,77 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict,
           f"按不同榜与最佳名次重算一致")
 
 
+def assert_display_name_unique(models: list[dict]) -> None:
+    """硬断言：一个身份一个显示名，且不同身份不得共用显示名（Chief 2026-11-14）。"""
+    bad: list[str] = []
+    by_key: dict[str, str] = {}
+    by_name: dict[str, str] = {}
+    for m in models:
+        k = str(m.get("k") or "")
+        n = str(m.get("n") or "").strip()
+        if not k or not n:
+            bad.append(f"空 key/显示名：{m!r}")
+            continue
+        if k in by_key and by_key[k] != n:
+            bad.append(f"同一 key 多个显示名：{k} → {by_key[k]!r} / {n!r}")
+        if n in by_name and by_name[n] != k:
+            bad.append(f"不同 key 共用显示名：{n!r} → {by_name[n]} / {k}")
+        by_key[k] = n
+        by_name[n] = k
+    if bad:
+        raise SystemExit("[display_name 唯一性断言失败] " + f"{len(bad)} 处：\n"
+                         + "\n".join(bad[:12]))
+    print(f"  ✓ display_name 唯一性断言通过：{len(by_key)} 个身份 / {len(by_name)} 个显示名，无重复")
+
+
 NORM_REGRESSION = {
-    # 日期/版本后缀：应剥（正式发布线的日期快照）
-    "deepseek/deepseek-v4.1-flash-1017": "deepseekv41flash",
-    "DeepSeek-V4.1-Flash-1017": "deepseekv41flash",
-    "Claude-3.5-Sonnet-20240620": "claude35sonnet",
+    # 五段式固定样例：日期/参数量/推理档必须保留并规范化
+    "deepseek/deepseek-v4.1-flash-1017": "deepseekv41flash|d=1017",
+    "DeepSeek-V4.1-Flash-1017": "deepseekv41flash|d=1017",
+    "Claude-3.5-Sonnet-20240620": "claude35sonnet|d=0620",
     "Claude-3.5-Sonnet": "claude35sonnet",
-    "claude-opus-4-20250514": "claudeopus4",
-    "GPT-4.1-20250414": "gpt41",
-    "gpt-4-0613": "gpt4",
-    "command-r-08-2024": "commandr",
-    "CohereLabs/cohere-transcribe-03-2026": "coheretranscribe",
-    # 不应剥：版本号本体 / 非法日期 / 实验与预览线 / 极短 base
+    "claude-opus-4-20250514": "claudeopus4|d=0514",
+    "GPT-4.1-20250414": "gpt41|d=0414",
+    "gpt-4-0613": "gpt4|d=0613",
+    "command-r-08-2024": "commandr|d=2408",
+    "CohereLabs/cohere-transcribe-03-2026": "coheretranscribe|d=2603",
     "GPT-4.1": "gpt41",
-    "Qwen2.5-72B-Instruct": "qwen2572binstruct",
-    "llama-3.1-405b": "llama31405b",
-    "Codestral-2501": "codestral2501",           # 库里无无日期 `Codestral`，日期即身份 → 不剥
-    "Mistral-Large-2407": "mistrallarge",        # YYMM（24-07），且 `Mistral Large` 存在 → 剥
-    "Qwen3-235B-A22B-2507": "qwen3235ba22b",     # YYMM（25-07）正例
-    "LongCat-Flash-Thinking-2601": "longcatflashthinking",  # YYMM（26-01）正例
-    "Gemini-Exp-1114": "geminiexp1114",          # exp 线的日期是身份
-    "gemini-2.5-flash-preview-09-2025": "gemini25flashpreview092025",
-    "ERNIE-5.0-Preview-1220": "ernie50preview1220",
+    "Qwen2.5-72B-Instruct": "qwen25instruct|p=72b",
+    "llama-3.1-405b": "llama31|p=405b",
+    "Codestral-2501": "codestral|d=2501",
+    "Mistral-Large-2407": "mistrallarge|d=2407",
+    "Qwen3-235B-A22B-2507": "qwen3|d=2507|p=235b_a22b",
+    "LongCat-Flash-Thinking-2601": "longcatflash|d=2601|v=thinking",
+    "Gemini-Exp-1114": "geminiexp|d=1114",
+    "gemini-2.5-flash-preview-09-2025": "gemini25flashpreview|d=2509",
+    "ERNIE-5.0-Preview-1220": "ernie50preview|d=1220",
     "o1": "o1",
     "o3 (OpenAI)": "o3",
 }
+
+# 「绝不能合并」回归对；任何一对同 key 都是回归。
+NORM_FORBIDDEN = [
+    ("Claude 3.5 Sonnet (20240620)", "Claude 3.5 Sonnet (20241022)"),
+    ("GPT-4o 0513", "GPT-4o 0806"),
+    ("GPT-4o 0513", "GPT-4o 2024-11-20"),
+    ("GPT-4o 0806", "GPT-4o 2024-11-20"),
+    ("DeepSeek V4.1 Flash (1017)", "DeepSeek-V4.1-Flash-20260910"),
+    ("DeepSeek V4.1 Flash 20260910", "DeepSeek-V4.1-Flash-20261017"),
+    ("Claude 3.7 Sonnet (Reasoning)", "Claude 3.7 Sonnet (Non-reasoning)"),
+    ("NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)", "NVIDIA Nemotron 3 Nano 30B A3B (Non-reasoning)"),
+    ("Nemotron 3 Ultra 550B A55B (Reasoning)", "Nemotron 3 Ultra (550B A55B)"),
+]
+# 「必须合并」反向清单（同身份不同写法）。
+NORM_REQUIRED = [
+    ("Nemotron 3 Ultra (550B A55B)", "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)"),
+    ("nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16", "Nemotron 3 Ultra (550B A55B)"),
+    ("GPT-5.1 (High)", "GPT-5.1 High"),
+    ("GPT-5.1 (High)", "gpt-5.1-high"),
+    ("openai/gpt-4o", "GPT-4o"),
+    ("openai/gpt-4o:batch", "GPT-4o"),
+    ("Claude 3.5 Sonnet (June '24)", "Claude 3.5 Sonnet (20240620)"),
+    ("GPT-4o (May '24)", "GPT-4o (2024-05-13)"),
+]
 
 
 def assert_attribution_contract(groups: list[dict]) -> None:
@@ -743,44 +791,40 @@ def assert_attribution_contract(groups: list[dict]) -> None:
 
 
 def assert_norm_model_safe(tables: list[dict]) -> None:
-    """构建期断言：归一化不得**过度合并**，也不得漏剥日期后缀。
+    """构建期归一化断言（五段式）：固定样例 + 禁合/必合清单。
 
-    三层保护：
-    1. `NORM_REGRESSION` 固定样例（版本号本体、非法日期、exp/preview 线、短码名）；
-    2. 残余后缀：任何 key 以日期形态结尾时，其 base 必须是 exp/preview 线（否则说明漏剥）；
-    3. 合并规模：统计「base 与 base+日期同时存在」的组数并打印，异常增长会立刻可见。
+    旧的「日期必须剥掉」检查已删除：新身份模型明确把日期/参数量/推理档作为身份段。
     """
     bad = [f"{src!r} → {_norm_model(src)!r}（期望 {want!r}）"
            for src, want in NORM_REGRESSION.items() if _norm_model(src) != want]
-
-    keys = set()
+    for a, b in NORM_FORBIDDEN:
+        if _norm_model(a) == _norm_model(b):
+            bad.append(f"禁合对同 key：{a!r} == {b!r} → {_norm_model(a)!r}")
+    for a, b in NORM_REQUIRED:
+        if _norm_model(a) != _norm_model(b):
+            bad.append(f"必合对异 key：{a!r} → {_norm_model(a)!r}；{b!r} → {_norm_model(b)!r}")
+    # 显示名全量反查：原始名 → 展示名必须可逆到同一身份，且不同身份不能共用展示名。
+    disp_by_key: dict[str, str] = {}
+    keys_by_disp: dict[str, str] = {}
     for t in tables:
         for r in t["rows"]:
-            k = _norm_model(r.get("m"))
-            if k:
-                keys.add(k)
-
-    leftovers = []
-    for k in keys:
-        m = re.search(r"[-_ ]?((?:19|20)\d{6}|\d{4})$", k)
-        if not m:
-            continue
-        tok = m.group(1)
-        # 8 位 YYYYMMDD 或裸 4 位（MMDD **或 YYMM**）——QA R11 实证：只认 MMDD 会漏报
-        # `qwen…2507` / `longcat…2601` 这类 YYMM 残留，让扫描给出虚假安心。
-        ok_date = len(tok) == 8 or is_date_suffix_4(tok)
-        if not ok_date:
-            continue
-        base = k[:m.start()]
-        # base 在 key 形态下已无分隔符，因此这里用 key 级判定 exp/preview（如 ernie50preview）
-        if base and base in keys and not re.search(r"(?:exp|preview)\d*$", base):
-            leftovers.append(f"{k}（base {base} 也在，日期没剥）")
-
-    if bad or leftovers:
-        raise SystemExit("[归一化断言失败] " + f"{len(bad)} 处样例 / {len(leftovers)} 处漏剥：\n  "
-                         + "\n  ".join((bad + leftovers)[:10]))
+            raw = r.get("raw") or r.get("m")
+            if not raw:
+                continue
+            k = _norm_model(raw)
+            d = display_model_name(raw)
+            if k in disp_by_key and disp_by_key[k] != d:
+                bad.append(f"同一身份多显示名：{k} → {disp_by_key[k]!r} / {d!r}")
+            if d in keys_by_disp and keys_by_disp[d] != k:
+                bad.append(f"不同身份共用显示名：{d!r} → {keys_by_disp[d]} / {k}")
+            disp_by_key[k] = d
+            keys_by_disp[d] = k
+    keys = {_norm_model(r.get("raw") or r.get("m")) for t in tables for r in t["rows"]
+            if r.get("raw") or r.get("m")}
+    if bad:
+        raise SystemExit("[归一化断言失败] " + f"{len(bad)} 处：\n" + "\n".join(bad[:12]))
     print(f"  ✓ 归一化断言通过：{len(NORM_REGRESSION)} 个固定样例 / "
-          f"{len(keys)} 个 key 无残余日期后缀 / 未命中 exp·preview 排除线")
+          f"{len(NORM_FORBIDDEN)} 组禁合 / {len(NORM_REQUIRED)} 组必合 / {len(keys)} 个身份")
 
 
 def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
@@ -823,7 +867,7 @@ def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
         f = fam(tid)
         board_ids[f].add(tid)
         for r in t.get("rows") or []:
-            raw = r.get("m") or ""
+            raw = r.get("raw") or r.get("m") or ""
             k = _norm_model(raw)
             if not k:
                 continue
@@ -1009,6 +1053,20 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
     tables: list[dict] = []
     group_meta: dict[str, str] = {}
     failed: list[dict] = []
+    # 先按原始名注册日期/月份提示：display_model_name 之后会改写 r["m"]，
+    # 若等转换后再 register，会丢失 `June '24` 这类原始月份别名。
+    raw_names: list[str] = []
+    for path in sorted(RAW.glob("*.json")):
+        try:
+            doc_pre = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001, S112
+            continue
+        for t in doc_pre.get("tables") or []:
+            for r in t.get("rows") or []:
+                name = str(r.get("model") or "").strip()
+                if name:
+                    raw_names.append(name)
+    register_date_bases(raw_names)
     for path in sorted(RAW.glob("*.json")):
         try:
             doc = json.loads(path.read_text(encoding="utf-8"))
@@ -1032,6 +1090,7 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
                 rows.append({
                     "r": r.get("rank"),
                     "m": display_model_name(r.get("model"), r.get("organization")),
+                    "raw": r.get("model"),
                     "o": r.get("organization"),
                     "s": round_num(r.get("score")),
                     "x": trim_extra(r.get("extra"), keep, gid),
@@ -1314,7 +1373,8 @@ def build_win_models(tables: list[dict], anchor: date) -> dict:
             cutoff = months_ago(anchor, months)
             sel = [t for t in tables
                    if (d := parse_date(t.get("as_of"))) and cutoff <= d <= anchor]
-        out[label] = len({r["m"] for t in sel for r in t["rows"] if r.get("m")})
+        out[label] = len({(r.get("raw") or r.get("m")) for t in sel for r in t["rows"]
+                          if (r.get("raw") or r.get("m"))})
     vals = [out["1"], out["3"], out["6"], out["12"], out["all"]]
     if vals != sorted(vals):
         raise SystemExit(f"[win_models] 窗口越大模型数应不减：{out}")
@@ -1339,9 +1399,9 @@ def build_stats(tables: list[dict], failed: list[dict]) -> dict:
         by_group.append({
             "id": gid, "title": title, "short": short,
             "n_tables": len(ts), "n_rows": sum(t["n"] for t in ts),
-            "n_models": len({r["m"] for t in ts for r in t["rows"]}),
+            "n_models": len({(r.get("raw") or r.get("m")) for t in ts for r in t["rows"]}),
         })
-    models = {r["m"] for t in tables for r in t["rows"]}
+    models = {(r.get("raw") or r.get("m")) for t in tables for r in t["rows"]}
     sources = {(t["source"], t["url"]) for t in tables}
     dates = sorted({t["as_of"] for t in tables if t["as_of"]})
     orgs: dict[str, int] = {}
@@ -1498,6 +1558,8 @@ def main(argv: list[str] | None = None) -> int:
     # 任务场景先算一遍：既进 data["tasks"]，也供 model_stats 挂「每模型 × 场景」名次，
     # 保证两处同口径（同一个 compute_task 结果，不重算排序）。
     tasks_data = build_tasks(by_id)
+    model_stats_data = build_model_stats(tables, by_id, tasks_data)
+    assert_display_name_unique(model_stats_data["models"])
     data = {
         "meta": {
             "generated_at": stamp.astimezone(TZ).isoformat(timespec="seconds"),
@@ -1514,9 +1576,12 @@ def main(argv: list[str] | None = None) -> int:
             "signal_labels": dict(EN.SIGNAL_EN),
             "vendors": build_vendors(tables),
             # 模型查询 / 多模型对比的权威口径（不同榜 + 排除价格目录 + 厂商多数票）
-            "model_stats": build_model_stats(tables, by_id, tasks_data),
+            "model_stats": model_stats_data,
             # 归一化同源输入：分片模式（data.js 无 rows）下前端也要能判断「base 存在才剥日期」
             "norm_bases": known_base_list(),
+            # 月份别名/日期完整度提示：JS normModel/displayModelName 与 Python 逐名对齐用
+            "norm_month_hints": month_hints(),
+            "norm_date_hints": date_hints(),
             # 各窗口「不同原始模型名」数（分片模式 core 无 rows 时的权威值，见 build_win_models）
             "win_models": build_win_models(tables, stamp.date()),
             "window": window_meta(months_ago(stamp.date(), WINDOW_DEFAULT_MONTHS)),
