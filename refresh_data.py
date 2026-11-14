@@ -187,13 +187,21 @@ def _record_source(key: str, unit, before: dict, ok: bool,
     else:
         result = "unchanged" if fingerprint == before.get("data_sha") else "changed"
     state = _read_state()
+    last_run = datetime.now().astimezone().isoformat(timespec="seconds")
+    old = (state.get("sources") or {}).get(key) or {}
+    history = list(old.get("history") or [])
+    history.append({"at": last_run, "result": result, "data_sha": fingerprint,
+                    "degraded": list(degraded or [])})
+    history = history[-120:]
     state.setdefault("sources", {})[key] = {
-        "last_run": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "last_run": last_run,
         "result": result,
         "raw": after,
         "data_sha": fingerprint,
         "min_interval_days": MIN_INTERVAL_DAYS,
         "degraded_tables": degraded or [],
+        # 真实更新节奏报表用：保留最近 120 次取数结果（很小；不包含数据本体）
+        "history": history,
     }
     _write_state(state)
     return result

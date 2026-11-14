@@ -205,6 +205,9 @@ uv run fetchers/fetch_openrouter.py --dry-run  # 只看端点计划，不联网
 uv run build_routing.py                    # 重新生成《任务派工速查表》
 uv run inventory.py                        # 打印各表清单与榜首
 uv run verify_sample.py                    # 独立抽样校验（换一条取数路径回比源站；区分漂移与转录错误）
+uv run scan_norm_unknown.py --days 14      # 归一新写法巡检：未知括号 / 未签字裸名别名 / 疑似多 key 家族
+uv run report_update_cadence.py            # 各源更新节奏报表（fetch-state history + index/runs）
+uv run fetchers/lmarena_selfheal.py --probe-only  # LMArena config=text 探测；恢复后去掉 --probe-only 自动补抓
 uv run verify_sample.py --selftest         # 校验判别逻辑本身（离线，6 个合成用例）
 uv run source_registry.py                  # 数据源注册表自检（组清单 vs raw 落盘）
 uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分析

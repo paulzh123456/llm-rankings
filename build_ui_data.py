@@ -1548,6 +1548,20 @@ def assert_en_fields(data: dict) -> None:
     print(f"  ✓ EN 字段断言通过：{len(data['tables'])} 表 / {len(data['tasks'])} 任务 / "
           f"{len(data['routes'])} 派工，非空且无 CJK")
 
+def _without_task_top(data: dict) -> dict:
+    """data.js 专用：任务页由 JS `windowTaskView()` 从表行重算，`tasks[].top` 纯冗余。
+
+    `ui/data.json` 仍保留完整 `tasks[].top`（QA/工具对账基线）；
+    只从浏览器加载的 data.js payload 删除，保留 `top_total` 计数。
+    """
+    out = dict(data)
+    out["tasks"] = [
+        {k: v for k, v in t.items() if k != "top"}
+        for t in data.get("tasks") or []
+    ]
+    return out
+
+
 def _write_split(data: dict) -> dict:
     """§9.4 ②：把 tables[].rows 拆成 ui/data/rows/<id>.js（单表懒加载）。
 
@@ -1683,10 +1697,11 @@ def main(argv: list[str] | None = None) -> int:
     assert_en_fields(data)
 
     full_payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    # data.json 始终是全量（QA/工具的对账基线）；data.js 可选 core+分片（§9.4 ②）
+    # data.json 始终是全量（QA/工具的对账基线）；data.js 删除纯冗余的 tasks[].top。
     OUT_JSON.write_text(full_payload, encoding="utf-8")
-    js_data = _write_split(data) if a.split else data
-    payload = full_payload if not a.split else json.dumps(js_data, ensure_ascii=False, separators=(",", ":"))
+    js_source = _without_task_top(data)
+    js_data = _write_split(js_source) if a.split else js_source
+    payload = json.dumps(js_data, ensure_ascii=False, separators=(",", ":"))
     header = ("/* 自动生成：uv run build_ui_data.py%s —— 请勿手工编辑 */\n"
               % (" --split" if a.split else ""))
     OUT_JS.write_text(header + f"window.__LLM_DATA__ = {payload};\n", encoding="utf-8")
