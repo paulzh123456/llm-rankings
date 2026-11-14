@@ -117,6 +117,7 @@ body.can-write #btnUpdate{display:inline-flex}
 .cmp-t thead th.rh{text-align:center}
 .cmp-t th.mh{text-align:center;font-size:12px;line-height:1.4;vertical-align:bottom;min-width:104px}
 .cmp-t tr.grp td{background:#f3f5fb;color:#4f46e5;font-weight:700;font-size:11.5px;letter-spacing:.3px;padding:5px 10px;text-align:left}
+.cmp-t tr.grp .grp-note{font-weight:500;font-size:11px;color:#6b7280;letter-spacing:0;margin-left:10px}
 .cmp-t td.num{font-variant-numeric:tabular-nums}
 /* 对比表：容器纵向滚动（封顶高度）+ 表头冻结；指标列同时冻结在左侧，两者层级不打架 */
 .cmp-scroll{max-height:min(72vh,640px);overflow:auto}
@@ -795,6 +796,7 @@ var I18N = {
     "model.gCover": "覆盖范围",
     "model.gRank": "名次表现",
     "model.gTask": "任务执行能力（各场景合成名次，越小越好）",
+    "model.gTaskNote": "任务行 = 全量榜口径（不按时间窗口过滤）",
     "model.colNBoards": "参与 {n} 张榜",
     "model.cmpHidden": "另有 {n} 行未显示：所选模型在这些指标上都没有数据（如文生图 / 图像编辑 / 视频生成与理解）。",
     "model.gSrcBest": "分源最佳名次",
@@ -1306,6 +1308,7 @@ var I18N = {
     "model.gCover": "Coverage",
     "model.gRank": "Ranking",
     "model.gTask": "Task performance (combined rank per scenario, lower is better)",
+    "model.gTaskNote": "Task rows use the full boards, not the time window",
     "model.colNBoards": "{n} boards",
     "model.cmpHidden": "{n} more rows are hidden: none of the selected models has data on those metrics (e.g. text-to-image, image editing, video generation).",
     "model.gSrcBest": "Best rank per source",
@@ -3974,8 +3977,9 @@ function renderModelView() {
     return "<tr" + (cls ? " class='" + cls + "'" : "") + "><th class='rh'>" + label + "</th>" +
       st.map(function (x, i) { return fn(x, i); }).join("") + "</tr>";
   }
-  function grpRow(key) {
-    return "<tr class='grp'><td colspan='" + (st.length + 1) + "'>" + T(key) + "</td></tr>";
+  function grpRow(key, extra) {
+    return "<tr class='grp'><td colspan='" + (st.length + 1) + "'>" + T(key) +
+      (extra ? "<span class='grp-note'>" + esc(extra) + "</span>" : "") + "</td></tr>";
   }
   function aaAt(m, i) {
     var v = (m && Array.isArray(m.aa)) ? m.aa[i] : null;
@@ -4107,7 +4111,7 @@ function renderModelView() {
 
   var cmpBody = blocks.map(function (b) {
     if (!b.rows.length) return "";
-    return grpRow(b.key) + b.rows.join("");
+    return grpRow(b.key, b.key === "model.gTask" ? T("model.gTaskNote") : "") + b.rows.join("");
   }).join("");
 
   html += '<div class="card"><div class="card-head"><h3>' + T("model.cmpTitle", { n: st.length }) +
