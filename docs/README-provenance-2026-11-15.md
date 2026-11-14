@@ -1,0 +1,96 @@
+# README 数字来源清单（QA 对账用）
+
+- 用途：S3 文档刷新（README 四数据源版）中**每一个数字/命令**的来源与复现方式，供 QA 逐条核。
+- 生成时间：2026-11-15；对应 README 版本：本清单同批提交。
+- 原则：能从文件/命令复算的给命令；**转引**的明确标注「转引，未在本轮复测」。
+
+## A. 规模与结构
+
+| # | README 中的数字 | 值 | 来源 | 复现命令/位置 |
+|---|---|---|---|---|
+| A1 | 分组数 | **9** | `source_registry.SOURCES` | `uv run python -c "import source_registry as s;print(len(s.SOURCES))"` |
+| A2 | 表数 / 行数 | **328 / 41,411** | `ui/data.json` `meta.stats.n_tables/n_rows`；独立复算：`raw/*.json` 逐表求和 | `uv run python -c "import json;d=json.load(open('ui/data.json',encoding='utf-8'));print(d['meta']['stats']['n_tables'],d['meta']['stats']['n_rows'])"`；raw 求和脚本见 `archive/probe-data-size-2026-11-13.py` 同类逻辑 |
+| A3 | 归一模型身份 | **2,597** | `ui/data.json` `meta.model_stats.models` 长度；`counts.capability=2,470` + `counts.price_only=127` | `uv run python -c "import json;m=json.load(open('ui/data.json',encoding='utf-8'))['meta']['model_stats'];print(len(m['models']),m['counts'])"` |
+| A4 | 原始模型名 | **3,392** | `ui/data.json` `meta.stats.n_models`（定义：全库不同 `raw` 原始名，`build_ui_data.py:1477,1490`） | 同 A2 命令取 `stats.n_models` |
+| A5 | `data.js` 字节数 | **10,261,017 B** | 文件系统 `ui/data.js` | `Get-Item ui/data.js | Select-Object Length` |
+| A6 | `data.js` SHA256 前缀 | **6B2BF87E…** | `sha256(ui/data.js)` 前 16 位（与 QA R28 验收一致） | `Get-FileHash ui/data.js -Algorithm SHA256` |
+| A7 | 任务场景数 / 对账行数 | **50 / 7,500** | `ui/data.json` `tasks` 长度=50；`sum(len(t['top']))`=7,500（`data.json` 保留完整 top 作对账源） | `uv run python -c "import json;d=json.load(open('ui/data.json',encoding='utf-8'));print(len(d['tasks']),sum(len(t.get('top') or []) for t in d['tasks']))"` |
+| A8 | `data.js` 中 `tasks[].top` 是否移除 | **0 个含 top** | 解析 `ui/data.js`（去注释与 `window.__LLM_DATA__ =` 前缀后 JSON 解析） | `uv run python -c` 解析 data.js，断言 `sum(1 for t in d['tasks'] if 'top' in t)==0`；`top_total` 保留 |
+| A9 | 派工场景数 | **40** | `task_routes.ROUTES` 长度=40；`任务派工速查表.md` 首段「33/40 在窗口内」 | `uv run python -c "import task_routes;print(len(task_routes.ROUTES))"` |
+| A10 | 分片文件数 | **328 个** | `ui/data/rows/*.js` 文件计数 | `(Get-ChildItem ui/data/rows -Filter *.js).Count` |
+| A11 | CSV 文件数 | **329**（all-rankings + 328 表） | `csv/` 文件计数 | `(Get-ChildItem csv -Filter *.csv).Count` |
+| A12 | raw 文件数 | **9 个 JSON** | `raw/` 文件计数 | `(Get-ChildItem raw -Filter *.json).Count` |
+| A13 | 失败来源数 | **18** | `ui/data.json` `meta.stats.n_failed` / `meta.failed_sources` 长度 | `uv run python -c "...print(len(d['meta']['failed_sources']))"` |
+| A14 | 陈旧榜单数 | **24** | `ui/data.json` `meta.stats.stale_tables` | 同 A2 命令 |
+| A15 | 数据日期范围 | **2024-11-11 ~ 2026-11-14** | `ui/data.json` `meta.stats.date_min/date_max` | 同 A2 命令 |
+
+## B. 分组明细（README §4 表格）
+
+来源统一为 `ui/data.json` `meta.stats.by_group`（逐组 `n_tables/n_rows`）：
+
+| 分组 | 表数 | 条目数 | 复现值 |
+|---|---:|---:|---|
+| official-bench | 54 | 1,304 | `by_group[0]` |
+| arena-text | 98 | 27,004 | `by_group[1]` |
+| arena-media | 47 | 4,021 | `by_group[2]` |
+| code-bench | 10 | 557 | `by_group[3]` |
+| audio-bench | 3 | 90 | `by_group[4]` |
+| misc-bench | 5 | 864 | `by_group[5]` |
+| llm-stats | 70 | 3,782 | `by_group[6]` |
+| openrouter | 32 | 2,038 | `by_group[7]` |
+| artificialanalysis | 9 | 1,751 | `by_group[8]` |
+| **合计** | **328** | **41,411** | 与 A2 一致 |
+
+复现：`uv run python -c "import json;[print(g['id'],g['n_tables'],g['n_rows']) for g in json.load(open('ui/data.json',encoding='utf-8'))['meta']['stats']['by_group']]"`
+
+## C. 窗口与多源对照
+
+| # | README 数字 | 值 | 来源 | 复现 |
+|---|---|---|---|---|
+| C1 | 3 个月有效基础 | **296 表 / 40,295 条** | `模型能力排行榜-Top30.md` 首两行（「共 296 张榜单、40295 条」） | `Get-Content 模型能力排行榜-Top30.md -TotalCount 6` |
+| C2 | 窗口外表数 | **32** | 同上（「窗口外 32 张」+ 附录 C） | 同上 |
+| C3 | 四源覆盖度 | HF **1,959** / LS **395** / OR **378** / AA **461**；OR 目录 **470** | `ui/data.json` `crosssource.coverage.hf_models/ls_models/or_models/aa_models/or_slugs` | `uv run python -c "...print(d['crosssource']['coverage'])"` |
+| C4 | 两两交集 | HF∩LS **206** / HF∩OR **165** / LS∩OR **166** / HF∩AA **142** / LS∩AA **86** / OR∩AA **73** | 同上 `hf_ls/hf_or/ls_or/hf_aa/ls_aa/or_aa` | 同上 |
+| C5 | 三源/四源/≥2 源 | **116 / 41 / 305** | 同上 `all_three/all_four/any_two` | 同上 |
+
+## D. Artificial Analysis（README §4/§7/§8）
+
+| # | README 数字 | 值 | 来源 | 复现 |
+|---|---|---|---|---|
+| D1 | AA 免费档模型数 | **739** | `raw/artificialanalysis.json` `transport.models`；分页 4 页 | `uv run python -c "import json;print(json.load(open('raw/artificialanalysis.json',encoding='utf-8'))['transport']['models'])"` |
+| D2 | AA 表数 / 行数 | **9 / 1,751** | `raw/artificialanalysis.json` `tables` 长度与 `len(rows)` 求和 | 同上文件逐表打印 |
+| D3 | `aa_intelligence` 非空覆盖率 | **126 / 739 ≈ 17%** | `raw/artificialanalysis.json` `aa_intelligence` 行数=126 ÷ D1=739 | `uv run python -c "import json;d=json.load(open('raw/artificialanalysis.json',encoding='utf-8'));t={x['category_id']:len(x['rows']) for x in d['tables']};print(t['aa_intelligence'],d['transport']['models'])"` |
+| D4 | `aa_performance` 覆盖率 | **398 / 739 ≈ 53.9%** | 同 D3，`aa_performance` 行数=398 | 同上 |
+| D5 | AA 各表行数 | intelligence 126 / finance 135 / strategy 140 / legal 135 / healthcare 101 / engineering 126 / economics 135 / price 455 / performance 398 | `raw/artificialanalysis.json` | `uv run python -c "import json;[print(t['category_id'],len(t['rows'])) for t in json.load(open('raw/artificialanalysis.json',encoding='utf-8'))['tables']]"` |
+| D6 | AA 4 请求/轮 | **4** | `raw/artificialanalysis.json` `transport.pages=4`、`requests_used=4` | 同 D1 文件 `transport` |
+
+## E. 命令与行为（README §2/§5）
+
+| # | README 内容 | 验证方式 |
+|---|---|---|
+| E1 | `uv run ui/serve_ui.py --port` | `uv run ui/serve_ui.py --help`（含 `--port/--host/--open`） |
+| E2 | `build_ui_data.py --split` | `uv run build_ui_data.py --help`（`--split` 说明；`ui/data/rows` 328 个文件为实际产物） |
+| E3 | `build_index.py --check/--stats/--model` | `uv run build_index.py --help`（四个参数逐一存在） |
+| E4 | `scan_norm_unknown.py --days/--all/--strict` | `uv run scan_norm_unknown.py --help` |
+| E5 | `report_update_cadence.py --json/--min-samples` | `uv run report_update_cadence.py --help` |
+| E6 | `lmarena_selfheal.py --probe-only/--all` | `uv run fetchers/lmarena_selfheal.py --help` |
+| E7 | `fetch_artificialanalysis.py --dry-run/--max-pages/...` | `uv run fetchers/fetch_artificialanalysis.py --help` |
+| E8 | 巡检基线 **39 / 0 / 9** | QA R28 复跑（提交 `e9f5a84`）+ `archive/norm-unknown-scan.txt` |
+| E9 | 默认一键更新 = **5 个取数单元**（official/lmarena/llmstats/openrouter/artificialanalysis） | `uv run python -c "import source_registry as s;print(s.default_groups())"` |
+
+## F. 转引（未在本轮复测，如实标注）
+
+| # | README 数字 | 值 | 来源 | 备注 |
+|---|---|---|---|---|
+| F1 | 全量刷新耗时 **107.6s**（改造前 343s）；未变时 **12.6s / 0 请求** | 转引 Chief 2026-11-14 汇报（D1 验收），QA 已验收 D1 | **未在本轮复测**；复测方式：`uv run refresh_data.py` 计时（全量），再跑第二遍（未变） |
+| F2 | 云端 `PUBLIC_READONLY` 行为说明 | 沿用既有部署文档与 QA R13d/R18 验收 | 属部署能力说明，不随本轮数据变化 |
+
+## G. 快速一键核对
+
+```powershell
+cd llm-rankings
+uv run python -c "import json;d=json.load(open('ui/data.json',encoding='utf-8'));m=d['meta'];print('tables',m['stats']['n_tables'],'rows',m['stats']['n_rows'],'raw_names',m['stats']['n_models'],'identities',len(m['model_stats']['models']),m['model_stats']['counts'],'tasks',len(d['tasks']),'task_rows',sum(len(t.get('top') or []) for t in d['tasks']),'groups',len(m['groups']))"
+(Get-Item ui/data.js).Length
+(Get-ChildItem csv -Filter *.csv).Count
+(Get-ChildItem ui/data/rows -Filter *.js).Count
+```
