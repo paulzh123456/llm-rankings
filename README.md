@@ -78,7 +78,7 @@ uv run ui/serve_ui.py --port 8883     # 自定义端口
 
 实测耗时（2026-11-14 增量改造后）：全量 **107.6s**（改造前 343s）；数据未变时 **12.6s / 0 请求**（条件请求 + 表级 diff，`as_of` 不重置）。
 
-> **分源更新节奏（按源方真实周期设置最小重取间隔）**：`official` / `LLM Stats` / `OpenRouter` / `Artificial Analysis` = **1 天**、`LMArena` = **3 天**、其他专项（MTEB 等）= **7 天**、代码榜 = **30 天**、语音组 = 不调度（快照）。未到期的分组会在进度里显示「skipped: unchanged within min_interval（0 请求）」，这是**预期行为不是故障**；需要强制重取时用 `--force` 或 `LLM_RANK_FORCE_FETCH=1` 绕过。**取数失败或部分降级（`failed` / `degraded`）的分组永不跳过**，下一轮一定重探。
+> **分源更新节奏（按源方真实周期设置最小重取间隔）**：`official` / `LLM Stats` / `OpenRouter` / `Artificial Analysis` = **1 天**、`LMArena` = **3 天**、其他专项（MTEB 等）= **7 天**、代码榜 = **30 天**、语音组 = 不调度（快照）。未到期的分组会在进度里显示「skipped: unchanged within min_interval（0 请求）」，这是**预期行为不是故障**；需要强制重取时用 `--force` 或 `LLM_RANK_FORCE_FETCH=1` 绕过。**单次取数失败或部分降级（`failed` / `degraded`）的分组一定重探、不跳过**；只有**连续两次失败**的「稳定失败」单元才会在间隔期内跳过（`LLM_RANK_L3=0` 可关闭该行为，`LLM_RANK_L3_MIN_FAILURES` 调门槛，默认 2）。
 
 命令行等价方式：
 
