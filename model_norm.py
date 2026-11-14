@@ -81,6 +81,9 @@ _MONTH_RX = re.compile(
 _MONTH_HINTS: dict[tuple[str, str], str] = {}
 _DATE_HINTS: dict[tuple[str, str], str] = {}
 _IGNORE_TOKENS = frozenset({"default", "fallback"})
+# 归一化 key 形态（幂等短路用）：base 段 + 可选 |d=/|p=/|v= 段
+_KEY_RX = re.compile(
+    r"^[a-z0-9]+(?:\|(?:d=\d{3,8}|p=[a-z0-9_.]+|v=[a-z0-9.]+))*$", re.IGNORECASE)
 
 
 def is_date_suffix_4(tok: str) -> bool:
@@ -579,7 +582,14 @@ def _norm_parts_core(name) -> dict:
 
 
 def norm_model(name) -> str:
-    """模型名 → 身份 key（五段式，只有五段全同才相同）。"""
+    """模型名 → 身份 key（五段式，只有五段全同才相同）。
+
+    幂等短路：输入已是归一化 key（含 `|d=` / `|p=` / `|v=` 段）时原样返回，
+    与 `ui/index.html` 的 `normModel()` 行为一致（避免 key 被二次解析改坏）。
+    """
+    s = str(name or "").strip()
+    if "|" in s and _KEY_RX.match(s):
+        return s
     p = norm_parts(name)
     if not p["base"]:
         return ""
