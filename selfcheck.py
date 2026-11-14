@@ -126,16 +126,29 @@ def main() -> int:
         # data.json 保留 tasks[].top 作对账源；ui/data.js 必须已移除（体积优化）
         leftover = [t.get("id") for t in (js.get("tasks") or []) if "top" in (t or {})]
         assert not leftover, f"ui/data.js 的 tasks[].top 未移除：{leftover[:3]}"
-        # 分片形态：split 模式必须有 meta.shards 且分片文件存在；full 模式必须自带 crosssource
-        shards = ((js.get("meta") or {}).get("shards")) or None
+        # 分片形态（Architect §S4 判据）：
+        #   full  : core 必须含 crosssource，且不得有 meta.shards
+        #   split : meta.shards 恰有 model_stats/crosssource 两键，两文件存在且非空，
+        #           core 不得再含 model_stats.models 或 crosssource
+        meta = js.get("meta") or {}
+        shards = meta.get("shards") or None
         if shards:
-            missing = [k for k, v in shards.items() if not (ROOT / "ui" / v).is_file()]
-            assert not missing, f"split 模式缺分片文件：{missing}"
-            assert "crosssource" not in js, "split 模式的 data.js 不应再内嵌 crosssource"
+            assert set(shards) == {"model_stats", "crosssource"}, (
+                f"split 模式 meta.shards 键不对：{sorted(shards)}（应恰为 model_stats/crosssource）"
+            )
+            for k, rel in shards.items():
+                p = ROOT / "ui" / rel
+                assert p.is_file(), f"split 模式缺分片文件：{rel}"
+                assert p.stat().st_size > 0, f"分片文件为空：{rel}"
+            assert "crosssource" not in js, "split 模式 core 不应内嵌 crosssource"
+            assert not (meta.get("model_stats") or {}).get("models"), (
+                "split 模式 core 不应内嵌 model_stats.models"
+            )
             mode = "split（分片 " + ", ".join(sorted(shards)) + "）"
         else:
             assert js.get("crosssource"), "full 模式缺 crosssource（且无 meta.shards）"
-            mode = "full（内嵌 crosssource）"
+            assert (meta.get("model_stats") or {}).get("models"), "full 模式缺 model_stats.models"
+            mode = "full（内嵌 crosssource + model_stats）"
         return f"ui/data.js {size:,} B / {len(js['tables'])} 表 / 无 tasks[].top / {mode}"
 
     check("UI 产物结构", ui_data)
