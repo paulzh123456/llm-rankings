@@ -109,11 +109,22 @@ _DISPLAY_HINTS: dict[str, str] = {}
 # 裸名 → 唯一参数变体（仅 register_bare_param_aliases() 显式登记后生效）
 _BARE_PARAM_ALIASES: dict[str, dict] = {}
 BARE_ALIAS_BLOCKED = frozenset({
+    # 人工判定「实质不同」（4 个假阳性）
     "gemini15flash",          # Gemini 1.5 Flash ≠ Gemini 1.5 Flash 8B
     "glm4",                   # GLM-4 ≠ GLM-4-9B
     "gpt35turbo",             # GPT-3.5 Turbo ≠ GPT-3.5 Turbo-16k
     "e5|v=base",              # e5-base ≠ e5-base-4k
     "ltx2",                   # (w/o prompt-optimized) 变体尚未解析，保守不并
+    # S1 裁定：裸名与参数名同榜共存（两条独立条目）——证据见 docs/NORM-BARE-ALIAS-DECISIONS.md
+    "hunyuanstandard",        # 40 张榜共存（Hunyuan Standard 2025-02-10 vs 256K）
+    "rekaflash",              # 48 张榜共存（Reka Flash 0904 vs 21B 0226）
+    "seedream40",    # 10 张榜共存（Seedream 4.0 裸名 / 2K / HighRes 三条）
+    "mistralsmallinstruct",   # bigcodebench 2 张榜共存（2409 vs 24B 2501）
+    "minimaxm1",              # 40K/80K 两种参数配置，裸名歧义（9 张榜共存）
+    "vchitect20",             # vbench 1 张榜共存（VEnhancer vs 2B）
+    "nori",                   # tabarena 1 张榜共存（default vs 30M）
+    "interns2preview",        # 3 张榜共存（裸名 vs 397B）
+    "infretrieverv1",         # mteb 2 张榜共存（裸名 vs 1.5B）
 })
 # Chief 2026-11-14 签字：仅这 10 个家族允许并入（QA `_qa_r25b_decision.json`）。
 BARE_ALIAS_APPROVED = frozenset({
