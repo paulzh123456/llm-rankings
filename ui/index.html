@@ -3049,7 +3049,14 @@ function windowTaskView(t) {
       (String(a.model) < String(b.model) ? -1 : (String(a.model) > String(b.model) ? 1 : 0));
   });
   /* 全部达标模型都参与排名（不再只给前 30 赋 rank/avg），展示条数由页面选择决定 */
-  multi.forEach(function (v, i) { v.rank = i + 1; v.avg = Number(v.avgExact.toFixed(1)); });
+  /* 与 Python round(x, 2) 同口径：二进制精确的 .5 边界走「银行家舍入」，避免 3.625→3.63 而 Python 给 3.62 */
+  function round2Even(x) {
+    var v = x * 100, fl = Math.floor(v), frac = v - fl, r;
+    if (Math.abs(frac - 0.5) < 1e-9) r = (fl % 2 === 0) ? fl : fl + 1;
+    else r = Math.round(v);
+    return r / 100;
+  }
+  multi.forEach(function (v, i) { v.rank = i + 1; v.avg = round2Even(v.avgExact); });
   var single = Object.keys(agg).map(function (k) { return agg[k]; })
     .filter(function (v) { return v.ev.length === 1 && (v.ev[0].rank || 99) <= 3; });
   single.sort(function (a, b) {
