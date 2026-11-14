@@ -106,6 +106,15 @@ def has_date_suffix(s: str) -> bool:
 
 _KNOWN_BASES: frozenset[str] = frozenset()
 _DISPLAY_HINTS: dict[str, str] = {}
+# 裸名 → 唯一参数变体（仅 register_bare_param_aliases() 显式登记后生效）
+_BARE_PARAM_ALIASES: dict[str, dict] = {}
+BARE_ALIAS_BLOCKED = frozenset({
+    "gemini15flash",          # Gemini 1.5 Flash ≠ Gemini 1.5 Flash 8B
+    "glm4",                   # GLM-4 ≠ GLM-4-9B
+    "gpt35turbo",             # GPT-3.5 Turbo ≠ GPT-3.5 Turbo-16k
+    "e5|v=base",              # e5-base ≠ e5-base-4k
+    "ltx2",                   # (w/o prompt-optimized) 变体尚未解析，保守不并
+})
 
 
 def register_date_bases(names) -> None:
@@ -336,8 +345,151 @@ def _merge(dst: dict, src: dict) -> None:
         dst[k].extend(src[k])
 
 
+def _key_from_parts(p: dict, *, with_params: bool = True) -> str:
+    """五段 parts → 归一化 key；可去掉参数段（用于裸名 alias 查找/家族判定）。"""
+    parts = [p["base"]]
+    if p["date"]:
+        parts.append(f"d={p['date']}")
+    if with_params and p["params"]:
+        parts.append("p=" + "_".join(p["params"]))
+    if p["variant"]:
+        parts.append(f"v={p['variant']}")
+    return "|".join(parts)
+
+
+def _family_of_parts(p: dict) -> str:
+    """家族 = 去掉参数段与日期段、保留 variant 的 key（与 Chief 2026-11-14 口径一致）。"""
+    parts = [p["base"]]
+    if p["variant"]:
+        parts.append(f"v={p['variant']}")
+    return "|".join(parts)
+
+
+def bare_alias_decisions(records, blocked: frozenset[str] | None = None) -> list[dict]:
+    """按「裸名并入唯一参数变体」规则产出决策行（不修改全局 alias）。
+
+    records: 可迭代 `(原始名, 榜 id)`；同一名字可给多行。
+    返回字段与 QA `_qa_r25b_decision.json` 对齐：base / variant / bare /
+    with_params / config / coexist / recommendation / reason。
+    """
+    blocked = BARE_ALIAS_BLOCKED if blocked is None else frozenset(blocked)
+    boards: dict[str, set[str]] = {}
+    for raw, board in records:
+        name = str(raw or "").strip()
+        if not name:
+            continue
+        boards.setdefault(name, set()).add(str(board or ""))
+
+    fams: dict[str, dict] = {}
+    for name in boards:
+        p = _norm_parts_core(name)
+        if not p["base"]:
+            continue
+        fam = _family_of_parts(p)
+        e = fams.setdefault(fam, {
+            "bare": set(), "param": set(), "configs": set(), "param_keys": set(),
+        })
+        if p["params"]:
+            e["configs"].add(tuple(p["params"]))
+            e["param_keys"].add(_key_from_parts(p))
+            e["param"].add(name)
+        else:
+            e["bare"].add(name)
+
+    out = []
+    for fam, e in sorted(fams.items()):
+        if not e["bare"] or len(e["configs"]) != 1:
+            continue
+        bare_names = sorted(e["bare"])
+        param_names = sorted(e["param"])
+        shared: set[str] = set()
+        for b in bare_names:
+            for pname in param_names:
+                shared |= boards[b] & boards[pname]
+        if fam in blocked:
+            rec, reason = "不并", "人工：实质不同或变体未解析"
+        elif shared:
+            rec, reason = "不并", "同榜共存，两个不同条目"
+        else:
+            rec, reason = "并", "单参数配置 + 无同榜共存"
+        base, _, variant = fam.partition("|v=")
+        out.append({
+            "base": base,
+            "variant": variant or None,
+            "bare": bare_names,
+            "with_params": param_names,
+            "config": [x for cfg in e["configs"] for x in cfg],
+            "coexist": sorted(shared),
+            "recommendation": rec,
+            "reason": reason,
+        })
+    return out
+
+
+def register_bare_param_aliases(records, approved: set[str] | None = None,
+                                 blocked: frozenset[str] | None = None) -> list[dict]:
+    """登记裸名 → 唯一参数变体的后处理（显式调用才生效）。
+
+    approved: 允许并入的家族 key 集合；None = 采用自动判定（blocked 内除外）。
+    返回完整决策行，便于构建期落表/断言。
+    """
+    global _BARE_PARAM_ALIASES
+    decisions = bare_alias_decisions(records, blocked=blocked)
+    _BARE_PARAM_ALIASES = {}
+    by_name = {str(raw or "").strip(): str(board or "") for raw, board in records}
+    fams: dict[str, dict] = {}
+    for name in by_name:
+        p = _norm_parts_core(name)
+        if not p["base"]:
+            continue
+        fam = _family_of_parts(p)
+        e = fams.setdefault(fam, {"bare": [], "param": []})
+        (e["param"] if p["params"] else e["bare"]).append(name)
+    for d in decisions:
+        fam = d["base"] + (f"|v={d['variant']}" if d["variant"] else "")
+        if d["recommendation"] != "并":
+            continue
+        if approved is not None and fam not in approved:
+            continue
+        e = fams.get(fam) or {}
+        params = sorted(set(d["config"]))
+        param_keys = {_key_from_parts(_norm_parts_core(n)) for n in e.get("param", [])}
+        if len(param_keys) != 1:
+            continue
+        target = _norm_parts_core(next(iter(e.get("param", []))))
+        for bare_name in e.get("bare", []):
+            p = _norm_parts_core(bare_name)
+            key = _key_from_parts(p, with_params=False)
+            _BARE_PARAM_ALIASES[key] = {
+                "params": tuple(params),
+                "date": target["date"],
+                "date_full": target["date_full"],
+            }
+    return decisions
+
+
+def clear_bare_param_aliases() -> None:
+    global _BARE_PARAM_ALIASES
+    _BARE_PARAM_ALIASES = {}
+
+
 def norm_parts(name) -> dict:
     """返回五段解析结果；供审计/JS 镜像对齐使用。"""
+    p = _norm_parts_core(name)
+    if not p["base"] or p["params"]:
+        return p
+    # 裸名后处理：只有在 register_bare_param_aliases() 明确登记后才补参数/日期。
+    alias = _BARE_PARAM_ALIASES.get(_key_from_parts(p))
+    if alias:
+        p = dict(p)
+        p["params"] = list(alias["params"])
+        if not p["date"] and alias.get("date"):
+            p["date"] = alias["date"]
+            p["date_full"] = alias.get("date_full")
+    return p
+
+
+def _norm_parts_core(name) -> dict:
     s = str(name or "").strip().lower()
     if not s:
         return {"base": "", "date": None, "params": [], "variant": None}
@@ -478,8 +630,9 @@ def display_name(name) -> str:
 
 
 __all__ = [
-    "MIN_BASE_LEN", "display_name", "has_date_suffix", "is_date_suffix_4",
-    "known_base_count", "known_base_list", "month_hints", "date_hints",
-    "norm_model", "norm_parts",
+    "BARE_ALIAS_BLOCKED", "MIN_BASE_LEN", "bare_alias_decisions",
+    "clear_bare_param_aliases", "date_hints", "display_name", "has_date_suffix",
+    "is_date_suffix_4", "known_base_count", "known_base_list", "month_hints",
+    "norm_model", "norm_parts", "register_bare_param_aliases",
     "register_date_bases", "strip_date_suffix",
 ]
