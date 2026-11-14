@@ -585,6 +585,9 @@ var I18N = {
     "common.all": "全部",
     "common.close": "关闭",
     "common.loadingRows": "正在加载榜单明细…",
+    "common.loadingShard": "正在加载数据分片…",
+    "common.shardFail": "数据分片加载失败。",
+    "common.retry": "重试",
     "common.copy": "已复制",
     "srv.checking": "本地更新服务：检测中…",
     "srv.online": "本地更新服务在线{d}",
@@ -1097,6 +1100,9 @@ var I18N = {
     "common.all": "All",
     "common.close": "Close",
     "common.loadingRows": "Loading board rows…",
+    "common.loadingShard": "Loading data chunk…",
+    "common.shardFail": "Failed to load a data chunk.",
+    "common.retry": "Retry",
     "common.copy": "Copied",
     "srv.checking": "Local update service: checking…",
     "srv.online": "Local update service online{d}",
@@ -1651,6 +1657,82 @@ function ensureRows(list) {
 function ensureAllRows() { return rowsSplit() ? ensureRows((D && D.tables) || []) : Promise.resolve(); }
 function rowsPlaceholder(el) {
   if (el) el.innerHTML = '<div class="card empty">' + T("common.loadingRows") + "</div>";
+}
+
+/* ---------- 元数据分片懒加载（build_ui_data.py --split 的首屏瘦身，S4） ----------
+   首屏 core 只带小字段，两项大块按需以 <script> 注入：
+     meta.shards = { model_stats: "data/model_stats.js", crosssource: "data/crosssource.js" }
+   model_stats.js  → window.__LLM_DATA__.meta.model_stats.models = [...]  （core 保留其余键）
+   crosssource.js  → window.__LLM_DATA__.crosssource = {...}              （整体赋值）
+   非 --split 构建没有 meta.shards → shardReady() 恒真，走原来的同步路径（同一函数内判断，不分两套）。 */
+var SHARDS_LOADING = {}, SHARDS_FAILED = {};
+function shardPath(name) {
+  var sh = (D && D.meta && D.meta.shards) || null;
+  return (sh && sh[name]) || "";
+}
+function shardReady(name) {
+  if (!shardPath(name)) return true;                       /* 非分片构建 */
+  if (name === "model_stats") { var ms = D.meta.model_stats; return !!(ms && ms.models); }
+  if (name === "crosssource") return !!(D && D.crosssource);
+  return true;
+}
+function loadShard(name) {
+  if (shardReady(name)) return Promise.resolve(true);
+  if (SHARDS_LOADING[name]) return SHARDS_LOADING[name];
+  SHARDS_LOADING[name] = new Promise(function (resolve) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = shardPath(name);
+    s.onload = function () {
+      NORM_KNOWN_BASES = null;      /* base 集合依赖原始名，分片到了要重建 */
+      /* 分片脚本直接写 window.__LLM_DATA__（即 D）；没写进来就当失败，避免静默渲染成空 */
+      var ok = shardReady(name);
+      SHARDS_FAILED[name] = !ok;
+      if (ok) { resolve(true); return; }
+      delete SHARDS_LOADING[name];   /* 允许下一次重试 */
+      resolve(false);
+    };
+    s.onerror = function () {
+      SHARDS_FAILED[name] = true;
+      delete SHARDS_LOADING[name];
+      resolve(false);
+    };
+    document.head.appendChild(s);
+  });
+  return SHARDS_LOADING[name];
+}
+/* 骨架 → 填充：未就绪先显示占位卡，到了再画；失败显示错误卡 + 重试（不抛错、不白屏） */
+function shardGated(el, name, onOk) {
+  if (shardReady(name)) { onOk(); return; }
+  if (el) el.innerHTML = '<div class="card empty">' + T("common.loadingShard") + "</div>";
+  loadShard(name).then(function (ok) {
+    if (ok) { onOk(); return; }
+    if (!el) return;
+    el.innerHTML = '<div class="card empty">' + T("common.shardFail") + ' <a href="#" data-shard-retry="' +
+      esc(name) + '">' + T("common.retry") + "</a></div>";
+    var a = el.querySelector("[data-shard-retry]");
+    if (a) a.addEventListener("click", function (e) { e.preventDefault(); shardGated(el, name, onOk); });
+  });
+}
+/* 模型查询：model_stats 未到 → 占位，到了再填下拉与视图（深链 id 在这里补解析） */
+function renderModelViewGated() {
+  if (shardReady("model_stats")) { renderModelView(); return; }
+  shardGated($("modelProfile"), "model_stats", function () {
+    if (S.pendingModelId) {
+      var m = msFind(S.pendingModelId);
+      if (m) { S.modelA = m.k; S.modelSel = [m.k]; }
+      S.pendingModelId = null;
+    }
+    fillModelOptions();
+    renderModelView();
+  });
+}
+/* 多源对照：crosssource 未到 → 占位，到了再画 */
+function renderCrossGated() {
+  if (shardReady("crosssource")) { renderCross(); return; }
+  if ($("crossCoverage")) $("crossCoverage").innerHTML = "";
+  if ($("crossScopeNote")) $("crossScopeNote").innerHTML = "";
+  shardGated($("crossPairs"), "crosssource", function () { renderCross(); });
 }
 var TASK_TOP_N = 30;   /* 任务执行页默认展示条数（可用「显示条数」切换 10 / 30 / 全部） */
 var SINGLE_NOTE_N = 5;  /* 「单榜突出」附注上限（Chief 决策：≤5 条） */
@@ -2371,8 +2453,8 @@ function rerenderAll() {
   if (S.tab === "cap") { fillCapTableSelect(); renderCapDetail(); }
   else if (S.tab === "task") renderTaskDetail();
   else if (S.tab === "route") renderRouteTable();
-  else if (S.tab === "cross") renderCross();
-  else if (S.tab === "model") renderModelView();
+  else if (S.tab === "cross") renderCrossGated();
+  else if (S.tab === "model") renderModelViewGated();
   else if (S.tab === "about") renderAbout();
 }
 
@@ -2503,8 +2585,8 @@ function switchTab(tab, silent) {
   if (tab === "cap") { fillCapTableSelect(); renderCapDetail(); }
   if (tab === "task") renderTaskDetail();
   if (tab === "route") renderRouteTable();
-  if (tab === "cross") renderCross();
-  if (tab === "model") renderModelView();
+  if (tab === "cross") renderCrossGated();
+  if (tab === "model") renderModelViewGated();
   if (tab === "about") renderAbout();
   if (!silent) updateHash();
 }
@@ -2546,9 +2628,10 @@ function parseHash() {
     } else if (S.tab === "task") {
       if (D.tasks.some(function (x) { return x.id === params.id; })) S.taskId = params.id;
     } else if (S.tab === "model") {
-      var mmdl = msFind(params.id);
+      var mmdl = shardReady("model_stats") ? msFind(params.id) : null;
       S.modelA = mmdl ? mmdl.k : params.id;
       S.modelSel = mmdl ? [mmdl.k] : [];
+      S.pendingModelId = mmdl ? null : params.id;   /* 分片未到：等 model_stats 落地后再解析一次 */
       $("modelA").value = "";
     }
   }
@@ -3661,9 +3744,11 @@ function normBareAliases() {
 }
 function normModel(name) {
   var s = String(name || "").trim();
-  /* 幂等短路：已是归一化 key（含 |d= / |p= / |v= 段）时不再二次解析，
-     否则 `deepseekv41flash|d=0910|v=max` 会被当成原始名再拆一遍。 */
-  if (/\|(?:d|p|v)=/.test(s)) return s;
+  /* 幂等短路：输入已是归一化 key（base + |d=/|p=/|v= 段）时不再二次解析，
+     否则 `qwen35|p=397b_a17b` 会被当成原始名再拆一遍。
+     判据逐字镜像 model_norm.py 的 _KEY_RX（整串匹配，畸形串落回解析），
+     不要改回「包含即短路」，否则 `foo|p=7b extra` 这类会在两侧分叉出不同身份。 */
+  if (s.indexOf("|") >= 0 && /^[a-z0-9]+(?:\|(?:d=\d{3,8}|p=[a-z0-9_.]+|v=[a-z0-9.]+))*$/i.test(s)) return s;
   var p = normParts(s);
   if (!p.base) return "";
   return normKeyFromParts(p, true);
@@ -3776,7 +3861,7 @@ function msBoardRow(idx) {
 }
 function msFind(q) {
   var ms = modelStats();
-  if (!ms || !q) return null;
+  if (!ms || !ms.models || !q) return null;
   var raw = String(q).trim();
   /* ① 精确匹配：key（S.modelSel 里存的就是 key）或显示名直接命中，不再过归一化 */
   for (var i = 0; i < ms.models.length; i++) {
@@ -3835,7 +3920,7 @@ function msBoardsInWin(m) {
 /* 候选列表：当前窗口内至少 1 张榜有数据；1–2 张的用 label 给轻提示 */
 function fillModelOptions() {
   var ms = modelStats();
-  if (!ms) return;
+  if (!ms || !ms.models) return;   /* 分片模式下 model_stats 未到：等 loadShard 回调再填 */
   var seen = {}, opts = [];
   ms.models.forEach(function (m) {
     var n = msBoardsInWin(m);
@@ -3888,7 +3973,9 @@ function initModel() {
     renderModelView();
     updateHash();
   });
-  renderModelView();
+  /* 不在启动时预取 model_stats 分片：真正切到「模型查询」页才加载（首屏瘦身的关键）；
+     非分片构建 model_stats 已在 core 里 → 照旧同步渲染。 */
+  if (shardReady("model_stats")) renderModelView();
 }
 function fuzzyModels(q) {
   var ms = modelStats();
@@ -4551,6 +4638,15 @@ function windowModelCount() {
   var key = String(S.win);
   if (wm && wm[key] != null) return wm[key];
   var ms = modelStats();
+  if (!shardReady("model_stats")) {
+    /* 分片模式下 model_stats 还没到：后台拉一次，到了重画数据总览（不阻塞首屏统计） */
+    if (!SHARDS_FAILED["model_stats"]) {
+      loadShard("model_stats").then(function (ok) {
+        if (ok && S.tab === "about" && typeof renderAbout === "function") renderAbout();
+      });
+    }
+    return null;
+  }
   if (!ms) return null;
   var seen = {};
   (ms.models || []).forEach(function (mm) {
