@@ -45,7 +45,7 @@ TZ_NAME = "UTC+8"
 if str(HERE) not in sys.path:                   # 允许直接 `uv run refresh_data.py`
     sys.path.insert(0, str(HERE))
 from source_registry import default_groups as registry_default_groups  # noqa: E402
-from source_registry import fetch_units, parse_window_spec, resolve_fetch_keys  # noqa: E402
+from source_registry import fetch_units, min_interval_days, parse_window_spec, resolve_fetch_keys  # noqa: E402
 
 # ── S2：并发取数（只并发 fetch 单元；REBUILD 仍串行）与源级条件跳过 ──
 STATE_PATH = HERE / "index" / "fetch-state.json"
@@ -89,10 +89,15 @@ def _source_skip(key: str, unit, state: dict) -> str | None:
         last_t = datetime.fromisoformat(last)
     except ValueError:
         return None
-    if datetime.now().astimezone() - last_t.astimezone() < timedelta(days=MIN_INTERVAL_DAYS):
+    if datetime.fromisoformat(last).tzinfo is None:
+        last_t = last_t.astimezone()
+    days = min_interval_days(key, default=MIN_INTERVAL_DAYS)
+    if days is None:          # 不按时钟跳过（如 audio 快照组）
+        return None
+    if datetime.now().astimezone() - last_t.astimezone() < timedelta(days=days):
         files = _unit_raw_files(unit)
         if files and all(f.is_file() for f in files):
-            return "skipped: unchanged within min_interval（0 请求）"
+            return f"skipped: unchanged within min_interval（{days:g}d，0 请求）"
     return None
 
 
@@ -198,7 +203,7 @@ def _record_source(key: str, unit, before: dict, ok: bool,
         "result": result,
         "raw": after,
         "data_sha": fingerprint,
-        "min_interval_days": MIN_INTERVAL_DAYS,
+        "min_interval_days": min_interval_days(key, default=MIN_INTERVAL_DAYS),
         "degraded_tables": degraded or [],
         # 真实更新节奏报表用：保留最近 120 次取数结果（很小；不包含数据本体）
         "history": history,

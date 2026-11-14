@@ -449,6 +449,28 @@ def group_to_fetch_key() -> dict[str, str]:
     return {g: u.key for u in fetch_units() for g in u.groups}
 
 
+# 每取数单元的调度间隔（天）——R14 §1.3 已批准的实测节奏。
+# None = 不按时间跳过（每次都取，或由人工触发）。
+MIN_INTERVAL_DAYS_BY_KEY: dict[str, float | None] = {
+    "official": 1.0,
+    "llmstats": 1.0,
+    "openrouter": 1.0,
+    "artificialanalysis": 1.0,
+    "lmarena": 3.0,
+    "misc": 7.0,
+    "code": 30.0,
+    "audio": None,
+}
+
+
+def min_interval_days(key: str, default: float | None = 1.0) -> float | None:
+    """取数单元 `key` 的实际调度间隔（天）；None 表示不做时间跳过。
+
+    注册表里没有的键回落到 `default`（refresh_data 用 env 全局值传入）。
+    """
+    return MIN_INTERVAL_DAYS_BY_KEY.get(key, default)
+
+
 def resolve_fetch_keys(inputs) -> tuple[list[str], list[str]]:
     """把用户输入（取数单元键或分组 id，可逗号分隔）解析成取数单元键列表。
 
