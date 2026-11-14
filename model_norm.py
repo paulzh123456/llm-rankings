@@ -115,6 +115,19 @@ BARE_ALIAS_BLOCKED = frozenset({
     "e5|v=base",              # e5-base ≠ e5-base-4k
     "ltx2",                   # (w/o prompt-optimized) 变体尚未解析，保守不并
 })
+# Chief 2026-11-14 签字：仅这 10 个家族允许并入（QA `_qa_r25b_decision.json`）。
+BARE_ALIAS_APPROVED = frozenset({
+    "beam10",
+    "codestral",
+    "gemini3proimage",
+    "mistral35|v=medium",
+    "mistralsmall4",
+    "museglimmer",
+    "musesparkopen",
+    "nemotron35lightning",
+    "nemotron35supervl",
+    "nemotron3ultra",
+})
 
 
 def register_date_bases(names) -> None:
@@ -473,6 +486,14 @@ def clear_bare_param_aliases() -> None:
     _BARE_PARAM_ALIASES = {}
 
 
+def bare_param_aliases() -> dict[str, dict]:
+    """序列化裸名 alias（供 JS normParts 镜像）：key → {p, d, df}。"""
+    return {
+        key: {"p": list(val["params"]), "d": val.get("date"), "df": val.get("date_full")}
+        for key, val in sorted(_BARE_PARAM_ALIASES.items())
+    }
+
+
 def norm_parts(name) -> dict:
     """返回五段解析结果；供审计/JS 镜像对齐使用。"""
     p = _norm_parts_core(name)
@@ -630,9 +651,9 @@ def display_name(name) -> str:
 
 
 __all__ = [
-    "BARE_ALIAS_BLOCKED", "MIN_BASE_LEN", "bare_alias_decisions",
-    "clear_bare_param_aliases", "date_hints", "display_name", "has_date_suffix",
-    "is_date_suffix_4", "known_base_count", "known_base_list", "month_hints",
-    "norm_model", "norm_parts", "register_bare_param_aliases",
+    "BARE_ALIAS_APPROVED", "BARE_ALIAS_BLOCKED", "MIN_BASE_LEN", "bare_alias_decisions",
+    "bare_param_aliases", "clear_bare_param_aliases", "date_hints", "display_name",
+    "has_date_suffix", "is_date_suffix_4", "known_base_count", "known_base_list",
+    "month_hints", "norm_model", "norm_parts", "register_bare_param_aliases",
     "register_date_bases", "strip_date_suffix",
 ]

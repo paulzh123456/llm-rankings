@@ -59,8 +59,9 @@ from task_defs import (  # noqa: E402
 import en_labels as EN  # noqa: E402  （EN 模式字段的唯一真源；构建期断言非空且无 CJK）  （任务定义唯一真源）
 from display_fmt import display_model_name  # noqa: E402  （显示名唯一真源：model_norm.display_name）
 from model_norm import (  # noqa: E402  （归一化唯一真源：五段式身份 / 显示名）
-    has_date_suffix, known_base_list, month_hints, date_hints,
-    norm_model as _norm_model, register_date_bases, strip_date_suffix as _strip_date_suffix,
+    BARE_ALIAS_APPROVED, bare_param_aliases, has_date_suffix, known_base_list,
+    month_hints, date_hints, norm_model as _norm_model, register_bare_param_aliases,
+    register_date_bases, strip_date_suffix as _strip_date_suffix,
 )
 
 TZ = timezone(timedelta(hours=8))
@@ -737,7 +738,7 @@ NORM_REGRESSION = {
     "GPT-4.1": "gpt41",
     "Qwen2.5-72B-Instruct": "qwen25instruct|p=72b",
     "llama-3.1-405b": "llama31|p=405b",
-    "Codestral-2501": "codestral|d=2501",
+    "Codestral-2501": "codestral|d=2501|p=22b",
     "Mistral-Large-2407": "mistrallarge|d=2407",
     "Qwen3-235B-A22B-2507": "qwen3|d=2507|p=235b_a22b",
     "LongCat-Flash-Thinking-2601": "longcatflash|d=2601|v=thinking",
@@ -772,6 +773,32 @@ NORM_REQUIRED = [
     ("GPT-4o (May '24)", "GPT-4o (2024-05-13)"),
 ]
 
+# Chief 2026-11-14 签字：10 个裸名并入唯一参数变体（QA `_qa_r25b_decision.json`）。
+BARE_ALIAS_REQUIRED = {
+    "Beam 1.0": "beam10|p=501b_a23b",
+    "Codestral-2501": "codestral|d=2501|p=22b",
+    "mistralai/codestral-2508": "codestral|d=2508|p=22b",
+    "google/gemini-3-pro-image": "gemini3proimage|p=2k",
+    "Mistral Medium 3.5": "mistral35|p=128b|v=medium",
+    "Mistral Small 4": "mistralsmall4|d=2603|p=119b",
+    "Muse Glimmer": "museglimmer|p=30b",
+    "Muse Spark Open": "musesparkopen|p=816b_a42b",
+    "Nemotron 3.5 Lightning": "nemotron35lightning|p=30b_a3b",
+    "Nemotron 3.5 Super VL": "nemotron35supervl|p=120b_a12b",
+    "Nemotron 3 Ultra": "nemotron3ultra|p=550b_a55b",
+}
+# 13 个「不并」家族的代表裸名必须保持无参数段（含 4 个假阳性 + ltx2）。
+BARE_ALIAS_FORBIDDEN = {
+    "intfloat/e5-base": "e5|v=base",
+    "Gemini 1.5 Flash": "gemini15flash",
+    "GLM-4 (0520)": "glm4|d=0520",
+    "GPT-3.5 Turbo": "gpt35turbo",
+    "LTX-2 (Diffusers) (w/o prompt-optimized)": "ltx2",
+    "Hunyuan Standard (2025-02-10)": "hunyuanstandard|d=0210",
+    "Reka Flash (20240904)": "rekaflash|d=0904",
+    "Seedream 4.0 (fal)": "seedream40",
+}
+
 
 def assert_attribution_contract(groups: list[dict]) -> None:
     """署名契约（ARCH-R14 v3.1 §7.1）：中英同空同非空；有署名必有合法 URL。"""
@@ -803,6 +830,12 @@ def assert_norm_model_safe(tables: list[dict]) -> None:
     for a, b in NORM_REQUIRED:
         if _norm_model(a) != _norm_model(b):
             bad.append(f"必合对异 key：{a!r} → {_norm_model(a)!r}；{b!r} → {_norm_model(b)!r}")
+    for raw, want in BARE_ALIAS_REQUIRED.items():
+        if _norm_model(raw) != want:
+            bad.append(f"裸名并入失败：{raw!r} → {_norm_model(raw)!r}（期望 {want!r}）")
+    for raw, want in BARE_ALIAS_FORBIDDEN.items():
+        if _norm_model(raw) != want:
+            bad.append(f"不并裸名被误并：{raw!r} → {_norm_model(raw)!r}（期望 {want!r}）")
     # 显示名全量反查：原始名 → 展示名必须可逆到同一身份，且不同身份不能共用展示名。
     disp_by_key: dict[str, str] = {}
     keys_by_disp: dict[str, str] = {}
@@ -824,7 +857,9 @@ def assert_norm_model_safe(tables: list[dict]) -> None:
     if bad:
         raise SystemExit("[归一化断言失败] " + f"{len(bad)} 处：\n" + "\n".join(bad[:12]))
     print(f"  ✓ 归一化断言通过：{len(NORM_REGRESSION)} 个固定样例 / "
-          f"{len(NORM_FORBIDDEN)} 组禁合 / {len(NORM_REQUIRED)} 组必合 / {len(keys)} 个身份")
+          f"{len(NORM_FORBIDDEN)} 组禁合 / {len(NORM_REQUIRED)} 组必合 / "
+          f"{len(BARE_ALIAS_REQUIRED)} 个裸名并入 / {len(BARE_ALIAS_FORBIDDEN)} 个不并 / "
+          f"{len(keys)} 个身份")
 
 
 def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
@@ -1056,17 +1091,21 @@ def load_tables(today: date | None = None) -> tuple[list[dict], dict[str, str], 
     # 先按原始名注册日期/月份提示：display_model_name 之后会改写 r["m"]，
     # 若等转换后再 register，会丢失 `June '24` 这类原始月份别名。
     raw_names: list[str] = []
+    alias_records: list[tuple[str, str]] = []
     for path in sorted(RAW.glob("*.json")):
         try:
             doc_pre = json.loads(path.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001, S112
             continue
         for t in doc_pre.get("tables") or []:
+            cid = str(t.get("category_id") or "")
             for r in t.get("rows") or []:
                 name = str(r.get("model") or "").strip()
                 if name:
                     raw_names.append(name)
+                    alias_records.append((name, cid))
     register_date_bases(raw_names)
+    register_bare_param_aliases(alias_records, approved=BARE_ALIAS_APPROVED)
     for path in sorted(RAW.glob("*.json")):
         try:
             doc = json.loads(path.read_text(encoding="utf-8"))
@@ -1582,6 +1621,8 @@ def main(argv: list[str] | None = None) -> int:
             # 月份别名/日期完整度提示：JS normModel/displayModelName 与 Python 逐名对齐用
             "norm_month_hints": month_hints(),
             "norm_date_hints": date_hints(),
+            # 裸名 → 唯一参数变体的后处理结果：分片模式裸名行可能已不在 tables 里
+            "norm_bare_aliases": bare_param_aliases(),
             # 各窗口「不同原始模型名」数（分片模式 core 无 rows 时的权威值，见 build_win_models）
             "win_models": build_win_models(tables, stamp.date()),
             "window": window_meta(months_ago(stamp.date(), WINDOW_DEFAULT_MONTHS)),

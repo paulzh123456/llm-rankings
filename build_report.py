@@ -48,7 +48,10 @@ from display_fmt import (  # noqa: E402,F401
     fmt_adaptive, fmt_score, fmt_score3, is_price_table, score_formatter, table_all_below_one,
     display_model_name,
 )
-from model_norm import norm_model as _norm_model, register_date_bases  # noqa: E402  （归一化唯一真源）
+from model_norm import (  # noqa: E402  （归一化唯一真源）
+    BARE_ALIAS_APPROVED, norm_model as _norm_model, register_bare_param_aliases,
+    register_date_bases,
+)
 
 TZ = timezone(timedelta(hours=8))
 
@@ -85,6 +88,7 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
     warnings: list[str] = []
     failed: list[dict] = []
     short_tables: list[str] = []      # b8：<30 行的小榜聚合用
+    alias_records: list[tuple[str, str]] = []
 
     if not RAW.is_dir():
         return tables, [f"目录不存在: {RAW}"], failed
@@ -138,6 +142,9 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
                     f"（该行在来源榜单上无指标名次，请核对是否应保留）"
                 )
             tbl["_rows"] = rows
+            cid = str(tbl.get("category_id") or "")
+            alias_records.extend((str(r.get("model") or "").strip(), cid)
+                                 for r in rows if r.get("model"))
             tables.append(tbl)
     if short_tables:
         shown = "、".join(short_tables[:12])
@@ -149,6 +156,7 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
     assert_extra_keys_safe(tables, "build_report")
     # 归一化：登记「无日期 base」集合，只有 base 存在时日期后缀才算快照可剥
     register_date_bases(r.get("model") for t in tables for r in t["_rows"])
+    register_bare_param_aliases(alias_records, approved=BARE_ALIAS_APPROVED)
     return tables, warnings, failed
 
 

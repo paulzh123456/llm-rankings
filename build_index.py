@@ -36,7 +36,9 @@ TZ = timezone(timedelta(hours=8))
 
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
-from model_norm import norm_model, register_date_bases
+from model_norm import (
+    BARE_ALIAS_APPROVED, norm_model, register_bare_param_aliases, register_date_bases,
+)
 from source_registry import BY_ID
 
 DDL = """
@@ -172,10 +174,18 @@ def build_database(db_path: Path, raw_dir: Path = RAW, force: bool = False) -> d
         except sqlite3.DatabaseError:
             old_runs = []
     # 与 build_ui_data 一致：先登记「无日期 base」，否则小模型的日期后缀不会被剥。
-    all_names = [str(r.get("model") or "").strip()
-                 for doc in docs for t in doc.get("tables") or []
-                 for r in t.get("rows") or []]
+    all_names = []
+    alias_records = []
+    for doc in docs:
+        for t in doc.get("tables") or []:
+            cid = str(t.get("category_id") or "")
+            for r in t.get("rows") or []:
+                name = str(r.get("model") or "").strip()
+                if name:
+                    all_names.append(name)
+                    alias_records.append((name, cid))
     register_date_bases(all_names)
+    register_bare_param_aliases(alias_records, approved=BARE_ALIAS_APPROVED)
 
     t0 = time.perf_counter()
     started = datetime.now(TZ).isoformat(timespec="seconds")
@@ -328,6 +338,21 @@ def check(db_path: Path, raw_dir: Path = RAW) -> int:
 def query_model(db_path: Path, query: str, raw_dir: Path = RAW) -> int:
     if not Path(db_path).is_file():
         raise SystemExit(f"数据库不存在：{db_path}（先运行 uv run build_index.py）")
+    docs = []
+    names = []
+    alias_records = []
+    for p in sorted(Path(raw_dir).glob("*.json")):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        docs.append(doc)
+        for t in doc.get("tables") or []:
+            cid = str(t.get("category_id") or "")
+            for r in t.get("rows") or []:
+                name = str(r.get("model") or "").strip()
+                if name:
+                    names.append(name)
+                    alias_records.append((name, cid))
+    register_date_bases(names)
+    register_bare_param_aliases(alias_records, approved=BARE_ALIAS_APPROVED)
     nk = norm_model(query)
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
@@ -350,8 +375,7 @@ def query_model(db_path: Path, query: str, raw_dir: Path = RAW) -> int:
         t1 = time.perf_counter()
         hits = 0
         seen: set[str] = set()
-        for p in sorted(Path(raw_dir).glob("*.json")):
-            doc = json.loads(p.read_text(encoding="utf-8"))
+        for doc in docs:
             for t in doc.get("tables") or []:
                 for r in t.get("rows") or []:
                     name = str(r.get("model") or "").strip()

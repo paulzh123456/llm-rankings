@@ -130,7 +130,7 @@
 |---:|---|---:|---:|---|
 | 1 | Gemini 4 Carbon (High) | 1.3 | 3 | text_longer_query#1 · text_style_control_longer_query#2 · text_factuality_longer_query#1 |
 | 2 | Gemini 4 Argon (High) | 1.7 | 3 | text_longer_query#2 · text_style_control_longer_query#1 · text_factuality_longer_query#2 |
-| 3 | Beam 1.0 | 3.5 | 2 | llmstats_bench_aa_lcr#3 · llmstats_rank_long_context#4 |
+| 3 | Beam 1.0 (501B A23B) | 3.5 | 2 | llmstats_bench_aa_lcr#3 · llmstats_rank_long_context#4 |
 | 4 | Claude Opus 5.5 (High) | 4.0 | 3 | text_longer_query#3 · text_style_control_longer_query#5 · text_factuality_longer_query#4 |
 | 5 | Claude Opus 4.6 (High) | 5.0 | 3 | text_longer_query#5 · text_style_control_longer_query#4 · text_factuality_longer_query#6 |
 | 6 | Solar Mini 4 | 5.0 | 2 | llmstats_bench_aa_lcr#1 · llmstats_rank_long_context#9 |
@@ -599,7 +599,7 @@
 | 14 | Claude Haiku 5.5 | 8.0 | 2 | llmstats_bench_swe_bench_multilingual#6 · llmstats_bench_swe_bench_pro#10 |
 | 15 | Hy4 Preview | 8.0 | 2 | llmstats_bench_swe_bench_multilingual#7 · llmstats_bench_swe_bench_pro#9 |
 | 16 | Intern S2 Preview (397B) | 8.0 | 2 | swe-bench-swe-bench-multilingual#3 · scaleai-swe-bench-pro#13 |
-| 17 | Beam 1.0 | 9.0 | 3 | llmstats_bench_swe_bench_verified#8 · llmstats_bench_swe_bench_multilingual#11 · llmstats_bench_swe_bench_pro#8 |
+| 17 | Beam 1.0 (501B A23B) | 9.0 | 3 | llmstats_bench_swe_bench_verified#8 · llmstats_bench_swe_bench_multilingual#11 · llmstats_bench_swe_bench_pro#8 |
 | 18 | Claude Opus 4.7 | 9.0 | 2 | llmstats_bench_swe_bench_verified#5 · llmstats_bench_swe_bench_pro#13 |
 | 19 | DeepSeek V4 Pro | 9.0 | 2 | swe-bench-swe-bench-verified#6 · swe-bench-swe-bench-multilingual#12 |
 | 20 | Claude Sonnet 5 | 11.0 | 3 | llmstats_bench_swe_bench_verified#6 · llmstats_bench_swe_bench_multilingual#12 · llmstats_bench_swe_bench_pro#15 |
@@ -785,14 +785,14 @@
 | 6 | Nemotron 3 Ultra (550B A55B) | 9.0 | 2 | llmstats_bench_scicode#15 · llmstats_rank_science#3 |
 | 7 | Seed 2.1 Pro | 11.0 | 3 | llmstats_bench_scicode#2 · llmstats_rank_science#17 · llmstats_rank_physics#14 |
 | 8 | Mistral Large 4 | 11.5 | 2 | llmstats_bench_scicode#1 · llmstats_rank_physics#22 |
-| 9 | Muse Spark Open | 12.3 | 3 | llmstats_bench_scicode#4 · llmstats_rank_science#13 · llmstats_rank_physics#20 |
+| 9 | Muse Spark Open (816B A42B) | 12.3 | 3 | llmstats_bench_scicode#4 · llmstats_rank_science#13 · llmstats_rank_physics#20 |
 | 10 | Grok 4.5 | 12.5 | 2 | llmstats_rank_science#7 · llmstats_rank_physics#18 |
 | 11 | K2 Horizon (375B A23B) | 12.5 | 2 | llmstats_bench_scicode#17 · llmstats_rank_science#8 |
 | 12 | Kimi K3.1 Pro | 13.0 | 2 | llmstats_rank_science#18 · llmstats_rank_physics#8 |
 | 13 | Nemotron 3.5 Super VL (120B A12B) | 14.0 | 2 | llmstats_bench_scicode#13 · llmstats_rank_science#15 |
 | 14 | Seed 2.1 Turbo | 15.0 | 3 | llmstats_bench_scicode#5 · llmstats_rank_science#10 · llmstats_rank_physics#30 |
 | 15 | Kimi K2.6 | 15.0 | 2 | llmstats_bench_scicode#7 · llmstats_rank_physics#23 |
-| 16 | Beam 1.0 | 18.3 | 3 | llmstats_bench_scicode#9 · llmstats_rank_science#19 · llmstats_rank_physics#27 |
+| 16 | Beam 1.0 (501B A23B) | 18.3 | 3 | llmstats_bench_scicode#9 · llmstats_rank_science#19 · llmstats_rank_physics#27 |
 | 17 | GPT 5.5 | 19.0 | 2 | llmstats_rank_science#28 · llmstats_rank_physics#10 |
 | 18 | K2 Horizon MoVA (36B A4B) | 19.0 | 2 | llmstats_bench_scicode#22 · llmstats_rank_science#16 |
 | 19 | GPT 5.6 Terra | 20.0 | 2 | llmstats_rank_science#21 · llmstats_rank_physics#19 |
@@ -848,7 +848,7 @@
 - DeepSeek V4.1 Flash（matharena-aime-2026#1）
 - Kimi K2 (0905) (Thinking)（llmstats_bench_aime_2025#1）
 - o3 Mini（llmstats_bench_math#1）
-- Beam 1.0（llmstats_bench_aime_2026#2）
+- Beam 1.0 (501B A23B)（llmstats_bench_aime_2026#2）
 
 ---
 
@@ -1306,14 +1306,14 @@
 | 6 | Nemotron 3 Ultra (550B A55B) | 9.0 | 2 | llmstats_rank_science#3 · llmstats_bench_scicode#15 |
 | 7 | Seed 2.1 Pro | 11.0 | 3 | llmstats_rank_science#17 · llmstats_rank_physics#14 · llmstats_bench_scicode#2 |
 | 8 | Mistral Large 4 | 11.5 | 2 | llmstats_rank_physics#22 · llmstats_bench_scicode#1 |
-| 9 | Muse Spark Open | 12.3 | 3 | llmstats_rank_science#13 · llmstats_rank_physics#20 · llmstats_bench_scicode#4 |
+| 9 | Muse Spark Open (816B A42B) | 12.3 | 3 | llmstats_rank_science#13 · llmstats_rank_physics#20 · llmstats_bench_scicode#4 |
 | 10 | Grok 4.5 | 12.5 | 2 | llmstats_rank_science#7 · llmstats_rank_physics#18 |
 | 11 | K2 Horizon (375B A23B) | 12.5 | 2 | llmstats_rank_science#8 · llmstats_bench_scicode#17 |
 | 12 | Kimi K3.1 Pro | 13.0 | 2 | llmstats_rank_science#18 · llmstats_rank_physics#8 |
 | 13 | Nemotron 3.5 Super VL (120B A12B) | 14.0 | 2 | llmstats_rank_science#15 · llmstats_bench_scicode#13 |
 | 14 | Seed 2.1 Turbo | 15.0 | 3 | llmstats_rank_science#10 · llmstats_rank_physics#30 · llmstats_bench_scicode#5 |
 | 15 | Kimi K2.6 | 15.0 | 2 | llmstats_rank_physics#23 · llmstats_bench_scicode#7 |
-| 16 | Beam 1.0 | 18.3 | 3 | llmstats_rank_science#19 · llmstats_rank_physics#27 · llmstats_bench_scicode#9 |
+| 16 | Beam 1.0 (501B A23B) | 18.3 | 3 | llmstats_rank_science#19 · llmstats_rank_physics#27 · llmstats_bench_scicode#9 |
 | 17 | GPT 5.5 | 19.0 | 2 | llmstats_rank_science#28 · llmstats_rank_physics#10 |
 | 18 | K2 Horizon MoVA (36B A4B) | 19.0 | 2 | llmstats_rank_science#16 · llmstats_bench_scicode#22 |
 | 19 | GPT 5.6 Terra | 20.0 | 2 | llmstats_rank_science#21 · llmstats_rank_physics#19 |
@@ -1546,7 +1546,7 @@
 
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Claude Mythos 5.2（llmstats_rank_tool_calling#1）
-- Muse Spark Open（llmstats_bench_mcp_atlas#1）
+- Muse Spark Open (816B A42B)（llmstats_bench_mcp_atlas#1）
 - Claude Fable 5.2（llmstats_rank_tool_calling#2）
 - Ling 3.0 Flash（llmstats_bench_bfcl_v4#2）
 - Claude Sonnet 5.5（llmstats_rank_tool_calling#3）
@@ -1697,7 +1697,7 @@
 | 30 | Nova 2 Omni | 16.5 | 2 | llmstats_bench_tau2_retail#10 · llmstats_bench_tau2_telecom#23 |
 **⚠️ 单榜突出、但未达「≥2 榜」门槛（可能为同模型不同仓库名被拆开，或该模型只提交了这一个榜）：**
 - Ling 3.0 Flash Fin（llmstats_bench_tau3_banking#1）
-- Beam 1.0（llmstats_bench_tau3_banking#3）
+- Beam 1.0 (501B A23B)（llmstats_bench_tau3_banking#3）
 - GPT 5.4（llmstats_bench_tau2_telecom#3）
 
 ---

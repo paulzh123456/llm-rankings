@@ -44,7 +44,7 @@ import sys
 from pathlib import Path
 
 from display_fmt import display_model_name
-from model_norm import register_date_bases
+from model_norm import BARE_ALIAS_APPROVED, register_bare_param_aliases, register_date_bases
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
@@ -414,15 +414,19 @@ def _load_tables() -> dict[str, dict]:
     out = {}
     docs = []
     names = []
+    alias_records = []
     for p in sorted(RAW.glob("*.json")):
         doc = json.loads(p.read_text(encoding="utf-8"))
         docs.append(doc)
         for t in doc.get("tables") or []:
+            cid = str(t.get("category_id") or "")
             for r in t.get("rows") or []:
                 n = str(r.get("model") or "").strip()
                 if n:
                     names.append(n)
+                    alias_records.append((n, cid))
     register_date_bases(names)
+    register_bare_param_aliases(alias_records, approved=BARE_ALIAS_APPROVED)
     for doc in docs:
         for t in doc.get("tables") or []:
             out[t.get("category_id")] = t
