@@ -2063,13 +2063,11 @@ function taskTitle(t) { return (t ? enField(t, "title") : "") || ""; }
 function taskCaliber(t) { return biField(t, "caliber"); }
 function taskStrength(t) { return biField(t, "strength"); }
 function taskDomain(t) { return biField(t, "domain"); }
-/* 实际参与榜数：收录了模型（hits>0）的榜才算真参与 */
+/* 实际参与榜数：收录了模型（hits>0）的榜才算真参与。
+   数据契约：`tasks[].boards[].hits` 由构建层给出；`tasks[].top` 已删除（纯冗余），
+   这里不再保留基于 top/ev 的回退分支。 */
 function boardHits(t, b) {
-  if (b && typeof b.hits === "number") return b.hits;
-  var id = b && b.id;
-  var ev = {};
-  ((t && t.top) || []).forEach(function (m) { (m.ev || []).forEach(function (e) { if (e.b === id) ev[id] = 1; }); });
-  return ev[id] ? 1 : 0;
+  return (b && typeof b.hits === "number") ? b.hits : 0;
 }
 function effectiveBoards(t, list) {
   return (list || (t && t.boards) || []).filter(function (b) { return b.ok !== false && boardHits(t, b) > 0; }).length;
@@ -3010,7 +3008,8 @@ function windowTaskView(t) {
     var tb = tableById(b.id);
     var ok = !!(b.ok && tb);
     var item = { id: b.id, label: b.label, name: b.name, as_of: b.as_of,
-                 ok: ok, inWin: ok && inWin(tb), table: tb };
+                 ok: ok, inWin: ok && inWin(tb), table: tb,
+                 hits: (typeof b.hits === "number" ? b.hits : 0) };
     boards.push(item);
     if (item.inWin) winBoards.push(item);
   });
