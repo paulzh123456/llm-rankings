@@ -94,3 +94,20 @@ uv run python -c "import json;d=json.load(open('ui/data.json',encoding='utf-8'))
 (Get-ChildItem csv -Filter *.csv).Count
 (Get-ChildItem ui/data/rows -Filter *.js).Count
 ```
+
+## H. README 命令实跑记录（Architect 自测，2026-11-15，HEAD `74d638b`）
+
+README 里**新写/改写的命令逐条实跑**（不是只看 `--help`），全部 exit 0，供 QA 复核时直接对照：
+
+| 命令 | 实测输出（关键行） | exit |
+|---|---|---|
+| `uv run build_index.py --check` | `sources raw=9 db=9 OK`；`tables 328/328 OK`；`rows 41411/41411 OK`；`models raw=3392 db=3392 OK`；`runs db=5（仅运行历史）` | 0 |
+| `uv run source_registry.py --strict` | `raw/ 合计表数：328（已登记组 328）`；latest_raw_stamp `2026-11-14T00:03:57+08:00` | 0 |
+| `uv run task_defs.py --verify` | `任务场景合成榜一致性：50/50 通过` | 0 |
+| `uv run scan_norm_unknown.py --days 14` | 清单写入 `archive/norm-unknown-scan.txt`（QA 基线 39 / 0 / 9） | 0 |
+| `uv run report_update_cadence.py` | 8 个取数单元全部「样本不足（需 ≥2 次）」——印证「更新节奏结论等两周样本」 | 0 |
+| `uv run build_report.py --check` | 通过；含既有提示「77 张真实小榜不足 30 行（全量收录、非截断）」等 | 0 |
+
+> 注：`build_index --check` 的 `models=3,392` 是**原始名口径**（与 A4 一致），再次印证 A3（2,597 归一身份）与 A4（3,392 原始名）是两个口径。
+>
+> **本轮同时发现（与 README 无关，属 R14 §1.3 实现偏差，已单独上报）**：源级跳过的 `min_interval` 是**全局单值**（`refresh_data.py:53` `MIN_INTERVAL_DAYS`，默认 1d，env `LLM_RANK_MIN_INTERVAL_DAYS` 可调），未落分源值；`source_kit.FetchState.failure_active()`（L3 稳定失败跳过）**定义但全项目无调用**，且 `note_failure` 仅在 `fetch_llmstats.py` 使用。
