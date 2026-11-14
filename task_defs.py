@@ -44,7 +44,11 @@ import sys
 from pathlib import Path
 
 from display_fmt import display_model_name
-from model_norm import BARE_ALIAS_APPROVED, register_bare_param_aliases, register_date_bases
+from model_norm import (
+    BARE_ALIAS_APPROVED,
+    register_bare_param_aliases,
+    register_date_bases,
+)
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"

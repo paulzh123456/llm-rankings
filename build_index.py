@@ -37,7 +37,10 @@ TZ = timezone(timedelta(hours=8))
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 from model_norm import (
-    BARE_ALIAS_APPROVED, norm_model, register_bare_param_aliases, register_date_bases,
+    BARE_ALIAS_APPROVED,
+    norm_model,
+    register_bare_param_aliases,
+    register_date_bases,
 )
 from source_registry import BY_ID
 
