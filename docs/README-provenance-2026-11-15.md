@@ -51,7 +51,7 @@
 | C2 | 窗口外表数 | **32** | 同上（「窗口外 32 张」+ 附录 C） | 同上 |
 | C3 | 四源覆盖度 | HF **1,959** / LS **395** / OR **378** / AA **461**；OR 目录 **470** | `ui/data.json` `crosssource.coverage.hf_models/ls_models/or_models/aa_models/or_slugs` | `uv run python -c "...print(d['crosssource']['coverage'])"` |
 | C4 | 两两交集 | HF∩LS **206** / HF∩OR **165** / LS∩OR **166** / HF∩AA **142** / LS∩AA **86** / OR∩AA **73** | 同上 `hf_ls/hf_or/ls_or/hf_aa/ls_aa/or_aa` | 同上 |
-| C5 | 三源/四源/≥2 源 | **116 / 41 / 305** | 同上 `all_three/all_four/any_two` | 同上 |
+| C5 | 三源/四源/≥2 源 | **116 / 41 / 305** | 同上 `all_three/all_four/any_two` | 同上。**口径**：`any_two`/`all_three` 的定义域是 HF/LS/OR **三源**（`build_ui_data.py:349-352` 只遍历 `ks|kls|kor`），**AA 不计入**；AA 只出现在两两配对（hf_aa/ls_aa/or_aa）与 `all_four` |
 
 ## D. Artificial Analysis（README §4/§7/§8）
 
