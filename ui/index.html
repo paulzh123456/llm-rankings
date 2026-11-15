@@ -878,6 +878,7 @@ var I18N = {
     "cross.covLsOnlyD": "HF 未收录",
     "cross.covOrModels": "OpenRouter 模型数",
     "cross.covOrModelsD": "目录 {n} 条去重后（含 :free/:batch 变体）",
+    "cross.covCaliberAll": "<br><b>口径提示：</b>本窗口没有预计算的覆盖度，上面两个数字取的是<b>全库口径</b>（不随窗口变化），与「窗口内」不是同一个量。",
     "cross.covAllThree": "三源都覆盖",
     "cross.covAllThreeD": "HF × LLM Stats × OpenRouter（全库口径）",
     "cross.covAnyTwo": "至少两源覆盖",
@@ -1393,6 +1394,7 @@ var I18N = {
     "cross.covLsOnlyD": "Not in HF",
     "cross.covOrModels": "OpenRouter models",
     "cross.covOrModelsD": "{n} catalog entries de-duplicated (incl. :free/:batch variants)",
+    "cross.covCaliberAll": "<br><b>Caliber note:</b> this window has no precomputed coverage, so the two numbers above use the <b>whole-corpus</b> basis (window-independent) — not the same measure as “in window”.",
     "cross.covAllThree": "In all three sources",
     "cross.covAllThreeD": "HF × LLM Stats × OpenRouter (full catalog)",
     "cross.covAnyTwo": "In at least two sources",
@@ -4315,17 +4317,37 @@ function gotoBoard(boardId) {
 function crossData() {
   return (D && D.crosssource) ? D.crosssource : { pairs: [], coverage: {} };
 }
+/* 分片模式下取构建期「按窗口」覆盖度的键：与 build_ui_data.py 的 coverage.win 约定一致 */
+function covWinKey() { return (S.win === "all") ? "all" : String(S.win); }
+function covWinPick(w, keys) {
+  for (var i = 0; i < keys.length; i++) if (w && w[keys[i]] != null) return w[keys[i]];
+  return null;
+}
 function windowCoverage() {
   var cs = crossData();
   var c = cs.coverage || {};
+  var orTables = (D.tables || []).filter(function (t) { return t.group === "openrouter" && inWin(t); }).length;
   /* 分片模式（core 不带 rows）：用构建期预计算的跨源覆盖 + 表 meta 计数，
-     不再为了这几个数字把 318 个 chunk 全量拉下来 */
+     不再为了这几个数字把 318 个 chunk 全量拉下来。
+     优先读按窗口预计算的 coverage.win[当前窗口]（与 full 模式逐项同义）；
+     该窗口没预计算就回退全库值，但标 caliberAll，由文案显式说明口径（不静默混用）。 */
   if (rowsSplit() && (D.tables || []).some(function (t) { return !t.rows; })) {
+    var w = (c.win || {})[covWinKey()] || null;
+    if (w) {
+      return {
+        hf: covWinPick(w, ["hf", "hf_models"]), ls: covWinPick(w, ["ls", "ls_models"]),
+        both: covWinPick(w, ["both", "hf_ls"]),
+        hfOnly: covWinPick(w, ["hfOnly", "hf_only"]), lsOnly: covWinPick(w, ["lsOnly", "ls_only"]),
+        orTables: orTables, orModels: covWinPick(w, ["orModels", "or_models", "or"]),
+        caliberAll: false
+      };
+    }
     return {
       hf: c.hf_models, ls: c.ls_models, both: c.hf_ls,
       hfOnly: c.hf_only, lsOnly: c.ls_only,
-      orTables: D.tables.filter(function (t) { return t.group === "openrouter" && inWin(t); }).length,
-      orModels: c.or_models
+      orTables: orTables,
+      orModels: c.or_models,
+      caliberAll: true
     };
   }
   var hf = {}, ls = {}, or = {};
@@ -4339,8 +4361,9 @@ function windowCoverage() {
   return {
     hf: Object.keys(hf).length, ls: Object.keys(ls).length,
     both: both, hfOnly: hfOnly, lsOnly: lsOnly,
-    orTables: D.tables.filter(function (t) { return t.group === "openrouter" && inWin(t); }).length,
-    orModels: Object.keys(or).length
+    orTables: orTables,
+    orModels: Object.keys(or).length,
+    caliberAll: false
   };
 }
 function rhoBadge(rho) {
@@ -4458,7 +4481,8 @@ function renderCross() {
   }).join("") || "<option value=''>" + T("cross.optNone") + "</option>";
   renderCrossDetail();
 
-  $("crossNotes").innerHTML = T("cross.notes", { ls: cov.ls, hf: cov.hf, win: esc(winLabel()) });
+  $("crossNotes").innerHTML = T("cross.notes", { ls: cov.ls, hf: cov.hf, win: esc(winLabel()) }) +
+    (cov.caliberAll ? T("cross.covCaliberAll") : "");
   renderCrossOrCard(c);
   renderCrossModels(cs);
 }
