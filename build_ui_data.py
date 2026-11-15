@@ -1465,6 +1465,95 @@ def assert_win_models_consistent(tables: list[dict], win_models: dict, anchor: d
           + " / ".join(str(want[k]) for k in ("1", "3", "6", "12", "all")))
 
 
+WIN_COV_LABELS: tuple[tuple[str, int | None], ...] = (
+    ("1", 1), ("3", 3), ("6", 6), ("12", 12), ("all", None))
+WIN_COV_FIELDS = ("hf", "ls", "both", "hfOnly", "lsOnly", "orTables", "orModels")
+
+
+def _win_cov_bucket(t: dict) -> str:
+    """与 UI `windowCoverage()` 同口径分桶：llm-stats→ls、openrouter→or、其余全部→hf。"""
+    g = str(t.get("group") or "")
+    if g == "llm-stats":
+        return "ls"
+    if g == "openrouter":
+        return "or"
+    return "hf"
+
+
+def build_window_coverage(tables: list[dict], anchor: date) -> dict[str, dict]:
+    """各时间窗口的跨源覆盖度（S4：分片模式下 UI 直接读它，不再逐行折叠）。
+
+    口径**照抄** UI `windowCoverage()` 的 full 分支，不得另立：
+      1. 表级 `as_of` 窗口过滤：缺日期/不可解析即剔除，`all` = 全部表（与 computeWindow 一致）；
+      2. 行按 `t.group` 分桶：`llm-stats`→ls、`openrouter`→or、**其余全部→hf**
+         （AA / arena / misc / code / audio 都归 hf，这是前端口径，改这里会两态分叉）；
+      3. 模型键 = `norm_model(row.m)`，与 JS `normModel(r.m)` 是同一函数；
+      4. `both/hfOnly/lsOnly` 是 hf 与 ls 的集合关系；`orTables` 数表、`orModels` 数去重模型。
+    """
+    out: dict[str, dict] = {}
+    for label, months in WIN_COV_LABELS:
+        if months is None:
+            sel = tables
+        else:
+            cutoff = months_ago(anchor, months)
+            sel = [t for t in tables
+                   if (d := parse_date(t.get("as_of"))) and cutoff <= d <= anchor]
+        buckets: dict[str, set[str]] = {"hf": set(), "ls": set(), "or": set()}
+        or_tables = 0
+        for t in sel:
+            b = _win_cov_bucket(t)
+            if b == "or":
+                or_tables += 1
+            target = buckets[b]
+            for r in t.get("rows") or []:
+                k = _norm_model(str(r.get("m") or ""))
+                if k:
+                    target.add(k)
+        hf, ls = buckets["hf"], buckets["ls"]
+        out[label] = {
+            "hf": len(hf), "ls": len(ls), "both": len(hf & ls),
+            "hfOnly": len(hf - ls), "lsOnly": len(ls - hf),
+            "orTables": or_tables, "orModels": len(buckets["or"]),
+        }
+    return out
+
+
+def assert_window_coverage_consistent(tables: list[dict], win: dict, anchor: date) -> None:
+    """构建期断言：`coverage.win` 结构完整、集合自洽、单调、体积可控、可独立重算。
+
+    防的是「为省体积把窗口口径换回全库值」那类静默退化：一旦 split 读回全库值，
+    3 个月窗口会重新出现 1959 vs full 1942 的错位，而页面不会报错。
+    """
+    bad: list[str] = []
+    labels = [k for k, _ in WIN_COV_LABELS]
+    if set(win or {}) != set(labels):
+        bad.append(f"窗口键不全：{sorted(win or {})} ≠ {labels}")
+    for label in labels:
+        got = (win or {}).get(label) or {}
+        if set(got) != set(WIN_COV_FIELDS):
+            bad.append(f"{label}: 字段 {sorted(got)} ≠ {sorted(WIN_COV_FIELDS)}")
+            continue
+        if got["both"] + got["hfOnly"] != got["hf"]:
+            bad.append(f"{label}: both+hfOnly={got['both'] + got['hfOnly']} ≠ hf={got['hf']}")
+        if got["both"] + got["lsOnly"] != got["ls"]:
+            bad.append(f"{label}: both+lsOnly={got['both'] + got['lsOnly']} ≠ ls={got['ls']}")
+    for field in ("hf", "ls", "both", "orTables", "orModels"):
+        vals = [((win or {}).get(k) or {}).get(field) for k in labels]
+        if vals != sorted(vals):
+            bad.append(f"{field} 应随窗口单调不减：{vals}")
+    size = len(json.dumps(win, ensure_ascii=False, separators=(",", ":")))
+    if size > 5120:
+        bad.append(f"coverage.win 体积 {size} B 超过 5 KB 上限")
+    want = build_window_coverage(tables, anchor)
+    if want != win:
+        bad.append("与 build_window_coverage 独立重算不一致")
+    if bad:
+        raise SystemExit("[coverage.win 断言失败] " + "\n  ".join(bad[:8]))
+    print("  ✓ coverage.win 断言通过：1/3/6/12/all = "
+          + " / ".join(f"{win[k]['hf']}+{win[k]['ls']}" for k in labels)
+          + f"（{size} B）")
+
+
 def build_stats(tables: list[dict], failed: list[dict]) -> dict:
     by_group = []
     for gid, title, short in GROUP_ORDER:
@@ -1736,6 +1825,9 @@ def main(argv: list[str] | None = None) -> int:
         "headlines": build_headlines(by_id),
         "crosssource": build_crosssource(by_id),
     }
+    # S4 收口（方案 C）：split 形态直接读这里的窗口值，不再拿全库 coverage 顶替；
+    # 否则 3 个月窗口 split=1959 / full=1942，同一页面换个构建形态数字就变。
+    data["crosssource"]["coverage"]["win"] = build_window_coverage(tables, stamp.date())
     # 构建期断言：data.js 的 tasks 必须与「同一真源重算」逐项一致（QA Minor①）
     assert_ui_tasks_consistent(data["tasks"], by_id)
     # 构建期断言：crosssource 与「绕过别名、按真实表 id 重算」一致（别名再注册立即报错）
@@ -1743,6 +1835,8 @@ def main(argv: list[str] | None = None) -> int:
     assert_norm_model_safe(tables)
     assert_win_models_consistent(tables, data["meta"]["win_models"], stamp.date())
     assert_crosssource_consistent(tables, data["crosssource"])
+    assert_window_coverage_consistent(tables, data["crosssource"]["coverage"]["win"],
+                                      stamp.date())
     assert_model_stats_consistent(tables, data["meta"]["model_stats"], data["tasks"])
     # 构建期断言：EN 字段必须非空且不含 CJK（QA 的 EN 页零中文验收依赖此断言）
     assert_n_equals_boards(data["tasks"])
