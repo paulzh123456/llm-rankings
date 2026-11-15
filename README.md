@@ -64,7 +64,7 @@ uv run ui/serve_ui.py --port 8883     # 自定义端口
 - **`meta.model_stats` 是模型身份的权威口径**：`counts.capability = 2,470`、`counts.price_only = 127`、`models` 共 **2,597** 个归一身份。价格目录条目不参与能力统计（`note` / `note_en` 已写明）。
 - **`meta.stats.n_models = 3,392`** 是「全库不同**原始模型名**」数；与 `model_stats.models = 2,597` 是两个口径（原始名 vs 跨源归一身份），不要混用。
 - **`tasks[].top` 已从 `data.js` 移除**（浏览器 payload 只保留 `top_total` 计数）；完整 `top` 仍保留在 `ui/data.json`（对账源，50 场景合计 **7,500 行**），供 QA/工具逐行比对。`model_stats` 为权威统计源。
-- `build_ui_data.py --split`：输出 core（`tables` 不含 rows）+ `ui/data/rows/<id>.js` **328 个单表分片**，供云端慢链路首屏；本地默认输出全量 `data.js`（**10,261,017 B**，SHA256 前缀 `6B2BF87E…`）。`data.json` 始终全量。
+- `build_ui_data.py --split`：输出 core（`tables` 不含 rows）+ `ui/data/rows/<id>.js` **328 个单表分片**，另出两个元数据分片 `ui/data/model_stats.js` / `ui/data/crosssource.js`（契约与实测见 §5「构建形态」）；本地默认输出全量 `data.js`（**10,261,017 B**，SHA256 前缀 `6B2BF87E…`）。`data.json` 始终全量。
 - **任务口径（UI 与 MD 报告的差异）**：`data.js` 的任务合成榜按**全量榜口径**存储（不按窗口裁、不截 30），任务场景页的窗口过滤与显示条数由前端在**视图期**重算；而《任务场景Top30.md》《任务派工速查表.md》在**构建期**按 `--window-months`（默认 3 个月）过滤。模型对比表的「任务执行能力」分组行取**全量榜口径、不按时间窗口过滤**（行内已加注记）。两者算法同源（`task_defs.compute_task`），差异只在过滤时机。
 - 生成命令：`uv run build_ui_data.py`（勿手改 `data.js` / `data.json`）。
 
@@ -121,7 +121,9 @@ llm-rankings/
 │   ├── index.html             #   单文件应用（零外部依赖，离线可用）
 │   ├── data.js                #   界面数据（build_ui_data.py 生成，勿手改）
 │   ├── data.json              #   同上（JSON 版，全量对账源）
-│   ├── data/rows/             #   --split 模式的单表分片（328 个 .js，gitignore，云端用）
+│   ├── data/rows/             #   --split 模式的单表行分片（328 个 .js，gitignore，云端用）
+│   ├── data/model_stats.js    #   --split 模式的元数据分片（只补 meta.model_stats.models）
+│   ├── data/crosssource.js    #   --split 模式的元数据分片（整体赋值 crosssource）
 │   ├── serve_ui.py            #   本地服务：静态托管 + 一键更新 API（--host 0.0.0.0 供容器使用）
 │   └── preview/               #   界面截图
 ├── build_ui_data.py           # raw/*.json → ui/data.js（含任务场景全量合成榜与多源对照程序化重算）
@@ -181,7 +183,7 @@ llm-rankings/
 ```powershell
 uv run refresh_data.py                     # 一键更新：重拉数据 + 重建全部派生文件
 uv run build_ui_data.py                    # raw/*.json → ui/data.js（界面数据）
-uv run build_ui_data.py --split            # 云端模式：core + ui/data/rows/<id>.js 单表分片
+uv run build_ui_data.py --split            # 云端模式：core + 328 单表行分片 + 2 个元数据分片
 uv run build_report.py                     # 从 raw/*.json 重新生成报告 + CSV
 uv run build_report.py --check             # 只校验（schema/行数/空值/rank 连续性）
 uv run build_report.py --window-months 3    # 有效数据基础=最近 3 个月（默认）；附录 C 列窗口外表
@@ -342,7 +344,7 @@ git clean -fd                       # 清理未跟踪的新文件（谨慎）
 | 入库 | 不入库（可再生成 / 可删除） |
 |---|---|
 | 全部源码、Docker/Compose、README、`.gitignore`/`.gitattributes` | `csv/`（329 个 CSV，可由 `raw/` 重建） |
-| `raw/` 全部原始数据与快照（溯源层，数据变更即产生 diff） | `ui/data.js`、`ui/data.json`、`ui/data/rows/`（生成物） |
+| `raw/` 全部原始数据与快照（溯源层，数据变更即产生 diff） | `ui/data.js`、`ui/data.json`、`ui/data/`（生成物：rows 分片 + S4 元数据分片） |
 | 三份 Markdown 交付物（能力报告 / 派工表 / 任务场景榜） | `index/`（SQLite 派生索引 + fetch-state.json，删掉即回滚） |
 | `ui/index.html`、`ui/serve_ui.py`、`ui/preview/*.png` | `archive/`（归档区，可整体删除） |
 
