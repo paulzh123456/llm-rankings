@@ -110,4 +110,18 @@ README 里**新写/改写的命令逐条实跑**（不是只看 `--help`），�
 
 > 注：`build_index --check` 的 `models=3,392` 是**原始名口径**（与 A4 一致），再次印证 A3（2,597 归一身份）与 A4（3,392 原始名）是两个口径。
 >
-> **本轮同时发现（与 README 无关，属 R14 §1.3 实现偏差，已单独上报）**：源级跳过的 `min_interval` 是**全局单值**（`refresh_data.py:53` `MIN_INTERVAL_DAYS`，默认 1d，env `LLM_RANK_MIN_INTERVAL_DAYS` 可调），未落分源值；`source_kit.FetchState.failure_active()`（L3 稳定失败跳过）**定义但全项目无调用**，且 `note_failure` 仅在 `fetch_llmstats.py` 使用。
+> **本轮曾发现、现已修复（留档）**：源级 `min_interval` 曾为全局单值（`LLM_RANK_MIN_INTERVAL_DAYS`）而非分源值，`failure_active()`（L3）曾定义未接线、`note_failure` 仅 llmstats 调用。两者已于 2026-11-15 修复：分源表 `source_registry.MIN_INTERVAL_DAYS_BY_KEY`（`74207d0`，含 `audio=None`）+ L3 稳定失败门槛接线（`54ea377`：`count>=2` / `LLM_RANK_L3=0` / 整单元全表达门槛），详见 `docs/ARCH-R14-proposal-2026-11-13.md` §1.3.1。
+
+## I. S4 首屏瘦身体积数据来源（README「构建形态」节）
+
+| 项 | 值 | 来源 | 复现 |
+|---|---|---|---|
+| split core | 536,780 B / gzip **73,885 B**（≈72.2 KB） | Chief 真实 `--split` 构建实测；QA R29 复测 | `uv run build_ui_data.py --split` → `Get-Item ui/data.js` |
+| `ui/data/model_stats.js` | 1,003,627 B / gzip 223,865 B | 同上 | 同上 |
+| `ui/data/crosssource.js` | 162,916 B / gzip 20,761 B | 同上 | 同上 |
+| full `data.js` 对照 | 10,261,017 B / gzip 2,059,594 B | **Architect 磁盘实测（2026-11-15，full 形态）** | `uv run python -c "import gzip;print(len(gzip.compress(open('ui/data.js','rb').read(),9)))"` |
+| 数据级等价 | `crosssource` 整块相同；`model_stats.models` 2,597 条**逐行相同** | QA R29（`bc9337f`）+ **Architect 独立复核**（full core vs 两分片，逐键/逐行 `==`） | 解析 `ui/data.js` 与两分片的赋值语句后直接比较 |
+| 两形态自检 | full 10/10；split 10/10 | QA R29 + Architect 复跑 | `uv run selfcheck.py` |
+| 三页点击链路 | 能力榜零分片预取；模型查询/多源对照按需取 | Chief 真浏览器实跑（QA 侧会话被其它实例抢占，未独立复验，R29 已如实标注） | — |
+
+> 说明：Architect 复核时磁盘为 **full** 形态（QA 收尾时恢复），因此 **split 的 73,885 B 未由 Architect 亲测**，按 Chief/QA 在真实 split 产物上的实测值引用并标注来源；full 的 2,059,594 B 为 Architect 实测。

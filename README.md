@@ -215,6 +215,26 @@ uv run source_registry.py --strict         # 缺任一登记组 raw / 存在未�
 uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分析
 ```
 
+### 构建形态：本地 full / 云端 `--split`（S4 首屏瘦身）
+
+| 形态 | 命令 | 用途 |
+|---|---|---|
+| **full（本地默认）** | `uv run build_ui_data.py` | 本机回环无传输瓶颈，少一层分片依赖，开发/调试直接 |
+| **split（部署/性能验证）** | `uv run build_ui_data.py --split` | 云端首屏；`index.html` 按 `meta.shards` 按需注入分片 |
+
+`--split` 产物清单：
+
+- `ui/data.js`（core）：不含 `tasks[].top`、不含 `crosssource`、`model_stats` 不含 `models`，带 `meta.shards = {"model_stats":"data/model_stats.js","crosssource":"data/crosssource.js"}`；
+- `ui/data/rows/<id>.js`：328 个单表行分片（原有能力）；
+- `ui/data/model_stats.js`：`window.__LLM_DATA__.meta.model_stats.models = [...]`（**只补 `.models`**，core 保留其余键；整体覆盖会丢键）；
+- `ui/data/crosssource.js`：`window.__LLM_DATA__.crosssource = {...}`（**整体赋值**；core 里连空对象都没有）。
+
+**首屏实测（gzip -9）**：core **73,885 B（≈72.2 KB）**，较 full 全量 `data.js` 的 2,059,594 B **降 96.4%**；按需分片 `model_stats.js` 1,003,627 B（gzip 223,865 B）、`crosssource.js` 162,916 B（gzip 20,761 B）。浏览器行为（真 split 产物）：能力榜只取 core、**零分片预取**；点「模型查询」才取 `model_stats.js`（2,597 模型 / 2,156 选项）；点「多源对照」才取 `crosssource.js`（15 组配对 / 21 个覆盖度键，且不连带 `model_stats`）；console 0。
+
+- **数据等价**：split 与 full 的数据内容一致——`crosssource` 整块 JSON 相同、`model_stats.models` 2,597 条逐行相同，差异只在加载方式；
+- **两种形态都必须 `uv run selfcheck.py` 10/10**：split 断言 `meta.shards` 恰两键、两文件存在且非空、core 不含 `crosssource`/`model_stats.models`；full 断言两者内嵌且无 `meta.shards`；
+- `ui/data.js` 与 `ui/data/` 均在 `.gitignore`（产物不入库）；切回 full 只需重跑不带 `--split` 的命令。
+
 ### 运维/巡检工具（三个新工具）
 
 | 工具 | 命令 | 说明 |
