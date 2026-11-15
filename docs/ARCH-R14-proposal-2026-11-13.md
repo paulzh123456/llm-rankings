@@ -1,7 +1,7 @@
 # R14 架构方案（定稿 v3）：增量取数 / 存储选型 / 新源接入框架 / 窗口档位
 
 - 状态：**用户已批准（2026-11-13），实施中**。本文件只改方案文档，零代码 / 零生成物改动。
-- 作者：Architect（2026-11-13）。版本：v1 草案 `51f15af` → v2 细化 `ccd6896` → **v3 定稿** `14122bc`（按用户 D4 纠正重写）→ **v3.1**（追加 §7：署名契约 + AA 注册规格）→ **v3.2**（偏差注：状态文件实际采用 `index/fetch-state.json`，`fetch_state` 不入 SQLite；Chief 拍板）→ **v3.3**（§1.3.1 实现说明：分源 `min_interval` 已落地）→ **v3.4**（L3 按 Chief 修订裁定重写为「已接线：稳定失败门槛 + opt-in 关闭」）→ **v3.5**（L3 实现 `54ea377` 提交，HEAD 一致性解除；Architect 复跑 selfcheck 10/10）→ **v3.6**（S4 首屏瘦身实施记录与实测：split core gzip 73,885 B 达标；R16 关闭、新增 R17）。
+- 作者：Architect（2026-11-13）。版本：v1 草案 `51f15af` → v2 细化 `ccd6896` → **v3 定稿** `14122bc`（按用户 D4 纠正重写）→ **v3.1**（追加 §7：署名契约 + AA 注册规格）→ **v3.2**（偏差注：状态文件实际采用 `index/fetch-state.json`，`fetch_state` 不入 SQLite；Chief 拍板）→ **v3.3**（§1.3.1 实现说明：分源 `min_interval` 已落地）→ **v3.4**（L3 按 Chief 修订裁定重写为「已接线：稳定失败门槛 + opt-in 关闭」）→ **v3.5**（L3 实现 `54ea377` 提交，HEAD 一致性解除；Architect 复跑 selfcheck 10/10）→ **v3.6**（S4 首屏瘦身实施记录与实测：split core gzip 73,885 B 达标；R16 关闭、新增 R17）→ **v3.7**（R17 关闭：`windowCoverage()` 两形态口径分叉已由方案 C 消除，`9c5ff41`/`288061e`；数字更新至 `coverage.win` 上线后）。
 - 用户批复：**D1 批**（增量 B+D）、**D2 批**（SQLite 派生索引层）、**D3 批**（无 Pro → 免费档；署名放**数据总览页**）、**D4 批**（但纠正方向：**保留整数月制式**，目标是让 1/3/6/12 月四档切出可见差异，且「必须有一定程度的数据更新，不能时间过短导致几乎没有变化」）。
 - v3 相对 v2 的改动：**D4 整段重写**——删除「日级档位 + 单位契约变更」全套；保留整数月制式与全部 46 处消费点零改动；改为「as_of 取上游内容时间戳 + 内容变化门控」。D1 / D2 / L3 / S1 公共层契约**一字未动**，Backend 可继续开工。
 - 探测脚本：`archive/probe-window-freq-2026-11-13.py`、`archive/probe-storage-baseline-2026-11-13.py`、`archive/probe-incremental-headers-2026-11-13.py`、`archive/probe-aa-api-2026-11-13.py`、`archive/probe-aa-free-2026-11-13.py`、`archive/probe-aa-perf-v3-2026-11-13.py`、`archive/probe-upstream-timestamps-2026-11-13.py`、`archive/probe-asof-backfill-sim-2026-11-13.py`（Architect）；`archive/probe-data-cadence-2026-11-13.py`、`archive/probe-data-size-2026-11-13.py`、原始输出 `archive/probe-cadence-r19.txt`（Backend）
@@ -294,7 +294,7 @@ else:
 | R14 | 四档差异幅度：相邻差 13/8/17/7 张，主要由 official 53 张贡献；255 张非 official 表恒定在 1 月内 | 已如实量化（§4.4）；随 S2 把 L2 内容变化日推广到各源后差异会自然扩大，非阻塞 |
 | R15 | **L3 稳定失败缓存**（口径已于 2026-11-15 修订） | **已接线**：`failure_active` 门槛 `count >= LLM_RANK_L3_MIN_FAILURES`（默认 2）+ `LLM_RANK_L3=0` 可整体关闭；`_l3_skip` 要求**整单元全表**达门槛才跳过；**单次失败仍取数**（QA 口径）。行为门槛已由 selfcheck 锁定（`6705679`）；Architect 已独立验门槛语义（临时状态文件）。**残留**：端到端矩阵与 QA 独立验收待完成；实现 `54ea377` + 行为自检 `6705679` 均已提交，HEAD 自洽（Architect 在 `54ea377` 复跑 selfcheck **10/10**） |
 | R16 | **`norm_model` 幂等 / 跨侧判据一致性** | **已关闭**：Python `ae34529`（`_KEY_RX` 整串匹配 + 早退）、JS `7190066`（改为同一严格整串判据）、护栏 `c25258f`/`6705679`（两侧判据一致 + 畸形串 fail-safe，进了 selfcheck）。Architect 复跑 2,597/2,597 幂等、selfcheck 该项绿。**可选加固**：正则字面量一致性 fixture 断言（现已由 selfcheck 的行为断言覆盖，暂不做） |
-| R17 | **S4 跨页 hash 差异**（Frontend 报 `1260393445` vs `259754191`，长度相同） | **数据成因已排除**（QA R29 + Architect 逐键/逐行复核：split 与 full 数据内容相同）。残留：按「同一 origin + 同一次求值断言形态」重测；若仍存在则为渲染层（排序/时序/i18n），owner = Frontend（§8 未决项） |
+| R17 | **S4 跨页/跨形态覆盖度差异**（Frontend 报 `1260393445` vs `259754191`，长度相同） | **已关闭**（2026-11-15）。根因：`windowCoverage()` **两形态口径分叉**——split 侧只能按 core 里当下拿到的表算，full 侧含全量，故同窗口数字不同。修复（方案 C）：**构建期按窗口预计算 `crosssource.coverage.win`**（`9c5ff41`）+ **split 读取侧优先 `win[窗口]`、缺失回退并标注口径**（`288061e`）。Chief 单轮两形态复核：`coverage.win` 五档与 QA 基准**逐项相等**（1815/1942/1952/2107/2278），两形态自检各 10/10。**附注**：Frontend 的 `#panel-cross` innerHTML 长度（50,286）与 Chief 实测（162,192）差 3.2 倍，属不同测点/渲染态，**不作为证据**；数字证据已足够 |
 
 ## 7. 附录（v3.1）：署名契约与 AA 注册规格（S4 与前端并行的前置契约）
 
@@ -372,7 +372,7 @@ SourceSpec(
 
 ## 8. S4 首屏瘦身（实施记录，2026-11-15）
 
-**目标与结果**：首屏 gzip ≤ 95 KB。真实 `--split` 构建实测 core **536,780 B / gzip 73,885 B（≈72.2 KB）** → **达标**；对照 full 全量 `data.js` gzip 2,059,594 B，**降 96.4%**。
+**目标与结果**：首屏 gzip ≤ 95 KB。真实 `--split` 构建实测 core **536,780 B / gzip 73,885 B（≈72.2 KB）** → **达标**；对照 full 全量 `data.js` gzip **2,059,722 B**（`coverage.win` 上线后），**降 96.4%**。
 
 **契约（`meta.shards`）**
 - core 增加 `meta.shards = {"model_stats": "data/model_stats.js", "crosssource": "data/crosssource.js"}`，**恰两键**；值为**相对 `ui/index.html` 的路径**（与 `data/rows/x.js` 同口径），前端**原值**注入 `<script src>`，不加前缀。
@@ -391,8 +391,9 @@ SourceSpec(
 |---|---|---|
 | split core | 536,780 B / gzip **73,885 B（≈72.2 KB）** | Chief 真实 `--split` 构建 + QA R29 复测 |
 | `ui/data/model_stats.js` | 1,003,627 B / gzip 223,865 B | 同上 |
-| `ui/data/crosssource.js` | 162,916 B / gzip 20,761 B | 同上 |
-| full `data.js` 对照 | 10,261,017 B / gzip 2,059,594 B | Architect 2026-11-15 磁盘实测 |
+| `ui/data/crosssource.js` | **163,387 B** / gzip 20,894 B | Chief 单轮复核（`coverage.win` 上线后，+471 B）+ Architect 磁盘实测 |
+| full `data.js` 对照 | **10,261,488 B** / gzip **2,059,722 B** | Architect 2026-11-15 磁盘实测（full 形态，含 `coverage.win`） |
+| `coverage.win`（方案 C） | 五档 `{hf,ls,both,hfOnly,lsOnly,orTables,orModels}`：1/3/6/12/all = **1815 / 1942 / 1952 / 2107 / 2278**（`ls=395`、`orTables=32`、`orModels=378` 恒定）；payload **+471 B** | Chief 两形态复核（构建 `9c5ff41` + 读取 `288061e`）+ Architect 解析实测 |
 | 三页点击链路 | 能力榜零分片预取；模型查询取 `model_stats`（2,597 模型 / 2,156 选项）；多源对照取 `crosssource`（15 配对 / 21 键）且不连带 `model_stats`；console 0 | Chief 真浏览器实跑 |
 | 数据级等价 | `crosssource` 整块 JSON 相同；`model_stats.models` 2,597 条**逐行相同** | QA R29（`bc9337f`）+ **Architect 独立复核**（full core vs 两分片，逐键/逐行相等） |
 | 两形态自检 | full **10/10**；split **10/10** | QA R29 + Architect 复跑 |
@@ -401,7 +402,7 @@ SourceSpec(
 
 **回滚**：不带 `--split` 重建即回 full；`ui/data/` 可整目录删除。**云端未动**（按用户当前要求优先本地）。
 
-**未决项（非阻塞）**：Frontend 曾观察到 full/split 对照页 hash 不同（`1260393445` vs `259754191`，长度相同）。QA 的数据级等价与 Architect 的逐键/逐行复核已**排除数据成因**；若按「同一 origin + 同一次求值断言形态」重测后仍存在，则定位渲染层（排序 / 异步时序 / i18n），owner = Frontend。
+**R17（已关闭）**：Frontend 曾观察到 full/split 对照页 hash 不同（`1260393445` vs `259754191`）。根因是 **`windowCoverage()` 两形态口径分叉**（split 侧只能按 core 现有表算、full 侧含全量）；已由方案 C 消除——构建期预计算 `coverage.win` + split 优先读 `win[窗口]`（`9c5ff41` / `288061e`），五档数字两形态逐项相等。**测点差异的说明**：Frontend 报的 innerHTML 长度 50,286 与 Chief 实测 162,192 差 3.2 倍，属不同测点/渲染态，不作为证据；本项以数字证据结案。
 
 *本文档不含任何 key 值；AA 探测只报槽位存在性、长度与响应头计数。*
 

@@ -12,8 +12,8 @@
 | A2 | 表数 / 行数 | **328 / 41,411** | `ui/data.json` `meta.stats.n_tables/n_rows`；独立复算：`raw/*.json` 逐表求和 | `uv run python -c "import json;d=json.load(open('ui/data.json',encoding='utf-8'));print(d['meta']['stats']['n_tables'],d['meta']['stats']['n_rows'])"`；raw 求和脚本见 `archive/probe-data-size-2026-11-13.py` 同类逻辑 |
 | A3 | 归一模型身份 | **2,597** | `ui/data.json` `meta.model_stats.models` 长度；`counts.capability=2,470` + `counts.price_only=127` | `uv run python -c "import json;m=json.load(open('ui/data.json',encoding='utf-8'))['meta']['model_stats'];print(len(m['models']),m['counts'])"` |
 | A4 | 原始模型名 | **3,392** | `ui/data.json` `meta.stats.n_models`（定义：全库不同 `raw` 原始名，`build_ui_data.py:1477,1490`） | 同 A2 命令取 `stats.n_models` |
-| A5 | `data.js` 字节数 | **10,261,017 B** | 文件系统 `ui/data.js` | `Get-Item ui/data.js | Select-Object Length` |
-| A6 | `data.js` SHA256 前缀 | **6B2BF87E…** | `sha256(ui/data.js)` 前 16 位（与 QA R28 验收一致） | `Get-FileHash ui/data.js -Algorithm SHA256` |
+| A5 | `data.js` 字节数 | **10,261,488 B** | 文件系统 `ui/data.js`（`coverage.win` 上线后；R28 基线为 10,261,017 B） | `Get-Item ui/data.js | Select-Object Length` |
+| A6 | `data.js` SHA256 前缀 | **7EFAB45D…** | `sha256(ui/data.js)` 前 16 位（`coverage.win` 上线后；R28/QA 基线为 `6B2BF87E…`） | `Get-FileHash ui/data.js -Algorithm SHA256` |
 | A7 | 任务场景数 / 对账行数 | **50 / 7,500** | `ui/data.json` `tasks` 长度=50；`sum(len(t['top']))`=7,500（`data.json` 保留完整 top 作对账源） | `uv run python -c "import json;d=json.load(open('ui/data.json',encoding='utf-8'));print(len(d['tasks']),sum(len(t.get('top') or []) for t in d['tasks']))"` |
 | A8 | `data.js` 中 `tasks[].top` 是否移除 | **0 个含 top** | 解析 `ui/data.js`（去注释与 `window.__LLM_DATA__ =` 前缀后 JSON 解析） | `uv run python -c` 解析 data.js，断言 `sum(1 for t in d['tasks'] if 'top' in t)==0`；`top_total` 保留 |
 | A9 | 派工场景数 | **40** | `task_routes.ROUTES` 长度=40；`任务派工速查表.md` 首段「33/40 在窗口内」 | `uv run python -c "import task_routes;print(len(task_routes.ROUTES))"` |
@@ -118,10 +118,11 @@ README 里**新写/改写的命令逐条实跑**（不是只看 `--help`），�
 |---|---|---|---|
 | split core | 536,780 B / gzip **73,885 B**（≈72.2 KB） | Chief 真实 `--split` 构建实测；QA R29 复测 | `uv run build_ui_data.py --split` → `Get-Item ui/data.js` |
 | `ui/data/model_stats.js` | 1,003,627 B / gzip 223,865 B | 同上 | 同上 |
-| `ui/data/crosssource.js` | 162,916 B / gzip 20,761 B | 同上 | 同上 |
-| full `data.js` 对照 | 10,261,017 B / gzip 2,059,594 B | **Architect 磁盘实测（2026-11-15，full 形态）** | `uv run python -c "import gzip;print(len(gzip.compress(open('ui/data.js','rb').read(),9)))"` |
+| `ui/data/crosssource.js` | **163,387 B** / gzip 20,894 B | Chief 单轮复核（`coverage.win` 上线后 +471 B）+ Architect 磁盘实测 | 同上 |
+| `ui/data/crosssource.js → coverage.win` | 五档 1/3/6/12/all = **1815 / 1942 / 1952 / 2107 / 2278**（`ls=395`、`orTables=32`、`orModels=378` 恒定）；payload +471 B | Chief 两形态复核（`9c5ff41` 构建 + `288061e` 读取）+ Architect 解析实测 | 解析 `coverage.win` 后逐档打印 |
+| full `data.js` 对照 | **10,261,488 B** / gzip **2,059,722 B** | **Architect 磁盘实测（2026-11-15，full 形态，含 `coverage.win`）** | `uv run python -c "import gzip;print(len(gzip.compress(open('ui/data.js','rb').read(),9)))"` |
 | 数据级等价 | `crosssource` 整块相同；`model_stats.models` 2,597 条**逐行相同** | QA R29（`bc9337f`）+ **Architect 独立复核**（full core vs 两分片，逐键/逐行 `==`） | 解析 `ui/data.js` 与两分片的赋值语句后直接比较 |
 | 两形态自检 | full 10/10；split 10/10 | QA R29 + Architect 复跑 | `uv run selfcheck.py` |
 | 三页点击链路 | 能力榜零分片预取；模型查询/多源对照按需取 | Chief 真浏览器实跑（QA 侧会话被其它实例抢占，未独立复验，R29 已如实标注） | — |
 
-> 说明：Architect 复核时磁盘为 **full** 形态（QA 收尾时恢复），因此 **split 的 73,885 B 未由 Architect 亲测**，按 Chief/QA 在真实 split 产物上的实测值引用并标注来源；full 的 2,059,594 B 为 Architect 实测。
+> 说明：**split 的 73,885 B（core gzip）** 由 Chief/QA 在真实 split 产物上实测（Architect 复核时磁盘为 full，未亲测，按来源引用）；**full 的 2,059,722 B 与 10,261,488 B** 为 Architect 磁盘实测。`coverage.win` 上线（`9c5ff41`/`288061e`）后 full 体积 +471 B、哈希变为 `7EFAB45D…`，R17 已关闭（见 `docs/ARCH-R14-proposal-2026-11-13.md` §8）。

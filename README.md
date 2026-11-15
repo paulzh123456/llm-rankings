@@ -64,7 +64,7 @@ uv run ui/serve_ui.py --port 8883     # 自定义端口
 - **`meta.model_stats` 是模型身份的权威口径**：`counts.capability = 2,470`、`counts.price_only = 127`、`models` 共 **2,597** 个归一身份。价格目录条目不参与能力统计（`note` / `note_en` 已写明）。
 - **`meta.stats.n_models = 3,392`** 是「全库不同**原始模型名**」数；与 `model_stats.models = 2,597` 是两个口径（原始名 vs 跨源归一身份），不要混用。
 - **`tasks[].top` 已从 `data.js` 移除**（浏览器 payload 只保留 `top_total` 计数）；完整 `top` 仍保留在 `ui/data.json`（对账源，50 场景合计 **7,500 行**），供 QA/工具逐行比对。`model_stats` 为权威统计源。
-- `build_ui_data.py --split`：输出 core（`tables` 不含 rows）+ `ui/data/rows/<id>.js` **328 个单表分片**，另出两个元数据分片 `ui/data/model_stats.js` / `ui/data/crosssource.js`（契约与实测见 §5「构建形态」）；本地默认输出全量 `data.js`（**10,261,017 B**，SHA256 前缀 `6B2BF87E…`）。`data.json` 始终全量。
+- `build_ui_data.py --split`：输出 core（`tables` 不含 rows）+ `ui/data/rows/<id>.js` **328 个单表分片**，另出两个元数据分片 `ui/data/model_stats.js` / `ui/data/crosssource.js`（契约与实测见 §5「构建形态」）；本地默认输出全量 `data.js`（**10,261,488 B**，SHA256 前缀 `7EFAB45D…`，已含 `coverage.win`）。`data.json` 始终全量。
 - **任务口径（UI 与 MD 报告的差异）**：`data.js` 的任务合成榜按**全量榜口径**存储（不按窗口裁、不截 30），任务场景页的窗口过滤与显示条数由前端在**视图期**重算；而《任务场景Top30.md》《任务派工速查表.md》在**构建期**按 `--window-months`（默认 3 个月）过滤。模型对比表的「任务执行能力」分组行取**全量榜口径、不按时间窗口过滤**（行内已加注记）。两者算法同源（`task_defs.compute_task`），差异只在过滤时机。
 - 生成命令：`uv run build_ui_data.py`（勿手改 `data.js` / `data.json`）。
 
@@ -231,7 +231,9 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 - `ui/data/model_stats.js`：`window.__LLM_DATA__.meta.model_stats.models = [...]`（**只补 `.models`**，core 保留其余键；整体覆盖会丢键）；
 - `ui/data/crosssource.js`：`window.__LLM_DATA__.crosssource = {...}`（**整体赋值**；core 里连空对象都没有）。
 
-**首屏实测（gzip -9）**：core **73,885 B（≈72.2 KB）**，较 full 全量 `data.js` 的 2,059,594 B **降 96.4%**；按需分片 `model_stats.js` 1,003,627 B（gzip 223,865 B）、`crosssource.js` 162,916 B（gzip 20,761 B）。浏览器行为（真 split 产物）：能力榜只取 core、**零分片预取**；点「模型查询」才取 `model_stats.js`（2,597 模型 / 2,156 选项）；点「多源对照」才取 `crosssource.js`（15 组配对 / 21 个覆盖度键，且不连带 `model_stats`）；console 0。
+**首屏实测（gzip -9）**：core **73,885 B（≈72.2 KB）**，较 full 全量 `data.js` 的 **2,059,722 B** **降 96.4%**；按需分片 `model_stats.js` 1,003,627 B（gzip 223,865 B）、`crosssource.js` **163,387 B**（gzip 20,894 B）。浏览器行为（真 split 产物）：能力榜只取 core、**零分片预取**；点「模型查询」才取 `model_stats.js`（2,597 模型 / 2,156 选项）；点「多源对照」才取 `crosssource.js`（15 组配对 / **22 个**覆盖度键，含 `win`，且不连带 `model_stats`）；console 0。
+
+- **跨源覆盖度两形态同口径（方案 C）**：构建期预计算 `crosssource.coverage.win`（五档 × 七字段），split 侧优先读 `win[窗口]`、缺失时回退并标注口径——full 与 split 的五档数字因此逐项相等（1/3/6/12/all = **1815 / 1942 / 1952 / 2107 / 2278**；`ls=395`、`orTables=32`、`orModels=378` 恒定）；该字段进 payload 只增约 471 B（构建 `9c5ff41` + 读取 `288061e`）。
 
 - **数据等价**：split 与 full 的数据内容一致——`crosssource` 整块 JSON 相同、`model_stats.models` 2,597 条逐行相同，差异只在加载方式；
 - **两种形态都必须 `uv run selfcheck.py` 10/10**：split 断言 `meta.shards` 恰两键、两文件存在且非空、core 不含 `crosssource`/`model_stats.models`；full 断言两者内嵌且无 `meta.shards`；
