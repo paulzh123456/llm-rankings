@@ -64,6 +64,10 @@ PUBLIC_STATIC_PREFIX = "preview/"
 # 单表 rows 分片（§9.4 ④）：只放行 ui/data/rows/<安全文件名>.js，见 _public_static_allowed
 PUBLIC_ROWS_PREFIX = "data/rows/"
 PUBLIC_ROWS_NAME_RX = re.compile(r"[A-Za-z0-9._-]+\.js")
+# 元数据分片（S4 split 形态）：models / crosssource 两块整块搬出 core，
+# 名字来自 ui/data.js 的 meta.shards（build_ui_data.py::_write_meta_shards）。
+# 只放行**这两个确切文件名**，不放行整个 data/ 目录，保持只读白名单收紧。
+PUBLIC_META_SHARDS = {"data/crosssource.js", "data/model_stats.js"}
 # 品牌资源（页头 logo / favicon）：两种模式都放行图片，非图片仍 404
 PUBLIC_ASSET_PREFIX = "assets/"
 PUBLIC_ASSET_EXTS = (".png", ".ico", ".svg")
@@ -71,6 +75,10 @@ PUBLIC_ASSET_EXTS = (".png", ".ico", ".svg")
 
 def _public_static_allowed(rel: str) -> bool:
     if rel in PUBLIC_STATIC_FILES:
+        return True
+    # split 元数据分片：index.html 的 shardPath 直接拼 "data/<name>.js"，必须放行，
+    # 否则云端只读模式下模型视图与跨源对照页整块加载失败（404）。
+    if rel in PUBLIC_META_SHARDS:
         return True
     if rel.startswith(PUBLIC_STATIC_PREFIX) and rel.lower().endswith(".png"):
         return True
