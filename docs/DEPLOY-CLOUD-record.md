@@ -266,3 +266,23 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
   - `#tab=about&win=3`：**5 个 chunks**、load **1,119ms**、不同模型 **2,750**、console 0
 - 只读断言：`/api/ping` 200 `readonly:true`、`/api/status` 404、匿名 `POST /api/update` 404、`/serve_ui.py` 404；chunk `data/rows/arena_agent.js` 200；根 `/` 404（tmeet 已撤下）
 - 回滚：旧镜像 `cloud-20261113-fc8ec1e` / `ec32fc9` 等保留，改 `.env` 后 `docker compose up -d --force-recreate` 即回
+
+## 18. S4 首屏瘦身 + coverage.win 云端同步（2026-11-21 00:05–00:27 CST）
+
+- 代码：本机 HEAD `93b3b20`（`fix(ui): PUBLIC_READONLY 白名单放行 meta.shards 两个元数据分片`，+8 行）→ `75e1cbe`（R17 关闭 + 数字更新）；QA 只读复核 S4 方案 C Pass（HEAD `75e1cbe`、selfcheck 10/10）
+- 构建：`uv run build_ui_data.py --split` → core **536,780 B** + **328** rows + `crosssource.js` **163,387 B** + `model_stats.js` **1,003,627 B**；`docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261121-93b3b20`（**683MB**）；`docker save` tar **161.4MB**，SHA256 `80889daf76b3049f54fa3c8373df7245d24e828b97a1052b20660457da404d57`
+- 部署前本地冒烟（容器 `PUBLIC_READONLY=1`，端口 8767）**发现并修复部署阻塞缺陷**：`serve_ui.py` 只读白名单只放行 `data/rows/*.js`，漏放行 `data/crosssource.js` / `data/model_stats.js`（split 元数据分片）→ 404，模型视图与跨源对照页整块加载失败。修复 `93b3b20`（`PUBLIC_META_SHARDS` 精确放行两个文件名），重建镜像后重验全绿
+- 镜像安全自查（容器内）：`raw/`、`docs/` 不存在（最小镜像）；`docker-compose.yml` 的 key 行仅为 `${LLMSTAT_API_KEY:-}` 等空值引用，无真值；云端 cloud compose 不透传任何 key
+- 部署：`scp` → 服务器 sha256 一致 → `docker load` → `/opt/llm-rankings/.env` 备份为 `.env.bak-pre-93b3b20-20261121` → 切 tag → `docker compose up -d --force-recreate` → 容器 **Up (healthy)**，`127.0.0.1:8765`
+- 云端容器：`Config.Env` 仅 `PUBLIC_READONLY=1` + `PUBLIC_HOSTS=algom.pogona-great.ts.net,127.0.0.1,localhost,::1`（零 key env）；`Mounts=[]`
+- 公网验证（`https://algom.pogona-great.ts.net/llm-rankings/`）：
+  - `/` 200（288,665 B）；`data.js` core **536,780 B**（旧 1,650,709 B → **−67.5%**，S4 首屏瘦身云端生效）
+  - `data/crosssource.js` 200（163,387 B）、`data/model_stats.js` 200（1,003,627 B）、`data/rows/aa_economics.js` 200
+  - 只读断言：匿名 `POST /api/update` 404、`/api/status` 404、`/raw/foo.json` 404、`/api/ping` 200 `readonly:true`
+- 清理（用户授权，2026-11-20）：
+  - 本地删 `cloud-20261120-75e1cbe`（白名单缺陷中间版，从未部署）与 `cloud-20261113-fc8ec1e`（云端已无此镜像）；`docker builder prune` 回收 **5.438GB** 未用 build cache；`.deploy-tmp` 已清
+  - 云端：保留 `cloud-20261121-93b3b20`（运行）+ `cloud-20261113-ad90242`（回滚）；`/tmp` 部署 tar 已删；云端无更早 llm 镜像可删
+  - 本地保留同两个 tag（`ad90242` 为云端回滚的保险副本，随时可 save→scp→load）
+- 本地恢复：`uv run build_ui_data.py`（full）→ `ui/data.js` **10,261,488 B**，`selfcheck` 10/10；8765 为 `ui/serve_ui.py` 直跑进程（非容器、非只读模式），不受影响
+- Funnel 未动：`/llm-rankings` → `127.0.0.1:8765`
+- 回滚：`/opt/llm-rankings/.env` 切回 `LLM_RANKINGS_IMAGE=llm-rankings-ui:cloud-20261113-ad90242` → `docker compose up -d --force-recreate` 即回；`.env` 备份 `.env.bak-pre-93b3b20-20261121`
