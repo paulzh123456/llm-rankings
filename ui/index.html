@@ -26,6 +26,7 @@
   --gold:#f59e0b; --silver:#94a3b8; --bronze:#c2703f;
   --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
   --radius:14px;
+  --nav-fs:12px;   /* 居中导航文字与「大模型排行榜」标题共用字号，联动保持一致 */
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -52,11 +53,11 @@ input,select{font:inherit;color:inherit}
 }
 .brand-text{min-width:0}
 .brand-text h1{margin:0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.brand-title{font-size:16px;font-weight:700;color:var(--ink);line-height:1.25}
+.brand-title{font-size:var(--nav-fs);font-weight:700;color:var(--ink);line-height:1.25}
+/* 「大模型排行榜」本身即数据概览触发点:虚线下划线提示可点,hover/聚焦变主色(禁用原生 title) */
+.brand-title.info-trigger{cursor:pointer;border-bottom:1px dashed var(--line);transition:.15s}
+.brand-title.info-trigger:hover,.brand-title.info-trigger:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .info-wrap{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
-.info-btn{border:1px solid var(--line);background:#fff;color:var(--muted);width:22px;height:22px;border-radius:50%;
-  font-size:13px;line-height:1;padding:0;cursor:pointer;display:inline-grid;place-items:center}
-.info-btn:hover{border-color:#c7d2fe;color:var(--primary);background:#f5f3ff}
 .info-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:min(460px,88vw);background:#fff;
   border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px rgba(16,24,40,.18);
   padding:12px 14px;font-size:12.5px;line-height:1.7;color:#334155;text-align:left;font-weight:400;white-space:normal}
@@ -99,7 +100,7 @@ body.can-write #btnUpdate{display:inline-flex}
 .tabs-row{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
 .tab{
   border:1px solid transparent;background:transparent;color:var(--muted);
-  padding:6px 8px;border-radius:999px;font-weight:600;font-size:12px;transition:.15s;white-space:nowrap;
+  padding:6px 8px;border-radius:999px;font-weight:600;font-size:var(--nav-fs);transition:.15s;white-space:nowrap;
 }
 .tab:hover{color:var(--ink);background:#eceef7}
 .tab.active{background:#fff;color:var(--primary);border-color:var(--line);box-shadow:var(--shadow)}
@@ -111,16 +112,17 @@ body.can-write #btnUpdate{display:inline-flex}
   .tabs{position:static;transform:none;flex:1;min-width:0;justify-content:center}
 }
 @media (max-width:1200px){
+  :root{--nav-fs:11.5px}
   .tabs{padding:0}
-  .tab{padding:6px 8px;font-size:11.5px}
+  .tab{padding:6px 8px}
 }
-/* 761–1000:同行已放不下(761 可用宽仅 319px、EN 需 432px),导航独占整行,brand/语言在上一行;
-   不折行、不裁字、组中心与视口差 ≤12;不改 ≤760 与 >1000(1001 覆盖 1000 边界的亚像素抖动) */
-@media (min-width:761px) and (max-width:1001px){
-  .topbar{flex-wrap:wrap;gap:10px}
-  .topbar .actions{order:1;margin-left:auto}
-  .tabs{order:2;flex:1 1 100%;min-width:0;justify-content:center}
-  .tabs-row{flex-wrap:nowrap}
+/* 761–840:首行六入口保持一行(不折两行);空间不足时 tabs-row 横滚兜底,其余元素不动 */
+@media (min-width:761px) and (max-width:840px){
+  .topbar{gap:10px}
+  .brand{gap:8px}
+  .tabs-row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%;min-width:0}
+  .tabs-row::-webkit-scrollbar{display:none}
+  .tab{padding:6px 5px;flex:0 0 auto}
 }
 
 /* ---------- 多模型对比（转置表：行=指标、列=模型） ---------- */
@@ -340,7 +342,7 @@ details.tech .kv{margin-top:0}
 .lang-sel:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
 /* 语言切换：中文 | EN 同框分段控件（对齐参考样式） */
 .lang-seg{display:inline-flex;align-items:center;background:#eef1f7;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
-.lang-opt{border:0;background:transparent;color:#64748b;padding:4px 13px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.4;cursor:pointer;transition:.15s;font-family:inherit}
+.lang-opt{border:0;background:transparent;color:#64748b;padding:4px 13px;border-radius:999px;font-size:9.5px;font-weight:500;line-height:1.35;cursor:pointer;transition:.15s;font-family:inherit}
 .lang-opt:hover{color:#334155}
 .lang-opt.active{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(16,24,40,.12)}
 .lang-opt:focus-visible{outline:2px solid #a5b4fc;outline-offset:1px}
@@ -354,6 +356,7 @@ details.tech .kv{margin-top:0}
 /* 窄屏横滚提示(仅 ≤760 显示,由 JS 在对比表上方插入) */
 .swipe-hint{display:none;font-size:12px;color:var(--muted);text-align:center;padding:6px 0 2px;letter-spacing:.2px}
 @media (max-width:760px){
+  :root{--nav-fs:12px}
   .topbar{flex-wrap:wrap;gap:10px}
   .topbar .actions{margin-left:0;width:100%;justify-content:flex-end}
   .brand-text h1{white-space:normal;flex-wrap:wrap}
@@ -371,7 +374,7 @@ details.tech .kv{margin-top:0}
   .tabs-row::-webkit-scrollbar{display:none}
   .tabs-row::after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;pointer-events:none;
     background:linear-gradient(90deg,rgba(245,246,250,0),var(--bg))}
-  .tab{flex:0 0 auto;min-height:40px;font-size:12px;padding:8px 10px}
+  .tab{flex:0 0 auto;min-height:40px;font-size:var(--nav-fs);padding:8px 10px}
   .win-summary{white-space:normal}
   /* 对比表:去掉 72vh 纵向封顶(手机页面整体滚),模型列收窄,指标首列省略号 */
   .cmp-scroll{max-height:none}
@@ -412,7 +415,6 @@ details.tech .kv{margin-top:0}
   .lang-opt{min-height:40px;padding:6px 13px}
   #btnUpdate{min-height:40px;font-size:16px;padding:8px 12px}
   .field select,.field input{padding:11px;min-height:40px}
-  .info-btn{width:40px;height:40px}
   .srv{width:11px;height:11px}
   .win-custom{min-height:40px;width:72px}
   .lang-sel{min-height:40px}
@@ -437,10 +439,9 @@ details.tech .kv{margin-top:0}
     <img class="logo" src="assets/logo-AlgoM-128.png" alt="大模型排行榜" width="24" height="24">
     <div class="brand-text">
       <h1>
-        <span class="brand-title" data-i18n="app.title">大模型排行榜</span>
+        <span class="brand-title info-trigger" data-i18n="app.title" role="button" tabindex="0"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="metaInfoPop">大模型排行榜</span>
         <span class="info-wrap">
-          <button class="info-btn" id="metaInfoBtn" type="button" title="数据概览"
-                  aria-label="数据概览" aria-haspopup="dialog" aria-expanded="false" aria-controls="metaInfoPop">ⓘ</button>
           <div class="info-pop" id="metaInfoPop" role="dialog" aria-label="数据概览" hidden></div>
         </span>
       </h1>
@@ -566,13 +567,8 @@ details.tech .kv{margin-top:0}
   <section class="panel" id="panel-cross" hidden>
     <div class="card">
       <div class="card-head"><h2 data-i18n="cross.title">🔀 多源对照：Hugging Face × LLM Stats × OpenRouter</h2></div>
-      <div class="muted small" style="margin-top:6px" data-i18n-html="cross.intro">
-        同一份数据用两个独立数据源交叉验证：<b>同基准</b>下名次高度一致 → 数据可信；
-        口径不同（人类偏好 vs 跨榜综合）时名次差异 → 说明选择哪个榜取决于你的决策场景。
-        模型名按「去 owner 前缀 / 去括号 / 忽略大小写与符号」归一化后匹配。
-      </div>
-      <div class="note" id="crossScopeNote" style="margin-top:10px"></div>
-      <div class="stat-grid" id="crossCoverage" style="margin-top:12px"></div>
+      <div class="stat-grid" id="crossCoverage" style="margin-top:6px"></div>
+      <div class="note" id="crossAnnotation" style="margin-top:12px"></div>
     </div>
 
     <div class="card">
@@ -599,11 +595,6 @@ details.tech .kv{margin-top:0}
           <select id="crossPairSel"></select></label>
       </div>
       <div id="crossDetail"></div>
-    </div>
-
-    <div class="card">
-      <h3 data-i18n="cross.notesTitle">🧭 覆盖度说明</h3>
-      <div id="crossNotes" class="note" style="font-size:13px;line-height:1.75"></div>
     </div>
 
     <div class="card" id="crossOrCard">
@@ -636,10 +627,7 @@ details.tech .kv{margin-top:0}
       <div class="muted small" style="margin-bottom:10px" data-i18n-html="about.headlinesNote">每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。</div>
       <div class="grid-3" id="aboutHeadlines"></div>
     </div>
-    <div class="card"><h3 data-i18n="about.sourcesTitle">🔗 数据源清单</h3><div id="aboutSources"></div></div>
-    <div class="card" id="aboutFailedCard"><h3 data-i18n="about.failedTitle">🚫 未取数 / 跳过的来源</h3><div id="aboutFailed"></div></div>
     <div class="card"><h3 data-i18n="about.methodTitle">📐 口径与可比性（必读）</h3><div id="aboutMethod" class="note" style="font-size:13px;line-height:1.75"></div></div>
-    <div class="card"><h3 data-i18n="about.updatesTitle">🕒 更新记录</h3><div id="aboutUpdates"></div></div>
   </section>
 </main>
 
@@ -937,6 +925,9 @@ var I18N = {
     "cross.title": "🔀 多源对照：Hugging Face × LLM Stats × OpenRouter × Artificial Analysis",
     "cross.intro": "四个数据源并列对照，用来互相校验：<b>同基准</b>下名次高度一致 → 该结果可信；口径不同（人类偏好 / 跨榜综合 / 价格与设计 Elo）时名次差异 → 说明该看哪个榜取决你的决策场景。模型名按「去 owner 前缀 / 去括号 / 去 :free·:batch 变体 / 忽略大小写与符号」归一化后匹配；<b>匹配是启发式的，未匹配上不等于该源没有这个模型</b>，逐模型表列出了各源原始名供核对。注意：Artificial Analysis 与 OpenRouter 内嵌的 AA 三指数同源，不构成独立互证；AA 指数为上游稀疏覆盖。",
     "cross.pairsTitle": "同基准配对总览",
+    "cross.annotation": "多源并列用于交叉校验：<b>同基准</b>名次一致 → 结果可信；名次差异多因口径不同（偏好 / 跨榜综合 / 价格与设计 Elo），看哪个榜取决于你的场景。模型名经「去 owner 前缀 / 去括号 / 去 :free·:batch 变体 / 忽略大小写与符号」归一化匹配；<b>启发式匹配，未匹配不等于该源没有该模型</b>（逐模型表列原始名）。<b>卡内为全库口径，不随窗口变化</b>；窗口内 {inWin}/{total} 组同基准配对可用{out}，配对与 Spearman ρ 只覆盖 HF × LLM Stats。{orLine}<b>Artificial Analysis 与 OpenRouter 内嵌 AA 同源，不算独立互证</b>；AA 上游稀疏覆盖。",
+    "cross.annoOr": "OpenRouter 仅并列展示、不算 ρ（窗口内 {tables} 表 / {models} 模型）；",
+    "cross.annoOrNone": "OpenRouter 当前窗口无数据；",
     "cross.rhoNote": "<b>Spearman ρ</b> = 两源名次的秩相关系数（越接近 1 越一致；样本 &lt;3 不计算）。这一区是唯一计算相关性的地方，且只对<b>同一基准</b>的两源结果计算。<b>Δ名次</b> = HF 名次 − LLM Stats 名次（正数 = LLM Stats 排得更靠前）。",
     "cross.detailTitle": "🔬 逐模型名次对照",
     "cross.pick": "选择对照基准",
@@ -956,9 +947,9 @@ var I18N = {
     "cross.orCardJump": "查看榜单",
     "cross.orCardFoot": "三类数据都是 OpenRouter 单源内部口径；它们与其他源的对应关系见上方 C 区「同一模型跨源表现」。",
     "cross.covHf": "HF 模型数",
-    "cross.covHfD": "Hugging Face 6 组 · 全库口径（不随窗口变化）",
+    "cross.covHfD": "Hugging Face 6 组 · 全库口径",
     "cross.covLs": "LLM Stats 模型数",
-    "cross.covLsD": "LLM Stats 第 7 组 · 全库口径（不随窗口变化）",
+    "cross.covLsD": "LLM Stats 第 7 组 · 全库口径",
     "cross.covBoth": "两源都覆盖",
     "cross.covBothD": "可直接对照的模型",
     "cross.covHfOnly": "仅 HF",
@@ -966,30 +957,30 @@ var I18N = {
     "cross.covLsOnly": "仅 LLM Stats",
     "cross.covLsOnlyD": "HF 未收录",
     "cross.covOrModels": "OpenRouter 模型数",
-    "cross.covOrModelsD": "目录 {n} 条去重后（含 :free/:batch 变体）",
+    "cross.covOrModelsD": "目录 {n} 条去重后，含 :free/:batch 变体",
     "cross.covCaliberAll": "<br><b>口径提示：</b>本窗口没有预计算的覆盖度，上面两个数字取的是<b>全库口径</b>（不随窗口变化），与「窗口内」不是同一个量。",
     "cross.covAllThree": "三源都覆盖",
-    "cross.covAllThreeD": "HF × LLM Stats × OpenRouter（全库口径）",
+    "cross.covAllThreeD": "HF × LLM Stats × OpenRouter · 全库口径",
     "cross.covAnyTwo": "至少两源覆盖",
-    "cross.covAnyTwoD": "可用于跨源对照的模型（全库口径）",
+    "cross.covAnyTwoD": "可用于跨源对照的模型 · 全库口径",
     "cross.covHfLs": "HF × LLM Stats",
-    "cross.covHfLsD": "两源都有（全库口径）",
+    "cross.covHfLsD": "两源都有 · 全库口径",
     "cross.covHfOr": "HF × OpenRouter",
-    "cross.covHfOrD": "两源都有（全库口径）",
+    "cross.covHfOrD": "两源都有 · 全库口径",
     "cross.covLsOr": "LLM Stats × OpenRouter",
-    "cross.covLsOrD": "两源都有（全库口径）",
+    "cross.covLsOrD": "两源都有 · 全库口径",
     "cross.covAa": "Artificial Analysis 模型数",
     "cross.covAaD": "AA 免费档；与 OpenRouter 内嵌 AA 同源，不算独立源",
     "cross.covHfAa": "HF × AA",
-    "cross.covHfAaD": "两源都有（全库口径）",
+    "cross.covHfAaD": "两源都有 · 全库口径",
     "cross.covLsAa": "LLM Stats × AA",
-    "cross.covLsAaD": "两源都有（全库口径）",
+    "cross.covLsAaD": "两源都有 · 全库口径",
     "cross.covOrAa": "OpenRouter × AA",
-    "cross.covOrAaD": "两源都有（全库口径）",
+    "cross.covOrAaD": "两源都有 · 全库口径",
     "cross.covAllFour": "四源都覆盖",
-    "cross.covAllFourD": "HF × LLM Stats × OpenRouter × AA（全库口径）",
+    "cross.covAllFourD": "HF × LLM Stats × OpenRouter × AA · 全库口径",
     "cross.covAaOnly": "仅 AA 覆盖",
-    "cross.covAaOnlyD": "只在 AA 出现（上游稀疏覆盖）",
+    "cross.covAaOnlyD": "只在 AA 出现 · 上游稀疏覆盖",
     "cross.modelsTitle": "🔗 同一模型跨源表现",
     "cross.modelsIntro": "并列展示同一模型在三个源上的上榜规模与可选指标：<b>列之间量纲不同，不能横向比较、也不做相关性计算</b>。HF 与 LLM Stats 给出的是上榜榜数，OpenRouter 给出目录里的价格、上下文与 AA 三指数（有则显示）。",
     "cross.filterAll": "全部",
@@ -1453,6 +1444,9 @@ var I18N = {
     "model.tipOutWin": "; another {n} entries are outside the window (switch to “All”)",
     "cross.title": "🔀 Multi-source Comparison: Hugging Face × LLM Stats × OpenRouter × Artificial Analysis",
     "cross.intro": "Four sources side by side for cross-checking: on a <b>shared benchmark</b>, highly consistent ranks → the result is trustworthy; differing ranks where definitions differ (human preference / cross-board aggregate / price and design Elo) → which board to trust depends on your decision. Names are matched after stripping the owner prefix, parenthesised suffixes, <code class='inline'>:free</code>/<code class='inline'>:batch</code> variants, case and punctuation; <b>matching is heuristic, so no match does not mean the source lacks the model</b> — the per-model table lists each source's raw name for checking. Note: Artificial Analysis shares its three indices with the AA boards embedded in OpenRouter, so it is not an independent cross-check; AA indices have sparse upstream coverage.",
+    "cross.annotation": "Sources are shown side by side to cross-check each other: on a <b>shared benchmark</b>, agreeing ranks mean the result is trustworthy; gaps usually reflect different definitions (preference / cross-board aggregate / price &amp; design Elo), so which board to trust depends on your decision. Model names are normalised by stripping the owner prefix, parenthesised suffixes, <code class='inline'>:free</code>/<code class='inline'>:batch</code> variants, case and punctuation; <b>matching is heuristic — a miss does not mean the source lacks the model</b> (raw names are in the per-model table). <b>Card counts use the full catalogue, not affected by the window</b>; {inWin}/{total} same-benchmark pairs are usable in the window{out}, and pairs and Spearman ρ cover HF × LLM Stats only. {orLine}<b>Artificial Analysis shares indices with the AA boards embedded in OpenRouter — not independent evidence</b>; AA has sparse upstream coverage.",
+    "cross.annoOr": "OpenRouter is shown side by side, not in ρ ({tables} boards / {models} models in window); ",
+    "cross.annoOrNone": "OpenRouter has no data in this window; ",
     "cross.pairsTitle": "Same-benchmark pairs",
     "cross.rhoNote": "<b>Spearman ρ</b> = rank correlation between the two sources (closer to 1 = more consistent; not computed below 3 samples). This is the only place correlation is computed, and only for the <b>same benchmark</b> across two sources. <b>Δ rank</b> = HF rank − LLM Stats rank (positive = LLM Stats ranks it higher).",
     "cross.detailTitle": "🔬 Per-model rank comparison",
@@ -1473,9 +1467,9 @@ var I18N = {
     "cross.orCardJump": "View boards",
     "cross.orCardFoot": "All three groups are internal to OpenRouter; how they line up with the other sources is shown in “One model across sources” above.",
     "cross.covHf": "HF models",
-    "cross.covHfD": "Hugging Face groups 1–6 · full-library basis (not affected by the window)",
+    "cross.covHfD": "Hugging Face groups 1–6 · full catalogue",
     "cross.covLs": "LLM Stats models",
-    "cross.covLsD": "LLM Stats group 7 · full-library basis (not affected by the window)",
+    "cross.covLsD": "LLM Stats group 7 · full catalogue",
     "cross.covBoth": "Covered by both",
     "cross.covBothD": "Directly comparable models",
     "cross.covHfOnly": "HF only",
@@ -1483,30 +1477,30 @@ var I18N = {
     "cross.covLsOnly": "LLM Stats only",
     "cross.covLsOnlyD": "Not in HF",
     "cross.covOrModels": "OpenRouter models",
-    "cross.covOrModelsD": "{n} catalog entries de-duplicated (incl. :free/:batch variants)",
+    "cross.covOrModelsD": "{n} catalog entries, de-duplicated, incl. :free/:batch variants",
     "cross.covCaliberAll": "<br><b>Caliber note:</b> this window has no precomputed coverage, so the two numbers above use the <b>whole-corpus</b> basis (window-independent) — not the same measure as “in window”.",
     "cross.covAllThree": "In all three sources",
-    "cross.covAllThreeD": "HF × LLM Stats × OpenRouter (full catalog)",
+    "cross.covAllThreeD": "HF × LLM Stats × OpenRouter · full catalogue",
     "cross.covAnyTwo": "In at least two sources",
-    "cross.covAnyTwoD": "Models usable for cross-source view (full catalog)",
+    "cross.covAnyTwoD": "Models usable for cross-source view · full catalogue",
     "cross.covHfLs": "HF × LLM Stats",
-    "cross.covHfLsD": "In both (full catalog)",
+    "cross.covHfLsD": "In both · full catalogue",
     "cross.covHfOr": "HF × OpenRouter",
-    "cross.covHfOrD": "In both (full catalog)",
+    "cross.covHfOrD": "In both · full catalogue",
     "cross.covLsOr": "LLM Stats × OpenRouter",
-    "cross.covLsOrD": "In both (full catalog)",
+    "cross.covLsOrD": "In both · full catalogue",
     "cross.covAa": "Artificial Analysis models",
     "cross.covAaD": "AA free tier; same indices as AA boards inside OpenRouter, not an independent source",
     "cross.covHfAa": "HF × AA",
-    "cross.covHfAaD": "In both (full catalog)",
+    "cross.covHfAaD": "In both · full catalogue",
     "cross.covLsAa": "LLM Stats × AA",
-    "cross.covLsAaD": "In both (full catalog)",
+    "cross.covLsAaD": "In both · full catalogue",
     "cross.covOrAa": "OpenRouter × AA",
-    "cross.covOrAaD": "In both (full catalog)",
+    "cross.covOrAaD": "In both · full catalogue",
     "cross.covAllFour": "All four sources",
-    "cross.covAllFourD": "HF × LLM Stats × OpenRouter × AA (full catalog)",
+    "cross.covAllFourD": "HF × LLM Stats × OpenRouter × AA · full catalogue",
     "cross.covAaOnly": "AA only",
-    "cross.covAaOnlyD": "Present only in AA (sparse upstream coverage)",
+    "cross.covAaOnlyD": "Present only in AA · sparse upstream coverage",
     "cross.modelsTitle": "🔗 One model across sources",
     "cross.modelsIntro": "The same model's footprint across the three sources: <b>the columns use different scales and cannot be compared across, and no correlation is computed here</b>. HF and LLM Stats show board counts; OpenRouter shows catalog price, context and the AA indices where available.",
     "cross.filterAll": "All",
@@ -1823,7 +1817,7 @@ function renderModelViewGated() {
 function renderCrossGated() {
   if (shardReady("crosssource")) { renderCross(); return; }
   if ($("crossCoverage")) $("crossCoverage").innerHTML = "";
-  if ($("crossScopeNote")) $("crossScopeNote").innerHTML = "";
+  if ($("crossAnnotation")) $("crossAnnotation").innerHTML = "";
   shardGated($("crossPairs"), "crosssource", function () { renderCross(); });
 }
 var TASK_TOP_N = 30;   /* 任务执行页默认展示条数（可用「显示条数」切换 10 / 30 / 全部） */
@@ -1908,7 +1902,7 @@ var METHOD_TEXT_ZH = [
   "<br>⑥ <b>停更榜单</b>：数据日期距今超过 180 天的榜会自动打「⚠️ 陈旧」标记，其日期即最后更新日。",
   "<br>⑦ <b>LLM Stats 第二数据源（第六组）</b>：<b>综合榜</b>为 TrueSkill 保守评分（跨多个基准聚合，方法 trueskill），" +
   "与任何单基准分数<b>不同量纲</b>，不可直接比较数值；<b>单基准榜</b>为 LLM Stats 收录的实测/自报分数（0–1 归一化后以百分比展示），" +
-  "全部标注 <code class='inline'>is_self_reported=true / verified=false</code>，与 HF 官方榜同属自报口径、未经独立审计。" +
+  "全部标注为<b>自报、未经审计</b>，与 HF 官方榜同属自报口径。" +
   "两源交叉验证见「🔀 多源对照」页（同基准 Spearman ρ 多数 ≥0.9；该页另含 OpenRouter 的并列属性，但 ρ <b>只用</b> HF × LLM Stats）。",
   "<br>⑧ <b>OpenRouter 第三数据源（第八组）</b>：一次目录请求聚合三类视图——<b>价格目录</b>（USD / 1M tokens，<b>越低越好</b>；本项目的价格「名次」是按单价升序生成的<b>目录序号</b>，源方未提供价格榜，故它只表示单价高低、不代表能力）、" +
   "<b>Artificial Analysis 三指数</b>（智能 / 编程 / Agentic，越高越好）与 <b>Design Arena Elo</b>（29 个设计场景组合，取模型数 ≥5 者，越高越好）。" +
@@ -1926,7 +1920,7 @@ var METHOD_TEXT_EN = [
   "broad coverage but possible selective reporting, so ranks may differ from independent tests (e.g. Red Hat leaderboard).",
   "<br>⑥ <b>Stale leaderboards</b>: tables whose data date is more than 180 days old are flagged “⚠️ stale”; the date shown is the last update.",
   "<br>⑦ <b>LLM Stats (second source, group 6)</b>: <b>combined ranking</b> is a conservative TrueSkill rating (aggregated across benchmarks),",
-  "on a <b>different scale</b> from any single-benchmark score; <b>single-benchmark boards</b> carry measured/self-reported scores (normalised 0–1, shown as percentages), all marked <code class='inline'>is_self_reported=true / verified=false</code> — same self-reported caveat as HF official.",
+  "on a <b>different scale</b> from any single-benchmark score; <b>single-benchmark boards</b> carry measured/self-reported scores (normalised 0–1, shown as percentages), all marked <b>self-reported, unaudited</b> — same caveat as HF official.",
   "Cross-validation is on the “🔀 Cross-source” tab (Spearman ρ mostly ≥0.9 on shared benchmarks; OpenRouter is <b>not</b> included there).",
   "<br>⑧ <b>OpenRouter (third source)</b>: one catalog request yields three views — <b>price catalog</b> (USD / 1M tokens, <b>lower is better</b>; its “rank” is a <b>catalog position</b> by ascending price, not an official ranking, so it says nothing about capability), " +
   "<b>Artificial Analysis indices</b> (intelligence / coding / agentic, higher is better) and <b>Design Arena Elo</b> (29 design scenarios, models with ≥5 entries, higher is better). " +
@@ -2590,6 +2584,9 @@ function bindInfo(trigger, pop) {
     if (hover && e.detail > 0) return;   /* 鼠标：hover 已展示，点击不重复切换 */
     if (pop.hidden) open(); else close();
   });
+  trigger.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trigger.click(); }
+  });
   document.addEventListener("click", function (e) {
     if (!trigger.contains(e.target) && !pop.contains(e.target)) close();
   });
@@ -2616,7 +2613,8 @@ function initMeta() {
       (st.n_failed ? '<span class="k">' + T("meta.failed") + "</span><span>" + T("meta.failedVal", { n: st.n_failed }) + "</span>" : "") +
       "</div>" +
       '<div class="pop-foot">' + T("meta.foot") + "</div>";
-    if (!pop.getAttribute("data-bound")) { pop.setAttribute("data-bound", "1"); bindInfo($("metaInfoBtn"), pop); }
+    var metaTrigger = document.querySelector(".brand-title.info-trigger");
+    if (metaTrigger && !metaTrigger.getAttribute("data-bound")) { metaTrigger.setAttribute("data-bound", "1"); bindInfo(metaTrigger, pop); }
   }
   var ml = $("metaLine");
   if (ml) {
@@ -4542,12 +4540,13 @@ function renderCross() {
     if (h && l && inWin(h) && inWin(l)) inPairs.push(p); else outPairs.push(p);
   });
 
-  $("crossScopeNote").innerHTML =
-    T("cross.scope", { win: esc(winLabel()), inWin: inPairs.length, total: allPairs.length,
-      out: outPairs.length ? T("cross.scopeOut", { n: outPairs.length }) : "" }) +
-    (cov.orTables
-      ? T("cross.scopeOr", { tables: cov.orTables, models: orModels })
-      : T("cross.scopeOrNone"));
+  $("crossAnnotation").innerHTML = T("cross.annotation", {
+    win: esc(winLabel()), inWin: inPairs.length, total: allPairs.length,
+    out: outPairs.length ? T("cross.scopeOut", { n: outPairs.length }) : "",
+    orLine: cov.orTables
+      ? T("cross.annoOr", { tables: cov.orTables, models: orModels })
+      : T("cross.annoOrNone")
+  });
 
   $("crossPairsTitle").textContent = "📋 " + T("cross.pairsTitleCount", { inWin: inPairs.length, total: allPairs.length });
   if (!inPairs.length) {
@@ -4578,8 +4577,6 @@ function renderCross() {
   }).join("") || "<option value=''>" + T("cross.optNone") + "</option>";
   renderCrossDetail();
 
-  $("crossNotes").innerHTML = T("cross.notes", { ls: cov.ls, hf: cov.hf, win: esc(winLabel()) }) +
-    (cov.caliberAll ? T("cross.covCaliberAll") : "");
   renderCrossOrCard(c);
   renderCrossModels(cs);
 }
@@ -4889,33 +4886,6 @@ function renderAbout() {
     el.addEventListener("click", function () { gotoBoard(this.getAttribute("data-board")); });
   });
 
-  var src = {};
-  winTables().forEach(function (t) {
-    var k = (t.source || "") + "|" + (t.url || "");
-    var o = src[k] || (src[k] = { name: t.source || "—", name_en: t.source_en || "", url: t.url || "", tables: 0, rows: 0 });
-    o.tables++; o.rows += t.n;
-  });
-  var srcList = Object.keys(src).map(function (k) { return src[k]; }).sort(function (a, b) { return b.rows - a.rows; });
-  $("aboutSources").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("about.colSource") + "</th><th class='num'>" + T("about.colTables") + "</th><th class='num'>" + T("about.colRows") + "</th><th>" + T("about.colLink") + "</th></tr></thead><tbody>" +
-    srcList.map(function (s) {
-      return "<tr><td>" + esc(LANG === "en" ? (s.name_en || s.name) : s.name) + "</td><td class='num'>" + s.tables + "</td><td class='num'>" + s.rows + "</td>" +
-        "<td class='small'>" + (s.url ? "<a href='" + esc(s.url) + "' target='_blank' rel='noopener'>" + esc(s.url.replace("https://", "")) + "</a>" : "—") + "</td></tr>";
-    }).join("") + "</tbody></table></div>";
-
-  var failed = D.meta.failed_sources || [];
-  $("aboutFailedCard").hidden = !failed.length;
-  if (failed.length) {
-    /* 原因整段是中文说明：EN 模式不展示该列（逐条机翻技术原因易失真），中文模式完整保留 */
-  var showReason = (LANG !== "en");
-  $("aboutFailed").innerHTML = "<div class='scroll-x'><table class='data'><thead><tr><th>" + T("about.colGroup") + "</th><th>" + T("about.colSource") + "</th><th>" + T("about.colLink") + "</th>" +
-      (showReason ? "<th>" + T("about.colReason") + "</th>" : "") + "</tr></thead><tbody>" +
-      failed.map(function (f) {
-        return "<tr><td>" + groupBadge(f.group) + "</td><td>" + esc(labelOf(f, "name")) + "</td>" +
-          "<td class='small'>" + (f.url ? "<a href='" + esc(f.url) + "' target='_blank' rel='noopener'>" + T("about.link") + "</a>" : "—") + "</td>" +
-          (showReason ? "<td class='small muted'>" + esc(f.reason) + "</td>" : "") + "</tr>";
-      }).join("") + "</tbody></table></div>";
-  }
-
   $("aboutMethod").innerHTML = methodText() + T("about.windowNote", {
     win: esc(winLabel()),
     cutoff: WIN.cutoff ? T("about.windowCutoff", { d: esc(WIN.cutoff) }) : T("about.windowNoCutoff"),
@@ -4923,14 +4893,6 @@ function renderAbout() {
     noDate: WIN.noDate ? T("about.windowNoDate", { n: WIN.noDate }) : ""
   });
 
-  var gen = D.meta.generated_at ? D.meta.generated_at.replace("T", " ").slice(0, 19) : "—";
-  var groupsHtml = groupList().map(function (g) {
-    return "<tr><td>" + esc(groupTitle(g.id)) + "</td><td class='mono small'>" + esc(g.generated_at ? g.generated_at.replace("T", " ").slice(0, 19) : "—") + "</td></tr>";
-  }).join("");
-  $("aboutUpdates").innerHTML = "<div class='kv'><span class='k'>" + T("about.updGenerated") + "</span><span class='mono'>" + esc(gen) + "</span>" +
-    "<span class='k'>" + T("about.updWindow") + "</span><span>" + T("about.updWindowVal", { w: esc(winLabel()), inWin: WIN.nIn, total: WIN.nTotal, rows: WIN.nRowsIn }) + "</span>" +
-    "<span class='k'>" + T("about.updHow") + "</span><span>" + (S.readonly ? T("about.updHowValRo") : T("about.updHowVal")) + "</span></div>" +
-    "<div class='scroll-x' style='margin-top:10px'><table class='data'><thead><tr><th>" + T("about.colGroup") + "</th><th>" + T("about.colGenAt") + "</th></tr></thead><tbody>" + groupsHtml + "</tbody></table></div>";
   S.aboutRendered = true;
 }
 
