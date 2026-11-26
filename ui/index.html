@@ -366,7 +366,7 @@ details.tech .kv{margin-top:0}
   .topbar{flex-wrap:wrap;gap:10px;padding:12px 12px}
   /* 手机两行:第一行 brand 左 + 语言/更新右(同 y),第二行 tabs 独占横滚;order 确保 brand/actions 排在 tabs 之前同排 */
   .brand{order:1;gap:8px}
-  .brand-title{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand-title{max-width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .topbar .actions{margin-left:auto;width:auto;justify-content:flex-end;order:2;gap:2px}
   .lang-opt{padding:6px 7px}
   .tabs{order:3}
@@ -427,8 +427,8 @@ details.tech .kv{margin-top:0}
   /* 触控命中区 ≥40px(含 padding,视觉可不变) */
   .btn{min-height:40px;padding:10px 14px}
   .btn.sm{min-height:40px;min-width:40px;padding:8px 12px}
-  .lang-opt{min-height:40px;padding:6px 7px}
-  #btnUpdate{min-height:40px;font-size:16px;padding:8px 12px}
+  .lang-opt{min-height:40px;min-width:40px;padding:6px 7px}
+  #btnUpdate{min-height:40px;min-width:40px;font-size:16px;padding:8px 12px}
   .field select,.field input{padding:11px;min-height:40px}
   .srv{width:11px;height:11px}
   .win-custom{min-height:40px;width:72px}
@@ -437,8 +437,10 @@ details.tech .kv{margin-top:0}
   .chip{padding:4px 9px}
 }
 @media (max-width:400px){
-  /* 窄机:首行 brand+语言强制同排,标题省略号收缩给语言区让位 */
-  .brand-title{max-width:64px}
+  /* 窄机:首行 brand+语言强制同排,收紧 gap 给标题全称让位 */
+  .topbar{gap:6px}
+  .brand{gap:6px}
+  .brand-title{max-width:120px}
   #btnUpdate{padding:8px 8px}
   /* 窄机:覆盖所有 >296px 不可伸缩固定宽元素;stat-grid 两列能塞下 */
   .stat-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
@@ -447,6 +449,10 @@ details.tech .kv{margin-top:0}
   .cmp-t th.rh{max-width:84px}
   .group-dist .bar-row{grid-template-columns:84px minmax(0,1fr) 84px}
   .group-attr{padding-left:94px}
+}
+@media (max-width:350px){
+  /* 320 极窄:预算仅 266px,标题收到 90px 保两行 */
+  .brand-title{max-width:90px}
 }
 </style>
 </head>
