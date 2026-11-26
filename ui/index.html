@@ -374,17 +374,21 @@ details.tech .kv{margin-top:0}
   .info-pop{position:fixed;left:12px;right:12px;top:120px;width:auto;max-height:60vh;overflow:auto}
   .tabs{top:auto;position:static;flex:1 1 100%;min-width:0;justify-content:center}
   .win-bar{flex-direction:column;align-items:stretch;gap:6px;padding:6px 12px 8px}
-  .win-picker{margin-left:0;width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:4px}
-  .win-chips{flex-wrap:wrap}
+  .win-picker{margin-left:0;width:100%;justify-content:flex-start;flex-wrap:nowrap;gap:4px}
+  .win-chips{flex-wrap:nowrap;flex:1 1 auto;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .win-chips::-webkit-scrollbar{display:none}
+  .win-custom{flex:0 0 auto}
   .bar-row{grid-template-columns:22px minmax(0,1fr) 56px}
   /* ── 窄屏增量(契约 NARROW-SCREEN-CONTRACT) ── */
   main{padding:12px 12px 48px}
   /* 导航 tabs:横滚不折行,六入口全可达;active 由 JS scrollIntoView 保视野 */
-  .tabs{max-width:100%;overflow-x:hidden}
+  .tabs{max-width:100%;overflow-x:hidden;position:relative}
   .tabs-row{position:relative;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%;min-width:0}
   .tabs-row::-webkit-scrollbar{display:none}
-  .tabs-row::after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;pointer-events:none;
+  /* 横滑提示固定在 .tabs(不滚动)右缘,不随 tabs-row 滚走 */
+  .tabs::after{content:"";position:absolute;right:0;top:4px;bottom:4px;width:30px;pointer-events:none;z-index:2;
     background:linear-gradient(90deg,rgba(245,246,250,0),var(--bg))}
+  .tabs.no-fade::after{display:none}
   .tab{flex:0 0 auto;min-height:40px;font-size:var(--nav-fs);padding:8px 10px}
   .win-summary{white-space:normal}
   /* 对比表:去掉 72vh 纵向封顶(手机页面整体滚),模型列收窄,指标首列省略号 */
@@ -2676,6 +2680,15 @@ function checkServer() {
 }
 
 /* ---------------- Tab 切换 / 深链 ---------------- */
+/* 手机 tabs 横滑提示:滚到最右/内容放得下时隐藏渐隐,不误导 */
+function updateTabsFade() {
+  var row = document.querySelector(".tabs-row");
+  var box = document.querySelector(".tabs");
+  if (!row || !box) return;
+  var canScroll = row.scrollWidth > row.clientWidth + 2;
+  var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+  box.classList.toggle("no-fade", !canScroll || atEnd);
+}
 function switchTab(tab, silent) {
   S.tab = tab;
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
@@ -2689,6 +2702,7 @@ function switchTab(tab, silent) {
   if (activeTab && activeTab.scrollIntoView) {
     try { activeTab.scrollIntoView({ inline: "center", block: "nearest" }); } catch (_) {}
   }
+  updateTabsFade();
   if (tab === "cap") { fillCapTableSelect(); renderCapDetail(); }
   if (tab === "task") renderTaskDetail();
   if (tab === "route") renderRouteTable();
@@ -5073,6 +5087,12 @@ function boot() {
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
       b.addEventListener("click", function () { switchTab(this.getAttribute("data-tab")); });
     });
+    var tabsRow = document.querySelector(".tabs-row");
+    if (tabsRow) {
+      tabsRow.addEventListener("scroll", updateTabsFade, { passive: true });
+      window.addEventListener("resize", updateTabsFade);
+      updateTabsFade();
+    }
     $("btnUpdate").addEventListener("click", openUpdate);
     var seg = $("langSeg");
     if (seg) seg.addEventListener("click", function (e) {
