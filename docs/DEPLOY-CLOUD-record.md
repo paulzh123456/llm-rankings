@@ -286,3 +286,18 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
 - 本地恢复：`uv run build_ui_data.py`（full）→ `ui/data.js` **10,261,488 B**，`selfcheck` 10/10；8765 为 `ui/serve_ui.py` 直跑进程（非容器、非只读模式），不受影响
 - Funnel 未动：`/llm-rankings` → `127.0.0.1:8765`
 - 回滚：`/opt/llm-rankings/.env` 切回 `LLM_RANKINGS_IMAGE=llm-rankings-ui:cloud-20261113-ad90242` → `docker compose up -d --force-recreate` 即回；`.env` 备份 `.env.bak-pre-93b3b20-20261121`
+
+## 19. 手机端兼容 UI + 云端同步与清理（2026-11-26 23:44–00:10 CST）
+
+- 代码：本机 HEAD `2ad8208`（页头两端贴边 + 语言区收紧，前序移动兼容 `57b94ca`）；数据层零改动。
+- 构建：本机 `uv run build_ui_data.py --split` → core **536,780 B** + **328** chunks；`docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261126-2ad8208`（**690MB**，ID `8c5c2bf8205b`）。
+- 打包：`docker save` → tar **172,570,112 B**，SHA256 `b16d714c717e937b912016b6094a2b213aa81dad0052a2475779934dad339392`；`scp` → 服务器 `sha256sum` 逐字一致 → `docker load`（ID 与本机一致）。
+- 切换：`/opt/llm-rankings/.env` 备份为 `.env.bak-pre-2ad8208-20261126` → tag 改 `llm-rankings-ui:cloud-20261126-2ad8208` → `docker compose up -d --force-recreate` → 容器 **Up (healthy)**，`127.0.0.1:8765`。
+- 公网验收（本机 curl，QA 另做真机）：`https://algom.pogona-great.ts.net/llm-rankings/` → index **200 / 292,523 B**；`--nav-fs` / `#crossAnnotation` 存在，`#metaInfoBtn` / `#aboutSources` 已无；`AlgoM` 仅残留在图标文件名 `logo-AlgoM-128.png`（可见文字由 QA 真机判定）；`/api/ping` 200 `readonly:true` / version 2.1.0；匿名 `POST /api/update` 404、`/api/status` 404；Funnel 仅 `/llm-rankings` → 8765，未动。
+- 本地恢复：`uv run build_ui_data.py`（full）→ `ui/data.js` **10,261,488 B / `7EFAB45D`**，`selfcheck` 10/10；8765 为 `ui/serve_ui.py` 直跑进程（pid 31136），全程未受影响。
+- 清理（用户 2026-11-26 授权、Chief 逐条拍板，**删前清单已发群**）：
+  - 云端：删旧镜像 `cloud-20261121-93b3b20` / `cloud-20261113-ad90242`；删 `/tmp/cloud-fc8ec1e.tar`（165,329,408 B）与本次部署 tar（172,570,112 B）；云端**只留 `2ad8208` 一个 llm 镜像**；`/opt/tmeet-ui`、`.env.bak*`、Funnel 未动。
+  - 本地：删 `.deploy-tmp/llm-rankings-ui-cloud-20261126-2ad8208.tar`、未跟踪 preview 截图 **69 个 / 4,623,127 B**、旧镜像 `cloud-20261113-ad90242`；**保留 `cloud-20261121-93b3b20` 作回滚保险**（其它 21 个非 llm 镜像未动）。
+  - 云端 `/opt` + `/tmp` 的 >10MB 文件扫描：仅命中 `/opt/google/chrome/` 安装二进制（非再生冗余）；无旧 tar / 日志 / 构建产物可清。
+- `docker system df`：云端 Images **10 → 8**（2.035GB → 1.153GB，可回收 889.6MB → 6.994MB）；本地 Images **25 → 24**（11.99GB → 11.55GB，可回收 8.014GB → 7.581GB），Build Cache 可回收 58.71MB → 491.9MB（未 prune，按 Chief 口径不动）。
+- 回滚：本地保留 `cloud-20261121-93b3b20` 镜像 → `docker save` → `scp` → 云端 `docker load` → `.env` 切回该 tag → `docker compose up -d --force-recreate`；或直接本机 `git checkout 93b3b20` 重建镜像。云端无即时回滚镜像（用户要求只留一个）。
