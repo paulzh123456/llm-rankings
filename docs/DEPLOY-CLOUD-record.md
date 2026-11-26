@@ -321,5 +321,9 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
 - **构建与传输分工**：DevOps 与 Chief 各自对同一 HEAD `d903607` 构建 save（同 tag 不同 tar SHA：`1df63cd7…` / `bf3fad39…`，339MB 量级；`docker save` 元数据含时间戳差异，SHA 不同属正常，镜像内容由 docker 校验）。最终采用 Chief 的 tar（SHA `bf3fad39…`）传输，服务器 sha256 校验一致 → `docker load` → `.env` 备份切 tag `cloud-20261127-d903607` → `docker compose up -d --force-recreate`。DevOps 侧完成本地构建/打包/恢复全量，云端写操作由 Chief 代执行。
 - 云端验收（Chief 代执行，公网）：容器 `llm-rankings-ui` **Up (healthy)**；index **200 / 295,393 B**（= 本地 `d903607`，旧版 294,387 B）；`/api/ping` `readonly:true`；匿名 `POST /api/update` **404**（只读未破）。@QA 公网真机验收（4 档 + 只读断言）待执行。
 - 本地恢复：`uv run build_ui_data.py`（full）→ `ui/data.js` **10,261,488 B / `7EFAB45D`**；本地 8765 直跑进程未受影响。
-- 清理（**未执行，待 Chief 拍板，删前需列清单发群**）：云端现有 3 个 llm 镜像（`d903607` 运行中 + `6a0abe0` + `2ad8208`）与 `/tmp` 2 个 tar（`…6a0abe0.tar` 168,975,360 B、`…d903607.tar` 339,202,048 B）；本地 `.deploy-tmp` 下 `…6a0abe0.tar` + `…d903607.tar` 两个 tar、31 张未跟踪 preview 截图；回滚镜像按「本地留一个」原则保留 `cloud-20261127-6a0abe0`。
+- 清理（用户授权、Chief 拍板，**删前清单已发群**）：
+  - 云端：删旧镜像 `cloud-20261127-6a0abe0`（682MB）与 `cloud-20261126-2ad8208`（690MB），**只留运行中的 `d903607`**；删 `/tmp` 两份 tar（`…6a0abe0.tar` 168,975,360 B、`…d903607.tar` 339,202,048 B）；`/opt/tmeet-ui`、`.env.bak*`、Funnel 未动。
+  - 本地：删旧镜像 `cloud-20261126-2ad8208` / `cloud-20261121-93b3b20`，**保留 `d903607`（当前）+ `6a0abe0`（直接前驱，回滚）**；删 `.deploy-tmp` 两份 tar、未跟踪 preview 截图 **46 张 / 3,315,206 B**（Chief 拍板时估 31 张，QA 期间新增 `qa5-public` 等，按实测全删）；其余 21 个非 llm 镜像、build cache 未动。
+  - 一处口径澄清：Chief 早前「留 `93b3b20`」是旧消息重放；权威拍板为「回滚用直接前驱 `6a0abe0` 更合理」，已按此执行。
+  - `docker system df` 前后：云端 Images **10 → 8**（2.391GB → 1.486GB，可回收 912.1MB → 6.994MB）；本地 Images **26 → 24**（12.79GB → 11.89GB，可回收 8.819GB → 7.914GB）。
 - 回滚：`/opt/llm-rankings/.env` 切回 `LLM_RANKINGS_IMAGE=llm-rankings-ui:cloud-20261127-6a0abe0` → `docker compose up -d --force-recreate`。
