@@ -231,6 +231,8 @@ td.nowrap,th.nowrap{white-space:nowrap}
 
 /* ---------- stat cards ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+/* 数据规模 8 卡:桌面(≥761)固定 4 列 → 4×2 无空槽;仅 #aboutStats 生效,crossCoverage(14 卡)保持 auto-fit 不动 */
+@media (min-width:761px){#aboutStats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .stat{background:linear-gradient(180deg,#fff,#fbfbff);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stat .k{font-size:12px;color:var(--muted);font-weight:600}
 .stat .v{font-size:24px;font-weight:800;margin-top:2px;letter-spacing:-.5px}
@@ -392,7 +394,7 @@ details.tech .kv{margin-top:0}
   /* 用户点名小一号:时间窗口行(标签+摘要)与中文/EN 同为 11px;其余信息性文本 ≥12px */
   .win-label{font-size:11px}
   .win-summary{font-size:11px;text-align:right}
-  .group-dist .bar-val{font-size:12px}
+  .group-dist .bar-val{font-size:12px;white-space:normal;overflow-wrap:anywhere}
   .cmp-t tr.grp .grp-note{font-size:12px}
   .vendor-legend{font-size:12px}
   .pop-foot{font-size:12px}
@@ -1172,11 +1174,11 @@ var I18N = {
     "top.update": "Refresh data",
     "top.updateTitle": "🔄 Refresh data",
     "tab.cap": "📊 Capability",
-    "tab.task": "🎯 Task Performance",
-    "tab.route": "🧭 Task Routing",
-    "tab.cross": "🔀 Multi-source Comparison",
-    "tab.model": "🔍 Model Comparison",
-    "tab.about": "ℹ️ Data Overview",
+    "tab.task": "🎯 Task",
+    "tab.route": "🧭 Routing",
+    "tab.cross": "🔀 Multi-source",
+    "tab.model": "🔍 Model",
+    "tab.about": "ℹ️ Overview",
     "common.all": "All",
     "common.close": "Close",
     "common.loadingRows": "Loading board rows…",
