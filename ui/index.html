@@ -114,6 +114,14 @@ body.can-write #btnUpdate{display:inline-flex}
   .tabs{padding:0}
   .tab{padding:6px 8px;font-size:11.5px}
 }
+/* 761–1000:同行已放不下(761 可用宽仅 319px、EN 需 432px),导航独占整行,brand/语言在上一行;
+   不折行、不裁字、组中心与视口差 ≤12;不改 ≤760 与 >1000(1001 覆盖 1000 边界的亚像素抖动) */
+@media (min-width:761px) and (max-width:1001px){
+  .topbar{flex-wrap:wrap;gap:10px}
+  .topbar .actions{order:1;margin-left:auto}
+  .tabs{order:2;flex:1 1 100%;min-width:0;justify-content:center}
+  .tabs-row{flex-wrap:nowrap}
+}
 
 /* ---------- 多模型对比（转置表：行=指标、列=模型） ---------- */
 .cmp-t th.rh{text-align:left;font-weight:600;color:#475569;white-space:nowrap;background:#fbfcff;position:sticky;left:0;z-index:1}
