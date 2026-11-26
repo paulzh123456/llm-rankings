@@ -377,6 +377,9 @@ details.tech .kv{margin-top:0}
   .win-picker{margin-left:0;width:100%;justify-content:flex-start;flex-wrap:nowrap;gap:4px}
   .win-chips{flex-wrap:nowrap;flex:1 1 auto;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .win-chips::-webkit-scrollbar{display:none}
+  /* chips 行右缘渐隐提示可横滚;mask 作用在滚动容器视口不随内容滚走 */
+  .win-chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .win-chips.no-fade{-webkit-mask-image:none;mask-image:none}
   .win-custom{flex:0 0 auto}
   .bar-row{grid-template-columns:22px minmax(0,1fr) 56px}
   /* ── 窄屏增量(契约 NARROW-SCREEN-CONTRACT) ── */
@@ -416,7 +419,7 @@ details.tech .kv{margin-top:0}
   /* 字号红线(≥12px):QA 基线 7 类选择器全部抬到 12px */
   .chip{font-size:12px;white-space:normal;overflow-wrap:anywhere}
   .badge{font-size:12px}
-  .win-chip{font-size:12px;min-height:40px;min-width:40px;padding:6px 12px}
+  .win-chip{font-size:12px;min-height:40px;min-width:40px;padding:6px 12px;flex:0 0 auto}
   /* 用户点名小一号:时间窗口行(标签+摘要)与中文/EN 同为 11px;其余信息性文本 ≥12px */
   .win-label{font-size:11px}
   .win-summary{font-size:11px;text-align:right}
@@ -2517,6 +2520,7 @@ function updateWinUI() {
     rows: st.nRowsIn.toLocaleString(), win: winLabel()
   });
   $("winSummary").title = T("win.summaryTitle");
+  updateChipsFade();
 }
 function setWin(months, opts) {
   opts = opts || {};
@@ -2694,6 +2698,14 @@ function updateTabsFade() {
   var canScroll = row.scrollWidth > row.clientWidth + 2;
   var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
   box.classList.toggle("no-fade", !canScroll || atEnd);
+}
+/* 手机 chips 横滑提示:同 tabs,放得下或滚到最右时移除右缘渐隐 */
+function updateChipsFade() {
+  var row = document.querySelector(".win-chips");
+  if (!row) return;
+  var canScroll = row.scrollWidth > row.clientWidth + 2;
+  var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+  row.classList.toggle("no-fade", !canScroll || atEnd);
 }
 function switchTab(tab, silent) {
   S.tab = tab;
@@ -5098,6 +5110,12 @@ function boot() {
       tabsRow.addEventListener("scroll", updateTabsFade, { passive: true });
       window.addEventListener("resize", updateTabsFade);
       updateTabsFade();
+    }
+    var chipsRow = document.querySelector(".win-chips");
+    if (chipsRow) {
+      chipsRow.addEventListener("scroll", updateChipsFade, { passive: true });
+      window.addEventListener("resize", updateChipsFade);
+      updateChipsFade();
     }
     $("btnUpdate").addEventListener("click", openUpdate);
     var seg = $("langSeg");
