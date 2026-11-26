@@ -348,7 +348,7 @@ details.tech .kv{margin-top:0}
   .topbar .actions{margin-left:0;width:100%;justify-content:flex-end}
   .brand-text h1{white-space:normal;flex-wrap:wrap}
   .info-pop{position:fixed;left:12px;right:12px;top:120px;width:auto;max-height:60vh;overflow:auto}
-  .tabs{top:auto;position:static;flex:1;min-width:0;justify-content:center}
+  .tabs{top:auto;position:static;flex:1 1 100%;min-width:0;justify-content:center}
   .win-bar{flex-direction:column;align-items:stretch;gap:6px;padding:6px 14px 8px}
   .win-picker{margin-left:0;width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:4px}
   .win-chips{flex-wrap:wrap}
@@ -371,6 +371,10 @@ details.tech .kv{margin-top:0}
   /* 筛选栏:单列堆叠,全宽;L510 内联 320px 一并覆盖 */
   .filter-combo{flex-direction:column;align-items:stretch;gap:8px}
   .filter-combo input,.filter-combo select{width:100%;min-width:0;flex:none}
+  /* 网格轨道 minmax(0,..):EN 长文案子项不再把 1fr 轨道撑破容器 */
+  .grid-2{grid-template-columns:minmax(0,1fr)}
+  .grid-3{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+  #panel-task .card,#panel-cap .card{min-width:0}
   .field.grow{min-width:0}
   .field{min-width:0}
   .field select,.field input{width:100%;min-width:0;min-height:40px;padding:11px}
@@ -382,9 +386,9 @@ details.tech .kv{margin-top:0}
   /* 路由/说明 note 列:手机不再定宽 */
   .route-note{max-width:none}
   /* 字号红线(≥12px):QA 基线 7 类选择器全部抬到 12px */
-  .chip{font-size:12px}
+  .chip{font-size:12px;white-space:normal;overflow-wrap:anywhere}
   .badge{font-size:12px}
-  .win-chip{font-size:12px;min-height:40px;padding:6px 10px}
+  .win-chip{font-size:12px;min-height:40px;min-width:40px;padding:6px 12px}
   /* 用户点名小一号:时间窗口行(标签+摘要)与中文/EN 同为 11px;其余信息性文本 ≥12px */
   .win-label{font-size:11px}
   .win-summary{font-size:11px;text-align:right}
@@ -394,7 +398,7 @@ details.tech .kv{margin-top:0}
   .pop-foot{font-size:12px}
   /* 触控命中区 ≥40px(含 padding,视觉可不变) */
   .btn{min-height:40px;padding:10px 14px}
-  .btn.sm{min-height:40px;padding:8px 12px}
+  .btn.sm{min-height:40px;min-width:40px;padding:8px 12px}
   .lang-opt{min-height:40px;padding:6px 13px}
   #btnUpdate{min-height:40px;font-size:16px;padding:8px 12px}
   .field select,.field input{padding:11px;min-height:40px}
