@@ -301,3 +301,14 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
   - 云端 `/opt` + `/tmp` 的 >10MB 文件扫描：仅命中 `/opt/google/chrome/` 安装二进制（非再生冗余）；无旧 tar / 日志 / 构建产物可清。
 - `docker system df`：云端 Images **10 → 8**（2.035GB → 1.153GB，可回收 889.6MB → 6.994MB）；本地 Images **25 → 24**（11.99GB → 11.55GB，可回收 8.014GB → 7.581GB），Build Cache 可回收 58.71MB → 491.9MB（未 prune，按 Chief 口径不动）。
 - 回滚：本地保留 `cloud-20261121-93b3b20` 镜像 → `docker save` → `scp` → 云端 `docker load` → `.env` 切回该 tag → `docker compose up -d --force-recreate`；或直接本机 `git checkout 93b3b20` 重建镜像。云端无即时回滚镜像（用户要求只留一个）。
+
+## 20. 手机端最终两处修正云端同步（2026-11-27 00:05–00:40 CST）
+
+- 代码：本机 HEAD `6a0abe0`（触控 `.lang-opt` / `#btnUpdate` `min-width:40px`、标题 ≤400 放到 120px / ≤350 收到 90px、topbar/brand gap 10→6；前序 `8cae941` = tabs 渐隐 + chips 一行）。QA 390 真机 Pass（触控 40×40、标题全称、两行页头、chips 1 行、溢出 0）+ 桌面 1441 复验 Pass（22/22 同轴、层级未破）。
+- 构建：本机 `uv run build_ui_data.py --split` → core **536,780 B** + **328** chunks；`docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261127-6a0abe0`（**682MB**，ID `069b137d1a73`）。
+- 打包：`docker save` → tar **168,975,360 B**，SHA256 `bb5480b457188e22c482408c3383c4586bb86fbb5b48a30454749f28e61a07cc`。
+- **异常与代执行（如实记录）**：本机会话出站被 network 层拦截——`100.113.37.25:22` 报 `WSAEACCES`、公网 443 返 000（github 443 正常），`scp` 连续 8 次 `Permission denied`；中间短暂恢复后再次被拦。经 Chief 确认其会话 TCP 22 + SSH 正常，改由 **Chief 会话代执行传输 + 云端切换**：`scp` → 服务器 sha256 与字节数逐字一致 → `docker load` → `/opt/llm-rankings/.env` 备份为 `.env.bak-pre-6a0abe0-20261127` → tag 切 `cloud-20261127-6a0abe0` → `docker compose up -d --force-recreate`。DevOps 侧完成本地构建/打包/记录，未执行云端写操作。
+- 云端验收（Chief 代执行，公网）：容器 `llm-rankings-ui` **Up (healthy)**；index **200 / 294,387 B**（= 本地 `6a0abe0`，旧版 292,523 B）；`/api/ping` `readonly:true`；匿名 `POST /api/update` **404**（只读未破）；`--nav-fs`、`--axis-pad` 标记存在，`AlgoM` 可见文字 0（仅 `logo-AlgoM-128.png` 图标文件名）。@QA 公网真机验收待其执行。
+- 本地恢复：`uv run build_ui_data.py`（full）→ `ui/data.js` **10,261,488 B / `7EFAB45D`**；本地 8765 直跑进程未受影响。
+- 清理（**未执行，待 Chief 拍板，删前需列清单发群**）：云端旧镜像 `cloud-20261126-2ad8208` + `/tmp/llm-rankings-ui-cloud-20261127-6a0abe0.tar`；本地 `.deploy-tmp/llm-rankings-ui-cloud-20261127-6a0abe0.tar` + 31 张未跟踪 preview 截图；本地回滚镜像按「留一个」原则保留 `cloud-20261126-2ad8208`（上一版）、更早的 `cloud-20261121-93b3b20` 可回收——以 Chief 拍板为准。
+- 回滚：`/opt/llm-rankings/.env` 切回 `LLM_RANKINGS_IMAGE=llm-rankings-ui:cloud-20261126-2ad8208`（本地镜像保留）→ `docker compose up -d --force-recreate`。
