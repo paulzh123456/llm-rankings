@@ -312,3 +312,14 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://algom.pogona-great.ts.net/
 - 本地恢复：`uv run build_ui_data.py`（full）→ `ui/data.js` **10,261,488 B / `7EFAB45D`**；本地 8765 直跑进程未受影响。
 - 清理（**未执行，待 Chief 拍板，删前需列清单发群**）：云端旧镜像 `cloud-20261126-2ad8208` + `/tmp/llm-rankings-ui-cloud-20261127-6a0abe0.tar`；本地 `.deploy-tmp/llm-rankings-ui-cloud-20261127-6a0abe0.tar` + 31 张未跟踪 preview 截图；本地回滚镜像按「留一个」原则保留 `cloud-20261126-2ad8208`（上一版）、更早的 `cloud-20261121-93b3b20` 可回收——以 Chief 拍板为准。
 - 回滚：`/opt/llm-rankings/.env` 切回 `LLM_RANKINGS_IMAGE=llm-rankings-ui:cloud-20261126-2ad8208`（本地镜像保留）→ `docker compose up -d --force-recreate`。
+
+## 21. 720 档标题与触发点修正云端同步（2026-11-27 01:15–01:40 CST）
+
+- 代码：本机 HEAD `d903607`（`fix(ui)`: ≤760 `.brand-title` max-width 116→124px 让 720 全称不截；`.brand-title` 加 `padding-block` 把弹层触发点高度 26→≥40px；390/320 触控 40、两行页头、chips 一行、桌面同轴不回退）。QA 本地 Pass（720 标题全称、390/320/1440 不回退、弹层触发点 ≥40）。
+- 构建：本机 `uv run build_ui_data.py --split` → core **536,780 B** + **328** chunks；`docker build --platform linux/amd64 -t llm-rankings-ui:cloud-20261127-d903607`（**1.02GB**，ID `da5c501a0f9b`）。本机 `docker save` tar **339,191,808 B**，SHA256 `1df63cd7f5ddaf515a5536a0142895e0039b5cf8fd607958d895bce37ae94226`。
+- **网络异常根因（已定位，避免重复排查）**：本机 ProtonVPN 干扰 Tailscale 直连——VPN 开启时 `100.113.37.25:22` 与公网 443 在 connect 阶段报 `WSAEACCES`，`tailscale status` 里 algom 由 `active; direct` 变空白、仅 DERP 中继可 ping 通但 TCP 不通；github 443 正常。**用户 01:14 退出 ProtonVPN 后全部恢复**：SSH_OK、tailscale direct **12ms**、公网 443=200。⇒ 症状若复现，先查 ProtonVPN/Tailscale direct，不必再逐层查防火墙/WFP。
+- **构建与传输分工**：DevOps 与 Chief 各自对同一 HEAD `d903607` 构建 save（同 tag 不同 tar SHA：`1df63cd7…` / `bf3fad39…`，339MB 量级；`docker save` 元数据含时间戳差异，SHA 不同属正常，镜像内容由 docker 校验）。最终采用 Chief 的 tar（SHA `bf3fad39…`）传输，服务器 sha256 校验一致 → `docker load` → `.env` 备份切 tag `cloud-20261127-d903607` → `docker compose up -d --force-recreate`。DevOps 侧完成本地构建/打包/恢复全量，云端写操作由 Chief 代执行。
+- 云端验收（Chief 代执行，公网）：容器 `llm-rankings-ui` **Up (healthy)**；index **200 / 295,393 B**（= 本地 `d903607`，旧版 294,387 B）；`/api/ping` `readonly:true`；匿名 `POST /api/update` **404**（只读未破）。@QA 公网真机验收（4 档 + 只读断言）待执行。
+- 本地恢复：`uv run build_ui_data.py`（full）→ `ui/data.js` **10,261,488 B / `7EFAB45D`**；本地 8765 直跑进程未受影响。
+- 清理（**未执行，待 Chief 拍板，删前需列清单发群**）：云端现有 3 个 llm 镜像（`d903607` 运行中 + `6a0abe0` + `2ad8208`）与 `/tmp` 2 个 tar（`…6a0abe0.tar` 168,975,360 B、`…d903607.tar` 339,202,048 B）；本地 `.deploy-tmp` 下 `…6a0abe0.tar` + `…d903607.tar` 两个 tar、31 张未跟踪 preview 截图；回滚镜像按「本地留一个」原则保留 `cloud-20261127-6a0abe0`。
+- 回滚：`/opt/llm-rankings/.env` 切回 `LLM_RANKINGS_IMAGE=llm-rankings-ui:cloud-20261127-6a0abe0` → `docker compose up -d --force-recreate`。
