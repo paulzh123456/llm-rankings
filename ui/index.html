@@ -114,8 +114,8 @@ body.can-write #btnUpdate{display:inline-flex}
   .tabs{padding:0}
   .tab{padding:6px 8px}
 }
-/* 761–840:首行六入口保持一行(不折两行);空间不足时 tabs-row 横滚兜底,其余元素不动 */
-@media (min-width:761px) and (max-width:840px){
+/* 761–1000:首行六入口始终一行(不折两行);空间不足时 tabs 横滚兜底,字号不动 */
+@media (min-width:761px) and (max-width:1000px){
   .topbar{gap:10px}
   .brand{gap:8px}
   .tabs{flex:0 1 auto;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
