@@ -42,7 +42,7 @@ input,select{font:inherit;color:inherit}
 
 /* ---------- top bar ---------- */
 .topbar{
-  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:18px;
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;
   padding:12px 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
@@ -70,7 +70,7 @@ input,select{font:inherit;color:inherit}
   border:1px solid #ddd6fe;border-radius:999px;padding:1px 8px;letter-spacing:.3px;
 }
 .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar .actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.topbar .actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .srv{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:inline-block;transition:.2s}
 .srv.on{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.15)}
 .srv.off{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.15)}
@@ -94,34 +94,38 @@ input,select{font:inherit;color:inherit}
 body.can-write #btnUpdate{display:inline-flex}
 
 /* ---------- tabs ---------- */
-/* 导航与 logo/语言按钮在同一行紧凑排列:文档流内 flex,不再绝对居中或两端分散 */
-.tabs{display:flex;align-items:center;flex:0 1 auto;min-width:0;z-index:25}
+/* 导航在 brand 与 actions 之间的剩余带宽内居中:不压两端(优先),极窄时中心偏移记 Minor */
+.tabs{display:flex;align-items:center;flex:1 1 auto;min-width:0;justify-content:center;z-index:25}
 /* 第 1 行：导航（左）+ 时间窗口（右），同一行不换行 */
-.tabs-row{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
+.tabs-row{display:flex;align-items:center;gap:0;flex-wrap:nowrap}
 .tab{
   border:1px solid transparent;background:transparent;color:var(--muted);
-  padding:6px 8px;border-radius:999px;font-weight:600;font-size:var(--nav-fs);transition:.15s;white-space:nowrap;
+  padding:6px 6px;border-radius:999px;font-weight:600;font-size:var(--nav-fs);transition:.15s;white-space:nowrap;
 }
 .tab:hover{color:var(--ink);background:#eceef7}
 .tab.active{background:#fff;color:var(--primary);border-color:var(--line);box-shadow:var(--shadow)}
-/* 中等宽度：压缩间距与内边距，保证「导航 + 窗口选项」仍在同一行、不裁文字 */
-/* 1280px 以下若仍放不下，宁可让窗口选择器换到下一行，也不要横向溢出或裁字 */
+/* 桌面/中宽:tabs 绝对居中,始终单行不折;两端 brand/actions 不被挤压 */
 @media (max-width:1265px){
-  .tabs-row{flex-wrap:wrap}
+  .tabs-row{flex-wrap:nowrap}
 }
 @media (max-width:1200px){
   :root{--nav-fs:13px}
   .tabs{padding:0}
-  .tab{padding:6px 8px}
+  .tab{padding:6px 4px}
 }
-/* 761–1000:首行六入口始终一行(不折两行);空间不足时 tabs 横滚兜底,字号不动 */
+@media (max-width:1265px) and (min-width:1001px){
+  .tabs-row{gap:0}
+  .tab{padding:6px 4px}
+}
+/* 761–1000:给两端留足空间(brand+actions≈370px),中间 tabs 横滚兜底,字号不动 */
 @media (min-width:761px) and (max-width:1000px){
   .topbar{gap:10px}
   .brand{gap:8px}
-  .tabs{flex:0 1 auto;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tabs-row{flex-wrap:nowrap;min-width:0}
-  .tab{padding:6px 5px;flex:0 0 auto}
+  .tab{padding:3px 2px;flex:0 0 auto}
+  .tabs-row{gap:0}
 }
 
 /* ---------- 多模型对比（转置表：行=指标、列=模型） ---------- */
@@ -151,6 +155,8 @@ main{padding:14px 22px 60px;max-width:1560px;margin:0 auto}
 .card h2{margin:0;font-size:17px;font-weight:700}
 .card h3{margin:0 0 10px;font-size:14px;font-weight:700;color:#374151}
 .card-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.card-head .field{max-width:100%;min-width:0}
+.card-head .field select{max-width:100%;min-width:0}
 .card-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .muted{color:var(--muted)}
 .small{font-size:12px}
