@@ -142,6 +142,8 @@ main{padding:14px 22px 60px;max-width:1560px;margin:0 auto}
 .card-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .muted{color:var(--muted)}
 .small{font-size:12px}
+/* 路由说明 note:桌面定宽保行距;≤760 由响应式块覆盖为不限宽 */
+.route-note{max-width:280px}
 .mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace}
 .grid-2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
@@ -334,6 +336,8 @@ details.tech .kv{margin-top:0}
 .toast[hidden]{display:none}
 
 /* ---------- responsive ---------- */
+/* 窄屏横滚提示(仅 ≤760 显示,由 JS 在对比表上方插入) */
+.swipe-hint{display:none;font-size:12px;color:var(--muted);text-align:center;padding:6px 0 2px;letter-spacing:.2px}
 @media (max-width:760px){
   .topbar{flex-wrap:wrap;gap:10px}
   .topbar .actions{margin-left:0;width:100%;justify-content:flex-end}
@@ -342,6 +346,64 @@ details.tech .kv{margin-top:0}
   .tabs{top:auto;position:static}
   .win-picker{margin-left:0;width:100%;justify-content:flex-start}
   .bar-row{grid-template-columns:22px minmax(0,1fr) 56px}
+  /* ── 窄屏增量(契约 NARROW-SCREEN-CONTRACT) ── */
+  main{padding:12px 12px 48px}
+  /* 导航 tabs:横滚不折行,六入口全可达;active 由 JS scrollIntoView 保视野 */
+  .tabs{max-width:100%;overflow-x:hidden}
+  .tabs-row{position:relative;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%;min-width:0}
+  .tabs-row::-webkit-scrollbar{display:none}
+  .tabs-row::after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(245,246,250,0),var(--bg))}
+  .tab{flex:0 0 auto;min-height:40px;font-size:12px;padding:8px 10px}
+  .win-summary{white-space:normal}
+  /* 对比表:去掉 72vh 纵向封顶(手机页面整体滚),模型列收窄,指标首列省略号 */
+  .cmp-scroll{max-height:none}
+  .cmp-t th.mh{min-width:72px;font-size:11px}
+  .cmp-t th.rh{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .swipe-hint{display:block}
+  /* 筛选栏:单列堆叠,全宽;L510 内联 320px 一并覆盖 */
+  .filter-combo{flex-direction:column;align-items:stretch;gap:8px}
+  .filter-combo input,.filter-combo select{width:100%;min-width:0;flex:none}
+  .field.grow{min-width:0}
+  .field{min-width:0}
+  .field select,.field input{width:100%;min-width:0;min-height:40px;padding:11px}
+  .filters{align-items:stretch;flex-direction:column}
+  .filters .field{width:100%}
+  .w-full{min-width:0 !important;width:100%}
+  .model-link{display:inline-block;padding:6px 2px;min-height:40px}
+  .cap-head a,.card-head a,.group-attr a,.kv a,.tech-body a,.note a{display:inline-block;min-height:40px;line-height:1.5;padding:4px 0}
+  /* 路由/说明 note 列:手机不再定宽 */
+  .route-note{max-width:none}
+  /* 字号红线(≥12px):QA 基线 7 类选择器全部抬到 12px */
+  .chip{font-size:12px}
+  .badge{font-size:12px}
+  .win-chip{font-size:12px;min-height:40px;padding:6px 10px}
+  .win-label{font-size:12px}
+  .win-summary{font-size:12px}
+  .group-dist .bar-val{font-size:12px}
+  .cmp-t tr.grp .grp-note{font-size:12px}
+  .vendor-legend{font-size:12px}
+  .pop-foot{font-size:12px}
+  /* 触控命中区 ≥40px(含 padding,视觉可不变) */
+  .btn{min-height:40px;padding:10px 14px}
+  .btn.sm{min-height:40px;padding:8px 12px}
+  .lang-opt{min-height:40px;padding:6px 13px}
+  .field select,.field input{padding:11px;min-height:40px}
+  .info-btn{width:40px;height:40px}
+  .srv{width:11px;height:11px}
+  .win-custom{min-height:40px;width:72px}
+  .lang-sel{min-height:40px}
+  .stat .d{font-size:12px}
+  .chip{padding:4px 9px}
+}
+@media (max-width:400px){
+  /* 窄机:覆盖所有 >296px 不可伸缩固定宽元素;stat-grid 两列能塞下 */
+  .stat-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+  .bar-row{grid-template-columns:20px minmax(0,1fr) 48px}
+  .cmp-t th.mh{min-width:64px}
+  .cmp-t th.rh{max-width:84px}
+  .group-dist .bar-row{grid-template-columns:84px minmax(0,1fr) 84px}
+  .group-attr{padding-left:94px}
 }
 </style>
 </head>
@@ -507,7 +569,7 @@ details.tech .kv{margin-top:0}
 
     <div class="card">
       <div class="card-head"><h3 data-i18n="cross.detailTitle">🔬 逐模型名次对照</h3>
-        <label class="field" style="margin-left:auto;min-width:320px"><span data-i18n="cross.pick">选择对照基准</span>
+        <label class="field w-full" style="margin-left:auto"><span data-i18n="cross.pick">选择对照基准</span>
           <select id="crossPairSel"></select></label>
       </div>
       <div id="crossDetail"></div>
@@ -776,6 +838,7 @@ var I18N = {
     "model.cmpTitle": "📊 多模型能力对比（{n} 个）",
     "model.cmpWindow": "当前窗口：{w}",
     "model.cmpNote": "表格已转置：<b>列 = 模型，行 = 指标</b>，请按行（同一指标）横向比较，不要跨行比大小。「上榜」按<b>不同榜</b>计数（同一张榜里多个变体只算 1 张，取该榜最佳名次），「命中行数」是折叠前的原始行数；价格目录的序号<b>不计入</b>前 3 / 前 10 / 平均名次 / 最佳名次；AA 三指数与价格只有 OpenRouter 覆盖的模型才有，缺失显示「—」；厂商为跨源 org 多数票。",
+    "model.swipe": "← 左右滑动查看更多模型 →",
     "model.colModel": "模型",
     "model.colVendor": "厂商",
     "model.colHF": "HF 榜数",
@@ -1292,6 +1355,7 @@ var I18N = {
     "model.cmpTitle": "📊 Multi-model comparison ({n} models)",
     "model.cmpWindow": "Current window: {w}",
     "model.cmpNote": "The table is transposed: <b>columns are models, rows are metrics</b> — compare along a row (the same metric), never across rows. “Boards” counts <b>distinct boards</b> (several variants on one board count once, using that board's best rank); “Matched rows” is the raw row count before folding. The price catalog's ordering is <b>excluded</b> from top-3 / top-10 / average / best rank. AA indices and prices exist only for models covered by OpenRouter, otherwise “—”; vendor is a cross-source org majority vote.",
+    "model.swipe": "← Swipe left/right to see more models →",
     "model.colModel": "Model",
     "model.colVendor": "Vendor",
     "model.colHF": "HF boards",
@@ -2584,6 +2648,11 @@ function switchTab(tab, silent) {
   Array.prototype.forEach.call(document.querySelectorAll(".panel"), function (p) {
     p.hidden = p.id !== "panel-" + tab;
   });
+  /* 窄屏:当前 tab 自动滚入 tabs 横滚视野,六入口全部可达 */
+  var activeTab = document.querySelector(".tabs-row .tab.active");
+  if (activeTab && activeTab.scrollIntoView) {
+    try { activeTab.scrollIntoView({ inline: "center", block: "nearest" }); } catch (_) {}
+  }
   if (tab === "cap") { fillCapTableSelect(); renderCapDetail(); }
   if (tab === "task") renderTaskDetail();
   if (tab === "route") renderRouteTable();
@@ -3416,7 +3485,7 @@ function routeRowHtml(r) {
   return "<tr><td><b>" + esc(routeTask(r)) + "</b><div class='small muted'>" + esc(LANG === "en" ? (r.board_name_en || r.board_name || "") : (r.board_name || r.board_label || "")) + "</div></td>" +
     "<td>" + t1 + ci + "</td><td>" + rest + "</td><td class='nowrap'>" + dt + "</td>" +
     "<td><span class='badge'>" + esc(routeSignal(r)) + "</span></td>" +
-    "<td class='small muted' style='max-width:280px'>" + (LANG === "en" ? esc(r.note_en || "") : esc(r.note || "")) + "</td></tr>";
+    "<td class='small muted route-note'>" + (LANG === "en" ? esc(r.note_en || "") : esc(r.note || "")) + "</td></tr>";
 }
 function renderRouteTable() {
   renderRouteSignals();
@@ -4062,7 +4131,7 @@ function renderModelView() {
     return cellOf(v, !v);
   }
   function rowOf(label, fn, cls) {
-    return "<tr" + (cls ? " class='" + cls + "'" : "") + "><th class='rh'>" + label + "</th>" +
+    return "<tr" + (cls ? " class='" + cls + "'" : "") + "><th class='rh' title='" + esc(String(label).replace(/<[^>]*>/g, "")) + "'>" + label + "</th>" +
       st.map(function (x, i) { return fn(x, i); }).join("") + "</tr>";
   }
   function grpRow(key, extra) {
@@ -4088,7 +4157,7 @@ function renderModelView() {
       if (d > dec) dec = d;
     });
     dec = Math.min(dec, 8);
-    return "<tr><th class='rh'>" + T(key) + "</th>" + vals.map(function (v) {
+    return "<tr><th class='rh' title='" + esc(T(key)) + "'>" + T(key) + "</th>" + vals.map(function (v) {
       if (v == null) return cellOf("—", true);
       if (v === 0) return cellOf(T("model.free"));
       return cellOf(v.toFixed(dec));
@@ -4109,7 +4178,7 @@ function renderModelView() {
       return b == null ? cellOf("—", true) : cellOf("#" + b);
     });
   }
-  var cmpHead = "<thead><tr><th class='rh'>" + T("model.colMetric") + "</th>" +
+  var cmpHead = "<thead><tr><th class='rh' title='" + esc(T("model.colMetric")) + "'>" + T("model.colMetric") + "</th>" +
     st.map(function (x) {
       /* 列头不做成 model-link：点它会重置为单模型，容易误触丢失当前对比 */
       return "<th class='mh'><span class='vdot' style='background:" + vendorColor(x.m.v || "other") + "'></span>" +
@@ -4204,6 +4273,7 @@ function renderModelView() {
 
   html += '<div class="card"><div class="card-head"><h3>' + T("model.cmpTitle", { n: st.length }) +
     '</h3><div class="actions small muted">' + T("model.cmpWindow", { w: winLbl }) + "</div></div>" +
+    '<div class="swipe-hint">' + T("model.swipe") + "</div>" +
     '<div class="scroll-x cmp-scroll"><table class="data cmp-t">' + cmpHead + "<tbody>" + cmpBody + "</tbody></table></div>" +
     '<div class="small muted" style="margin-top:8px">' + (hiddenN > 0 ? T("model.cmpHidden", { n: hiddenN }) + "<br>" : "") + T("model.cmpNote") +
     (st.some(function (x) { return x.m.price_only; }) ? "<br>" + T("model.priceOnlyNote") : "") + "</div></div>";
@@ -4222,7 +4292,8 @@ function renderModelView() {
     if (!common.length) {
       html += '<div class="muted">' + T("model.commonNone") + "</div>";
     } else {
-      html += '<div class="scroll-x cmp-scroll"><table class="data common-t"><thead><tr><th>' + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th>" +
+      html += '<div class="swipe-hint">' + T("model.swipe") + "</div>" +
+        '<div class="scroll-x cmp-scroll"><table class="data common-t"><thead><tr><th>' + T("model.colTable") + "</th><th>" + T("model.colGroup") + "</th>" +
         st.map(function (x) { return "<th class='num'>" + esc(displayModelName(x.m.n)) + "</th>"; }).join("") +
         "<th class='num'>" + T("model.colSpread") + "</th></tr></thead><tbody>";
       common.forEach(function (id) {
