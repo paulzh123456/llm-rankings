@@ -26,7 +26,7 @@
   --gold:#f59e0b; --silver:#94a3b8; --bronze:#c2703f;
   --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
   --radius:14px;
-  --nav-fs:12px;   /* 居中导航文字与「大模型排行榜」标题共用字号，联动保持一致 */
+  --nav-fs:13px;   /* 主导航字号；主标题单独 20px，形成 20>17>14>13>12.5>11>9.5 的层级 */
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -53,7 +53,7 @@ input,select{font:inherit;color:inherit}
 }
 .brand-text{min-width:0}
 .brand-text h1{margin:0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.brand-title{font-size:var(--nav-fs);font-weight:700;color:var(--ink);line-height:1.25}
+.brand-title{font-size:20px;font-weight:700;color:var(--ink);line-height:1.25}
 /* 「大模型排行榜」本身即数据概览触发点:虚线下划线提示可点,hover/聚焦变主色(禁用原生 title) */
 .brand-title.info-trigger{cursor:pointer;border-bottom:1px dashed var(--line);transition:.15s}
 .brand-title.info-trigger:hover,.brand-title.info-trigger:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
@@ -110,7 +110,7 @@ body.can-write #btnUpdate{display:inline-flex}
   .tabs-row{flex-wrap:wrap}
 }
 @media (max-width:1200px){
-  :root{--nav-fs:11.5px}
+  :root{--nav-fs:13px}
   .tabs{padding:0}
   .tab{padding:6px 8px}
 }
@@ -355,7 +355,7 @@ details.tech .kv{margin-top:0}
 /* 窄屏横滚提示(仅 ≤760 显示,由 JS 在对比表上方插入) */
 .swipe-hint{display:none;font-size:12px;color:var(--muted);text-align:center;padding:6px 0 2px;letter-spacing:.2px}
 @media (max-width:760px){
-  :root{--nav-fs:12px}
+  :root{--nav-fs:13px}
   .topbar{flex-wrap:wrap;gap:10px}
   .topbar .actions{margin-left:0;width:100%;justify-content:flex-end}
   .brand-text h1{white-space:normal;flex-wrap:wrap}
