@@ -363,7 +363,12 @@ details.tech .kv{margin-top:0}
 @media (max-width:760px){
   :root{--nav-fs:13px}
   .topbar{flex-wrap:wrap;gap:10px}
-  .topbar .actions{margin-left:0;width:100%;justify-content:flex-end}
+  /* 手机两行:第一行 brand 左 + 语言/更新右(同 y),第二行 tabs 独占横滚;order 确保 brand/actions 排在 tabs 之前同排 */
+  .brand{order:1;gap:8px}
+  .brand-title{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar .actions{margin-left:auto;width:auto;justify-content:flex-end;order:2;gap:2px}
+  .lang-opt{padding:6px 7px}
+  .tabs{order:3}
   .brand-text h1{white-space:normal;flex-wrap:wrap}
   .info-pop{position:fixed;left:12px;right:12px;top:120px;width:auto;max-height:60vh;overflow:auto}
   .tabs{top:auto;position:static;flex:1 1 100%;min-width:0;justify-content:center}
@@ -417,7 +422,7 @@ details.tech .kv{margin-top:0}
   /* 触控命中区 ≥40px(含 padding,视觉可不变) */
   .btn{min-height:40px;padding:10px 14px}
   .btn.sm{min-height:40px;min-width:40px;padding:8px 12px}
-  .lang-opt{min-height:40px;padding:6px 13px}
+  .lang-opt{min-height:40px;padding:6px 7px}
   #btnUpdate{min-height:40px;font-size:16px;padding:8px 12px}
   .field select,.field input{padding:11px;min-height:40px}
   .srv{width:11px;height:11px}
@@ -427,6 +432,9 @@ details.tech .kv{margin-top:0}
   .chip{padding:4px 9px}
 }
 @media (max-width:400px){
+  /* 窄机:首行 brand+语言强制同排,标题省略号收缩给语言区让位 */
+  .brand-title{max-width:64px}
+  #btnUpdate{padding:8px 8px}
   /* 窄机:覆盖所有 >296px 不可伸缩固定宽元素;stat-grid 两列能塞下 */
   .stat-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
   .bar-row{grid-template-columns:20px minmax(0,1fr) 48px}
