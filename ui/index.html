@@ -22,6 +22,7 @@
 <style>
 :root{
   --bg:#f5f6fa; --card:#fff; --ink:#1c2033; --muted:#6b7280; --line:#e5e7ef;
+  --axis-pad:max(22px, calc((100% - 1560px) / 2 + 22px));  /* 页头/窗口条与 main 同轴:内容收进 1560 轴,≤1560 宽仍贴 22 */
   --primary:#4f46e5; --primary-2:#7c3aed; --ok:#059669; --warn:#b45309; --err:#dc2626;
   --gold:#f59e0b; --silver:#94a3b8; --bronze:#c2703f;
   --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
@@ -43,7 +44,7 @@ input,select{font:inherit;color:inherit}
 /* ---------- top bar ---------- */
 .topbar{
   position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;
-  padding:12px 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  padding:12px var(--axis-pad);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 0 auto}
@@ -295,7 +296,7 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;f
 /* ---------- 时间窗口选择器 ---------- */
 /* 时间窗口选择器：与导航 tab 同一行，margin-left:auto 靠右；摘要绝对定位在正下方右对齐 */
 /* 时间窗口独立第三行:左选择器 + 右摘要,桌面与 main 同宽对齐 */
-.win-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px 10px}
+.win-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--axis-pad) 10px}
 .win-picker{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:2px;flex:0 0 auto;min-width:0}
 .win-label{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
 .win-chips{display:flex;gap:2px;flex-wrap:nowrap}
@@ -362,7 +363,7 @@ details.tech .kv{margin-top:0}
 .swipe-hint{display:none;font-size:12px;color:var(--muted);text-align:center;padding:6px 0 2px;letter-spacing:.2px}
 @media (max-width:760px){
   :root{--nav-fs:13px}
-  .topbar{flex-wrap:wrap;gap:10px}
+  .topbar{flex-wrap:wrap;gap:10px;padding:12px 12px}
   /* 手机两行:第一行 brand 左 + 语言/更新右(同 y),第二行 tabs 独占横滚;order 确保 brand/actions 排在 tabs 之前同排 */
   .brand{order:1;gap:8px}
   .brand-title{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -372,7 +373,7 @@ details.tech .kv{margin-top:0}
   .brand-text h1{white-space:normal;flex-wrap:wrap}
   .info-pop{position:fixed;left:12px;right:12px;top:120px;width:auto;max-height:60vh;overflow:auto}
   .tabs{top:auto;position:static;flex:1 1 100%;min-width:0;justify-content:center}
-  .win-bar{flex-direction:column;align-items:stretch;gap:6px;padding:6px 14px 8px}
+  .win-bar{flex-direction:column;align-items:stretch;gap:6px;padding:6px 12px 8px}
   .win-picker{margin-left:0;width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:4px}
   .win-chips{flex-wrap:wrap}
   .bar-row{grid-template-columns:22px minmax(0,1fr) 56px}
