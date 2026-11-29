@@ -1,403 +1,403 @@
 # LLM Stats 数据源快照（自动生成，勿手改）
 
-- 生成时间：2026-11-13 22:57:11 +0800
+- 生成时间：2026-11-29 16:37:29 +0800
 - 主传输：rest；请求数：74
 - 表数：70；失败来源：0
 
 ## LLM Stats 综合榜 · 代码与软件工程
-- id: `llmstats_rank_code`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=code，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench｜内容未变（沿用上次 as_of）
+- id: `llmstats_rank_code`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=code，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Fable 5.2 | anthropic | 49.94 |
-| 2 | Claude Opus 5.5 | anthropic | 47.97 |
-| 3 | Claude Sonnet 5.5 | anthropic | 46.16 |
-| 4 | Gemini 4 Carbon | google | 45.58 |
-| 5 | Claude Mythos 5.2 | anthropic | 44.58 |
-| 6 | GPT-6 Astra | openai | 44.14 |
-| 7 | Claude Mythos Preview | anthropic | 42.71 |
-| 8 | Claude Fable 5 | anthropic | 41.9 |
-| 9 | Muse Wonder Full | meta | 41.88 |
-| 10 | Gemini 4 Argon | google | 41.42 |
-| 11 | Kimi K3.1 Pro | moonshotai | 40.88 |
-| 12 | GPT-5.6 Sol | openai | 40.43 |
-| 13 | Muse Wonder | meta | 39.31 |
-| 14 | Kimi K3 | moonshotai | 38.66 |
-| 15 | DeepSeek-V4.1-Flash | deepseek | 38.65 |
-| 16 | DeepSeek-V4.1-Flash-1017 | deepseek | 38.61 |
-| 17 | GPT-6.1 Sol | openai | 37.97 |
-| 18 | ERNIE 5.5 Flash Preview | baidu | 37.9 |
-| 19 | GLM-5.3 | zai-org | 37.83 |
-| 20 | Claude Opus 4.8 | anthropic | 37.57 |
-| 21 | Claude Opus 5 | anthropic | 37.53 |
-| 22 | Muse Spark 1.3 | meta | 37.48 |
-| 23 | Claude Haiku 5.5 | anthropic | 37.46 |
-| 24 | MiMo-V2.6-Pro | xiaomi | 37.19 |
-| 25 | GPT-5.6 Terra | openai | 37.03 |
-| 26 | SWE-2 | cognition | 36.9 |
-| 27 | LongCat-2.5 | meituan | 36.89 |
-| 28 | DeepSeek-V4-Pro-0813 | deepseek | 36.7 |
-| 29 | MiniMax M3.1 Flash | minimax | 36.58 |
-| 30 | Inkling 2 Small | thinking-machines | 36.06 |
-| 31 | Qwen3.8 Max | qwen | 36.05 |
-| 32 | Hy4 preview | tencent | 35.62 |
-| 33 | GPT-6.1 Terra | openai | 35.52 |
-| 34 | Ember-1 | fireworks | 35.49 |
-| 35 | Mistral Large 4 | mistral | 34.78 |
-| 36 | Claude Mythos 5.1 | anthropic | 34.65 |
-| 37 | GPT-5.5 | openai | 34.54 |
-| 38 | Claude Fable 5.1 | anthropic | 34.51 |
-| 39 | Claude Opus 4.7 | anthropic | 34.14 |
-| 40 | Qwen3.7 Max | qwen | 33.68 |
-| 41 | Grok 4.7 | xai | 33.22 |
-| 42 | SWE-2 Flash | cognition | 33.03 |
-| 43 | Claude Sonnet 5 | anthropic | 32.9 |
-| 44 | Gemini 3.8 Flash | google | 32.75 |
-| 45 | GPT-6 Cyber | openai | 32.69 |
-| 46 | Muse Spark Open | meta | 32.6 |
-| 47 | Beam 1.0 | reflection | 32.56 |
-| 48 | Kimi K2.6 | moonshotai | 32.38 |
+| 1 | Claude Fable 5.2 | anthropic | 50.16 |
+| 2 | Claude Opus 5.5 | anthropic | 47.54 |
+| 3 | GPT-6.2 Astra | openai | 46.61 |
+| 4 | Claude Sonnet 5.5 | anthropic | 45.73 |
+| 5 | Gemini 4 Carbon | google | 44.5 |
+| 6 | Gemini 4 Neon | google | 43.64 |
+| 7 | Claude Mythos 5.2 | anthropic | 43.6 |
+| 8 | GPT-6 Astra | openai | 43.07 |
+| 9 | Claude Mythos Preview | anthropic | 42.6 |
+| 10 | Muse Wonder Full | meta | 42.11 |
+| 11 | GPT-6.2 Sol | openai | 42.03 |
+| 12 | Claude Fable 5 | anthropic | 41.81 |
+| 13 | Gemini 4 Argon | google | 40.91 |
+| 14 | Kimi K3.1 Pro | moonshotai | 40.52 |
+| 15 | GPT-5.6 Sol | openai | 40.16 |
+| 16 | Muse Wonder | meta | 39.6 |
+| 17 | Kimi K3 | moonshotai | 38.65 |
+| 18 | DeepSeek-V4.1-Flash-1017 | deepseek | 38.55 |
+| 19 | DeepSeek-V4.1-Flash | deepseek | 38.44 |
+| 20 | GLM-5.3 | zai-org | 37.72 |
+| 21 | Claude Opus 5 | anthropic | 37.6 |
+| 22 | Claude Opus 4.8 | anthropic | 37.53 |
+| 23 | Muse Spark 1.3 | meta | 37.34 |
+| 24 | ERNIE 5.5 Flash Preview | baidu | 37.31 |
+| 25 | GPT-6.1 Sol | openai | 37.27 |
+| 26 | Claude Haiku 5.5 | anthropic | 37.15 |
+| 27 | MiMo-V2.6-Pro | xiaomi | 36.94 |
+| 28 | SWE-2 | cognition | 36.87 |
+| 29 | LongCat-2.5 | meituan | 36.87 |
+| 30 | GPT-5.6 Terra | openai | 36.85 |
+| 31 | Qwen4-Max | qwen | 36.66 |
+| 32 | DeepSeek-V4-Pro-0813 | deepseek | 36.59 |
+| 33 | MiniMax M3.1 Flash | minimax | 36.43 |
+| 34 | Inkling 2 Small | thinking-machines | 36.19 |
+| 35 | Qwen3.8 Max | qwen | 36.09 |
+| 36 | Hy4 preview | tencent | 35.68 |
+| 37 | Ember-1 | fireworks | 35.51 |
+| 38 | Claude Mythos 5.1 | anthropic | 34.96 |
+| 39 | Mistral Large 4 | mistral | 34.91 |
+| 40 | GPT-6.1 Terra | openai | 34.75 |
+| 41 | GPT-5.5 | openai | 34.41 |
+| 42 | Claude Opus 4.7 | anthropic | 34.07 |
+| 43 | Claude Fable 5.1 | anthropic | 33.92 |
+| 44 | Qwen3.7 Max | qwen | 33.65 |
+| 45 | SWE-2 Flash | cognition | 33.13 |
+| 46 | Grok 4.7 | xai | 33.09 |
+| 47 | Claude Sonnet 5 | anthropic | 32.94 |
+| 48 | Muse Spark Open | meta | 32.69 |
 
 ## LLM Stats 综合榜 · 数学
-- id: `llmstats_rank_math`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_math`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=math，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Mythos Preview | anthropic | 47.31 |
-| 2 | Claude Fable 5.2 | anthropic | 46.78 |
-| 3 | Claude Fable 5.1 | anthropic | 43.84 |
-| 4 | Claude Opus 5 | anthropic | 42.99 |
-| 5 | Qwen3.7 Max | qwen | 42.67 |
-| 6 | Gemini 3.1 Pro | google | 42.56 |
-| 7 | Claude Opus 5.5 | anthropic | 42.11 |
-| 8 | Kimi K3 | moonshotai | 41.95 |
-| 9 | Claude Fable 5 | anthropic | 41.82 |
-| 10 | GLM-5.3 | zai-org | 41.7 |
+| 1 | Claude Mythos Preview | anthropic | 47.45 |
+| 2 | Claude Fable 5.2 | anthropic | 46.94 |
+| 3 | Claude Fable 5.1 | anthropic | 44.07 |
+| 4 | Claude Opus 5 | anthropic | 43.22 |
+| 5 | Qwen3.7 Max | qwen | 42.64 |
+| 6 | Gemini 3.1 Pro | google | 42.57 |
+| 7 | Kimi K3 | moonshotai | 42.13 |
+| 8 | Claude Opus 5.5 | anthropic | 42.12 |
+| 9 | Claude Fable 5 | anthropic | 41.98 |
+| 10 | GLM-5.3 | zai-org | 41.94 |
 | 11 | Grok-4 Heavy | xai | 41.65 |
-| 12 | GLM-5.2 | zai-org | 41.37 |
-| 13 | Muse Spark 1.1 | meta | 41.13 |
-| 14 | Claude Opus 4.6 | anthropic | 40.47 |
-| 15 | DeepSeek-V4-Pro-Max | deepseek | 40.15 |
-| 16 | Muse Spark | meta | 40.08 |
-| 17 | Claude Opus 4.8 | anthropic | 39.8 |
-| 18 | Seed 2.1 Pro | bytedance | 39.62 |
-| 19 | Claude Opus 4.7 | anthropic | 39.43 |
+| 12 | Muse Spark 1.1 | meta | 41.37 |
+| 13 | GLM-5.2 | zai-org | 41.17 |
+| 14 | Claude Opus 4.6 | anthropic | 40.6 |
+| 15 | Muse Spark | meta | 40.32 |
+| 16 | DeepSeek-V4-Pro-Max | deepseek | 40.21 |
+| 17 | Claude Opus 4.8 | anthropic | 39.97 |
+| 18 | Seed 2.1 Pro | bytedance | 39.72 |
+| 19 | Claude Opus 4.7 | anthropic | 39.56 |
 | 20 | Qwen3.7-Plus | qwen | 39.37 |
-| 21 | DeepSeek-V4-Flash-Max | deepseek | 39.13 |
-| 22 | Seed 2.1 Turbo | bytedance | 38.88 |
-| 23 | Qwen3.6 Plus | qwen | 38.83 |
-| 24 | GPT-5.2 Pro | openai | 38.5 |
-| 25 | GPT-5.5 | openai | 38.44 |
-| 26 | Kimi K3.1 Pro | moonshotai | 38.41 |
-| 27 | Hy4 preview | tencent | 38.07 |
-| 28 | DeepSeek-V4-Pro-0813 | deepseek | 37.96 |
-| 29 | Claude Sonnet 5.5 | anthropic | 37.92 |
-| 30 | Sakana Namazu | sakana | 37.78 |
-| 31 | GPT-5.5 Pro | openai | 37.74 |
-| 32 | GPT-5.2 | openai | 37.74 |
-| 33 | Kimi K2-Thinking-0905 | moonshotai | 37.69 |
-| 34 | Claude Sonnet 5 | anthropic | 37.65 |
-| 35 | GLM-5.3-Flash | zai-org | 37.32 |
-| 36 | Gemini 3 Pro | google | 37.29 |
-| 37 | Gemini 3 Flash | google | 37.18 |
-| 38 | LongCat-2.5 | meituan | 37.02 |
-| 39 | DeepSeek-V4-Flash-0423 | deepseek | 36.64 |
-| 40 | Kimi K2.5 | moonshotai | 36.58 |
-| 41 | Kimi K2.6 | moonshotai | 36.44 |
-| 42 | Qwen3.5-397B-A17B | qwen | 36.38 |
-| 43 | GPT-5.4 | openai | 36.27 |
-| 44 | Qwen3.5-122B-A10B | qwen | 35.97 |
-| 45 | Nemotron 3 Ultra (550B A55B) | nvidia | 35.89 |
-| 46 | Mistral Large 4 | mistral | 35.47 |
-| 47 | Qwen3.5-27B | qwen | 34.99 |
-| 48 | DeepSeek-V4.1-Flash | deepseek | 34.94 |
-| 49 | Beam 1.0 | reflection | 34.89 |
-| 50 | Hy3 | tencent | 34.76 |
+| 21 | DeepSeek-V4-Flash-Max | deepseek | 39.21 |
+| 22 | Seed 2.1 Turbo | bytedance | 38.99 |
+| 23 | Qwen3.6 Plus | qwen | 38.88 |
+| 24 | GPT-5.5 | openai | 38.59 |
+| 25 | GPT-5.2 Pro | openai | 38.51 |
+| 26 | Kimi K3.1 Pro | moonshotai | 38.32 |
+| 27 | DeepSeek-V4-Pro-0813 | deepseek | 38.08 |
+| 28 | GPT-5.5 Pro | openai | 37.91 |
+| 29 | Claude Sonnet 5.5 | anthropic | 37.9 |
+| 30 | Sakana Namazu | sakana | 37.85 |
+| 31 | GPT-5.2 | openai | 37.78 |
+| 32 | Hy4 preview | tencent | 37.74 |
+| 33 | Claude Sonnet 5 | anthropic | 37.74 |
+| 34 | Kimi K2-Thinking-0905 | moonshotai | 37.73 |
+| 35 | GLM-5.3-Flash | zai-org | 37.57 |
+| 36 | Gemini 3 Pro | google | 37.33 |
+| 37 | Gemini 3 Flash | google | 37.2 |
+| 38 | LongCat-2.5 | meituan | 37.07 |
+| 39 | DeepSeek-V4-Flash-0423 | deepseek | 36.71 |
+| 40 | Kimi K2.5 | moonshotai | 36.62 |
+| 41 | Kimi K2.6 | moonshotai | 36.47 |
+| 42 | Qwen3.5-397B-A17B | qwen | 36.43 |
+| 43 | GPT-5.4 | openai | 36.29 |
+| 44 | Qwen3.5-122B-A10B | qwen | 36.02 |
+| 45 | Nemotron 3 Ultra (550B A55B) | nvidia | 35.86 |
+| 46 | Mistral Large 4 | mistral | 35.51 |
+| 47 | Qwen4-Max | qwen | 35.31 |
+| 48 | Qwen3.5-27B | qwen | 35.04 |
+| 49 | DeepSeek-V4.1-Flash | deepseek | 34.98 |
+| 50 | Hy3 | tencent | 34.81 |
 
 ## LLM Stats 综合榜 · 推理
-- id: `llmstats_rank_reasoning`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
+- id: `llmstats_rank_reasoning`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Fable 5.2 | anthropic | 60.34 |
-| 2 | Claude Opus 5.5 | anthropic | 57.67 |
-| 3 | Claude Sonnet 5.5 | anthropic | 55.71 |
-| 4 | GPT-6 Astra | openai | 55.38 |
-| 5 | Claude Mythos Preview | anthropic | 54.67 |
-| 6 | Kimi K3.1 Pro | moonshotai | 53.95 |
-| 7 | Claude Mythos 5.2 | anthropic | 53.63 |
-| 8 | Gemini 4 Carbon | google | 53.41 |
-| 9 | Claude Opus 5 | anthropic | 52.71 |
-| 10 | Gemini 4 Argon | google | 51.44 |
-| 11 | GPT-5.6 Sol | openai | 51.16 |
-| 12 | ERNIE 5.5 Flash Preview | baidu | 50.71 |
-| 13 | GPT-6.1 Sol | openai | 50.52 |
-| 14 | Kimi K3 | moonshotai | 50.16 |
-| 15 | Claude Fable 5 | anthropic | 50.04 |
-| 16 | Muse Spark 1.3 | meta | 49.91 |
-| 17 | Claude Fable 5.1 | anthropic | 49.89 |
-| 18 | GLM-5.3 | zai-org | 49.68 |
-| 19 | Claude Opus 4.8 | anthropic | 49.21 |
-| 20 | Qwen3.8 Max | qwen | 49.07 |
-| 21 | Hy4 preview | tencent | 48.72 |
-| 22 | Muse Spark 1.1 | meta | 48.69 |
-| 23 | GPT-6.1 Terra | openai | 48.28 |
-| 24 | Muse Ember | meta | 48.07 |
-| 25 | Qwen3.8-Flash-Next | qwen | 48.02 |
-| 26 | Inkling 2 Small | thinking-machines | 48.0 |
-| 27 | LongCat-2.5 | meituan | 47.94 |
-| 28 | Qwen3.8 Flash | qwen | 47.93 |
-| 29 | DeepSeek-V4.1-Flash-1017 | deepseek | 47.6 |
-| 30 | DeepSeek-V4-Pro-0813 | deepseek | 47.06 |
-| 31 | GLM-5.3-Flash | zai-org | 47.01 |
-| 32 | DeepSeek-V4.1-Flash | deepseek | 46.9 |
-| 33 | GPT-5.6 Terra | openai | 46.65 |
-| 34 | Seed 2.1 Pro | bytedance | 46.6 |
-| 35 | GPT-5.5 | openai | 46.55 |
-| 36 | Claude Sonnet 5 | anthropic | 46.16 |
-| 37 | Grok 4.6 | xai | 46.01 |
-| 38 | Claude Haiku 5.5 | anthropic | 45.99 |
-| 39 | Gemini 3.8 Flash | google | 45.66 |
-| 40 | Qwen3.7 Max | qwen | 45.5 |
-| 41 | MiMo-V2.6-Pro | xiaomi | 45.4 |
-| 42 | GPT-5.5 Pro | openai | 45.29 |
-| 43 | SWE-2 | cognition | 45.23 |
-| 44 | MiniMax M3.1 Flash | minimax | 45.01 |
-| 45 | Muse Spark Open | meta | 44.99 |
-| 46 | Claude Opus 4.7 | anthropic | 44.97 |
-| 47 | Muse Wonder Full | meta | 44.95 |
-| 48 | Beam 1.0 | reflection | 44.76 |
-| 49 | Claude Opus 4.6 | anthropic | 44.74 |
-| 50 | Ling 3.0 Flash Fin | inclusionai | 44.72 |
+| 1 | Claude Fable 5.2 | anthropic | 59.77 |
+| 2 | Gemini 4 Neon | google | 56.97 |
+| 3 | Claude Opus 5.5 | anthropic | 56.92 |
+| 4 | GPT-6.2 Astra | openai | 54.96 |
+| 5 | Claude Sonnet 5.5 | anthropic | 54.87 |
+| 6 | Claude Mythos Preview | anthropic | 54.25 |
+| 7 | GPT-6 Astra | openai | 54.19 |
+| 8 | Gemini 4 Carbon | google | 53.26 |
+| 9 | Kimi K3.1 Pro | moonshotai | 52.94 |
+| 10 | Claude Mythos 5.2 | anthropic | 52.8 |
+| 11 | Claude Opus 5 | anthropic | 52.24 |
+| 12 | GPT-5.6 Sol | openai | 50.55 |
+| 13 | Gemini 4 Argon | google | 50.2 |
+| 14 | ERNIE 5.5 Flash Preview | baidu | 49.67 |
+| 15 | Claude Fable 5 | anthropic | 49.56 |
+| 16 | Kimi K3 | moonshotai | 49.5 |
+| 17 | Claude Fable 5.1 | anthropic | 49.34 |
+| 18 | GPT-6.2 Sol | openai | 49.29 |
+| 19 | GPT-6.1 Sol | openai | 49.22 |
+| 20 | Muse Spark 1.3 | meta | 49.1 |
+| 21 | GLM-5.3 | zai-org | 49.06 |
+| 22 | Claude Opus 4.8 | anthropic | 48.82 |
+| 23 | Qwen4-Max | qwen | 48.44 |
+| 24 | Muse Spark 1.1 | meta | 48.39 |
+| 25 | Qwen3.8 Max | qwen | 48.3 |
+| 26 | Hy4 preview | tencent | 47.84 |
+| 27 | LongCat-2.5 | meituan | 47.59 |
+| 28 | Inkling 2 Small | thinking-machines | 47.58 |
+| 29 | Qwen3.8-Flash-Next | qwen | 47.54 |
+| 30 | Qwen3.8 Flash | qwen | 47.45 |
+| 31 | DeepSeek-V4.1-Flash-1017 | deepseek | 47.05 |
+| 32 | GLM-5.3-Flash | zai-org | 46.83 |
+| 33 | GPT-6.1 Terra | openai | 46.71 |
+| 34 | DeepSeek-V4.1-Flash | deepseek | 46.46 |
+| 35 | DeepSeek-V4-Pro-0813 | deepseek | 46.44 |
+| 36 | GPT-5.5 | openai | 46.2 |
+| 37 | Muse Ember | meta | 46.2 |
+| 38 | GPT-5.6 Terra | openai | 46.1 |
+| 39 | Seed 2.1 Pro | bytedance | 46.06 |
+| 40 | Claude Sonnet 5 | anthropic | 45.75 |
+| 41 | Gemini 4 Hydrogen | google | 45.67 |
+| 42 | Claude Haiku 5.5 | anthropic | 45.64 |
+| 43 | MiMo-V2.6-Pro | xiaomi | 45.31 |
+| 44 | Qwen3.7 Max | qwen | 45.15 |
+| 45 | GPT-5.5 Pro | openai | 45.06 |
+| 46 | Grok 4.6 | xai | 45.06 |
+| 47 | Gemini 3.8 Flash | google | 45.02 |
+| 48 | SWE-2 | cognition | 44.85 |
+| 49 | Claude Opus 4.7 | anthropic | 44.66 |
+| 50 | MiniMax M3.1 Flash | minimax | 44.66 |
 
 ## LLM Stats 综合榜 · 通用能力
-- id: `llmstats_rank_general`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_general`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=general，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Fable 5.2 | anthropic | 61.06 |
-| 2 | Claude Mythos 5.2 | anthropic | 59.56 |
-| 3 | Claude Opus 5.5 | anthropic | 58.72 |
-| 4 | Gemini 4 Carbon | google | 57.22 |
-| 5 | Claude Sonnet 5.5 | anthropic | 57.01 |
-| 6 | GPT-6 Astra | openai | 56.61 |
-| 7 | Kimi K3.1 Pro | moonshotai | 54.93 |
-| 8 | Claude Mythos Preview | anthropic | 53.76 |
-| 9 | Gemini 4 Argon | google | 53.62 |
-| 10 | GPT-6.1 Sol | openai | 52.94 |
-| 11 | Claude Opus 5 | anthropic | 52.8 |
-| 12 | Muse Wonder Full | meta | 52.66 |
-| 13 | ERNIE 5.5 Flash Preview | baidu | 52.33 |
-| 14 | Claude Fable 5 | anthropic | 52.2 |
-| 15 | Claude Fable 5.1 | anthropic | 52.2 |
-| 16 | GPT-5.6 Sol | openai | 52.16 |
-| 17 | Muse Spark 1.3 | meta | 51.6 |
-| 18 | Kimi K3 | moonshotai | 50.89 |
-| 19 | DeepSeek-V4.1-Flash-1017 | deepseek | 50.35 |
-| 20 | Qwen3.8 Max | qwen | 50.05 |
-| 21 | GLM-5.3 | zai-org | 49.92 |
-| 22 | Muse Wonder | meta | 49.69 |
-| 23 | LongCat-2.5 | meituan | 49.42 |
-| 24 | Claude Opus 4.8 | anthropic | 49.14 |
-| 25 | Claude Haiku 5.5 | anthropic | 49.05 |
-| 26 | DeepSeek-V4-Pro-0813 | deepseek | 48.92 |
-| 27 | DeepSeek-V4.1-Flash | deepseek | 48.88 |
-| 28 | Hy4 preview | tencent | 48.58 |
-| 29 | GPT-5.6 Terra | openai | 48.48 |
-| 30 | Gemini 3.8 Flash | google | 48.36 |
-| 31 | MiMo-V2.6-Pro | xiaomi | 48.0 |
-| 32 | GLM-5.3-Flash | zai-org | 47.87 |
-| 33 | Muse Spark 1.1 | meta | 47.81 |
-| 34 | MiniMax M3.1 Flash | minimax | 47.79 |
-| 35 | Qwen3.8-Flash-Next | qwen | 47.47 |
-| 36 | Qwen3.8 Flash | qwen | 47.41 |
-| 37 | SWE-2 | cognition | 47.38 |
-| 38 | Inkling 2 Small | thinking-machines | 47.22 |
-| 39 | GPT-6.1 Terra | openai | 46.95 |
-| 40 | GPT-6 Sol | openai | 46.75 |
-| 41 | GPT-5.5 | openai | 46.7 |
-| 42 | Gemini 3.7 Flash | google | 46.63 |
-| 43 | Claude Sonnet 5 | anthropic | 46.44 |
-| 44 | Mistral Large 4 | mistral | 46.02 |
-| 45 | Muse Ember | meta | 45.94 |
-| 46 | Grok 4.7 | xai | 45.43 |
-| 47 | GPT-5.5 Pro | openai | 45.41 |
-| 48 | Seed 2.1 Pro | bytedance | 45.08 |
+| 1 | Claude Fable 5.2 | anthropic | 60.61 |
+| 2 | Claude Mythos 5.2 | anthropic | 58.72 |
+| 3 | Gemini 4 Neon | google | 58.49 |
+| 4 | Claude Opus 5.5 | anthropic | 58.0 |
+| 5 | GPT-6.2 Astra | openai | 57.81 |
+| 6 | Gemini 4 Carbon | google | 56.39 |
+| 7 | Claude Sonnet 5.5 | anthropic | 56.29 |
+| 8 | GPT-6 Astra | openai | 55.46 |
+| 9 | Kimi K3.1 Pro | moonshotai | 53.98 |
+| 10 | GPT-6.2 Sol | openai | 53.55 |
+| 11 | Claude Mythos Preview | anthropic | 53.31 |
+| 12 | Gemini 4 Argon | google | 52.67 |
+| 13 | Claude Opus 5 | anthropic | 52.19 |
+| 14 | Muse Wonder Full | meta | 52.16 |
+| 15 | GPT-6.1 Sol | openai | 51.84 |
+| 16 | Claude Fable 5 | anthropic | 51.65 |
+| 17 | Claude Fable 5.1 | anthropic | 51.65 |
+| 18 | GPT-5.6 Sol | openai | 51.47 |
+| 19 | ERNIE 5.5 Flash Preview | baidu | 51.35 |
+| 20 | Muse Spark 1.3 | meta | 50.75 |
+| 21 | Kimi K3 | moonshotai | 49.99 |
+| 22 | Qwen4-Max | qwen | 49.84 |
+| 23 | DeepSeek-V4.1-Flash-1017 | deepseek | 49.78 |
+| 24 | Qwen3.8 Max | qwen | 49.4 |
+| 25 | GLM-5.3 | zai-org | 49.27 |
+| 26 | LongCat-2.5 | meituan | 48.97 |
+| 27 | Muse Wonder | meta | 48.96 |
+| 28 | Claude Opus 4.8 | anthropic | 48.69 |
+| 29 | Claude Haiku 5.5 | anthropic | 48.47 |
+| 30 | DeepSeek-V4.1-Flash | deepseek | 48.31 |
+| 31 | DeepSeek-V4-Pro-0813 | deepseek | 48.28 |
+| 32 | Hy4 preview | tencent | 47.78 |
+| 33 | GPT-5.6 Terra | openai | 47.78 |
+| 34 | GLM-5.3-Flash | zai-org | 47.6 |
+| 35 | MiMo-V2.6-Pro | xiaomi | 47.59 |
+| 36 | Gemini 3.8 Flash | google | 47.58 |
+| 37 | Gemini 4 Hydrogen | google | 47.54 |
+| 38 | Muse Spark 1.1 | meta | 47.47 |
+| 39 | MiniMax M3.1 Flash | minimax | 47.3 |
+| 40 | Qwen3.8-Flash-Next | qwen | 47.02 |
+| 41 | Qwen3.8 Flash | qwen | 46.96 |
+| 42 | Inkling 2 Small | thinking-machines | 46.9 |
+| 43 | SWE-2 | cognition | 46.86 |
+| 44 | GPT-5.5 | openai | 46.29 |
+| 45 | GPT-6.1 Terra | openai | 45.99 |
+| 46 | Claude Sonnet 5 | anthropic | 45.96 |
+| 47 | Gemini 3.7 Flash | google | 45.88 |
+| 48 | GPT-6 Sol | openai | 45.72 |
 
 ## LLM Stats 综合榜 · 对话
-- id: `llmstats_rank_chat`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=chat，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- id: `llmstats_rank_chat`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=chat，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | LFM3-1.7B | liquid | 34.07 |
-| 2 | Nova 2 Omni | amazon | 31.67 |
-| 3 | Nova 2 Pro | amazon | 29.89 |
-| 4 | Qwen3.5-397B-A17B | qwen | 29.31 |
-| 5 | Nova 2 Lite | amazon | 28.92 |
-| 6 | Muse Glimmer-30B | meta | 28.63 |
-| 7 | Qwen3.5-27B | qwen | 28.63 |
-| 8 | Qwen3 Max Thinking | qwen | 28.55 |
-| 9 | Qwen3.7-Plus | qwen | 27.77 |
-| 10 | Claude 3.7 Sonnet | anthropic | 27.71 |
-| 11 | Qwen3.5-122B-A10B | qwen | 27.68 |
-| 12 | LongCat-Flash-Thinking-2601 | meituan | 27.21 |
-| 13 | Qwen3.7 Max | qwen | 26.76 |
-| 14 | Qwen3.6 Plus | qwen | 26.72 |
-| 15 | Claude Sonnet 4.5 | anthropic | 26.7 |
-| 16 | GPT-5 | openai | 26.66 |
-| 17 | Claude Opus 4.1 | anthropic | 25.2 |
-| 18 | Seed 1.8 | bytedance | 25.15 |
-| 19 | LongCat-Flash-Thinking | meituan | 24.57 |
-| 20 | Nemotron 3 Ultra (550B A55B) | nvidia | 24.33 |
-| 21 | o3 | openai | 24.15 |
-| 22 | Qwen3.5-35B-A3B | qwen | 24.08 |
-| 23 | Ling 3.0 Flash | inclusionai | 23.95 |
-| 24 | Claude Opus 4 | anthropic | 23.81 |
-| 25 | GPT-5.1 Thinking | openai | 23.5 |
-| 26 | GPT-5.1 Instant | openai | 23.46 |
-| 27 | GPT-5.1 | openai | 23.42 |
-| 28 | Nova Pro | amazon | 23.17 |
-| 29 | Llama 3.3 70B Instruct | meta | 23.09 |
-| 30 | Qwen3.5-9B | qwen | 22.88 |
-| 31 | Qwen3-Next-80B-A3B-Thinking | qwen | 22.86 |
-| 32 | Step3-VL-10B | stepfun | 22.79 |
-| 33 | Ember-1 | fireworks | 22.61 |
-| 34 | Qwen3-235B-A22B-Thinking-2507 | qwen | 22.47 |
-| 35 | Qwen3 VL 235B A22B Thinking | qwen | 22.13 |
-| 36 | Kimi K2-Instruct-0905 | moonshotai | 22.02 |
-| 37 | Kimi K2 Instruct | moonshotai | 21.95 |
-| 38 | Qwen3 235B A22B | qwen | 21.57 |
-| 39 | Gemma 3 27B | google | 21.36 |
-| 40 | Claude Sonnet 4 | anthropic | 21.34 |
-| 41 | Seed 2.0 Mini | bytedance | 21.3 |
-| 42 | o3-mini | openai | 21.13 |
-| 43 | LongCat-Flash-Chat | meituan | 21.1 |
-| 44 | LFM2.5-2.6B | liquid | 21.09 |
-| 45 | Nemotron Nano 9B v2 | nvidia | 20.78 |
-| 46 | Qwen3 VL 235B A22B Instruct | qwen | 20.53 |
-| 47 | Qwen3 VL 32B Thinking | qwen | 20.5 |
-| 48 | Qwen3.5-4B | qwen | 20.34 |
-| 49 | Gemma 3 4B | google | 20.21 |
-| 50 | GLM-4.5 | zai-org | 20.21 |
+| 1 | LFM3-1.7B | liquid | 34.13 |
+| 2 | Nova 2 Omni | amazon | 31.69 |
+| 3 | Nova 2 Pro | amazon | 29.91 |
+| 4 | Qwen3.5-397B-A17B | qwen | 29.32 |
+| 5 | Nova 2 Lite | amazon | 28.94 |
+| 6 | Qwen3.5-27B | qwen | 28.65 |
+| 7 | Muse Glimmer-30B | meta | 28.64 |
+| 8 | Qwen3 Max Thinking | qwen | 28.57 |
+| 9 | Qwen3.7-Plus | qwen | 27.78 |
+| 10 | Claude 3.7 Sonnet | anthropic | 27.74 |
+| 11 | Qwen3.5-122B-A10B | qwen | 27.7 |
+| 12 | LongCat-Flash-Thinking-2601 | meituan | 27.23 |
+| 13 | Qwen3.7 Max | qwen | 26.78 |
+| 14 | Claude Sonnet 4.5 | anthropic | 26.74 |
+| 15 | Qwen3.6 Plus | qwen | 26.73 |
+| 16 | GPT-5 | openai | 26.68 |
+| 17 | Claude Opus 4.1 | anthropic | 25.24 |
+| 18 | Seed 1.8 | bytedance | 25.16 |
+| 19 | LongCat-Flash-Thinking | meituan | 24.58 |
+| 20 | Nemotron 3 Ultra (550B A55B) | nvidia | 24.34 |
+| 21 | o3 | openai | 24.17 |
+| 22 | Qwen3.5-35B-A3B | qwen | 24.1 |
+| 23 | Ling 3.0 Flash | inclusionai | 24.08 |
+| 24 | Claude Opus 4 | anthropic | 23.85 |
+| 25 | GPT-5.1 Thinking | openai | 23.52 |
+| 26 | GPT-5.1 Instant | openai | 23.48 |
+| 27 | GPT-5.1 | openai | 23.44 |
+| 28 | Nova Pro | amazon | 23.19 |
+| 29 | Llama 3.3 70B Instruct | meta | 23.11 |
+| 30 | Qwen3-Next-80B-A3B-Thinking | qwen | 22.95 |
+| 31 | Qwen3.5-9B | qwen | 22.9 |
+| 32 | Step3-VL-10B | stepfun | 22.8 |
+| 33 | Ember-1 | fireworks | 22.62 |
+| 34 | Qwen3-235B-A22B-Thinking-2507 | qwen | 22.54 |
+| 35 | Qwen3 VL 235B A22B Thinking | qwen | 22.26 |
+| 36 | Kimi K2-Instruct-0905 | moonshotai | 22.04 |
+| 37 | Kimi K2 Instruct | moonshotai | 21.97 |
+| 38 | Qwen3 235B A22B | qwen | 21.6 |
+| 39 | Claude Sonnet 4 | anthropic | 21.38 |
+| 40 | Gemma 3 27B | google | 21.37 |
+| 41 | Seed 2.0 Mini | bytedance | 21.31 |
+| 42 | LFM2.5-2.6B | liquid | 21.24 |
+| 43 | o3-mini | openai | 21.22 |
+| 44 | LongCat-Flash-Chat | meituan | 21.12 |
+| 45 | Nemotron Nano 9B v2 | nvidia | 20.79 |
+| 46 | Qwen3 VL 235B A22B Instruct | qwen | 20.68 |
+| 47 | Qwen3 VL 32B Thinking | qwen | 20.64 |
+| 48 | Qwen3.5-4B | qwen | 20.36 |
+| 49 | GLM-4.5 | zai-org | 20.26 |
+| 50 | Gemma 3 4B | google | 20.22 |
 
 ## LLM Stats 综合榜 · 长上下文
-- id: `llmstats_rank_long_context`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=long_context，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text。
+- id: `llmstats_rank_long_context`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=long_context，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Muse Spark 1.3 | meta | 31.67 |
-| 2 | GPT-5.6 Sol | openai | 30.81 |
-| 3 | Gemini 3.7 Flash | google | 29.65 |
-| 4 | Beam 1.0 | reflection | 29.25 |
-| 5 | Gemini 4 Argon | google | 28.63 |
-| 6 | Qwen3.8 Max | qwen | 27.78 |
+| 1 | Muse Spark 1.3 | meta | 31.54 |
+| 2 | Gemini 4 Neon | google | 30.55 |
+| 3 | GPT-5.6 Sol | openai | 30.53 |
+| 4 | Beam 1.0 | reflection | 29.58 |
+| 5 | Gemini 3.7 Flash | google | 29.42 |
+| 6 | Gemini 4 Argon | google | 28.73 |
 | 7 | Seed 2.1 Pro | bytedance | 27.58 |
-| 8 | Seed 2.1 Turbo | bytedance | 27.4 |
-| 9 | Solar Mini 4 | upstage | 26.52 |
-| 10 | Qwen3.7-Plus | qwen | 25.87 |
-| 11 | Gemini 4 Carbon | google | 25.81 |
-| 12 | GPT-5.6 Terra | openai | 25.34 |
-| 13 | Muse Glimmer-30B | meta | 24.97 |
-| 14 | Gemini 3.8 Flash | google | 24.73 |
-| 15 | Claude Opus 4.6 | anthropic | 23.87 |
-| 16 | Qwen3.6 Plus | qwen | 23.48 |
-| 17 | Mercury 3 | inceptionlabs | 22.94 |
-| 18 | Kimi K2.5 | moonshotai | 22.88 |
-| 19 | Qwen3.5-397B-A17B | qwen | 22.55 |
-| 20 | MiniMax M1 40K | minimax | 21.85 |
-| 21 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 21.38 |
-| 22 | K2 Horizon 375B-A23B | ifm | 21.18 |
-| 23 | Qwen3.5-122B-A10B | qwen | 21.12 |
-| 24 | GPT-5.6 Luna | openai | 20.44 |
-| 25 | GPT-5.5 | openai | 20.3 |
-| 26 | Qwen3.5-27B | qwen | 20.21 |
-| 27 | Hy3 | tencent | 20.14 |
-| 28 | Claude Opus 4.8 | anthropic | 19.83 |
-| 29 | MiniCPM-SALA | openbmb | 19.75 |
-| 30 | MiniMax M1 80K | minimax | 19.5 |
-| 31 | Nemotron 3 Ultra (550B A55B) | nvidia | 19.47 |
-| 32 | Gemini 3.6 Flash | google | 19.16 |
-| 33 | Mistral Small 4 | mistral | 19.16 |
-| 34 | Claude Mythos Preview | anthropic | 18.98 |
-| 35 | Qwen3.8-Flash-Next | qwen | 18.96 |
-| 36 | Qwen3.8 Flash | qwen | 18.92 |
-| 37 | Qwen3 Max Thinking | qwen | 18.83 |
-| 38 | Solar Pro 4 | upstage | 18.27 |
-| 39 | Nemotron Labs Dory 1.0 (4B) | nvidia | 18.22 |
-| 40 | MAI-Thinking-1 | microsoft | 18.18 |
-| 41 | GPT-5 | openai | 18.04 |
-| 42 | DeepSeek-V4-Pro-Max | deepseek | 17.8 |
-| 43 | Seed 1.8 | bytedance | 17.68 |
-| 44 | Gemini 2.5 Pro | google | 17.45 |
-| 45 | Qwen3.5-35B-A3B | qwen | 17.3 |
-| 46 | Hy4 preview | tencent | 17.05 |
-| 47 | Qwen3.6-35B-A3B | qwen | 16.85 |
-| 48 | Claude Sonnet 4.5 | anthropic | 16.65 |
-| 49 | Gemma 4 31B | google | 16.11 |
-| 50 | Gemma 4 26B-A4B | google | 15.86 |
+| 8 | Seed 2.1 Turbo | bytedance | 27.39 |
+| 9 | Qwen3.8 Max | qwen | 27.33 |
+| 10 | Gemini 4 Carbon | google | 27.19 |
+| 11 | Solar Mini 4 | upstage | 27.04 |
+| 12 | Qwen3.7-Plus | qwen | 26.14 |
+| 13 | Muse Glimmer-30B | meta | 25.53 |
+| 14 | GPT-5.6 Terra | openai | 25.2 |
+| 15 | Gemini 3.8 Flash | google | 24.18 |
+| 16 | Claude Opus 4.6 | anthropic | 23.88 |
+| 17 | Inkling 2 Mini | thinking-machines | 23.84 |
+| 18 | Qwen3.6 Plus | qwen | 23.75 |
+| 19 | Mercury 3 | inceptionlabs | 23.45 |
+| 20 | Kimi K2.5 | moonshotai | 23.22 |
+| 21 | Qwen3.5-397B-A17B | qwen | 22.61 |
+| 22 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 21.98 |
+| 23 | K2 Horizon 375B-A23B | ifm | 21.85 |
+| 24 | MiniMax M1 40K | minimax | 21.82 |
+| 25 | Qwen3.5-122B-A10B | qwen | 21.44 |
+| 26 | Hy3 | tencent | 20.85 |
+| 27 | Qwen3.5-27B | qwen | 20.53 |
+| 28 | GPT-5.5 | openai | 20.34 |
+| 29 | GPT-5.6 Luna | openai | 20.12 |
+| 30 | MiniCPM-SALA | openbmb | 19.92 |
+| 31 | Mistral Small 4 | mistral | 19.9 |
+| 32 | Nemotron 3 Ultra (550B A55B) | nvidia | 19.87 |
+| 33 | Claude Opus 4.8 | anthropic | 19.74 |
+| 34 | MiniMax M1 80K | minimax | 19.46 |
+| 35 | Gemini 3.6 Flash | google | 19.42 |
+| 36 | Qwen3 Max Thinking | qwen | 19.3 |
+| 37 | Solar Pro 4 | upstage | 19.05 |
+| 38 | Qwen3.8-Flash-Next | qwen | 19.03 |
+| 39 | Nemotron Labs Dory 1.0 (4B) | nvidia | 19.0 |
+| 40 | Qwen3.8 Flash | qwen | 18.98 |
+| 41 | Claude Mythos Preview | anthropic | 18.81 |
+| 42 | MAI-Thinking-1 | microsoft | 18.19 |
+| 43 | Seed 1.8 | bytedance | 18.01 |
+| 44 | GPT-5 | openai | 18.0 |
+| 45 | DeepSeek-V4-Pro-Max | deepseek | 17.82 |
+| 46 | Qwen3.5-35B-A3B | qwen | 17.53 |
+| 47 | Gemini 2.5 Pro | google | 17.48 |
+| 48 | Qwen3.6-35B-A3B | qwen | 17.2 |
+| 49 | Claude Sonnet 4.5 | anthropic | 16.95 |
+| 50 | Hy4 preview | tencent | 16.79 |
 
 ## LLM Stats 综合榜 · 指令遵循
-- id: `llmstats_rank_instruction_following`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_instruction_following`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=instruction_following，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Qwen3.8 Max | qwen | 32.32 |
-| 2 | Inkling-Small | thinking-machines | 31.05 |
-| 3 | Qwen3.7-Plus | qwen | 30.36 |
-| 4 | LFM3-1.7B | liquid | 29.9 |
-| 5 | Nemotron 3 Ultra (550B A55B) | nvidia | 29.89 |
-| 6 | Qwen3.7 Max | qwen | 29.77 |
-| 7 | Qwen3.5-27B | qwen | 29.08 |
-| 8 | Qwen3.8-Flash-Next | qwen | 28.95 |
-| 9 | Qwen3.8 Flash | qwen | 28.9 |
-| 10 | Hermes 3 70B | nous-research | 28.13 |
-| 11 | Nova 2 Pro | amazon | 27.38 |
-| 12 | Qwen3.5-122B-A10B | qwen | 26.93 |
-| 13 | Inkling | thinking-machines | 26.67 |
-| 14 | Qwen3.5-397B-A17B | qwen | 26.53 |
-| 15 | o3-mini | openai | 26.4 |
-| 16 | Qwen3.6 Plus | qwen | 26.34 |
-| 17 | Beam 1.0 | reflection | 26.0 |
-| 18 | Qwen3.8-27B | qwen | 25.36 |
-| 19 | Ling 3.0 Flash | inclusionai | 25.25 |
-| 20 | IBM Granite 4.2 8B | ibm | 24.74 |
-| 21 | Claude 3.7 Sonnet | anthropic | 24.44 |
-| 22 | Nemotron Labs Dory 1.0 (4B) | nvidia | 23.62 |
-| 23 | Qwen3 Max Thinking | qwen | 23.35 |
-| 24 | Nova Pro | amazon | 23.17 |
-| 25 | Llama 3.3 70B Instruct | meta | 23.09 |
-| 26 | IBM Granite 4.2 30B | ibm | 23.02 |
-| 27 | Muse Glimmer-30B | meta | 22.44 |
-| 28 | Qwen3-235B-A22B-Thinking-2507 | qwen | 22.02 |
-| 29 | Mercury 3 | inceptionlabs | 21.87 |
-| 30 | Gemma 3 27B | google | 21.36 |
-| 31 | Qwen3.5-35B-A3B | qwen | 20.89 |
-| 32 | Nemotron Nano 9B v2 | nvidia | 20.78 |
-| 33 | Qwen3 VL 235B A22B Thinking | qwen | 20.49 |
-| 34 | MAI-Code-1-Flash | microsoft | 20.23 |
-| 35 | Gemma 3 4B | google | 20.21 |
-| 36 | Qwen3-Next-80B-A3B-Thinking | qwen | 20.19 |
-| 37 | Qwen3 VL 32B Thinking | qwen | 19.8 |
-| 38 | Kimi K2-Instruct-0905 | moonshotai | 19.75 |
-| 39 | Kimi K2 Instruct | moonshotai | 19.65 |
-| 40 | Qwen3-235B-A22B-Instruct-2507 | qwen | 19.39 |
-| 41 | Nova Lite | amazon | 19.31 |
-| 42 | IBM Granite 4.2 3B | ibm | 19.07 |
-| 43 | LongCat-Flash-Chat | meituan | 18.78 |
-| 44 | EXAONE 4.5 33B | lg | 18.25 |
-| 45 | Qwen3 VL 235B A22B Instruct | qwen | 18.17 |
-| 46 | Qwen3.5-9B | qwen | 18.01 |
-| 47 | Command A+ | cohere | 17.91 |
-| 48 | Llama 3.1 Nemotron Ultra 253B v1 | nvidia | 17.72 |
-| 49 | Qwen3-Next-80B-A3B-Instruct | qwen | 17.44 |
-| 50 | Gemma 3 12B | google | 17.2 |
+| 1 | Qwen3.8 Max | qwen | 32.45 |
+| 2 | Inkling-Small | thinking-machines | 31.18 |
+| 3 | Qwen3.7-Plus | qwen | 30.46 |
+| 4 | LFM3-1.7B | liquid | 30.08 |
+| 5 | Nemotron 3 Ultra (550B A55B) | nvidia | 30.03 |
+| 6 | Qwen3.7 Max | qwen | 29.87 |
+| 7 | Qwen3.5-27B | qwen | 29.21 |
+| 8 | Qwen3.8-Flash-Next | qwen | 29.09 |
+| 9 | Qwen3.8 Flash | qwen | 29.04 |
+| 10 | Hermes 3 70B | nous-research | 28.28 |
+| 11 | Nova 2 Pro | amazon | 27.53 |
+| 12 | Qwen3.5-122B-A10B | qwen | 27.05 |
+| 13 | Inkling | thinking-machines | 26.83 |
+| 14 | Qwen3.5-397B-A17B | qwen | 26.64 |
+| 15 | o3-mini | openai | 26.51 |
+| 16 | Qwen3.6 Plus | qwen | 26.48 |
+| 17 | Beam 1.0 | reflection | 26.16 |
+| 18 | Qwen3.8-27B | qwen | 25.52 |
+| 19 | Ling 3.0 Flash | inclusionai | 25.46 |
+| 20 | IBM Granite 4.2 8B | ibm | 24.9 |
+| 21 | Claude 3.7 Sonnet | anthropic | 24.45 |
+| 22 | Nemotron Labs Dory 1.0 (4B) | nvidia | 23.79 |
+| 23 | Qwen3 Max Thinking | qwen | 23.53 |
+| 24 | Nova Pro | amazon | 23.19 |
+| 25 | IBM Granite 4.2 30B | ibm | 23.19 |
+| 26 | Llama 3.3 70B Instruct | meta | 23.11 |
+| 27 | Muse Glimmer-30B | meta | 22.62 |
+| 28 | Qwen3-235B-A22B-Thinking-2507 | qwen | 22.13 |
+| 29 | Mercury 3 | inceptionlabs | 22.05 |
+| 30 | Gemma 3 27B | google | 21.37 |
+| 31 | Qwen3.5-35B-A3B | qwen | 21.1 |
+| 32 | Nemotron Nano 9B v2 | nvidia | 20.79 |
+| 33 | Qwen3 VL 235B A22B Thinking | qwen | 20.6 |
+| 34 | MAI-Code-1-Flash | microsoft | 20.43 |
+| 35 | Qwen3-Next-80B-A3B-Thinking | qwen | 20.31 |
+| 36 | Gemma 3 4B | google | 20.22 |
+| 37 | Qwen3 VL 32B Thinking | qwen | 19.92 |
+| 38 | Kimi K2-Instruct-0905 | moonshotai | 19.76 |
+| 39 | Kimi K2 Instruct | moonshotai | 19.66 |
+| 40 | Qwen3-235B-A22B-Instruct-2507 | qwen | 19.52 |
+| 41 | Nova Lite | amazon | 19.33 |
+| 42 | IBM Granite 4.2 3B | ibm | 19.29 |
+| 43 | LongCat-Flash-Chat | meituan | 18.79 |
+| 44 | Qwen3.5-9B | qwen | 18.34 |
+| 45 | Qwen3 VL 235B A22B Instruct | qwen | 18.31 |
+| 46 | EXAONE 4.5 33B | lg | 18.26 |
+| 47 | Command A+ | cohere | 18.14 |
+| 48 | Llama 3.1 Nemotron Ultra 253B v1 | nvidia | 17.74 |
+| 49 | Qwen3-Next-80B-A3B-Instruct | qwen | 17.58 |
+| 50 | Gemma 3 12B | google | 17.22 |
 
 ## LLM Stats 综合榜 · 写作
 - id: `llmstats_rank_writing`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
@@ -456,228 +456,228 @@
 | 49 | Qwen3 VL 4B Instruct | qwen | 6.2 |
 
 ## LLM Stats 综合榜 · Agent
-- id: `llmstats_rank_agents`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=agents，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- id: `llmstats_rank_agents`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=agents，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Fable 5.2 | anthropic | 46.45 |
-| 2 | Claude Mythos 5.2 | anthropic | 44.15 |
-| 3 | Claude Opus 5.5 | anthropic | 43.81 |
-| 4 | Gemini 4 Carbon | google | 43.62 |
-| 5 | GPT-6 Astra | openai | 42.5 |
-| 6 | Claude Sonnet 5.5 | anthropic | 42.02 |
-| 7 | Kimi K3.1 Pro | moonshotai | 40.38 |
-| 8 | Muse Wonder Full | meta | 40.33 |
-| 9 | Gemini 4 Argon | google | 39.76 |
-| 10 | ERNIE 5.5 Flash Preview | baidu | 38.5 |
-| 11 | DeepSeek-V4.1-Flash-1017 | deepseek | 37.64 |
-| 12 | Muse Wonder | meta | 37.49 |
-| 13 | GPT-5.6 Sol | openai | 37.35 |
-| 14 | Claude Fable 5 | anthropic | 37.22 |
-| 15 | Claude Fable 5.1 | anthropic | 37.13 |
-| 16 | Claude Opus 5 | anthropic | 36.9 |
-| 17 | GPT-6.1 Terra | openai | 36.87 |
-| 18 | GPT-6.1 Sol | openai | 36.68 |
-| 19 | DeepSeek-V4.1-Flash | deepseek | 36.61 |
-| 20 | Muse Spark 1.3 | meta | 36.58 |
-| 21 | Kimi K3 | moonshotai | 35.95 |
-| 22 | GLM-5.3 | zai-org | 35.41 |
-| 23 | Claude Mythos Preview | anthropic | 35.23 |
-| 24 | MiMo-V2.6-Pro | xiaomi | 34.92 |
-| 25 | LongCat-2.5 | meituan | 34.82 |
-| 26 | Qwen3.8 Max | qwen | 34.54 |
-| 27 | SWE-2 | cognition | 34.44 |
-| 28 | MiniMax M3.1 Flash | minimax | 34.41 |
-| 29 | GPT-5.6 Terra | openai | 34.16 |
-| 30 | GPT-6 Sol | openai | 33.36 |
-| 31 | DeepSeek-V4-Pro-0813 | deepseek | 33.36 |
-| 32 | Hy4 preview | tencent | 33.25 |
-| 33 | Mistral Large 4 | mistral | 33.14 |
-| 34 | Claude Mythos 5.1 | anthropic | 33.06 |
-| 35 | GLM-5.3-Flash | zai-org | 33.05 |
-| 36 | Grok 4.6 | xai | 32.86 |
-| 37 | Inkling 2 Small | thinking-machines | 32.85 |
-| 38 | Claude Haiku 5.5 | anthropic | 32.75 |
-| 39 | Gemini 3.8 Flash | google | 32.6 |
-| 40 | Claude Opus 4.8 | anthropic | 32.5 |
-| 41 | Grok 4.7 | xai | 32.09 |
-| 42 | Muse Spark 1.1 | meta | 31.6 |
-| 43 | Muse Ember | meta | 31.59 |
-| 44 | Qwen3.8-Flash-Next | qwen | 31.51 |
-| 45 | Qwen3.8 Flash | qwen | 31.46 |
-| 46 | GPT-6 Cyber | openai | 30.51 |
-| 47 | MiMo-V2.6-Flash | xiaomi | 30.51 |
-| 48 | SWE-2 Flash | cognition | 30.11 |
+| 1 | Claude Fable 5.2 | anthropic | 46.78 |
+| 2 | Gemini 4 Neon | google | 45.34 |
+| 3 | GPT-6.2 Astra | openai | 44.6 |
+| 4 | Claude Mythos 5.2 | anthropic | 44.08 |
+| 5 | Claude Opus 5.5 | anthropic | 43.51 |
+| 6 | Gemini 4 Carbon | google | 43.05 |
+| 7 | GPT-6 Astra | openai | 41.92 |
+| 8 | Claude Sonnet 5.5 | anthropic | 41.72 |
+| 9 | Muse Wonder Full | meta | 40.25 |
+| 10 | GPT-6.2 Sol | openai | 39.97 |
+| 11 | Kimi K3.1 Pro | moonshotai | 39.83 |
+| 12 | Gemini 4 Argon | google | 39.32 |
+| 13 | ERNIE 5.5 Flash Preview | baidu | 38.01 |
+| 14 | Qwen4-Max | qwen | 37.53 |
+| 15 | DeepSeek-V4.1-Flash-1017 | deepseek | 37.45 |
+| 16 | GPT-5.6 Sol | openai | 37.22 |
+| 17 | Claude Fable 5 | anthropic | 37.12 |
+| 18 | Muse Wonder | meta | 37.07 |
+| 19 | Claude Fable 5.1 | anthropic | 37.0 |
+| 20 | Claude Opus 5 | anthropic | 36.82 |
+| 21 | DeepSeek-V4.1-Flash | deepseek | 36.24 |
+| 22 | GPT-6.1 Terra | openai | 36.19 |
+| 23 | Muse Spark 1.3 | meta | 36.18 |
+| 24 | GPT-6.1 Sol | openai | 35.92 |
+| 25 | Kimi K3 | moonshotai | 35.7 |
+| 26 | GLM-5.3 | zai-org | 35.17 |
+| 27 | Claude Mythos Preview | anthropic | 35.15 |
+| 28 | MiMo-V2.6-Pro | xiaomi | 34.98 |
+| 29 | LongCat-2.5 | meituan | 34.84 |
+| 30 | Gemini 4 Hydrogen | google | 34.61 |
+| 31 | MiniMax M3.1 Flash | minimax | 34.46 |
+| 32 | SWE-2 | cognition | 34.41 |
+| 33 | Qwen3.8 Max | qwen | 34.35 |
+| 34 | GPT-5.6 Terra | openai | 33.97 |
+| 35 | Claude Mythos 5.1 | anthropic | 33.48 |
+| 36 | Mistral Large 4 | mistral | 33.14 |
+| 37 | DeepSeek-V4-Pro-0813 | deepseek | 33.05 |
+| 38 | Hy4 preview | tencent | 33.02 |
+| 39 | GPT-6 Sol | openai | 32.94 |
+| 40 | GLM-5.3-Flash | zai-org | 32.78 |
+| 41 | Inkling 2 Small | thinking-machines | 32.77 |
+| 42 | Claude Haiku 5.5 | anthropic | 32.72 |
+| 43 | Claude Opus 4.8 | anthropic | 32.43 |
+| 44 | Gemini 3.8 Flash | google | 32.39 |
+| 45 | Grok 4.6 | xai | 32.37 |
+| 46 | Grok 4.7 | xai | 31.94 |
+| 47 | Muse Spark 1.1 | meta | 31.61 |
+| 48 | Qwen3.8-Flash-Next | qwen | 31.34 |
 
 ## LLM Stats 综合榜 · 工具调用
-- id: `llmstats_rank_tool_calling`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_tool_calling`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=tool_calling，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Mythos 5.2 | anthropic | 38.53 |
-| 2 | Claude Fable 5.2 | anthropic | 37.25 |
-| 3 | Claude Sonnet 5.5 | anthropic | 35.37 |
-| 4 | GPT-6 Astra | openai | 34.87 |
-| 5 | Gemini 4 Carbon | google | 34.24 |
-| 6 | Claude Opus 5.5 | anthropic | 33.7 |
-| 7 | GPT-6.1 Terra | openai | 32.59 |
-| 8 | ERNIE 5.5 Flash Preview | baidu | 32.18 |
-| 9 | Gemini 4 Argon | google | 31.83 |
-| 10 | DeepSeek-V4.1-Flash | deepseek | 31.8 |
-| 11 | DeepSeek-V4.1-Flash-1017 | deepseek | 30.87 |
-| 12 | Llama 3.1 405B Instruct | meta | 30.82 |
-| 13 | Kimi K3.1 Pro | moonshotai | 30.7 |
-| 14 | Muse Ember | meta | 30.66 |
-| 15 | Mistral Large 4 | mistral | 30.32 |
-| 16 | GLM-5.3 | zai-org | 30.14 |
-| 17 | Kimi K3 | moonshotai | 30.12 |
-| 18 | Muse Spark 1.3 | meta | 30.04 |
-| 19 | Qwen3.8-Flash-Next | qwen | 29.81 |
-| 20 | Qwen3.8 Flash | qwen | 29.74 |
+| 1 | Claude Mythos 5.2 | anthropic | 38.88 |
+| 2 | GPT-6.2 Astra | openai | 37.63 |
+| 3 | Gemini 4 Neon | google | 37.5 |
+| 4 | Claude Fable 5.2 | anthropic | 37.27 |
+| 5 | Claude Sonnet 5.5 | anthropic | 34.92 |
+| 6 | GPT-6 Astra | openai | 33.99 |
+| 7 | Claude Opus 5.5 | anthropic | 33.41 |
+| 8 | Gemini 4 Carbon | google | 33.04 |
+| 9 | GPT-6.2 Sol | openai | 32.58 |
+| 10 | GPT-6.1 Terra | openai | 32.01 |
+| 11 | ERNIE 5.5 Flash Preview | baidu | 31.91 |
+| 12 | Gemini 4 Argon | google | 31.41 |
+| 13 | DeepSeek-V4.1-Flash | deepseek | 31.33 |
+| 14 | Llama 3.1 405B Instruct | meta | 30.82 |
+| 15 | DeepSeek-V4.1-Flash-1017 | deepseek | 30.5 |
+| 16 | MiMo-V2.6-Pro | xiaomi | 30.34 |
+| 17 | Kimi K3.1 Pro | moonshotai | 30.33 |
+| 18 | Mistral Large 4 | mistral | 30.18 |
+| 19 | Kimi K3 | moonshotai | 30.04 |
+| 20 | GLM-5.3 | zai-org | 29.81 |
 | 21 | Claude Mythos Preview | anthropic | 29.72 |
-| 22 | MiMo-V2.6-Pro | xiaomi | 29.68 |
-| 23 | Muse Spark 1.1 | meta | 29.47 |
-| 24 | Gemini 3.5 Flash | google | 29.39 |
-| 25 | LongCat-2.5 | meituan | 29.34 |
-| 26 | Claude Mythos 5.1 | anthropic | 28.91 |
-| 27 | Qwen3.8 Max | qwen | 28.84 |
-| 28 | GLM-5.3-Flash | zai-org | 28.79 |
-| 29 | GPT-5.6 Sol | openai | 28.57 |
-| 30 | Inkling 2 Small | thinking-machines | 28.38 |
-| 31 | Hy4 preview | tencent | 28.32 |
-| 32 | Claude Fable 5.1 | anthropic | 27.82 |
-| 33 | Claude Opus 4.8 | anthropic | 27.7 |
-| 34 | GPT-5.3 Codex | openai | 27.46 |
-| 35 | DeepSeek-V4-Pro-0813 | deepseek | 27.38 |
-| 36 | Muse Wonder Full | meta | 27.29 |
-| 37 | GPT-5.5 | openai | 27.06 |
-| 38 | MiniMax M3.1 Flash | minimax | 26.75 |
-| 39 | GPT-5.6 Terra | openai | 26.43 |
-| 40 | MiMo-V2.6-Flash | xiaomi | 26.35 |
-| 41 | Qwen3.7 Max | qwen | 26.16 |
-| 42 | SWE-2 | cognition | 26.04 |
-| 43 | Claude Sonnet 4.5 | anthropic | 25.95 |
-| 44 | Beam 1.0 | reflection | 25.81 |
-| 45 | GPT-6 Sol | openai | 25.58 |
-| 46 | GPT-5.4 | openai | 25.34 |
-| 47 | Muse Spark Open | meta | 24.91 |
-| 48 | Seed 2.1 Pro | bytedance | 24.74 |
-| 49 | Claude Opus 5 | anthropic | 24.72 |
-| 50 | Llama 3.1 70B Instruct | meta | 24.5 |
+| 22 | LongCat-2.5 | meituan | 29.63 |
+| 23 | Muse Spark 1.3 | meta | 29.6 |
+| 24 | Muse Spark 1.1 | meta | 29.59 |
+| 25 | Claude Mythos 5.1 | anthropic | 29.45 |
+| 26 | Qwen3.8-Flash-Next | qwen | 29.44 |
+| 27 | Muse Ember | meta | 29.43 |
+| 28 | Gemini 3.5 Flash | google | 29.4 |
+| 29 | Qwen3.8 Flash | qwen | 29.36 |
+| 30 | Gemini 4 Hydrogen | google | 28.64 |
+| 31 | Qwen3.8 Max | qwen | 28.47 |
+| 32 | GLM-5.3-Flash | zai-org | 28.39 |
+| 33 | GPT-5.6 Sol | openai | 28.35 |
+| 34 | Inkling 2 Small | thinking-machines | 28.34 |
+| 35 | Hy4 preview | tencent | 28.16 |
+| 36 | Claude Fable 5.1 | anthropic | 27.98 |
+| 37 | Claude Opus 4.8 | anthropic | 27.65 |
+| 38 | GPT-5.3 Codex | openai | 27.46 |
+| 39 | Muse Wonder Full | meta | 27.42 |
+| 40 | Qwen4-Max | qwen | 27.4 |
+| 41 | MiniMax M3.1 Flash | minimax | 27.39 |
+| 42 | DeepSeek-V4-Pro-0813 | deepseek | 27.04 |
+| 43 | GPT-5.5 | openai | 26.92 |
+| 44 | MiMo-V2.6-Flash | xiaomi | 26.7 |
+| 45 | SWE-2 | cognition | 26.34 |
+| 46 | GPT-5.6 Terra | openai | 26.32 |
+| 47 | Qwen3.7 Max | qwen | 25.95 |
+| 48 | Claude Sonnet 4.5 | anthropic | 25.95 |
+| 49 | Beam 1.0 | reflection | 25.5 |
+| 50 | GPT-5.4 | openai | 25.23 |
 
 ## LLM Stats 综合榜 · 视觉理解
-- id: `llmstats_rank_vision`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=vision，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
+- id: `llmstats_rank_vision`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=vision，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Fable 5.2 | anthropic | 47.21 |
-| 2 | Claude Fable 5.1 | anthropic | 41.14 |
-| 3 | Claude Opus 5.5 | anthropic | 40.79 |
-| 4 | GPT-6 Astra | openai | 40.68 |
-| 5 | Claude Mythos Preview | anthropic | 39.44 |
-| 6 | Kimi K3.1 Pro | moonshotai | 39.32 |
-| 7 | Claude Opus 5 | anthropic | 37.96 |
-| 8 | Claude Sonnet 5.5 | anthropic | 37.4 |
-| 9 | Qwen3.8 Max | qwen | 37.12 |
-| 10 | Claude Opus 4.8 | anthropic | 36.93 |
-| 11 | GPT-6.1 Sol | openai | 35.78 |
-| 12 | Claude Fable 5 | anthropic | 35.68 |
-| 13 | Kimi K3 | moonshotai | 35.61 |
-| 14 | Gemini 4 Argon | google | 35.41 |
-| 15 | GPT-5.5 | openai | 35.34 |
-| 16 | Muse Spark 1.1 | meta | 34.64 |
-| 17 | GLM-5.3 | zai-org | 34.51 |
-| 18 | Seed 2.1 Pro | bytedance | 34.11 |
-| 19 | Qwen3.8-Flash-Next | qwen | 33.71 |
-| 20 | Qwen3.8 Flash | qwen | 33.67 |
-| 21 | Gemini 3.8 Flash | google | 33.57 |
-| 22 | Claude Opus 4.7 | anthropic | 33.51 |
-| 23 | Claude Sonnet 5 | anthropic | 33.41 |
-| 24 | GPT-5.6 Sol | openai | 33.38 |
-| 25 | DeepSeek-V4-Pro-0813 | deepseek | 33.26 |
-| 26 | Qwen3.8-27B | qwen | 32.74 |
-| 27 | Gemini 4 Carbon | google | 32.61 |
-| 28 | Gemini 3.6 Flash | google | 32.49 |
-| 29 | LongCat-2.5 | meituan | 32.37 |
-| 30 | Qwen3.7-Plus | qwen | 32.14 |
-| 31 | DeepSeek-V4.1-Flash-1017 | deepseek | 32.04 |
-| 32 | Gemini 3.7 Flash | google | 31.98 |
-| 33 | Gemini 3.1 Pro | google | 31.46 |
-| 34 | Muse Spark | meta | 31.3 |
-| 35 | Gemini 3.5 Flash | google | 31.24 |
-| 36 | Claude Mythos 5.2 | anthropic | 31.17 |
-| 37 | Muse Spark Open | meta | 31.14 |
-| 38 | GPT-5.5 Pro | openai | 31.08 |
-| 39 | GLM-5.3-Flash | zai-org | 31.06 |
-| 40 | Claude Haiku 5.5 | anthropic | 30.45 |
-| 41 | DeepSeek-V4.1-Flash | deepseek | 30.41 |
-| 42 | Seed 2.1 Turbo | bytedance | 29.95 |
-| 43 | GPT-5.4 | openai | 29.29 |
-| 44 | GLM-5.2 | zai-org | 29.29 |
-| 45 | Inkling 2 Small | thinking-machines | 29.16 |
-| 46 | Muse Wonder Full | meta | 28.97 |
-| 47 | Kimi K2.6 | moonshotai | 28.74 |
-| 48 | MiniMax M3.1 Flash | minimax | 28.56 |
-| 49 | Qwen3.6 Plus | qwen | 28.26 |
+| 1 | Claude Fable 5.2 | anthropic | 45.47 |
+| 2 | Claude Fable 5.1 | anthropic | 41.2 |
+| 3 | Claude Opus 5.5 | anthropic | 40.69 |
+| 4 | GPT-6 Astra | openai | 40.65 |
+| 5 | Claude Mythos Preview | anthropic | 39.4 |
+| 6 | Kimi K3.1 Pro | moonshotai | 38.9 |
+| 7 | Claude Opus 5 | anthropic | 38.0 |
+| 8 | Claude Sonnet 5.5 | anthropic | 36.87 |
+| 9 | Qwen3.8 Max | qwen | 36.82 |
+| 10 | Claude Opus 4.8 | anthropic | 36.81 |
+| 11 | Gemini 4 Neon | google | 36.7 |
+| 12 | GPT-6.1 Sol | openai | 35.69 |
+| 13 | Claude Fable 5 | anthropic | 35.65 |
+| 14 | GPT-5.5 | openai | 35.44 |
+| 15 | Gemini 4 Argon | google | 35.07 |
+| 16 | Kimi K3 | moonshotai | 34.8 |
+| 17 | GLM-5.3 | zai-org | 34.65 |
+| 18 | Muse Spark 1.1 | meta | 34.63 |
+| 19 | Seed 2.1 Pro | bytedance | 33.9 |
+| 20 | Claude Opus 4.7 | anthropic | 33.54 |
+| 21 | Qwen3.8-Flash-Next | qwen | 33.47 |
+| 22 | GPT-5.6 Sol | openai | 33.47 |
+| 23 | Qwen3.8 Flash | qwen | 33.44 |
+| 24 | Claude Sonnet 5 | anthropic | 33.43 |
+| 25 | DeepSeek-V4-Pro-0813 | deepseek | 33.41 |
+| 26 | Gemini 3.8 Flash | google | 33.11 |
+| 27 | Qwen3.8-27B | qwen | 32.57 |
+| 28 | Gemini 3.6 Flash | google | 32.44 |
+| 29 | Gemini 4 Carbon | google | 32.32 |
+| 30 | LongCat-2.5 | meituan | 32.26 |
+| 31 | Qwen3.7-Plus | qwen | 31.95 |
+| 32 | DeepSeek-V4.1-Flash-1017 | deepseek | 31.89 |
+| 33 | Gemini 3.7 Flash | google | 31.6 |
+| 34 | GLM-5.3-Flash | zai-org | 31.46 |
+| 35 | Gemini 3.1 Pro | google | 31.45 |
+| 36 | GPT-5.5 Pro | openai | 31.24 |
+| 37 | Gemini 3.5 Flash | google | 31.23 |
+| 38 | Muse Spark | meta | 31.09 |
+| 39 | Muse Spark Open | meta | 31.07 |
+| 40 | Claude Mythos 5.2 | anthropic | 30.76 |
+| 41 | DeepSeek-V4.1-Flash | deepseek | 30.48 |
+| 42 | Claude Haiku 5.5 | anthropic | 30.38 |
+| 43 | Seed 2.1 Turbo | bytedance | 29.72 |
+| 44 | GLM-5.2 | zai-org | 29.45 |
+| 45 | Muse Wonder Full | meta | 29.37 |
+| 46 | GPT-5.4 | openai | 29.27 |
+| 47 | Inkling 2 Small | thinking-machines | 29.04 |
+| 48 | Kimi K2.6 | moonshotai | 28.64 |
+| 49 | MiniMax M3.1 Flash | minimax | 28.44 |
 
 ## LLM Stats 综合榜 · 多模态
-- id: `llmstats_rank_multimodal`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=multimodal，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
+- id: `llmstats_rank_multimodal`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=multimodal，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Fable 5.2 | anthropic | 42.63 |
-| 2 | Claude Opus 5.5 | anthropic | 39.99 |
-| 3 | Kimi K3.1 Pro | moonshotai | 39.3 |
-| 4 | GPT-6 Astra | openai | 38.04 |
-| 5 | Qwen3.8 Max | qwen | 37.53 |
-| 6 | Seed 2.1 Pro | bytedance | 36.72 |
-| 7 | Claude Sonnet 5.5 | anthropic | 36.67 |
-| 8 | Claude Mythos Preview | anthropic | 36.34 |
-| 9 | Kimi K3 | moonshotai | 36.2 |
-| 10 | Claude Opus 4.8 | anthropic | 35.81 |
-| 11 | Qwen3.8-27B | qwen | 35.8 |
-| 12 | GPT-6.1 Sol | openai | 35.36 |
-| 13 | Gemini 4 Argon | google | 35.04 |
-| 14 | LongCat-2.5 | meituan | 34.76 |
-| 15 | Qwen3.8-Flash-Next | qwen | 34.72 |
-| 16 | Qwen3.8 Flash | qwen | 34.7 |
-| 17 | Qwen3.7-Plus | qwen | 34.4 |
-| 18 | Gemini 3.8 Flash | google | 34.38 |
-| 19 | DeepSeek-V4.1-Flash-1017 | deepseek | 34.26 |
-| 20 | Gemini 4 Carbon | google | 33.7 |
-| 21 | GPT-5.6 Sol | openai | 33.45 |
-| 22 | Gemini 3.6 Flash | google | 33.33 |
-| 23 | Gemini 3.7 Flash | google | 32.82 |
-| 24 | Muse Spark Open | meta | 32.75 |
-| 25 | Seed 2.1 Turbo | bytedance | 32.4 |
-| 26 | Muse Spark 1.1 | meta | 32.13 |
-| 27 | Claude Fable 5.1 | anthropic | 32.01 |
-| 28 | DeepSeek-V4.1-Flash | deepseek | 31.78 |
-| 29 | Muse Spark | meta | 31.67 |
-| 30 | GPT-5.5 | openai | 31.57 |
-| 31 | Claude Fable 5 | anthropic | 31.41 |
-| 32 | Claude Sonnet 5 | anthropic | 31.34 |
-| 33 | Claude Opus 4.7 | anthropic | 31.3 |
-| 34 | Gemini 3.5 Flash | google | 31.26 |
-| 35 | Claude Mythos 5.2 | anthropic | 31.05 |
-| 36 | Kimi K2.6 | moonshotai | 30.97 |
-| 37 | Qwen3.6 Plus | qwen | 30.75 |
-| 38 | Claude Haiku 5.5 | anthropic | 30.68 |
-| 39 | GPT-5.2 | openai | 30.61 |
-| 40 | GLM-5.3-Flash | zai-org | 30.0 |
-| 41 | MiniMax M3.1 Flash | minimax | 29.61 |
-| 42 | Inkling 2 Small | thinking-machines | 28.91 |
-| 43 | Kimi K2.5 | moonshotai | 28.75 |
-| 44 | Claude Opus 5 | anthropic | 28.47 |
-| 45 | Qwen3.5-122B-A10B | qwen | 28.46 |
-| 46 | MiniMax M3 | minimax | 28.45 |
-| 47 | Muse Wonder Full | meta | 28.42 |
-| 48 | MiMo-V2.6-Pro | xiaomi | 27.83 |
-| 49 | Particle-1 | particle-ai | 27.72 |
+| 1 | Claude Fable 5.2 | anthropic | 41.4 |
+| 2 | Claude Opus 5.5 | anthropic | 39.85 |
+| 3 | Kimi K3.1 Pro | moonshotai | 38.88 |
+| 4 | GPT-6 Astra | openai | 37.87 |
+| 5 | Qwen3.8 Max | qwen | 37.3 |
+| 6 | Gemini 4 Neon | google | 36.57 |
+| 7 | Seed 2.1 Pro | bytedance | 36.57 |
+| 8 | Claude Mythos Preview | anthropic | 36.3 |
+| 9 | Claude Sonnet 5.5 | anthropic | 36.11 |
+| 10 | Qwen3.8-27B | qwen | 35.73 |
+| 11 | Claude Opus 4.8 | anthropic | 35.62 |
+| 12 | Kimi K3 | moonshotai | 35.32 |
+| 13 | GPT-6.1 Sol | openai | 35.3 |
+| 14 | Gemini 4 Argon | google | 34.74 |
+| 15 | LongCat-2.5 | meituan | 34.73 |
+| 16 | Qwen3.8-Flash-Next | qwen | 34.6 |
+| 17 | Qwen3.8 Flash | qwen | 34.58 |
+| 18 | Qwen3.7-Plus | qwen | 34.27 |
+| 19 | Gemini 3.8 Flash | google | 34.02 |
+| 20 | DeepSeek-V4.1-Flash-1017 | deepseek | 33.73 |
+| 21 | GPT-5.6 Sol | openai | 33.6 |
+| 22 | Gemini 4 Carbon | google | 33.48 |
+| 23 | Gemini 3.6 Flash | google | 33.32 |
+| 24 | Muse Spark Open | meta | 32.62 |
+| 25 | Gemini 3.7 Flash | google | 32.55 |
+| 26 | Seed 2.1 Turbo | bytedance | 32.23 |
+| 27 | Muse Spark 1.1 | meta | 32.12 |
+| 28 | Claude Fable 5.1 | anthropic | 31.93 |
+| 29 | GPT-5.5 | openai | 31.6 |
+| 30 | Muse Spark | meta | 31.41 |
+| 31 | DeepSeek-V4.1-Flash | deepseek | 31.41 |
+| 32 | Claude Sonnet 5 | anthropic | 31.4 |
+| 33 | Claude Fable 5 | anthropic | 31.32 |
+| 34 | Claude Opus 4.7 | anthropic | 31.3 |
+| 35 | Gemini 3.5 Flash | google | 31.26 |
+| 36 | Kimi K2.6 | moonshotai | 30.96 |
+| 37 | Qwen3.6 Plus | qwen | 30.67 |
+| 38 | Claude Mythos 5.2 | anthropic | 30.54 |
+| 39 | Claude Haiku 5.5 | anthropic | 30.34 |
+| 40 | GPT-5.2 | openai | 30.33 |
+| 41 | GLM-5.3-Flash | zai-org | 29.93 |
+| 42 | MiniMax M3.1 Flash | minimax | 29.56 |
+| 43 | Muse Wonder Full | meta | 29.01 |
+| 44 | Inkling 2 Small | thinking-machines | 28.96 |
+| 45 | Kimi K2.5 | moonshotai | 28.53 |
+| 46 | MiniMax M3 | minimax | 28.41 |
+| 47 | Claude Opus 5 | anthropic | 28.4 |
+| 48 | Qwen3.5-122B-A10B | qwen | 28.29 |
+| 49 | MiMo-V2.6-Pro | xiaomi | 27.81 |
 
 ## LLM Stats 综合榜 · 语音
 - id: `llmstats_rank_audio`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
@@ -695,438 +695,445 @@
 | 8 | Qwen2.5-Omni-7B | qwen | -2.54 |
 
 ## LLM Stats 综合榜 · 金融
-- id: `llmstats_rank_finance`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_finance`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=finance，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Qwen3.7 Max | qwen | 40.92 |
-| 2 | Qwen3.5-397B-A17B | qwen | 38.87 |
-| 3 | Qwen3.6 Plus | qwen | 37.1 |
-| 4 | Qwen3.7-Plus | qwen | 37.04 |
-| 5 | Ling 3.0 Flash Fin | inclusionai | 36.72 |
-| 6 | Sakana Namazu | sakana | 36.34 |
-| 7 | Seed 2.1 Pro | bytedance | 35.69 |
-| 8 | Qwen3.5-122B-A10B | qwen | 35.12 |
-| 9 | Qwen3.5-27B | qwen | 33.81 |
-| 10 | MiniMax M2.1 | minimax | 33.38 |
-| 11 | Qwen3-235B-A22B-Thinking-2507 | qwen | 33.19 |
-| 12 | Seed 1.8 | bytedance | 32.77 |
-| 13 | Qwen3 Max Thinking | qwen | 32.73 |
-| 14 | Qwen3.6-27B | qwen | 32.35 |
-| 15 | Qwen3 VL 235B A22B Thinking | qwen | 32.03 |
-| 16 | DeepSeek-V4-Pro-Max | deepseek | 31.99 |
-| 17 | Claude Opus 4.7 | anthropic | 31.59 |
-| 18 | Kimi K2.5 | moonshotai | 31.36 |
-| 19 | GLM-4.5 | zai-org | 31.33 |
-| 20 | Qwen3.5-35B-A3B | qwen | 31.21 |
-| 21 | ERNIE 5.0 | baidu | 30.76 |
-| 22 | Seed 2.1 Turbo | bytedance | 30.74 |
-| 23 | Gemini 3.5 Flash | google | 30.24 |
-| 24 | Claude Sonnet 4.6 | anthropic | 29.97 |
-| 25 | Muse Spark 1.1 | meta | 29.57 |
-| 26 | GPT-5.5 | openai | 29.47 |
-| 27 | GPT-5 | openai | 29.36 |
-| 28 | Qwen3.6-35B-A3B | qwen | 29.32 |
-| 29 | MAI-Thinking-1 | microsoft | 29.18 |
-| 30 | DeepSeek-V4-Flash-0423 | deepseek | 29.11 |
-| 31 | Nemotron 3 Ultra (550B A55B) | nvidia | 28.9 |
-| 32 | Solar Pro 4 | upstage | 28.59 |
-| 33 | Claude Fable 5 | anthropic | 28.55 |
-| 34 | Qwen3-235B-A22B-Instruct-2507 | qwen | 28.12 |
-| 35 | DeepSeek-V4-Flash-Max | deepseek | 28.08 |
-| 36 | Qwen3 VL 32B Thinking | qwen | 27.8 |
-| 37 | Qwen3-Next-80B-A3B-Thinking | qwen | 27.79 |
-| 38 | Mistral Large 4 | mistral | 27.63 |
-| 39 | LongCat-Flash-Thinking | meituan | 27.35 |
-| 40 | Nemotron 3 Super (120B A12B) | nvidia | 27.14 |
-| 41 | o1 | openai | 26.83 |
-| 42 | Kimi K2 0905 | moonshotai | 26.69 |
-| 43 | GLM-4.5-Air | zai-org | 26.54 |
-| 44 | DeepSeek-V3.2-Exp | deepseek | 26.49 |
-| 45 | Sarvam-105B | sarvamai | 26.47 |
-| 46 | LongCat-Flash-Chat | meituan | 26.33 |
-| 47 | DeepSeek-V3.2 | deepseek | 26.33 |
-| 48 | Gemma 4 31B | google | 26.31 |
-| 49 | Seed 2.0 Mini | bytedance | 26.29 |
-| 50 | MiMo-V2-Flash | xiaomi | 26.23 |
+| 1 | Qwen3.7 Max | qwen | 41.01 |
+| 2 | Qwen3.5-397B-A17B | qwen | 38.97 |
+| 3 | Qwen3.6 Plus | qwen | 37.19 |
+| 4 | Qwen3.7-Plus | qwen | 37.13 |
+| 5 | Ling 3.0 Flash Fin | inclusionai | 36.77 |
+| 6 | Sakana Namazu | sakana | 36.43 |
+| 7 | Seed 2.1 Pro | bytedance | 35.77 |
+| 8 | Qwen3.5-122B-A10B | qwen | 35.23 |
+| 9 | Qwen3.5-27B | qwen | 33.92 |
+| 10 | MiniMax M2.1 | minimax | 33.47 |
+| 11 | Qwen3-235B-A22B-Thinking-2507 | qwen | 33.32 |
+| 12 | Seed 1.8 | bytedance | 32.9 |
+| 13 | Qwen3 Max Thinking | qwen | 32.85 |
+| 14 | Qwen3.6-27B | qwen | 32.46 |
+| 15 | Qwen3 VL 235B A22B Thinking | qwen | 32.17 |
+| 16 | DeepSeek-V4-Pro-Max | deepseek | 32.09 |
+| 17 | Claude Opus 4.7 | anthropic | 31.63 |
+| 18 | GLM-4.5 | zai-org | 31.46 |
+| 19 | Kimi K2.5 | moonshotai | 31.46 |
+| 20 | Qwen3.5-35B-A3B | qwen | 31.33 |
+| 21 | ERNIE 5.0 | baidu | 30.86 |
+| 22 | Seed 2.1 Turbo | bytedance | 30.82 |
+| 23 | Gemini 3.5 Flash | google | 30.28 |
+| 24 | Claude Sonnet 4.6 | anthropic | 30.01 |
+| 25 | Muse Spark 1.1 | meta | 29.6 |
+| 26 | GPT-5.5 | openai | 29.5 |
+| 27 | GPT-5 | openai | 29.48 |
+| 28 | Qwen3.6-35B-A3B | qwen | 29.44 |
+| 29 | MAI-Thinking-1 | microsoft | 29.31 |
+| 30 | DeepSeek-V4-Flash-0423 | deepseek | 29.21 |
+| 31 | Nemotron 3 Ultra (550B A55B) | nvidia | 28.98 |
+| 32 | Solar Pro 4 | upstage | 28.69 |
+| 33 | Claude Fable 5 | anthropic | 28.58 |
+| 34 | Qwen3-235B-A22B-Instruct-2507 | qwen | 28.26 |
+| 35 | DeepSeek-V4-Flash-Max | deepseek | 28.19 |
+| 36 | Qwen3 VL 32B Thinking | qwen | 27.95 |
+| 37 | Qwen3-Next-80B-A3B-Thinking | qwen | 27.93 |
+| 38 | Mistral Large 4 | mistral | 27.67 |
+| 39 | LongCat-Flash-Thinking | meituan | 27.48 |
+| 40 | Nemotron 3 Super (120B A12B) | nvidia | 27.27 |
+| 41 | o1 | openai | 26.97 |
+| 42 | Kimi K2 0905 | moonshotai | 26.84 |
+| 43 | GLM-4.5-Air | zai-org | 26.67 |
+| 44 | Sarvam-105B | sarvamai | 26.62 |
+| 45 | DeepSeek-V3.2-Exp | deepseek | 26.61 |
+| 46 | LongCat-Flash-Chat | meituan | 26.49 |
+| 47 | DeepSeek-V3.2 | deepseek | 26.44 |
+| 48 | Gemma 4 31B | google | 26.42 |
+| 49 | Seed 2.0 Mini | bytedance | 26.42 |
+| 50 | MiMo-V2-Flash | xiaomi | 26.35 |
 
 ## LLM Stats 综合榜 · 法律
-- id: `llmstats_rank_legal`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_legal`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=legal，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 49 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Qwen3.7 Max | qwen | 44.51 |
-| 2 | Qwen3.7-Plus | qwen | 41.32 |
-| 3 | Qwen3.6 Plus | qwen | 40.95 |
-| 4 | Qwen3.5-397B-A17B | qwen | 38.87 |
-| 5 | Sakana Namazu | sakana | 36.34 |
-| 6 | Seed 2.1 Pro | bytedance | 35.53 |
-| 7 | Qwen3.5-122B-A10B | qwen | 35.12 |
-| 8 | Qwen3.5-27B | qwen | 33.81 |
-| 9 | Nemotron 3 Ultra (550B A55B) | nvidia | 33.57 |
-| 10 | MiniMax M2.1 | minimax | 33.38 |
-| 11 | Qwen3-235B-A22B-Thinking-2507 | qwen | 33.31 |
-| 12 | Seed 1.8 | bytedance | 32.77 |
-| 13 | Qwen3 Max Thinking | qwen | 32.73 |
-| 14 | Seed 2.1 Turbo | bytedance | 32.38 |
-| 15 | Qwen3.6-27B | qwen | 32.35 |
-| 16 | DeepSeek-V4-Pro-Max | deepseek | 31.99 |
-| 17 | Qwen3 VL 235B A22B Thinking | qwen | 31.84 |
-| 18 | Kimi K2.5 | moonshotai | 31.36 |
-| 19 | Qwen3.5-35B-A3B | qwen | 31.21 |
-| 20 | ERNIE 5.0 | baidu | 30.76 |
-| 21 | GPT-5 | openai | 29.36 |
-| 22 | Qwen3.6-35B-A3B | qwen | 29.32 |
-| 23 | DeepSeek-V4-Flash-0423 | deepseek | 29.11 |
-| 24 | Solar Pro 4 | upstage | 28.59 |
-| 25 | DeepSeek-V4-Flash-Max | deepseek | 28.08 |
-| 26 | Qwen3-235B-A22B-Instruct-2507 | qwen | 27.75 |
-| 27 | Nemotron 3 Super (120B A12B) | nvidia | 27.14 |
-| 28 | Qwen3 VL 32B Thinking | qwen | 27.06 |
-| 29 | Qwen3 VL 235B A22B Instruct | qwen | 26.9 |
-| 30 | o1 | openai | 26.83 |
-| 31 | MAI-Thinking-1 | microsoft | 26.7 |
-| 32 | Kimi K2 0905 | moonshotai | 26.69 |
-| 33 | DeepSeek-V3.2-Exp | deepseek | 26.49 |
-| 34 | Sarvam-105B | sarvamai | 26.47 |
-| 35 | DeepSeek-V3.2 | deepseek | 26.33 |
-| 36 | LongCat-Flash-Chat | meituan | 26.33 |
-| 37 | Gemma 4 31B | google | 26.31 |
-| 38 | Seed 2.0 Mini | bytedance | 26.29 |
-| 39 | MiMo-V2-Flash | xiaomi | 26.23 |
-| 40 | Qwen3-Next-80B-A3B-Thinking | qwen | 26.18 |
-| 41 | DeepSeek-R1-0528 | deepseek | 26.01 |
-| 42 | GLM-4.5 | zai-org | 25.98 |
-| 43 | Qwen3 Max | qwen | 25.89 |
-| 44 | o1-preview | openai | 25.8 |
-| 45 | GPT-4.5 | openai | 25.76 |
-| 46 | Qwen3-Next-80B-A3B-Instruct | qwen | 25.74 |
-| 47 | GLM-4.7 | zai-org | 25.34 |
-| 48 | K-EXAONE-236B-A23B | lg | 24.93 |
+| 1 | Qwen3.7 Max | qwen | 44.6 |
+| 2 | Qwen3.7-Plus | qwen | 41.42 |
+| 3 | Qwen3.6 Plus | qwen | 41.05 |
+| 4 | Qwen3.5-397B-A17B | qwen | 38.97 |
+| 5 | Sakana Namazu | sakana | 36.43 |
+| 6 | Seed 2.1 Pro | bytedance | 35.62 |
+| 7 | Qwen3.5-122B-A10B | qwen | 35.23 |
+| 8 | Qwen3.5-27B | qwen | 33.92 |
+| 9 | Nemotron 3 Ultra (550B A55B) | nvidia | 33.67 |
+| 10 | MiniMax M2.1 | minimax | 33.47 |
+| 11 | Qwen3-235B-A22B-Thinking-2507 | qwen | 33.44 |
+| 12 | Seed 1.8 | bytedance | 32.9 |
+| 13 | Qwen3 Max Thinking | qwen | 32.85 |
+| 14 | Seed 2.1 Turbo | bytedance | 32.47 |
+| 15 | Qwen3.6-27B | qwen | 32.46 |
+| 16 | DeepSeek-V4-Pro-Max | deepseek | 32.09 |
+| 17 | Qwen3 VL 235B A22B Thinking | qwen | 31.98 |
+| 18 | Kimi K2.5 | moonshotai | 31.46 |
+| 19 | Qwen3.5-35B-A3B | qwen | 31.33 |
+| 20 | ERNIE 5.0 | baidu | 30.86 |
+| 21 | GPT-5 | openai | 29.48 |
+| 22 | Qwen3.6-35B-A3B | qwen | 29.44 |
+| 23 | DeepSeek-V4-Flash-0423 | deepseek | 29.21 |
+| 24 | Solar Pro 4 | upstage | 28.69 |
+| 25 | DeepSeek-V4-Flash-Max | deepseek | 28.19 |
+| 26 | Qwen3-235B-A22B-Instruct-2507 | qwen | 27.89 |
+| 27 | Nemotron 3 Super (120B A12B) | nvidia | 27.27 |
+| 28 | Qwen3 VL 32B Thinking | qwen | 27.21 |
+| 29 | Qwen3 VL 235B A22B Instruct | qwen | 27.06 |
+| 30 | o1 | openai | 26.97 |
+| 31 | Kimi K2 0905 | moonshotai | 26.84 |
+| 32 | MAI-Thinking-1 | microsoft | 26.82 |
+| 33 | Sarvam-105B | sarvamai | 26.62 |
+| 34 | DeepSeek-V3.2-Exp | deepseek | 26.61 |
+| 35 | LongCat-Flash-Chat | meituan | 26.49 |
+| 36 | DeepSeek-V3.2 | deepseek | 26.44 |
+| 37 | Gemma 4 31B | google | 26.42 |
+| 38 | Seed 2.0 Mini | bytedance | 26.42 |
+| 39 | MiMo-V2-Flash | xiaomi | 26.35 |
+| 40 | Qwen3-Next-80B-A3B-Thinking | qwen | 26.32 |
+| 41 | DeepSeek-R1-0528 | deepseek | 26.12 |
+| 42 | GLM-4.5 | zai-org | 26.1 |
+| 43 | Qwen3 Max | qwen | 25.99 |
+| 44 | o1-preview | openai | 25.94 |
+| 45 | GPT-4.5 | openai | 25.9 |
+| 46 | Qwen3-Next-80B-A3B-Instruct | qwen | 25.89 |
+| 47 | GLM-4.7 | zai-org | 25.46 |
+| 48 | K-EXAONE-236B-A23B | lg | 25.05 |
 | 49 | Claude Fable 5.1 | anthropic | 24.81 |
 
 ## LLM Stats 综合榜 · 医疗健康
-- id: `llmstats_rank_healthcare`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=healthcare，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- id: `llmstats_rank_healthcare`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=healthcare，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Qwen3.7 Max | qwen | 44.84 |
-| 2 | Qwen3.7-Plus | qwen | 42.13 |
-| 3 | Qwen3.6 Plus | qwen | 42.03 |
-| 4 | Qwen3.5-397B-A17B | qwen | 39.21 |
-| 5 | Claude Sonnet 5.5 | anthropic | 38.28 |
-| 6 | Qwen3.5-122B-A10B | qwen | 38.19 |
-| 7 | Muse Spark | meta | 36.9 |
-| 8 | Sakana Namazu | sakana | 36.34 |
-| 9 | Claude Fable 5.2 | anthropic | 36.24 |
-| 10 | Qwen3.6-27B | qwen | 36.13 |
-| 11 | Kimi K2.5 | moonshotai | 35.78 |
-| 12 | Gemini 3 Pro | google | 35.27 |
-| 13 | Qwen3.5-27B | qwen | 35.26 |
-| 14 | Seed 1.8 | bytedance | 35.07 |
-| 15 | Nemotron 3 Ultra (550B A55B) | nvidia | 34.56 |
-| 16 | GPT-6.1 Sol | openai | 34.33 |
-| 17 | Qwen3.6-35B-A3B | qwen | 33.39 |
-| 18 | MiniMax M2.1 | minimax | 33.38 |
-| 19 | Qwen3 Max Thinking | qwen | 32.98 |
-| 20 | GPT-5 | openai | 32.41 |
-| 21 | Seed 2.1 Pro | bytedance | 32.28 |
-| 22 | GPT-5.6 Sol | openai | 32.28 |
-| 23 | Qwen3-235B-A22B-Thinking-2507 | qwen | 32.16 |
-| 24 | Claude Opus 5.5 | anthropic | 32.06 |
-| 25 | Qwen3.5-35B-A3B | qwen | 32.04 |
-| 26 | DeepSeek-V4-Pro-Max | deepseek | 31.99 |
-| 27 | GPT-5.2 | openai | 31.96 |
-| 28 | Qwen3 VL 235B A22B Thinking | qwen | 31.89 |
-| 29 | Gemini 3 Flash | google | 31.5 |
-| 30 | Claude Haiku 5.5 | anthropic | 31.46 |
-| 31 | GPT-5.1 Thinking | openai | 31.4 |
-| 32 | GPT-5.1 Instant | openai | 31.37 |
-| 33 | GPT-5.1 | openai | 31.34 |
-| 34 | o3 | openai | 31.11 |
-| 35 | Gemini 2.5 Pro Preview 06-05 | google | 30.81 |
-| 36 | ERNIE 5.0 | baidu | 30.76 |
-| 37 | Seed 2.1 Turbo | bytedance | 30.27 |
-| 38 | GPT OSS 120B | openai | 30.22 |
-| 39 | MiniMax M3 | minimax | 29.41 |
-| 40 | Kimi K2-Thinking-0905 | moonshotai | 29.3 |
-| 41 | DeepSeek-V4-Flash-0423 | deepseek | 29.11 |
-| 42 | GPT-5.6 Terra | openai | 29.08 |
-| 43 | Gemini 3.1 Flash-Lite | google | 28.85 |
-| 44 | GPT-6.1 Terra | openai | 28.79 |
-| 45 | Solar Pro 4 | upstage | 28.59 |
-| 46 | Qwen3-235B-A22B-Instruct-2507 | qwen | 28.41 |
-| 47 | GPT-6 Astra | openai | 28.33 |
-| 48 | DeepSeek-V4-Flash-Max | deepseek | 28.08 |
-| 49 | o1 | openai | 27.93 |
-| 50 | Qwen3 VL 32B Thinking | qwen | 27.37 |
+| 1 | Qwen3.7 Max | qwen | 44.93 |
+| 2 | Qwen3.7-Plus | qwen | 42.23 |
+| 3 | Qwen3.6 Plus | qwen | 42.14 |
+| 4 | Qwen3.5-397B-A17B | qwen | 39.31 |
+| 5 | Qwen3.5-122B-A10B | qwen | 38.3 |
+| 6 | Claude Sonnet 5.5 | anthropic | 37.95 |
+| 7 | Muse Spark | meta | 36.97 |
+| 8 | Sakana Namazu | sakana | 36.43 |
+| 9 | Qwen3.6-27B | qwen | 36.24 |
+| 10 | Claude Fable 5.2 | anthropic | 35.99 |
+| 11 | Kimi K2.5 | moonshotai | 35.87 |
+| 12 | Qwen3.5-27B | qwen | 35.37 |
+| 13 | Gemini 3 Pro | google | 35.35 |
+| 14 | Seed 1.8 | bytedance | 35.19 |
+| 15 | Nemotron 3 Ultra (550B A55B) | nvidia | 34.67 |
+| 16 | GPT-6.1 Sol | openai | 33.71 |
+| 17 | Qwen3.6-35B-A3B | qwen | 33.5 |
+| 18 | MiniMax M2.1 | minimax | 33.47 |
+| 19 | Qwen3 Max Thinking | qwen | 33.09 |
+| 20 | GPT-5 | openai | 32.52 |
+| 21 | Seed 2.1 Pro | bytedance | 32.36 |
+| 22 | Qwen3-235B-A22B-Thinking-2507 | qwen | 32.29 |
+| 23 | Qwen3.5-35B-A3B | qwen | 32.15 |
+| 24 | DeepSeek-V4-Pro-Max | deepseek | 32.09 |
+| 25 | GPT-5.2 | openai | 32.04 |
+| 26 | Qwen3 VL 235B A22B Thinking | qwen | 32.03 |
+| 27 | GPT-5.6 Sol | openai | 31.79 |
+| 28 | Gemini 3 Flash | google | 31.58 |
+| 29 | GPT-5.1 Thinking | openai | 31.49 |
+| 30 | GPT-5.1 Instant | openai | 31.45 |
+| 31 | GPT-5.1 | openai | 31.43 |
+| 32 | o3 | openai | 31.21 |
+| 33 | Claude Opus 5.5 | anthropic | 30.95 |
+| 34 | Gemini 2.5 Pro Preview 06-05 | google | 30.91 |
+| 35 | ERNIE 5.0 | baidu | 30.86 |
+| 36 | Claude Haiku 5.5 | anthropic | 30.59 |
+| 37 | Seed 2.1 Turbo | bytedance | 30.36 |
+| 38 | GPT OSS 120B | openai | 30.16 |
+| 39 | MiniMax M3 | minimax | 29.49 |
+| 40 | DeepSeek-V4-Flash-0423 | deepseek | 29.21 |
+| 41 | Kimi K2-Thinking-0905 | moonshotai | 29.18 |
+| 42 | Gemini 3.1 Flash-Lite | google | 28.93 |
+| 43 | Solar Pro 4 | upstage | 28.69 |
+| 44 | Qwen3-235B-A22B-Instruct-2507 | qwen | 28.54 |
+| 45 | GPT-5.6 Terra | openai | 28.49 |
+| 46 | GPT-6.1 Terra | openai | 28.31 |
+| 47 | DeepSeek-V4-Flash-Max | deepseek | 28.19 |
+| 48 | o1 | openai | 28.06 |
+| 49 | Qwen3 VL 32B Thinking | qwen | 27.52 |
+| 50 | GPT-6 Astra | openai | 27.45 |
 
 ## LLM Stats 综合榜 · 科学
-- id: `llmstats_rank_science`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=science，方法=trueskill，经 REST 获取）。原始返回 39 条，按模型名去重后 39 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
+- id: `llmstats_rank_science`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=science，方法=trueskill，经 REST 获取）。原始返回 43 条，按模型名去重后 43 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Mythos 5.2 | anthropic | 26.89 |
+| 1 | Claude Mythos 5.2 | anthropic | 27.43 |
 | 2 | GPT-6 Astra | openai | 20.61 |
 | 3 | Nemotron 3 Ultra (550B A55B) | nvidia | 20.2 |
-| 4 | Claude Sonnet 5.5 | anthropic | 18.92 |
-| 5 | Claude Opus 5 | anthropic | 18.75 |
-| 6 | Claude Opus 5.5 | anthropic | 18.35 |
-| 7 | Grok 4.5 | xai | 18.2 |
-| 8 | K2 Horizon 375B-A23B | ifm | 18.18 |
+| 4 | Claude Sonnet 5.5 | anthropic | 19.56 |
+| 5 | Claude Opus 5 | anthropic | 19.52 |
+| 6 | Claude Opus 5.5 | anthropic | 19.08 |
+| 7 | Grok 4.5 | xai | 18.66 |
+| 8 | K2 Horizon 375B-A23B | ifm | 18.24 |
 | 9 | GPT-5.6 Sol | openai | 17.93 |
 | 10 | Seed 2.1 Turbo | bytedance | 17.34 |
-| 11 | Mercury 3 | inceptionlabs | 15.87 |
-| 12 | Muse Spark | meta | 15.49 |
-| 13 | Muse Spark Open | meta | 14.77 |
-| 14 | K2 Horizon 32B | ifm | 14.41 |
+| 11 | Muse Spark Open | meta | 15.95 |
+| 12 | Mercury 3 | inceptionlabs | 15.87 |
+| 13 | Muse Spark | meta | 15.49 |
+| 14 | K2 Horizon 32B | ifm | 14.49 |
 | 15 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 13.89 |
-| 16 | K2 Horizon MoVA 36B-A4B | ifm | 13.74 |
-| 17 | Seed 2.1 Pro | bytedance | 12.41 |
-| 18 | Kimi K3.1 Pro | moonshotai | 11.53 |
-| 19 | Beam 1.0 | reflection | 11.45 |
-| 20 | GPT-5.5 Pro | openai | 10.98 |
-| 21 | GPT-5.6 Terra | openai | 10.82 |
-| 22 | Hy3 | tencent | 9.77 |
-| 23 | Gemini 4 Argon | google | 9.29 |
-| 24 | Claude Haiku 5.5 | anthropic | 9.28 |
-| 25 | Hy4 preview | tencent | 9.07 |
-| 26 | Inkling | thinking-machines | 8.08 |
-| 27 | Gemini 3.8 Flash | google | 7.73 |
-| 28 | GPT-5.5 | openai | 6.11 |
-| 29 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 5.21 |
-| 30 | GPT-Rosalind | openai | 4.4 |
-| 31 | LFM3-1.7B | liquid | 4.01 |
-| 32 | GPT-5.6 Luna | openai | 3.73 |
-| 33 | Claude Fable 5 | anthropic | 2.7 |
-| 34 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 1.85 |
-| 35 | Seed 2.0 Mini | bytedance | 1.83 |
-| 36 | LFM2.5-2.6B | liquid | -2.8 |
-| 37 | Gemini 3.7 Flash | google | -3.58 |
-| 38 | Seed 1.8 | bytedance | -4.05 |
-| 39 | Nemotron Labs Dory 1.0 (4B) | nvidia | -4.16 |
+| 16 | K2 Horizon MoVA 36B-A4B | ifm | 13.83 |
+| 17 | Gemini 4 Neon | google | 13.11 |
+| 18 | Beam 1.0 | reflection | 13.03 |
+| 19 | Qwen4-Max | qwen | 12.82 |
+| 20 | Seed 2.1 Pro | bytedance | 12.41 |
+| 21 | GPT-5.5 Pro | openai | 10.98 |
+| 22 | GPT-5.6 Terra | openai | 10.82 |
+| 23 | Kimi K3.1 Pro | moonshotai | 10.66 |
+| 24 | Inkling | thinking-machines | 10.22 |
+| 25 | Hy3 | tencent | 9.77 |
+| 26 | Claude Haiku 5.5 | anthropic | 9.77 |
+| 27 | Gemini 4 Carbon | google | 8.84 |
+| 28 | Hy4 preview | tencent | 8.36 |
+| 29 | Gemini 3.8 Flash | google | 7.2 |
+| 30 | LFM3-1.7B | liquid | 7.18 |
+| 31 | Gemini 4 Argon | google | 6.29 |
+| 32 | GPT-5.5 | openai | 6.11 |
+| 33 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 5.21 |
+| 34 | GPT-Rosalind | openai | 4.4 |
+| 35 | GPT-5.6 Luna | openai | 3.73 |
+| 36 | Inkling 2 Mini | thinking-machines | 3.36 |
+| 37 | Claude Fable 5 | anthropic | 2.25 |
+| 38 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 1.85 |
+| 39 | Seed 2.0 Mini | bytedance | 1.83 |
+| 40 | LFM2.5-2.6B | liquid | -3.19 |
+| 41 | Gemini 3.7 Flash | google | -3.89 |
+| 42 | Seed 1.8 | bytedance | -4.05 |
+| 43 | Nemotron Labs Dory 1.0 (4B) | nvidia | -4.16 |
 
 ## LLM Stats 综合榜 · 知识
-- id: `llmstats_rank_knowledge`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=knowledge，方法=trueskill，经 REST 获取）。原始返回 39 条，按模型名去重后 37 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- id: `llmstats_rank_knowledge`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=knowledge，方法=trueskill，经 REST 获取）。原始返回 42 条，按模型名去重后 40 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
 | 1 | Nemotron 3 Ultra (550B A55B) | nvidia | 23.69 |
-| 2 | Muse Wonder Full | meta | 21.41 |
-| 3 | Gemini 4 Argon | google | 20.53 |
-| 4 | Gemini 3.8 Flash | google | 18.22 |
-| 5 | Grok 4.5 | xai | 18.2 |
-| 6 | K2 Horizon 375B-A23B | ifm | 18.18 |
-| 7 | Kimi K3.1 Pro | moonshotai | 18.18 |
+| 2 | Muse Wonder Full | meta | 22.18 |
+| 3 | Gemini 4 Argon | google | 18.79 |
+| 4 | Gemini 3.8 Flash | google | 18.64 |
+| 5 | Kimi K3.1 Pro | moonshotai | 18.37 |
+| 6 | Grok 4.5 | xai | 18.35 |
+| 7 | K2 Horizon 375B-A23B | ifm | 18.2 |
 | 8 | Seed 2.1 Pro | bytedance | 17.54 |
-| 9 | Gemini 3.7 Flash | google | 16.2 |
-| 10 | Muse Wonder | meta | 16.04 |
-| 11 | Grok 4.7 | xai | 15.95 |
-| 12 | Mercury 3 | inceptionlabs | 15.87 |
-| 13 | Hy4 preview | tencent | 15.49 |
-| 14 | Muse Spark Open | meta | 14.77 |
-| 15 | K2 Horizon 32B | ifm | 14.41 |
-| 16 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 13.89 |
-| 17 | K2 Horizon MoVA 36B-A4B | ifm | 13.74 |
-| 18 | Seed 2.1 Turbo | bytedance | 12.58 |
-| 19 | Mistral Large 4 | mistral | 11.58 |
-| 20 | IBM Granite 4.2 30B | ibm | 11.54 |
-| 21 | Beam 1.0 | reflection | 11.45 |
-| 22 | LongCat-2.5 | meituan | 8.46 |
-| 23 | Inkling | thinking-machines | 8.08 |
-| 24 | IBM Granite 4.2 8B | ibm | 6.19 |
-| 25 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 5.21 |
-| 26 | Seed 1.8 | bytedance | 4.51 |
-| 27 | Hy3 | tencent | 4.45 |
-| 28 | MiMo-V2.6-Pro | xiaomi | 4.25 |
-| 29 | LFM3-1.7B | liquid | 4.01 |
-| 30 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 1.85 |
-| 31 | Muse Ember | meta | 0.53 |
-| 32 | Qwen3 Max Thinking | qwen | 0.43 |
-| 33 | IBM Granite 4.2 3B | ibm | -1.61 |
-| 34 | MiMo-V2.6-Flash | xiaomi | -2.66 |
-| 35 | LFM2.5-2.6B | liquid | -2.8 |
-| 36 | Seed 2.0 Mini | bytedance | -2.86 |
-| 37 | Nemotron Labs Dory 1.0 (4B) | nvidia | -4.16 |
+| 9 | Muse Wonder | meta | 17.01 |
+| 10 | Gemini 4 Neon | google | 16.71 |
+| 11 | Gemini 3.7 Flash | google | 16.69 |
+| 12 | Grok 4.7 | xai | 16.15 |
+| 13 | Mercury 3 | inceptionlabs | 15.87 |
+| 14 | Hy4 preview | tencent | 15.49 |
+| 15 | Muse Spark Open | meta | 15.19 |
+| 16 | K2 Horizon 32B | ifm | 14.43 |
+| 17 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 13.89 |
+| 18 | Gemini 4 Carbon | google | 13.79 |
+| 19 | K2 Horizon MoVA 36B-A4B | ifm | 13.77 |
+| 20 | Seed 2.1 Turbo | bytedance | 12.58 |
+| 21 | Beam 1.0 | reflection | 12.07 |
+| 22 | Mistral Large 4 | mistral | 11.81 |
+| 23 | IBM Granite 4.2 30B | ibm | 11.54 |
+| 24 | LongCat-2.5 | meituan | 10.4 |
+| 25 | Inkling | thinking-machines | 9.04 |
+| 26 | MiMo-V2.6-Pro | xiaomi | 7.29 |
+| 27 | IBM Granite 4.2 8B | ibm | 6.19 |
+| 28 | LFM3-1.7B | liquid | 5.68 |
+| 29 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 5.21 |
+| 30 | Seed 1.8 | bytedance | 4.51 |
+| 31 | Hy3 | tencent | 4.45 |
+| 32 | MiMo-V2.6-Flash | xiaomi | 3.43 |
+| 33 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 1.85 |
+| 34 | Inkling 2 Mini | thinking-machines | 1.36 |
+| 35 | Muse Ember | meta | 0.73 |
+| 36 | Qwen3 Max Thinking | qwen | 0.51 |
+| 37 | IBM Granite 4.2 3B | ibm | -1.61 |
+| 38 | Seed 2.0 Mini | bytedance | -2.86 |
+| 39 | Nemotron Labs Dory 1.0 (4B) | nvidia | -4.16 |
+| 40 | LFM2.5-2.6B | liquid | -4.44 |
 
 ## LLM Stats 综合榜 · 安全与对齐
-- id: `llmstats_rank_safety`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_safety`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=safety，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Gemini 4 Carbon | google | 32.68 |
-| 2 | GPT-6 Astra | openai | 30.65 |
-| 3 | GPT-5.6 Sol | openai | 27.4 |
-| 4 | MiMo-V2.6-Pro | xiaomi | 24.55 |
-| 5 | Kimi K3.1 Pro | moonshotai | 23.7 |
-| 6 | GPT-6 Cyber | openai | 23.38 |
-| 7 | DeepSeek-V4.1-Flash | deepseek | 22.97 |
-| 8 | Claude Fable 5 | anthropic | 22.63 |
-| 9 | GLM-5.3 | zai-org | 22.13 |
-| 10 | GPT-5.6 Terra | openai | 21.93 |
-| 11 | Claude Mythos Preview | anthropic | 19.79 |
-| 12 | Gemini 3.8 Flash Cyber | google | 18.66 |
-| 13 | DeepSeek-V4-Pro-0813 | deepseek | 17.79 |
-| 14 | Gemini 3.5 Flash Cyber | google | 16.66 |
-| 15 | Gemini 4 Argon | google | 15.09 |
-| 16 | Mistral Large 4 | mistral | 14.59 |
-| 17 | GPT-5.6 Luna | openai | 14.59 |
-| 18 | MiniMax M3.1 Flash | minimax | 14.51 |
-| 19 | Gemini 1.5 Pro | google | 13.8 |
-| 20 | Qwen3.8 Omni Flash | qwen | 13.8 |
-| 21 | MiMo-V2.6-Flash | xiaomi | 13.77 |
-| 22 | GPT-5.5 | openai | 12.39 |
-| 23 | SWE-2 Flash | cognition | 12.18 |
-| 24 | LFM3-VL-2B | liquid | 12.05 |
-| 25 | LFM2.5-VL-3B | liquid | 12.05 |
-| 26 | GPT-5.3 Codex | openai | 11.46 |
-| 27 | Grok 4.7 | xai | 11.32 |
-| 28 | Claude Opus 4.8 | anthropic | 10.22 |
-| 29 | Inkling | thinking-machines | 9.89 |
-| 30 | Gemini 1.5 Flash | google | 9.89 |
-| 31 | Granite 3.3 8B Instruct | ibm | 9.56 |
-| 32 | Granite 3.3 8B Base | ibm | 9.56 |
-| 33 | Hy4 preview | tencent | 9.08 |
-| 34 | Claude Opus 4.6 | anthropic | 8.87 |
-| 35 | DeepSeek-V4-Flash-0731 | deepseek | 7.89 |
-| 36 | Phi-3.5-vision-instruct | microsoft | 6.41 |
-| 37 | Claude Haiku 4.5 | anthropic | 6.33 |
-| 38 | Shieldstral 1.0 (3B) | mistral | 5.27 |
-| 39 | Inkling-Small | thinking-machines | 5.27 |
-| 40 | Claude Opus 4.7 | anthropic | 5.19 |
-| 41 | Seed 2.1 Pro | bytedance | 3.58 |
-| 42 | GLM-5.1 | zai-org | 1.61 |
-| 43 | IBM Granite 4.0 Tiny Preview | ibm | -0.24 |
-| 44 | Grok-4.1 Thinking | xai | -0.51 |
-| 45 | Seed 2.1 Turbo | bytedance | -1.12 |
-| 46 | Phi-4-multimodal-instruct | microsoft | -1.51 |
-| 47 | o1-mini | openai | -1.52 |
-| 48 | Gemini 1.5 Flash 8B | google | -2.07 |
-| 49 | Qwen2.5-Omni-7B | qwen | -2.07 |
-| 50 | Kimi K2.5 | moonshotai | -6.29 |
+| 1 | Gemini 4 Carbon | google | 30.66 |
+| 2 | GPT-6.2 Sol | openai | 28.86 |
+| 3 | GPT-6 Astra | openai | 27.69 |
+| 4 | Gemini 4 Neon | google | 27.14 |
+| 5 | GPT-6.2 Astra | openai | 26.59 |
+| 6 | GPT-5.6 Sol | openai | 25.88 |
+| 7 | MiMo-V2.6-Pro | xiaomi | 23.53 |
+| 8 | GPT-6 Cyber | openai | 23.43 |
+| 9 | DeepSeek-V4.1-Flash | deepseek | 22.09 |
+| 10 | Kimi K3.1 Pro | moonshotai | 22.0 |
+| 11 | GPT-5.6 Terra | openai | 21.14 |
+| 12 | GLM-5.3 | zai-org | 20.77 |
+| 13 | Claude Fable 5 | anthropic | 20.3 |
+| 14 | Claude Mythos Preview | anthropic | 19.79 |
+| 15 | Gemini 3.8 Flash Cyber | google | 18.55 |
+| 16 | DeepSeek-V4-Pro-0813 | deepseek | 17.79 |
+| 17 | Gemini 3.5 Flash Cyber | google | 16.66 |
+| 18 | Gemini 4 Argon | google | 15.0 |
+| 19 | Mistral Large 4 | mistral | 14.59 |
+| 20 | MiniMax M3.1 Flash | minimax | 14.51 |
+| 21 | Gemini 1.5 Pro | google | 13.8 |
+| 22 | Qwen3.8 Omni Flash | qwen | 13.8 |
+| 23 | GPT-5.6 Luna | openai | 13.71 |
+| 24 | MiMo-V2.6-Flash | xiaomi | 12.94 |
+| 25 | GPT-5.5 | openai | 12.39 |
+| 26 | LFM2.5-VL-3B | liquid | 12.05 |
+| 27 | LFM3-VL-2B | liquid | 12.05 |
+| 28 | SWE-2 Flash | cognition | 11.55 |
+| 29 | GPT-5.3 Codex | openai | 11.46 |
+| 30 | Grok 4.7 | xai | 11.32 |
+| 31 | Claude Opus 4.8 | anthropic | 10.22 |
+| 32 | Gemini 1.5 Flash | google | 9.89 |
+| 33 | Inkling | thinking-machines | 9.89 |
+| 34 | Granite 3.3 8B Base | ibm | 9.56 |
+| 35 | Granite 3.3 8B Instruct | ibm | 9.56 |
+| 36 | Hy4 preview | tencent | 9.08 |
+| 37 | Claude Opus 4.6 | anthropic | 8.87 |
+| 38 | DeepSeek-V4-Flash-0731 | deepseek | 7.89 |
+| 39 | Phi-3.5-vision-instruct | microsoft | 6.41 |
+| 40 | Claude Haiku 4.5 | anthropic | 6.33 |
+| 41 | Inkling-Small | thinking-machines | 5.27 |
+| 42 | Shieldstral 1.0 (3B) | mistral | 5.27 |
+| 43 | Claude Opus 4.7 | anthropic | 5.19 |
+| 44 | Seed 2.1 Pro | bytedance | 3.58 |
+| 45 | GLM-5.1 | zai-org | 1.61 |
+| 46 | IBM Granite 4.0 Tiny Preview | ibm | -0.24 |
+| 47 | Grok-4.1 Thinking | xai | -0.51 |
+| 48 | Seed 2.1 Turbo | bytedance | -1.12 |
+| 49 | Phi-4-multimodal-instruct | microsoft | -1.51 |
+| 50 | o1-mini | openai | -1.52 |
 
 ## LLM Stats 综合榜 · 检索与联网
-- id: `llmstats_rank_search`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_search`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=search，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-text｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Kimi K3.1 Pro | moonshotai | 34.1 |
-| 2 | Kimi K3 | moonshotai | 33.8 |
-| 3 | LongCat-2.5 | meituan | 32.84 |
-| 4 | GPT-6 Astra | openai | 31.72 |
-| 5 | Claude Opus 5 | anthropic | 29.91 |
-| 6 | ERNIE 5.5 Flash Preview | baidu | 29.81 |
-| 7 | GPT-5.6 Sol | openai | 29.14 |
-| 8 | Inkling 2 Small | thinking-machines | 28.42 |
-| 9 | GPT-5.5 Pro | openai | 27.74 |
-| 10 | GPT-5.6 Terra | openai | 27.1 |
-| 11 | Claude Opus 4.8 | anthropic | 26.91 |
-| 12 | Kimi K2.6 | moonshotai | 26.01 |
-| 13 | Claude Mythos Preview | anthropic | 25.88 |
-| 14 | Hy4 preview | tencent | 25.85 |
-| 15 | Claude Opus 4.6 | anthropic | 25.21 |
-| 16 | Hy3 | tencent | 25.2 |
-| 17 | Seed 2.1 Pro | bytedance | 24.74 |
-| 18 | Gemini 3.1 Pro | google | 24.19 |
-| 19 | Seed 2.1 Turbo | bytedance | 23.66 |
-| 20 | Claude Sonnet 5 | anthropic | 23.13 |
-| 21 | Mistral Large 4 | mistral | 22.61 |
-| 22 | Qwen3.8 Max | qwen | 22.28 |
-| 23 | GPT-5.5 | openai | 22.1 |
-| 24 | Kimi K2.5 | moonshotai | 21.23 |
-| 25 | MiniMax M3 | minimax | 21.1 |
-| 26 | DeepSeek-V4-Pro-Max | deepseek | 19.63 |
-| 27 | GPT-5.6 Luna | openai | 19.15 |
-| 28 | GPT-5.4 | openai | 18.67 |
-| 29 | Muse Spark 1.3 | meta | 18.66 |
-| 30 | GLM-5.1 | zai-org | 18.34 |
-| 31 | Beam 1.0 | reflection | 18.22 |
-| 32 | Claude Opus 4.7 | anthropic | 18.2 |
-| 33 | Seed 1.8 | bytedance | 17.95 |
-| 34 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 17.87 |
-| 35 | Qwen3.5-397B-A17B | qwen | 17.79 |
-| 36 | GPT-5.2 Pro | openai | 17.4 |
-| 37 | MiMo-V2-Pro | xiaomi | 17.26 |
-| 38 | Inkling-Small | thinking-machines | 16.93 |
-| 39 | Gemma 2 27B | google | 16.67 |
-| 40 | Seed 2.0 Pro | bytedance | 16.47 |
-| 41 | Qwen3.6 Plus | qwen | 15.9 |
-| 42 | Ling 3.0 Flash | inclusionai | 15.69 |
-| 43 | MiniMax M2.5 | minimax | 15.54 |
-| 44 | GLM-5 | zai-org | 15.08 |
-| 45 | Kimi K2-Thinking-0905 | moonshotai | 14.8 |
-| 46 | Qwen3.5-122B-A10B | qwen | 14.27 |
-| 47 | Claude Sonnet 4.6 | anthropic | 14.16 |
-| 48 | GPT-5.2 | openai | 13.98 |
+| 1 | Kimi K3.1 Pro | moonshotai | 34.24 |
+| 2 | Kimi K3 | moonshotai | 34.04 |
+| 3 | LongCat-2.5 | meituan | 32.98 |
+| 4 | GPT-6 Astra | openai | 31.87 |
+| 5 | Claude Opus 5 | anthropic | 30.07 |
+| 6 | ERNIE 5.5 Flash Preview | baidu | 29.95 |
+| 7 | GPT-5.6 Sol | openai | 29.29 |
+| 8 | Inkling 2 Small | thinking-machines | 28.58 |
+| 9 | GPT-5.5 Pro | openai | 27.9 |
+| 10 | GPT-5.6 Terra | openai | 27.26 |
+| 11 | Claude Opus 4.8 | anthropic | 27.23 |
+| 12 | Claude Mythos Preview | anthropic | 26.05 |
+| 13 | Hy4 preview | tencent | 25.88 |
+| 14 | Kimi K2.6 | moonshotai | 25.82 |
+| 15 | Claude Opus 4.6 | anthropic | 25.57 |
+| 16 | Hy3 | tencent | 25.45 |
+| 17 | Seed 2.1 Pro | bytedance | 24.92 |
+| 18 | Gemini 3.1 Pro | google | 24.37 |
+| 19 | Seed 2.1 Turbo | bytedance | 23.84 |
+| 20 | Claude Sonnet 5 | anthropic | 23.31 |
+| 21 | Mistral Large 4 | mistral | 22.8 |
+| 22 | GPT-5.5 | openai | 22.29 |
+| 23 | Qwen3.8 Max | qwen | 22.24 |
+| 24 | MiniMax M3 | minimax | 21.23 |
+| 25 | Kimi K2.5 | moonshotai | 20.97 |
+| 26 | Inkling 2 Mini | thinking-machines | 20.86 |
+| 27 | DeepSeek-V4-Pro-Max | deepseek | 19.83 |
+| 28 | GPT-5.6 Luna | openai | 19.35 |
+| 29 | Muse Spark 1.3 | meta | 19.27 |
+| 30 | GPT-5.4 | openai | 18.88 |
+| 31 | GLM-5.1 | zai-org | 18.54 |
+| 32 | Claude Opus 4.7 | anthropic | 18.4 |
+| 33 | MiMo-V2-Pro | xiaomi | 17.97 |
+| 34 | Beam 1.0 | reflection | 17.86 |
+| 35 | Seed 1.8 | bytedance | 17.76 |
+| 36 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 17.61 |
+| 37 | Qwen3.5-397B-A17B | qwen | 17.61 |
+| 38 | GPT-5.2 Pro | openai | 17.15 |
+| 39 | Inkling-Small | thinking-machines | 16.69 |
+| 40 | Gemma 2 27B | google | 16.67 |
+| 41 | Seed 2.0 Pro | bytedance | 16.23 |
+| 42 | Qwen3.6 Plus | qwen | 15.81 |
+| 43 | Ling 3.0 Flash | inclusionai | 15.52 |
+| 44 | MiniMax M2.5 | minimax | 15.31 |
+| 45 | GLM-5 | zai-org | 14.85 |
+| 46 | Kimi K2-Thinking-0905 | moonshotai | 14.63 |
+| 47 | Qwen3.5-122B-A10B | qwen | 14.09 |
+| 48 | Claude Sonnet 4.6 | anthropic | 13.94 |
 | 49 | Mistral NeMo Instruct | mistral | 13.84 |
-| 50 | DeepSeek-V4-Flash-Max | deepseek | 13.7 |
+| 50 | GPT-5.2 | openai | 13.8 |
 
 ## LLM Stats 综合榜 · 空间推理
-- id: `llmstats_rank_spatial_reasoning`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_spatial_reasoning`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=spatial_reasoning，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | GPT-6 Astra | openai | 36.55 |
-| 2 | Qwen3.8 Max | qwen | 32.99 |
+| 1 | GPT-6 Astra | openai | 37.06 |
+| 2 | Qwen3.8 Max | qwen | 33.14 |
 | 3 | Qwen3.8-Flash-Next | qwen | 31.69 |
 | 4 | Qwen3.8 Flash | qwen | 31.67 |
-| 5 | Qwen3.7-Plus | qwen | 30.67 |
-| 6 | Seed 2.1 Pro | bytedance | 28.8 |
-| 7 | GPT-5.6 Sol | openai | 28.62 |
-| 8 | Claude Opus 4.8 | anthropic | 28.16 |
-| 9 | GPT-5.5 | openai | 28.15 |
-| 10 | Gemini 4 Argon | google | 27.97 |
-| 11 | Qwen3.6-27B | qwen | 27.93 |
-| 12 | Qwen3.6 Plus | qwen | 27.79 |
-| 13 | Claude Opus 4.6 | anthropic | 27.04 |
-| 14 | Gemini 4 Carbon | google | 26.95 |
-| 15 | Qwen3.5-122B-A10B | qwen | 26.48 |
-| 16 | GPT-5.2 | openai | 26.37 |
-| 17 | Qwen3.5-27B | qwen | 26.11 |
-| 18 | Seed 2.1 Turbo | bytedance | 26.08 |
-| 19 | Seed 1.8 | bytedance | 25.86 |
-| 20 | Muse Spark | meta | 25.72 |
-| 21 | GPT-5.4 | openai | 25.52 |
-| 22 | Qwen3.7 Max | qwen | 25.22 |
-| 23 | Gemini 3.1 Pro | google | 25.12 |
-| 24 | Qwen3.8-27B | qwen | 24.66 |
-| 25 | Qwen3.5-35B-A3B | qwen | 24.29 |
-| 26 | GPT-5.2 Pro | openai | 23.94 |
-| 27 | Qwen3.6-35B-A3B | qwen | 23.67 |
-| 28 | GPT-5.6 Terra | openai | 22.97 |
-| 29 | Gemini 3.5 Flash | google | 22.63 |
-| 30 | Qwen3 VL 235B A22B Thinking | qwen | 22.05 |
-| 31 | GLM-5.3-Flash | zai-org | 22.03 |
-| 32 | GPT-5.6 Luna | openai | 21.15 |
-| 33 | Claude Mythos Preview | anthropic | 21.13 |
-| 34 | Qwen3.5-397B-A17B | qwen | 20.8 |
-| 35 | o3 | openai | 20.61 |
-| 36 | Claude Sonnet 4.6 | anthropic | 20.6 |
-| 37 | Muse Glimmer-30B | meta | 20.26 |
-| 38 | Gemini 3 Pro | google | 19.9 |
-| 39 | Inkling-Small | thinking-machines | 19.88 |
-| 40 | Gemini 3 Flash | google | 19.1 |
-| 41 | Qwen3 VL 235B A22B Instruct | qwen | 19.06 |
-| 42 | Seed 2.0 Mini | bytedance | 19.05 |
-| 43 | Qwen3 VL 32B Thinking | qwen | 18.75 |
-| 44 | Qwen3 VL 32B Instruct | qwen | 17.35 |
-| 45 | LFM3-VL-2B | liquid | 16.62 |
-| 46 | Qwen3-235B-A22B-Thinking-2507 | qwen | 16.29 |
-| 47 | Qwen2-VL-72B-Instruct | qwen | 16.15 |
-| 48 | Claude Opus 4.5 | anthropic | 15.61 |
-| 49 | Qwen3 VL 30B A3B Instruct | qwen | 15.42 |
-| 50 | Qwen3 VL 30B A3B Thinking | qwen | 15.27 |
+| 5 | Qwen3.7-Plus | qwen | 30.77 |
+| 6 | Seed 2.1 Pro | bytedance | 28.77 |
+| 7 | GPT-5.5 | openai | 28.58 |
+| 8 | Claude Opus 4.8 | anthropic | 28.12 |
+| 9 | Qwen3.6-27B | qwen | 27.87 |
+| 10 | Qwen3.6 Plus | qwen | 27.69 |
+| 11 | Gemini 4 Argon | google | 27.21 |
+| 12 | Claude Opus 4.6 | anthropic | 27.19 |
+| 13 | GPT-5.6 Sol | openai | 27.15 |
+| 14 | GPT-5.2 | openai | 27.1 |
+| 15 | Gemini 4 Carbon | google | 26.83 |
+| 16 | Qwen3.5-122B-A10B | qwen | 26.37 |
+| 17 | Seed 2.1 Turbo | bytedance | 26.06 |
+| 18 | GPT-5.4 | openai | 26.01 |
+| 19 | Qwen3.5-27B | qwen | 26.0 |
+| 20 | Muse Spark | meta | 25.75 |
+| 21 | Seed 1.8 | bytedance | 25.75 |
+| 22 | Gemini 3.1 Pro | google | 25.68 |
+| 23 | Gemini 4 Neon | google | 25.26 |
+| 24 | Qwen3.7 Max | qwen | 25.19 |
+| 25 | GPT-5.2 Pro | openai | 24.82 |
+| 26 | Qwen3.8-27B | qwen | 24.66 |
+| 27 | Inkling 2 Mini | thinking-machines | 24.46 |
+| 28 | Qwen3.5-35B-A3B | qwen | 24.19 |
+| 29 | Qwen3.6-35B-A3B | qwen | 23.61 |
+| 30 | Gemini 3.5 Flash | google | 23.25 |
+| 31 | GPT-5.6 Terra | openai | 22.16 |
+| 32 | Qwen3 VL 235B A22B Thinking | qwen | 21.98 |
+| 33 | GLM-5.3-Flash | zai-org | 21.96 |
+| 34 | Claude Sonnet 4.6 | anthropic | 21.28 |
+| 35 | o3 | openai | 20.95 |
+| 36 | Qwen3.5-397B-A17B | qwen | 20.73 |
+| 37 | Claude Mythos Preview | anthropic | 20.38 |
+| 38 | GPT-5.6 Luna | openai | 20.19 |
+| 39 | Muse Glimmer-30B | meta | 19.86 |
+| 40 | Inkling-Small | thinking-machines | 19.64 |
+| 41 | Gemini 3 Pro | google | 19.52 |
+| 42 | Seed 2.0 Mini | bytedance | 19.06 |
+| 43 | Qwen3 VL 235B A22B Instruct | qwen | 18.98 |
+| 44 | Gemini 3 Flash | google | 18.81 |
+| 45 | Qwen3 VL 32B Thinking | qwen | 18.7 |
+| 46 | Qwen3 VL 32B Instruct | qwen | 17.3 |
+| 47 | LFM3-VL-2B | liquid | 16.57 |
+| 48 | Qwen3-235B-A22B-Thinking-2507 | qwen | 16.23 |
+| 49 | Qwen2-VL-72B-Instruct | qwen | 16.12 |
+| 50 | Claude Opus 4.5 | anthropic | 15.42 |
 
 ## LLM Stats 综合榜 · 视频理解
-- id: `llmstats_rank_video`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_video`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=video，方法=trueskill，经 REST 获取）。原始返回 35 条，按模型名去重后 35 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1161,182 +1168,182 @@
 | 28 | Qwen3 VL 8B Thinking | qwen | 8.27 |
 | 29 | Qwen3 VL 4B Thinking | qwen | 7.98 |
 | 30 | Qwen2.5 VL 7B Instruct | qwen | 6.33 |
-| 31 | Nova 2 Pro | amazon | 4.58 |
-| 32 | Nova 2 Omni | amazon | 4.58 |
+| 31 | Nova 2 Omni | amazon | 4.58 |
+| 32 | Nova 2 Pro | amazon | 4.58 |
 | 33 | Qwen3 VL 4B Instruct | qwen | 3.55 |
 | 34 | LFM3-VL-2B | liquid | 3.38 |
 | 35 | Qwen3 VL 8B Instruct | qwen | 2.83 |
 
 ## LLM Stats 综合榜 · 生物学
-- id: `llmstats_rank_biology`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=biology，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
+- id: `llmstats_rank_biology`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=biology，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Gemini 3.1 Pro | google | 41.51 |
-| 2 | GPT-6 Astra | openai | 40.81 |
-| 3 | GPT-5.6 Sol | openai | 39.77 |
-| 4 | Claude Mythos Preview | anthropic | 39.74 |
-| 5 | Claude Opus 4.7 | anthropic | 38.24 |
-| 6 | GPT-5.5 | openai | 37.81 |
-| 7 | Claude Opus 4.8 | anthropic | 37.71 |
-| 8 | Qwen3.7 Max | qwen | 37.4 |
-| 9 | Kimi K3 | moonshotai | 37.27 |
-| 10 | GPT-5.2 Pro | openai | 36.75 |
-| 11 | Inkling 2 Small | thinking-machines | 36.38 |
-| 12 | Grok 4.5 | xai | 36.25 |
-| 13 | GPT-5.6 Terra | openai | 35.91 |
-| 14 | Kimi K3.1 Pro | moonshotai | 35.64 |
-| 15 | Muse Spark Open | meta | 35.54 |
-| 16 | GPT-5.4 | openai | 35.45 |
-| 17 | Mistral Large 4 | mistral | 35.42 |
-| 18 | Kimi K2.6 | moonshotai | 35.32 |
-| 19 | Qwen3.8 Max | qwen | 35.0 |
-| 20 | Qwen3.7-Plus | qwen | 34.75 |
-| 21 | GPT-5.2 | openai | 34.56 |
-| 22 | Beam 1.0 | reflection | 34.55 |
-| 23 | GPT-5.6 Luna | openai | 34.3 |
-| 24 | Seed 2.1 Pro | bytedance | 34.16 |
-| 25 | Gemini 3 Pro | google | 34.06 |
-| 26 | Qwen3.8-Flash-Next | qwen | 33.84 |
-| 27 | Qwen3.8 Flash | qwen | 33.65 |
-| 28 | Claude Opus 4.6 | anthropic | 33.44 |
-| 29 | Claude Mythos 5.2 | anthropic | 33.27 |
-| 30 | GLM-5.2 | zai-org | 33.04 |
-| 31 | Inkling-Small | thinking-machines | 32.95 |
-| 32 | DeepSeek-V4.1-Flash | deepseek | 32.65 |
-| 33 | Hy4 preview | tencent | 32.24 |
-| 34 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 32.23 |
-| 35 | Kimi K2.5 | moonshotai | 32.23 |
-| 36 | Qwen3.6 Plus | qwen | 32.12 |
-| 37 | Particle-1 | particle-ai | 31.9 |
-| 38 | Hy3 | tencent | 31.69 |
-| 39 | Gemini 3 Flash | google | 31.48 |
-| 40 | DeepSeek-V4-Pro-Max | deepseek | 31.37 |
-| 41 | Claude Sonnet 4.6 | anthropic | 30.99 |
-| 42 | Seed 2.1 Turbo | bytedance | 30.9 |
-| 43 | Muse Spark | meta | 30.48 |
-| 44 | Mercury 3 | inceptionlabs | 30.11 |
-| 45 | Nemotron 3 Ultra (550B A55B) | nvidia | 30.0 |
-| 46 | GPT-5.1 Thinking | openai | 29.96 |
-| 47 | Qwen3.8-27B | qwen | 29.75 |
-| 48 | GPT-5.1 Instant | openai | 29.72 |
-| 49 | Solar Pro 4 | upstage | 29.62 |
-| 50 | GPT-5.4 mini | openai | 29.61 |
+| 1 | Gemini 3.1 Pro | google | 41.01 |
+| 2 | GPT-6.2 Astra | openai | 40.68 |
+| 3 | GPT-6.2 Sol | openai | 39.65 |
+| 4 | GPT-6 Astra | openai | 39.61 |
+| 5 | GPT-5.6 Sol | openai | 38.9 |
+| 6 | Claude Mythos Preview | anthropic | 38.83 |
+| 7 | Claude Opus 4.7 | anthropic | 37.64 |
+| 8 | GPT-5.5 | openai | 37.31 |
+| 9 | Claude Opus 4.8 | anthropic | 37.19 |
+| 10 | Qwen3.7 Max | qwen | 37.15 |
+| 11 | Kimi K3 | moonshotai | 36.81 |
+| 12 | GPT-5.2 Pro | openai | 36.33 |
+| 13 | Inkling 2 Small | thinking-machines | 36.01 |
+| 14 | Grok 4.5 | xai | 35.86 |
+| 15 | GPT-5.6 Terra | openai | 35.56 |
+| 16 | Muse Spark Open | meta | 35.36 |
+| 17 | Mistral Large 4 | mistral | 35.25 |
+| 18 | Kimi K2.6 | moonshotai | 35.12 |
+| 19 | GPT-5.4 | openai | 35.12 |
+| 20 | Qwen3.8 Max | qwen | 34.68 |
+| 21 | Qwen3.7-Plus | qwen | 34.57 |
+| 22 | Kimi K3.1 Pro | moonshotai | 34.37 |
+| 23 | Beam 1.0 | reflection | 34.36 |
+| 24 | GPT-5.2 | openai | 34.26 |
+| 25 | GPT-5.6 Luna | openai | 34.02 |
+| 26 | Seed 2.1 Pro | bytedance | 33.99 |
+| 27 | Gemini 3 Pro | google | 33.8 |
+| 28 | Qwen3.8-Flash-Next | qwen | 33.59 |
+| 29 | Qwen3.8 Flash | qwen | 33.4 |
+| 30 | Claude Opus 4.6 | anthropic | 33.2 |
+| 31 | Claude Mythos 5.2 | anthropic | 32.88 |
+| 32 | GLM-5.2 | zai-org | 32.81 |
+| 33 | Inkling-Small | thinking-machines | 32.79 |
+| 34 | DeepSeek-V4.1-Flash | deepseek | 32.42 |
+| 35 | Kimi K2.5 | moonshotai | 32.09 |
+| 36 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 32.07 |
+| 37 | Qwen3.6 Plus | qwen | 31.93 |
+| 38 | Particle-1 | particle-ai | 31.71 |
+| 39 | Hy3 | tencent | 31.49 |
+| 40 | Hy4 preview | tencent | 31.31 |
+| 41 | Gemini 3 Flash | google | 31.28 |
+| 42 | DeepSeek-V4-Pro-Max | deepseek | 31.18 |
+| 43 | Claude Sonnet 4.6 | anthropic | 30.82 |
+| 44 | Seed 2.1 Turbo | bytedance | 30.74 |
+| 45 | Muse Spark | meta | 30.31 |
+| 46 | Mercury 3 | inceptionlabs | 29.95 |
+| 47 | Nemotron 3 Ultra (550B A55B) | nvidia | 29.88 |
+| 48 | GPT-5.1 Thinking | openai | 29.82 |
+| 49 | Qwen3.8-27B | qwen | 29.59 |
+| 50 | GPT-5.1 Instant | openai | 29.58 |
 
 ## LLM Stats 综合榜 · 物理学
-- id: `llmstats_rank_physics`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=physics，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench｜内容未变（沿用上次 as_of）
+- id: `llmstats_rank_physics`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=physics，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Gemini 3.1 Pro | google | 41.51 |
-| 2 | Qwen3.7 Max | qwen | 41.33 |
-| 3 | GPT-6 Astra | openai | 40.81 |
-| 4 | GPT-5.6 Sol | openai | 39.77 |
-| 5 | Claude Mythos Preview | anthropic | 39.74 |
-| 6 | Gemini 3 Pro | google | 39.37 |
-| 7 | Qwen3.7-Plus | qwen | 38.34 |
-| 8 | Kimi K3.1 Pro | moonshotai | 38.32 |
-| 9 | Claude Opus 4.7 | anthropic | 38.24 |
-| 10 | GPT-5.5 | openai | 37.81 |
-| 11 | Claude Opus 4.8 | anthropic | 37.71 |
-| 12 | Qwen3.6 Plus | qwen | 37.58 |
-| 13 | Kimi K3 | moonshotai | 37.27 |
-| 14 | Seed 2.1 Pro | bytedance | 37.26 |
-| 15 | Gemini 3 Flash | google | 36.76 |
-| 16 | GPT-5.2 Pro | openai | 36.75 |
-| 17 | Inkling 2 Small | thinking-machines | 36.38 |
-| 18 | Grok 4.5 | xai | 36.25 |
-| 19 | GPT-5.6 Terra | openai | 35.91 |
-| 20 | Muse Spark Open | meta | 35.54 |
-| 21 | GPT-5.4 | openai | 35.45 |
-| 22 | Mistral Large 4 | mistral | 35.42 |
-| 23 | Kimi K2.6 | moonshotai | 35.32 |
-| 24 | Qwen3.8 Max | qwen | 35.0 |
-| 25 | Qwen3.5-397B-A17B | qwen | 34.97 |
-| 26 | GPT-5.2 | openai | 34.56 |
-| 27 | Beam 1.0 | reflection | 34.55 |
-| 28 | Hy4 preview | tencent | 34.48 |
-| 29 | GPT-5.6 Luna | openai | 34.3 |
-| 30 | Seed 2.1 Turbo | bytedance | 34.04 |
-| 31 | Qwen3.8-Flash-Next | qwen | 33.84 |
-| 32 | Qwen3.8 Flash | qwen | 33.65 |
-| 33 | Claude Opus 4.6 | anthropic | 33.44 |
-| 34 | GLM-5.2 | zai-org | 33.04 |
-| 35 | Inkling-Small | thinking-machines | 32.95 |
-| 36 | Hy3 | tencent | 32.89 |
-| 37 | DeepSeek-V4.1-Flash | deepseek | 32.65 |
-| 38 | Kimi K2.5 | moonshotai | 32.23 |
-| 39 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 32.23 |
-| 40 | Particle-1 | particle-ai | 31.9 |
-| 41 | Qwen3.5-122B-A10B | qwen | 31.57 |
-| 42 | DeepSeek-V4-Pro-Max | deepseek | 31.37 |
-| 43 | Qwen3.6-27B | qwen | 31.22 |
-| 44 | Claude Sonnet 4.6 | anthropic | 30.99 |
-| 45 | Muse Spark | meta | 30.48 |
-| 46 | Qwen3 Max Thinking | qwen | 30.24 |
-| 47 | Mercury 3 | inceptionlabs | 30.11 |
-| 48 | Nemotron 3 Ultra (550B A55B) | nvidia | 30.0 |
-| 49 | GPT-5.1 Thinking | openai | 29.96 |
-| 50 | Qwen3.8-27B | qwen | 29.75 |
+| 1 | Qwen3.7 Max | qwen | 41.11 |
+| 2 | Gemini 3.1 Pro | google | 41.01 |
+| 3 | GPT-6.2 Astra | openai | 40.68 |
+| 4 | GPT-6.2 Sol | openai | 39.65 |
+| 5 | GPT-6 Astra | openai | 39.61 |
+| 6 | Gemini 3 Pro | google | 39.14 |
+| 7 | GPT-5.6 Sol | openai | 38.9 |
+| 8 | Claude Mythos Preview | anthropic | 38.83 |
+| 9 | Qwen3.7-Plus | qwen | 38.17 |
+| 10 | Kimi K3.1 Pro | moonshotai | 37.73 |
+| 11 | Claude Opus 4.7 | anthropic | 37.64 |
+| 12 | Qwen3.6 Plus | qwen | 37.41 |
+| 13 | GPT-5.5 | openai | 37.31 |
+| 14 | Claude Opus 4.8 | anthropic | 37.19 |
+| 15 | Seed 2.1 Pro | bytedance | 37.1 |
+| 16 | Kimi K3 | moonshotai | 36.81 |
+| 17 | Gemini 3 Flash | google | 36.56 |
+| 18 | GPT-5.2 Pro | openai | 36.33 |
+| 19 | Inkling 2 Small | thinking-machines | 36.01 |
+| 20 | Grok 4.5 | xai | 35.86 |
+| 21 | GPT-5.6 Terra | openai | 35.56 |
+| 22 | Muse Spark Open | meta | 35.36 |
+| 23 | Mistral Large 4 | mistral | 35.25 |
+| 24 | Kimi K2.6 | moonshotai | 35.12 |
+| 25 | GPT-5.4 | openai | 35.12 |
+| 26 | Qwen3.5-397B-A17B | qwen | 34.83 |
+| 27 | Qwen3.8 Max | qwen | 34.68 |
+| 28 | Beam 1.0 | reflection | 34.36 |
+| 29 | GPT-5.2 | openai | 34.26 |
+| 30 | Hy4 preview | tencent | 34.2 |
+| 31 | GPT-5.6 Luna | openai | 34.02 |
+| 32 | Seed 2.1 Turbo | bytedance | 33.91 |
+| 33 | Qwen3.8-Flash-Next | qwen | 33.59 |
+| 34 | Qwen3.8 Flash | qwen | 33.4 |
+| 35 | Claude Opus 4.6 | anthropic | 33.2 |
+| 36 | GLM-5.2 | zai-org | 32.81 |
+| 37 | Inkling-Small | thinking-machines | 32.79 |
+| 38 | Hy3 | tencent | 32.71 |
+| 39 | DeepSeek-V4.1-Flash | deepseek | 32.42 |
+| 40 | Kimi K2.5 | moonshotai | 32.09 |
+| 41 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 32.07 |
+| 42 | Particle-1 | particle-ai | 31.71 |
+| 43 | Qwen3.5-122B-A10B | qwen | 31.45 |
+| 44 | DeepSeek-V4-Pro-Max | deepseek | 31.18 |
+| 45 | Qwen3.6-27B | qwen | 31.1 |
+| 46 | Claude Sonnet 4.6 | anthropic | 30.82 |
+| 47 | Muse Spark | meta | 30.31 |
+| 48 | Qwen3 Max Thinking | qwen | 30.13 |
+| 49 | Mercury 3 | inceptionlabs | 29.95 |
+| 50 | Nemotron 3 Ultra (550B A55B) | nvidia | 29.88 |
 
 ## LLM Stats 综合榜 · 结构化输出
-- id: `llmstats_rank_structured_output`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_structured_output`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=structured_output，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 official-bench。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | LFM3-1.7B | liquid | 34.35 |
-| 2 | Qwen3.6 Plus | qwen | 33.17 |
-| 3 | Qwen3.7-Plus | qwen | 32.41 |
-| 4 | Qwen3.5-397B-A17B | qwen | 28.71 |
-| 5 | MiniMax M3 | minimax | 28.7 |
-| 6 | Qwen3.5-122B-A10B | qwen | 27.78 |
-| 7 | Beam 1.0 | reflection | 27.65 |
-| 8 | Qwen3.7 Max | qwen | 26.76 |
-| 9 | Qwen3.5-27B | qwen | 26.45 |
-| 10 | Qwen3.8 Max | qwen | 26.23 |
-| 11 | Qwen3.6-35B-A3B | qwen | 25.99 |
-| 12 | Qwen3 Max Thinking | qwen | 25.94 |
-| 13 | Ling 3.0 Flash | inclusionai | 24.51 |
-| 14 | Qwen3.5-35B-A3B | qwen | 24.46 |
-| 15 | Claude 3.7 Sonnet | anthropic | 24.44 |
-| 16 | Qwen3-235B-A22B-Thinking-2507 | qwen | 24.36 |
-| 17 | Qwen3 VL 235B A22B Thinking | qwen | 24.36 |
-| 18 | Qwen3.8-27B | qwen | 24.02 |
-| 19 | GLM-4.5 | zai-org | 23.71 |
-| 20 | MAI-Thinking-1 | microsoft | 23.54 |
-| 21 | Qwen3-Next-80B-A3B-Thinking | qwen | 23.27 |
-| 22 | Nova Pro | amazon | 23.17 |
-| 23 | Llama 3.3 70B Instruct | meta | 23.09 |
-| 24 | Qwen3 VL 32B Thinking | qwen | 22.45 |
-| 25 | o3-mini | openai | 22.43 |
-| 26 | Nemotron 3 Ultra (550B A55B) | nvidia | 22.25 |
-| 27 | GLM-4.5-Air | zai-org | 22.16 |
-| 28 | Kimi K2.5 | moonshotai | 22.01 |
-| 29 | Qwen3.5-9B | qwen | 21.84 |
-| 30 | Qwen3 VL 235B A22B Instruct | qwen | 21.67 |
-| 31 | LFM2.5-2.6B | liquid | 21.66 |
-| 32 | Gemma 3 27B | google | 21.36 |
-| 33 | Qwen3-235B-A22B-Instruct-2507 | qwen | 21.22 |
-| 34 | MiniMax M1 80K | minimax | 21.05 |
-| 35 | Nemotron Nano 9B v2 | nvidia | 20.78 |
-| 36 | LongCat-Flash-Thinking | meituan | 20.71 |
-| 37 | Seed 2.1 Pro | bytedance | 20.26 |
-| 38 | Gemma 3 4B | google | 20.21 |
-| 39 | MiniMax M1 40K | minimax | 20.05 |
-| 40 | Kimi K2-Instruct-0905 | moonshotai | 19.75 |
-| 41 | Kimi K2 Instruct | moonshotai | 19.65 |
-| 42 | Qwen3.5-4B | qwen | 19.34 |
-| 43 | Nova Lite | amazon | 19.31 |
-| 44 | MiMo-V2-Flash | xiaomi | 19.11 |
-| 45 | GPT-4.5 | openai | 19.08 |
-| 46 | GPT-5.4 | openai | 19.07 |
-| 47 | Qwen3-Next-80B-A3B-Instruct | qwen | 18.92 |
-| 48 | LongCat-Flash-Chat | meituan | 18.78 |
-| 49 | Seed 2.1 Turbo | bytedance | 18.61 |
-| 50 | EXAONE 4.5 33B | lg | 18.25 |
+| 1 | LFM3-1.7B | liquid | 34.41 |
+| 2 | Qwen3.6 Plus | qwen | 32.82 |
+| 3 | Qwen3.7-Plus | qwen | 32.11 |
+| 4 | MiniMax M3 | minimax | 28.2 |
+| 5 | Qwen3.5-397B-A17B | qwen | 28.18 |
+| 6 | Beam 1.0 | reflection | 27.97 |
+| 7 | Qwen3.5-122B-A10B | qwen | 27.64 |
+| 8 | Qwen3.7 Max | qwen | 26.78 |
+| 9 | Inkling 2 Mini | thinking-machines | 26.52 |
+| 10 | Qwen3.5-27B | qwen | 26.28 |
+| 11 | Qwen3 Max Thinking | qwen | 25.81 |
+| 12 | Qwen3.6-35B-A3B | qwen | 25.66 |
+| 13 | Qwen3.8 Max | qwen | 25.2 |
+| 14 | Ling 3.0 Flash | inclusionai | 24.64 |
+| 15 | Qwen3-235B-A22B-Thinking-2507 | qwen | 24.46 |
+| 16 | Claude 3.7 Sonnet | anthropic | 24.45 |
+| 17 | Qwen3 VL 235B A22B Thinking | qwen | 24.44 |
+| 18 | Qwen3.5-35B-A3B | qwen | 24.37 |
+| 19 | GLM-4.5 | zai-org | 23.81 |
+| 20 | Qwen3.8-27B | qwen | 23.49 |
+| 21 | MAI-Thinking-1 | microsoft | 23.42 |
+| 22 | Qwen3-Next-80B-A3B-Thinking | qwen | 23.4 |
+| 23 | Nova Pro | amazon | 23.19 |
+| 24 | Llama 3.3 70B Instruct | meta | 23.11 |
+| 25 | Qwen3 VL 32B Thinking | qwen | 22.6 |
+| 26 | o3-mini | openai | 22.58 |
+| 27 | GLM-4.5-Air | zai-org | 22.26 |
+| 28 | LFM2.5-2.6B | liquid | 21.81 |
+| 29 | Qwen3 VL 235B A22B Instruct | qwen | 21.78 |
+| 30 | Nemotron 3 Ultra (550B A55B) | nvidia | 21.73 |
+| 31 | Qwen3.5-9B | qwen | 21.72 |
+| 32 | Kimi K2.5 | moonshotai | 21.41 |
+| 33 | Qwen3-235B-A22B-Instruct-2507 | qwen | 21.37 |
+| 34 | Gemma 3 27B | google | 21.37 |
+| 35 | LongCat-Flash-Thinking | meituan | 20.82 |
+| 36 | Nemotron Nano 9B v2 | nvidia | 20.79 |
+| 37 | MiniMax M1 80K | minimax | 20.66 |
+| 38 | Seed 2.1 Pro | bytedance | 20.38 |
+| 39 | Gemma 3 4B | google | 20.22 |
+| 40 | Kimi K2-Instruct-0905 | moonshotai | 19.76 |
+| 41 | MiniMax M1 40K | minimax | 19.75 |
+| 42 | Kimi K2 Instruct | moonshotai | 19.66 |
+| 43 | Nova Lite | amazon | 19.33 |
+| 44 | GPT-4.5 | openai | 19.32 |
+| 45 | Qwen3.5-4B | qwen | 19.27 |
+| 46 | Qwen3-Next-80B-A3B-Instruct | qwen | 19.1 |
+| 47 | MiMo-V2-Flash | xiaomi | 18.85 |
+| 48 | LongCat-Flash-Chat | meituan | 18.79 |
+| 49 | Seed 2.1 Turbo | bytedance | 18.74 |
+| 50 | GPT-5.4 | openai | 18.69 |
 
 ## LLM Stats 综合榜 · 创造力
 - id: `llmstats_rank_creativity`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
@@ -1442,7 +1449,7 @@
 | 40 | Qwen3.5-0.8B | qwen | -8.18 |
 
 ## LLM Stats 综合榜 · 图像转文字（OCR/VQA）
-- id: `llmstats_rank_image_to_text`；日期：2026-11-13；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_image_to_text`；日期：2026-11-29；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=image_to_text，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1487,8 +1494,8 @@
 | 38 | Nova Pro | amazon | 16.43 |
 | 39 | DeepSeek VL2 | deepseek | 16.0 |
 | 40 | Qwen3.6-35B-A3B | qwen | 15.84 |
-| 41 | LFM2.5-VL-3B | liquid | 15.28 |
-| 42 | DeepSeek VL2 Small | deepseek | 15.28 |
+| 41 | DeepSeek VL2 Small | deepseek | 15.28 |
+| 42 | LFM2.5-VL-3B | liquid | 15.28 |
 | 43 | Phi-4-multimodal-instruct | microsoft | 14.98 |
 | 44 | Grok-2 mini | xai | 13.84 |
 | 45 | Nova 2 Omni | amazon | 13.67 |
@@ -1499,119 +1506,120 @@
 | 50 | Qwen3 VL 4B Thinking | qwen | 10.27 |
 
 ## LLM Stats 综合榜 · 视觉定位
-- id: `llmstats_rank_grounding`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
-- 说明：LLM Stats TrueSkill 综合榜（category=grounding，方法=trueskill，经 REST 获取）。原始返回 47 条，按模型名去重后 47 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
+- id: `llmstats_rank_grounding`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- 说明：LLM Stats TrueSkill 综合榜（category=grounding，方法=trueskill，经 REST 获取）。原始返回 48 条，按模型名去重后 48 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 arena-media｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | GPT-6 Astra | openai | 26.47 |
-| 2 | Claude Opus 4.8 | anthropic | 24.9 |
-| 3 | GPT-5.2 | openai | 23.46 |
-| 4 | Qwen3.6-27B | qwen | 22.38 |
-| 5 | Qwen3.8 Max | qwen | 22.19 |
-| 6 | Gemini 2.5 Pro Preview 06-05 | google | 22.16 |
-| 7 | Muse Spark | meta | 21.05 |
-| 8 | Qwen3 VL 235B A22B Thinking | qwen | 20.68 |
-| 9 | Qwen3.6 Plus | qwen | 20.64 |
-| 10 | Seed 1.8 | bytedance | 20.48 |
-| 11 | Gemini 2.5 Flash | google | 20.29 |
-| 12 | Qwen3.5-122B-A10B | qwen | 20.05 |
-| 13 | Qwen3.7-Plus | qwen | 19.99 |
-| 14 | Muse Glimmer-30B | meta | 18.99 |
-| 15 | Gemini 2.5 Flash-Lite | google | 18.55 |
-| 16 | Gemini 3 Pro | google | 18.5 |
-| 17 | Qwen3.5-27B | qwen | 18.28 |
-| 18 | Gemini 2.0 Flash-Lite | google | 17.01 |
-| 19 | Gemini 2.0 Flash | google | 16.99 |
-| 20 | Qwen3 VL 32B Instruct | qwen | 15.96 |
-| 21 | Qwen3.6-35B-A3B | qwen | 15.95 |
-| 22 | Qwen3 VL 235B A22B Instruct | qwen | 15.69 |
-| 23 | Gemma 3 12B | google | 15.56 |
-| 24 | Gemini 3 Flash | google | 14.97 |
-| 25 | Qwen3.5-35B-A3B | qwen | 14.17 |
-| 26 | Gemma 3 27B | google | 14.16 |
-| 27 | Qwen3 VL 30B A3B Instruct | qwen | 13.86 |
-| 28 | Qwen3 VL 32B Thinking | qwen | 13.81 |
-| 29 | Qwen3 VL 30B A3B Thinking | qwen | 12.46 |
-| 30 | Qwen3 VL 4B Instruct | qwen | 11.64 |
-| 31 | Gemma 3 4B | google | 11.04 |
-| 32 | Qwen3 VL 8B Instruct | qwen | 9.93 |
-| 33 | LFM3-VL-2B | liquid | 9.14 |
-| 34 | Qwen3 VL 8B Thinking | qwen | 6.81 |
-| 35 | Qwen3 VL 4B Thinking | qwen | 6.61 |
-| 36 | GLM-5V-Turbo | zai-org | 6.34 |
-| 37 | Seed 2.0 Mini | bytedance | 5.9 |
-| 38 | LFM2.5-VL-3B | liquid | 3.44 |
-| 39 | Qwen2.5 VL 32B Instruct | qwen | 2.99 |
-| 40 | Gemini 3.1 Flash-Lite | google | 2.69 |
-| 41 | Nova 2 Pro | amazon | 2.51 |
-| 42 | Qwen2.5 VL 72B Instruct | qwen | 2.1 |
-| 43 | Nova 2 Omni | amazon | -1.21 |
-| 44 | North Micro Vision Instruct | cohere | -3.17 |
-| 45 | Gemma 3 1B | google | -3.64 |
-| 46 | Qwen2.5 VL 7B Instruct | qwen | -4.73 |
-| 47 | Nova 2 Lite | amazon | -8.66 |
+| 1 | GPT-6 Astra | openai | 26.7 |
+| 2 | Claude Opus 4.8 | anthropic | 25.15 |
+| 3 | GPT-5.2 | openai | 23.73 |
+| 4 | Qwen3.8 Max | qwen | 22.48 |
+| 5 | Qwen3.6-27B | qwen | 22.06 |
+| 6 | Gemini 2.5 Pro Preview 06-05 | google | 22.05 |
+| 7 | Muse Spark | meta | 21.35 |
+| 8 | Qwen3 VL 235B A22B Thinking | qwen | 20.32 |
+| 9 | Qwen3.7-Plus | qwen | 20.3 |
+| 10 | Qwen3.6 Plus | qwen | 20.23 |
+| 11 | Seed 1.8 | bytedance | 20.21 |
+| 12 | Gemini 2.5 Flash | google | 20.18 |
+| 13 | Qwen3.5-122B-A10B | qwen | 19.63 |
+| 14 | Inkling 2 Mini | thinking-machines | 19.32 |
+| 15 | Gemini 2.5 Flash-Lite | google | 18.43 |
+| 16 | Muse Glimmer-30B | meta | 18.38 |
+| 17 | Gemini 3 Pro | google | 18.12 |
+| 18 | Qwen3.5-27B | qwen | 17.88 |
+| 19 | Gemini 2.0 Flash-Lite | google | 16.88 |
+| 20 | Gemini 2.0 Flash | google | 16.86 |
+| 21 | Qwen3.6-35B-A3B | qwen | 15.63 |
+| 22 | Qwen3 VL 32B Instruct | qwen | 15.62 |
+| 23 | Gemma 3 12B | google | 15.41 |
+| 24 | Qwen3 VL 235B A22B Instruct | qwen | 15.32 |
+| 25 | Gemini 3 Flash | google | 14.64 |
+| 26 | Gemma 3 27B | google | 14.01 |
+| 27 | Qwen3.5-35B-A3B | qwen | 13.81 |
+| 28 | Qwen3 VL 30B A3B Instruct | qwen | 13.52 |
+| 29 | Qwen3 VL 32B Thinking | qwen | 13.49 |
+| 30 | Qwen3 VL 30B A3B Thinking | qwen | 12.15 |
+| 31 | Qwen3 VL 4B Instruct | qwen | 11.34 |
+| 32 | Gemma 3 4B | google | 10.87 |
+| 33 | Qwen3 VL 8B Instruct | qwen | 9.65 |
+| 34 | LFM3-VL-2B | liquid | 8.83 |
+| 35 | Qwen3 VL 8B Thinking | qwen | 6.56 |
+| 36 | Qwen3 VL 4B Thinking | qwen | 6.37 |
+| 37 | GLM-5V-Turbo | zai-org | 6.21 |
+| 38 | Seed 2.0 Mini | bytedance | 5.66 |
+| 39 | LFM2.5-VL-3B | liquid | 3.25 |
+| 40 | Qwen2.5 VL 32B Instruct | qwen | 2.78 |
+| 41 | Gemini 3.1 Flash-Lite | google | 2.58 |
+| 42 | Nova 2 Pro | amazon | 2.33 |
+| 43 | Qwen2.5 VL 72B Instruct | qwen | 1.89 |
+| 44 | Nova 2 Omni | amazon | -1.36 |
+| 45 | North Micro Vision Instruct | cohere | -3.29 |
+| 46 | Gemma 3 1B | google | -3.7 |
+| 47 | Qwen2.5 VL 7B Instruct | qwen | -4.88 |
+| 48 | Nova 2 Lite | amazon | -8.77 |
 
 ## LLM Stats 综合榜 · 前端开发
-- id: `llmstats_rank_frontend_development`；日期：2026-11-12；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
+- id: `llmstats_rank_frontend_development`；日期：2026-11-27；指标：TrueSkill 保守评分（conservative_rating，越高越好；跨榜综合口径）
 - 说明：LLM Stats TrueSkill 综合榜（category=frontend_development，方法=trueskill，经 REST 获取）。原始返回 50 条，按模型名去重后 50 个模型（LLM Stats 对同一模型可能有多个版本/提供方条目）。口径与 HF 各基准榜不同：它是跨基准的综合评分，不可与单一基准分数直接比较；映射到项目分组 code-bench｜内容未变（沿用上次 as_of）
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | Claude Fable 5 | anthropic | 36.37 |
-| 2 | Claude Mythos Preview | anthropic | 35.16 |
-| 3 | Ember-1 | fireworks | 34.11 |
-| 4 | Claude Opus 4.8 | anthropic | 33.2 |
-| 5 | Claude Opus 4.7 | anthropic | 32.4 |
-| 6 | Claude Sonnet 5 | anthropic | 31.68 |
-| 7 | Inkling 2 Small | thinking-machines | 31.0 |
-| 8 | Beam 1.0 | reflection | 30.36 |
-| 9 | Claude Opus 4.5 | anthropic | 29.76 |
-| 10 | Claude Opus 4.6 | anthropic | 29.18 |
-| 11 | Gemini 3.1 Pro | google | 28.73 |
-| 12 | DeepSeek-V4-Pro-Max | deepseek | 28.62 |
-| 13 | MiniMax M3 | minimax | 28.2 |
-| 14 | Qwen3.7 Max | qwen | 27.69 |
-| 15 | MiniMax M2.5 | minimax | 27.45 |
-| 16 | Kimi K2.6 | moonshotai | 27.32 |
-| 17 | Inkling-Small | thinking-machines | 27.19 |
-| 18 | GPT-5.2 | openai | 26.97 |
-| 19 | Claude Sonnet 4.6 | anthropic | 26.51 |
-| 20 | DeepSeek-V4-Flash-Max | deepseek | 26.05 |
-| 21 | MiMo-V2.5-Pro | xiaomi | 25.59 |
-| 22 | Qwen3.6 Plus | qwen | 25.14 |
-| 23 | DeepSeek-V4-Flash-0423 | deepseek | 24.69 |
-| 24 | MiMo-V2-Pro | xiaomi | 24.58 |
-| 25 | Hy3 | tencent | 24.42 |
-| 26 | Gemini 3 Flash | google | 24.25 |
-| 27 | GLM-5 | zai-org | 24.15 |
-| 28 | Qwen3.7-Plus | qwen | 23.72 |
-| 29 | Mistral Medium 3.5 | mistral | 23.47 |
-| 30 | Inkling | thinking-machines | 23.3 |
-| 31 | Muse Spark | meta | 23.06 |
-| 32 | Qwen3.6-27B | qwen | 22.64 |
-| 33 | Kimi K2.5 | moonshotai | 22.23 |
-| 34 | Seed 2.0 Pro | bytedance | 21.81 |
-| 35 | Qwen3.5-397B-A17B | qwen | 21.41 |
-| 36 | GPT-5.1 Thinking | openai | 21.37 |
-| 37 | GPT-5.1 Instant | openai | 21.18 |
-| 38 | GPT-5.1 | openai | 21.0 |
-| 39 | Gemini 3 Pro | google | 20.97 |
-| 40 | Muse Glimmer-30B | meta | 20.57 |
-| 41 | Qwen3 Max Thinking | qwen | 20.17 |
-| 42 | GPT-5 | openai | 19.77 |
-| 43 | MiMo-V2-Omni | xiaomi | 19.37 |
-| 44 | GPT-5 Codex | openai | 19.17 |
-| 45 | Claude Opus 4.1 | anthropic | 18.97 |
-| 46 | Step-3.5-Flash | stepfun | 18.77 |
-| 47 | GLM-4.7 | zai-org | 18.38 |
-| 48 | GPT-5.1 Codex | openai | 17.99 |
-| 49 | Seed 2.0 Lite | bytedance | 17.79 |
-| 50 | Qwen3.6-35B-A3B | qwen | 17.6 |
+| 1 | Claude Fable 5 | anthropic | 36.52 |
+| 2 | Claude Mythos Preview | anthropic | 35.32 |
+| 3 | Ember-1 | fireworks | 34.27 |
+| 4 | Claude Opus 4.8 | anthropic | 33.37 |
+| 5 | Claude Opus 4.7 | anthropic | 32.57 |
+| 6 | Claude Sonnet 5 | anthropic | 31.85 |
+| 7 | Inkling 2 Small | thinking-machines | 31.17 |
+| 8 | Beam 1.0 | reflection | 30.54 |
+| 9 | Claude Opus 4.5 | anthropic | 29.94 |
+| 10 | Claude Opus 4.6 | anthropic | 29.36 |
+| 11 | Gemini 3.1 Pro | google | 28.91 |
+| 12 | DeepSeek-V4-Pro-Max | deepseek | 28.8 |
+| 13 | MiniMax M3 | minimax | 28.39 |
+| 14 | Qwen3.7 Max | qwen | 27.88 |
+| 15 | MiniMax M2.5 | minimax | 27.64 |
+| 16 | Kimi K2.6 | moonshotai | 27.51 |
+| 17 | Inkling-Small | thinking-machines | 27.38 |
+| 18 | GPT-5.2 | openai | 27.17 |
+| 19 | Claude Sonnet 4.6 | anthropic | 26.7 |
+| 20 | Inkling 2 Mini | thinking-machines | 26.24 |
+| 21 | DeepSeek-V4-Flash-Max | deepseek | 25.79 |
+| 22 | MiMo-V2.5-Pro | xiaomi | 25.34 |
+| 23 | Qwen3.6 Plus | qwen | 24.89 |
+| 24 | DeepSeek-V4-Flash-0423 | deepseek | 24.45 |
+| 25 | MiMo-V2-Pro | xiaomi | 24.35 |
+| 26 | Hy3 | tencent | 24.18 |
+| 27 | Gemini 3 Flash | google | 24.02 |
+| 28 | GLM-5 | zai-org | 23.93 |
+| 29 | Qwen3.7-Plus | qwen | 23.5 |
+| 30 | Mistral Medium 3.5 | mistral | 23.26 |
+| 31 | Inkling | thinking-machines | 23.08 |
+| 32 | Muse Spark | meta | 22.85 |
+| 33 | Qwen3.6-27B | qwen | 22.44 |
+| 34 | Kimi K2.5 | moonshotai | 22.02 |
+| 35 | Seed 2.0 Pro | bytedance | 21.62 |
+| 36 | Qwen3.5-397B-A17B | qwen | 21.21 |
+| 37 | GPT-5.1 Thinking | openai | 21.18 |
+| 38 | GPT-5.1 Instant | openai | 20.99 |
+| 39 | GPT-5.1 | openai | 20.8 |
+| 40 | Gemini 3 Pro | google | 20.78 |
+| 41 | Muse Glimmer-30B | meta | 20.38 |
+| 42 | Qwen3 Max Thinking | qwen | 19.99 |
+| 43 | GPT-5 | openai | 19.59 |
+| 44 | MiMo-V2-Omni | xiaomi | 19.19 |
+| 45 | GPT-5 Codex | openai | 19.0 |
+| 46 | Claude Opus 4.1 | anthropic | 18.8 |
+| 47 | Step-3.5-Flash | stepfun | 18.6 |
+| 48 | GLM-4.7 | zai-org | 18.21 |
+| 49 | GPT-5.1 Codex | openai | 17.82 |
+| 50 | Seed 2.0 Lite | bytedance | 17.63 |
 
 ## LLM Stats 基准榜 · SWE-Bench Verified
-- id: `llmstats_bench_swe_bench_verified`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=swe-bench-verified，全站 372 条，本次取回 372 条，按模型名去重后 123 个模型，本表取前 123）。与 HF 官方榜 official_swe-bench-swe-bench-verified 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_swe_bench_verified`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=swe-bench-verified，全站 375 条，本次取回 375 条，按模型名去重后 124 个模型，本表取前 124）。与 HF 官方榜 official_swe-bench-swe-bench-verified 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1634,113 +1642,114 @@
 | 17 | MiniMax M2.5 | minimax | 80.2 |
 | 18 | GPT-5.2 | openai | 80.0 |
 | 19 | Claude Sonnet 4.6 | anthropic | 79.6 |
-| 20 | DeepSeek-V4-Flash-Max | deepseek | 79.0 |
-| 21 | MiMo-V2.5-Pro | xiaomi | 78.9 |
-| 22 | Qwen3.6 Plus | qwen | 78.8 |
-| 23 | DeepSeek-V4-Flash-0423 | deepseek | 78.6 |
-| 24 | Hy3 | tencent | 78.0 |
-| 25 | MiMo-V2-Pro | xiaomi | 78.0 |
-| 26 | Gemini 3 Flash | google | 78.0 |
-| 27 | GLM-5 | zai-org | 77.8 |
-| 28 | Qwen3.7-Plus | qwen | 77.7 |
-| 29 | Inkling | thinking-machines | 77.6 |
-| 30 | Mistral Medium 3.5 | mistral | 77.6 |
-| 31 | Muse Spark | meta | 77.4 |
-| 32 | Qwen3.6-27B | qwen | 77.2 |
-| 33 | Kimi K2.5 | moonshotai | 76.8 |
-| 34 | Seed 2.0 Pro | bytedance | 76.5 |
-| 35 | Qwen3.5-397B-A17B | qwen | 76.4 |
-| 36 | GPT-5.1 Thinking | openai | 76.3 |
-| 37 | GPT-5.1 | openai | 76.3 |
-| 38 | GPT-5.1 Instant | openai | 76.3 |
-| 39 | Gemini 3 Pro | google | 76.2 |
-| 40 | Muse Glimmer-30B | meta | 76.0 |
-| 41 | Qwen3 Max Thinking | qwen | 75.3 |
-| 42 | GPT-5 | openai | 74.9 |
-| 43 | MiMo-V2-Omni | xiaomi | 74.8 |
-| 44 | GPT-5 Codex | openai | 74.5 |
-| 45 | Claude Opus 4.1 | anthropic | 74.5 |
-| 46 | Step-3.5-Flash | stepfun | 74.4 |
-| 47 | GLM-4.7 | zai-org | 73.8 |
-| 48 | GPT-5.1 Codex | openai | 73.7 |
-| 49 | MAI-Thinking-1 | microsoft | 73.5 |
-| 50 | Seed 2.0 Lite | bytedance | 73.5 |
-| 51 | MiMo-V2-Flash | xiaomi | 73.4 |
-| 52 | Qwen3.6-35B-A3B | qwen | 73.4 |
-| 53 | Claude Haiku 4.5 | anthropic | 73.3 |
-| 54 | DeepSeek-V3.2-Speciale | deepseek | 73.1 |
-| 55 | DeepSeek-V3.2 | deepseek | 73.1 |
-| 56 | Seed 1.8 | bytedance | 72.9 |
-| 57 | Claude Sonnet 4 | anthropic | 72.7 |
-| 58 | MAI-Code-1.1-Flash | microsoft | 72.6 |
-| 59 | Claude Opus 4 | anthropic | 72.5 |
-| 60 | Qwen3.5-27B | qwen | 72.4 |
-| 61 | Qwen3.5-122B-A10B | qwen | 72.0 |
-| 62 | MAI-Code-1-Flash | microsoft | 71.6 |
-| 63 | Kimi K2-Thinking-0905 | moonshotai | 71.3 |
-| 64 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 71.1 |
-| 65 | Laguna XS 2.1 | poolside | 70.9 |
-| 66 | Grok Code Fast 1 | xai | 70.8 |
-| 67 | Nemotron 3 Ultra (550B A55B) | nvidia | 70.7 |
-| 68 | K2 Horizon 7B | ifm | 70.6 |
-| 69 | Solar Pro 4 | upstage | 70.6 |
-| 70 | Claude 3.7 Sonnet | anthropic | 70.3 |
-| 71 | Nova 2 Pro | amazon | 70.0 |
-| 72 | LongCat-Flash-Thinking-2601 | meituan | 70.0 |
-| 73 | Qwen3 Max | qwen | 69.6 |
-| 74 | Qwen3-Coder 480B A35B Instruct | qwen | 69.6 |
-| 75 | MiniMax M2 | minimax | 69.4 |
-| 76 | Qwen3.5-35B-A3B | qwen | 69.2 |
-| 77 | o3 | openai | 69.1 |
-| 78 | o4-mini | openai | 68.1 |
-| 79 | GLM-4.6 | zai-org | 68.0 |
-| 80 | DeepSeek-V3.2-Exp | deepseek | 67.8 |
-| 81 | North Mini Code 1.0 | cohere | 67.6 |
-| 82 | Gemini 2.5 Pro Preview 06-05 | google | 67.2 |
-| 83 | MiniMax M2.1 | minimax | 67.0 |
-| 84 | DeepSeek-V3.1 | deepseek | 66.0 |
-| 85 | Kimi K2-Instruct-0905 | moonshotai | 65.8 |
-| 86 | K2 Horizon 3.7B | ifm | 65.6 |
-| 87 | Nova 2 Lite | amazon | 64.5 |
-| 88 | GLM-4.5 | zai-org | 64.2 |
-| 89 | Gemini 2.5 Pro | google | 63.2 |
-| 90 | Devstral Medium | mistral | 61.6 |
-| 91 | LongCat-Flash-Chat | meituan | 60.4 |
-| 92 | Gemini 2.5 Flash | google | 60.4 |
-| 93 | Nemotron Labs Dory 1.0 (4B) | nvidia | 59.5 |
-| 94 | LongCat-Flash-Thinking | meituan | 59.4 |
-| 95 | GLM-4.7-Flash | zai-org | 59.2 |
-| 96 | GLM-4.5-Air | zai-org | 57.6 |
-| 97 | IBM Granite 4.2 30B | ibm | 57.0 |
-| 98 | MiniMax M1 80K | minimax | 56.0 |
-| 99 | MiniMax M1 40K | minimax | 55.6 |
-| 100 | GPT-4.1 | openai | 54.6 |
-| 101 | LongCat-Flash-Lite | meituan | 54.4 |
-| 102 | Nemotron 3 Super (120B A12B) | nvidia | 53.73 |
-| 103 | Devstral Small 1.1 | mistral | 53.6 |
-| 104 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 51.56 |
-| 105 | o3-mini | openai | 49.3 |
-| 106 | Claude 3.5 Sonnet | anthropic | 49.0 |
-| 107 | IBM Granite 4.2 8B | ibm | 47.67 |
-| 108 | Sarvam-105B | sarvamai | 45.0 |
-| 109 | DeepSeek-R1-0528 | deepseek | 44.6 |
-| 110 | LFM3-1.7B | liquid | 43.4 |
-| 111 | DeepSeek-V3 | deepseek | 42.0 |
-| 112 | o1-preview | openai | 41.3 |
-| 113 | o1 | openai | 41.0 |
-| 114 | Claude 3.5 Haiku | anthropic | 40.6 |
-| 115 | Nemotron 3 Nano (30B A3B) | nvidia | 38.8 |
-| 116 | GPT-4.5 | openai | 38.0 |
-| 117 | Sarvam-30B | sarvamai | 34.0 |
-| 118 | GPT-4o | openai | 33.2 |
-| 119 | Gemini 2.5 Flash-Lite | google | 31.6 |
-| 120 | GPT-4.1 mini | openai | 23.6 |
-| 121 | Gemini Diffusion | google | 22.9 |
-| 122 | DeepSeek-V2.5 | deepseek | 16.8 |
-| 123 | GPT-4o mini | openai | 8.7 |
+| 20 | Inkling 2 Mini | thinking-machines | 79.2 |
+| 21 | DeepSeek-V4-Flash-Max | deepseek | 79.0 |
+| 22 | MiMo-V2.5-Pro | xiaomi | 78.9 |
+| 23 | Qwen3.6 Plus | qwen | 78.8 |
+| 24 | DeepSeek-V4-Flash-0423 | deepseek | 78.6 |
+| 25 | Hy3 | tencent | 78.0 |
+| 26 | MiMo-V2-Pro | xiaomi | 78.0 |
+| 27 | Gemini 3 Flash | google | 78.0 |
+| 28 | GLM-5 | zai-org | 77.8 |
+| 29 | Qwen3.7-Plus | qwen | 77.7 |
+| 30 | Inkling | thinking-machines | 77.6 |
+| 31 | Mistral Medium 3.5 | mistral | 77.6 |
+| 32 | Muse Spark | meta | 77.4 |
+| 33 | Qwen3.6-27B | qwen | 77.2 |
+| 34 | Kimi K2.5 | moonshotai | 76.8 |
+| 35 | Seed 2.0 Pro | bytedance | 76.5 |
+| 36 | Qwen3.5-397B-A17B | qwen | 76.4 |
+| 37 | GPT-5.1 Thinking | openai | 76.3 |
+| 38 | GPT-5.1 | openai | 76.3 |
+| 39 | GPT-5.1 Instant | openai | 76.3 |
+| 40 | Gemini 3 Pro | google | 76.2 |
+| 41 | Muse Glimmer-30B | meta | 76.0 |
+| 42 | Qwen3 Max Thinking | qwen | 75.3 |
+| 43 | GPT-5 | openai | 74.9 |
+| 44 | MiMo-V2-Omni | xiaomi | 74.8 |
+| 45 | GPT-5 Codex | openai | 74.5 |
+| 46 | Claude Opus 4.1 | anthropic | 74.5 |
+| 47 | Step-3.5-Flash | stepfun | 74.4 |
+| 48 | GLM-4.7 | zai-org | 73.8 |
+| 49 | GPT-5.1 Codex | openai | 73.7 |
+| 50 | MAI-Thinking-1 | microsoft | 73.5 |
+| 51 | Seed 2.0 Lite | bytedance | 73.5 |
+| 52 | MiMo-V2-Flash | xiaomi | 73.4 |
+| 53 | Qwen3.6-35B-A3B | qwen | 73.4 |
+| 54 | Claude Haiku 4.5 | anthropic | 73.3 |
+| 55 | DeepSeek-V3.2-Speciale | deepseek | 73.1 |
+| 56 | DeepSeek-V3.2 | deepseek | 73.1 |
+| 57 | Seed 1.8 | bytedance | 72.9 |
+| 58 | Claude Sonnet 4 | anthropic | 72.7 |
+| 59 | MAI-Code-1.1-Flash | microsoft | 72.6 |
+| 60 | Claude Opus 4 | anthropic | 72.5 |
+| 61 | Qwen3.5-27B | qwen | 72.4 |
+| 62 | Qwen3.5-122B-A10B | qwen | 72.0 |
+| 63 | MAI-Code-1-Flash | microsoft | 71.6 |
+| 64 | Kimi K2-Thinking-0905 | moonshotai | 71.3 |
+| 65 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 71.1 |
+| 66 | Laguna XS 2.1 | poolside | 70.9 |
+| 67 | Grok Code Fast 1 | xai | 70.8 |
+| 68 | Nemotron 3 Ultra (550B A55B) | nvidia | 70.7 |
+| 69 | K2 Horizon 7B | ifm | 70.6 |
+| 70 | Solar Pro 4 | upstage | 70.6 |
+| 71 | Claude 3.7 Sonnet | anthropic | 70.3 |
+| 72 | Nova 2 Pro | amazon | 70.0 |
+| 73 | LongCat-Flash-Thinking-2601 | meituan | 70.0 |
+| 74 | Qwen3 Max | qwen | 69.6 |
+| 75 | Qwen3-Coder 480B A35B Instruct | qwen | 69.6 |
+| 76 | MiniMax M2 | minimax | 69.4 |
+| 77 | Qwen3.5-35B-A3B | qwen | 69.2 |
+| 78 | o3 | openai | 69.1 |
+| 79 | o4-mini | openai | 68.1 |
+| 80 | GLM-4.6 | zai-org | 68.0 |
+| 81 | DeepSeek-V3.2-Exp | deepseek | 67.8 |
+| 82 | North Mini Code 1.0 | cohere | 67.6 |
+| 83 | Gemini 2.5 Pro Preview 06-05 | google | 67.2 |
+| 84 | MiniMax M2.1 | minimax | 67.0 |
+| 85 | DeepSeek-V3.1 | deepseek | 66.0 |
+| 86 | Kimi K2-Instruct-0905 | moonshotai | 65.8 |
+| 87 | K2 Horizon 3.7B | ifm | 65.6 |
+| 88 | Nova 2 Lite | amazon | 64.5 |
+| 89 | GLM-4.5 | zai-org | 64.2 |
+| 90 | Gemini 2.5 Pro | google | 63.2 |
+| 91 | Devstral Medium | mistral | 61.6 |
+| 92 | LongCat-Flash-Chat | meituan | 60.4 |
+| 93 | Gemini 2.5 Flash | google | 60.4 |
+| 94 | Nemotron Labs Dory 1.0 (4B) | nvidia | 59.5 |
+| 95 | LongCat-Flash-Thinking | meituan | 59.4 |
+| 96 | GLM-4.7-Flash | zai-org | 59.2 |
+| 97 | GLM-4.5-Air | zai-org | 57.6 |
+| 98 | IBM Granite 4.2 30B | ibm | 57.0 |
+| 99 | MiniMax M1 80K | minimax | 56.0 |
+| 100 | MiniMax M1 40K | minimax | 55.6 |
+| 101 | GPT-4.1 | openai | 54.6 |
+| 102 | LongCat-Flash-Lite | meituan | 54.4 |
+| 103 | Nemotron 3 Super (120B A12B) | nvidia | 53.73 |
+| 104 | Devstral Small 1.1 | mistral | 53.6 |
+| 105 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 51.56 |
+| 106 | o3-mini | openai | 49.3 |
+| 107 | Claude 3.5 Sonnet | anthropic | 49.0 |
+| 108 | IBM Granite 4.2 8B | ibm | 47.67 |
+| 109 | Sarvam-105B | sarvamai | 45.0 |
+| 110 | DeepSeek-R1-0528 | deepseek | 44.6 |
+| 111 | LFM3-1.7B | liquid | 43.4 |
+| 112 | DeepSeek-V3 | deepseek | 42.0 |
+| 113 | o1-preview | openai | 41.3 |
+| 114 | o1 | openai | 41.0 |
+| 115 | Claude 3.5 Haiku | anthropic | 40.6 |
+| 116 | Nemotron 3 Nano (30B A3B) | nvidia | 38.8 |
+| 117 | GPT-4.5 | openai | 38.0 |
+| 118 | Sarvam-30B | sarvamai | 34.0 |
+| 119 | GPT-4o | openai | 33.2 |
+| 120 | Gemini 2.5 Flash-Lite | google | 31.6 |
+| 121 | GPT-4.1 mini | openai | 23.6 |
+| 122 | Gemini Diffusion | google | 22.9 |
+| 123 | DeepSeek-V2.5 | deepseek | 16.8 |
+| 124 | GPT-4o mini | openai | 8.7 |
 
 ## LLM Stats 基准榜 · SWE-Bench Pro
-- id: `llmstats_bench_swe_bench_pro`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_swe_bench_pro`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=swe-bench-pro，全站 192 条，本次取回 192 条，按模型名去重后 64 个模型，本表取前 64）。与 HF 官方榜 scaleai-swe-bench-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -1811,8 +1820,8 @@
 | 64 | IBM Granite 4.2 8B | ibm | 19.11 |
 
 ## LLM Stats 基准榜 · SWE-Bench Multilingual
-- id: `llmstats_bench_swe_bench_multilingual`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=swe-bench-multilingual，全站 104 条，本次取回 104 条，按模型名去重后 51 个模型，本表取前 51）。与 HF 官方榜 swe-bench-multilingual 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_swe_bench_multilingual`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=swe-bench-multilingual，全站 106 条，本次取回 106 条，按模型名去重后 52 个模型，本表取前 52）。与 HF 官方榜 swe-bench-multilingual 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1836,41 +1845,42 @@
 | 18 | Hy3 | tencent | 75.8 |
 | 19 | Qwen3.7-Plus | qwen | 75.8 |
 | 20 | Qwen3.6 Plus | qwen | 73.8 |
-| 21 | DeepSeek-V4-Flash-Max | deepseek | 73.3 |
-| 22 | Kimi K2.5 | moonshotai | 73.0 |
-| 23 | MiniMax M2.1 | minimax | 72.5 |
-| 24 | Ling 3.0 Flash | inclusionai | 72.4 |
-| 25 | MiMo-V2-Pro | xiaomi | 71.7 |
-| 26 | MiMo-V2-Flash | xiaomi | 71.7 |
-| 27 | Qwen3.6-27B | qwen | 71.3 |
-| 28 | DeepSeek-V4-Flash-0423 | deepseek | 70.2 |
-| 29 | DeepSeek-V3.2 | deepseek | 70.2 |
-| 30 | Qwen3.5-397B-A17B | qwen | 69.3 |
-| 31 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 67.72 |
-| 32 | Nemotron 3 Ultra (550B A55B) | nvidia | 67.7 |
-| 33 | Qwen3.6-35B-A3B | qwen | 67.2 |
-| 34 | Qwen3 Max Thinking | qwen | 66.7 |
-| 35 | GLM-4.7 | zai-org | 66.7 |
-| 36 | MAI-Code-1-Flash | microsoft | 65.5 |
-| 37 | Laguna XS 2.1 | poolside | 63.1 |
-| 38 | Kimi K2-Thinking-0905 | moonshotai | 61.1 |
-| 39 | DeepSeek-V3.2-Exp | deepseek | 57.9 |
-| 40 | MiniMax M2 | minimax | 56.5 |
-| 41 | Qwen3-Coder 480B A35B Instruct | qwen | 54.7 |
-| 42 | DeepSeek-V3.1 | deepseek | 54.5 |
-| 43 | Kimi K2 Instruct | moonshotai | 47.3 |
-| 44 | Kimi K2-Instruct-0905 | moonshotai | 47.3 |
-| 45 | Nemotron 3 Super (120B A12B) | nvidia | 45.78 |
-| 46 | IBM Granite 4.2 30B | ibm | 41.89 |
-| 47 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 39.33 |
-| 48 | LongCat-Flash-Lite | meituan | 38.1 |
-| 49 | IBM Granite 4.2 8B | ibm | 30.78 |
-| 50 | DeepSeek-R1-0528 | deepseek | 30.5 |
-| 51 | LFM3-1.7B | liquid | 23.0 |
+| 21 | Inkling 2 Mini | thinking-machines | 73.7 |
+| 22 | DeepSeek-V4-Flash-Max | deepseek | 73.3 |
+| 23 | Kimi K2.5 | moonshotai | 73.0 |
+| 24 | MiniMax M2.1 | minimax | 72.5 |
+| 25 | Ling 3.0 Flash | inclusionai | 72.4 |
+| 26 | MiMo-V2-Pro | xiaomi | 71.7 |
+| 27 | MiMo-V2-Flash | xiaomi | 71.7 |
+| 28 | Qwen3.6-27B | qwen | 71.3 |
+| 29 | DeepSeek-V4-Flash-0423 | deepseek | 70.2 |
+| 30 | DeepSeek-V3.2 | deepseek | 70.2 |
+| 31 | Qwen3.5-397B-A17B | qwen | 69.3 |
+| 32 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 67.72 |
+| 33 | Nemotron 3 Ultra (550B A55B) | nvidia | 67.7 |
+| 34 | Qwen3.6-35B-A3B | qwen | 67.2 |
+| 35 | Qwen3 Max Thinking | qwen | 66.7 |
+| 36 | GLM-4.7 | zai-org | 66.7 |
+| 37 | MAI-Code-1-Flash | microsoft | 65.5 |
+| 38 | Laguna XS 2.1 | poolside | 63.1 |
+| 39 | Kimi K2-Thinking-0905 | moonshotai | 61.1 |
+| 40 | DeepSeek-V3.2-Exp | deepseek | 57.9 |
+| 41 | MiniMax M2 | minimax | 56.5 |
+| 42 | Qwen3-Coder 480B A35B Instruct | qwen | 54.7 |
+| 43 | DeepSeek-V3.1 | deepseek | 54.5 |
+| 44 | Kimi K2 Instruct | moonshotai | 47.3 |
+| 45 | Kimi K2-Instruct-0905 | moonshotai | 47.3 |
+| 46 | Nemotron 3 Super (120B A12B) | nvidia | 45.78 |
+| 47 | IBM Granite 4.2 30B | ibm | 41.89 |
+| 48 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 39.33 |
+| 49 | LongCat-Flash-Lite | meituan | 38.1 |
+| 50 | IBM Granite 4.2 8B | ibm | 30.78 |
+| 51 | DeepSeek-R1-0528 | deepseek | 30.5 |
+| 52 | LFM3-1.7B | liquid | 23.0 |
 
 ## LLM Stats 基准榜 · Terminal-Bench 2.1
-- id: `llmstats_bench_terminal_bench_2_1`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=terminal-bench-2.1，全站 224 条，本次取回 224 条，按模型名去重后 56 个模型，本表取前 56）。与 HF 官方榜 harborframework-terminal-bench-2-1 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_terminal_bench_2_1`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=terminal-bench-2.1，全站 228 条，本次取回 228 条，按模型名去重后 57 个模型，本表取前 57）。与 HF 官方榜 harborframework-terminal-bench-2-1 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1905,35 +1915,36 @@
 | 29 | Muse Spark Open | meta | 76.4 |
 | 30 | Qwen3.8-27B | qwen | 73.0 |
 | 31 | Hy3 | tencent | 71.7 |
-| 32 | Seed 2.1 Pro | bytedance | 71.0 |
-| 33 | K2 Horizon 375B-A23B | ifm | 70.2 |
-| 34 | Laguna S 2.1 | poolside | 70.2 |
-| 35 | Seed 2.1 Turbo | bytedance | 67.6 |
-| 36 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 66.7 |
-| 37 | MiniMax M3 | minimax | 66.0 |
-| 38 | Inkling-Small | thinking-machines | 64.7 |
-| 39 | Inkling | thinking-machines | 63.8 |
-| 40 | MAI-Code-1.1-Flash | microsoft | 62.9 |
-| 41 | K2 Horizon 32B | ifm | 62.6 |
-| 42 | Step 3.7 Flash | stepfun | 59.5 |
-| 43 | K2 Horizon MoVA 36B-A4B | ifm | 58.6 |
-| 44 | Ling 3.0 Flash | inclusionai | 57.0 |
-| 45 | Solar Pro 4 | upstage | 57.0 |
-| 46 | Nemotron 3 Ultra (550B A55B) | nvidia | 56.4 |
-| 47 | Gemini 3.5 Flash-Lite | google | 54.0 |
-| 48 | Muse Glimmer-30B | meta | 51.7 |
-| 49 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 50.98 |
-| 50 | K2 Horizon 3.7B | ifm | 39.7 |
-| 51 | K2 Horizon 7B | ifm | 39.1 |
-| 52 | IBM Granite 4.2 30B | ibm | 29.24 |
-| 53 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 24.58 |
-| 54 | IBM Granite 4.2 8B | ibm | 20.56 |
-| 55 | Nemotron Labs Dory 1.0 (4B) | nvidia | 18.1 |
-| 56 | LFM3-1.7B | liquid | 12.92 |
+| 32 | Inkling 2 Mini | thinking-machines | 71.6 |
+| 33 | Seed 2.1 Pro | bytedance | 71.0 |
+| 34 | K2 Horizon 375B-A23B | ifm | 70.2 |
+| 35 | Laguna S 2.1 | poolside | 70.2 |
+| 36 | Seed 2.1 Turbo | bytedance | 67.6 |
+| 37 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 66.7 |
+| 38 | MiniMax M3 | minimax | 66.0 |
+| 39 | Inkling-Small | thinking-machines | 64.7 |
+| 40 | Inkling | thinking-machines | 63.8 |
+| 41 | MAI-Code-1.1-Flash | microsoft | 62.9 |
+| 42 | K2 Horizon 32B | ifm | 62.6 |
+| 43 | Step 3.7 Flash | stepfun | 59.5 |
+| 44 | K2 Horizon MoVA 36B-A4B | ifm | 58.6 |
+| 45 | Ling 3.0 Flash | inclusionai | 57.0 |
+| 46 | Solar Pro 4 | upstage | 57.0 |
+| 47 | Nemotron 3 Ultra (550B A55B) | nvidia | 56.4 |
+| 48 | Gemini 3.5 Flash-Lite | google | 54.0 |
+| 49 | Muse Glimmer-30B | meta | 51.7 |
+| 50 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 50.98 |
+| 51 | K2 Horizon 3.7B | ifm | 39.7 |
+| 52 | K2 Horizon 7B | ifm | 39.1 |
+| 53 | IBM Granite 4.2 30B | ibm | 29.24 |
+| 54 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 24.58 |
+| 55 | IBM Granite 4.2 8B | ibm | 20.56 |
+| 56 | Nemotron Labs Dory 1.0 (4B) | nvidia | 18.1 |
+| 57 | LFM3-1.7B | liquid | 12.92 |
 
 ## LLM Stats 基准榜 · DeepSWE 1.1
-- id: `llmstats_bench_deepswe_1_1`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=deepswe-1.1，全站 112 条，本次取回 112 条，按模型名去重后 54 个模型，本表取前 54）。与 HF 官方榜 datacurve-deep-swe 同族。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_deepswe_1_1`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=deepswe-1.1，全站 118 条，本次取回 118 条，按模型名去重后 57 个模型，本表取前 57）。与 HF 官方榜 datacurve-deep-swe 同族。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -1941,59 +1952,62 @@
 | 2 | Muse Wonder | meta | 78.8 |
 | 3 | Gemini 4 Argon | google | 77.9 |
 | 4 | DeepSeek-V4.1-Flash-1017 | deepseek | 77.0 |
-| 5 | Muse Spark 1.3 | meta | 75.4 |
-| 6 | GPT-6.1 Sol | openai | 75.22 |
-| 7 | Ember-1 | fireworks | 75.2 |
-| 8 | Claude Fable 5.2 | anthropic | 74.3 |
-| 9 | Claude Opus 5.5 | anthropic | 74.2 |
-| 10 | DeepSeek-V4.1-Flash | deepseek | 74.2 |
-| 11 | GPT-6 Astra | openai | 74.1 |
-| 12 | MiniMax M3.1 Flash | minimax | 73.7 |
-| 13 | Gemini 3.8 Flash | google | 73.7 |
-| 14 | SWE-2 | cognition | 73.0 |
-| 15 | GPT-5.6 Sol | openai | 73.0 |
-| 16 | MiMo-V2.6-Pro | xiaomi | 71.9 |
-| 17 | ERNIE 5.5 Flash Preview | baidu | 71.2 |
-| 18 | Claude Sonnet 5.5 | anthropic | 71.0 |
-| 19 | Grok 4.7 | xai | 71.0 |
-| 20 | GPT-5.6 Terra | openai | 70.0 |
-| 21 | Claude Fable 5 | anthropic | 70.0 |
-| 22 | Kimi K3 | moonshotai | 69.0 |
-| 23 | GPT-6 Sol | openai | 68.8 |
-| 24 | Claude Opus 5 | anthropic | 68.8 |
-| 25 | MiMo-V2.6-Flash | xiaomi | 67.9 |
-| 26 | GPT-5.6 Luna | openai | 67.0 |
-| 27 | GPT-5.5 | openai | 67.0 |
-| 28 | GLM-5.3 | zai-org | 66.9 |
-| 29 | GPT-6 Luna | openai | 66.6 |
-| 30 | Grok 4.6 | xai | 65.9 |
-| 31 | Gemini 3.7 Flash | google | 65.3 |
-| 32 | LongCat-2.5 | meituan | 64.6 |
-| 33 | GLM-5.3-Flash | zai-org | 63.4 |
-| 34 | Mistral Large 4 | mistral | 61.7 |
-| 35 | SWE-2 Flash | cognition | 60.1 |
-| 36 | Muse Spark Open | meta | 60.0 |
-| 37 | Muse Spark 1.2 | meta | 59.3 |
-| 38 | Claude Opus 4.8 | anthropic | 59.0 |
-| 39 | Qwen3.8 Flash | qwen | 58.7 |
-| 40 | Qwen3.8-Flash-Next | qwen | 58.7 |
-| 41 | Qwen3.8 Max | qwen | 56.6 |
-| 42 | Claude Sonnet 5 | anthropic | 54.0 |
-| 43 | Grok 4.5 | xai | 54.0 |
-| 44 | Muse Spark 1.1 | meta | 53.0 |
-| 45 | GPT-5.4 | openai | 52.0 |
-| 46 | Gemini 3.6 Flash | google | 49.0 |
-| 47 | GLM-5.2 | zai-org | 44.0 |
-| 48 | Beam 1.0 | reflection | 43.3 |
-| 49 | Qwen3.8-27B | qwen | 42.2 |
-| 50 | Laguna S 2.1 | poolside | 40.4 |
-| 51 | Gemini 3.5 Flash | google | 37.0 |
-| 52 | Kimi K2.7 Code | moonshotai | 31.0 |
-| 53 | Claude Sonnet 4.6 | anthropic | 30.0 |
-| 54 | Gemini 3.1 Pro | google | 12.0 |
+| 5 | Qwen4-Max | qwen | 75.7 |
+| 6 | Muse Spark 1.3 | meta | 75.4 |
+| 7 | GPT-6.1 Sol | openai | 75.22 |
+| 8 | Ember-1 | fireworks | 75.2 |
+| 9 | Claude Fable 5.2 | anthropic | 74.3 |
+| 10 | Claude Opus 5.5 | anthropic | 74.2 |
+| 11 | DeepSeek-V4.1-Flash | deepseek | 74.2 |
+| 12 | GPT-6 Astra | openai | 74.1 |
+| 13 | MiniMax M3.1 Flash | minimax | 73.7 |
+| 14 | Gemini 3.8 Flash | google | 73.7 |
+| 15 | SWE-2 | cognition | 73.0 |
+| 16 | GPT-5.6 Sol | openai | 73.0 |
+| 17 | MiMo-V2.6-Pro | xiaomi | 71.9 |
+| 18 | ERNIE 5.5 Flash Preview | baidu | 71.2 |
+| 19 | Claude Sonnet 5.5 | anthropic | 71.0 |
+| 20 | Grok 4.7 | xai | 71.0 |
+| 21 | GPT-5.6 Terra | openai | 70.0 |
+| 22 | Claude Fable 5 | anthropic | 70.0 |
+| 23 | Kimi K3 | moonshotai | 69.0 |
+| 24 | GPT-6 Sol | openai | 68.8 |
+| 25 | Claude Opus 5 | anthropic | 68.8 |
+| 26 | MiMo-V2.6-Flash | xiaomi | 67.9 |
+| 27 | GPT-5.6 Luna | openai | 67.0 |
+| 28 | GPT-5.5 | openai | 67.0 |
+| 29 | GLM-5.3 | zai-org | 66.9 |
+| 30 | GPT-6 Luna | openai | 66.6 |
+| 31 | Grok 4.6 | xai | 65.9 |
+| 32 | Gemini 3.7 Flash | google | 65.3 |
+| 33 | Hy4 flash | tencent | 64.6 |
+| 34 | LongCat-2.5 | meituan | 64.6 |
+| 35 | GLM-5.3-Flash | zai-org | 63.4 |
+| 36 | Mistral Large 4 | mistral | 61.7 |
+| 37 | SWE-2 Flash | cognition | 60.1 |
+| 38 | Muse Spark Open | meta | 60.0 |
+| 39 | Muse Spark 1.2 | meta | 59.3 |
+| 40 | Claude Opus 4.8 | anthropic | 59.0 |
+| 41 | Qwen3.8 Flash | qwen | 58.7 |
+| 42 | Qwen3.8-Flash-Next | qwen | 58.7 |
+| 43 | Qwen3.8 Max | qwen | 56.6 |
+| 44 | Claude Sonnet 5 | anthropic | 54.0 |
+| 45 | Grok 4.5 | xai | 54.0 |
+| 46 | Muse Spark 1.1 | meta | 53.0 |
+| 47 | GPT-5.4 | openai | 52.0 |
+| 48 | Gemini 3.6 Flash | google | 49.0 |
+| 49 | Inkling 2 Mini | thinking-machines | 48.2 |
+| 50 | GLM-5.2 | zai-org | 44.0 |
+| 51 | Beam 1.0 | reflection | 43.3 |
+| 52 | Qwen3.8-27B | qwen | 42.2 |
+| 53 | Laguna S 2.1 | poolside | 40.4 |
+| 54 | Gemini 3.5 Flash | google | 37.0 |
+| 55 | Kimi K2.7 Code | moonshotai | 31.0 |
+| 56 | Claude Sonnet 4.6 | anthropic | 30.0 |
+| 57 | Gemini 3.1 Pro | google | 12.0 |
 
 ## LLM Stats 基准榜 · LiveCodeBench v6
-- id: `llmstats_bench_livecodebench_v6`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_livecodebench_v6`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=livecodebench-v6，全站 138 条，本次取回 138 条，按模型名去重后 69 个模型，本表取前 69）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2069,7 +2083,7 @@
 | 69 | Kimi K2 Base | moonshotai | 26.3 |
 
 ## LLM Stats 基准榜 · HumanEval
-- id: `llmstats_bench_humaneval`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_humaneval`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=humaneval，全站 132 条，本次取回 132 条，按模型名去重后 65 个模型，本表取前 65）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2141,272 +2155,275 @@
 | 65 | Ministral 8B Instruct | mistral | 34.8 |
 
 ## LLM Stats 基准榜 · GPQA
-- id: `llmstats_bench_gpqa`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=gpqa，全站 325 条，本次取回 1325 条，按模型名去重后 257 个模型，本表取前 257）。与 HF 官方榜 idavidrein-gpqa 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_gpqa`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=gpqa，全站 340 条，本次取回 1340 条，按模型名去重后 260 个模型，本表取前 260）。与 HF 官方榜 idavidrein-gpqa 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
-| 1 | GPT-6 Astra | openai | 96.0 |
-| 2 | GPT-5.6 Sol | openai | 94.6 |
-| 3 | Claude Mythos Preview | anthropic | 94.6 |
-| 4 | Gemini 3.1 Pro | google | 94.3 |
-| 5 | Kimi K3.1 Pro | moonshotai | 94.2 |
-| 6 | Claude Opus 4.7 | anthropic | 94.2 |
-| 7 | Claude Opus 4.8 | anthropic | 93.6 |
-| 8 | GPT-5.5 | openai | 93.6 |
-| 9 | Kimi K3 | moonshotai | 93.5 |
-| 10 | GPT-5.2 Pro | openai | 93.2 |
-| 11 | Inkling 2 Small | thinking-machines | 93.0 |
-| 12 | Grok 4.5 | xai | 93.0 |
-| 13 | GPT-5.6 Terra | openai | 92.9 |
-| 14 | GPT-5.4 | openai | 92.8 |
-| 15 | Qwen3.8 Max | qwen | 92.6 |
-| 16 | Qwen3.7 Max | qwen | 92.4 |
-| 17 | GPT-5.2 | openai | 92.4 |
-| 18 | Hy4 preview | tencent | 92.3 |
-| 19 | GPT-5.6 Luna | openai | 92.3 |
-| 20 | Gemini 3 Pro | google | 91.9 |
-| 21 | Qwen3.8 Flash | qwen | 91.7 |
-| 22 | Qwen3.8-Flash-Next | qwen | 91.7 |
-| 23 | Claude Opus 4.6 | anthropic | 91.3 |
-| 24 | GLM-5.2 | zai-org | 91.2 |
-| 25 | DeepSeek-V4.1-Flash | deepseek | 90.9 |
-| 26 | Beam 1.0 | reflection | 90.6 |
-| 27 | Kimi K2.6 | moonshotai | 90.5 |
-| 28 | Particle-1 | particle-ai | 90.4 |
-| 29 | Hy3 | tencent | 90.4 |
-| 30 | Qwen3.6 Plus | qwen | 90.4 |
-| 31 | Gemini 3 Flash | google | 90.4 |
-| 32 | Qwen3.7-Plus | qwen | 90.3 |
-| 33 | DeepSeek-V4-Pro-Max | deepseek | 90.1 |
-| 34 | Claude Sonnet 4.6 | anthropic | 89.9 |
-| 35 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 89.52 |
-| 36 | Inkling-Small | thinking-machines | 89.5 |
-| 37 | Muse Spark | meta | 89.5 |
-| 38 | Mercury 3 | inceptionlabs | 89.23 |
-| 39 | Qwen3.8-27B | qwen | 89.2 |
-| 40 | Muse Spark Open | meta | 89.0 |
-| 41 | Solar Pro 4 | upstage | 89.0 |
-| 42 | Seed 2.0 Pro | bytedance | 88.9 |
-| 43 | Grok-4 Heavy | xai | 88.4 |
-| 44 | Qwen3.5-397B-A17B | qwen | 88.4 |
-| 45 | GPT-5.1 Thinking | openai | 88.1 |
-| 46 | GPT-5.1 High | openai | 88.1 |
-| 47 | GPT-5.1 | openai | 88.1 |
-| 48 | GPT-5.1 Instant | openai | 88.1 |
-| 49 | GPT-5 Medium | openai | 88.1 |
-| 50 | DeepSeek-V4-Flash-Max | deepseek | 88.1 |
-| 51 | GPT-5.4 mini | openai | 88.0 |
-| 52 | Qwen3.6-27B | qwen | 87.8 |
-| 53 | Kimi K2.5 | moonshotai | 87.6 |
-| 54 | Grok-4 | xai | 87.5 |
-| 55 | Qwen3 Max Thinking | qwen | 87.4 |
-| 56 | DeepSeek-V4-Flash-0423 | deepseek | 87.4 |
-| 57 | K2 Horizon 375B-A23B | ifm | 87.3 |
-| 58 | GPT-5 High | openai | 87.3 |
-| 59 | Nemotron 3 Ultra (550B A55B) | nvidia | 87.0 |
-| 60 | Claude Opus 4.5 | anthropic | 87.0 |
-| 61 | Gemini 3.1 Flash-Lite | google | 86.9 |
-| 62 | Qwen3.5-122B-A10B | qwen | 86.6 |
-| 63 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 86.43 |
-| 64 | Gemini 2.5 Pro Preview 06-05 | google | 86.4 |
-| 65 | GLM-5.1 | zai-org | 86.2 |
-| 66 | Qwen3.6-35B-A3B | qwen | 86.0 |
-| 67 | GLM-4.7 | zai-org | 85.7 |
-| 68 | Grok 4 Fast | xai | 85.7 |
-| 69 | GPT-5 | openai | 85.7 |
-| 70 | GPT-5.5 Instant | openai | 85.6 |
-| 71 | Qwen3.5-27B | qwen | 85.5 |
-| 72 | Seed 2.0 Lite | bytedance | 85.1 |
-| 73 | ERNIE 5.0 | baidu | 85.0 |
-| 74 | Claude 3.7 Sonnet | anthropic | 84.8 |
-| 75 | MAI-Code-1-Flash | microsoft | 84.6 |
-| 76 | Grok-3 | xai | 84.6 |
-| 77 | Kimi K2-Thinking-0905 | moonshotai | 84.5 |
-| 78 | Gemma 4 31B | google | 84.3 |
-| 79 | MAI-Thinking-1 | microsoft | 84.2 |
-| 80 | Qwen3.5-35B-A3B | qwen | 84.2 |
-| 81 | Grok-3 Mini | xai | 84.0 |
-| 82 | ChatGPT-4o Latest | openai | 84.0 |
-| 83 | MiMo-V2-Flash | xiaomi | 83.7 |
-| 84 | Muse Glimmer-30B | meta | 83.5 |
-| 85 | Claude Sonnet 4.5 | anthropic | 83.4 |
-| 86 | o3 | openai | 83.3 |
-| 87 | Gemini 2.5 Pro | google | 83.0 |
-| 88 | K2 Horizon 32B | ifm | 82.8 |
-| 89 | GPT-5.4 nano | openai | 82.8 |
-| 90 | Gemini 2.5 Flash | google | 82.8 |
-| 91 | Nemotron 3 Super (120B A12B) | nvidia | 82.7 |
-| 92 | DeepSeek-V3.2 | deepseek | 82.4 |
-| 93 | GPT-5 mini | openai | 82.3 |
-| 94 | Gemma 4 26B-A4B | google | 82.3 |
-| 95 | Qwen3.5-9B | qwen | 81.7 |
-| 96 | LongCat-Flash-Thinking | meituan | 81.5 |
-| 97 | Nova 2 Pro | amazon | 81.4 |
-| 98 | o4-mini | openai | 81.4 |
-| 99 | Qwen3-235B-A22B-Thinking-2507 | qwen | 81.1 |
-| 100 | DeepSeek-R1-0528 | deepseek | 81.0 |
-| 101 | GLM-4.6 | zai-org | 81.0 |
-| 102 | MiniMax M2.1 | minimax | 81.0 |
-| 103 | GPT OSS 120B High | openai | 80.9 |
-| 104 | Claude Opus 4.1 | anthropic | 80.9 |
-| 105 | K2 Horizon MoVA 36B-A4B | ifm | 80.8 |
-| 106 | EXAONE 4.5 33B | lg | 80.5 |
-| 107 | LongCat-Flash-Thinking-2601 | meituan | 80.5 |
-| 108 | GPT OSS 120B | openai | 80.1 |
-| 109 | DeepSeek-V3.2-Exp | deepseek | 79.9 |
-| 110 | Nova 2 Lite | amazon | 79.6 |
-| 111 | Claude Opus 4 | anthropic | 79.6 |
-| 112 | GLM-4.5 | zai-org | 79.1 |
-| 113 | Seed 2.0 Mini | bytedance | 79.0 |
-| 114 | o1-pro | openai | 79.0 |
-| 115 | Gemma 4 12B | google | 78.8 |
-| 116 | Sarvam-105B | sarvamai | 78.7 |
-| 117 | o1 | openai | 78.0 |
-| 118 | MiniMax M2 | minimax | 78.0 |
-| 119 | Qwen3-235B-A22B-Instruct-2507 | qwen | 77.5 |
-| 120 | Qwen3-Next-80B-A3B-Thinking | qwen | 77.2 |
-| 121 | o3-mini | openai | 77.2 |
-| 122 | Qwen3.5-4B | qwen | 76.2 |
-| 123 | Llama 3.1 Nemotron Ultra 253B v1 | nvidia | 76.01 |
-| 124 | Kimi K2 0905 | moonshotai | 75.8 |
-| 125 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 75.44 |
-| 126 | Claude Sonnet 4 | anthropic | 75.4 |
-| 127 | GLM-4.7-Flash | zai-org | 75.2 |
-| 128 | Kimi K2 Instruct | moonshotai | 75.1 |
-| 129 | Kimi K2-Instruct-0905 | moonshotai | 75.1 |
-| 130 | GLM-4.5-Air | zai-org | 75.0 |
-| 131 | Nemotron 3 Nano (30B A3B) | nvidia | 75.0 |
-| 132 | DeepSeek-V3.1 | deepseek | 74.9 |
-| 133 | Qwen3 VL 30B A3B Thinking | qwen | 74.4 |
-| 134 | GPT OSS 20B High | openai | 74.2 |
-| 135 | Gemini 2.0 Flash Thinking | google | 74.2 |
-| 136 | Mercury 2 | inceptionlabs | 74.0 |
-| 137 | ERNIE 4.5 | baidu | 74.0 |
-| 138 | DeepSeek R1 Zero | deepseek | 73.3 |
-| 139 | o1-preview | openai | 73.3 |
-| 140 | LongCat-Flash-Chat | meituan | 73.23 |
-| 141 | DiffusionGemma 26B-A4B | google | 73.2 |
-| 142 | Qwen3 VL 32B Thinking | qwen | 73.1 |
-| 143 | Claude Haiku 4.5 | anthropic | 73.0 |
-| 144 | Qwen3-Next-80B-A3B-Instruct | qwen | 72.9 |
-| 145 | Nemotron Labs Dory 1.0 (4B) | nvidia | 72.41 |
-| 146 | GPT OSS 20B | openai | 71.5 |
-| 147 | GPT-5 nano | openai | 71.2 |
-| 148 | Mistral Small 4 | mistral | 71.2 |
-| 149 | Ministral 3 (14B Reasoning 2512) | mistral | 71.2 |
-| 150 | Magistral Medium | mistral | 70.8 |
-| 151 | Qwen3 VL 30B A3B Instruct | qwen | 70.4 |
-| 152 | GPT-4o | openai | 70.1 |
-| 153 | MiniMax M1 80K | minimax | 70.0 |
-| 154 | Qwen3 VL 8B Thinking | qwen | 69.9 |
-| 155 | Llama 4 Maverick | meta | 69.8 |
-| 156 | GPT-4.5 | openai | 69.5 |
-| 157 | MiniMax M1 40K | minimax | 69.2 |
-| 158 | K2 Horizon 3.7B | ifm | 68.9 |
-| 159 | Qwen3 VL 32B Instruct | qwen | 68.9 |
-| 160 | Phi 4 Reasoning Plus | microsoft | 68.9 |
-| 161 | DeepSeek-V3 0324 | deepseek | 68.4 |
-| 162 | Magistral Small 2506 | mistral | 68.18 |
-| 163 | Claude 3.5 Sonnet | anthropic | 67.2 |
-| 164 | LongCat-Flash-Lite | meituan | 66.78 |
-| 165 | MiMo-V2.5-Pro | xiaomi | 66.7 |
-| 166 | Llama-3.3 Nemotron Super 49B v1 | nvidia | 66.67 |
-| 167 | Sarvam-30B | sarvamai | 66.5 |
-| 168 | IBM Granite 4.2 30B | ibm | 66.41 |
-| 169 | GPT-4.1 | openai | 66.3 |
-| 170 | Hermes 3 70B | nous-research | 66.1 |
-| 171 | Phi 4 Reasoning | microsoft | 65.8 |
-| 172 | Qwen3 30B A3B | qwen | 65.8 |
-| 173 | QwQ-32B-Preview | qwen | 65.2 |
-| 174 | QwQ-32B | qwen | 65.2 |
-| 175 | DeepSeek R1 Distill Llama 70B | deepseek | 65.2 |
-| 176 | GPT-4.1 mini | openai | 65.0 |
-| 177 | Gemini 2.5 Flash-Lite | google | 64.6 |
-| 178 | IBM Granite 4.2 8B | ibm | 64.14 |
-| 179 | Qwen3 VL 4B Thinking | qwen | 64.1 |
-| 180 | Nemotron Nano 9B v2 | nvidia | 64.0 |
-| 181 | LFM3-1.7B | liquid | 63.37 |
-| 182 | Gemini 2.0 Flash | google | 62.1 |
-| 183 | DeepSeek R1 Distill Qwen 32B | deepseek | 62.1 |
-| 184 | Qwen3 Max | qwen | 62.0 |
-| 185 | o1-mini | openai | 60.0 |
-| 186 | Gemini 1.5 Pro | google | 59.1 |
-| 187 | DeepSeek-V3 | deepseek | 59.1 |
-| 188 | DeepSeek R1 Distill Qwen 14B | deepseek | 59.1 |
-| 189 | Gemma 4 E4B | google | 58.6 |
-| 190 | Llama 4 Scout | meta | 57.2 |
-| 191 | Phi 4 | microsoft | 56.1 |
-| 192 | Grok-2 | xai | 56.0 |
-| 193 | IBM Granite 4.2 3B | ibm | 54.8 |
-| 194 | Llama 3.1 Nemotron Nano 8B V1 | nvidia | 54.1 |
-| 195 | Phi 4 Mini Reasoning | microsoft | 52.0 |
-| 196 | Qwen3.5-2B | qwen | 51.6 |
-| 197 | Gemini 2.0 Flash-Lite | google | 51.5 |
-| 198 | Grok-2 mini | xai | 51.0 |
-| 199 | Gemini 1.5 Flash | google | 51.0 |
-| 200 | Llama 3.1 405B Instruct | meta | 50.7 |
-| 201 | Llama 3.3 70B Instruct | meta | 50.5 |
-| 202 | Claude 3 Opus | anthropic | 50.4 |
-| 203 | GPT-4.1 nano | openai | 50.3 |
-| 204 | Qwen2.5 32B Instruct | qwen | 49.5 |
-| 205 | DeepSeek R1 Distill Qwen 7B | deepseek | 49.1 |
-| 206 | Qwen2.5 72B Instruct | qwen | 49.0 |
-| 207 | DeepSeek R1 Distill Llama 8B | deepseek | 49.0 |
-| 208 | Kimi K2 Base | moonshotai | 48.1 |
-| 209 | GPT-4 Turbo | openai | 48.0 |
-| 210 | Qwen3 235B A22B | qwen | 47.47 |
-| 211 | Nova Pro | amazon | 46.9 |
-| 212 | Llama 3.2 90B Instruct | meta | 46.7 |
-| 213 | Mistral Small 3.2 24B Instruct | mistral | 46.13 |
-| 214 | Qwen2.5 VL 32B Instruct | qwen | 46.0 |
-| 215 | Mistral Small 3.1 24B Instruct | mistral | 45.96 |
-| 216 | Qwen2.5 14B Instruct | qwen | 45.5 |
-| 217 | Mistral Small 3 24B Instruct | mistral | 45.3 |
-| 218 | Mistral Large 3 (675B Instruct 2512 NVFP4) | mistral | 43.9 |
-| 219 | Gemma 4 E2B | google | 43.4 |
-| 220 | Qwen2 72B Instruct | qwen | 42.4 |
-| 221 | Gemma 3 27B | google | 42.4 |
-| 222 | Nova Lite | amazon | 42.0 |
-| 223 | Llama 3.1 70B Instruct | meta | 41.7 |
-| 224 | Claude 3.5 Haiku | anthropic | 41.6 |
-| 225 | Gemma 3 12B | google | 40.9 |
-| 226 | Gemini Diffusion | google | 40.4 |
-| 227 | Claude 3 Sonnet | anthropic | 40.4 |
-| 228 | GPT-4o mini | openai | 40.2 |
-| 229 | Nova Micro | amazon | 40.0 |
-| 230 | Gemini 1.5 Flash 8B | google | 38.4 |
-| 231 | Mistral Small 3.1 24B Base | mistral | 37.5 |
-| 232 | Jamba 1.5 Large | ai21 | 36.9 |
-| 233 | Phi-3.5-MoE-instruct | microsoft | 36.8 |
-| 234 | Qwen2.5 7B Instruct | qwen | 36.4 |
-| 235 | Grok-1.5 | xai | 35.9 |
-| 236 | GPT-4 | openai | 35.7 |
-| 237 | Mistral Small 3 24B Base | mistral | 34.37 |
-| 238 | DeepSeek R1 Distill Qwen 1.5B | deepseek | 33.8 |
-| 239 | Claude 3 Haiku | anthropic | 33.3 |
-| 240 | Llama 3.2 3B Instruct | meta | 32.8 |
-| 241 | Llama 3.2 11B Instruct | meta | 32.8 |
-| 242 | Jamba 1.5 Mini | ai21 | 32.3 |
-| 243 | Qwen2.5-Omni-7B | qwen | 30.8 |
-| 244 | GPT-3.5 Turbo | openai | 30.8 |
-| 245 | Gemma 3 4B | google | 30.8 |
-| 246 | Phi-3.5-mini-instruct | microsoft | 30.4 |
-| 247 | Llama 3.1 8B Instruct | meta | 30.4 |
-| 248 | Gemini 1.0 Pro | google | 27.9 |
-| 249 | K2 Horizon 0.9B | ifm | 27.3 |
-| 250 | Qwen2 7B Instruct | qwen | 25.3 |
-| 251 | Phi 4 Mini | microsoft | 25.2 |
-| 252 | Gemma 3n E2B Instructed LiteRT (Preview) | google | 24.8 |
-| 253 | Gemma 3n E2B Instructed | google | 24.8 |
-| 254 | Gemma 3n E4B Instructed LiteRT Preview | google | 23.7 |
-| 255 | Gemma 3n E4B Instructed | google | 23.7 |
-| 256 | Gemma 3 1B | google | 19.2 |
-| 257 | Qwen3.5-0.8B | qwen | 11.9 |
+| 1 | GPT-6.2 Astra | openai | 97.0 |
+| 2 | GPT-6.2 Sol | openai | 96.0 |
+| 3 | GPT-6 Astra | openai | 96.0 |
+| 4 | GPT-5.6 Sol | openai | 94.6 |
+| 5 | Claude Mythos Preview | anthropic | 94.6 |
+| 6 | Gemini 3.1 Pro | google | 94.3 |
+| 7 | Kimi K3.1 Pro | moonshotai | 94.2 |
+| 8 | Claude Opus 4.7 | anthropic | 94.2 |
+| 9 | Claude Opus 4.8 | anthropic | 93.6 |
+| 10 | GPT-5.5 | openai | 93.6 |
+| 11 | Kimi K3 | moonshotai | 93.5 |
+| 12 | GPT-5.2 Pro | openai | 93.2 |
+| 13 | Inkling 2 Small | thinking-machines | 93.0 |
+| 14 | Grok 4.5 | xai | 93.0 |
+| 15 | GPT-5.6 Terra | openai | 92.9 |
+| 16 | GPT-5.4 | openai | 92.8 |
+| 17 | Qwen3.8 Max | qwen | 92.6 |
+| 18 | Qwen3.7 Max | qwen | 92.4 |
+| 19 | GPT-5.2 | openai | 92.4 |
+| 20 | Hy4 preview | tencent | 92.3 |
+| 21 | GPT-5.6 Luna | openai | 92.3 |
+| 22 | Gemini 3 Pro | google | 91.9 |
+| 23 | Qwen3.8 Flash | qwen | 91.7 |
+| 24 | Qwen3.8-Flash-Next | qwen | 91.7 |
+| 25 | Claude Opus 4.6 | anthropic | 91.3 |
+| 26 | GLM-5.2 | zai-org | 91.2 |
+| 27 | DeepSeek-V4.1-Flash | deepseek | 90.9 |
+| 28 | Beam 1.0 | reflection | 90.6 |
+| 29 | Kimi K2.6 | moonshotai | 90.5 |
+| 30 | Particle-1 | particle-ai | 90.4 |
+| 31 | Hy3 | tencent | 90.4 |
+| 32 | Qwen3.6 Plus | qwen | 90.4 |
+| 33 | Gemini 3 Flash | google | 90.4 |
+| 34 | Qwen3.7-Plus | qwen | 90.3 |
+| 35 | DeepSeek-V4-Pro-Max | deepseek | 90.1 |
+| 36 | Claude Sonnet 4.6 | anthropic | 89.9 |
+| 37 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 89.52 |
+| 38 | Inkling-Small | thinking-machines | 89.5 |
+| 39 | Muse Spark | meta | 89.5 |
+| 40 | Mercury 3 | inceptionlabs | 89.23 |
+| 41 | Qwen3.8-27B | qwen | 89.2 |
+| 42 | Muse Spark Open | meta | 89.0 |
+| 43 | Solar Pro 4 | upstage | 89.0 |
+| 44 | Seed 2.0 Pro | bytedance | 88.9 |
+| 45 | Grok-4 Heavy | xai | 88.4 |
+| 46 | Qwen3.5-397B-A17B | qwen | 88.4 |
+| 47 | GPT-5.1 Thinking | openai | 88.1 |
+| 48 | GPT-5.1 High | openai | 88.1 |
+| 49 | GPT-5.1 | openai | 88.1 |
+| 50 | GPT-5.1 Instant | openai | 88.1 |
+| 51 | GPT-5 Medium | openai | 88.1 |
+| 52 | DeepSeek-V4-Flash-Max | deepseek | 88.1 |
+| 53 | GPT-5.4 mini | openai | 88.0 |
+| 54 | Qwen3.6-27B | qwen | 87.8 |
+| 55 | Kimi K2.5 | moonshotai | 87.6 |
+| 56 | Grok-4 | xai | 87.5 |
+| 57 | Qwen3 Max Thinking | qwen | 87.4 |
+| 58 | DeepSeek-V4-Flash-0423 | deepseek | 87.4 |
+| 59 | K2 Horizon 375B-A23B | ifm | 87.3 |
+| 60 | GPT-5 High | openai | 87.3 |
+| 61 | Nemotron 3 Ultra (550B A55B) | nvidia | 87.0 |
+| 62 | Claude Opus 4.5 | anthropic | 87.0 |
+| 63 | Gemini 3.1 Flash-Lite | google | 86.9 |
+| 64 | Qwen3.5-122B-A10B | qwen | 86.6 |
+| 65 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 86.43 |
+| 66 | Gemini 2.5 Pro Preview 06-05 | google | 86.4 |
+| 67 | GLM-5.1 | zai-org | 86.2 |
+| 68 | Qwen3.6-35B-A3B | qwen | 86.0 |
+| 69 | GLM-4.7 | zai-org | 85.7 |
+| 70 | Grok 4 Fast | xai | 85.7 |
+| 71 | GPT-5 | openai | 85.7 |
+| 72 | GPT-5.5 Instant | openai | 85.6 |
+| 73 | Qwen3.5-27B | qwen | 85.5 |
+| 74 | Seed 2.0 Lite | bytedance | 85.1 |
+| 75 | ERNIE 5.0 | baidu | 85.0 |
+| 76 | Claude 3.7 Sonnet | anthropic | 84.8 |
+| 77 | MAI-Code-1-Flash | microsoft | 84.6 |
+| 78 | Grok-3 | xai | 84.6 |
+| 79 | Kimi K2-Thinking-0905 | moonshotai | 84.5 |
+| 80 | Gemma 4 31B | google | 84.3 |
+| 81 | MAI-Thinking-1 | microsoft | 84.2 |
+| 82 | Qwen3.5-35B-A3B | qwen | 84.2 |
+| 83 | Grok-3 Mini | xai | 84.0 |
+| 84 | ChatGPT-4o Latest | openai | 84.0 |
+| 85 | MiMo-V2-Flash | xiaomi | 83.7 |
+| 86 | Muse Glimmer-30B | meta | 83.5 |
+| 87 | Claude Sonnet 4.5 | anthropic | 83.4 |
+| 88 | o3 | openai | 83.3 |
+| 89 | Gemini 2.5 Pro | google | 83.0 |
+| 90 | K2 Horizon 32B | ifm | 82.8 |
+| 91 | GPT-5.4 nano | openai | 82.8 |
+| 92 | Gemini 2.5 Flash | google | 82.8 |
+| 93 | Nemotron 3 Super (120B A12B) | nvidia | 82.7 |
+| 94 | DeepSeek-V3.2 | deepseek | 82.4 |
+| 95 | GPT-5 mini | openai | 82.3 |
+| 96 | Gemma 4 26B-A4B | google | 82.3 |
+| 97 | Qwen3.5-9B | qwen | 81.7 |
+| 98 | LongCat-Flash-Thinking | meituan | 81.5 |
+| 99 | Nova 2 Pro | amazon | 81.4 |
+| 100 | o4-mini | openai | 81.4 |
+| 101 | Qwen3-235B-A22B-Thinking-2507 | qwen | 81.1 |
+| 102 | DeepSeek-R1-0528 | deepseek | 81.0 |
+| 103 | GLM-4.6 | zai-org | 81.0 |
+| 104 | MiniMax M2.1 | minimax | 81.0 |
+| 105 | GPT OSS 120B High | openai | 80.9 |
+| 106 | Claude Opus 4.1 | anthropic | 80.9 |
+| 107 | K2 Horizon MoVA 36B-A4B | ifm | 80.8 |
+| 108 | EXAONE 4.5 33B | lg | 80.5 |
+| 109 | LongCat-Flash-Thinking-2601 | meituan | 80.5 |
+| 110 | GPT OSS 120B | openai | 80.1 |
+| 111 | DeepSeek-V3.2-Exp | deepseek | 79.9 |
+| 112 | Nova 2 Lite | amazon | 79.6 |
+| 113 | Claude Opus 4 | anthropic | 79.6 |
+| 114 | GLM-4.5 | zai-org | 79.1 |
+| 115 | Seed 2.0 Mini | bytedance | 79.0 |
+| 116 | o1-pro | openai | 79.0 |
+| 117 | Gemma 4 12B | google | 78.8 |
+| 118 | Sarvam-105B | sarvamai | 78.7 |
+| 119 | o1 | openai | 78.0 |
+| 120 | MiniMax M2 | minimax | 78.0 |
+| 121 | Qwen3-235B-A22B-Instruct-2507 | qwen | 77.5 |
+| 122 | Qwen3-Next-80B-A3B-Thinking | qwen | 77.2 |
+| 123 | o3-mini | openai | 77.2 |
+| 124 | Qwen3.5-4B | qwen | 76.2 |
+| 125 | Llama 3.1 Nemotron Ultra 253B v1 | nvidia | 76.01 |
+| 126 | Kimi K2 0905 | moonshotai | 75.8 |
+| 127 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 75.44 |
+| 128 | Claude Sonnet 4 | anthropic | 75.4 |
+| 129 | GLM-4.7-Flash | zai-org | 75.2 |
+| 130 | Kimi K2 Instruct | moonshotai | 75.1 |
+| 131 | Kimi K2-Instruct-0905 | moonshotai | 75.1 |
+| 132 | GLM-4.5-Air | zai-org | 75.0 |
+| 133 | Nemotron 3 Nano (30B A3B) | nvidia | 75.0 |
+| 134 | DeepSeek-V3.1 | deepseek | 74.9 |
+| 135 | Qwen3 VL 30B A3B Thinking | qwen | 74.4 |
+| 136 | GPT OSS 20B High | openai | 74.2 |
+| 137 | Gemini 2.0 Flash Thinking | google | 74.2 |
+| 138 | Mercury 2 | inceptionlabs | 74.0 |
+| 139 | ERNIE 4.5 | baidu | 74.0 |
+| 140 | DeepSeek R1 Zero | deepseek | 73.3 |
+| 141 | o1-preview | openai | 73.3 |
+| 142 | LongCat-Flash-Chat | meituan | 73.23 |
+| 143 | DiffusionGemma 26B-A4B | google | 73.2 |
+| 144 | Qwen3 VL 32B Thinking | qwen | 73.1 |
+| 145 | Claude Haiku 4.5 | anthropic | 73.0 |
+| 146 | Qwen3-Next-80B-A3B-Instruct | qwen | 72.9 |
+| 147 | Nemotron Labs Dory 1.0 (4B) | nvidia | 72.41 |
+| 148 | GPT OSS 20B | openai | 71.5 |
+| 149 | GPT-5 nano | openai | 71.2 |
+| 150 | Mistral Small 4 | mistral | 71.2 |
+| 151 | Ministral 3 (14B Reasoning 2512) | mistral | 71.2 |
+| 152 | Magistral Medium | mistral | 70.8 |
+| 153 | Qwen3 VL 30B A3B Instruct | qwen | 70.4 |
+| 154 | GPT-4o | openai | 70.1 |
+| 155 | MiniMax M1 80K | minimax | 70.0 |
+| 156 | Qwen3 VL 8B Thinking | qwen | 69.9 |
+| 157 | Llama 4 Maverick | meta | 69.8 |
+| 158 | GPT-4.5 | openai | 69.5 |
+| 159 | MiniMax M1 40K | minimax | 69.2 |
+| 160 | K2 Horizon 3.7B | ifm | 68.9 |
+| 161 | Qwen3 VL 32B Instruct | qwen | 68.9 |
+| 162 | Phi 4 Reasoning Plus | microsoft | 68.9 |
+| 163 | DeepSeek-V3 0324 | deepseek | 68.4 |
+| 164 | Magistral Small 2506 | mistral | 68.18 |
+| 165 | Claude 3.5 Sonnet | anthropic | 67.2 |
+| 166 | LongCat-Flash-Lite | meituan | 66.78 |
+| 167 | MiMo-V2.5-Pro | xiaomi | 66.7 |
+| 168 | Llama-3.3 Nemotron Super 49B v1 | nvidia | 66.67 |
+| 169 | Sarvam-30B | sarvamai | 66.5 |
+| 170 | IBM Granite 4.2 30B | ibm | 66.41 |
+| 171 | GPT-4.1 | openai | 66.3 |
+| 172 | Hermes 3 70B | nous-research | 66.1 |
+| 173 | Phi 4 Reasoning | microsoft | 65.8 |
+| 174 | Qwen3 30B A3B | qwen | 65.8 |
+| 175 | QwQ-32B-Preview | qwen | 65.2 |
+| 176 | QwQ-32B | qwen | 65.2 |
+| 177 | DeepSeek R1 Distill Llama 70B | deepseek | 65.2 |
+| 178 | GPT-4.1 mini | openai | 65.0 |
+| 179 | Gemini 2.5 Flash-Lite | google | 64.6 |
+| 180 | IBM Granite 4.2 8B | ibm | 64.14 |
+| 181 | Qwen3 VL 4B Thinking | qwen | 64.1 |
+| 182 | Nemotron Nano 9B v2 | nvidia | 64.0 |
+| 183 | LFM3-1.7B | liquid | 63.37 |
+| 184 | Gemini 2.0 Flash | google | 62.1 |
+| 185 | DeepSeek R1 Distill Qwen 32B | deepseek | 62.1 |
+| 186 | Qwen3 Max | qwen | 62.0 |
+| 187 | o1-mini | openai | 60.0 |
+| 188 | Gemini 1.5 Pro | google | 59.1 |
+| 189 | DeepSeek-V3 | deepseek | 59.1 |
+| 190 | DeepSeek R1 Distill Qwen 14B | deepseek | 59.1 |
+| 191 | Gemma 4 E4B | google | 58.6 |
+| 192 | Llama 4 Scout | meta | 57.2 |
+| 193 | Phi 4 | microsoft | 56.1 |
+| 194 | Grok-2 | xai | 56.0 |
+| 195 | IBM Granite 4.2 3B | ibm | 54.8 |
+| 196 | Llama 3.1 Nemotron Nano 8B V1 | nvidia | 54.1 |
+| 197 | Phi 4 Mini Reasoning | microsoft | 52.0 |
+| 198 | Qwen3.5-2B | qwen | 51.6 |
+| 199 | Gemini 2.0 Flash-Lite | google | 51.5 |
+| 200 | Grok-2 mini | xai | 51.0 |
+| 201 | Gemini 1.5 Flash | google | 51.0 |
+| 202 | Llama 3.1 405B Instruct | meta | 50.7 |
+| 203 | Llama 3.3 70B Instruct | meta | 50.5 |
+| 204 | Claude 3 Opus | anthropic | 50.4 |
+| 205 | GPT-4.1 nano | openai | 50.3 |
+| 206 | Qwen2.5 32B Instruct | qwen | 49.5 |
+| 207 | DeepSeek R1 Distill Qwen 7B | deepseek | 49.1 |
+| 208 | Qwen2.5 72B Instruct | qwen | 49.0 |
+| 209 | DeepSeek R1 Distill Llama 8B | deepseek | 49.0 |
+| 210 | Kimi K2 Base | moonshotai | 48.1 |
+| 211 | GPT-4 Turbo | openai | 48.0 |
+| 212 | Qwen3 235B A22B | qwen | 47.47 |
+| 213 | Nova Pro | amazon | 46.9 |
+| 214 | Llama 3.2 90B Instruct | meta | 46.7 |
+| 215 | Mistral Small 3.2 24B Instruct | mistral | 46.13 |
+| 216 | Qwen2.5 VL 32B Instruct | qwen | 46.0 |
+| 217 | Mistral Small 3.1 24B Instruct | mistral | 45.96 |
+| 218 | Qwen2.5 14B Instruct | qwen | 45.5 |
+| 219 | Mistral Small 3 24B Instruct | mistral | 45.3 |
+| 220 | Mistral Large 3 (675B Instruct 2512 NVFP4) | mistral | 43.9 |
+| 221 | Gemma 4 E2B | google | 43.4 |
+| 222 | Qwen2 72B Instruct | qwen | 42.4 |
+| 223 | Gemma 3 27B | google | 42.4 |
+| 224 | Nova Lite | amazon | 42.0 |
+| 225 | Llama 3.1 70B Instruct | meta | 41.7 |
+| 226 | Claude 3.5 Haiku | anthropic | 41.6 |
+| 227 | Gemma 3 12B | google | 40.9 |
+| 228 | Gemini Diffusion | google | 40.4 |
+| 229 | Claude 3 Sonnet | anthropic | 40.4 |
+| 230 | GPT-4o mini | openai | 40.2 |
+| 231 | Nova Micro | amazon | 40.0 |
+| 232 | Gemini 1.5 Flash 8B | google | 38.4 |
+| 233 | Mistral Small 3.1 24B Base | mistral | 37.5 |
+| 234 | Jamba 1.5 Large | ai21 | 36.9 |
+| 235 | Phi-3.5-MoE-instruct | microsoft | 36.8 |
+| 236 | Qwen2.5 7B Instruct | qwen | 36.4 |
+| 237 | Grok-1.5 | xai | 35.9 |
+| 238 | GPT-4 | openai | 35.7 |
+| 239 | Mistral Small 3 24B Base | mistral | 34.37 |
+| 240 | DeepSeek R1 Distill Qwen 1.5B | deepseek | 33.8 |
+| 241 | Claude 3 Haiku | anthropic | 33.3 |
+| 242 | Llama 3.2 3B Instruct | meta | 32.8 |
+| 243 | Llama 3.2 11B Instruct | meta | 32.8 |
+| 244 | Jamba 1.5 Mini | ai21 | 32.3 |
+| 245 | Qwen2.5-Omni-7B | qwen | 30.8 |
+| 246 | GPT-3.5 Turbo | openai | 30.8 |
+| 247 | Gemma 3 4B | google | 30.8 |
+| 248 | Phi-3.5-mini-instruct | microsoft | 30.4 |
+| 249 | Llama 3.1 8B Instruct | meta | 30.4 |
+| 250 | Aion 1.0 Instruct | microsoft | 28.18 |
+| 251 | Gemini 1.0 Pro | google | 27.9 |
+| 252 | K2 Horizon 0.9B | ifm | 27.3 |
+| 253 | Qwen2 7B Instruct | qwen | 25.3 |
+| 254 | Phi 4 Mini | microsoft | 25.2 |
+| 255 | Gemma 3n E2B Instructed LiteRT (Preview) | google | 24.8 |
+| 256 | Gemma 3n E2B Instructed | google | 24.8 |
+| 257 | Gemma 3n E4B Instructed LiteRT Preview | google | 23.7 |
+| 258 | Gemma 3n E4B Instructed | google | 23.7 |
+| 259 | Gemma 3 1B | google | 19.2 |
+| 260 | Qwen3.5-0.8B | qwen | 11.9 |
 
 ## LLM Stats 基准榜 · MMLU-Pro
-- id: `llmstats_bench_mmlu_pro`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=mmlu-pro，全站 490 条，本次取回 990 条，按模型名去重后 139 个模型，本表取前 139）。与 HF 官方榜 tiger-lab-mmlu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_mmlu_pro`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=mmlu-pro，全站 497 条，本次取回 997 条，按模型名去重后 140 个模型，本表取前 140）。与 HF 官方榜 tiger-lab-mmlu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -2546,13 +2563,14 @@
 | 134 | Gemma 3n E2B Instructed LiteRT (Preview) | google | 40.5 |
 | 135 | Gemma 3n E2B Instructed | google | 40.5 |
 | 136 | Qwen2.5-Coder 7B Instruct | qwen | 40.1 |
-| 137 | North Micro Vision Instruct | cohere | 30.7 |
-| 138 | ERNIE 4.5 | baidu | 16.0 |
-| 139 | Gemma 3 1B | google | 14.7 |
+| 137 | Aion 1.0 Instruct | microsoft | 33.35 |
+| 138 | North Micro Vision Instruct | cohere | 30.7 |
+| 139 | ERNIE 4.5 | baidu | 16.0 |
+| 140 | Gemma 3 1B | google | 14.7 |
 
 ## LLM Stats 基准榜 · MMLU
-- id: `llmstats_bench_mmlu`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=mmlu，全站 224 条，本次取回 724 条，按模型名去重后 100 个模型，本表取前 100）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_mmlu`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=mmlu，全站 231 条，本次取回 731 条，按模型名去重后 101 个模型，本表取前 101）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -2654,11 +2672,12 @@
 | 96 | IBM Granite 4.0 Tiny Preview | ibm | 60.4 |
 | 97 | Gemma 3n E2B Instructed LiteRT (Preview) | google | 60.1 |
 | 98 | Gemma 3n E2B Instructed | google | 60.1 |
-| 99 | North Micro Vision Instruct | cohere | 50.4 |
-| 100 | ERNIE 4.5 | baidu | 41.9 |
+| 99 | Aion 1.0 Instruct | microsoft | 55.15 |
+| 100 | North Micro Vision Instruct | cohere | 50.4 |
+| 101 | ERNIE 4.5 | baidu | 41.9 |
 
 ## LLM Stats 基准榜 · AIME 2025
-- id: `llmstats_bench_aime_2025`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aime_2025`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aime-2025，全站 246 条，本次取回 246 条，按模型名去重后 120 个模型，本表取前 120）。HF 侧为 MathArena 口径，可交叉。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2785,7 +2804,7 @@
 | 120 | Gemma 3n E2B Instructed | google | 6.7 |
 
 ## LLM Stats 基准榜 · AIME 2026
-- id: `llmstats_bench_aime_2026`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aime_2026`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aime-2026，全站 56 条，本次取回 56 条，按模型名去重后 28 个模型，本表取前 28）。与 HF 官方榜 matharena-aime-2026 同赛事。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -2820,8 +2839,8 @@
 | 28 | Gemma 4 E2B | google | 37.5 |
 
 ## LLM Stats 基准榜 · Humanity's Last Exam
-- id: `llmstats_bench_humanity_s_last_exam`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=humanity's-last-exam，全站 354 条，本次取回 354 条，按模型名去重后 117 个模型，本表取前 117）。与 HF 官方榜 cais-hle 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_humanity_s_last_exam`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=humanity's-last-exam，全站 357 条，本次取回 357 条，按模型名去重后 118 个模型，本表取前 118）。与 HF 官方榜 cais-hle 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -2846,106 +2865,107 @@
 | 19 | Claude Opus 4.6 | anthropic | 53.1 |
 | 20 | GLM-5.1 | zai-org | 52.3 |
 | 21 | GPT-5.5 | openai | 52.2 |
-| 22 | Gemini 3.1 Pro | google | 51.4 |
-| 23 | Kimi K3.1 Pro | moonshotai | 51.1 |
-| 24 | Kimi K2-Thinking-0905 | moonshotai | 51.0 |
-| 25 | Grok-4 Heavy | xai | 50.7 |
-| 26 | Kimi K2.5 | moonshotai | 50.2 |
-| 27 | Claude Sonnet 4.6 | anthropic | 49.0 |
-| 28 | Qwen3.5-27B | qwen | 48.5 |
-| 29 | DeepSeek-V4-Pro-Max | deepseek | 48.2 |
-| 30 | Qwen3.5-122B-A10B | qwen | 47.5 |
-| 31 | Qwen3.5-35B-A3B | qwen | 47.4 |
-| 32 | Gemini 3 Pro | google | 45.8 |
-| 33 | DeepSeek-V4-Flash-Max | deepseek | 45.1 |
-| 34 | Inkling 2 Small | thinking-machines | 44.1 |
-| 35 | Qwen3.8 Max | qwen | 43.6 |
-| 36 | Gemini 3 Flash | google | 43.5 |
-| 37 | GLM-4.7 | zai-org | 42.8 |
-| 38 | DeepSeek-V4.1-Flash-1017 | deepseek | 42.6 |
-| 39 | Qwen3.7 Max | qwen | 41.4 |
-| 40 | DeepSeek-V3.2 | deepseek | 40.8 |
-| 41 | DeepSeek-V4-Flash-0423 | deepseek | 40.3 |
-| 42 | Gemini 3.5 Flash | google | 40.2 |
-| 43 | Grok-4 | xai | 40.0 |
-| 44 | GPT-5.4 | openai | 39.8 |
-| 45 | ERNIE 5.0 | baidu | 39.0 |
-| 46 | Nemotron 3 Ultra (550B A55B) | nvidia | 37.4 |
-| 47 | DeepSeek-V4.1-Flash | deepseek | 36.8 |
-| 48 | GPT-5.2 Pro | openai | 36.6 |
-| 49 | Kimi K2.6 | moonshotai | 36.4 |
-| 50 | Beam 1.0 | reflection | 36.0 |
-| 51 | Qwen3.8 Flash | qwen | 35.9 |
-| 52 | Qwen3.8-Flash-Next | qwen | 35.9 |
-| 53 | Qwen3.7-Plus | qwen | 34.7 |
-| 54 | GPT-5.2 | openai | 34.5 |
-| 55 | MiMo-V2.5-Pro | xiaomi | 34.0 |
-| 56 | K2 Horizon 375B-A23B | ifm | 32.0 |
-| 57 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 31.79 |
-| 58 | Inkling-Small | thinking-machines | 31.6 |
-| 59 | Qwen3.8-27B | qwen | 30.8 |
-| 60 | DeepSeek-V3.2-Speciale | deepseek | 30.6 |
-| 61 | Qwen3.6 Plus | qwen | 28.8 |
-| 62 | Qwen3.5-397B-A17B | qwen | 28.7 |
-| 63 | GPT-5.4 mini | openai | 28.2 |
-| 64 | Gemma 4 31B | google | 26.5 |
-| 65 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 25.3 |
-| 66 | K2 Horizon MoVA 36B-A4B | ifm | 25.2 |
-| 67 | K2 Horizon 32B | ifm | 25.2 |
-| 68 | LongCat-Flash-Thinking-2601 | meituan | 25.2 |
-| 69 | GPT-5 | openai | 24.8 |
-| 70 | GPT-5.4 nano | openai | 24.3 |
-| 71 | Qwen3.6-27B | qwen | 24.0 |
-| 72 | Nemotron 3 Super (120B A12B) | nvidia | 22.82 |
-| 73 | MiMo-V2-Flash | xiaomi | 22.1 |
-| 74 | Muse Glimmer-30B | meta | 22.0 |
-| 75 | MiniMax M2.1 | minimax | 22.0 |
-| 76 | Gemini 2.5 Pro Preview 06-05 | google | 21.6 |
-| 77 | Qwen3.6-35B-A3B | qwen | 21.4 |
-| 78 | Grok 4 Fast | xai | 20.0 |
-| 79 | DeepSeek-V3.2-Exp | deepseek | 19.8 |
-| 80 | K2 Horizon 7B | ifm | 18.6 |
-| 81 | Qwen3-235B-A22B-Thinking-2507 | qwen | 18.2 |
-| 82 | MAI-Code-1-Flash | microsoft | 18.0 |
-| 83 | Gemini 2.5 Pro | google | 17.8 |
-| 84 | DeepSeek-R1-0528 | deepseek | 17.7 |
-| 85 | GLM-4.6 | zai-org | 17.2 |
-| 86 | Gemma 4 26B-A4B | google | 17.2 |
-| 87 | GPT-5 mini | openai | 16.7 |
-| 88 | Gemini 3.1 Flash-Lite | google | 16.0 |
-| 89 | DeepSeek-V3.1 | deepseek | 15.9 |
-| 90 | Nemotron 3 Nano (30B A3B) | nvidia | 15.5 |
-| 91 | GPT OSS 120B | openai | 14.9 |
-| 92 | o4-mini | openai | 14.7 |
-| 93 | o3 | openai | 14.7 |
-| 94 | GLM-4.7-Flash | zai-org | 14.4 |
-| 95 | GLM-4.5 | zai-org | 14.4 |
-| 96 | K2 Horizon 3.7B | ifm | 14.0 |
-| 97 | Qwen3 VL 235B A22B Thinking | qwen | 13.6 |
-| 98 | MiniMax M2 | minimax | 12.5 |
-| 99 | DiffusionGemma 26B-A4B | google | 11.9 |
-| 100 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 11.72 |
-| 101 | Sarvam-105B | sarvamai | 11.2 |
-| 102 | Gemini 2.5 Flash | google | 11.0 |
-| 103 | GPT OSS 20B | openai | 10.9 |
-| 104 | Nemotron Labs Dory 1.0 (4B) | nvidia | 10.89 |
-| 105 | GLM-4.5-Air | zai-org | 10.6 |
-| 106 | Magistral Medium | mistral | 9.0 |
-| 107 | GPT-5 nano | openai | 8.7 |
-| 108 | MiniMax M1 80K | minimax | 8.4 |
-| 109 | MiniMax M1 40K | minimax | 7.2 |
-| 110 | LFM3-1.7B | liquid | 7.17 |
-| 111 | GPT-4.1 | openai | 5.4 |
-| 112 | GPT-4o | openai | 5.3 |
-| 113 | Gemma 4 12B | google | 5.2 |
-| 114 | Gemini 2.5 Flash-Lite | google | 5.1 |
-| 115 | Kimi K2 Instruct | moonshotai | 4.7 |
-| 116 | Kimi K2-Instruct-0905 | moonshotai | 4.7 |
-| 117 | GPT-4.1 mini | openai | 3.7 |
+| 22 | Qwen4-Max | qwen | 51.7 |
+| 23 | Gemini 3.1 Pro | google | 51.4 |
+| 24 | Kimi K3.1 Pro | moonshotai | 51.1 |
+| 25 | Kimi K2-Thinking-0905 | moonshotai | 51.0 |
+| 26 | Grok-4 Heavy | xai | 50.7 |
+| 27 | Kimi K2.5 | moonshotai | 50.2 |
+| 28 | Claude Sonnet 4.6 | anthropic | 49.0 |
+| 29 | Qwen3.5-27B | qwen | 48.5 |
+| 30 | DeepSeek-V4-Pro-Max | deepseek | 48.2 |
+| 31 | Qwen3.5-122B-A10B | qwen | 47.5 |
+| 32 | Qwen3.5-35B-A3B | qwen | 47.4 |
+| 33 | Gemini 3 Pro | google | 45.8 |
+| 34 | DeepSeek-V4-Flash-Max | deepseek | 45.1 |
+| 35 | Inkling 2 Small | thinking-machines | 44.1 |
+| 36 | Qwen3.8 Max | qwen | 43.6 |
+| 37 | Gemini 3 Flash | google | 43.5 |
+| 38 | GLM-4.7 | zai-org | 42.8 |
+| 39 | DeepSeek-V4.1-Flash-1017 | deepseek | 42.6 |
+| 40 | Qwen3.7 Max | qwen | 41.4 |
+| 41 | DeepSeek-V3.2 | deepseek | 40.8 |
+| 42 | DeepSeek-V4-Flash-0423 | deepseek | 40.3 |
+| 43 | Gemini 3.5 Flash | google | 40.2 |
+| 44 | Grok-4 | xai | 40.0 |
+| 45 | GPT-5.4 | openai | 39.8 |
+| 46 | ERNIE 5.0 | baidu | 39.0 |
+| 47 | Nemotron 3 Ultra (550B A55B) | nvidia | 37.4 |
+| 48 | DeepSeek-V4.1-Flash | deepseek | 36.8 |
+| 49 | GPT-5.2 Pro | openai | 36.6 |
+| 50 | Kimi K2.6 | moonshotai | 36.4 |
+| 51 | Beam 1.0 | reflection | 36.0 |
+| 52 | Qwen3.8 Flash | qwen | 35.9 |
+| 53 | Qwen3.8-Flash-Next | qwen | 35.9 |
+| 54 | Qwen3.7-Plus | qwen | 34.7 |
+| 55 | GPT-5.2 | openai | 34.5 |
+| 56 | MiMo-V2.5-Pro | xiaomi | 34.0 |
+| 57 | K2 Horizon 375B-A23B | ifm | 32.0 |
+| 58 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 31.79 |
+| 59 | Inkling-Small | thinking-machines | 31.6 |
+| 60 | Qwen3.8-27B | qwen | 30.8 |
+| 61 | DeepSeek-V3.2-Speciale | deepseek | 30.6 |
+| 62 | Qwen3.6 Plus | qwen | 28.8 |
+| 63 | Qwen3.5-397B-A17B | qwen | 28.7 |
+| 64 | GPT-5.4 mini | openai | 28.2 |
+| 65 | Gemma 4 31B | google | 26.5 |
+| 66 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 25.3 |
+| 67 | K2 Horizon MoVA 36B-A4B | ifm | 25.2 |
+| 68 | K2 Horizon 32B | ifm | 25.2 |
+| 69 | LongCat-Flash-Thinking-2601 | meituan | 25.2 |
+| 70 | GPT-5 | openai | 24.8 |
+| 71 | GPT-5.4 nano | openai | 24.3 |
+| 72 | Qwen3.6-27B | qwen | 24.0 |
+| 73 | Nemotron 3 Super (120B A12B) | nvidia | 22.82 |
+| 74 | MiMo-V2-Flash | xiaomi | 22.1 |
+| 75 | Muse Glimmer-30B | meta | 22.0 |
+| 76 | MiniMax M2.1 | minimax | 22.0 |
+| 77 | Gemini 2.5 Pro Preview 06-05 | google | 21.6 |
+| 78 | Qwen3.6-35B-A3B | qwen | 21.4 |
+| 79 | Grok 4 Fast | xai | 20.0 |
+| 80 | DeepSeek-V3.2-Exp | deepseek | 19.8 |
+| 81 | K2 Horizon 7B | ifm | 18.6 |
+| 82 | Qwen3-235B-A22B-Thinking-2507 | qwen | 18.2 |
+| 83 | MAI-Code-1-Flash | microsoft | 18.0 |
+| 84 | Gemini 2.5 Pro | google | 17.8 |
+| 85 | DeepSeek-R1-0528 | deepseek | 17.7 |
+| 86 | GLM-4.6 | zai-org | 17.2 |
+| 87 | Gemma 4 26B-A4B | google | 17.2 |
+| 88 | GPT-5 mini | openai | 16.7 |
+| 89 | Gemini 3.1 Flash-Lite | google | 16.0 |
+| 90 | DeepSeek-V3.1 | deepseek | 15.9 |
+| 91 | Nemotron 3 Nano (30B A3B) | nvidia | 15.5 |
+| 92 | GPT OSS 120B | openai | 14.9 |
+| 93 | o4-mini | openai | 14.7 |
+| 94 | o3 | openai | 14.7 |
+| 95 | GLM-4.7-Flash | zai-org | 14.4 |
+| 96 | GLM-4.5 | zai-org | 14.4 |
+| 97 | K2 Horizon 3.7B | ifm | 14.0 |
+| 98 | Qwen3 VL 235B A22B Thinking | qwen | 13.6 |
+| 99 | MiniMax M2 | minimax | 12.5 |
+| 100 | DiffusionGemma 26B-A4B | google | 11.9 |
+| 101 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 11.72 |
+| 102 | Sarvam-105B | sarvamai | 11.2 |
+| 103 | Gemini 2.5 Flash | google | 11.0 |
+| 104 | GPT OSS 20B | openai | 10.9 |
+| 105 | Nemotron Labs Dory 1.0 (4B) | nvidia | 10.89 |
+| 106 | GLM-4.5-Air | zai-org | 10.6 |
+| 107 | Magistral Medium | mistral | 9.0 |
+| 108 | GPT-5 nano | openai | 8.7 |
+| 109 | MiniMax M1 80K | minimax | 8.4 |
+| 110 | MiniMax M1 40K | minimax | 7.2 |
+| 111 | LFM3-1.7B | liquid | 7.17 |
+| 112 | GPT-4.1 | openai | 5.4 |
+| 113 | GPT-4o | openai | 5.3 |
+| 114 | Gemma 4 12B | google | 5.2 |
+| 115 | Gemini 2.5 Flash-Lite | google | 5.1 |
+| 116 | Kimi K2 Instruct | moonshotai | 4.7 |
+| 117 | Kimi K2-Instruct-0905 | moonshotai | 4.7 |
+| 118 | GPT-4.1 mini | openai | 3.7 |
 
 ## LLM Stats 基准榜 · MMMU-Pro
-- id: `llmstats_bench_mmmu_pro`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=mmmu-pro，全站 304 条，本次取回 304 条，按模型名去重后 76 个模型，本表取前 76）。与 HF 官方榜 mmmu-mmmu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_mmmu_pro`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=mmmu-pro，全站 312 条，本次取回 312 条，按模型名去重后 78 个模型，本表取前 78）。与 HF 官方榜 mmmu-mmmu-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -2981,53 +3001,55 @@
 | 30 | GPT-5.4 mini | openai | 76.6 |
 | 31 | o3 | openai | 76.4 |
 | 32 | GPT-5.5 Instant | openai | 76.0 |
-| 33 | Qwen3.6-27B | qwen | 75.8 |
-| 34 | Claude Sonnet 4.6 | anthropic | 75.6 |
-| 35 | Qwen3.6-35B-A3B | qwen | 75.3 |
-| 36 | Qwen3.5-35B-A3B | qwen | 75.1 |
-| 37 | Qwen3.5-27B | qwen | 75.0 |
-| 38 | Inkling-Small | thinking-machines | 74.0 |
-| 39 | Muse Glimmer-30B | meta | 74.0 |
-| 40 | Gemma 4 26B-A4B | google | 73.8 |
-| 41 | Inkling | thinking-machines | 73.5 |
-| 42 | Seed 1.8 | bytedance | 73.2 |
-| 43 | Seed 2.0 Mini | bytedance | 71.4 |
-| 44 | Qwen3 VL 235B A22B Thinking | qwen | 69.3 |
-| 45 | Gemma 4 12B | google | 69.1 |
-| 46 | EXAONE 4.5 33B | lg | 68.6 |
-| 47 | Qwen3 VL 32B Thinking | qwen | 68.1 |
-| 48 | Qwen3 VL 235B A22B Instruct | qwen | 68.1 |
-| 49 | GPT-5.4 nano | openai | 66.1 |
-| 50 | Qwen3 VL 32B Instruct | qwen | 65.3 |
-| 51 | Nova 2 Pro | amazon | 63.5 |
-| 52 | Command A+ | cohere | 63.0 |
-| 53 | Qwen3 VL 30B A3B Thinking | qwen | 63.0 |
-| 54 | Nova 2 Lite | amazon | 61.8 |
-| 55 | Nova 2 Omni | amazon | 61.4 |
-| 56 | Qwen3 VL 8B Thinking | qwen | 60.4 |
-| 57 | Qwen3 VL 30B A3B Instruct | qwen | 60.4 |
-| 58 | Mistral Small 4 | mistral | 60.0 |
-| 59 | GPT-4o | openai | 59.9 |
-| 60 | Llama 4 Maverick | meta | 59.6 |
-| 61 | Qwen3 VL 4B Thinking | qwen | 57.0 |
-| 62 | Qwen3 VL 8B Instruct | qwen | 55.9 |
-| 63 | DiffusionGemma 26B-A4B | google | 54.3 |
-| 64 | Qwen3 VL 4B Instruct | qwen | 53.2 |
-| 65 | Gemma 4 E4B | google | 52.6 |
-| 66 | Qwen2.5 VL 72B Instruct | qwen | 51.1 |
-| 67 | Qwen2.5 VL 32B Instruct | qwen | 49.5 |
-| 68 | Qwen2-VL-72B-Instruct | qwen | 46.2 |
-| 69 | LFM3-VL-2B | liquid | 45.7 |
-| 70 | Llama 3.2 90B Instruct | meta | 45.2 |
-| 71 | Gemma 4 E2B | google | 44.2 |
-| 72 | Phi-4-multimodal-instruct | microsoft | 38.5 |
-| 73 | Qwen2.5 VL 7B Instruct | qwen | 38.3 |
-| 74 | Qwen2.5-Omni-7B | qwen | 36.6 |
-| 75 | Llama 3.2 11B Instruct | meta | 33.0 |
-| 76 | LFM2.5-VL-3B | liquid | 30.5 |
+| 33 | Hy4 flash | tencent | 75.8 |
+| 34 | Qwen3.6-27B | qwen | 75.8 |
+| 35 | Claude Sonnet 4.6 | anthropic | 75.6 |
+| 36 | Qwen3.6-35B-A3B | qwen | 75.3 |
+| 37 | Qwen3.5-35B-A3B | qwen | 75.1 |
+| 38 | Qwen3.5-27B | qwen | 75.0 |
+| 39 | Inkling 2 Mini | thinking-machines | 74.9 |
+| 40 | Inkling-Small | thinking-machines | 74.0 |
+| 41 | Muse Glimmer-30B | meta | 74.0 |
+| 42 | Gemma 4 26B-A4B | google | 73.8 |
+| 43 | Inkling | thinking-machines | 73.5 |
+| 44 | Seed 1.8 | bytedance | 73.2 |
+| 45 | Seed 2.0 Mini | bytedance | 71.4 |
+| 46 | Qwen3 VL 235B A22B Thinking | qwen | 69.3 |
+| 47 | Gemma 4 12B | google | 69.1 |
+| 48 | EXAONE 4.5 33B | lg | 68.6 |
+| 49 | Qwen3 VL 32B Thinking | qwen | 68.1 |
+| 50 | Qwen3 VL 235B A22B Instruct | qwen | 68.1 |
+| 51 | GPT-5.4 nano | openai | 66.1 |
+| 52 | Qwen3 VL 32B Instruct | qwen | 65.3 |
+| 53 | Nova 2 Pro | amazon | 63.5 |
+| 54 | Command A+ | cohere | 63.0 |
+| 55 | Qwen3 VL 30B A3B Thinking | qwen | 63.0 |
+| 56 | Nova 2 Lite | amazon | 61.8 |
+| 57 | Nova 2 Omni | amazon | 61.4 |
+| 58 | Qwen3 VL 8B Thinking | qwen | 60.4 |
+| 59 | Qwen3 VL 30B A3B Instruct | qwen | 60.4 |
+| 60 | Mistral Small 4 | mistral | 60.0 |
+| 61 | GPT-4o | openai | 59.9 |
+| 62 | Llama 4 Maverick | meta | 59.6 |
+| 63 | Qwen3 VL 4B Thinking | qwen | 57.0 |
+| 64 | Qwen3 VL 8B Instruct | qwen | 55.9 |
+| 65 | DiffusionGemma 26B-A4B | google | 54.3 |
+| 66 | Qwen3 VL 4B Instruct | qwen | 53.2 |
+| 67 | Gemma 4 E4B | google | 52.6 |
+| 68 | Qwen2.5 VL 72B Instruct | qwen | 51.1 |
+| 69 | Qwen2.5 VL 32B Instruct | qwen | 49.5 |
+| 70 | Qwen2-VL-72B-Instruct | qwen | 46.2 |
+| 71 | LFM3-VL-2B | liquid | 45.7 |
+| 72 | Llama 3.2 90B Instruct | meta | 45.2 |
+| 73 | Gemma 4 E2B | google | 44.2 |
+| 74 | Phi-4-multimodal-instruct | microsoft | 38.5 |
+| 75 | Qwen2.5 VL 7B Instruct | qwen | 38.3 |
+| 76 | Qwen2.5-Omni-7B | qwen | 36.6 |
+| 77 | Llama 3.2 11B Instruct | meta | 33.0 |
+| 78 | LFM2.5-VL-3B | liquid | 30.5 |
 
 ## LLM Stats 基准榜 · MATH
-- id: `llmstats_bench_math`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_math`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=math，全站 142 条，本次取回 142 条，按模型名去重后 68 个模型，本表取前 68）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3102,7 +3124,7 @@
 | 68 | ERNIE 4.5 | baidu | 12.4 |
 
 ## LLM Stats 基准榜 · BFCL v4（函数调用）
-- id: `llmstats_bench_bfcl_v4`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_bfcl_v4`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=bfcl-v4，全站 48 条，本次取回 48 条，按模型名去重后 24 个模型，本表取前 24）。★补缺口：HF 侧无含分数的函数调用官方榜。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3133,7 +3155,7 @@
 | 24 | Qwen3.5-0.8B | qwen | 25.3 |
 
 ## LLM Stats 基准榜 · tau2-bench Retail
-- id: `llmstats_bench_tau2_retail`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_tau2_retail`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=tau2-retail，全站 84 条，本次取回 84 条，按模型名去重后 28 个模型，本表取前 28）。★补缺口：工具调用 Agent 真实场景。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3168,7 +3190,7 @@
 | 28 | Nemotron 3 Nano (30B A3B) | nvidia | 56.9 |
 
 ## LLM Stats 基准榜 · tau3-bench Banking
-- id: `llmstats_bench_tau3_banking`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_tau3_banking`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=tau3-banking，全站 63 条，本次取回 63 条，按模型名去重后 21 个模型，本表取前 21）。★补缺口：金融域工具调用 Agent。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3196,7 +3218,7 @@
 | 21 | LFM2.5-2.6B | liquid | 5.67 |
 
 ## LLM Stats 基准榜 · Arena-Hard v2
-- id: `llmstats_bench_arena_hard_v2`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_arena_hard_v2`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=arena-hard-v2，全站 76 条，本次取回 76 条，按模型名去重后 19 个模型，本表取前 19）。与 HF LMArena 偏好榜口径互补。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3222,8 +3244,8 @@
 | 19 | IBM Granite 4.2 3B | ibm | 34.96 |
 
 ## LLM Stats 基准榜 · ARC-AGI v2
-- id: `llmstats_bench_arc_agi_v2`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=arc-agi-v2，全站 57 条，本次取回 57 条，按模型名去重后 19 个模型，本表取前 19）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_arc_agi_v2`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=arc-agi-v2，全站 60 条，本次取回 60 条，按模型名去重后 20 个模型，本表取前 20）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -3236,19 +3258,20 @@
 | 7 | Claude Sonnet 4.6 | anthropic | 58.3 |
 | 8 | GPT-5.2 Pro | openai | 54.2 |
 | 9 | GPT-5.2 | openai | 52.9 |
-| 10 | Muse Spark | meta | 42.5 |
-| 11 | Inkling-Small | thinking-machines | 40.1 |
-| 12 | Claude Opus 4.5 | anthropic | 37.6 |
-| 13 | Gemini 3 Flash | google | 33.6 |
-| 14 | Gemini 3 Pro | google | 31.1 |
-| 15 | Grok-4 | xai | 15.9 |
-| 16 | Claude Opus 4 | anthropic | 8.6 |
-| 17 | o3 | openai | 6.5 |
-| 18 | Gemini 2.5 Pro | google | 4.9 |
-| 19 | Seed 2.0 Mini | bytedance | 1.5 |
+| 10 | Inkling 2 Mini | thinking-machines | 49.3 |
+| 11 | Muse Spark | meta | 42.5 |
+| 12 | Inkling-Small | thinking-machines | 40.1 |
+| 13 | Claude Opus 4.5 | anthropic | 37.6 |
+| 14 | Gemini 3 Flash | google | 33.6 |
+| 15 | Gemini 3 Pro | google | 31.1 |
+| 16 | Grok-4 | xai | 15.9 |
+| 17 | Claude Opus 4 | anthropic | 8.6 |
+| 18 | o3 | openai | 6.5 |
+| 19 | Gemini 2.5 Pro | google | 4.9 |
+| 20 | Seed 2.0 Mini | bytedance | 1.5 |
 
 ## LLM Stats 基准榜 · Toolathlon（工具编排）
-- id: `llmstats_bench_toolathlon`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_toolathlon`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=toolathlon，全站 126 条，本次取回 126 条，按模型名去重后 41 个模型，本表取前 41）。与 HF 官方榜 hkust-nlp-toolathlon 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3296,7 +3319,7 @@
 | 41 | Qwen3 Max Thinking | qwen | 18.8 |
 
 ## LLM Stats 基准榜 · Terminal-Bench 2.0
-- id: `llmstats_bench_terminal_bench_2`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_terminal_bench_2`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=terminal-bench-2，全站 212 条，本次取回 212 条，按模型名去重后 52 个模型，本表取前 52）。与 HF 官方榜 harborframework-terminal-bench-2-0 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3355,8 +3378,8 @@
 | 52 | Qwen3 Max Thinking | qwen | 22.5 |
 
 ## LLM Stats 基准榜 · ScreenSpot Pro（GUI 定位）
-- id: `llmstats_bench_screenspot_pro`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=screenspot-pro，全站 108 条，本次取回 108 条，按模型名去重后 27 个模型，本表取前 27）。与 HF 官方榜 likaixin-screenspot-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_screenspot_pro`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=screenspot-pro，全站 112 条，本次取回 112 条，按模型名去重后 28 个模型，本表取前 28）。与 HF 官方榜 likaixin-screenspot-pro 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -3366,31 +3389,32 @@
 | 4 | Qwen3.8 Max | qwen | 84.5 |
 | 5 | Muse Spark | meta | 84.1 |
 | 6 | Qwen3.7-Plus | qwen | 79.0 |
-| 7 | Muse Glimmer-30B | meta | 75.4 |
-| 8 | Gemini 3 Pro | google | 72.7 |
-| 9 | Qwen3.5-122B-A10B | qwen | 70.4 |
-| 10 | Qwen3.5-27B | qwen | 70.3 |
-| 11 | Gemini 3 Flash | google | 69.1 |
-| 12 | Qwen3.5-35B-A3B | qwen | 68.6 |
-| 13 | Qwen3.6 Plus | qwen | 68.2 |
-| 14 | Qwen3 VL 235B A22B Instruct | qwen | 62.0 |
-| 15 | Qwen3 VL 235B A22B Thinking | qwen | 61.8 |
-| 16 | Qwen3 VL 30B A3B Instruct | qwen | 60.5 |
-| 17 | Qwen3 VL 4B Instruct | qwen | 59.5 |
-| 18 | Qwen3 VL 32B Instruct | qwen | 57.9 |
-| 19 | Qwen3 VL 30B A3B Thinking | qwen | 57.3 |
-| 20 | Qwen3 VL 32B Thinking | qwen | 57.1 |
-| 21 | LFM3-VL-2B | liquid | 55.5 |
-| 22 | Qwen3 VL 8B Instruct | qwen | 54.6 |
-| 23 | Qwen3 VL 4B Thinking | qwen | 49.2 |
-| 24 | Qwen3 VL 8B Thinking | qwen | 46.6 |
-| 25 | Qwen2.5 VL 72B Instruct | qwen | 43.6 |
-| 26 | Qwen2.5 VL 32B Instruct | qwen | 39.4 |
-| 27 | Qwen2.5 VL 7B Instruct | qwen | 29.0 |
+| 7 | Inkling 2 Mini | thinking-machines | 76.5 |
+| 8 | Muse Glimmer-30B | meta | 75.4 |
+| 9 | Gemini 3 Pro | google | 72.7 |
+| 10 | Qwen3.5-122B-A10B | qwen | 70.4 |
+| 11 | Qwen3.5-27B | qwen | 70.3 |
+| 12 | Gemini 3 Flash | google | 69.1 |
+| 13 | Qwen3.5-35B-A3B | qwen | 68.6 |
+| 14 | Qwen3.6 Plus | qwen | 68.2 |
+| 15 | Qwen3 VL 235B A22B Instruct | qwen | 62.0 |
+| 16 | Qwen3 VL 235B A22B Thinking | qwen | 61.8 |
+| 17 | Qwen3 VL 30B A3B Instruct | qwen | 60.5 |
+| 18 | Qwen3 VL 4B Instruct | qwen | 59.5 |
+| 19 | Qwen3 VL 32B Instruct | qwen | 57.9 |
+| 20 | Qwen3 VL 30B A3B Thinking | qwen | 57.3 |
+| 21 | Qwen3 VL 32B Thinking | qwen | 57.1 |
+| 22 | LFM3-VL-2B | liquid | 55.5 |
+| 23 | Qwen3 VL 8B Instruct | qwen | 54.6 |
+| 24 | Qwen3 VL 4B Thinking | qwen | 49.2 |
+| 25 | Qwen3 VL 8B Thinking | qwen | 46.6 |
+| 26 | Qwen2.5 VL 72B Instruct | qwen | 43.6 |
+| 27 | Qwen2.5 VL 32B Instruct | qwen | 39.4 |
+| 28 | Qwen2.5 VL 7B Instruct | qwen | 29.0 |
 
 ## LLM Stats 基准榜 · GSM8K
-- id: `llmstats_bench_gsm8k`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=gsm8k，全站 96 条，本次取回 96 条，按模型名去重后 47 个模型，本表取前 47）。与 HF 官方榜 openai-gsm8k 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_gsm8k`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=gsm8k，全站 98 条，本次取回 98 条，按模型名去重后 48 个模型，本表取前 48）。与 HF 官方榜 openai-gsm8k 同基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -3434,16 +3458,17 @@
 | 38 | Mistral Small 3 24B Base | mistral | 80.73 |
 | 39 | Llama 3.2 3B Instruct | meta | 77.7 |
 | 40 | Jamba 1.5 Mini | ai21 | 75.8 |
-| 41 | Gemma 2 27B | google | 74.0 |
-| 42 | Command R+ | cohere | 70.7 |
-| 43 | IBM Granite 4.0 Tiny Preview | ibm | 70.1 |
-| 44 | Gemma 2 9B | google | 68.6 |
-| 45 | Gemma 3 1B | google | 62.8 |
-| 46 | Granite 3.3 8B Base | ibm | 59.0 |
-| 47 | ERNIE 4.5 | baidu | 25.2 |
+| 41 | Aion 1.0 Instruct | microsoft | 74.91 |
+| 42 | Gemma 2 27B | google | 74.0 |
+| 43 | Command R+ | cohere | 70.7 |
+| 44 | IBM Granite 4.0 Tiny Preview | ibm | 70.1 |
+| 45 | Gemma 2 9B | google | 68.6 |
+| 46 | Gemma 3 1B | google | 62.8 |
+| 47 | Granite 3.3 8B Base | ibm | 59.0 |
+| 48 | ERNIE 4.5 | baidu | 25.2 |
 
 ## LLM Stats 基准榜 · MMMU
-- id: `llmstats_bench_mmmu`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_mmmu`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=mmmu，全站 330 条，本次取回 330 条，按模型名去重后 66 个模型，本表取前 66）。与 HF MMMU-Pro 同族（不同拆分）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3516,8 +3541,8 @@
 | 66 | GPT-3.5 Turbo | openai | 0.0 |
 
 ## LLM Stats 基准榜 · BrowseComp（联网检索）
-- id: `llmstats_bench_browsecomp`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=browsecomp，全站 228 条，本次取回 228 条，按模型名去重后 75 个模型，本表取前 75）。★补缺口：HF 侧只有 Search 偏好榜，无客观检索分。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_browsecomp`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=browsecomp，全站 231 条，本次取回 231 条，按模型名去重后 76 个模型，本表取前 76）。★补缺口：HF 侧只有 Search 偏好榜，无客观检索分。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -3548,58 +3573,59 @@
 | 25 | GPT-5.4 | openai | 82.7 |
 | 26 | GLM-5.1 | zai-org | 79.3 |
 | 27 | Claude Opus 4.7 | anthropic | 79.3 |
-| 28 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 78.0 |
-| 29 | GPT-5.2 Pro | openai | 77.9 |
-| 30 | Inkling-Small | thinking-machines | 77.4 |
-| 31 | Seed 2.0 Pro | bytedance | 77.3 |
-| 32 | Beam 1.0 | reflection | 76.8 |
-| 33 | MiniMax M2.5 | minimax | 76.3 |
-| 34 | GLM-5 | zai-org | 75.9 |
-| 35 | Kimi K2.5 | moonshotai | 74.9 |
-| 36 | Claude Sonnet 4.6 | anthropic | 74.7 |
-| 37 | DeepSeek-V4-Flash-Max | deepseek | 73.2 |
-| 38 | K2 Horizon 375B-A23B | ifm | 72.8 |
-| 39 | Ling 3.0 Flash | inclusionai | 72.2 |
-| 40 | Step-3.5-Flash | stepfun | 69.0 |
-| 41 | Qwen3.5-397B-A17B | qwen | 69.0 |
-| 42 | Seed 1.8 | bytedance | 67.6 |
-| 43 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 66.75 |
-| 44 | GPT-5.2 | openai | 65.8 |
-| 45 | Qwen3.5-122B-A10B | qwen | 63.8 |
-| 46 | MiniMax M2.1 | minimax | 62.0 |
-| 47 | Qwen3.5-35B-A3B | qwen | 61.0 |
-| 48 | Qwen3.5-27B | qwen | 61.0 |
-| 49 | Kimi K2-Thinking-0905 | moonshotai | 60.2 |
-| 50 | K2 Horizon 7B | ifm | 59.0 |
-| 51 | MiMo-V2-Flash | xiaomi | 58.3 |
-| 52 | LongCat-Flash-Thinking-2601 | meituan | 56.6 |
-| 53 | GPT-5 | openai | 54.9 |
-| 54 | Qwen3 Max Thinking | qwen | 53.9 |
-| 55 | DeepSeek-V4-Flash-0423 | deepseek | 53.5 |
-| 56 | GLM-4.7 | zai-org | 52.0 |
-| 57 | o4-mini | openai | 51.5 |
-| 58 | DeepSeek-V3.2 | deepseek | 51.4 |
-| 59 | o3 | openai | 49.7 |
-| 60 | Sarvam-105B | sarvamai | 49.5 |
-| 61 | Solar Pro 4 | upstage | 49.2 |
-| 62 | Mistral Medium 3.5 | mistral | 48.6 |
-| 63 | GLM-4.6 | zai-org | 45.1 |
-| 64 | Grok 4 Fast | xai | 44.9 |
-| 65 | Nemotron 3 Ultra (550B A55B) | nvidia | 44.4 |
-| 66 | MiniMax M2 | minimax | 44.0 |
-| 67 | GLM-4.7-Flash | zai-org | 42.8 |
-| 68 | DeepSeek-V3.2-Exp | deepseek | 40.1 |
-| 69 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 36.97 |
-| 70 | Sarvam-30B | sarvamai | 35.5 |
-| 71 | Nemotron 3 Super (120B A12B) | nvidia | 31.28 |
-| 72 | DeepSeek-V3.1 | deepseek | 30.0 |
-| 73 | GLM-4.5 | zai-org | 26.4 |
-| 74 | GLM-4.5-Air | zai-org | 21.3 |
-| 75 | DeepSeek-R1-0528 | deepseek | 8.9 |
+| 28 | Inkling 2 Mini | thinking-machines | 79.0 |
+| 29 | Nemotron 3.5 Super VL (120B A12B) | nvidia | 78.0 |
+| 30 | GPT-5.2 Pro | openai | 77.9 |
+| 31 | Inkling-Small | thinking-machines | 77.4 |
+| 32 | Seed 2.0 Pro | bytedance | 77.3 |
+| 33 | Beam 1.0 | reflection | 76.8 |
+| 34 | MiniMax M2.5 | minimax | 76.3 |
+| 35 | GLM-5 | zai-org | 75.9 |
+| 36 | Kimi K2.5 | moonshotai | 74.9 |
+| 37 | Claude Sonnet 4.6 | anthropic | 74.7 |
+| 38 | DeepSeek-V4-Flash-Max | deepseek | 73.2 |
+| 39 | K2 Horizon 375B-A23B | ifm | 72.8 |
+| 40 | Ling 3.0 Flash | inclusionai | 72.2 |
+| 41 | Step-3.5-Flash | stepfun | 69.0 |
+| 42 | Qwen3.5-397B-A17B | qwen | 69.0 |
+| 43 | Seed 1.8 | bytedance | 67.6 |
+| 44 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 66.75 |
+| 45 | GPT-5.2 | openai | 65.8 |
+| 46 | Qwen3.5-122B-A10B | qwen | 63.8 |
+| 47 | MiniMax M2.1 | minimax | 62.0 |
+| 48 | Qwen3.5-35B-A3B | qwen | 61.0 |
+| 49 | Qwen3.5-27B | qwen | 61.0 |
+| 50 | Kimi K2-Thinking-0905 | moonshotai | 60.2 |
+| 51 | K2 Horizon 7B | ifm | 59.0 |
+| 52 | MiMo-V2-Flash | xiaomi | 58.3 |
+| 53 | LongCat-Flash-Thinking-2601 | meituan | 56.6 |
+| 54 | GPT-5 | openai | 54.9 |
+| 55 | Qwen3 Max Thinking | qwen | 53.9 |
+| 56 | DeepSeek-V4-Flash-0423 | deepseek | 53.5 |
+| 57 | GLM-4.7 | zai-org | 52.0 |
+| 58 | o4-mini | openai | 51.5 |
+| 59 | DeepSeek-V3.2 | deepseek | 51.4 |
+| 60 | o3 | openai | 49.7 |
+| 61 | Sarvam-105B | sarvamai | 49.5 |
+| 62 | Solar Pro 4 | upstage | 49.2 |
+| 63 | Mistral Medium 3.5 | mistral | 48.6 |
+| 64 | GLM-4.6 | zai-org | 45.1 |
+| 65 | Grok 4 Fast | xai | 44.9 |
+| 66 | Nemotron 3 Ultra (550B A55B) | nvidia | 44.4 |
+| 67 | MiniMax M2 | minimax | 44.0 |
+| 68 | GLM-4.7-Flash | zai-org | 42.8 |
+| 69 | DeepSeek-V3.2-Exp | deepseek | 40.1 |
+| 70 | Nemotron 3.5 Lightning (30B A3B) | nvidia | 36.97 |
+| 71 | Sarvam-30B | sarvamai | 35.5 |
+| 72 | Nemotron 3 Super (120B A12B) | nvidia | 31.28 |
+| 73 | DeepSeek-V3.1 | deepseek | 30.0 |
+| 74 | GLM-4.5 | zai-org | 26.4 |
+| 75 | GLM-4.5-Air | zai-org | 21.3 |
+| 76 | DeepSeek-R1-0528 | deepseek | 8.9 |
 
 ## LLM Stats 基准榜 · MCP Atlas（MCP 工具生态）
-- id: `llmstats_bench_mcp_atlas`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=mcp-atlas，全站 172 条，本次取回 172 条，按模型名去重后 43 个模型，本表取前 43）。★补缺口：MCP 工具调用专榜，HF 侧无。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_mcp_atlas`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=mcp-atlas，全站 176 条，本次取回 176 条，按模型名去重后 44 个模型，本表取前 44）。★补缺口：MCP 工具调用专榜，HF 侧无。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -3612,43 +3638,44 @@
 | 7 | Hy4 preview | tencent | 83.7 |
 | 8 | Gemini 3.5 Flash | google | 83.6 |
 | 9 | LongCat-2.5 | meituan | 83.1 |
-| 10 | Claude Opus 4.8 | anthropic | 82.2 |
-| 11 | Beam 1.0 | reflection | 80.8 |
-| 12 | Seed 2.1 Turbo | bytedance | 80.3 |
-| 13 | Inkling-Small | thinking-machines | 79.6 |
-| 14 | Hy3 | tencent | 79.1 |
-| 15 | Claude Opus 4.7 | anthropic | 77.3 |
-| 16 | GLM-5.2 | zai-org | 76.8 |
-| 17 | Qwen3.7 Max | qwen | 76.4 |
-| 18 | Inkling | thinking-machines | 76.0 |
-| 19 | Kimi K2.7 Code | moonshotai | 76.0 |
-| 20 | Muse Glimmer-30B | meta | 75.5 |
-| 21 | GPT-5.5 | openai | 75.3 |
-| 22 | MiniMax M3 | minimax | 74.2 |
-| 23 | Qwen3.6 Plus | qwen | 74.1 |
-| 24 | DeepSeek-V4-Pro-Max | deepseek | 73.6 |
-| 25 | Qwen3.7-Plus | qwen | 73.2 |
-| 26 | GLM-5.1 | zai-org | 71.8 |
-| 27 | Gemini 3.1 Pro | google | 69.2 |
-| 28 | DeepSeek-V4-Flash-Max | deepseek | 69.0 |
-| 29 | GLM-5 | zai-org | 67.8 |
-| 30 | DeepSeek-V4-Flash-0423 | deepseek | 67.4 |
-| 31 | GPT-5.4 | openai | 67.2 |
-| 32 | Ling 3.0 Flash | inclusionai | 65.5 |
-| 33 | Qwen3.6-35B-A3B | qwen | 62.8 |
-| 34 | Claude Opus 4.6 | anthropic | 62.7 |
-| 35 | Claude Opus 4.5 | anthropic | 62.3 |
-| 36 | Claude Sonnet 4.6 | anthropic | 61.3 |
-| 37 | GPT-5.2 | openai | 60.6 |
-| 38 | GPT-5.4 mini | openai | 57.7 |
-| 39 | Gemini 3 Flash | google | 57.4 |
-| 40 | GPT-5.4 nano | openai | 56.1 |
-| 41 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 52.2 |
-| 42 | LFM3-1.7B | liquid | 32.57 |
-| 43 | Nova 2 Lite | amazon | 24.6 |
+| 10 | Inkling 2 Mini | thinking-machines | 82.7 |
+| 11 | Claude Opus 4.8 | anthropic | 82.2 |
+| 12 | Beam 1.0 | reflection | 80.8 |
+| 13 | Seed 2.1 Turbo | bytedance | 80.3 |
+| 14 | Inkling-Small | thinking-machines | 79.6 |
+| 15 | Hy3 | tencent | 79.1 |
+| 16 | Claude Opus 4.7 | anthropic | 77.3 |
+| 17 | GLM-5.2 | zai-org | 76.8 |
+| 18 | Qwen3.7 Max | qwen | 76.4 |
+| 19 | Inkling | thinking-machines | 76.0 |
+| 20 | Kimi K2.7 Code | moonshotai | 76.0 |
+| 21 | Muse Glimmer-30B | meta | 75.5 |
+| 22 | GPT-5.5 | openai | 75.3 |
+| 23 | MiniMax M3 | minimax | 74.2 |
+| 24 | Qwen3.6 Plus | qwen | 74.1 |
+| 25 | DeepSeek-V4-Pro-Max | deepseek | 73.6 |
+| 26 | Qwen3.7-Plus | qwen | 73.2 |
+| 27 | GLM-5.1 | zai-org | 71.8 |
+| 28 | Gemini 3.1 Pro | google | 69.2 |
+| 29 | DeepSeek-V4-Flash-Max | deepseek | 69.0 |
+| 30 | GLM-5 | zai-org | 67.8 |
+| 31 | DeepSeek-V4-Flash-0423 | deepseek | 67.4 |
+| 32 | GPT-5.4 | openai | 67.2 |
+| 33 | Ling 3.0 Flash | inclusionai | 65.5 |
+| 34 | Qwen3.6-35B-A3B | qwen | 62.8 |
+| 35 | Claude Opus 4.6 | anthropic | 62.7 |
+| 36 | Claude Opus 4.5 | anthropic | 62.3 |
+| 37 | Claude Sonnet 4.6 | anthropic | 61.3 |
+| 38 | GPT-5.2 | openai | 60.6 |
+| 39 | GPT-5.4 mini | openai | 57.7 |
+| 40 | Gemini 3 Flash | google | 57.4 |
+| 41 | GPT-5.4 nano | openai | 56.1 |
+| 42 | Nemotron 3.5 Bolt (74B A9B 24GB) | nvidia | 52.2 |
+| 43 | LFM3-1.7B | liquid | 32.57 |
+| 44 | Nova 2 Lite | amazon | 24.6 |
 
 ## LLM Stats 基准榜 · OSWorld-Verified（GUI Agent）
-- id: `llmstats_bench_osworld_verified`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_osworld_verified`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=osworld-verified，全站 112 条，本次取回 112 条，按模型名去重后 28 个模型，本表取前 28）。★补缺口：整机 GUI 操作 Agent。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3683,7 +3710,7 @@
 | 28 | GPT-5.4 nano | openai | 39.0 |
 
 ## LLM Stats 基准榜 · tau2-bench Telecom
-- id: `llmstats_bench_tau2_telecom`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_tau2_telecom`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=tau2-telecom，全站 111 条，本次取回 111 条，按模型名去重后 37 个模型，本表取前 37）。tau2 家族补充（retail/airline/telecom 三域）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3727,7 +3754,7 @@
 | 37 | Qwen3-Next-80B-A3B-Instruct | qwen | 13.2 |
 
 ## LLM Stats 基准榜 · SciCode（科学计算代码）
-- id: `llmstats_bench_scicode`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_scicode`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=scicode，全站 222 条，本次取回 222 条，按模型名去重后 37 个模型，本表取前 37）。★补缺口：科研代码生成。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3771,7 +3798,7 @@
 | 37 | IBM Granite 4.2 3B | ibm | 24.11 |
 
 ## LLM Stats 基准榜 · Aider-Polyglot（多语言代码编辑）
-- id: `llmstats_bench_aider_polyglot`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aider_polyglot`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aider-polyglot，全站 44 条，本次取回 44 条，按模型名去重后 22 个模型，本表取前 22）。HF 侧无同基准榜（补充）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3800,7 +3827,7 @@
 | 22 | GPT-4.1 nano | openai | 9.8 |
 
 ## LLM Stats 基准榜 · SuperGPQA（跨学科专家题）
-- id: `llmstats_bench_supergpqa`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_supergpqa`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=supergpqa，全站 333 条，本次取回 333 条，按模型名去重后 37 个模型，本表取前 37）。比 GPQA 更广的学科覆盖。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3844,7 +3871,7 @@
 | 37 | Qwen3.5-0.8B | qwen | 21.3 |
 
 ## LLM Stats 基准榜 · MMLU-Redux
-- id: `llmstats_bench_mmlu_redux`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_mmlu_redux`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=mmlu-redux，全站 200 条，本次取回 200 条，按模型名去重后 48 个模型，本表取前 48）。MMLU 数据修正版（对照 mmlu）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3899,7 +3926,7 @@
 | 48 | ERNIE 4.5 | baidu | 43.2 |
 
 ## LLM Stats 基准榜 · AIME 2024
-- id: `llmstats_bench_aime_2024`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aime_2024`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aime-2024，全站 108 条，本次取回 108 条，按模型名去重后 52 个模型，本表取前 52）。与 AIME 2025/2026 构成时间序列。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -3958,7 +3985,7 @@
 | 52 | GPT-4o | openai | 13.1 |
 
 ## LLM Stats 基准榜 · LiveBench（动态更新）
-- id: `llmstats_bench_livebench`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_livebench`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=livebench，全站 114 条，本次取回 114 条，按模型名去重后 38 个模型，本表取前 38）。抗污染动态基准。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4003,7 +4030,7 @@
 | 38 | Qwen2.5-Omni-7B | qwen | 29.6 |
 
 ## LLM Stats 基准榜 · SimpleQA（事实性）
-- id: `llmstats_bench_simpleqa`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_simpleqa`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=simpleqa，全站 141 条，本次取回 141 条，按模型名去重后 44 个模型，本表取前 44）。★补缺口：短事实问答准确率。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4054,8 +4081,8 @@
 | 44 | ERNIE 4.5 | baidu | 1.8 |
 
 ## LLM Stats 基准榜 · IFEval（指令遵循）
-- id: `llmstats_bench_ifeval`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
-- 说明：LLM Stats 单基准榜（benchmark=ifeval，全站 284 条，本次取回 284 条，按模型名去重后 71 个模型，本表取前 71）。★补缺口：可验证指令遵循（HF 侧仅偏好切片）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
+- id: `llmstats_bench_ifeval`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
+- 说明：LLM Stats 单基准榜（benchmark=ifeval，全站 288 条，本次取回 288 条，按模型名去重后 72 个模型，本表取前 72）。★补缺口：可验证指令遵循（HF 侧仅偏好切片）。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
 |---:|---|---|---:|
@@ -4105,34 +4132,35 @@
 | 44 | Qwen3 VL 32B Instruct | qwen | 84.7 |
 | 45 | Qwen2.5 72B Instruct | qwen | 84.1 |
 | 46 | GPT-4.1 mini | openai | 84.1 |
-| 47 | QwQ-32B | qwen | 83.9 |
-| 48 | Qwen3 VL 8B Instruct | qwen | 83.7 |
-| 49 | Phi 4 Reasoning | microsoft | 83.4 |
-| 50 | Qwen3 VL 8B Thinking | qwen | 83.2 |
-| 51 | Mistral Small 3 24B Instruct | mistral | 82.9 |
-| 52 | Qwen3 VL 4B Thinking | qwen | 82.6 |
-| 53 | LFM2.5-VL-3B | liquid | 82.3 |
-| 54 | Qwen3 VL 4B Instruct | qwen | 82.3 |
-| 55 | Qwen3 VL 30B A3B Thinking | qwen | 81.7 |
-| 56 | GPT-4o | openai | 81.0 |
-| 57 | Llama 3.1 8B Instruct | meta | 80.4 |
-| 58 | Gemma 3 1B | google | 80.2 |
-| 59 | Llama 3.1 Nemotron Nano 8B V1 | nvidia | 79.3 |
-| 60 | Qwen3.5-2B | qwen | 78.6 |
-| 61 | Llama 3.2 3B Instruct | meta | 77.4 |
-| 62 | MiniCPM-SALA | openbmb | 76.34 |
-| 63 | North Micro Vision Instruct | cohere | 74.9 |
-| 64 | Granite 3.3 8B Instruct | ibm | 74.82 |
-| 65 | Granite 3.3 8B Base | ibm | 74.82 |
-| 66 | GPT-4.1 nano | openai | 74.5 |
-| 67 | Qwen2.5 7B Instruct | qwen | 71.2 |
-| 68 | Phi 4 | microsoft | 63.0 |
-| 69 | IBM Granite 4.0 Tiny Preview | ibm | 63.0 |
-| 70 | Pixtral-12B | mistral | 61.3 |
-| 71 | Qwen3.5-0.8B | qwen | 44.0 |
+| 47 | Aion 1.0 Instruct | microsoft | 83.9 |
+| 48 | QwQ-32B | qwen | 83.9 |
+| 49 | Qwen3 VL 8B Instruct | qwen | 83.7 |
+| 50 | Phi 4 Reasoning | microsoft | 83.4 |
+| 51 | Qwen3 VL 8B Thinking | qwen | 83.2 |
+| 52 | Mistral Small 3 24B Instruct | mistral | 82.9 |
+| 53 | Qwen3 VL 4B Thinking | qwen | 82.6 |
+| 54 | LFM2.5-VL-3B | liquid | 82.3 |
+| 55 | Qwen3 VL 4B Instruct | qwen | 82.3 |
+| 56 | Qwen3 VL 30B A3B Thinking | qwen | 81.7 |
+| 57 | GPT-4o | openai | 81.0 |
+| 58 | Llama 3.1 8B Instruct | meta | 80.4 |
+| 59 | Gemma 3 1B | google | 80.2 |
+| 60 | Llama 3.1 Nemotron Nano 8B V1 | nvidia | 79.3 |
+| 61 | Qwen3.5-2B | qwen | 78.6 |
+| 62 | Llama 3.2 3B Instruct | meta | 77.4 |
+| 63 | MiniCPM-SALA | openbmb | 76.34 |
+| 64 | North Micro Vision Instruct | cohere | 74.9 |
+| 65 | Granite 3.3 8B Instruct | ibm | 74.82 |
+| 66 | Granite 3.3 8B Base | ibm | 74.82 |
+| 67 | GPT-4.1 nano | openai | 74.5 |
+| 68 | Qwen2.5 7B Instruct | qwen | 71.2 |
+| 69 | Phi 4 | microsoft | 63.0 |
+| 70 | IBM Granite 4.0 Tiny Preview | ibm | 63.0 |
+| 71 | Pixtral-12B | mistral | 61.3 |
+| 72 | Qwen3.5-0.8B | qwen | 44.0 |
 
 ## LLM Stats 基准榜 · CharXiv-R（图表推理）
-- id: `llmstats_bench_charxiv_r`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_charxiv_r`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=charxiv-r，全站 192 条，本次取回 192 条，按模型名去重后 64 个模型，本表取前 64）。★补缺口：论文图表理解。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4203,7 +4231,7 @@
 | 64 | Qwen3 VL 4B Instruct | qwen | 39.7 |
 
 ## LLM Stats 基准榜 · AA-LCR（长上下文推理）
-- id: `llmstats_bench_aa_lcr`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_aa_lcr`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=aa-lcr，全站 64 条，本次取回 64 条，按模型名去重后 32 个模型，本表取前 32）。★补缺口：长上下文客观评测。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |
@@ -4242,7 +4270,7 @@
 | 32 | Qwen3.5-0.8B | qwen | 4.7 |
 
 ## LLM Stats 基准榜 · Finance Agent v2（金融 Agent）
-- id: `llmstats_bench_finance_agent_v2`；日期：2026-11-13；指标：得分（%，满分 100，越高越好）
+- id: `llmstats_bench_finance_agent_v2`；日期：2026-11-28；指标：得分（%，满分 100，越高越好）
 - 说明：LLM Stats 单基准榜（benchmark=finance-agent-v2，全站 84 条，本次取回 84 条，按模型名去重后 28 个模型，本表取前 28）。★金融域 Agent 专榜。⚠️ LLM Stats 标注这些分数为自报（is_self_reported=true / verified=false），与 HF 官方榜的自报口径同源，均未经独立审计；经 REST 获取。
 
 | 名次 | 模型 | 组织 | 分数 |

@@ -1,6 +1,6 @@
 {
   "group": "misc-bench",
-  "generated_at": "2026-11-13T23:01:25+08:00",
+  "generated_at": "2026-11-29T16:36:11+08:00",
   "tables": [
     {
       "category_id": "mteb_eng_mean",
@@ -1255,9 +1255,9 @@
           "rank": 125,
           "model": "codefuse-ai/F2LLM-v2-80M",
           "organization": "codefuse-ai",
-          "score": 38.57,
+          "score": 38.55,
           "extra": {
-            "n_tasks": 346,
+            "n_tasks": 350,
             "scope": "eng-Latn tasks"
           }
         },
@@ -2590,7 +2590,7 @@
       "source_url": "https://huggingface.co/datasets/mteb/results",
       "metric": "Mean retrieval score (0-100)",
       "as_of": "2026-11-07",
-      "notes": "聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 471 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。",
+      "notes": "聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 479 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。",
       "rows": [
         {
           "rank": 1,
@@ -2616,9 +2616,9 @@
           "rank": 3,
           "model": "Octen/Octen-Embedding-8B",
           "organization": "Octen",
-          "score": 85.6,
+          "score": 85.46,
           "extra": {
-            "n_tasks": 31,
+            "n_tasks": 32,
             "scope": "Retrieval tasks (all languages)"
           }
         },
@@ -2646,9 +2646,9 @@
           "rank": 6,
           "model": "mongodb/voyage-3-large",
           "organization": "mongodb",
-          "score": 80.13,
+          "score": 80.0,
           "extra": {
-            "n_tasks": 21,
+            "n_tasks": 22,
             "scope": "Retrieval tasks (all languages)"
           }
         },
@@ -3014,6 +3014,16 @@
         },
         {
           "rank": 43,
+          "model": "vultr/VultronRetrieverPrime-Qwen3.5-8B-v2",
+          "organization": "vultr",
+          "score": 71.84,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 44,
           "model": "ai-sage/Giga-Embeddings-instruct-3B-0826",
           "organization": "ai-sage",
           "score": 71.83,
@@ -3023,7 +3033,7 @@
           }
         },
         {
-          "rank": 44,
+          "rank": 45,
           "model": "ApsaraStackMaaS/EvoQwen2.5-VL-Retriever-7B-v1",
           "organization": "ApsaraStackMaaS",
           "score": 71.78,
@@ -3033,7 +3043,7 @@
           }
         },
         {
-          "rank": 45,
+          "rank": 46,
           "model": "perplexity-ai/pplx-embed-v2-late-9b",
           "organization": "perplexity-ai",
           "score": 71.67,
@@ -3043,7 +3053,7 @@
           }
         },
         {
-          "rank": 46,
+          "rank": 47,
           "model": "webAI-Official/webAI-ColVec1-4b",
           "organization": "webAI-Official",
           "score": 71.54,
@@ -3053,7 +3063,7 @@
           }
         },
         {
-          "rank": 47,
+          "rank": 48,
           "model": "DataScience-UIBK/Argus-Colqwen3.5-2b-v0",
           "organization": "DataScience-UIBK",
           "score": 71.38,
@@ -3063,7 +3073,7 @@
           }
         },
         {
-          "rank": 48,
+          "rank": 49,
           "model": "DataScience-UIBK/Argus-Colqwen3.5-2b-v0-bf16",
           "organization": "DataScience-UIBK",
           "score": 71.37,
@@ -3073,7 +3083,17 @@
           }
         },
         {
-          "rank": 49,
+          "rank": 50,
+          "model": "athrael-soju/ColQwen3.5-4.5B-v4",
+          "organization": "athrael-soju",
+          "score": 70.96,
+          "extra": {
+            "n_tasks": 22,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 51,
           "model": "Snowflake/snowflake-arctic-embed-l-v2.0",
           "organization": "Snowflake",
           "score": 70.74,
@@ -3083,7 +3103,7 @@
           }
         },
         {
-          "rank": 50,
+          "rank": 52,
           "model": "jinaai/jina-embeddings-v3",
           "organization": "jinaai",
           "score": 70.56,
@@ -3093,7 +3113,7 @@
           }
         },
         {
-          "rank": 51,
+          "rank": 53,
           "model": "BAAI/bge-m3",
           "organization": "BAAI",
           "score": 70.53,
@@ -3103,7 +3123,7 @@
           }
         },
         {
-          "rank": 52,
+          "rank": 54,
           "model": "manu/bge-m3-custom-fr",
           "organization": "manu",
           "score": 70.26,
@@ -3113,7 +3133,7 @@
           }
         },
         {
-          "rank": 53,
+          "rank": 55,
           "model": "mongodb/voyage-3-lite",
           "organization": "mongodb",
           "score": 70.11,
@@ -3123,7 +3143,17 @@
           }
         },
         {
-          "rank": 54,
+          "rank": 56,
+          "model": "bflhc/MoD-Embedding",
+          "organization": "bflhc",
+          "score": 70.0,
+          "extra": {
+            "n_tasks": 20,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 57,
           "model": "zhibinlan/UME-R1-7B",
           "organization": "zhibinlan",
           "score": 69.91,
@@ -3133,7 +3163,7 @@
           }
         },
         {
-          "rank": 55,
+          "rank": 58,
           "model": "nomic-ai/nomic-embed-text-v2-moe",
           "organization": "nomic-ai",
           "score": 69.83,
@@ -3143,7 +3173,7 @@
           }
         },
         {
-          "rank": 56,
+          "rank": 59,
           "model": "codefuse-ai/F2LLM-v2-0.6B",
           "organization": "codefuse-ai",
           "score": 69.47,
@@ -3153,7 +3183,7 @@
           }
         },
         {
-          "rank": 57,
+          "rank": 60,
           "model": "Alibaba-NLP/gte-Qwen2-7B-instruct",
           "organization": "Alibaba-NLP",
           "score": 69.44,
@@ -3163,7 +3193,7 @@
           }
         },
         {
-          "rank": 58,
+          "rank": 61,
           "model": "athrael-soju/colqwen3.5-4.5B-v3",
           "organization": "athrael-soju",
           "score": 69.17,
@@ -3173,7 +3203,7 @@
           }
         },
         {
-          "rank": 59,
+          "rank": 62,
           "model": "google/embeddinggemma-300m",
           "organization": "google",
           "score": 68.99,
@@ -3183,7 +3213,7 @@
           }
         },
         {
-          "rank": 60,
+          "rank": 63,
           "model": "BAAI/bge-multilingual-gemma2",
           "organization": "BAAI",
           "score": 68.97,
@@ -3193,7 +3223,7 @@
           }
         },
         {
-          "rank": 61,
+          "rank": 64,
           "model": "intfloat/multilingual-e5-large",
           "organization": "intfloat",
           "score": 68.95,
@@ -3203,7 +3233,7 @@
           }
         },
         {
-          "rank": 62,
+          "rank": 65,
           "model": "BidirLM/BidirLM-Omni-2.5B-Embedding",
           "organization": "BidirLM",
           "score": 68.95,
@@ -3213,7 +3243,17 @@
           }
         },
         {
-          "rank": 63,
+          "rank": 66,
+          "model": "Octen/Octen-Embedding-4B",
+          "organization": "Octen",
+          "score": 68.94,
+          "extra": {
+            "n_tasks": 20,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 67,
           "model": "Lajavaness/bilingual-embedding-base",
           "organization": "Lajavaness",
           "score": 68.83,
@@ -3223,7 +3263,7 @@
           }
         },
         {
-          "rank": 64,
+          "rank": 68,
           "model": "nvidia/NV-Embed-v2",
           "organization": "nvidia",
           "score": 68.71,
@@ -3233,7 +3273,7 @@
           }
         },
         {
-          "rank": 65,
+          "rank": 69,
           "model": "GritLM/GritLM-8x7B",
           "organization": "GritLM",
           "score": 68.54,
@@ -3243,7 +3283,7 @@
           }
         },
         {
-          "rank": 66,
+          "rank": 70,
           "model": "jinaai/jina-embeddings-v5-omni-small",
           "organization": "jinaai",
           "score": 67.95,
@@ -3253,7 +3293,7 @@
           }
         },
         {
-          "rank": 67,
+          "rank": 71,
           "model": "nanovdr/ColNanoVDR-Q-Ettin150M-ColVec8B-640-ML",
           "organization": "nanovdr",
           "score": 67.94,
@@ -3263,7 +3303,7 @@
           }
         },
         {
-          "rank": 68,
+          "rank": 72,
           "model": "perplexity-ai/pplx-embed-v2-late-0.6b",
           "organization": "perplexity-ai",
           "score": 67.91,
@@ -3273,17 +3313,7 @@
           }
         },
         {
-          "rank": 69,
-          "model": "nvidia/Nemotron-3-Embed-8B-BF16",
-          "organization": "nvidia",
-          "score": 67.8,
-          "extra": {
-            "n_tasks": 27,
-            "scope": "Retrieval tasks (all languages)"
-          }
-        },
-        {
-          "rank": 70,
+          "rank": 73,
           "model": "Linq-AI-Research/Linq-Embed-Mistral",
           "organization": "Linq-AI-Research",
           "score": 67.62,
@@ -3293,7 +3323,7 @@
           }
         },
         {
-          "rank": 71,
+          "rank": 74,
           "model": "nvidia/nemotron-colembed-vl-8b-v2",
           "organization": "nvidia",
           "score": 67.6,
@@ -3303,7 +3333,7 @@
           }
         },
         {
-          "rank": 72,
+          "rank": 75,
           "model": "microsoft/harrier-oss-v1-270m",
           "organization": "microsoft",
           "score": 67.58,
@@ -3313,7 +3343,17 @@
           }
         },
         {
-          "rank": 73,
+          "rank": 76,
+          "model": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "organization": "nvidia",
+          "score": 67.14,
+          "extra": {
+            "n_tasks": 28,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 77,
           "model": "Cohere/Cohere-embed-multilingual-light-v3.0",
           "organization": "Cohere",
           "score": 66.74,
@@ -3323,7 +3363,7 @@
           }
         },
         {
-          "rank": 74,
+          "rank": 78,
           "model": "openai/text-embedding-3-large",
           "organization": "openai",
           "score": 66.71,
@@ -3333,7 +3373,7 @@
           }
         },
         {
-          "rank": 75,
+          "rank": 79,
           "model": "LCO-Embedding/LCO-Embedding-Omni-3B",
           "organization": "LCO-Embedding",
           "score": 66.58,
@@ -3343,7 +3383,7 @@
           }
         },
         {
-          "rank": 76,
+          "rank": 80,
           "model": "HIT-TMG/KaLM-embedding-multilingual-mini-v1",
           "organization": "HIT-TMG",
           "score": 66.5,
@@ -3353,7 +3393,7 @@
           }
         },
         {
-          "rank": 77,
+          "rank": 81,
           "model": "OpenSearch-AI/Ops-Colqwen3-4B",
           "organization": "OpenSearch-AI",
           "score": 66.44,
@@ -3363,7 +3403,7 @@
           }
         },
         {
-          "rank": 78,
+          "rank": 82,
           "model": "BidirLM/BidirLM-0.6B-Embedding",
           "organization": "BidirLM",
           "score": 66.42,
@@ -3373,7 +3413,7 @@
           }
         },
         {
-          "rank": 79,
+          "rank": 83,
           "model": "jinaai/jina-embeddings-v4",
           "organization": "jinaai",
           "score": 66.38,
@@ -3383,7 +3423,7 @@
           }
         },
         {
-          "rank": 80,
+          "rank": 84,
           "model": "hotchpotch/bekko-embedding-v1-a25m",
           "organization": "hotchpotch",
           "score": 66.05,
@@ -3393,7 +3433,7 @@
           }
         },
         {
-          "rank": 81,
+          "rank": 85,
           "model": "TomoroAI/tomoro-colqwen3-embed-8b",
           "organization": "TomoroAI",
           "score": 65.96,
@@ -3403,7 +3443,7 @@
           }
         },
         {
-          "rank": 82,
+          "rank": 86,
           "model": "nvidia/nemotron-colembed-vl-4b-v2",
           "organization": "nvidia",
           "score": 65.94,
@@ -3413,7 +3453,7 @@
           }
         },
         {
-          "rank": 83,
+          "rank": 87,
           "model": "codefuse-ai/F2LLM-v2-330M",
           "organization": "codefuse-ai",
           "score": 65.88,
@@ -3423,7 +3463,7 @@
           }
         },
         {
-          "rank": 84,
+          "rank": 88,
           "model": "Qwen/Qwen3-Embedding-0.6B",
           "organization": "Qwen",
           "score": 65.82,
@@ -3433,7 +3473,7 @@
           }
         },
         {
-          "rank": 85,
+          "rank": 89,
           "model": "nanovdr/ColNanoVDR-Q-Ettin150M-ColVec4B-640-ML",
           "organization": "nanovdr",
           "score": 65.75,
@@ -3443,7 +3483,7 @@
           }
         },
         {
-          "rank": 86,
+          "rank": 90,
           "model": "codefuse-ai/F2LLM-4B",
           "organization": "codefuse-ai",
           "score": 65.72,
@@ -3453,7 +3493,7 @@
           }
         },
         {
-          "rank": 87,
+          "rank": 91,
           "model": "GritLM/GritLM-7B",
           "organization": "GritLM",
           "score": 65.53,
@@ -3463,7 +3503,7 @@
           }
         },
         {
-          "rank": 88,
+          "rank": 92,
           "model": "nvidia/NV-Embed-v1",
           "organization": "nvidia",
           "score": 65.51,
@@ -3473,7 +3513,7 @@
           }
         },
         {
-          "rank": 89,
+          "rank": 93,
           "model": "Salesforce/SFR-Embedding-Mistral",
           "organization": "Salesforce",
           "score": 65.44,
@@ -3483,7 +3523,7 @@
           }
         },
         {
-          "rank": 90,
+          "rank": 94,
           "model": "TencentBAC/Conan-embedding-v2",
           "organization": "TencentBAC",
           "score": 65.41,
@@ -3493,7 +3533,7 @@
           }
         },
         {
-          "rank": 91,
+          "rank": 95,
           "model": "codefuse-ai/F2LLM-1.7B",
           "organization": "codefuse-ai",
           "score": 65.39,
@@ -3503,7 +3543,7 @@
           }
         },
         {
-          "rank": 92,
+          "rank": 96,
           "model": "LCO-Embedding/LCO-Embedding-Omni-7B",
           "organization": "LCO-Embedding",
           "score": 65.12,
@@ -3513,7 +3553,7 @@
           }
         },
         {
-          "rank": 93,
+          "rank": 97,
           "model": "zhibinlan/UME-R1-2B",
           "organization": "zhibinlan",
           "score": 65.1,
@@ -3523,7 +3563,7 @@
           }
         },
         {
-          "rank": 94,
+          "rank": 98,
           "model": "ibm-granite/granite-embedding-311m-multilingual-r2",
           "organization": "ibm-granite",
           "score": 64.99,
@@ -3533,7 +3573,7 @@
           }
         },
         {
-          "rank": 95,
+          "rank": 99,
           "model": "jinaai/jina-embeddings-v5-omni-nano",
           "organization": "jinaai",
           "score": 64.94,
@@ -3543,7 +3583,7 @@
           }
         },
         {
-          "rank": 96,
+          "rank": 100,
           "model": "TomoroAI/tomoro-colqwen3-embed-4b",
           "organization": "TomoroAI",
           "score": 64.85,
@@ -3553,7 +3593,7 @@
           }
         },
         {
-          "rank": 97,
+          "rank": 101,
           "model": "intfloat/multilingual-e5-base",
           "organization": "intfloat",
           "score": 64.82,
@@ -3563,7 +3603,7 @@
           }
         },
         {
-          "rank": 98,
+          "rank": 102,
           "model": "Alibaba-NLP/gte-Qwen2-1.5B-instruct",
           "organization": "Alibaba-NLP",
           "score": 64.63,
@@ -3573,7 +3613,7 @@
           }
         },
         {
-          "rank": 99,
+          "rank": 103,
           "model": "infly/inf-retriever-v1-1.5b",
           "organization": "infly",
           "score": 64.53,
@@ -3583,7 +3623,7 @@
           }
         },
         {
-          "rank": 100,
+          "rank": 104,
           "model": "vidore/colqwen2.5-v0.2",
           "organization": "vidore",
           "score": 64.53,
@@ -3593,7 +3633,7 @@
           }
         },
         {
-          "rank": 101,
+          "rank": 105,
           "model": "Lajavaness/bilingual-embedding-small",
           "organization": "Lajavaness",
           "score": 64.49,
@@ -3603,7 +3643,7 @@
           }
         },
         {
-          "rank": 102,
+          "rank": 106,
           "model": "nvidia/llama-nemotron-colembed-vl-3b-v2",
           "organization": "nvidia",
           "score": 64.47,
@@ -3613,7 +3653,7 @@
           }
         },
         {
-          "rank": 103,
+          "rank": 107,
           "model": "Octen/Octen-Embedding-0.6B",
           "organization": "Octen",
           "score": 64.45,
@@ -3623,7 +3663,7 @@
           }
         },
         {
-          "rank": 104,
+          "rank": 108,
           "model": "encord-team/ebind-points-vision",
           "organization": "encord-team",
           "score": 64.18,
@@ -3633,7 +3673,7 @@
           }
         },
         {
-          "rank": 105,
+          "rank": 109,
           "model": "nvidia/Nemotron-3-Embed-1B-BF16",
           "organization": "nvidia",
           "score": 64.14,
@@ -3643,7 +3683,7 @@
           }
         },
         {
-          "rank": 106,
+          "rank": 110,
           "model": "telepix/PIXIE-Rune-v1.0",
           "organization": "telepix",
           "score": 63.53,
@@ -3653,7 +3693,7 @@
           }
         },
         {
-          "rank": 107,
+          "rank": 111,
           "model": "VAGOsolutions/SauerkrautLM-ColQwen3-8b-v0.1",
           "organization": "VAGOsolutions",
           "score": 63.49,
@@ -3663,7 +3703,7 @@
           }
         },
         {
-          "rank": 108,
+          "rank": 112,
           "model": "topk-io/topk-embed-v1-small",
           "organization": "topk-io",
           "score": 63.25,
@@ -3673,7 +3713,7 @@
           }
         },
         {
-          "rank": 109,
+          "rank": 113,
           "model": "Alibaba-NLP/gte-multilingual-base",
           "organization": "Alibaba-NLP",
           "score": 63.17,
@@ -3683,7 +3723,7 @@
           }
         },
         {
-          "rank": 110,
+          "rank": 114,
           "model": "Salesforce/SFR-Embedding-2_R",
           "organization": "Salesforce",
           "score": 63.04,
@@ -3693,7 +3733,7 @@
           }
         },
         {
-          "rank": 111,
+          "rank": 115,
           "model": "lightonai/mDenseOn",
           "organization": "lightonai",
           "score": 62.93,
@@ -3703,7 +3743,7 @@
           }
         },
         {
-          "rank": 112,
+          "rank": 116,
           "model": "Haon-Chen/e5-omni-7B",
           "organization": "Haon-Chen",
           "score": 62.78,
@@ -3713,7 +3753,7 @@
           }
         },
         {
-          "rank": 113,
+          "rank": 117,
           "model": "nvidia/llama-nemoretriever-colembed-3b-v1",
           "organization": "nvidia",
           "score": 62.48,
@@ -3723,7 +3763,7 @@
           }
         },
         {
-          "rank": 114,
+          "rank": 118,
           "model": "nomic-ai/colnomic-embed-multimodal-7b",
           "organization": "nomic-ai",
           "score": 62.28,
@@ -3733,7 +3773,7 @@
           }
         },
         {
-          "rank": 115,
+          "rank": 119,
           "model": "Qwen/Qwen3-VL-Embedding-8B",
           "organization": "Qwen",
           "score": 61.97,
@@ -3743,7 +3783,7 @@
           }
         },
         {
-          "rank": 116,
+          "rank": 120,
           "model": "Snowflake/snowflake-arctic-embed-m-v2.0",
           "organization": "Snowflake",
           "score": 61.88,
@@ -3753,7 +3793,7 @@
           }
         },
         {
-          "rank": 117,
+          "rank": 121,
           "model": "intfloat/e5-mistral-7b-instruct",
           "organization": "intfloat",
           "score": 61.84,
@@ -3763,7 +3803,7 @@
           }
         },
         {
-          "rank": 118,
+          "rank": 122,
           "model": "hotchpotch/bekko-embedding-v1-a8m",
           "organization": "hotchpotch",
           "score": 61.68,
@@ -3773,7 +3813,7 @@
           }
         },
         {
-          "rank": 119,
+          "rank": 123,
           "model": "vultr/VultronRetrieverFlash-Qwen3.5-0.8B",
           "organization": "vultr",
           "score": 61.41,
@@ -3783,7 +3823,7 @@
           }
         },
         {
-          "rank": 120,
+          "rank": 124,
           "model": "dnotitia/DNA-VL-STEER-2B",
           "organization": "dnotitia",
           "score": 61.36,
@@ -3793,7 +3833,7 @@
           }
         },
         {
-          "rank": 121,
+          "rank": 125,
           "model": "VAGOsolutions/SauerkrautLM-ColQwen3-4b-v0.1",
           "organization": "VAGOsolutions",
           "score": 61.24,
@@ -3803,7 +3843,7 @@
           }
         },
         {
-          "rank": 122,
+          "rank": 126,
           "model": "nvidia/llama-nemoretriever-colembed-1b-v1",
           "organization": "nvidia",
           "score": 61.22,
@@ -3813,7 +3853,7 @@
           }
         },
         {
-          "rank": 123,
+          "rank": 127,
           "model": "NovaSearch/jasper_en_vision_language_v1",
           "organization": "NovaSearch",
           "score": 61.17,
@@ -3823,7 +3863,7 @@
           }
         },
         {
-          "rank": 124,
+          "rank": 128,
           "model": "nomic-ai/colnomic-embed-multimodal-3b",
           "organization": "nomic-ai",
           "score": 60.92,
@@ -3833,7 +3873,7 @@
           }
         },
         {
-          "rank": 125,
+          "rank": 129,
           "model": "topk-io/topk-embed-v1-xsmall",
           "organization": "topk-io",
           "score": 60.17,
@@ -3843,7 +3883,7 @@
           }
         },
         {
-          "rank": 126,
+          "rank": 130,
           "model": "VLM2Vec/VLM2Vec-V2.0",
           "organization": "VLM2Vec",
           "score": 60.13,
@@ -3853,7 +3893,7 @@
           }
         },
         {
-          "rank": 127,
+          "rank": 131,
           "model": "google/text-embedding-005",
           "organization": "google",
           "score": 60.11,
@@ -3863,7 +3903,7 @@
           }
         },
         {
-          "rank": 128,
+          "rank": 132,
           "model": "codefuse-ai/F2LLM-v2-160M",
           "organization": "codefuse-ai",
           "score": 59.91,
@@ -3873,7 +3913,7 @@
           }
         },
         {
-          "rank": 129,
+          "rank": 133,
           "model": "VAGOsolutions/SauerkrautLM-ColQwen3-2b-v0.1",
           "organization": "VAGOsolutions",
           "score": 59.62,
@@ -3883,7 +3923,7 @@
           }
         },
         {
-          "rank": 130,
+          "rank": 134,
           "model": "IEITYuan/Yuan-embedding-2.0-en",
           "organization": "IEITYuan",
           "score": 59.58,
@@ -3893,7 +3933,7 @@
           }
         },
         {
-          "rank": 131,
+          "rank": 135,
           "model": "Alibaba-NLP/gte-Qwen1.5-7B-instruct",
           "organization": "Alibaba-NLP",
           "score": 59.44,
@@ -3903,7 +3943,7 @@
           }
         },
         {
-          "rank": 132,
+          "rank": 136,
           "model": "ibm-granite/granite-embedding-278m-multilingual",
           "organization": "ibm-granite",
           "score": 59.34,
@@ -3913,7 +3953,7 @@
           }
         },
         {
-          "rank": 133,
+          "rank": 137,
           "model": "facebook/pe-av-large",
           "organization": "facebook",
           "score": 58.31,
@@ -3923,7 +3963,7 @@
           }
         },
         {
-          "rank": 134,
+          "rank": 138,
           "model": "BidirLM/BidirLM-270M-Embedding",
           "organization": "BidirLM",
           "score": 57.98,
@@ -3933,7 +3973,7 @@
           }
         },
         {
-          "rank": 135,
+          "rank": 139,
           "model": "vidore/colpali-v1.2",
           "organization": "vidore",
           "score": 57.64,
@@ -3943,7 +3983,7 @@
           }
         },
         {
-          "rank": 136,
+          "rank": 140,
           "model": "Haon-Chen/e5-omni-3B",
           "organization": "Haon-Chen",
           "score": 57.35,
@@ -3953,7 +3993,7 @@
           }
         },
         {
-          "rank": 137,
+          "rank": 141,
           "model": "Qwen/Qwen3-VL-Embedding-2B",
           "organization": "Qwen",
           "score": 57.33,
@@ -3963,7 +4003,7 @@
           }
         },
         {
-          "rank": 138,
+          "rank": 142,
           "model": "encord-team/ebind-audio-vision",
           "organization": "encord-team",
           "score": 57.2,
@@ -3973,7 +4013,7 @@
           }
         },
         {
-          "rank": 139,
+          "rank": 143,
           "model": "NovaSearch/stella_en_1.5B_v5",
           "organization": "NovaSearch",
           "score": 57.02,
@@ -3983,7 +4023,7 @@
           }
         },
         {
-          "rank": 140,
+          "rank": 144,
           "model": "mongodb/voyage-multimodal-3",
           "organization": "mongodb",
           "score": 56.86,
@@ -3993,7 +4033,7 @@
           }
         },
         {
-          "rank": 141,
+          "rank": 145,
           "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1",
           "organization": "HIT-TMG",
           "score": 56.78,
@@ -4003,17 +4043,7 @@
           }
         },
         {
-          "rank": 142,
-          "model": "vidore/colpali-v1.3",
-          "organization": "vidore",
-          "score": 56.45,
-          "extra": {
-            "n_tasks": 65,
-            "scope": "Retrieval tasks (all languages)"
-          }
-        },
-        {
-          "rank": 143,
+          "rank": 146,
           "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v2",
           "organization": "HIT-TMG",
           "score": 56.43,
@@ -4023,7 +4053,7 @@
           }
         },
         {
-          "rank": 144,
+          "rank": 147,
           "model": "intfloat/multilingual-e5-small",
           "organization": "intfloat",
           "score": 56.07,
@@ -4033,7 +4063,7 @@
           }
         },
         {
-          "rank": 145,
+          "rank": 148,
           "model": "Alibaba-NLP/gme-Qwen2-VL-7B-Instruct",
           "organization": "Alibaba-NLP",
           "score": 56.03,
@@ -4043,7 +4073,7 @@
           }
         },
         {
-          "rank": 146,
+          "rank": 149,
           "model": "infgrad/Jasper-Token-Compression-600M",
           "organization": "infgrad",
           "score": 55.82,
@@ -4053,7 +4083,7 @@
           }
         },
         {
-          "rank": 147,
+          "rank": 150,
           "model": "eagerworks/eager-embed-v1",
           "organization": "eagerworks",
           "score": 55.8,
@@ -4063,7 +4093,7 @@
           }
         },
         {
-          "rank": 148,
+          "rank": 151,
           "model": "facebook/pe-av-base",
           "organization": "facebook",
           "score": 55.55,
@@ -4073,7 +4103,7 @@
           }
         },
         {
-          "rank": 149,
+          "rank": 152,
           "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5",
           "organization": "HIT-TMG",
           "score": 55.53,
@@ -4083,7 +4113,7 @@
           }
         },
         {
-          "rank": 150,
+          "rank": 153,
           "model": "openai/text-embedding-3-small",
           "organization": "openai",
           "score": 55.16,
@@ -4093,7 +4123,7 @@
           }
         },
         {
-          "rank": 151,
+          "rank": 154,
           "model": "athrael-soju/ColUltraVBERT",
           "organization": "athrael-soju",
           "score": 54.71,
@@ -4103,7 +4133,17 @@
           }
         },
         {
-          "rank": 152,
+          "rank": 155,
+          "model": "vidore/colpali-v1.3",
+          "organization": "vidore",
+          "score": 54.61,
+          "extra": {
+            "n_tasks": 73,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 156,
           "model": "VAGOsolutions/SauerkrautLM-ColQwen3-1.7b-Turbo-v0.1",
           "organization": "VAGOsolutions",
           "score": 54.46,
@@ -4113,7 +4153,7 @@
           }
         },
         {
-          "rank": 153,
+          "rank": 157,
           "model": "ibm-granite/granite-embedding-97m-multilingual-r2",
           "organization": "ibm-granite",
           "score": 54.33,
@@ -4123,7 +4163,7 @@
           }
         },
         {
-          "rank": 154,
+          "rank": 158,
           "model": "facebook/pe-av-small",
           "organization": "facebook",
           "score": 54.25,
@@ -4133,7 +4173,7 @@
           }
         },
         {
-          "rank": 155,
+          "rank": 159,
           "model": "ibm-granite/granite-embedding-107m-multilingual",
           "organization": "ibm-granite",
           "score": 54.23,
@@ -4143,7 +4183,7 @@
           }
         },
         {
-          "rank": 156,
+          "rank": 160,
           "model": "Omartificial-Intelligence-Space/Arabic-labse-Matryoshka",
           "organization": "Omartificial-Intelligence-Space",
           "score": 53.76,
@@ -4153,7 +4193,7 @@
           }
         },
         {
-          "rank": 157,
+          "rank": 161,
           "model": "BAAI/bge-m3-unsupervised",
           "organization": "BAAI",
           "score": 53.74,
@@ -4163,7 +4203,7 @@
           }
         },
         {
-          "rank": 158,
+          "rank": 162,
           "model": "nanovdr/NanoVDR-S-Multi",
           "organization": "nanovdr",
           "score": 53.48,
@@ -4173,7 +4213,7 @@
           }
         },
         {
-          "rank": 159,
+          "rank": 163,
           "model": "DataScience-UIBK/uibk-embedding-v1",
           "organization": "DataScience-UIBK",
           "score": 53.31,
@@ -4183,7 +4223,7 @@
           }
         },
         {
-          "rank": 160,
+          "rank": 164,
           "model": "vidore/colqwen2-v1.0",
           "organization": "vidore",
           "score": 52.87,
@@ -4193,7 +4233,7 @@
           }
         },
         {
-          "rank": 161,
+          "rank": 165,
           "model": "Alibaba-NLP/gme-Qwen2-VL-2B-Instruct",
           "organization": "Alibaba-NLP",
           "score": 52.87,
@@ -4203,7 +4243,7 @@
           }
         },
         {
-          "rank": 162,
+          "rank": 166,
           "model": "ibm-granite/granite-embedding-english-r2",
           "organization": "ibm-granite",
           "score": 52.63,
@@ -4213,17 +4253,17 @@
           }
         },
         {
-          "rank": 163,
+          "rank": 167,
           "model": "codefuse-ai/F2LLM-v2-80M",
           "organization": "codefuse-ai",
-          "score": 52.46,
+          "score": 52.32,
           "extra": {
-            "n_tasks": 200,
+            "n_tasks": 204,
             "scope": "Retrieval tasks (all languages)"
           }
         },
         {
-          "rank": 164,
+          "rank": 168,
           "model": "KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5",
           "organization": "KaLM-Embedding",
           "score": 52.06,
@@ -4233,7 +4273,17 @@
           }
         },
         {
-          "rank": 165,
+          "rank": 169,
+          "model": "Hcompany/NeoMME-800M-Retriever",
+          "organization": "Hcompany",
+          "score": 51.94,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 170,
           "model": "royokong/e5-v",
           "organization": "royokong",
           "score": 51.87,
@@ -4243,7 +4293,7 @@
           }
         },
         {
-          "rank": 166,
+          "rank": 171,
           "model": "ibm-granite/granite-embedding-small-english-r2",
           "organization": "ibm-granite",
           "score": 51.75,
@@ -4253,7 +4303,7 @@
           }
         },
         {
-          "rank": 167,
+          "rank": 172,
           "model": "openai/text-embedding-ada-002",
           "organization": "openai",
           "score": 51.29,
@@ -4263,7 +4313,7 @@
           }
         },
         {
-          "rank": 168,
+          "rank": 173,
           "model": "w601sxs/b1ade-embed",
           "organization": "w601sxs",
           "score": 50.98,
@@ -4273,7 +4323,7 @@
           }
         },
         {
-          "rank": 169,
+          "rank": 174,
           "model": "mongodb/voyage-large-2-instruct",
           "organization": "mongodb",
           "score": 50.83,
@@ -4283,7 +4333,7 @@
           }
         },
         {
-          "rank": 170,
+          "rank": 175,
           "model": "VAGOsolutions/SauerkrautLM-ColLFM2-450M-v0.1",
           "organization": "VAGOsolutions",
           "score": 50.29,
@@ -4293,7 +4343,7 @@
           }
         },
         {
-          "rank": 171,
+          "rank": 176,
           "model": "Omartificial-Intelligence-Space/Arabic-all-nli-triplet-Matryoshka",
           "organization": "Omartificial-Intelligence-Space",
           "score": 50.23,
@@ -4303,7 +4353,7 @@
           }
         },
         {
-          "rank": 172,
+          "rank": 177,
           "model": "sentence-transformers/LaBSE",
           "organization": "sentence-transformers",
           "score": 49.31,
@@ -4313,7 +4363,7 @@
           }
         },
         {
-          "rank": 173,
+          "rank": 178,
           "model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
           "organization": "sentence-transformers",
           "score": 49.0,
@@ -4323,7 +4373,7 @@
           }
         },
         {
-          "rank": 174,
+          "rank": 179,
           "model": "Tevatron/OmniEmbed-v0.1",
           "organization": "Tevatron",
           "score": 48.33,
@@ -4333,7 +4383,17 @@
           }
         },
         {
-          "rank": 175,
+          "rank": 180,
+          "model": "Hcompany/NeoMME-260M-Retriever",
+          "organization": "Hcompany",
+          "score": 48.29,
+          "extra": {
+            "n_tasks": 36,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 181,
           "model": "hotchpotch/bekko-static-embedding-v1",
           "organization": "hotchpotch",
           "score": 47.75,
@@ -4343,7 +4403,7 @@
           }
         },
         {
-          "rank": 176,
+          "rank": 182,
           "model": "VAGOsolutions/SauerkrautLM-ColMinistral3-3b-v0.1",
           "organization": "VAGOsolutions",
           "score": 47.58,
@@ -4353,7 +4413,7 @@
           }
         },
         {
-          "rank": 177,
+          "rank": 183,
           "model": "omarelshehy/arabic-english-sts-matryoshka",
           "organization": "omarelshehy",
           "score": 47.0,
@@ -4363,7 +4423,7 @@
           }
         },
         {
-          "rank": 178,
+          "rank": 184,
           "model": "RiverRider/motherlode-code-small-en-v0.1",
           "organization": "RiverRider",
           "score": 46.77,
@@ -4373,7 +4433,7 @@
           }
         },
         {
-          "rank": 179,
+          "rank": 185,
           "model": "sentence-transformers/gtr-t5-large",
           "organization": "sentence-transformers",
           "score": 43.52,
@@ -4383,7 +4443,7 @@
           }
         },
         {
-          "rank": 180,
+          "rank": 186,
           "model": "mteb/baseline-bm25s-subword",
           "organization": "mteb",
           "score": 43.04,
@@ -4393,7 +4453,7 @@
           }
         },
         {
-          "rank": 181,
+          "rank": 187,
           "model": "Omartificial-Intelligence-Space/Arabic-MiniLM-L12-v2-all-nli-triplet",
           "organization": "Omartificial-Intelligence-Space",
           "score": 42.67,
@@ -4403,7 +4463,7 @@
           }
         },
         {
-          "rank": 182,
+          "rank": 188,
           "model": "Gameselo/STS-multilingual-mpnet-base-v2",
           "organization": "Gameselo",
           "score": 42.2,
@@ -4413,7 +4473,7 @@
           }
         },
         {
-          "rank": 183,
+          "rank": 189,
           "model": "google/text-embedding-004",
           "organization": "google",
           "score": 42.0,
@@ -4423,7 +4483,7 @@
           }
         },
         {
-          "rank": 184,
+          "rank": 190,
           "model": "minishlab/potion-base-32M",
           "organization": "minishlab",
           "score": 41.18,
@@ -4433,7 +4493,7 @@
           }
         },
         {
-          "rank": 185,
+          "rank": 191,
           "model": "MCINext/Hakim-unsup",
           "organization": "MCINext",
           "score": 41.16,
@@ -4443,7 +4503,7 @@
           }
         },
         {
-          "rank": 186,
+          "rank": 192,
           "model": "prdev/mini-gte",
           "organization": "prdev",
           "score": 41.15,
@@ -4453,7 +4513,7 @@
           }
         },
         {
-          "rank": 187,
+          "rank": 193,
           "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
           "organization": "sentence-transformers",
           "score": 40.91,
@@ -4463,7 +4523,7 @@
           }
         },
         {
-          "rank": 188,
+          "rank": 194,
           "model": "MongoDB/mdbr-leaf-mt",
           "organization": "MongoDB",
           "score": 40.45,
@@ -4473,7 +4533,7 @@
           }
         },
         {
-          "rank": 189,
+          "rank": 195,
           "model": "nvidia/omni-embed-nemotron-3b",
           "organization": "nvidia",
           "score": 40.36,
@@ -4483,7 +4543,7 @@
           }
         },
         {
-          "rank": 190,
+          "rank": 196,
           "model": "sentence-transformers/sentence-t5-large",
           "organization": "sentence-transformers",
           "score": 40.27,
@@ -4493,7 +4553,7 @@
           }
         },
         {
-          "rank": 191,
+          "rank": 197,
           "model": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised",
           "organization": "McGill-NLP",
           "score": 40.25,
@@ -4503,7 +4563,7 @@
           }
         },
         {
-          "rank": 192,
+          "rank": 198,
           "model": "VPLabs/SearchMap_Preview",
           "organization": "VPLabs",
           "score": 40.15,
@@ -4513,7 +4573,7 @@
           }
         },
         {
-          "rank": 193,
+          "rank": 199,
           "model": "deepvk/USER-bge-m3",
           "organization": "deepvk",
           "score": 39.57,
@@ -4523,7 +4583,7 @@
           }
         },
         {
-          "rank": 194,
+          "rank": 200,
           "model": "microsoft/xclip-large-patch14",
           "organization": "microsoft",
           "score": 39.47,
@@ -4533,7 +4593,7 @@
           }
         },
         {
-          "rank": 195,
+          "rank": 201,
           "model": "MCINext/Hakim",
           "organization": "MCINext",
           "score": 39.15,
@@ -4543,7 +4603,7 @@
           }
         },
         {
-          "rank": 196,
+          "rank": 202,
           "model": "athrael-soju/BiUltraVBERT",
           "organization": "athrael-soju",
           "score": 38.82,
@@ -4553,7 +4613,7 @@
           }
         },
         {
-          "rank": 197,
+          "rank": 203,
           "model": "PartAI/Tooka-SBERT-V2-Large",
           "organization": "PartAI",
           "score": 38.72,
@@ -4563,7 +4623,7 @@
           }
         },
         {
-          "rank": 198,
+          "rank": 204,
           "model": "mteb/baseline-bm25s",
           "organization": "mteb",
           "score": 38.68,
@@ -4573,7 +4633,7 @@
           }
         },
         {
-          "rank": 199,
+          "rank": 205,
           "model": "yibinlei/LENS-d8000",
           "organization": "yibinlei",
           "score": 38.2,
@@ -4583,7 +4643,7 @@
           }
         },
         {
-          "rank": 200,
+          "rank": 206,
           "model": "PartAI/Tooka-SBERT-V2-Small",
           "organization": "PartAI",
           "score": 37.86,
@@ -4593,7 +4653,7 @@
           }
         },
         {
-          "rank": 201,
+          "rank": 207,
           "model": "yibinlei/LENS-d4000",
           "organization": "yibinlei",
           "score": 37.32,
@@ -4603,7 +4663,7 @@
           }
         },
         {
-          "rank": 202,
+          "rank": 208,
           "model": "minishlab/potion-multilingual-128M",
           "organization": "minishlab",
           "score": 37.15,
@@ -4613,7 +4673,7 @@
           }
         },
         {
-          "rank": 203,
+          "rank": 209,
           "model": "sentence-transformers/sentence-t5-base",
           "organization": "sentence-transformers",
           "score": 37.15,
@@ -4623,7 +4683,7 @@
           }
         },
         {
-          "rank": 204,
+          "rank": 210,
           "model": "sentence-transformers/static-similarity-mrl-multilingual-v1",
           "organization": "sentence-transformers",
           "score": 36.93,
@@ -4633,7 +4693,7 @@
           }
         },
         {
-          "rank": 205,
+          "rank": 211,
           "model": "MCINext/Hakim-small",
           "organization": "MCINext",
           "score": 36.89,
@@ -4643,7 +4703,7 @@
           }
         },
         {
-          "rank": 206,
+          "rank": 212,
           "model": "Cohere/Cohere-embed-english-v3.0",
           "organization": "Cohere",
           "score": 35.72,
@@ -4653,7 +4713,7 @@
           }
         },
         {
-          "rank": 207,
+          "rank": 213,
           "model": "BAAI/bge-base-en",
           "organization": "BAAI",
           "score": 35.12,
@@ -4663,7 +4723,7 @@
           }
         },
         {
-          "rank": 208,
+          "rank": 214,
           "model": "manu/sentence_croissant_alpha_v0.3",
           "organization": "manu",
           "score": 35.06,
@@ -4673,7 +4733,7 @@
           }
         },
         {
-          "rank": 209,
+          "rank": 215,
           "model": "manu/sentence_croissant_alpha_v0.4",
           "organization": "manu",
           "score": 34.93,
@@ -4683,7 +4743,7 @@
           }
         },
         {
-          "rank": 210,
+          "rank": 216,
           "model": "NovaSearch/stella_en_400M_v5",
           "organization": "NovaSearch",
           "score": 34.63,
@@ -4693,7 +4753,7 @@
           }
         },
         {
-          "rank": 211,
+          "rank": 217,
           "model": "intfloat/e5-large-v2",
           "organization": "intfloat",
           "score": 34.55,
@@ -4703,7 +4763,7 @@
           }
         },
         {
-          "rank": 212,
+          "rank": 218,
           "model": "BAAI/bge-visualized-m3",
           "organization": "BAAI",
           "score": 34.5,
@@ -4713,7 +4773,7 @@
           }
         },
         {
-          "rank": 213,
+          "rank": 219,
           "model": "microsoft/xclip-base-patch16",
           "organization": "microsoft",
           "score": 33.98,
@@ -4723,7 +4783,7 @@
           }
         },
         {
-          "rank": 214,
+          "rank": 220,
           "model": "manu/sentence_croissant_alpha_v0.2",
           "organization": "manu",
           "score": 33.49,
@@ -4733,7 +4793,7 @@
           }
         },
         {
-          "rank": 215,
+          "rank": 221,
           "model": "manveertamber/cadet-embed-base-v1",
           "organization": "manveertamber",
           "score": 33.37,
@@ -4743,7 +4803,7 @@
           }
         },
         {
-          "rank": 216,
+          "rank": 222,
           "model": "intfloat/e5-base-v2",
           "organization": "intfloat",
           "score": 32.9,
@@ -4753,7 +4813,7 @@
           }
         },
         {
-          "rank": 217,
+          "rank": 223,
           "model": "google/siglip-large-patch16-256",
           "organization": "google",
           "score": 32.82,
@@ -4763,7 +4823,7 @@
           }
         },
         {
-          "rank": 218,
+          "rank": 224,
           "model": "nomic-ai/nomic-embed-text-v1-unsupervised",
           "organization": "nomic-ai",
           "score": 32.62,
@@ -4773,7 +4833,7 @@
           }
         },
         {
-          "rank": 219,
+          "rank": 225,
           "model": "google/siglip-large-patch16-384",
           "organization": "google",
           "score": 32.46,
@@ -4783,7 +4843,7 @@
           }
         },
         {
-          "rank": 220,
+          "rank": 226,
           "model": "Snowflake/snowflake-arctic-embed-l",
           "organization": "Snowflake",
           "score": 32.45,
@@ -4793,7 +4853,7 @@
           }
         },
         {
-          "rank": 221,
+          "rank": 227,
           "model": "Alibaba-NLP/gte-base-en-v1.5",
           "organization": "Alibaba-NLP",
           "score": 32.44,
@@ -4803,7 +4863,7 @@
           }
         },
         {
-          "rank": 222,
+          "rank": 228,
           "model": "ibm-granite/granite-embedding-125m-english",
           "organization": "ibm-granite",
           "score": 32.4,
@@ -4813,7 +4873,7 @@
           }
         },
         {
-          "rank": 223,
+          "rank": 229,
           "model": "PartAI/Tooka-SBERT",
           "organization": "PartAI",
           "score": 32.38,
@@ -4823,7 +4883,7 @@
           }
         },
         {
-          "rank": 224,
+          "rank": 230,
           "model": "thenlper/gte-large",
           "organization": "thenlper",
           "score": 32.34,
@@ -4833,7 +4893,7 @@
           }
         },
         {
-          "rank": 225,
+          "rank": 231,
           "model": "microsoft/xclip-base-patch32",
           "organization": "microsoft",
           "score": 31.63,
@@ -4843,7 +4903,7 @@
           }
         },
         {
-          "rank": 226,
+          "rank": 232,
           "model": "BAAI/bge-large-en-v1.5",
           "organization": "BAAI",
           "score": 31.44,
@@ -4853,7 +4913,7 @@
           }
         },
         {
-          "rank": 227,
+          "rank": 233,
           "model": "intfloat/e5-large",
           "organization": "intfloat",
           "score": 31.33,
@@ -4863,7 +4923,7 @@
           }
         },
         {
-          "rank": 228,
+          "rank": 234,
           "model": "WhereIsAI/UAE-Large-V1",
           "organization": "WhereIsAI",
           "score": 31.16,
@@ -4873,7 +4933,7 @@
           }
         },
         {
-          "rank": 229,
+          "rank": 235,
           "model": "BAAI/bge-large-en",
           "organization": "BAAI",
           "score": 30.93,
@@ -4883,7 +4943,7 @@
           }
         },
         {
-          "rank": 230,
+          "rank": 236,
           "model": "avsolatorio/GIST-large-Embedding-v0",
           "organization": "avsolatorio",
           "score": 30.91,
@@ -4893,7 +4953,7 @@
           }
         },
         {
-          "rank": 231,
+          "rank": 237,
           "model": "BAAI/bge-base-en-v1.5",
           "organization": "BAAI",
           "score": 30.83,
@@ -4903,7 +4963,7 @@
           }
         },
         {
-          "rank": 232,
+          "rank": 238,
           "model": "QuanSun/EVA02-CLIP-bigE-14-plus",
           "organization": "QuanSun",
           "score": 30.78,
@@ -4913,7 +4973,7 @@
           }
         },
         {
-          "rank": 233,
+          "rank": 239,
           "model": "Snowflake/snowflake-arctic-embed-m-long",
           "organization": "Snowflake",
           "score": 30.75,
@@ -4923,7 +4983,7 @@
           }
         },
         {
-          "rank": 234,
+          "rank": 240,
           "model": "google/siglip-so400m-patch14-384",
           "organization": "google",
           "score": 30.68,
@@ -4933,7 +4993,7 @@
           }
         },
         {
-          "rank": 235,
+          "rank": 241,
           "model": "mixedbread-ai/mxbai-embed-large-v1",
           "organization": "mixedbread-ai",
           "score": 30.45,
@@ -4943,7 +5003,7 @@
           }
         },
         {
-          "rank": 236,
+          "rank": 242,
           "model": "Snowflake/snowflake-arctic-embed-m",
           "organization": "Snowflake",
           "score": 30.39,
@@ -4953,7 +5013,7 @@
           }
         },
         {
-          "rank": 237,
+          "rank": 243,
           "model": "nomic-ai/nomic-embed-text-v1-ablated",
           "organization": "nomic-ai",
           "score": 30.39,
@@ -4963,7 +5023,7 @@
           }
         },
         {
-          "rank": 238,
+          "rank": 244,
           "model": "Cohere/Cohere-embed-english-light-v3.0",
           "organization": "Cohere",
           "score": 30.25,
@@ -4973,7 +5033,7 @@
           }
         },
         {
-          "rank": 239,
+          "rank": 245,
           "model": "TIGER-Lab/VLM2Vec-Full",
           "organization": "TIGER-Lab",
           "score": 30.05,
@@ -4983,7 +5043,7 @@
           }
         },
         {
-          "rank": 240,
+          "rank": 246,
           "model": "thenlper/gte-base",
           "organization": "thenlper",
           "score": 30.03,
@@ -4993,7 +5053,7 @@
           }
         },
         {
-          "rank": 241,
+          "rank": 247,
           "model": "TIGER-Lab/VLM2Vec-LoRA",
           "organization": "TIGER-Lab",
           "score": 29.97,
@@ -5003,7 +5063,7 @@
           }
         },
         {
-          "rank": 242,
+          "rank": 248,
           "model": "laion/CLIP-ViT-bigG-14-laion2B-39B-b160k",
           "organization": "laion",
           "score": 29.78,
@@ -5013,7 +5073,7 @@
           }
         },
         {
-          "rank": 243,
+          "rank": 249,
           "model": "deepfile/embedder-100p",
           "organization": "deepfile",
           "score": 29.76,
@@ -5023,7 +5083,7 @@
           }
         },
         {
-          "rank": 244,
+          "rank": 250,
           "model": "google/siglip-base-patch16-512",
           "organization": "google",
           "score": 29.5,
@@ -5033,7 +5093,7 @@
           }
         },
         {
-          "rank": 245,
+          "rank": 251,
           "model": "intfloat/e5-small-v2",
           "organization": "intfloat",
           "score": 29.21,
@@ -5043,7 +5103,7 @@
           }
         },
         {
-          "rank": 246,
+          "rank": 252,
           "model": "QuanSun/EVA02-CLIP-bigE-14",
           "organization": "QuanSun",
           "score": 29.12,
@@ -5053,7 +5113,7 @@
           }
         },
         {
-          "rank": 247,
+          "rank": 253,
           "model": "nomic-ai/nomic-embed-text-v1",
           "organization": "nomic-ai",
           "score": 28.98,
@@ -5063,7 +5123,7 @@
           }
         },
         {
-          "rank": 248,
+          "rank": 254,
           "model": "intfloat/e5-base",
           "organization": "intfloat",
           "score": 28.94,
@@ -5073,7 +5133,7 @@
           }
         },
         {
-          "rank": 249,
+          "rank": 255,
           "model": "google/siglip-base-patch16-256-multilingual",
           "organization": "google",
           "score": 28.84,
@@ -5083,7 +5143,7 @@
           }
         },
         {
-          "rank": 250,
+          "rank": 256,
           "model": "avsolatorio/GIST-Embedding-v0",
           "organization": "avsolatorio",
           "score": 28.83,
@@ -5093,7 +5153,7 @@
           }
         },
         {
-          "rank": 251,
+          "rank": 257,
           "model": "Snowflake/snowflake-arctic-embed-m-v1.5",
           "organization": "Snowflake",
           "score": 28.48,
@@ -5103,7 +5163,7 @@
           }
         },
         {
-          "rank": 252,
+          "rank": 258,
           "model": "ibm-granite/granite-embedding-30m-english",
           "organization": "ibm-granite",
           "score": 28.17,
@@ -5113,7 +5173,7 @@
           }
         },
         {
-          "rank": 253,
+          "rank": 259,
           "model": "sdadas/mmlw-e5-large",
           "organization": "sdadas",
           "score": 28.16,
@@ -5123,7 +5183,7 @@
           }
         },
         {
-          "rank": 254,
+          "rank": 260,
           "model": "Snowflake/snowflake-arctic-embed-s",
           "organization": "Snowflake",
           "score": 27.96,
@@ -5133,7 +5193,7 @@
           }
         },
         {
-          "rank": 255,
+          "rank": 261,
           "model": "BAAI/bge-small-en-v1.5",
           "organization": "BAAI",
           "score": 27.87,
@@ -5143,7 +5203,7 @@
           }
         },
         {
-          "rank": 256,
+          "rank": 262,
           "model": "Haon-Chen/speed-embedding-7b-instruct",
           "organization": "Haon-Chen",
           "score": 27.82,
@@ -5153,7 +5213,7 @@
           }
         },
         {
-          "rank": 257,
+          "rank": 263,
           "model": "vidore/colSmol-256M",
           "organization": "vidore",
           "score": 27.8,
@@ -5163,7 +5223,7 @@
           }
         },
         {
-          "rank": 258,
+          "rank": 264,
           "model": "sentence-transformers/static-retrieval-mrl-en-v1",
           "organization": "sentence-transformers",
           "score": 27.77,
@@ -5173,7 +5233,7 @@
           }
         },
         {
-          "rank": 259,
+          "rank": 265,
           "model": "google/siglip-base-patch16-384",
           "organization": "google",
           "score": 27.74,
@@ -5183,7 +5243,7 @@
           }
         },
         {
-          "rank": 260,
+          "rank": 266,
           "model": "thenlper/gte-small",
           "organization": "thenlper",
           "score": 27.57,
@@ -5193,7 +5253,7 @@
           }
         },
         {
-          "rank": 261,
+          "rank": 267,
           "model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
           "organization": "sentence-transformers",
           "score": 27.46,
@@ -5203,7 +5263,7 @@
           }
         },
         {
-          "rank": 262,
+          "rank": 268,
           "model": "infgrad/stella-base-en-v2",
           "organization": "infgrad",
           "score": 27.4,
@@ -5213,7 +5273,7 @@
           }
         },
         {
-          "rank": 263,
+          "rank": 269,
           "model": "dwzhu/e5-base-4k",
           "organization": "dwzhu",
           "score": 27.37,
@@ -5223,7 +5283,7 @@
           }
         },
         {
-          "rank": 264,
+          "rank": 270,
           "model": "sergeyzh/LaBSE-ru-turbo",
           "organization": "sergeyzh",
           "score": 26.93,
@@ -5233,7 +5293,7 @@
           }
         },
         {
-          "rank": 265,
+          "rank": 271,
           "model": "avsolatorio/NoInstruct-small-Embedding-v0",
           "organization": "avsolatorio",
           "score": 26.91,
@@ -5243,7 +5303,7 @@
           }
         },
         {
-          "rank": 266,
+          "rank": 272,
           "model": "avsolatorio/GIST-small-Embedding-v0",
           "organization": "avsolatorio",
           "score": 26.83,
@@ -5253,7 +5313,7 @@
           }
         },
         {
-          "rank": 267,
+          "rank": 273,
           "model": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
           "organization": "laion",
           "score": 26.71,
@@ -5263,7 +5323,7 @@
           }
         },
         {
-          "rank": 268,
+          "rank": 274,
           "model": "intfloat/e5-small",
           "organization": "intfloat",
           "score": 26.62,
@@ -5273,7 +5333,7 @@
           }
         },
         {
-          "rank": 269,
+          "rank": 275,
           "model": "laion/CLIP-ViT-g-14-laion2B-s34B-b88K",
           "organization": "laion",
           "score": 26.55,
@@ -5283,7 +5343,7 @@
           }
         },
         {
-          "rank": 270,
+          "rank": 276,
           "model": "shibing624/text2vec-base-multilingual",
           "organization": "shibing624",
           "score": 26.4,
@@ -5293,7 +5353,7 @@
           }
         },
         {
-          "rank": 271,
+          "rank": 277,
           "model": "jinaai/jina-embedding-b-en-v1",
           "organization": "jinaai",
           "score": 26.04,
@@ -5303,7 +5363,7 @@
           }
         },
         {
-          "rank": 272,
+          "rank": 278,
           "model": "laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
           "organization": "laion",
           "score": 25.98,
@@ -5313,7 +5373,7 @@
           }
         },
         {
-          "rank": 273,
+          "rank": 279,
           "model": "nomic-ai/nomic-embed-text-v1.5",
           "organization": "nomic-ai",
           "score": 25.95,
@@ -5323,7 +5383,7 @@
           }
         },
         {
-          "rank": 274,
+          "rank": 280,
           "model": "abhinand/MedEmbed-small-v0.1",
           "organization": "abhinand",
           "score": 25.75,
@@ -5333,7 +5393,7 @@
           }
         },
         {
-          "rank": 275,
+          "rank": 281,
           "model": "QuanSun/EVA02-CLIP-L-14",
           "organization": "QuanSun",
           "score": 25.74,
@@ -5343,7 +5403,7 @@
           }
         },
         {
-          "rank": 276,
+          "rank": 282,
           "model": "kakaobrain/align-base",
           "organization": "kakaobrain",
           "score": 25.22,
@@ -5353,7 +5413,7 @@
           }
         },
         {
-          "rank": 277,
+          "rank": 283,
           "model": "cointegrated/LaBSE-en-ru",
           "organization": "cointegrated",
           "score": 24.51,
@@ -5363,7 +5423,7 @@
           }
         },
         {
-          "rank": 278,
+          "rank": 284,
           "model": "laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
           "organization": "laion",
           "score": 24.49,
@@ -5373,7 +5433,7 @@
           }
         },
         {
-          "rank": 279,
+          "rank": 285,
           "model": "Snowflake/snowflake-arctic-embed-xs",
           "organization": "Snowflake",
           "score": 24.22,
@@ -5383,7 +5443,7 @@
           }
         },
         {
-          "rank": 280,
+          "rank": 286,
           "model": "sdadas/mmlw-roberta-large",
           "organization": "sdadas",
           "score": 24.17,
@@ -5393,7 +5453,7 @@
           }
         },
         {
-          "rank": 281,
+          "rank": 287,
           "model": "google/siglip-base-patch16-256",
           "organization": "google",
           "score": 24.15,
@@ -5403,7 +5463,7 @@
           }
         },
         {
-          "rank": 282,
+          "rank": 288,
           "model": "Mihaiii/Ivysaur",
           "organization": "Mihaiii",
           "score": 24.05,
@@ -5413,7 +5473,7 @@
           }
         },
         {
-          "rank": 283,
+          "rank": 289,
           "model": "bigscience/sgpt-bloom-7b1-msmarco",
           "organization": "bigscience",
           "score": 23.98,
@@ -5423,7 +5483,7 @@
           }
         },
         {
-          "rank": 284,
+          "rank": 290,
           "model": "sdadas/mmlw-e5-base",
           "organization": "sdadas",
           "score": 23.69,
@@ -5433,7 +5493,7 @@
           }
         },
         {
-          "rank": 285,
+          "rank": 291,
           "model": "sentence-transformers/all-mpnet-base-v2",
           "organization": "sentence-transformers",
           "score": 23.56,
@@ -5443,7 +5503,7 @@
           }
         },
         {
-          "rank": 286,
+          "rank": 292,
           "model": "sentence-transformers/all-MiniLM-L12-v2",
           "organization": "sentence-transformers",
           "score": 23.41,
@@ -5453,7 +5513,7 @@
           }
         },
         {
-          "rank": 287,
+          "rank": 293,
           "model": "google/siglip-base-patch16-224",
           "organization": "google",
           "score": 22.89,
@@ -5463,7 +5523,7 @@
           }
         },
         {
-          "rank": 288,
+          "rank": 294,
           "model": "avsolatorio/GIST-all-MiniLM-L6-v2",
           "organization": "avsolatorio",
           "score": 22.72,
@@ -5473,7 +5533,7 @@
           }
         },
         {
-          "rank": 289,
+          "rank": 295,
           "model": "ai-forever/ru-en-RoSBERTa",
           "organization": "ai-forever",
           "score": 22.65,
@@ -5483,7 +5543,7 @@
           }
         },
         {
-          "rank": 290,
+          "rank": 296,
           "model": "Salesforce/blip-itm-large-coco",
           "organization": "Salesforce",
           "score": 22.63,
@@ -5493,7 +5553,7 @@
           }
         },
         {
-          "rank": 291,
+          "rank": 297,
           "model": "laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K",
           "organization": "laion",
           "score": 22.41,
@@ -5503,7 +5563,7 @@
           }
         },
         {
-          "rank": 292,
+          "rank": 298,
           "model": "sdadas/mmlw-roberta-base",
           "organization": "sdadas",
           "score": 22.09,
@@ -5513,7 +5573,7 @@
           }
         },
         {
-          "rank": 293,
+          "rank": 299,
           "model": "Salesforce/blip-itm-large-flickr",
           "organization": "Salesforce",
           "score": 22.01,
@@ -5523,7 +5583,7 @@
           }
         },
         {
-          "rank": 294,
+          "rank": 300,
           "model": "jinaai/jina-embedding-s-en-v1",
           "organization": "jinaai",
           "score": 21.99,
@@ -5533,7 +5593,7 @@
           }
         },
         {
-          "rank": 295,
+          "rank": 301,
           "model": "sdadas/mmlw-e5-small",
           "organization": "sdadas",
           "score": 21.52,
@@ -5543,7 +5603,7 @@
           }
         },
         {
-          "rank": 296,
+          "rank": 302,
           "model": "brahmairesearch/slx-v0.1",
           "organization": "brahmairesearch",
           "score": 21.41,
@@ -5553,7 +5613,7 @@
           }
         },
         {
-          "rank": 297,
+          "rank": 303,
           "model": "QuanSun/EVA02-CLIP-B-16",
           "organization": "QuanSun",
           "score": 21.41,
@@ -5563,7 +5623,7 @@
           }
         },
         {
-          "rank": 298,
+          "rank": 304,
           "model": "sentence-transformers/all-MiniLM-L6-v2",
           "organization": "sentence-transformers",
           "score": 21.24,
@@ -5573,7 +5633,7 @@
           }
         },
         {
-          "rank": 299,
+          "rank": 305,
           "model": "laion/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
           "organization": "laion",
           "score": 21.18,
@@ -5583,7 +5643,7 @@
           }
         },
         {
-          "rank": 300,
+          "rank": 306,
           "model": "Salesforce/blip-itm-base-coco",
           "organization": "Salesforce",
           "score": 21.1,
@@ -5593,7 +5653,7 @@
           }
         },
         {
-          "rank": 301,
+          "rank": 307,
           "model": "openai/clip-vit-large-patch14",
           "organization": "openai",
           "score": 21.09,
@@ -5603,7 +5663,7 @@
           }
         },
         {
-          "rank": 302,
+          "rank": 308,
           "model": "jinaai/jina-clip-v1",
           "organization": "jinaai",
           "score": 20.89,
@@ -5613,7 +5673,7 @@
           }
         },
         {
-          "rank": 303,
+          "rank": 309,
           "model": "Mihaiii/gte-micro-v4",
           "organization": "Mihaiii",
           "score": 20.32,
@@ -5623,7 +5683,7 @@
           }
         },
         {
-          "rank": 304,
+          "rank": 310,
           "model": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse",
           "organization": "McGill-NLP",
           "score": 20.16,
@@ -5633,7 +5693,7 @@
           }
         },
         {
-          "rank": 305,
+          "rank": 311,
           "model": "Mihaiii/Bulbasaur",
           "organization": "Mihaiii",
           "score": 19.82,
@@ -5643,7 +5703,7 @@
           }
         },
         {
-          "rank": 306,
+          "rank": 312,
           "model": "nomic-ai/nomic-embed-vision-v1.5",
           "organization": "nomic-ai",
           "score": 19.19,
@@ -5653,7 +5713,7 @@
           }
         },
         {
-          "rank": 307,
+          "rank": 313,
           "model": "encord-team/ebind-full",
           "organization": "encord-team",
           "score": 18.55,
@@ -5663,7 +5723,7 @@
           }
         },
         {
-          "rank": 308,
+          "rank": 314,
           "model": "Salesforce/blip-itm-base-flickr",
           "organization": "Salesforce",
           "score": 18.24,
@@ -5673,7 +5733,7 @@
           }
         },
         {
-          "rank": 309,
+          "rank": 315,
           "model": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
           "organization": "laion",
           "score": 17.84,
@@ -5683,7 +5743,7 @@
           }
         },
         {
-          "rank": 310,
+          "rank": 316,
           "model": "Salesforce/blip2-opt-2.7b",
           "organization": "Salesforce",
           "score": 17.6,
@@ -5693,7 +5753,7 @@
           }
         },
         {
-          "rank": 311,
+          "rank": 317,
           "model": "deepvk/USER-base",
           "organization": "deepvk",
           "score": 17.34,
@@ -5703,7 +5763,7 @@
           }
         },
         {
-          "rank": 312,
+          "rank": 318,
           "model": "BAAI/bge-visualized-base",
           "organization": "BAAI",
           "score": 17.07,
@@ -5713,7 +5773,7 @@
           }
         },
         {
-          "rank": 313,
+          "rank": 319,
           "model": "openai/clip-vit-base-patch16",
           "organization": "openai",
           "score": 16.68,
@@ -5723,7 +5783,7 @@
           }
         },
         {
-          "rank": 314,
+          "rank": 320,
           "model": "Salesforce/blip2-opt-6.7b-coco",
           "organization": "Salesforce",
           "score": 16.66,
@@ -5733,7 +5793,7 @@
           }
         },
         {
-          "rank": 315,
+          "rank": 321,
           "model": "Mihaiii/Wartortle",
           "organization": "Mihaiii",
           "score": 16.36,
@@ -5743,7 +5803,7 @@
           }
         },
         {
-          "rank": 316,
+          "rank": 322,
           "model": "sbunlp/fabert",
           "organization": "sbunlp",
           "score": 16.33,
@@ -5753,7 +5813,7 @@
           }
         },
         {
-          "rank": 317,
+          "rank": 323,
           "model": "izhx/udever-bloom-1b1",
           "organization": "izhx",
           "score": 15.91,
@@ -5763,7 +5823,7 @@
           }
         },
         {
-          "rank": 318,
+          "rank": 324,
           "model": "Mihaiii/Venusaur",
           "organization": "Mihaiii",
           "score": 15.05,
@@ -5773,7 +5833,7 @@
           }
         },
         {
-          "rank": 319,
+          "rank": 325,
           "model": "minishlab/potion-base-8M",
           "organization": "minishlab",
           "score": 15.01,
@@ -5783,7 +5843,7 @@
           }
         },
         {
-          "rank": 320,
+          "rank": 326,
           "model": "aari1995/German_Semantic_STS_V2",
           "organization": "aari1995",
           "score": 14.45,
@@ -5793,7 +5853,7 @@
           }
         },
         {
-          "rank": 321,
+          "rank": 327,
           "model": "izhx/udever-bloom-7b1",
           "organization": "izhx",
           "score": 14.25,
@@ -5803,7 +5863,7 @@
           }
         },
         {
-          "rank": 322,
+          "rank": 328,
           "model": "sergeyzh/rubert-tiny-turbo",
           "organization": "sergeyzh",
           "score": 14.24,
@@ -5813,7 +5873,7 @@
           }
         },
         {
-          "rank": 323,
+          "rank": 329,
           "model": "Mihaiii/Squirtle",
           "organization": "Mihaiii",
           "score": 14.23,
@@ -5823,7 +5883,7 @@
           }
         },
         {
-          "rank": 324,
+          "rank": 330,
           "model": "Mihaiii/gte-micro",
           "organization": "Mihaiii",
           "score": 13.73,
@@ -5833,7 +5893,7 @@
           }
         },
         {
-          "rank": 325,
+          "rank": 331,
           "model": "facebook/SONAR",
           "organization": "facebook",
           "score": 13.48,
@@ -5843,7 +5903,7 @@
           }
         },
         {
-          "rank": 326,
+          "rank": 332,
           "model": "minishlab/potion-base-4M",
           "organization": "minishlab",
           "score": 13.44,
@@ -5853,7 +5913,7 @@
           }
         },
         {
-          "rank": 327,
+          "rank": 333,
           "model": "consciousAI/cai-lunaris-text-embeddings",
           "organization": "consciousAI",
           "score": 13.31,
@@ -5863,7 +5923,7 @@
           }
         },
         {
-          "rank": 328,
+          "rank": 334,
           "model": "minishlab/M2V_base_glove_subword",
           "organization": "minishlab",
           "score": 12.97,
@@ -5873,7 +5933,7 @@
           }
         },
         {
-          "rank": 329,
+          "rank": 335,
           "model": "LanguageBind/LanguageBind_Omni",
           "organization": "LanguageBind",
           "score": 12.79,
@@ -5883,7 +5943,7 @@
           }
         },
         {
-          "rank": 330,
+          "rank": 336,
           "model": "minishlab/M2V_base_glove",
           "organization": "minishlab",
           "score": 12.45,
@@ -5893,7 +5953,7 @@
           }
         },
         {
-          "rank": 331,
+          "rank": 337,
           "model": "minishlab/M2V_base_output",
           "organization": "minishlab",
           "score": 12.19,
@@ -5903,7 +5963,7 @@
           }
         },
         {
-          "rank": 332,
+          "rank": 338,
           "model": "silma-ai/silma-embeddding-matryoshka-v0.1",
           "organization": "silma-ai",
           "score": 12.16,
@@ -5913,7 +5973,7 @@
           }
         },
         {
-          "rank": 333,
+          "rank": 339,
           "model": "openai/clip-vit-base-patch32",
           "organization": "openai",
           "score": 11.31,
@@ -5923,7 +5983,7 @@
           }
         },
         {
-          "rank": 334,
+          "rank": 340,
           "model": "m3hrdadfi/roberta-zwnj-wnli-mean-tokens",
           "organization": "m3hrdadfi",
           "score": 11.11,
@@ -5933,7 +5993,7 @@
           }
         },
         {
-          "rank": 335,
+          "rank": 341,
           "model": "m3hrdadfi/bert-zwnj-wnli-mean-tokens",
           "organization": "m3hrdadfi",
           "score": 11.04,
@@ -5943,7 +6003,7 @@
           }
         },
         {
-          "rank": 336,
+          "rank": 342,
           "model": "PartAI/TookaBERT-Base",
           "organization": "PartAI",
           "score": 10.97,
@@ -5953,7 +6013,7 @@
           }
         },
         {
-          "rank": 337,
+          "rank": 343,
           "model": "HooshvareLab/bert-base-parsbert-uncased",
           "organization": "HooshvareLab",
           "score": 10.72,
@@ -5963,7 +6023,7 @@
           }
         },
         {
-          "rank": 338,
+          "rank": 344,
           "model": "minishlab/potion-base-2M",
           "organization": "minishlab",
           "score": 10.68,
@@ -5973,7 +6033,7 @@
           }
         },
         {
-          "rank": 339,
+          "rank": 345,
           "model": "izhx/udever-bloom-3b",
           "organization": "izhx",
           "score": 10.28,
@@ -5983,7 +6043,7 @@
           }
         },
         {
-          "rank": 340,
+          "rank": 346,
           "model": "myrkur/sentence-transformer-parsbert-fa",
           "organization": "myrkur",
           "score": 9.88,
@@ -5993,7 +6053,7 @@
           }
         },
         {
-          "rank": 341,
+          "rank": 347,
           "model": "Omartificial-Intelligence-Space/Arabert-all-nli-triplet-Matryoshka",
           "organization": "Omartificial-Intelligence-Space",
           "score": 9.7,
@@ -6003,7 +6063,7 @@
           }
         },
         {
-          "rank": 342,
+          "rank": 348,
           "model": "cointegrated/rubert-tiny2",
           "organization": "cointegrated",
           "score": 7.92,
@@ -6013,7 +6073,7 @@
           }
         },
         {
-          "rank": 343,
+          "rank": 349,
           "model": "Omartificial-Intelligence-Space/Arabic-mpnet-base-all-nli-triplet",
           "organization": "Omartificial-Intelligence-Space",
           "score": 7.75,
@@ -6023,7 +6083,7 @@
           }
         },
         {
-          "rank": 344,
+          "rank": 350,
           "model": "Jaume/gemma-2b-embeddings",
           "organization": "Jaume",
           "score": 6.75,
@@ -6033,7 +6093,7 @@
           }
         },
         {
-          "rank": 345,
+          "rank": 351,
           "model": "DeepPavlov/rubert-base-cased-sentence",
           "organization": "DeepPavlov",
           "score": 6.27,
@@ -6043,7 +6103,7 @@
           }
         },
         {
-          "rank": 346,
+          "rank": 352,
           "model": "Omartificial-Intelligence-Space/Marbert-all-nli-triplet-Matryoshka",
           "organization": "Omartificial-Intelligence-Space",
           "score": 6.08,
@@ -6053,7 +6113,7 @@
           }
         },
         {
-          "rank": 347,
+          "rank": 353,
           "model": "cointegrated/rubert-tiny",
           "organization": "cointegrated",
           "score": 4.95,
@@ -6063,7 +6123,7 @@
           }
         },
         {
-          "rank": 348,
+          "rank": 354,
           "model": "izhx/udever-bloom-560m",
           "organization": "izhx",
           "score": 4.94,
@@ -6073,7 +6133,7 @@
           }
         },
         {
-          "rank": 349,
+          "rank": 355,
           "model": "Salesforce/blip-image-captioning-large",
           "organization": "Salesforce",
           "score": 4.81,
@@ -6083,7 +6143,7 @@
           }
         },
         {
-          "rank": 350,
+          "rank": 356,
           "model": "ai-forever/sbert_large_mt_nlu_ru",
           "organization": "ai-forever",
           "score": 4.48,
@@ -6093,7 +6153,7 @@
           }
         },
         {
-          "rank": 351,
+          "rank": 357,
           "model": "jinaai/jina-embeddings-v2-small-en",
           "organization": "jinaai",
           "score": 4.18,
@@ -6103,7 +6163,7 @@
           }
         },
         {
-          "rank": 352,
+          "rank": 358,
           "model": "Salesforce/blip-image-captioning-base",
           "organization": "Salesforce",
           "score": 4.18,
@@ -6113,7 +6173,7 @@
           }
         },
         {
-          "rank": 353,
+          "rank": 359,
           "model": "Qwen/Qwen2.5-Omni-3B",
           "organization": "Qwen",
           "score": 4.16,
@@ -6123,7 +6183,7 @@
           }
         },
         {
-          "rank": 354,
+          "rank": 360,
           "model": "DeepPavlov/distilrubert-small-cased-conversational",
           "organization": "DeepPavlov",
           "score": 4.15,
@@ -6133,7 +6193,7 @@
           }
         },
         {
-          "rank": 355,
+          "rank": 361,
           "model": "DeepPavlov/rubert-base-cased",
           "organization": "DeepPavlov",
           "score": 3.78,
@@ -6143,7 +6203,7 @@
           }
         },
         {
-          "rank": 356,
+          "rank": 362,
           "model": "malenia1/ternary-weight-embedding",
           "organization": "malenia1",
           "score": 3.76,
@@ -6153,7 +6213,7 @@
           }
         },
         {
-          "rank": 357,
+          "rank": 363,
           "model": "jinaai/jina-embeddings-v2-base-en",
           "organization": "jinaai",
           "score": 3.61,
@@ -6163,7 +6223,7 @@
           }
         },
         {
-          "rank": 358,
+          "rank": 364,
           "model": "ai-forever/sbert_large_nlu_ru",
           "organization": "ai-forever",
           "score": 3.47,
@@ -6173,7 +6233,7 @@
           }
         },
         {
-          "rank": 359,
+          "rank": 365,
           "model": "laion/larger_clap_general",
           "organization": "laion",
           "score": 3.43,
@@ -6183,7 +6243,7 @@
           }
         },
         {
-          "rank": 360,
+          "rank": 366,
           "model": "Qwen/Qwen2-Audio-7B",
           "organization": "Qwen",
           "score": 3.28,
@@ -6193,7 +6253,7 @@
           }
         },
         {
-          "rank": 361,
+          "rank": 367,
           "model": "laion/larger_clap_music_and_speech",
           "organization": "laion",
           "score": 3.26,
@@ -6203,7 +6263,7 @@
           }
         },
         {
-          "rank": 362,
+          "rank": 368,
           "model": "laion/clap-htsat-unfused",
           "organization": "laion",
           "score": 3.25,
@@ -6213,7 +6273,7 @@
           }
         },
         {
-          "rank": 363,
+          "rank": 369,
           "model": "microsoft/msclap-2023",
           "organization": "microsoft",
           "score": 3.22,
@@ -6223,7 +6283,7 @@
           }
         },
         {
-          "rank": 364,
+          "rank": 370,
           "model": "Qwen/Qwen2.5-Omni-7B",
           "organization": "Qwen",
           "score": 3.19,
@@ -6233,7 +6293,7 @@
           }
         },
         {
-          "rank": 365,
+          "rank": 371,
           "model": "laion/clap-htsat-fused",
           "organization": "laion",
           "score": 3.09,
@@ -6243,7 +6303,7 @@
           }
         },
         {
-          "rank": 366,
+          "rank": 372,
           "model": "microsoft/msclap-2022",
           "organization": "microsoft",
           "score": 3.01,
@@ -6253,7 +6313,7 @@
           }
         },
         {
-          "rank": 367,
+          "rank": 373,
           "model": "microsoft/speecht5_multimodal",
           "organization": "microsoft",
           "score": 2.56,
@@ -6263,7 +6323,7 @@
           }
         },
         {
-          "rank": 368,
+          "rank": 374,
           "model": "OpenMuQ/MuQ-MuLan-large",
           "organization": "OpenMuQ",
           "score": 2.45,
@@ -6273,7 +6333,7 @@
           }
         },
         {
-          "rank": 369,
+          "rank": 375,
           "model": "deepvk/deberta-v1-base",
           "organization": "deepvk",
           "score": 2.44,
@@ -6283,7 +6343,7 @@
           }
         },
         {
-          "rank": 370,
+          "rank": 376,
           "model": "lyrebird/wav2clip",
           "organization": "lyrebird",
           "score": 2.22,
@@ -6293,7 +6353,7 @@
           }
         },
         {
-          "rank": 371,
+          "rank": 377,
           "model": "laion/larger_clap_music",
           "organization": "laion",
           "score": 2.07,
@@ -6303,7 +6363,7 @@
           }
         },
         {
-          "rank": 372,
+          "rank": 378,
           "model": "mteb/baseline-random-encoder",
           "organization": "mteb",
           "score": 0.91,
@@ -6325,12 +6385,12 @@
       "rows": [
         {
           "rank": 1,
-          "model": "Kumo-Tabular (default)",
-          "organization": "NVIDIA",
-          "score": 1971.0,
+          "model": "Causilo 1.5 (default)",
+          "organization": "Nums AI",
+          "score": 2026.0,
           "extra": {
-            "elo_ci_95_band": "+160/-99",
-            "improvability_pct": 4.57,
+            "elo_ci_95_band": "+175/-104",
+            "improvability_pct": 3.317,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6338,12 +6398,12 @@
         },
         {
           "rank": 2,
-          "model": "LimiX-2 (default)",
+          "model": "LimiX-2-1016 (default)",
           "organization": "Stable AI & Tsinghua University",
-          "score": 1959.0,
+          "score": 2004.0,
           "extra": {
-            "elo_ci_95_band": "+130/-83",
-            "improvability_pct": 3.479,
+            "elo_ci_95_band": "+139/-85",
+            "improvability_pct": 4.227,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6351,12 +6411,12 @@
         },
         {
           "rank": 3,
-          "model": "Kumo-Tabular-Medium (default)",
+          "model": "Kumo-Tabular (default)",
           "organization": "NVIDIA",
-          "score": 1909.0,
+          "score": 1973.0,
           "extra": {
-            "elo_ci_95_band": "+107/-76",
-            "improvability_pct": 6.057,
+            "elo_ci_95_band": "+151/-94",
+            "improvability_pct": 5.165,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6364,12 +6424,12 @@
         },
         {
           "rank": 4,
-          "model": "Seldon (default)",
-          "organization": "Neuralk-AI",
-          "score": 1903.0,
+          "model": "Kumo-Tabular-Medium (default)",
+          "organization": "NVIDIA",
+          "score": 1910.0,
           "extra": {
-            "elo_ci_95_band": "+154/-100",
-            "improvability_pct": 5.437,
+            "elo_ci_95_band": "+98/-73",
+            "improvability_pct": 6.55,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6377,12 +6437,12 @@
         },
         {
           "rank": 5,
-          "model": "TabPFN-3.5 (default)",
-          "organization": "Prior Labs",
-          "score": 1868.0,
+          "model": "Seldon (default)",
+          "organization": "Neuralk-AI",
+          "score": 1908.0,
           "extra": {
-            "elo_ci_95_band": "+98/-65",
-            "improvability_pct": 7.691,
+            "elo_ci_95_band": "+149/-95",
+            "improvability_pct": 6.024,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6390,12 +6450,12 @@
         },
         {
           "rank": 6,
-          "model": "Seldon-Mini (default)",
-          "organization": "Neuralk-AI",
-          "score": 1819.0,
+          "model": "TabPFN-3.5 (default)",
+          "organization": "Prior Labs",
+          "score": 1868.0,
           "extra": {
-            "elo_ci_95_band": "+86/-65",
-            "improvability_pct": 8.39,
+            "elo_ci_95_band": "+98/-62",
+            "improvability_pct": 8.123,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6403,12 +6463,12 @@
         },
         {
           "rank": 7,
-          "model": "Kumo-Tabular-Small (default)",
-          "organization": "NVIDIA",
-          "score": 1803.0,
+          "model": "Inpriora (default)",
+          "organization": "Ant Group",
+          "score": 1835.0,
           "extra": {
-            "elo_ci_95_band": "+79/-55",
-            "improvability_pct": 9.04,
+            "elo_ci_95_band": "+95/-64",
+            "improvability_pct": 8.087,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6416,12 +6476,12 @@
         },
         {
           "rank": 8,
-          "model": "TabFM (default)",
-          "organization": "Google Research",
-          "score": 1790.0,
+          "model": "Seldon-Mini (default)",
+          "organization": "Neuralk-AI",
+          "score": 1818.0,
           "extra": {
-            "elo_ci_95_band": "+100/-98",
-            "improvability_pct": 6.706,
+            "elo_ci_95_band": "+81/-62",
+            "improvability_pct": 8.827,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6429,12 +6489,12 @@
         },
         {
           "rank": 9,
-          "model": "Causilo (default)",
-          "organization": "Nums AI",
-          "score": 1786.0,
+          "model": "Kumo-Tabular-Small (default)",
+          "organization": "NVIDIA",
+          "score": 1800.0,
           "extra": {
-            "elo_ci_95_band": "+80/-49",
-            "improvability_pct": 9.207,
+            "elo_ci_95_band": "+75/-54",
+            "improvability_pct": 9.455,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6442,12 +6502,12 @@
         },
         {
           "rank": 10,
-          "model": "TabPFN-3.5-Fast (default)",
-          "organization": "Prior Labs",
-          "score": 1780.0,
+          "model": "Lattice (default)",
+          "organization": "Nanjing University",
+          "score": 1798.0,
           "extra": {
-            "elo_ci_95_band": "+87/-55",
-            "improvability_pct": 9.094,
+            "elo_ci_95_band": "+82/-57",
+            "improvability_pct": 8.893,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6455,12 +6515,12 @@
         },
         {
           "rank": 11,
-          "model": "Mitra-v2 (default)",
-          "organization": "Amazon",
-          "score": 1769.0,
+          "model": "TabFM (default)",
+          "organization": "Google Research",
+          "score": 1795.0,
           "extra": {
-            "elo_ci_95_band": "+93/-67",
-            "improvability_pct": 8.499,
+            "elo_ci_95_band": "+99/-95",
+            "improvability_pct": 7.281,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6468,12 +6528,12 @@
         },
         {
           "rank": 12,
-          "model": "EXAONE-Tabular (default)",
-          "organization": "LG AI Research",
-          "score": 1748.0,
+          "model": "Causilo (default)",
+          "organization": "Nums AI",
+          "score": 1782.0,
           "extra": {
-            "elo_ci_95_band": "+69/-49",
-            "improvability_pct": 9.798,
+            "elo_ci_95_band": "+73/-48",
+            "improvability_pct": 9.633,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6481,12 +6541,12 @@
         },
         {
           "rank": 13,
-          "model": "TabAbax (default)",
-          "organization": "TabAbax",
-          "score": 1674.0,
+          "model": "TabPFN-3.5-Fast (default)",
+          "organization": "Prior Labs",
+          "score": 1780.0,
           "extra": {
-            "elo_ci_95_band": "+73/-59",
-            "improvability_pct": 11.272,
+            "elo_ci_95_band": "+87/-54",
+            "improvability_pct": 9.5,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6494,12 +6554,12 @@
         },
         {
           "rank": 14,
-          "model": "TabPFN-3 (default)",
-          "organization": "Prior Labs",
-          "score": 1631.0,
+          "model": "Mitra-v2 (default)",
+          "organization": "Amazon",
+          "score": 1770.0,
           "extra": {
-            "elo_ci_95_band": "+60/-47",
-            "improvability_pct": 11.825,
+            "elo_ci_95_band": "+88/-64",
+            "improvability_pct": 8.975,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6507,12 +6567,12 @@
         },
         {
           "rank": 15,
-          "model": "Xiaomi-TabLDM (default)",
-          "organization": "Xiaomi",
-          "score": 1590.0,
+          "model": "EXAONE-Tabular (default)",
+          "organization": "LG AI Research",
+          "score": 1744.0,
           "extra": {
-            "elo_ci_95_band": "+58/-55",
-            "improvability_pct": 12.306,
+            "elo_ci_95_band": "+67/-47",
+            "improvability_pct": 10.208,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6520,12 +6580,12 @@
         },
         {
           "rank": 16,
-          "model": "TabPFN-2.6 (default)",
-          "organization": "Prior Labs",
-          "score": 1583.0,
+          "model": "TabSil (default)",
+          "organization": "Aiden-Jeon",
+          "score": 1726.0,
           "extra": {
-            "elo_ci_95_band": "+50/-38",
-            "improvability_pct": 13.089,
+            "elo_ci_95_band": "+76/-54",
+            "improvability_pct": 9.67,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6533,12 +6593,12 @@
         },
         {
           "rank": 17,
-          "model": "TabICLv2 (default)",
-          "organization": "Inria",
-          "score": 1568.0,
+          "model": "Lattice-tiny (default)",
+          "organization": "Nanjing University",
+          "score": 1679.0,
           "extra": {
-            "elo_ci_95_band": "+54/-51",
-            "improvability_pct": 12.58,
+            "elo_ci_95_band": "+62/-40",
+            "improvability_pct": 10.97,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6546,12 +6606,12 @@
         },
         {
           "rank": 18,
-          "model": "RealTabPFN-2.5 (tuned + ensembled)",
-          "organization": "Prior Labs",
-          "score": 1567.0,
+          "model": "TabAbax (default)",
+          "organization": "TabAbax",
+          "score": 1674.0,
           "extra": {
-            "elo_ci_95_band": "+55/-44",
-            "improvability_pct": 12.809,
+            "elo_ci_95_band": "+71/-56",
+            "improvability_pct": 11.667,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6559,12 +6619,12 @@
         },
         {
           "rank": 19,
-          "model": "TabH2O (default)",
-          "organization": "H2O.ai",
-          "score": 1566.0,
+          "model": "TabPFN-3 (default)",
+          "organization": "Prior Labs",
+          "score": 1629.0,
           "extra": {
-            "elo_ci_95_band": "+51/-52",
-            "improvability_pct": 13.213,
+            "elo_ci_95_band": "+56/-46",
+            "improvability_pct": 12.197,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6572,12 +6632,12 @@
         },
         {
           "rank": 20,
-          "model": "RealTabPFN-2.5 (tuned)",
-          "organization": "Prior Labs",
-          "score": 1533.0,
+          "model": "Xiaomi-TabLDM (default)",
+          "organization": "Xiaomi",
+          "score": 1590.0,
           "extra": {
-            "elo_ci_95_band": "+50/-42",
-            "improvability_pct": 13.477,
+            "elo_ci_95_band": "+56/-55",
+            "improvability_pct": 12.675,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6585,12 +6645,12 @@
         },
         {
           "rank": 21,
-          "model": "TabDPT-1.3 (default)",
-          "organization": "Layer 6 AI",
-          "score": 1522.0,
+          "model": "TabPFN-2.6 (default)",
+          "organization": "Prior Labs",
+          "score": 1580.0,
           "extra": {
-            "elo_ci_95_band": "+59/-39",
-            "improvability_pct": 14.313,
+            "elo_ci_95_band": "+48/-36",
+            "improvability_pct": 13.408,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6598,25 +6658,25 @@
         },
         {
           "rank": 22,
-          "model": "TabM-A (tuned + ensembled)",
-          "organization": "Yandex Research",
-          "score": 1517.0,
+          "model": "TabICLv2 (default)",
+          "organization": "Inria",
+          "score": 1567.0,
           "extra": {
-            "elo_ci_95_band": "+35/-30",
-            "improvability_pct": 14.862,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+51/-50",
+            "improvability_pct": 12.949,
+            "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 23,
-          "model": "RealTabPFN-2.5 (default)",
-          "organization": "Prior Labs",
-          "score": 1504.0,
+          "model": "TabH2O (default)",
+          "organization": "H2O.ai",
+          "score": 1566.0,
           "extra": {
-            "elo_ci_95_band": "+49/-39",
-            "improvability_pct": 14.036,
+            "elo_ci_95_band": "+48/-52",
+            "improvability_pct": 13.562,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6624,12 +6684,12 @@
         },
         {
           "rank": 24,
-          "model": "FTFM (default)",
-          "organization": "University of Technology Nuremberg",
-          "score": 1492.0,
+          "model": "RealTabPFN-2.5 (tuned + ensembled)",
+          "organization": "Prior Labs",
+          "score": 1565.0,
           "extra": {
-            "elo_ci_95_band": "+94/-99",
-            "improvability_pct": 13.473,
+            "elo_ci_95_band": "+51/-40",
+            "improvability_pct": 13.132,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -6637,116 +6697,116 @@
         },
         {
           "rank": 25,
-          "model": "RealMLP (tuned + ensembled)",
-          "organization": "University of Stuttgart & Inria",
-          "score": 1481.0,
+          "model": "RealTabPFN-2.5 (tuned)",
+          "organization": "Prior Labs",
+          "score": 1532.0,
           "extra": {
-            "elo_ci_95_band": "+41/-42",
-            "improvability_pct": 15.168,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+47/-40",
+            "improvability_pct": 13.791,
+            "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 26,
-          "model": "TabDPT-Turbo (default)",
+          "model": "TabDPT-1.3 (default)",
           "organization": "Layer 6 AI",
-          "score": 1437.0,
+          "score": 1523.0,
           "extra": {
-            "elo_ci_95_band": "+50/-42",
-            "improvability_pct": 16.184,
+            "elo_ci_95_band": "+56/-39",
+            "improvability_pct": 14.639,
             "type": "Foundation Model",
             "hardware": "GPU",
-            "verified": false
+            "verified": true
           }
         },
         {
           "rank": 27,
-          "model": "TabDPT (tuned + ensembled)",
-          "organization": "Layer 6 AI",
-          "score": 1435.0,
+          "model": "TabM-A (tuned + ensembled)",
+          "organization": "Yandex Research",
+          "score": 1515.0,
           "extra": {
-            "elo_ci_95_band": "+52/-46",
-            "improvability_pct": 16.039,
-            "type": "Foundation Model",
+            "elo_ci_95_band": "+34/-28",
+            "improvability_pct": 15.146,
+            "type": "Neural Network",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 28,
-          "model": "TabM (tuned + ensembled)",
-          "organization": "Yandex Research",
-          "score": 1427.0,
+          "model": "RealTabPFN-2.5 (default)",
+          "organization": "Prior Labs",
+          "score": 1503.0,
           "extra": {
-            "elo_ci_95_band": "+43/-35",
-            "improvability_pct": 16.289,
-            "type": "Neural Network",
-            "hardware": "GPU",
-            "verified": true
-          }
-        },
-        {
-          "rank": 29,
-          "model": "MLP-A (tuned + ensembled)",
-          "organization": "Yandex Research",
-          "score": 1427.0,
-          "extra": {
-            "elo_ci_95_band": "+32/-30",
-            "improvability_pct": 16.413,
-            "type": "Neural Network",
-            "hardware": "GPU",
-            "verified": true
-          }
-        },
-        {
-          "rank": 30,
-          "model": "LightPFN (default)",
-          "organization": null,
-          "score": 1426.0,
-          "extra": {
-            "elo_ci_95_band": "+49/-53",
-            "improvability_pct": 16.243,
+            "elo_ci_95_band": "+48/-38",
+            "improvability_pct": 14.348,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
-          "rank": 31,
-          "model": "TabM-A (tuned)",
-          "organization": "Yandex Research",
-          "score": 1418.0,
+          "rank": 29,
+          "model": "FTFM (default)",
+          "organization": "University of Technology Nuremberg",
+          "score": 1499.0,
           "extra": {
-            "elo_ci_95_band": "+39/-34",
-            "improvability_pct": 16.471,
+            "elo_ci_95_band": "+95/-101",
+            "improvability_pct": 13.843,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 30,
+          "model": "RealMLP (tuned + ensembled)",
+          "organization": "University of Stuttgart & Inria",
+          "score": 1480.0,
+          "extra": {
+            "elo_ci_95_band": "+39/-42",
+            "improvability_pct": 15.453,
             "type": "Neural Network",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
-          "rank": 32,
-          "model": "LightGBM (tuned + ensembled)",
-          "organization": "Microsoft",
-          "score": 1411.0,
+          "rank": 31,
+          "model": "TabDPT-Turbo (default)",
+          "organization": "Layer 6 AI",
+          "score": 1437.0,
           "extra": {
-            "elo_ci_95_band": "+27/-29",
-            "improvability_pct": 17.204,
-            "type": "Tree-based",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+52/-42",
+            "improvability_pct": 16.471,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 32,
+          "model": "TabDPT (tuned + ensembled)",
+          "organization": "Layer 6 AI",
+          "score": 1435.0,
+          "extra": {
+            "elo_ci_95_band": "+50/-45",
+            "improvability_pct": 16.351,
+            "type": "Foundation Model",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 33,
-          "model": "RealMLP (tuned)",
-          "organization": "University of Stuttgart & Inria",
-          "score": 1410.0,
+          "model": "MLP-A (tuned + ensembled)",
+          "organization": "Yandex Research",
+          "score": 1426.0,
           "extra": {
-            "elo_ci_95_band": "+38/-44",
-            "improvability_pct": 16.41,
+            "elo_ci_95_band": "+31/-28",
+            "improvability_pct": 16.697,
             "type": "Neural Network",
             "hardware": "GPU",
             "verified": true
@@ -6754,90 +6814,90 @@
         },
         {
           "rank": 34,
-          "model": "CatBoost (tuned + ensembled)",
-          "organization": "Yandex",
-          "score": 1402.0,
+          "model": "LightPFN (default)",
+          "organization": null,
+          "score": 1426.0,
           "extra": {
-            "elo_ci_95_band": "+35/-36",
-            "improvability_pct": 16.824,
-            "type": "Tree-based",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+49/-56",
+            "improvability_pct": 16.522,
+            "type": "Foundation Model",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 35,
-          "model": "CatBoost (tuned)",
-          "organization": "Yandex",
-          "score": 1391.0,
+          "model": "TabM (tuned + ensembled)",
+          "organization": "Yandex Research",
+          "score": 1426.0,
           "extra": {
-            "elo_ci_95_band": "+30/-31",
-            "improvability_pct": 17.042,
-            "type": "Tree-based",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+43/-36",
+            "improvability_pct": 16.564,
+            "type": "Neural Network",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 36,
-          "model": "TabDPT (tuned)",
-          "organization": "Layer 6 AI",
-          "score": 1386.0,
+          "model": "TabM-A (tuned)",
+          "organization": "Yandex Research",
+          "score": 1418.0,
           "extra": {
-            "elo_ci_95_band": "+50/-52",
-            "improvability_pct": 17.096,
-            "type": "Foundation Model",
+            "elo_ci_95_band": "+35/-34",
+            "improvability_pct": 16.742,
+            "type": "Neural Network",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 37,
-          "model": "iLTM (tuned + ensembled)",
-          "organization": "Stanford University",
-          "score": 1385.0,
+          "model": "RealMLP (tuned)",
+          "organization": "University of Stuttgart & Inria",
+          "score": 1411.0,
           "extra": {
-            "elo_ci_95_band": "+36/-40",
-            "improvability_pct": 17.461,
-            "type": "Foundation Model",
+            "elo_ci_95_band": "+38/-46",
+            "improvability_pct": 16.69,
+            "type": "Neural Network",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 38,
-          "model": "TabM (tuned)",
-          "organization": "Yandex Research",
-          "score": 1376.0,
+          "model": "LightGBM (tuned + ensembled)",
+          "organization": "Microsoft",
+          "score": 1410.0,
           "extra": {
-            "elo_ci_95_band": "+44/-35",
-            "improvability_pct": 17.123,
-            "type": "Neural Network",
-            "hardware": "GPU",
+            "elo_ci_95_band": "+25/-29",
+            "improvability_pct": 17.453,
+            "type": "Tree-based",
+            "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 39,
-          "model": "ModernNCA (tuned + ensembled)",
-          "organization": "Nanjing University",
-          "score": 1372.0,
+          "model": "CatBoost (tuned + ensembled)",
+          "organization": "Yandex",
+          "score": 1401.0,
           "extra": {
-            "elo_ci_95_band": "+60/-49",
-            "improvability_pct": 17.767,
-            "type": "Neural Network",
-            "hardware": "GPU",
+            "elo_ci_95_band": "+31/-35",
+            "improvability_pct": 17.095,
+            "type": "Tree-based",
+            "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 40,
-          "model": "LightGBM (tuned)",
-          "organization": "Microsoft",
-          "score": 1368.0,
+          "model": "CatBoost (tuned)",
+          "organization": "Yandex",
+          "score": 1390.0,
           "extra": {
-            "elo_ci_95_band": "+24/-25",
-            "improvability_pct": 17.838,
+            "elo_ci_95_band": "+31/-31",
+            "improvability_pct": 17.311,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -6845,77 +6905,77 @@
         },
         {
           "rank": 41,
-          "model": "ChimeraBoost (tuned + ensembled)",
-          "organization": null,
-          "score": 1367.0,
+          "model": "TabDPT (tuned)",
+          "organization": "Layer 6 AI",
+          "score": 1387.0,
           "extra": {
-            "elo_ci_95_band": "+42/-49",
-            "improvability_pct": 18.116,
-            "type": "Tree-based",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+49/-52",
+            "improvability_pct": 17.396,
+            "type": "Foundation Model",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 42,
-          "model": "CatBoost (default)",
-          "organization": "Yandex",
-          "score": 1362.0,
+          "model": "iLTM (tuned + ensembled)",
+          "organization": "Stanford University",
+          "score": 1385.0,
           "extra": {
-            "elo_ci_95_band": "+39/-38",
-            "improvability_pct": 17.657,
-            "type": "Tree-based",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+36/-40",
+            "improvability_pct": 17.748,
+            "type": "Foundation Model",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 43,
-          "model": "XGBoost (tuned + ensembled)",
-          "organization": "University of Washington",
-          "score": 1360.0,
+          "model": "TabM (tuned)",
+          "organization": "Yandex Research",
+          "score": 1375.0,
           "extra": {
-            "elo_ci_95_band": "+27/-28",
-            "improvability_pct": 17.924,
-            "type": "Tree-based",
-            "hardware": "CPU",
-            "verified": true
-          }
-        },
-        {
-          "rank": 44,
-          "model": "LimiX (default)",
-          "organization": "Stable AI & Tsinghua University",
-          "score": 1350.0,
-          "extra": {
-            "elo_ci_95_band": "+75/-55",
-            "improvability_pct": 17.664,
-            "type": "Foundation Model",
-            "hardware": "GPU",
-            "verified": false
-          }
-        },
-        {
-          "rank": 45,
-          "model": "ModernNCA (tuned)",
-          "organization": "Nanjing University",
-          "score": 1342.0,
-          "extra": {
-            "elo_ci_95_band": "+35/-36",
-            "improvability_pct": 18.147,
+            "elo_ci_95_band": "+43/-33",
+            "improvability_pct": 17.395,
             "type": "Neural Network",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
-          "rank": 46,
-          "model": "ChimeraBoost (tuned)",
-          "organization": null,
-          "score": 1340.0,
+          "rank": 44,
+          "model": "ModernNCA (tuned + ensembled)",
+          "organization": "Nanjing University",
+          "score": 1372.0,
           "extra": {
-            "elo_ci_95_band": "+44/-49",
-            "improvability_pct": 18.545,
+            "elo_ci_95_band": "+58/-48",
+            "improvability_pct": 18.09,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 45,
+          "model": "LightGBM (tuned)",
+          "organization": "Microsoft",
+          "score": 1367.0,
+          "extra": {
+            "elo_ci_95_band": "+26/-28",
+            "improvability_pct": 18.074,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 46,
+          "model": "ChimeraBoost (tuned + ensembled)",
+          "organization": null,
+          "score": 1367.0,
+          "extra": {
+            "elo_ci_95_band": "+44/-50",
+            "improvability_pct": 18.391,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -6923,116 +6983,116 @@
         },
         {
           "rank": 47,
-          "model": "xRFM (tuned + ensembled)",
-          "organization": "UC San Diego",
-          "score": 1339.0,
+          "model": "CatBoost (default)",
+          "organization": "Yandex",
+          "score": 1363.0,
           "extra": {
-            "elo_ci_95_band": "+44/-47",
-            "improvability_pct": 18.419,
-            "type": "Other",
-            "hardware": "GPU",
-            "verified": true
-          }
-        },
-        {
-          "rank": 48,
-          "model": "XGBoost (tuned)",
-          "organization": "University of Washington",
-          "score": 1336.0,
-          "extra": {
-            "elo_ci_95_band": "+28/-28",
-            "improvability_pct": 18.224,
+            "elo_ci_95_band": "+40/-39",
+            "improvability_pct": 17.919,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
-          "rank": 49,
-          "model": "TabSwift (default)",
-          "organization": "Nanjing University",
-          "score": 1336.0,
+          "rank": 48,
+          "model": "TabPack (default)",
+          "organization": "Yandex Research",
+          "score": 1360.0,
           "extra": {
-            "elo_ci_95_band": "+62/-46",
-            "improvability_pct": 18.255,
+            "elo_ci_95_band": "+42/-37",
+            "improvability_pct": 17.61,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": false
+          }
+        },
+        {
+          "rank": 49,
+          "model": "XGBoost (tuned + ensembled)",
+          "organization": "University of Washington",
+          "score": 1359.0,
+          "extra": {
+            "elo_ci_95_band": "+28/-30",
+            "improvability_pct": 18.181,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 50,
+          "model": "LimiX (default)",
+          "organization": "Stable AI & Tsinghua University",
+          "score": 1351.0,
+          "extra": {
+            "elo_ci_95_band": "+73/-58",
+            "improvability_pct": 17.927,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": false
           }
         },
         {
-          "rank": 50,
-          "model": "TabPFNv2 (tuned + ensembled)",
-          "organization": "University of Freiburg",
-          "score": 1333.0,
+          "rank": 51,
+          "model": "ModernNCA (tuned)",
+          "organization": "Nanjing University",
+          "score": 1342.0,
           "extra": {
-            "elo_ci_95_band": "+62/-66",
-            "improvability_pct": 18.758,
-            "type": "Foundation Model",
+            "elo_ci_95_band": "+36/-37",
+            "improvability_pct": 18.418,
+            "type": "Neural Network",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
-          "rank": 51,
-          "model": "CTBoost (tuned + ensembled)",
+          "rank": 52,
+          "model": "ChimeraBoost (tuned)",
           "organization": null,
-          "score": 1327.0,
+          "score": 1341.0,
           "extra": {
-            "elo_ci_95_band": "+40/-47",
-            "improvability_pct": 18.856,
+            "elo_ci_95_band": "+46/-50",
+            "improvability_pct": 18.822,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
-          "rank": 52,
-          "model": "Mitra (default)",
-          "organization": "Amazon",
-          "score": 1322.0,
-          "extra": {
-            "elo_ci_95_band": "+63/-62",
-            "improvability_pct": 19.269,
-            "type": "Foundation Model",
-            "hardware": "GPU",
-            "verified": true
-          }
-        },
-        {
           "rank": 53,
-          "model": "TabDPT (default)",
-          "organization": "Layer 6 AI",
-          "score": 1315.0,
+          "model": "xRFM (tuned + ensembled)",
+          "organization": "UC San Diego",
+          "score": 1339.0,
           "extra": {
-            "elo_ci_95_band": "+60/-57",
-            "improvability_pct": 19.273,
-            "type": "Foundation Model",
+            "elo_ci_95_band": "+44/-46",
+            "improvability_pct": 18.686,
+            "type": "Other",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 54,
-          "model": "TabICL (default)",
-          "organization": "Inria",
-          "score": 1307.0,
+          "model": "TabSwift (default)",
+          "organization": "Nanjing University",
+          "score": 1337.0,
           "extra": {
-            "elo_ci_95_band": "+51/-57",
-            "improvability_pct": 19.171,
+            "elo_ci_95_band": "+63/-49",
+            "improvability_pct": 18.531,
             "type": "Foundation Model",
             "hardware": "GPU",
-            "verified": true
+            "verified": false
           }
         },
         {
           "rank": 55,
-          "model": "ChimeraBoost (default)",
-          "organization": null,
-          "score": 1305.0,
+          "model": "XGBoost (tuned)",
+          "organization": "University of Washington",
+          "score": 1335.0,
           "extra": {
-            "elo_ci_95_band": "+44/-57",
-            "improvability_pct": 19.363,
+            "elo_ci_95_band": "+28/-29",
+            "improvability_pct": 18.483,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7040,25 +7100,25 @@
         },
         {
           "rank": 56,
-          "model": "MLP-A (tuned)",
-          "organization": "Yandex Research",
-          "score": 1301.0,
+          "model": "TabPFNv2 (tuned + ensembled)",
+          "organization": "University of Freiburg",
+          "score": 1334.0,
           "extra": {
-            "elo_ci_95_band": "+33/-34",
-            "improvability_pct": 18.94,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+61/-66",
+            "improvability_pct": 18.992,
+            "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 57,
-          "model": "CTBoost (tuned)",
+          "model": "CTBoost (tuned + ensembled)",
           "organization": null,
-          "score": 1297.0,
+          "score": 1328.0,
           "extra": {
-            "elo_ci_95_band": "+39/-51",
-            "improvability_pct": 19.378,
+            "elo_ci_95_band": "+41/-51",
+            "improvability_pct": 19.108,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7066,38 +7126,38 @@
         },
         {
           "rank": 58,
-          "model": "xRFM (tuned)",
-          "organization": "UC San Diego",
-          "score": 1294.0,
+          "model": "Mitra (default)",
+          "organization": "Amazon",
+          "score": 1323.0,
           "extra": {
-            "elo_ci_95_band": "+42/-46",
-            "improvability_pct": 19.517,
-            "type": "Other",
+            "elo_ci_95_band": "+65/-62",
+            "improvability_pct": 19.501,
+            "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 59,
-          "model": "TabM (default)",
-          "organization": "Yandex Research",
-          "score": 1285.0,
+          "model": "TabDPT (default)",
+          "organization": "Layer 6 AI",
+          "score": 1316.0,
           "extra": {
-            "elo_ci_95_band": "+41/-40",
-            "improvability_pct": 19.113,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+57/-56",
+            "improvability_pct": 19.551,
+            "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 60,
-          "model": "iLTM (tuned)",
-          "organization": "Stanford University",
-          "score": 1285.0,
+          "model": "TabICL (default)",
+          "organization": "Inria",
+          "score": 1307.0,
           "extra": {
-            "elo_ci_95_band": "+36/-36",
-            "improvability_pct": 19.229,
+            "elo_ci_95_band": "+48/-59",
+            "improvability_pct": 19.447,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -7105,64 +7165,64 @@
         },
         {
           "rank": 61,
-          "model": "TabPFNv2 (tuned)",
-          "organization": "University of Freiburg",
-          "score": 1279.0,
-          "extra": {
-            "elo_ci_95_band": "+56/-57",
-            "improvability_pct": 20.196,
-            "type": "Foundation Model",
-            "hardware": "GPU",
-            "verified": true
-          }
-        },
-        {
-          "rank": 62,
-          "model": "BetaTabPFN (default)",
+          "model": "ChimeraBoost (default)",
           "organization": null,
-          "score": 1273.0,
+          "score": 1306.0,
           "extra": {
-            "elo_ci_95_band": "+59/-63",
-            "improvability_pct": 20.566,
-            "type": "Foundation Model",
-            "hardware": "GPU",
-            "verified": false
-          }
-        },
-        {
-          "rank": 63,
-          "model": "SAP-RPT-OSS (default)",
-          "organization": "SAP",
-          "score": 1271.0,
-          "extra": {
-            "elo_ci_95_band": "+64/-61",
-            "improvability_pct": 20.401,
-            "type": "Foundation Model",
-            "hardware": "GPU",
-            "verified": false
-          }
-        },
-        {
-          "rank": 64,
-          "model": "TorchMLP (tuned + ensembled)",
-          "organization": "Amazon",
-          "score": 1270.0,
-          "extra": {
-            "elo_ci_95_band": "+42/-48",
-            "improvability_pct": 19.279,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+46/-56",
+            "improvability_pct": 19.625,
+            "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
-          "rank": 65,
-          "model": "TabM-A (default)",
+          "rank": 62,
+          "model": "MLP-A (tuned)",
           "organization": "Yandex Research",
-          "score": 1268.0,
+          "score": 1301.0,
           "extra": {
-            "elo_ci_95_band": "+39/-43",
-            "improvability_pct": 19.358,
+            "elo_ci_95_band": "+34/-35",
+            "improvability_pct": 19.197,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 63,
+          "model": "CTBoost (tuned)",
+          "organization": null,
+          "score": 1298.0,
+          "extra": {
+            "elo_ci_95_band": "+42/-55",
+            "improvability_pct": 19.631,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 64,
+          "model": "xRFM (tuned)",
+          "organization": "UC San Diego",
+          "score": 1294.0,
+          "extra": {
+            "elo_ci_95_band": "+44/-52",
+            "improvability_pct": 19.767,
+            "type": "Other",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 65,
+          "model": "TabM (default)",
+          "organization": "Yandex Research",
+          "score": 1286.0,
+          "extra": {
+            "elo_ci_95_band": "+41/-42",
+            "improvability_pct": 19.349,
             "type": "Neural Network",
             "hardware": "GPU",
             "verified": true
@@ -7170,25 +7230,25 @@
         },
         {
           "rank": 66,
-          "model": "EBM (tuned + ensembled)",
-          "organization": "Microsoft",
-          "score": 1256.0,
+          "model": "iLTM (tuned)",
+          "organization": "Stanford University",
+          "score": 1285.0,
           "extra": {
-            "elo_ci_95_band": "+40/-42",
-            "improvability_pct": 20.714,
-            "type": "Tree-based",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+37/-38",
+            "improvability_pct": 19.506,
+            "type": "Foundation Model",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 67,
-          "model": "TabPFNv2 (default)",
+          "model": "TabPFNv2 (tuned)",
           "organization": "University of Freiburg",
-          "score": 1251.0,
+          "score": 1281.0,
           "extra": {
-            "elo_ci_95_band": "+63/-65",
-            "improvability_pct": 20.991,
+            "elo_ci_95_band": "+58/-58",
+            "improvability_pct": 20.425,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -7196,64 +7256,64 @@
         },
         {
           "rank": 68,
-          "model": "ModernNCA (default)",
-          "organization": "Nanjing University",
-          "score": 1242.0,
+          "model": "BetaTabPFN (default)",
+          "organization": null,
+          "score": 1275.0,
           "extra": {
-            "elo_ci_95_band": "+39/-37",
-            "improvability_pct": 21.198,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+61/-65",
+            "improvability_pct": 20.778,
+            "type": "Foundation Model",
             "hardware": "GPU",
-            "verified": true
+            "verified": false
           }
         },
         {
           "rank": 69,
-          "model": "EBM (tuned)",
-          "organization": "Microsoft",
-          "score": 1222.0,
+          "model": "SAP-RPT-OSS (default)",
+          "organization": "SAP",
+          "score": 1273.0,
           "extra": {
-            "elo_ci_95_band": "+47/-42",
-            "improvability_pct": 21.33,
-            "type": "Tree-based",
-            "hardware": "CPU",
-            "verified": true
+            "elo_ci_95_band": "+65/-64",
+            "improvability_pct": 20.669,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
           }
         },
         {
           "rank": 70,
-          "model": "RealMLP (default)",
-          "organization": "University of Stuttgart & Inria",
-          "score": 1218.0,
+          "model": "TorchMLP (tuned + ensembled)",
+          "organization": "Amazon",
+          "score": 1270.0,
           "extra": {
-            "elo_ci_95_band": "+35/-40",
-            "improvability_pct": 20.608,
+            "elo_ci_95_band": "+37/-47",
+            "improvability_pct": 19.543,
             "type": "Neural Network",
-            "hardware": "GPU",
+            "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 71,
-          "model": "PrismBoost (tuned + ensembled)",
-          "organization": null,
-          "score": 1215.0,
+          "model": "TabM-A (default)",
+          "organization": "Yandex Research",
+          "score": 1268.0,
           "extra": {
-            "elo_ci_95_band": "+48/-47",
-            "improvability_pct": 22.67,
-            "type": "Tree-based",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+39/-44",
+            "improvability_pct": 19.596,
+            "type": "Neural Network",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 72,
-          "model": "XGBoost (default)",
-          "organization": "University of Washington",
-          "score": 1208.0,
+          "model": "EBM (tuned + ensembled)",
+          "organization": "Microsoft",
+          "score": 1257.0,
           "extra": {
-            "elo_ci_95_band": "+32/-38",
-            "improvability_pct": 20.863,
+            "elo_ci_95_band": "+43/-44",
+            "improvability_pct": 20.932,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7261,64 +7321,64 @@
         },
         {
           "rank": 73,
-          "model": "MLP-A (default)",
-          "organization": "Yandex Research",
-          "score": 1206.0,
+          "model": "TabPFNv2 (default)",
+          "organization": "University of Freiburg",
+          "score": 1253.0,
           "extra": {
-            "elo_ci_95_band": "+41/-47",
-            "improvability_pct": 21.359,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+62/-70",
+            "improvability_pct": 21.209,
+            "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 74,
-          "model": "ExtraTrees (tuned + ensembled)",
-          "organization": "scikit-learn",
-          "score": 1205.0,
+          "model": "ModernNCA (default)",
+          "organization": "Nanjing University",
+          "score": 1242.0,
           "extra": {
-            "elo_ci_95_band": "+46/-49",
-            "improvability_pct": 21.763,
+            "elo_ci_95_band": "+41/-39",
+            "improvability_pct": 21.429,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 75,
+          "model": "EBM (tuned)",
+          "organization": "Microsoft",
+          "score": 1223.0,
+          "extra": {
+            "elo_ci_95_band": "+49/-45",
+            "improvability_pct": 21.544,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
-          "rank": 75,
-          "model": "TorchMLP (tuned)",
-          "organization": "Amazon",
-          "score": 1201.0,
-          "extra": {
-            "elo_ci_95_band": "+45/-44",
-            "improvability_pct": 20.91,
-            "type": "Neural Network",
-            "hardware": "CPU",
-            "verified": true
-          }
-        },
-        {
           "rank": 76,
-          "model": "FastaiMLP (tuned + ensembled)",
-          "organization": "fast.ai",
-          "score": 1194.0,
+          "model": "RealMLP (default)",
+          "organization": "University of Stuttgart & Inria",
+          "score": 1218.0,
           "extra": {
-            "elo_ci_95_band": "+56/-62",
-            "improvability_pct": 21.664,
+            "elo_ci_95_band": "+37/-40",
+            "improvability_pct": 20.845,
             "type": "Neural Network",
-            "hardware": "CPU",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 77,
-          "model": "EBM (default)",
-          "organization": "Microsoft",
-          "score": 1193.0,
+          "model": "PrismBoost (tuned + ensembled)",
+          "organization": null,
+          "score": 1215.0,
           "extra": {
-            "elo_ci_95_band": "+49/-55",
-            "improvability_pct": 22.243,
+            "elo_ci_95_band": "+48/-51",
+            "improvability_pct": 22.905,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7326,38 +7386,38 @@
         },
         {
           "rank": 78,
-          "model": "APLR (tuned + ensembled)",
-          "organization": null,
-          "score": 1186.0,
+          "model": "XGBoost (default)",
+          "organization": "University of Washington",
+          "score": 1207.0,
           "extra": {
-            "elo_ci_95_band": "+42/-62",
-            "improvability_pct": 22.337,
-            "type": "Other",
-            "hardware": "CPU",
-            "verified": true
-          }
-        },
-        {
-          "rank": 79,
-          "model": "LightGBM (default)",
-          "organization": "Microsoft",
-          "score": 1183.0,
-          "extra": {
-            "elo_ci_95_band": "+35/-33",
-            "improvability_pct": 21.36,
+            "elo_ci_95_band": "+31/-38",
+            "improvability_pct": 21.106,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
-          "rank": 80,
-          "model": "PrismBoost (tuned)",
-          "organization": null,
-          "score": 1181.0,
+          "rank": 79,
+          "model": "MLP-A (default)",
+          "organization": "Yandex Research",
+          "score": 1206.0,
           "extra": {
-            "elo_ci_95_band": "+43/-45",
-            "improvability_pct": 23.216,
+            "elo_ci_95_band": "+42/-51",
+            "improvability_pct": 21.607,
+            "type": "Neural Network",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 80,
+          "model": "ExtraTrees (tuned + ensembled)",
+          "organization": "scikit-learn",
+          "score": 1205.0,
+          "extra": {
+            "elo_ci_95_band": "+45/-52",
+            "improvability_pct": 21.974,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7365,38 +7425,38 @@
         },
         {
           "rank": 81,
-          "model": "ExtraTrees (tuned)",
-          "organization": "scikit-learn",
-          "score": 1181.0,
+          "model": "TorchMLP (tuned)",
+          "organization": "Amazon",
+          "score": 1201.0,
           "extra": {
-            "elo_ci_95_band": "+46/-60",
-            "improvability_pct": 22.496,
-            "type": "Tree-based",
+            "elo_ci_95_band": "+47/-46",
+            "improvability_pct": 21.163,
+            "type": "Neural Network",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 82,
-          "model": "TabSTAR-v1.1 (default)",
-          "organization": "Technion",
-          "score": 1181.0,
+          "model": "FastaiMLP (tuned + ensembled)",
+          "organization": "fast.ai",
+          "score": 1195.0,
           "extra": {
-            "elo_ci_95_band": "+67/-86",
-            "improvability_pct": 23.592,
-            "type": "Foundation Model",
-            "hardware": "GPU",
+            "elo_ci_95_band": "+57/-65",
+            "improvability_pct": 21.886,
+            "type": "Neural Network",
+            "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 83,
-          "model": "CTBoost (default)",
-          "organization": null,
-          "score": 1176.0,
+          "model": "EBM (default)",
+          "organization": "Microsoft",
+          "score": 1195.0,
           "extra": {
-            "elo_ci_95_band": "+64/-67",
-            "improvability_pct": 23.237,
+            "elo_ci_95_band": "+53/-59",
+            "improvability_pct": 22.443,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7404,25 +7464,25 @@
         },
         {
           "rank": 84,
-          "model": "RandomForest (tuned + ensembled)",
-          "organization": "scikit-learn",
-          "score": 1172.0,
+          "model": "APLR (tuned + ensembled)",
+          "organization": null,
+          "score": 1187.0,
           "extra": {
-            "elo_ci_95_band": "+53/-53",
-            "improvability_pct": 22.744,
-            "type": "Tree-based",
+            "elo_ci_95_band": "+43/-66",
+            "improvability_pct": 22.538,
+            "type": "Other",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 85,
-          "model": "Nori-30M (default)",
-          "organization": "Synthefy",
-          "score": 1168.0,
+          "model": "TabSTAR-v1.1 (default)",
+          "organization": "Technion",
+          "score": 1183.0,
           "extra": {
-            "elo_ci_95_band": "+75/-85",
-            "improvability_pct": 24.99,
+            "elo_ci_95_band": "+71/-86",
+            "improvability_pct": 23.752,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
@@ -7430,38 +7490,38 @@
         },
         {
           "rank": 86,
-          "model": "Nori (default)",
-          "organization": "Synthefy",
-          "score": 1158.0,
+          "model": "LightGBM (default)",
+          "organization": "Microsoft",
+          "score": 1182.0,
           "extra": {
-            "elo_ci_95_band": "+71/-81",
-            "improvability_pct": 25.234,
-            "type": "Foundation Model",
-            "hardware": "GPU",
+            "elo_ci_95_band": "+35/-33",
+            "improvability_pct": 21.593,
+            "type": "Tree-based",
+            "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 87,
-          "model": "APLR (tuned)",
-          "organization": null,
-          "score": 1144.0,
+          "model": "ExtraTrees (tuned)",
+          "organization": "scikit-learn",
+          "score": 1182.0,
           "extra": {
-            "elo_ci_95_band": "+50/-62",
-            "improvability_pct": 23.423,
-            "type": "Other",
+            "elo_ci_95_band": "+49/-66",
+            "improvability_pct": 22.692,
+            "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 88,
-          "model": "RandomForest (tuned)",
-          "organization": "scikit-learn",
-          "score": 1138.0,
+          "model": "PrismBoost (tuned)",
+          "organization": null,
+          "score": 1182.0,
           "extra": {
-            "elo_ci_95_band": "+51/-53",
-            "improvability_pct": 23.428,
+            "elo_ci_95_band": "+44/-49",
+            "improvability_pct": 23.453,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7469,25 +7529,25 @@
         },
         {
           "rank": 89,
-          "model": "FastaiMLP (tuned)",
-          "organization": "fast.ai",
-          "score": 1136.0,
+          "model": "CTBoost (default)",
+          "organization": null,
+          "score": 1178.0,
           "extra": {
-            "elo_ci_95_band": "+57/-65",
-            "improvability_pct": 23.017,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+66/-66",
+            "improvability_pct": 23.479,
+            "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 90,
-          "model": "PrismBoost (default)",
-          "organization": null,
-          "score": 1125.0,
+          "model": "RandomForest (tuned + ensembled)",
+          "organization": "scikit-learn",
+          "score": 1172.0,
           "extra": {
-            "elo_ci_95_band": "+50/-56",
-            "improvability_pct": 24.849,
+            "elo_ci_95_band": "+53/-55",
+            "improvability_pct": 22.968,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7495,64 +7555,64 @@
         },
         {
           "rank": 91,
-          "model": "PerpetualBooster (tuned + ensembled)",
-          "organization": "Perpetual ML",
-          "score": 1092.0,
+          "model": "Nori-30M (default)",
+          "organization": "Synthefy",
+          "score": 1170.0,
           "extra": {
-            "elo_ci_95_band": "+44/-47",
-            "improvability_pct": 28.079,
-            "type": "Tree-based",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+74/-86",
+            "improvability_pct": 25.225,
+            "type": "Foundation Model",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 92,
-          "model": "OrionMSP (default)",
-          "organization": "Lexsi Labs",
-          "score": 1087.0,
+          "model": "Nori (default)",
+          "organization": "Synthefy",
+          "score": 1159.0,
           "extra": {
-            "elo_ci_95_band": "+54/-57",
-            "improvability_pct": 25.515,
-            "type": "Foundation Model",
-            "hardware": "GPU",
-            "verified": false
-          }
-        },
-        {
-          "rank": 93,
-          "model": "iLTM (default)",
-          "organization": "Stanford University",
-          "score": 1084.0,
-          "extra": {
-            "elo_ci_95_band": "+49/-61",
-            "improvability_pct": 24.914,
+            "elo_ci_95_band": "+71/-81",
+            "improvability_pct": 25.464,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": true
           }
         },
         {
-          "rank": 94,
-          "model": "APLR (default)",
+          "rank": 93,
+          "model": "APLR (tuned)",
           "organization": null,
-          "score": 1077.0,
+          "score": 1145.0,
           "extra": {
-            "elo_ci_95_band": "+53/-88",
-            "improvability_pct": 26.285,
+            "elo_ci_95_band": "+53/-68",
+            "improvability_pct": 23.615,
             "type": "Other",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
-          "rank": 95,
-          "model": "TorchMLP (default)",
-          "organization": "Amazon",
-          "score": 1069.0,
+          "rank": 94,
+          "model": "RandomForest (tuned)",
+          "organization": "scikit-learn",
+          "score": 1139.0,
           "extra": {
-            "elo_ci_95_band": "+40/-51",
-            "improvability_pct": 24.698,
+            "elo_ci_95_band": "+51/-57",
+            "improvability_pct": 23.643,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 95,
+          "model": "FastaiMLP (tuned)",
+          "organization": "fast.ai",
+          "score": 1138.0,
+          "extra": {
+            "elo_ci_95_band": "+59/-69",
+            "improvability_pct": 23.228,
             "type": "Neural Network",
             "hardware": "CPU",
             "verified": true
@@ -7560,12 +7620,12 @@
         },
         {
           "rank": 96,
-          "model": "PerpetualBooster (tuned)",
-          "organization": "Perpetual ML",
-          "score": 1057.0,
+          "model": "PrismBoost (default)",
+          "organization": null,
+          "score": 1126.0,
           "extra": {
-            "elo_ci_95_band": "+40/-49",
-            "improvability_pct": 29.357,
+            "elo_ci_95_band": "+53/-60",
+            "improvability_pct": 25.073,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7573,116 +7633,116 @@
         },
         {
           "rank": 97,
-          "model": "xRFM (default)",
-          "organization": "UC San Diego",
-          "score": 1044.0,
+          "model": "PerpetualBooster (tuned + ensembled)",
+          "organization": "Perpetual ML",
+          "score": 1092.0,
           "extra": {
-            "elo_ci_95_band": "+56/-69",
-            "improvability_pct": 28.229,
-            "type": "Other",
-            "hardware": "GPU",
-            "verified": true
-          }
-        },
-        {
-          "rank": 98,
-          "model": "ExtraTrees (default)",
-          "organization": "scikit-learn",
-          "score": 1011.0,
-          "extra": {
-            "elo_ci_95_band": "+48/-64",
-            "improvability_pct": 27.936,
+            "elo_ci_95_band": "+42/-48",
+            "improvability_pct": 28.249,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
-          "rank": 99,
-          "model": "TabFlex (default)",
-          "organization": "Microsoft",
-          "score": 1010.0,
+          "rank": 98,
+          "model": "OrionMSP (default)",
+          "organization": "Lexsi Labs",
+          "score": 1087.0,
           "extra": {
-            "elo_ci_95_band": "+69/-77",
-            "improvability_pct": 29.353,
+            "elo_ci_95_band": "+56/-63",
+            "improvability_pct": 25.711,
             "type": "Foundation Model",
             "hardware": "GPU",
             "verified": false
           }
         },
         {
-          "rank": 100,
-          "model": "FastaiMLP (default)",
-          "organization": "fast.ai",
-          "score": 1004.0,
+          "rank": 99,
+          "model": "iLTM (default)",
+          "organization": "Stanford University",
+          "score": 1085.0,
           "extra": {
-            "elo_ci_95_band": "+62/-66",
-            "improvability_pct": 27.431,
-            "type": "Neural Network",
+            "elo_ci_95_band": "+52/-64",
+            "improvability_pct": 25.119,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 100,
+          "model": "APLR (default)",
+          "organization": null,
+          "score": 1078.0,
+          "extra": {
+            "elo_ci_95_band": "+56/-94",
+            "improvability_pct": 26.449,
+            "type": "Other",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 101,
-          "model": "RandomForest (default)",
-          "organization": "scikit-learn",
-          "score": 1000.0,
+          "model": "TorchMLP (default)",
+          "organization": "Amazon",
+          "score": 1069.0,
           "extra": {
-            "elo_ci_95_band": "+43/-52",
-            "improvability_pct": 28.023,
-            "type": "Tree-based",
+            "elo_ci_95_band": "+42/-54",
+            "improvability_pct": 24.92,
+            "type": "Neural Network",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 102,
-          "model": "KNN (tuned + ensembled)",
-          "organization": "scikit-learn",
-          "score": 993.0,
+          "model": "PerpetualBooster (tuned)",
+          "organization": "Perpetual ML",
+          "score": 1058.0,
           "extra": {
-            "elo_ci_95_band": "+66/-85",
-            "improvability_pct": 29.499,
-            "type": "Baseline",
+            "elo_ci_95_band": "+39/-50",
+            "improvability_pct": 29.529,
+            "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 103,
-          "model": "Linear (tuned + ensembled)",
-          "organization": "scikit-learn",
-          "score": 990.0,
+          "model": "xRFM (default)",
+          "organization": "UC San Diego",
+          "score": 1044.0,
           "extra": {
-            "elo_ci_95_band": "+70/-105",
-            "improvability_pct": 33.859,
-            "type": "Baseline",
-            "hardware": "CPU",
+            "elo_ci_95_band": "+56/-70",
+            "improvability_pct": 28.449,
+            "type": "Other",
+            "hardware": "GPU",
             "verified": true
           }
         },
         {
           "rank": 104,
-          "model": "Linear (tuned)",
-          "organization": "scikit-learn",
-          "score": 951.0,
+          "model": "TabFlex (default)",
+          "organization": "Microsoft",
+          "score": 1012.0,
           "extra": {
-            "elo_ci_95_band": "+69/-118",
-            "improvability_pct": 34.652,
-            "type": "Baseline",
-            "hardware": "CPU",
-            "verified": true
+            "elo_ci_95_band": "+72/-82",
+            "improvability_pct": 29.498,
+            "type": "Foundation Model",
+            "hardware": "GPU",
+            "verified": false
           }
         },
         {
           "rank": 105,
-          "model": "PerpetualBooster (default)",
-          "organization": "Perpetual ML",
-          "score": 934.0,
+          "model": "ExtraTrees (default)",
+          "organization": "scikit-learn",
+          "score": 1011.0,
           "extra": {
-            "elo_ci_95_band": "+44/-68",
-            "improvability_pct": 33.192,
+            "elo_ci_95_band": "+48/-62",
+            "improvability_pct": 28.111,
             "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
@@ -7690,38 +7750,116 @@
         },
         {
           "rank": 106,
-          "model": "KNN (tuned)",
-          "organization": "scikit-learn",
-          "score": 890.0,
+          "model": "FastaiMLP (default)",
+          "organization": "fast.ai",
+          "score": 1004.0,
           "extra": {
-            "elo_ci_95_band": "+62/-102",
-            "improvability_pct": 34.268,
-            "type": "Baseline",
+            "elo_ci_95_band": "+64/-68",
+            "improvability_pct": 27.625,
+            "type": "Neural Network",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 107,
-          "model": "Linear (default)",
+          "model": "RandomForest (default)",
           "organization": "scikit-learn",
-          "score": 862.0,
+          "score": 1000.0,
           "extra": {
-            "elo_ci_95_band": "+69/-127",
-            "improvability_pct": 38.263,
-            "type": "Baseline",
+            "elo_ci_95_band": "+43/-51",
+            "improvability_pct": 28.22,
+            "type": "Tree-based",
             "hardware": "CPU",
             "verified": true
           }
         },
         {
           "rank": 108,
+          "model": "KNN (tuned + ensembled)",
+          "organization": "scikit-learn",
+          "score": 995.0,
+          "extra": {
+            "elo_ci_95_band": "+68/-90",
+            "improvability_pct": 29.656,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 109,
+          "model": "Linear (tuned + ensembled)",
+          "organization": "scikit-learn",
+          "score": 992.0,
+          "extra": {
+            "elo_ci_95_band": "+72/-111",
+            "improvability_pct": 33.975,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 110,
+          "model": "Linear (tuned)",
+          "organization": "scikit-learn",
+          "score": 953.0,
+          "extra": {
+            "elo_ci_95_band": "+71/-122",
+            "improvability_pct": 34.761,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 111,
+          "model": "PerpetualBooster (default)",
+          "organization": "Perpetual ML",
+          "score": 934.0,
+          "extra": {
+            "elo_ci_95_band": "+42/-69",
+            "improvability_pct": 33.322,
+            "type": "Tree-based",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 112,
+          "model": "KNN (tuned)",
+          "organization": "scikit-learn",
+          "score": 892.0,
+          "extra": {
+            "elo_ci_95_band": "+65/-107",
+            "improvability_pct": 34.389,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 113,
+          "model": "Linear (default)",
+          "organization": "scikit-learn",
+          "score": 864.0,
+          "extra": {
+            "elo_ci_95_band": "+71/-134",
+            "improvability_pct": 38.347,
+            "type": "Baseline",
+            "hardware": "CPU",
+            "verified": true
+          }
+        },
+        {
+          "rank": 114,
           "model": "KNN (default)",
           "organization": "scikit-learn",
-          "score": 635.0,
+          "score": 636.0,
           "extra": {
-            "elo_ci_95_band": "+92/-109",
-            "improvability_pct": 47.093,
+            "elo_ci_95_band": "+93/-111",
+            "improvability_pct": 47.161,
             "type": "Baseline",
             "hardware": "CPU",
             "verified": true
@@ -7735,11 +7873,24 @@
       "source_name": "OpenNLI Leaderboard",
       "source_url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard",
       "metric": "Skill score (calibrated, 0-100)",
-      "as_of": "2026-11-09",
-      "notes": "来源：静态 Space 的 data/board.json（edition 0.2.8，updated=2026-11-09，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 53 个模型，本表收录前 53 个。",
+      "as_of": "2026-11-18",
+      "notes": "来源：静态 Space 的 data/board.json（edition 0.2.11，updated=2026-11-18，现役榜）。口径：44 个数据集（sets）覆盖 4 大类 ['NLI', 'Reasoning', 'Grounding', 'Domain']；skill_method=brier_calibrated，即对原始准确率做校准后的 skill 分数（overall 字段）。排名按 overall 降序自行编号（该榜页面未提供显式 rank 字段）。污染处理规则：flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped。榜单全部 56 个模型，本表收录前 56 个。",
       "rows": [
         {
           "rank": 1,
+          "model": "AbsoluteZero-nli-9b",
+          "organization": "dleemiller",
+          "score": 84.86,
+          "extra": {
+            "arch": "Qwen3.5",
+            "params_approx": 8953827840,
+            "dataset_mean": 85.08,
+            "nli": 85.46,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 2,
           "model": "AbsoluteZero-nli-4b",
           "organization": "dleemiller",
           "score": 83.72,
@@ -7752,7 +7903,7 @@
           }
         },
         {
-          "rank": 2,
+          "rank": 3,
           "model": "finecat-nli-v2-xl",
           "organization": "dleemiller",
           "score": 82.63,
@@ -7765,7 +7916,7 @@
           }
         },
         {
-          "rank": 3,
+          "rank": 4,
           "model": "AbsoluteZero-nli-2b",
           "organization": "dleemiller",
           "score": 82.62,
@@ -7778,7 +7929,7 @@
           }
         },
         {
-          "rank": 4,
+          "rank": 5,
           "model": "finecat-nli-ultra-l",
           "organization": "dleemiller",
           "score": 82.13,
@@ -7791,7 +7942,7 @@
           }
         },
         {
-          "rank": 5,
+          "rank": 6,
           "model": "finecat-nli-dbv3-l",
           "organization": "dleemiller",
           "score": 81.99,
@@ -7804,7 +7955,7 @@
           }
         },
         {
-          "rank": 6,
+          "rank": 7,
           "model": "finecat-nli-v2-l",
           "organization": "dleemiller",
           "score": 81.82,
@@ -7817,7 +7968,7 @@
           }
         },
         {
-          "rank": 7,
+          "rank": 8,
           "model": "finecat-nli-ultra-m",
           "organization": "dleemiller",
           "score": 79.6,
@@ -7830,7 +7981,7 @@
           }
         },
         {
-          "rank": 8,
+          "rank": 9,
           "model": "finecat-nli-v2-m",
           "organization": "dleemiller",
           "score": 79.42,
@@ -7843,7 +7994,7 @@
           }
         },
         {
-          "rank": 9,
+          "rank": 10,
           "model": "finecat-nli-dbv3-m",
           "organization": "dleemiller",
           "score": 79.38,
@@ -7856,7 +8007,7 @@
           }
         },
         {
-          "rank": 10,
+          "rank": 11,
           "model": "pplx-decider-flash-v1.2",
           "organization": "perplexity-ai",
           "score": 77.79,
@@ -7869,7 +8020,7 @@
           }
         },
         {
-          "rank": 11,
+          "rank": 12,
           "model": "d3-mini",
           "organization": "vllm-sr",
           "score": 77.71,
@@ -7882,7 +8033,7 @@
           }
         },
         {
-          "rank": 12,
+          "rank": 13,
           "model": "finecat-nli-v2-s",
           "organization": "dleemiller",
           "score": 76.93,
@@ -7895,7 +8046,20 @@
           }
         },
         {
-          "rank": 13,
+          "rank": 14,
+          "model": "finecat-nli-v2-s-wsp",
+          "organization": "dleemiller",
+          "score": 76.79,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 68408835,
+            "dataset_mean": 76.98,
+            "nli": 75.63,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 15,
           "model": "finecat-nli-dbv3-s",
           "organization": "dleemiller",
           "score": 76.64,
@@ -7908,20 +8072,20 @@
           }
         },
         {
-          "rank": 14,
+          "rank": 16,
           "model": "finecat-nli-l",
           "organization": "dleemiller",
-          "score": 72.94,
+          "score": 72.92,
           "extra": {
             "arch": "ModernBERT",
             "params_approx": 395834371,
-            "dataset_mean": 73.13,
+            "dataset_mean": 73.12,
             "nli": 77.64,
             "source": "run"
           }
         },
         {
-          "rank": 15,
+          "rank": 17,
           "model": "deberta-base-long-nli",
           "organization": "tasksource",
           "score": 72.84,
@@ -7934,7 +8098,7 @@
           }
         },
         {
-          "rank": 16,
+          "rank": 18,
           "model": "ModernBERT-large-nli",
           "organization": "tasksource",
           "score": 72.52,
@@ -7947,7 +8111,7 @@
           }
         },
         {
-          "rank": 17,
+          "rank": 19,
           "model": "finecat-nli-v2-xs",
           "organization": "dleemiller",
           "score": 72.33,
@@ -7960,7 +8124,7 @@
           }
         },
         {
-          "rank": 18,
+          "rank": 20,
           "model": "d1-3B",
           "organization": "LiquidAI",
           "score": 70.4,
@@ -7973,7 +8137,20 @@
           }
         },
         {
-          "rank": 19,
+          "rank": 21,
+          "model": "finecat-nli-v2-xxs-wsp",
+          "organization": "dleemiller",
+          "score": 69.01,
+          "extra": {
+            "arch": "ModernBERT",
+            "params_approx": 16864003,
+            "dataset_mean": 69.38,
+            "nli": 66.87,
+            "source": "run"
+          }
+        },
+        {
+          "rank": 22,
           "model": "finecat-nli-v2-xxs",
           "organization": "dleemiller",
           "score": 68.84,
@@ -7986,7 +8163,7 @@
           }
         },
         {
-          "rank": 20,
+          "rank": 23,
           "model": "ModernCE-large-nli",
           "organization": "dleemiller",
           "score": 67.84,
@@ -7999,33 +8176,33 @@
           }
         },
         {
-          "rank": 21,
+          "rank": 24,
           "model": "finecat-nli-m",
           "organization": "dleemiller",
           "score": 67.8,
           "extra": {
             "arch": "ModernBERT",
             "params_approx": 149607171,
-            "dataset_mean": 68.04,
+            "dataset_mean": 68.05,
             "nli": 73.69,
             "source": "run"
           }
         },
         {
-          "rank": 22,
+          "rank": 25,
           "model": "UltraBERT-150M-nli",
           "organization": "tasksource",
-          "score": 67.68,
+          "score": 67.69,
           "extra": {
             "arch": "UltraBERT",
             "params_approx": 151034883,
-            "dataset_mean": 67.33,
+            "dataset_mean": 67.34,
             "nli": 75.35,
             "source": "run"
           }
         },
         {
-          "rank": 23,
+          "rank": 26,
           "model": "DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
           "organization": "MoritzLaurer",
           "score": 67.67,
@@ -8038,10 +8215,10 @@
           }
         },
         {
-          "rank": 24,
+          "rank": 27,
           "model": "ModernBERT-base-nli",
           "organization": "tasksource",
-          "score": 67.23,
+          "score": 67.24,
           "extra": {
             "arch": "ModernBERT",
             "params_approx": 149607171,
@@ -8051,33 +8228,33 @@
           }
         },
         {
-          "rank": 25,
+          "rank": 28,
           "model": "deberta-small-long-nli",
           "organization": "tasksource",
-          "score": 64.72,
+          "score": 64.73,
           "extra": {
             "arch": "DeBERTa-v3",
             "params_approx": 141897219,
-            "dataset_mean": 64.67,
+            "dataset_mean": 64.68,
             "nli": 69.79,
             "source": "run"
           }
         },
         {
-          "rank": 26,
+          "rank": 29,
           "model": "deberta-v3-large-tasksource-nli",
           "organization": "sileod",
-          "score": 63.44,
+          "score": 63.45,
           "extra": {
             "arch": "DeBERTa-v3",
             "params_approx": 435065347,
-            "dataset_mean": 63.52,
+            "dataset_mean": 63.53,
             "nli": 76.12,
             "source": "run"
           }
         },
         {
-          "rank": 27,
+          "rank": 30,
           "model": "albert-xxlarge-v2-snli_mnli_fever_anli_R1_R2_R3-nli",
           "organization": "ynie",
           "score": 62.76,
@@ -8090,7 +8267,7 @@
           }
         },
         {
-          "rank": 28,
+          "rank": 31,
           "model": "ModernCE-base-nli",
           "organization": "dleemiller",
           "score": 62.73,
@@ -8103,7 +8280,7 @@
           }
         },
         {
-          "rank": 29,
+          "rank": 32,
           "model": "deberta-v3-base-tasksource-nli",
           "organization": "sileod",
           "score": 62.13,
@@ -8116,7 +8293,7 @@
           }
         },
         {
-          "rank": 30,
+          "rank": 33,
           "model": "DeBERTa-v3-base-mnli-fever-anli",
           "organization": "MoritzLaurer",
           "score": 61.61,
@@ -8129,20 +8306,20 @@
           }
         },
         {
-          "rank": 31,
+          "rank": 34,
           "model": "deberta-v3-xsmall-tasksource-nli",
           "organization": "sileod",
-          "score": 61.42,
+          "score": 61.43,
           "extra": {
             "arch": "DeBERTa-v3",
             "params_approx": 70831107,
-            "dataset_mean": 61.38,
+            "dataset_mean": 61.39,
             "nli": 67.91,
             "source": "run"
           }
         },
         {
-          "rank": 32,
+          "rank": 35,
           "model": "bart-large-snli_mnli_fever_anli_R1_R2_R3-nli",
           "organization": "ynie",
           "score": 60.9,
@@ -8155,7 +8332,7 @@
           }
         },
         {
-          "rank": 33,
+          "rank": 36,
           "model": "deberta-v2-xlarge-mnli",
           "organization": "microsoft",
           "score": 60.26,
@@ -8168,7 +8345,7 @@
           }
         },
         {
-          "rank": 34,
+          "rank": 37,
           "model": "deberta-v2-xxlarge-mnli",
           "organization": "microsoft",
           "score": 59.86,
@@ -8181,7 +8358,7 @@
           }
         },
         {
-          "rank": 35,
+          "rank": 38,
           "model": "nli-deberta-v3-large",
           "organization": "cross-encoder",
           "score": 59.1,
@@ -8194,7 +8371,7 @@
           }
         },
         {
-          "rank": 36,
+          "rank": 39,
           "model": "deberta-xlarge-mnli",
           "organization": "microsoft",
           "score": 59.03,
@@ -8207,7 +8384,7 @@
           }
         },
         {
-          "rank": 37,
+          "rank": 40,
           "model": "deberta-large-mnli",
           "organization": "microsoft",
           "score": 58.98,
@@ -8220,7 +8397,7 @@
           }
         },
         {
-          "rank": 38,
+          "rank": 41,
           "model": "electra-large-discriminator-snli_mnli_fever_anli_R1_R2_R3-nli",
           "organization": "ynie",
           "score": 58.87,
@@ -8233,7 +8410,7 @@
           }
         },
         {
-          "rank": 39,
+          "rank": 42,
           "model": "roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli",
           "organization": "ynie",
           "score": 58.81,
@@ -8246,7 +8423,7 @@
           }
         },
         {
-          "rank": 40,
+          "rank": 43,
           "model": "bart-large-mnli",
           "organization": "facebook",
           "score": 58.27,
@@ -8259,7 +8436,7 @@
           }
         },
         {
-          "rank": 41,
+          "rank": 44,
           "model": "nli-deberta-v3-base",
           "organization": "cross-encoder",
           "score": 55.99,
@@ -8272,7 +8449,7 @@
           }
         },
         {
-          "rank": 42,
+          "rank": 45,
           "model": "DeBERTa-v3-base-mnli",
           "organization": "MoritzLaurer",
           "score": 55.39,
@@ -8285,7 +8462,7 @@
           }
         },
         {
-          "rank": 43,
+          "rank": 46,
           "model": "roberta-large-mnli",
           "organization": "FacebookAI",
           "score": 55.07,
@@ -8298,7 +8475,7 @@
           }
         },
         {
-          "rank": 44,
+          "rank": 47,
           "model": "distilbart-mnli-12-3",
           "organization": "valhalla",
           "score": 54.71,
@@ -8311,7 +8488,7 @@
           }
         },
         {
-          "rank": 45,
+          "rank": 48,
           "model": "EttinX-nli-s",
           "organization": "dleemiller",
           "score": 54.68,
@@ -8324,7 +8501,7 @@
           }
         },
         {
-          "rank": 46,
+          "rank": 49,
           "model": "nli-deberta-base",
           "organization": "cross-encoder",
           "score": 53.41,
@@ -8337,7 +8514,7 @@
           }
         },
         {
-          "rank": 47,
+          "rank": 50,
           "model": "nli-deberta-v3-xsmall",
           "organization": "cross-encoder",
           "score": 53.01,
@@ -8350,7 +8527,7 @@
           }
         },
         {
-          "rank": 48,
+          "rank": 51,
           "model": "EttinX-nli-xs",
           "organization": "dleemiller",
           "score": 52.78,
@@ -8363,7 +8540,7 @@
           }
         },
         {
-          "rank": 49,
+          "rank": 52,
           "model": "nli-deberta-v3-small",
           "organization": "cross-encoder",
           "score": 52.58,
@@ -8376,7 +8553,7 @@
           }
         },
         {
-          "rank": 50,
+          "rank": 53,
           "model": "nli-roberta-base",
           "organization": "cross-encoder",
           "score": 51.54,
@@ -8389,7 +8566,7 @@
           }
         },
         {
-          "rank": 51,
+          "rank": 54,
           "model": "nli-MiniLM2-L6-H768",
           "organization": "cross-encoder",
           "score": 51.26,
@@ -8402,7 +8579,7 @@
           }
         },
         {
-          "rank": 52,
+          "rank": 55,
           "model": "EttinX-nli-xxs",
           "organization": "dleemiller",
           "score": 50.1,
@@ -8415,7 +8592,7 @@
           }
         },
         {
-          "rank": 53,
+          "rank": 56,
           "model": "nli-distilroberta-base",
           "organization": "cross-encoder",
           "score": 48.99,
