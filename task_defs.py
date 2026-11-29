@@ -30,7 +30,7 @@
 
 自检
 ----
-    uv run task_defs.py --verify            # 任务场景Top30.md ↔ ui/data.json ↔ 重算 三方一致
+    uv run task_defs.py --verify            # 任务场景.md ↔ ui/data.json ↔ 重算 三方一致
     uv run task_defs.py --verify-catalog    # 文档 TSV ↔ 内嵌 TSV 一致（docs/ 缺失时跳过）
     uv run task_defs.py --dump              # 打印 50 场景摘要
 """
@@ -52,7 +52,7 @@ from model_norm import (
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
-MD = HERE / "任务场景Top30.md"
+MD = HERE / "任务场景.md"
 DATA_JSON = HERE / "ui" / "data.json"
 CATALOG_DOC = HERE / "docs" / "TASK-CATALOG-v2.md"
 
@@ -483,7 +483,7 @@ def _load_tables() -> dict[str, dict]:
 
 
 def _parse_md() -> dict[str, list[str]]:
-    """从《任务场景Top30.md》解析每个场景的 Top30 模型顺序。"""
+    """从《任务场景.md》解析每个场景的 Top30 模型顺序。"""
     if not MD.is_file():
         raise SystemExit(f"找不到 {MD}")
     text = MD.read_text(encoding="utf-8")

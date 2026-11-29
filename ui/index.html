@@ -650,6 +650,7 @@ details.tech .kv{margin-top:0}
   <section class="panel" id="panel-about" hidden>
     <div class="card"><h3 data-i18n="about.statsTitle">📦 数据规模</h3><div class="stat-grid" id="aboutStats"></div></div>
     <div class="card"><h3 data-i18n="about.groupsTitle">🧱 分组分布</h3><div id="aboutGroups"></div></div>
+    <div class="card" id="aboutFailedCard" hidden><h3 data-i18n="about.failedTitle">🚫 未取数 / 跳过的来源</h3><div class="muted small" style="margin-bottom:8px" data-i18n-html="about.failedD">每次全量刷新自动重探；上游出数即入库。</div><div class="scroll-x"><table class="tbl"><thead><tr><th data-i18n="about.colGroup">分组</th><th data-i18n="about.colSource">来源</th><th data-i18n="about.colReason">原因</th><th data-i18n="about.colLink">链接</th></tr></thead><tbody id="aboutFailed"></tbody></table></div></div>
     <div class="card"><h3 data-i18n="about.headlinesTitle">🏁 各能力维度冠军速览</h3>
       <div class="muted small" style="margin-bottom:10px" data-i18n-html="about.headlinesNote">每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。</div>
       <div class="grid-3" id="aboutHeadlines"></div>
@@ -1056,6 +1057,7 @@ var I18N = {
     "about.headlinesNote": "每张卡片对应一张代表榜的第 1 名；<b>不同榜的口径不同，卡片之间不可比较</b>。点击卡片可跳转到该榜详情。",
     "about.sourcesTitle": "🔗 数据源清单",
     "about.failedTitle": "🚫 未取数 / 跳过的来源",
+    "about.failedD": "每次全量刷新自动重探，上游出数即入库；以下每条都有结构化原因，非静默忽略。",
     "about.methodTitle": "📐 口径与可比性（必读）",
     "about.updatesTitle": "🕒 更新记录",
     "about.srcMulti": " {n} 源",
@@ -1575,6 +1577,7 @@ var I18N = {
     "about.headlinesNote": "Each card shows the #1 of one representative board; <b>definitions differ between boards, so cards are not comparable</b>. Click a card to open that board.",
     "about.sourcesTitle": "🔗 Source list",
     "about.failedTitle": "🚫 Not fetched / skipped sources",
+    "about.failedD": "Re-probed on every full refresh; rows appear as soon as the upstream publishes them. Each entry below carries a structured reason — nothing is silently dropped.",
     "about.methodTitle": "📐 Definitions and comparability (must read)",
     "about.updatesTitle": "🕒 Update log",
     "about.srcMulti": " ({n} sources)",
@@ -4854,6 +4857,8 @@ function windowStats() {
     n_models: hasRows ? Object.keys(models).length : windowModelCount(),
     n_sources: Object.keys(sources).length,
     n_stale: staleN,
+    n_failed: (D.meta && D.meta.failed_sources || []).length,
+    failed_sources: (D.meta && D.meta.failed_sources) || [],
     date_min: dates[0] || null,
     date_max: dates[dates.length - 1] || null,
     by_group: by_group
@@ -4935,6 +4940,22 @@ function renderAbout() {
     inWin: WIN.nIn, total: WIN.nTotal, rows: WIN.nRowsIn, out: WIN.nOut,
     noDate: WIN.noDate ? T("about.windowNoDate", { n: WIN.noDate }) : ""
   });
+
+  /* 未取数来源清单（周期#2 ③）：16 条逐条 name+reason+url 可查，非静默忽略 */
+  var fs = st.failed_sources || [];
+  var fsCard = $("aboutFailedCard");
+  if (fsCard) {
+    if (fs.length) {
+      fsCard.hidden = false;
+      $("aboutFailed").innerHTML = fs.map(function (f) {
+        var url = f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener" style="word-break:break-all">' + esc((f.url || "").replace(/^https?:\/\//, "")) + "</a>" : "—";
+        return "<tr><td>" + esc(f.group || "") + "</td><td style='min-width:180px'>" + esc(LANG === "en" ? (f.name_en || f.name) : f.name) + "</td>" +
+               "<td style='min-width:320px'>" + esc(f.reason || "") + "</td><td>" + url + "</td></tr>";
+      }).join("");
+    } else {
+      fsCard.hidden = true;
+    }
+  }
 
   S.aboutRendered = true;
 }

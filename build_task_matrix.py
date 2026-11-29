@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "任务场景Top30.md"
+OUT = HERE / "任务场景.md"
 TOP = 30
 
 if str(HERE) not in sys.path:

@@ -23,7 +23,7 @@
 | **`ui/index.html`** | **可视化界面（推荐入口）**：能力排行 Top30 / 任务场景 Top30 / 派工速查 / **多源对照** / 模型查询 / 数据总览，含一键更新按钮 |
 | **`模型能力排行榜-Top30.md`** | **最终报告**：核心结论速览 → 数据源总览 → 口径与可比性 → **多源对照** → 目录 → 各能力分类明细表 → 附录（未取数来源 / 数据校验告警） |
 | **`任务派工速查表.md`** | **40 个派工场景** → 首选模型 + 分数 + 信号性质 + CI 显著性标注（含 LLM Stats 补的函数调用场景） |
-| **`任务场景Top30.md`** | **50 个任务场景**合成榜：每场景 **Top30**（每榜**全量行** → 平均名次，**≥2 榜**才入选，并列按入选榜数↓、模型名字典序↑）；界面存全部达标模型，可按 Top10 / Top30 / 全部切换 |
+| **`任务场景.md`** | **50 个任务场景**合成榜：每场景 **Top30**（每榜**全量行** → 平均名次，**≥2 榜**才入选，并列按入选榜数↓、模型名字典序↑）；界面存全部达标模型，可按 Top10 / Top30 / 全部切换 |
 | `csv/all-rankings.csv` | 全部榜单的长表（一行一个模型条目，含来源/日期/口径字段），便于二次分析 |
 | `csv/<group>__<category>.csv` | 按榜单拆分的 **328 个** CSV（**全量**，不受时间窗口影响；加 `all-rankings.csv` 共 329 个文件） |
 
@@ -75,7 +75,7 @@ pwsh -File .\restart_ui.ps1        # 停旧 → 文件重定向启动 → 健康
 - **`meta.stats.n_models = 3,392`** 是「全库不同**原始模型名**」数；与 `model_stats.models = 2,597` 是两个口径（原始名 vs 跨源归一身份），不要混用。
 - **`tasks[].top` 已从 `data.js` 移除**（浏览器 payload 只保留 `top_total` 计数）；完整 `top` 仍保留在 `ui/data.json`（对账源，50 场景合计 **7,500 行**），供 QA/工具逐行比对。`model_stats` 为权威统计源。
 - `build_ui_data.py --split`：输出 core（`tables` 不含 rows）+ `ui/data/rows/<id>.js` **328 个单表分片**，另出两个元数据分片 `ui/data/model_stats.js` / `ui/data/crosssource.js`（契约与实测见 §5「构建形态」）；本地默认输出全量 `data.js`（**10,261,488 B**，SHA256 前缀 `7EFAB45D…`，已含 `coverage.win`）。`data.json` 始终全量。
-- **任务口径（UI 与 MD 报告的差异）**：`data.js` 的任务合成榜按**全量榜口径**存储（不按窗口裁、不截 30），任务场景页的窗口过滤与显示条数由前端在**视图期**重算；而《任务场景Top30.md》《任务派工速查表.md》在**构建期**按 `--window-months`（默认 3 个月）过滤。模型对比表的「任务执行能力」分组行取**全量榜口径、不按时间窗口过滤**（行内已加注记）。两者算法同源（`task_defs.compute_task`），差异只在过滤时机。
+- **任务口径（UI 与 MD 报告的差异）**：`data.js` 的任务合成榜按**全量榜口径**存储（不按窗口裁、不截 30），任务场景页的窗口过滤与显示条数由前端在**视图期**重算；而《任务场景.md》《任务派工速查表.md》在**构建期**按 `--window-months`（默认 3 个月）过滤。模型对比表的「任务执行能力」分组行取**全量榜口径、不按时间窗口过滤**（行内已加注记）。两者算法同源（`task_defs.compute_task`），差异只在过滤时机。
 - 生成命令：`uv run build_ui_data.py`（勿手改 `data.js` / `data.json`）。
 
 ### 一键更新
@@ -150,7 +150,7 @@ llm-rankings/
 │   └── lmarena_selfheal.py    #   LMArena arena-text 自愈（config=text 探测/补抓）
 ├── 模型能力排行榜-Top30.md     # 主报告（窗口 3 个月：296 张表 / 40,295 条；全量 328/41,411）
 ├── 任务派工速查表.md           # 派工速查（40 场景）
-├── 任务场景Top30.md           # 任务场景合成榜（50 场景）
+├── 任务场景.md               # 任务场景合成榜（50 场景）
 ├── build_report.py            # 报告 + CSV 生成（含多源对照章节）
 ├── build_routing.py           # 派工速查表生成
 ├── build_task_matrix.py       # 任务场景 Top30 生成
@@ -200,7 +200,7 @@ uv run build_report.py --window-months 3    # 有效数据基础=最近 3 个月
 uv run build_report.py --window-months 0    # 全量口径（不过滤，328 表）
 uv run build_routing.py --window-months 3    # 派工表按引用榜 as_of 过滤，窗口外行进附录
 uv run build_task_matrix.py --window-months 3  # 任务场景 Top30 只在窗口内榜合成
-uv run task_defs.py --verify               # 校验《任务场景Top30.md》↔ data.json ↔ 重算 Top30 逐项一致
+uv run task_defs.py --verify               # 校验《任务场景.md》↔ data.json ↔ 重算 Top30 逐项一致
 uv run build_index.py                      # D2：从 raw/*.json 全量重建 SQLite 派生索引
 uv run build_index.py --check              # raw ↔ SQLite 对账（sources/tables/rows/models）
 uv run build_index.py --stats              # 只打印库统计
@@ -299,7 +299,7 @@ uv run family_analysis.py                  # 家族 dominance 与 CI 重叠分�
 - **Artificial Analysis（免费档）的边界**：① 免费档只有约 **739** 个模型，**不是完整目录**（全量目录需 Pro）；② **上游稀疏覆盖**：`aa_intelligence` 仅 **126/739 ≈ 17%** 非空，`aa_performance` 仅 **398/739 ≈ 53.9%** 非空（`performance_v3` mean 口径；旧 `performance` 官方自 2026-12-10 起返回 null）；③ `coding_index` / `agentic_index` 官方已停发，恒 null，不展示；④ **AA 与 OpenRouter 内嵌的 `openrouter_aa_*` 三指数同源，不构成独立互证**；⑤ AA 价格/性能表 `as_of`=抓取日（源方无逐榜日期）。
 - **部分 HF 榜单已停更**：BigCodeBench（2025-04）、Big Code Models（2024-11）、OpenVLM（2025-04）等；HF 上代码类榜单整体更新慢于 LMArena。
 - **不足 30 条的真实榜单**：image_edit/agentic、multi_image_edit/agentic、text_to_image/agentic、video_edit、swe_arena_agent、swe_arena_model、rh_terminal_bench_2、cwe_bench_v2 等——均全量收录并在 notes 写明。
-- **`asr_multilingual` 只有 7 条官方名次**：该榜仅对覆盖全部 9 种语言的模型给均值；其余 23 行在报告中单独列出（附每语言真实 WER），**不构成排名**。
+- **`asr_multilingual` 只有 7 条官方名次**：该榜仅对覆盖全部 9 种语言的模型给均值；其余 23 行在报告中单独列出（附每语言真实 WER），**不构成排名**。上游结构性缺指标（非采集丢失/解析漏字段），`build_report` 告警同此口径。
 - **能力维度缺口**：HF 侧「函数调用/工具使用」无含分数的官方榜（BFCL 分数在站外）——**已由 LLM Stats 的 BFCL v4 / tau2 / tau3 补齐**。
 - **语音组暂不支持自动更新**：见 §5 表格说明。
 - **时间窗口（有效数据基础，ADR-002）**：默认 **3 个月**，按**表级 `as_of`** 过滤（行级日期不成规模且会破坏 Top30 名次语义）。无日期/不可解析的表在窗口内**剔除并计数**（切「全部」可找回）。窗口是**派生视图**：`raw/`、`csv/` 与 `data.js` 的 `tables[]` 始终全量，报告类派生物用 `--window-months` 控制；窗口外榜单逐张列在报告附录 C，不删除。

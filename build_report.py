@@ -134,13 +134,35 @@ def load_tables() -> tuple[list[dict], list[str], list[dict]]:
                 # b8：不足 30 行是**正常现象**（真实小榜），逐表告警会淹没真问题 → 汇总成一行
                 short_tables.append(f"{tbl.get('category_id')}({len(rows)})")
             # 空值分数：排行榜里出现 null 分数说明该行"无名次/无指标"，
-            # 若占了相当比例，读者会误以为它被排名 → 必须显式告警
+            # 若占了相当比例，读者会误以为它被排名 → 必须显式告警。
+            # 两种口径（周期#2 定案，build_report:141 处）：
+            #  a) 上游结构性缺指标（如 asr_multilingual）：合并榜仅对覆盖全部语言的行给
+            #     Average WER，空行保留逐语言真实 WER（extra.wer_by_lang）——非采集丢失、
+            #     非解析漏字段，不得静默过滤；
+            #  b) 异常缺失：空行且 extra 无逐语言数据，维持「请核对是否应保留」措辞。
             n_null = sum(1 for r in rows if r.get("score") is None)
             if n_null:
-                warnings.append(
-                    f"{path.name}/{tbl.get('category_id')}: {n_null}/{len(rows)} 行 score 为空"
-                    f"（该行在来源榜单上无指标名次，请核对是否应保留）"
+                structural = sum(
+                    1 for r in rows
+                    if r.get("score") is None and (r.get("extra") or {}).get("wer_by_lang")
                 )
+                if structural and structural == n_null:
+                    warnings.append(
+                        f"{path.name}/{tbl.get('category_id')}: {n_null}/{len(rows)} 行 score 为空"
+                        f"（上游结构性缺指标：合并榜仅对覆盖全部语言的行给 Average WER；"
+                        f"空行逐语言真实 WER 见 extra.wer_by_lang，不构成排名，非采集/解析丢失）"
+                    )
+                elif structural:
+                    warnings.append(
+                        f"{path.name}/{tbl.get('category_id')}: {n_null}/{len(rows)} 行 score 为空"
+                        f"（{structural} 行结构性缺指标，逐语言 WER 见 extra.wer_by_lang，不构成排名；"
+                        f"另 {n_null - structural} 行在来源榜单上无指标名次，请核对是否应保留）"
+                    )
+                else:
+                    warnings.append(
+                        f"{path.name}/{tbl.get('category_id')}: {n_null}/{len(rows)} 行 score 为空"
+                        f"（该行在来源榜单上无指标名次，请核对是否应保留）"
+                    )
             tbl["_rows"] = rows
             cid = str(tbl.get("category_id") or "")
             alias_records.extend((str(r.get("model") or "").strip(), cid)

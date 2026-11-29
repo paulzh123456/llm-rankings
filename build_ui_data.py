@@ -590,7 +590,7 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict],
     models.extend(price_only)
 
     # ── 任务执行维度（用户 2026-11-13 第 2 项）──
-    # 每个模型在 50 个任务场景里的合成名次，**直接取 `tasks_data`（与《任务场景Top30.md》
+    # 每个模型在 50 个任务场景里的合成名次，**直接取 `tasks_data`（与《任务场景.md》
     # 同一 `compute_task` 口径）**，不重新实现排序，避免口径漂移。
     task_defs_out: list[dict] = []
     task_by_model: dict[str, dict] = {}
@@ -1019,7 +1019,7 @@ def assert_crosssource_consistent(tables: list[dict], cross: dict) -> None:
           f"{len(models)} 行集合一致 / variants 与 raw_names 对齐")
 
 
-# 任务场景定义（50 场景，板块 category_id 与《任务场景Top30.md》完全一致）
+# 任务场景定义（50 场景，板块 category_id 与《任务场景.md》完全一致）
 # 任务场景定义 —— **单一真源在 `task_defs.py`**（QA Minor①：此处曾手抄一份、并列决胜与 md 不一致）
 
 # 40 场景派工 —— **单一真源在 `task_routes.py`**（审计 b1：此处曾手抄 37 条、漏 3 条 LLM Stats 行）
@@ -1321,7 +1321,7 @@ def build_vendors(tables: list[dict]) -> dict:
 
 
 def build_tasks(tables_by_id: dict[str, dict]) -> list[dict]:
-    """任务场景全量合成榜 —— 算法与《任务场景Top30.md》共用 `task_defs.compute_task`。
+    """任务场景全量合成榜 —— 算法与《任务场景.md》共用 `task_defs.compute_task`。
 
     data.js 里存的是**全量口径**（不按窗口裁、不截 30），窗口过滤与展示条数由前端在视图期处理；
     两边用同一排序键（avg↑, n↓, 模型名字典序），因此窗口相同时结果逐项一致。
