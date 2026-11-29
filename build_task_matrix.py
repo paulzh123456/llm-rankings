@@ -77,7 +77,7 @@ def load() -> dict[str, dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="重建任务场景 Top30")
+    ap = argparse.ArgumentParser(description="重建任务场景")
     ap.add_argument("--stamp", default=None,
                     help="构建锚定时间（ISO）；默认取 raw/ 最新 generated_at（M4 幂等）")
     ap.add_argument("--window-months", default=str(WINDOW_DEFAULT_MONTHS),

@@ -206,6 +206,10 @@ SEG_EN: dict[str, str] = {
     "创意写作": "Creative Writing",
     "指令遵循": "Instruction Following",
     "长程": "Long-Horizon",
+    # 能力域补全：fetch_official_bench.py 的 FIELDS 会产出这两个中文域，
+    # 之前词典缺失 → 残留中文被 build_ui_data 的构建期断言拦下（断言正确，缺口在词典）。
+    "蛋白质折叠": "Protein Folding",
+    "机器人": "Robotics",
     "图像编辑": "Image Editing",
     "俄语": "Russian",
     "医疗健康": "Health & Medicine",
