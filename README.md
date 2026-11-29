@@ -44,6 +44,16 @@ uv run ui/serve_ui.py --port 8883     # 自定义端口
 
 > **Docker 仅用于云端部署**（见本节末「云端公开只读模式」）。本机排查问题时优先只读诊断，确需启动 Docker 前先征得用户同意。
 
+### 幂等重启
+
+```powershell
+pwsh -File .\restart_ui.ps1        # 停旧 → 文件重定向启动 → 健康检查，可重复运行（幂等）
+```
+
+脚本用**文件重定向**（`cmd /c … 1>> logs\ui-8765.out.log 2>> logs\ui-8765.err.log`）启动服务，**禁用管道启动**：管道方式在父进程消失后 stdout 写满会永久阻塞（端口 LISTEN 但 HTTP 000，QA 2026-11-26 定案），文件重定向根除该故障模式。
+
+回滚方式：删除 `restart_ui.ps1` 并按上方「### 启动」原命令 `uv run ui/serve_ui.py` 手动重启即可；脚本本身 `git revert` 即回滚（`logs/` 为 gitignore 生成物，零残留）。
+
 ### 界面功能
 
 | 标签页 | 内容 |
