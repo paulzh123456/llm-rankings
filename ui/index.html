@@ -136,6 +136,13 @@ body.can-write #btnUpdate{display:inline-flex}
 .cmp-t tr.grp td{background:#f3f5fb;color:#4f46e5;font-weight:700;font-size:11.5px;letter-spacing:.3px;padding:5px 10px;text-align:left}
 .cmp-t tr.grp .grp-note{font-weight:500;font-size:11px;color:#6b7280;letter-spacing:0;margin-left:10px}
 .cmp-t td.num{font-variant-numeric:tabular-nums}
+.cmp-t td.ts-cell{line-height:1.35;white-space:nowrap}
+.cmp-t td.ts-cell .tsp{font-size:11px;color:var(--muted);white-space:nowrap}
+.ts-note{margin:2px 0 10px;border:1px solid var(--line);border-radius:8px;background:#fbfcff;padding:6px 10px}
+.ts-note>summary{cursor:pointer;font-weight:600;font-size:12.5px;color:#475569;list-style-position:outside}
+.ts-note ul{margin:6px 0 2px;padding-left:18px}
+.ts-note li{font-size:12px;line-height:1.65;color:#4b5563;margin:2px 0}
+.ts-note li.ts-rule,.ts-note .ts-rule{color:#6b7280;font-size:11.5px}
 /* 对比表：容器纵向滚动（封顶高度）+ 表头冻结；指标列同时冻结在左侧，两者层级不打架 */
 .cmp-scroll{max-height:min(72vh,640px);overflow:auto}
 .cmp-t thead th{z-index:4}
@@ -898,6 +905,14 @@ var I18N = {
     "model.colMetric": "指标",
     "model.rBoardsWin": "窗口内榜数",
     "model.rHits": "命中行数（折叠前）",
+    "model.colTextSubset": "文本子集",
+    "model.tsVal": "{n} 榜",
+    "model.tsMedian": "（位次中位 {p}%）",
+    "model.tsNoteTitle": "口径说明（怎么读这张表）",
+    "model.tsNote1": "「命中数 / 平均名次」= 全榜覆盖广度，<b>不代表通用能力排序</b>。",
+    "model.tsNote2": "「HF」列 = 非 llmstats / openrouter 来源族的兜底桶，含 LMArena、Artificial Analysis 等，<b>不是单一 HuggingFace 榜</b>。",
+    "model.tsNote3": "「文本子集」= 排除多模态与特殊能力榜（vision / audio / asr / tts / webdev / design_arena / mteb 等）后的 <b>{n}</b> 张榜，与免费池管线同口径；<b>保留榜中含少量 GUI/图表类基准（mmmu / screenspot / omnidocbench 等）</b>；<b>该列为全量榜口径，不随上方时间窗口变化</b>。",
+    "model.tsNoteRule": "口径：{rule}（数据日期 {asOf}）",
     "model.gCover": "覆盖范围",
     "model.gRank": "名次表现",
     "model.gTask": "任务执行能力（各场景合成名次，越小越好）",
@@ -1408,6 +1423,14 @@ var I18N = {
     "model.colMetric": "Metric",
     "model.rBoardsWin": "Boards in window",
     "model.rHits": "Matched rows (pre-fold)",
+    "model.colTextSubset": "Text subset",
+    "model.tsVal": "{n} boards",
+    "model.tsMedian": "(median-pos {p}%)",
+    "model.tsNoteTitle": "How to read this table",
+    "model.tsNote1": "“Matched rows / avg rank” measure <b>breadth of board coverage</b>, <b>not general capability ranking</b>.",
+    "model.tsNote2": "The “HF” column is a catch-all bucket for every non-llmstats / non-openrouter source family — it includes LMArena and Artificial Analysis, so it is <b>not a single HuggingFace board</b>.",
+    "model.tsNote3": "“Text subset” = the <b>{n}</b> boards left after excluding multimodal and special-capability boards (vision / audio / asr / tts / webdev / design_arena / mteb, etc.), the same basis as the free-pool pipeline; <b>retained boards include a few GUI / chart benchmarks (mmmu / screenspot / omnidocbench, etc.)</b>; <b>this column uses the full-catalog scope and does not change with the time window above</b>.",
+    "model.tsNoteRule": "Rule: {rule} (data date {asOf})",
     "model.gCover": "Coverage",
     "model.gRank": "Ranking",
     "model.gTask": "Task performance (combined rank per scenario, lower is better)",
@@ -4183,6 +4206,31 @@ function renderModelView() {
     return "<tr" + (cls ? " class='" + cls + "'" : "") + "><th class='rh' title='" + esc(String(label).replace(/<[^>]*>/g, "")) + "'>" + label + "</th>" +
       st.map(function (x, i) { return fn(x, i); }).join("") + "</tr>";
   }
+  /* 文本子集列：ts = 文本子集命中榜数（缺失=—），tsp = 位次中位百分位 0–1（非空时附注）。
+     缺失一律显「—」，不兜底 0、不报错。 */
+  function tsCell(x) {
+    if (x.m && x.m.price_only) return cellOf("—", true);
+    var ts = (x.m && x.m.ts != null) ? x.m.ts : null;
+    if (ts == null) return cellOf("—", true);
+    var body = esc(T("model.tsVal", { n: ts }));
+    var tsp = (x.m && x.m.tsp != null) ? Number(x.m.tsp) : null;
+    if (tsp != null && isFinite(tsp)) {
+      body += "<div class='tsp'>" + esc(T("model.tsMedian", { p: Math.round(tsp * 100) })) + "</div>";
+    }
+    return "<td class='num ts-cell" + (ts ? "" : " muted") + "'>" + body + "</td>";
+  }
+  /* 口径说明：全部由 meta.text_subset 驱动（count / rule / as_of），缺字段时显「—」。 */
+  function tsNoteHtml() {
+    var ts = (D && D.meta && D.meta.text_subset) || null;
+    var n = (ts && ts.count != null) ? ts.count : "—";
+    var nEsc = esc(String(n));
+    var rule = (ts && ts.rule) ? esc(String(ts.rule)) : "";
+    var asOf = (ts && ts.as_of) ? esc(String(ts.as_of)) : "";
+    var items = [T("model.tsNote1"), T("model.tsNote2"), T("model.tsNote3", { n: nEsc })];
+    if (rule || asOf) items.push("<span class='ts-rule'>" + T("model.tsNoteRule", { rule: rule || "—", asOf: asOf || "—" }) + "</span>");
+    return "<details class='ts-note' open><summary>" + T("model.tsNoteTitle") + "</summary><ul>" +
+      items.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul></details>";
+  }
   function grpRow(key, extra) {
     return "<tr class='grp'><td colspan='" + (st.length + 1) + "'>" + T(key) +
       (extra ? "<span class='grp-note'>" + esc(extra) + "</span>" : "") + "</td></tr>";
@@ -4266,6 +4314,7 @@ function renderModelView() {
   addRow(bCover, rowOf(T("model.colLS"), function (x) { return abilCell(x, x.s.bySrc.ls); }));
   addRow(bCover, rowOf(T("model.colOR"), function (x) { return abilCell(x, x.s.bySrc.or); }));
   addRow(bCover, rowOf(T("model.rHits"), function (x) { return abilCell(x, x.m.h); }));
+  addRow(bCover, rowOf(T("model.colTextSubset"), function (x) { return tsCell(x); }));
 
   var bRank = block("model.gRank");
   addRow(bRank, rowOf(T("model.colTop3"), function (x) { return abilCell(x, x.s.top3); }));
@@ -4323,6 +4372,7 @@ function renderModelView() {
   html += '<div class="card"><div class="card-head"><h3>' + T("model.cmpTitle", { n: st.length }) +
     '</h3><div class="actions small muted">' + T("model.cmpWindow", { w: winLbl }) + "</div></div>" +
     '<div class="swipe-hint">' + T("model.swipe") + "</div>" +
+    tsNoteHtml() +
     '<div class="scroll-x cmp-scroll"><table class="data cmp-t">' + cmpHead + "<tbody>" + cmpBody + "</tbody></table></div>" +
     '<div class="small muted" style="margin-top:8px">' + (hiddenN > 0 ? T("model.cmpHidden", { n: hiddenN }) + "<br>" : "") + T("model.cmpNote") +
     (st.some(function (x) { return x.m.price_only; }) ? "<br>" + T("model.priceOnlyNote") : "") + "</div></div>";
