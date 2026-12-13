@@ -21,6 +21,10 @@ ui/data.json
 
 # ── 归档区（README 明确「可整体删除」）──
 archive/
+# 例外：角色榜研究的归档区需入库（W688 显式放行，替代一次性 git add -f）——
+# 先放行目录本身、再放行其内容；父目录 role-board-research/ 未被忽略，故否定规则可生效
+!role-board-research/archive/
+!role-board-research/archive/**
 
 # ── 机密（本项目不保存任何 key；防止误提交）──
 .env
