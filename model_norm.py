@@ -603,6 +603,73 @@ def norm_model(name) -> str:
     return "|".join(parts)
 
 
+# --------------------------------------------------------------------------- #
+# W597(2026-12-11)名称归一层:五段式 key → 聚合身份 key(base_key)
+# --------------------------------------------------------------------------- #
+# 问题:上游榜把同一模型的「(Max)/(High)」「0905/1017」「32K」单独成行,norm_model 按五段判
+# 身份 ⇒ 同一模型被拆成多条;网关 id 若不带档位字样(如 moonshotai/kimi-k3.1-pro 无 "max"),
+# 只能解析到「缺项基础名」低分条,排序被压低(实测 C 榜 66.17 vs 89.47)。
+#
+# base_key 规则(Chief-LLM W597 拍板 = K2):
+#   剥 v=(effort 档:max/high/xhigh/medium/low/thinking/reasoning/base/instant …) —— 同一模型的能力档
+#   剥 d=(日期快照 0905/1017/0813/0910 …) —— 同一模型不同快照
+#   剥 p= 里的**上下文长度**段(4k/8k/16k/32k/40k/80k/128k/256k)
+#   保留 p= 里的**参数规模**段(7b/27b/2.4t/30b_a3b/a95b/8x22b …) —— 不同模型,合并会错
+#   基础名尾 -Trial/-Preview **不**在此剥离(它们是 upstream 独立条目;显示名净化另办)
+_CTX_PARAM_RX = re.compile(r"^\d+(?:\.\d+)?k$")
+
+
+def base_key(norm_key) -> str:
+    """五段式归一 key → 聚合身份 key(W597)。
+
+    `kimik31pro|v=max` → `kimik31pro`;`claudeopus45|d=1101|p=32k|v=high` → `claudeopus45`;
+    `qwen38|p=27b` → `qwen38|p=27b`(参数规模保留,27B 与 Max 是不同模型);
+    `qwen38|d=0902|v=max` → `qwen38`。幂等:已是 base_key 的原样返回。
+
+    同时处理无 `|` 分隔的变体后缀:
+    `deepseekv4propreview` → `deepseekv4pro`;
+    `mimov25pro` → `mimov25`;
+    `llama4scoutpreview` → `llama4scout`。
+    """
+    s = str(norm_key or "").strip()
+    if not s:
+        return ""
+    parts = s.split("|")
+    # 先对第一段做变体后缀剥离(**只剥首段**,不能把后续 p=/d=/v= 段丢掉)
+    base = parts[0]
+    # 已知变体后缀列表(从长到短匹配,避免误剥)。
+    # ⚠ 不含 "pro":V4-Pro/V4-Flash 是**不同模型**,剥掉会把 Pro 并进 V4(与「参数规模保留」同理)。
+    _VARIANT_SUFFIXES = (
+        "preview", "thinking", "reasoning", "nonreasoning", "nonthinking",
+        "instant", "base", "search", "codexharness",
+        "detailhigh", "detaillow", "highcodexharness", "mediumcodexharness",
+        "xhighcodexharness", "xhigh", "high", "max", "low", "medium",
+    )
+    # 从长到短排序,优先匹配长后缀
+    suffixes = sorted(set(_VARIANT_SUFFIXES), key=len, reverse=True)
+    base_before = None
+    while base_before != base:
+        base_before = base
+        for suf in suffixes:
+            if base.endswith(suf) and len(base) > len(suf):
+                base = base[:-len(suf)]
+                break
+    keep = [base]
+    # W609 修复:后续段必须取自**原始** parts(此前误用 base.split("|"),导致 p= 段全部丢失,
+    # `qwen38|p=27b` 被并到 `qwen38`=Qwen3.8-Max,27B 白拿 Max 的分)。
+    for seg in parts[1:]:
+        if seg.startswith("v=") or seg.startswith("d="):
+            continue
+        if seg.startswith("p="):
+            vals = [v for v in seg[2:].split("_") if v]
+            kept = [v for v in vals if not _CTX_PARAM_RX.match(v)]
+            if kept:
+                keep.append("p=" + "_".join(kept))
+            continue
+        keep.append(seg)
+    return "|".join(keep)
+
+
 def _display_base(name: str) -> str:
     s = str(name or "").strip()
     s = re.sub(r":.*$", "", s)
@@ -673,7 +740,7 @@ def display_name(name) -> str:
 
 __all__ = [
     "BARE_ALIAS_APPROVED", "BARE_ALIAS_BLOCKED", "MIN_BASE_LEN", "bare_alias_decisions",
-    "bare_param_aliases", "clear_bare_param_aliases", "date_hints", "display_name",
+    "bare_param_aliases", "base_key", "clear_bare_param_aliases", "date_hints", "display_name",
     "has_date_suffix", "is_date_suffix_4", "known_base_count", "known_base_list",
     "month_hints", "norm_model", "norm_parts", "register_bare_param_aliases",
     "register_date_bases", "strip_date_suffix",

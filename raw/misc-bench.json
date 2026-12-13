@@ -1,6 +1,6 @@
 {
   "group": "misc-bench",
-  "generated_at": "2026-11-29T16:36:11+08:00",
+  "generated_at": "2026-12-08T13:54:15+08:00",
   "tables": [
     {
       "category_id": "mteb_eng_mean",
@@ -9,7 +9,7 @@
       "source_url": "https://huggingface.co/datasets/mteb/results",
       "metric": "Mean task score (0-100)",
       "as_of": "2026-11-07",
-      "notes": "聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1020 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。",
+      "notes": "聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1026 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。",
       "rows": [
         {
           "rank": 1,
@@ -3904,6 +3904,16 @@
         },
         {
           "rank": 132,
+          "model": "ibm-granite/granite-embedding-748m-vision-r2",
+          "organization": "ibm-granite",
+          "score": 60.07,
+          "extra": {
+            "n_tasks": 64,
+            "scope": "Retrieval tasks (all languages)"
+          }
+        },
+        {
+          "rank": 133,
           "model": "codefuse-ai/F2LLM-v2-160M",
           "organization": "codefuse-ai",
           "score": 59.91,
@@ -3913,7 +3923,7 @@
           }
         },
         {
-          "rank": 133,
+          "rank": 134,
           "model": "VAGOsolutions/SauerkrautLM-ColQwen3-2b-v0.1",
           "organization": "VAGOsolutions",
           "score": 59.62,
@@ -3923,7 +3933,7 @@
           }
         },
         {
-          "rank": 134,
+          "rank": 135,
           "model": "IEITYuan/Yuan-embedding-2.0-en",
           "organization": "IEITYuan",
           "score": 59.58,
@@ -3933,7 +3943,7 @@
           }
         },
         {
-          "rank": 135,
+          "rank": 136,
           "model": "Alibaba-NLP/gte-Qwen1.5-7B-instruct",
           "organization": "Alibaba-NLP",
           "score": 59.44,
@@ -3943,7 +3953,7 @@
           }
         },
         {
-          "rank": 136,
+          "rank": 137,
           "model": "ibm-granite/granite-embedding-278m-multilingual",
           "organization": "ibm-granite",
           "score": 59.34,
@@ -3953,7 +3963,7 @@
           }
         },
         {
-          "rank": 137,
+          "rank": 138,
           "model": "facebook/pe-av-large",
           "organization": "facebook",
           "score": 58.31,
@@ -3963,7 +3973,7 @@
           }
         },
         {
-          "rank": 138,
+          "rank": 139,
           "model": "BidirLM/BidirLM-270M-Embedding",
           "organization": "BidirLM",
           "score": 57.98,
@@ -3973,7 +3983,7 @@
           }
         },
         {
-          "rank": 139,
+          "rank": 140,
           "model": "vidore/colpali-v1.2",
           "organization": "vidore",
           "score": 57.64,
@@ -3983,7 +3993,7 @@
           }
         },
         {
-          "rank": 140,
+          "rank": 141,
           "model": "Haon-Chen/e5-omni-3B",
           "organization": "Haon-Chen",
           "score": 57.35,
@@ -3993,7 +4003,7 @@
           }
         },
         {
-          "rank": 141,
+          "rank": 142,
           "model": "Qwen/Qwen3-VL-Embedding-2B",
           "organization": "Qwen",
           "score": 57.33,
@@ -4003,7 +4013,7 @@
           }
         },
         {
-          "rank": 142,
+          "rank": 143,
           "model": "encord-team/ebind-audio-vision",
           "organization": "encord-team",
           "score": 57.2,
@@ -4013,7 +4023,7 @@
           }
         },
         {
-          "rank": 143,
+          "rank": 144,
           "model": "NovaSearch/stella_en_1.5B_v5",
           "organization": "NovaSearch",
           "score": 57.02,
@@ -4023,7 +4033,7 @@
           }
         },
         {
-          "rank": 144,
+          "rank": 145,
           "model": "mongodb/voyage-multimodal-3",
           "organization": "mongodb",
           "score": 56.86,
@@ -4033,7 +4043,7 @@
           }
         },
         {
-          "rank": 145,
+          "rank": 146,
           "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1",
           "organization": "HIT-TMG",
           "score": 56.78,
@@ -4043,7 +4053,7 @@
           }
         },
         {
-          "rank": 146,
+          "rank": 147,
           "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v2",
           "organization": "HIT-TMG",
           "score": 56.43,
@@ -4053,7 +4063,7 @@
           }
         },
         {
-          "rank": 147,
+          "rank": 148,
           "model": "intfloat/multilingual-e5-small",
           "organization": "intfloat",
           "score": 56.07,
@@ -4063,7 +4073,7 @@
           }
         },
         {
-          "rank": 148,
+          "rank": 149,
           "model": "Alibaba-NLP/gme-Qwen2-VL-7B-Instruct",
           "organization": "Alibaba-NLP",
           "score": 56.03,
@@ -4073,7 +4083,7 @@
           }
         },
         {
-          "rank": 149,
+          "rank": 150,
           "model": "infgrad/Jasper-Token-Compression-600M",
           "organization": "infgrad",
           "score": 55.82,
@@ -4083,7 +4093,7 @@
           }
         },
         {
-          "rank": 150,
+          "rank": 151,
           "model": "eagerworks/eager-embed-v1",
           "organization": "eagerworks",
           "score": 55.8,
@@ -4093,7 +4103,7 @@
           }
         },
         {
-          "rank": 151,
+          "rank": 152,
           "model": "facebook/pe-av-base",
           "organization": "facebook",
           "score": 55.55,
@@ -4103,7 +4113,7 @@
           }
         },
         {
-          "rank": 152,
+          "rank": 153,
           "model": "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5",
           "organization": "HIT-TMG",
           "score": 55.53,
@@ -4113,7 +4123,7 @@
           }
         },
         {
-          "rank": 153,
+          "rank": 154,
           "model": "openai/text-embedding-3-small",
           "organization": "openai",
           "score": 55.16,
@@ -4123,7 +4133,7 @@
           }
         },
         {
-          "rank": 154,
+          "rank": 155,
           "model": "athrael-soju/ColUltraVBERT",
           "organization": "athrael-soju",
           "score": 54.71,
@@ -4133,7 +4143,7 @@
           }
         },
         {
-          "rank": 155,
+          "rank": 156,
           "model": "vidore/colpali-v1.3",
           "organization": "vidore",
           "score": 54.61,
@@ -4143,7 +4153,7 @@
           }
         },
         {
-          "rank": 156,
+          "rank": 157,
           "model": "VAGOsolutions/SauerkrautLM-ColQwen3-1.7b-Turbo-v0.1",
           "organization": "VAGOsolutions",
           "score": 54.46,
@@ -4153,7 +4163,7 @@
           }
         },
         {
-          "rank": 157,
+          "rank": 158,
           "model": "ibm-granite/granite-embedding-97m-multilingual-r2",
           "organization": "ibm-granite",
           "score": 54.33,
@@ -4163,7 +4173,7 @@
           }
         },
         {
-          "rank": 158,
+          "rank": 159,
           "model": "facebook/pe-av-small",
           "organization": "facebook",
           "score": 54.25,
@@ -4173,7 +4183,7 @@
           }
         },
         {
-          "rank": 159,
+          "rank": 160,
           "model": "ibm-granite/granite-embedding-107m-multilingual",
           "organization": "ibm-granite",
           "score": 54.23,
@@ -4183,7 +4193,7 @@
           }
         },
         {
-          "rank": 160,
+          "rank": 161,
           "model": "Omartificial-Intelligence-Space/Arabic-labse-Matryoshka",
           "organization": "Omartificial-Intelligence-Space",
           "score": 53.76,
@@ -4193,7 +4203,7 @@
           }
         },
         {
-          "rank": 161,
+          "rank": 162,
           "model": "BAAI/bge-m3-unsupervised",
           "organization": "BAAI",
           "score": 53.74,
@@ -4203,7 +4213,7 @@
           }
         },
         {
-          "rank": 162,
+          "rank": 163,
           "model": "nanovdr/NanoVDR-S-Multi",
           "organization": "nanovdr",
           "score": 53.48,
@@ -4213,7 +4223,7 @@
           }
         },
         {
-          "rank": 163,
+          "rank": 164,
           "model": "DataScience-UIBK/uibk-embedding-v1",
           "organization": "DataScience-UIBK",
           "score": 53.31,
@@ -4223,7 +4233,7 @@
           }
         },
         {
-          "rank": 164,
+          "rank": 165,
           "model": "vidore/colqwen2-v1.0",
           "organization": "vidore",
           "score": 52.87,
@@ -4233,7 +4243,7 @@
           }
         },
         {
-          "rank": 165,
+          "rank": 166,
           "model": "Alibaba-NLP/gme-Qwen2-VL-2B-Instruct",
           "organization": "Alibaba-NLP",
           "score": 52.87,
@@ -4243,7 +4253,7 @@
           }
         },
         {
-          "rank": 166,
+          "rank": 167,
           "model": "ibm-granite/granite-embedding-english-r2",
           "organization": "ibm-granite",
           "score": 52.63,
@@ -4253,7 +4263,7 @@
           }
         },
         {
-          "rank": 167,
+          "rank": 168,
           "model": "codefuse-ai/F2LLM-v2-80M",
           "organization": "codefuse-ai",
           "score": 52.32,
@@ -4263,7 +4273,7 @@
           }
         },
         {
-          "rank": 168,
+          "rank": 169,
           "model": "KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5",
           "organization": "KaLM-Embedding",
           "score": 52.06,
@@ -4273,7 +4283,7 @@
           }
         },
         {
-          "rank": 169,
+          "rank": 170,
           "model": "Hcompany/NeoMME-800M-Retriever",
           "organization": "Hcompany",
           "score": 51.94,
@@ -4283,7 +4293,7 @@
           }
         },
         {
-          "rank": 170,
+          "rank": 171,
           "model": "royokong/e5-v",
           "organization": "royokong",
           "score": 51.87,
@@ -4293,7 +4303,7 @@
           }
         },
         {
-          "rank": 171,
+          "rank": 172,
           "model": "ibm-granite/granite-embedding-small-english-r2",
           "organization": "ibm-granite",
           "score": 51.75,
@@ -4303,7 +4313,7 @@
           }
         },
         {
-          "rank": 172,
+          "rank": 173,
           "model": "openai/text-embedding-ada-002",
           "organization": "openai",
           "score": 51.29,
@@ -4313,7 +4323,7 @@
           }
         },
         {
-          "rank": 173,
+          "rank": 174,
           "model": "w601sxs/b1ade-embed",
           "organization": "w601sxs",
           "score": 50.98,
@@ -4323,7 +4333,7 @@
           }
         },
         {
-          "rank": 174,
+          "rank": 175,
           "model": "mongodb/voyage-large-2-instruct",
           "organization": "mongodb",
           "score": 50.83,
@@ -4333,7 +4343,7 @@
           }
         },
         {
-          "rank": 175,
+          "rank": 176,
           "model": "VAGOsolutions/SauerkrautLM-ColLFM2-450M-v0.1",
           "organization": "VAGOsolutions",
           "score": 50.29,
@@ -4343,7 +4353,7 @@
           }
         },
         {
-          "rank": 176,
+          "rank": 177,
           "model": "Omartificial-Intelligence-Space/Arabic-all-nli-triplet-Matryoshka",
           "organization": "Omartificial-Intelligence-Space",
           "score": 50.23,
@@ -4353,7 +4363,7 @@
           }
         },
         {
-          "rank": 177,
+          "rank": 178,
           "model": "sentence-transformers/LaBSE",
           "organization": "sentence-transformers",
           "score": 49.31,
@@ -4363,7 +4373,7 @@
           }
         },
         {
-          "rank": 178,
+          "rank": 179,
           "model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
           "organization": "sentence-transformers",
           "score": 49.0,
@@ -4373,7 +4383,7 @@
           }
         },
         {
-          "rank": 179,
+          "rank": 180,
           "model": "Tevatron/OmniEmbed-v0.1",
           "organization": "Tevatron",
           "score": 48.33,
@@ -4383,7 +4393,7 @@
           }
         },
         {
-          "rank": 180,
+          "rank": 181,
           "model": "Hcompany/NeoMME-260M-Retriever",
           "organization": "Hcompany",
           "score": 48.29,
@@ -4393,7 +4403,7 @@
           }
         },
         {
-          "rank": 181,
+          "rank": 182,
           "model": "hotchpotch/bekko-static-embedding-v1",
           "organization": "hotchpotch",
           "score": 47.75,
@@ -4403,7 +4413,7 @@
           }
         },
         {
-          "rank": 182,
+          "rank": 183,
           "model": "VAGOsolutions/SauerkrautLM-ColMinistral3-3b-v0.1",
           "organization": "VAGOsolutions",
           "score": 47.58,
@@ -4413,7 +4423,7 @@
           }
         },
         {
-          "rank": 183,
+          "rank": 184,
           "model": "omarelshehy/arabic-english-sts-matryoshka",
           "organization": "omarelshehy",
           "score": 47.0,
@@ -4423,7 +4433,7 @@
           }
         },
         {
-          "rank": 184,
+          "rank": 185,
           "model": "RiverRider/motherlode-code-small-en-v0.1",
           "organization": "RiverRider",
           "score": 46.77,
@@ -4433,7 +4443,7 @@
           }
         },
         {
-          "rank": 185,
+          "rank": 186,
           "model": "sentence-transformers/gtr-t5-large",
           "organization": "sentence-transformers",
           "score": 43.52,
@@ -4443,7 +4453,7 @@
           }
         },
         {
-          "rank": 186,
+          "rank": 187,
           "model": "mteb/baseline-bm25s-subword",
           "organization": "mteb",
           "score": 43.04,
@@ -4453,7 +4463,7 @@
           }
         },
         {
-          "rank": 187,
+          "rank": 188,
           "model": "Omartificial-Intelligence-Space/Arabic-MiniLM-L12-v2-all-nli-triplet",
           "organization": "Omartificial-Intelligence-Space",
           "score": 42.67,
@@ -4463,7 +4473,7 @@
           }
         },
         {
-          "rank": 188,
+          "rank": 189,
           "model": "Gameselo/STS-multilingual-mpnet-base-v2",
           "organization": "Gameselo",
           "score": 42.2,
@@ -4473,7 +4483,7 @@
           }
         },
         {
-          "rank": 189,
+          "rank": 190,
           "model": "google/text-embedding-004",
           "organization": "google",
           "score": 42.0,
@@ -4483,7 +4493,7 @@
           }
         },
         {
-          "rank": 190,
+          "rank": 191,
           "model": "minishlab/potion-base-32M",
           "organization": "minishlab",
           "score": 41.18,
@@ -4493,7 +4503,7 @@
           }
         },
         {
-          "rank": 191,
+          "rank": 192,
           "model": "MCINext/Hakim-unsup",
           "organization": "MCINext",
           "score": 41.16,
@@ -4503,7 +4513,7 @@
           }
         },
         {
-          "rank": 192,
+          "rank": 193,
           "model": "prdev/mini-gte",
           "organization": "prdev",
           "score": 41.15,
@@ -4513,7 +4523,7 @@
           }
         },
         {
-          "rank": 193,
+          "rank": 194,
           "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
           "organization": "sentence-transformers",
           "score": 40.91,
@@ -4523,7 +4533,7 @@
           }
         },
         {
-          "rank": 194,
+          "rank": 195,
           "model": "MongoDB/mdbr-leaf-mt",
           "organization": "MongoDB",
           "score": 40.45,
@@ -4533,7 +4543,7 @@
           }
         },
         {
-          "rank": 195,
+          "rank": 196,
           "model": "nvidia/omni-embed-nemotron-3b",
           "organization": "nvidia",
           "score": 40.36,
@@ -4543,7 +4553,7 @@
           }
         },
         {
-          "rank": 196,
+          "rank": 197,
           "model": "sentence-transformers/sentence-t5-large",
           "organization": "sentence-transformers",
           "score": 40.27,
@@ -4553,7 +4563,7 @@
           }
         },
         {
-          "rank": 197,
+          "rank": 198,
           "model": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised",
           "organization": "McGill-NLP",
           "score": 40.25,
@@ -4563,7 +4573,7 @@
           }
         },
         {
-          "rank": 198,
+          "rank": 199,
           "model": "VPLabs/SearchMap_Preview",
           "organization": "VPLabs",
           "score": 40.15,
@@ -4573,7 +4583,7 @@
           }
         },
         {
-          "rank": 199,
+          "rank": 200,
           "model": "deepvk/USER-bge-m3",
           "organization": "deepvk",
           "score": 39.57,
@@ -4583,7 +4593,7 @@
           }
         },
         {
-          "rank": 200,
+          "rank": 201,
           "model": "microsoft/xclip-large-patch14",
           "organization": "microsoft",
           "score": 39.47,
@@ -4593,7 +4603,7 @@
           }
         },
         {
-          "rank": 201,
+          "rank": 202,
           "model": "MCINext/Hakim",
           "organization": "MCINext",
           "score": 39.15,
@@ -4603,7 +4613,7 @@
           }
         },
         {
-          "rank": 202,
+          "rank": 203,
           "model": "athrael-soju/BiUltraVBERT",
           "organization": "athrael-soju",
           "score": 38.82,
@@ -4613,7 +4623,7 @@
           }
         },
         {
-          "rank": 203,
+          "rank": 204,
           "model": "PartAI/Tooka-SBERT-V2-Large",
           "organization": "PartAI",
           "score": 38.72,
@@ -4623,7 +4633,7 @@
           }
         },
         {
-          "rank": 204,
+          "rank": 205,
           "model": "mteb/baseline-bm25s",
           "organization": "mteb",
           "score": 38.68,
@@ -4633,7 +4643,7 @@
           }
         },
         {
-          "rank": 205,
+          "rank": 206,
           "model": "yibinlei/LENS-d8000",
           "organization": "yibinlei",
           "score": 38.2,
@@ -4643,7 +4653,7 @@
           }
         },
         {
-          "rank": 206,
+          "rank": 207,
           "model": "PartAI/Tooka-SBERT-V2-Small",
           "organization": "PartAI",
           "score": 37.86,
@@ -4653,7 +4663,7 @@
           }
         },
         {
-          "rank": 207,
+          "rank": 208,
           "model": "yibinlei/LENS-d4000",
           "organization": "yibinlei",
           "score": 37.32,
@@ -4663,7 +4673,7 @@
           }
         },
         {
-          "rank": 208,
+          "rank": 209,
           "model": "minishlab/potion-multilingual-128M",
           "organization": "minishlab",
           "score": 37.15,
@@ -4673,7 +4683,7 @@
           }
         },
         {
-          "rank": 209,
+          "rank": 210,
           "model": "sentence-transformers/sentence-t5-base",
           "organization": "sentence-transformers",
           "score": 37.15,
@@ -4683,7 +4693,7 @@
           }
         },
         {
-          "rank": 210,
+          "rank": 211,
           "model": "sentence-transformers/static-similarity-mrl-multilingual-v1",
           "organization": "sentence-transformers",
           "score": 36.93,
@@ -4693,7 +4703,7 @@
           }
         },
         {
-          "rank": 211,
+          "rank": 212,
           "model": "MCINext/Hakim-small",
           "organization": "MCINext",
           "score": 36.89,
@@ -4703,7 +4713,7 @@
           }
         },
         {
-          "rank": 212,
+          "rank": 213,
           "model": "Cohere/Cohere-embed-english-v3.0",
           "organization": "Cohere",
           "score": 35.72,
@@ -4713,7 +4723,7 @@
           }
         },
         {
-          "rank": 213,
+          "rank": 214,
           "model": "BAAI/bge-base-en",
           "organization": "BAAI",
           "score": 35.12,
@@ -4723,7 +4733,7 @@
           }
         },
         {
-          "rank": 214,
+          "rank": 215,
           "model": "manu/sentence_croissant_alpha_v0.3",
           "organization": "manu",
           "score": 35.06,
@@ -4733,7 +4743,7 @@
           }
         },
         {
-          "rank": 215,
+          "rank": 216,
           "model": "manu/sentence_croissant_alpha_v0.4",
           "organization": "manu",
           "score": 34.93,
@@ -4743,7 +4753,7 @@
           }
         },
         {
-          "rank": 216,
+          "rank": 217,
           "model": "NovaSearch/stella_en_400M_v5",
           "organization": "NovaSearch",
           "score": 34.63,
@@ -4753,7 +4763,7 @@
           }
         },
         {
-          "rank": 217,
+          "rank": 218,
           "model": "intfloat/e5-large-v2",
           "organization": "intfloat",
           "score": 34.55,
@@ -4763,7 +4773,7 @@
           }
         },
         {
-          "rank": 218,
+          "rank": 219,
           "model": "BAAI/bge-visualized-m3",
           "organization": "BAAI",
           "score": 34.5,
@@ -4773,7 +4783,7 @@
           }
         },
         {
-          "rank": 219,
+          "rank": 220,
           "model": "microsoft/xclip-base-patch16",
           "organization": "microsoft",
           "score": 33.98,
@@ -4783,7 +4793,7 @@
           }
         },
         {
-          "rank": 220,
+          "rank": 221,
           "model": "manu/sentence_croissant_alpha_v0.2",
           "organization": "manu",
           "score": 33.49,
@@ -4793,7 +4803,7 @@
           }
         },
         {
-          "rank": 221,
+          "rank": 222,
           "model": "manveertamber/cadet-embed-base-v1",
           "organization": "manveertamber",
           "score": 33.37,
@@ -4803,7 +4813,7 @@
           }
         },
         {
-          "rank": 222,
+          "rank": 223,
           "model": "intfloat/e5-base-v2",
           "organization": "intfloat",
           "score": 32.9,
@@ -4813,7 +4823,7 @@
           }
         },
         {
-          "rank": 223,
+          "rank": 224,
           "model": "google/siglip-large-patch16-256",
           "organization": "google",
           "score": 32.82,
@@ -4823,7 +4833,7 @@
           }
         },
         {
-          "rank": 224,
+          "rank": 225,
           "model": "nomic-ai/nomic-embed-text-v1-unsupervised",
           "organization": "nomic-ai",
           "score": 32.62,
@@ -4833,7 +4843,7 @@
           }
         },
         {
-          "rank": 225,
+          "rank": 226,
           "model": "google/siglip-large-patch16-384",
           "organization": "google",
           "score": 32.46,
@@ -4843,7 +4853,7 @@
           }
         },
         {
-          "rank": 226,
+          "rank": 227,
           "model": "Snowflake/snowflake-arctic-embed-l",
           "organization": "Snowflake",
           "score": 32.45,
@@ -4853,7 +4863,7 @@
           }
         },
         {
-          "rank": 227,
+          "rank": 228,
           "model": "Alibaba-NLP/gte-base-en-v1.5",
           "organization": "Alibaba-NLP",
           "score": 32.44,
@@ -4863,7 +4873,7 @@
           }
         },
         {
-          "rank": 228,
+          "rank": 229,
           "model": "ibm-granite/granite-embedding-125m-english",
           "organization": "ibm-granite",
           "score": 32.4,
@@ -4873,7 +4883,7 @@
           }
         },
         {
-          "rank": 229,
+          "rank": 230,
           "model": "PartAI/Tooka-SBERT",
           "organization": "PartAI",
           "score": 32.38,
@@ -4883,7 +4893,7 @@
           }
         },
         {
-          "rank": 230,
+          "rank": 231,
           "model": "thenlper/gte-large",
           "organization": "thenlper",
           "score": 32.34,
@@ -4893,7 +4903,7 @@
           }
         },
         {
-          "rank": 231,
+          "rank": 232,
           "model": "microsoft/xclip-base-patch32",
           "organization": "microsoft",
           "score": 31.63,
@@ -4903,7 +4913,7 @@
           }
         },
         {
-          "rank": 232,
+          "rank": 233,
           "model": "BAAI/bge-large-en-v1.5",
           "organization": "BAAI",
           "score": 31.44,
@@ -4913,7 +4923,7 @@
           }
         },
         {
-          "rank": 233,
+          "rank": 234,
           "model": "intfloat/e5-large",
           "organization": "intfloat",
           "score": 31.33,
@@ -4923,7 +4933,7 @@
           }
         },
         {
-          "rank": 234,
+          "rank": 235,
           "model": "WhereIsAI/UAE-Large-V1",
           "organization": "WhereIsAI",
           "score": 31.16,
@@ -4933,7 +4943,7 @@
           }
         },
         {
-          "rank": 235,
+          "rank": 236,
           "model": "BAAI/bge-large-en",
           "organization": "BAAI",
           "score": 30.93,
@@ -4943,7 +4953,7 @@
           }
         },
         {
-          "rank": 236,
+          "rank": 237,
           "model": "avsolatorio/GIST-large-Embedding-v0",
           "organization": "avsolatorio",
           "score": 30.91,
@@ -4953,7 +4963,7 @@
           }
         },
         {
-          "rank": 237,
+          "rank": 238,
           "model": "BAAI/bge-base-en-v1.5",
           "organization": "BAAI",
           "score": 30.83,
@@ -4963,7 +4973,7 @@
           }
         },
         {
-          "rank": 238,
+          "rank": 239,
           "model": "QuanSun/EVA02-CLIP-bigE-14-plus",
           "organization": "QuanSun",
           "score": 30.78,
@@ -4973,7 +4983,7 @@
           }
         },
         {
-          "rank": 239,
+          "rank": 240,
           "model": "Snowflake/snowflake-arctic-embed-m-long",
           "organization": "Snowflake",
           "score": 30.75,
@@ -4983,7 +4993,7 @@
           }
         },
         {
-          "rank": 240,
+          "rank": 241,
           "model": "google/siglip-so400m-patch14-384",
           "organization": "google",
           "score": 30.68,
@@ -4993,7 +5003,7 @@
           }
         },
         {
-          "rank": 241,
+          "rank": 242,
           "model": "mixedbread-ai/mxbai-embed-large-v1",
           "organization": "mixedbread-ai",
           "score": 30.45,
@@ -5003,7 +5013,7 @@
           }
         },
         {
-          "rank": 242,
+          "rank": 243,
           "model": "Snowflake/snowflake-arctic-embed-m",
           "organization": "Snowflake",
           "score": 30.39,
@@ -5013,7 +5023,7 @@
           }
         },
         {
-          "rank": 243,
+          "rank": 244,
           "model": "nomic-ai/nomic-embed-text-v1-ablated",
           "organization": "nomic-ai",
           "score": 30.39,
@@ -5023,7 +5033,7 @@
           }
         },
         {
-          "rank": 244,
+          "rank": 245,
           "model": "Cohere/Cohere-embed-english-light-v3.0",
           "organization": "Cohere",
           "score": 30.25,
@@ -5033,7 +5043,7 @@
           }
         },
         {
-          "rank": 245,
+          "rank": 246,
           "model": "TIGER-Lab/VLM2Vec-Full",
           "organization": "TIGER-Lab",
           "score": 30.05,
@@ -5043,7 +5053,7 @@
           }
         },
         {
-          "rank": 246,
+          "rank": 247,
           "model": "thenlper/gte-base",
           "organization": "thenlper",
           "score": 30.03,
@@ -5053,7 +5063,7 @@
           }
         },
         {
-          "rank": 247,
+          "rank": 248,
           "model": "TIGER-Lab/VLM2Vec-LoRA",
           "organization": "TIGER-Lab",
           "score": 29.97,
@@ -5063,7 +5073,7 @@
           }
         },
         {
-          "rank": 248,
+          "rank": 249,
           "model": "laion/CLIP-ViT-bigG-14-laion2B-39B-b160k",
           "organization": "laion",
           "score": 29.78,
@@ -5073,7 +5083,7 @@
           }
         },
         {
-          "rank": 249,
+          "rank": 250,
           "model": "deepfile/embedder-100p",
           "organization": "deepfile",
           "score": 29.76,
@@ -5083,7 +5093,7 @@
           }
         },
         {
-          "rank": 250,
+          "rank": 251,
           "model": "google/siglip-base-patch16-512",
           "organization": "google",
           "score": 29.5,
@@ -5093,7 +5103,7 @@
           }
         },
         {
-          "rank": 251,
+          "rank": 252,
           "model": "intfloat/e5-small-v2",
           "organization": "intfloat",
           "score": 29.21,
@@ -5103,7 +5113,7 @@
           }
         },
         {
-          "rank": 252,
+          "rank": 253,
           "model": "QuanSun/EVA02-CLIP-bigE-14",
           "organization": "QuanSun",
           "score": 29.12,
@@ -5113,7 +5123,7 @@
           }
         },
         {
-          "rank": 253,
+          "rank": 254,
           "model": "nomic-ai/nomic-embed-text-v1",
           "organization": "nomic-ai",
           "score": 28.98,
@@ -5123,7 +5133,7 @@
           }
         },
         {
-          "rank": 254,
+          "rank": 255,
           "model": "intfloat/e5-base",
           "organization": "intfloat",
           "score": 28.94,
@@ -5133,7 +5143,7 @@
           }
         },
         {
-          "rank": 255,
+          "rank": 256,
           "model": "google/siglip-base-patch16-256-multilingual",
           "organization": "google",
           "score": 28.84,
@@ -5143,7 +5153,7 @@
           }
         },
         {
-          "rank": 256,
+          "rank": 257,
           "model": "avsolatorio/GIST-Embedding-v0",
           "organization": "avsolatorio",
           "score": 28.83,
@@ -5153,7 +5163,7 @@
           }
         },
         {
-          "rank": 257,
+          "rank": 258,
           "model": "Snowflake/snowflake-arctic-embed-m-v1.5",
           "organization": "Snowflake",
           "score": 28.48,
@@ -5163,7 +5173,7 @@
           }
         },
         {
-          "rank": 258,
+          "rank": 259,
           "model": "ibm-granite/granite-embedding-30m-english",
           "organization": "ibm-granite",
           "score": 28.17,
@@ -5173,7 +5183,7 @@
           }
         },
         {
-          "rank": 259,
+          "rank": 260,
           "model": "sdadas/mmlw-e5-large",
           "organization": "sdadas",
           "score": 28.16,
@@ -5183,7 +5193,7 @@
           }
         },
         {
-          "rank": 260,
+          "rank": 261,
           "model": "Snowflake/snowflake-arctic-embed-s",
           "organization": "Snowflake",
           "score": 27.96,
@@ -5193,7 +5203,7 @@
           }
         },
         {
-          "rank": 261,
+          "rank": 262,
           "model": "BAAI/bge-small-en-v1.5",
           "organization": "BAAI",
           "score": 27.87,
@@ -5203,7 +5213,7 @@
           }
         },
         {
-          "rank": 262,
+          "rank": 263,
           "model": "Haon-Chen/speed-embedding-7b-instruct",
           "organization": "Haon-Chen",
           "score": 27.82,
@@ -5213,7 +5223,7 @@
           }
         },
         {
-          "rank": 263,
+          "rank": 264,
           "model": "vidore/colSmol-256M",
           "organization": "vidore",
           "score": 27.8,
@@ -5223,7 +5233,7 @@
           }
         },
         {
-          "rank": 264,
+          "rank": 265,
           "model": "sentence-transformers/static-retrieval-mrl-en-v1",
           "organization": "sentence-transformers",
           "score": 27.77,
@@ -5233,7 +5243,7 @@
           }
         },
         {
-          "rank": 265,
+          "rank": 266,
           "model": "google/siglip-base-patch16-384",
           "organization": "google",
           "score": 27.74,
@@ -5243,7 +5253,7 @@
           }
         },
         {
-          "rank": 266,
+          "rank": 267,
           "model": "thenlper/gte-small",
           "organization": "thenlper",
           "score": 27.57,
@@ -5253,7 +5263,7 @@
           }
         },
         {
-          "rank": 267,
+          "rank": 268,
           "model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
           "organization": "sentence-transformers",
           "score": 27.46,
@@ -5263,7 +5273,7 @@
           }
         },
         {
-          "rank": 268,
+          "rank": 269,
           "model": "infgrad/stella-base-en-v2",
           "organization": "infgrad",
           "score": 27.4,
@@ -5273,7 +5283,7 @@
           }
         },
         {
-          "rank": 269,
+          "rank": 270,
           "model": "dwzhu/e5-base-4k",
           "organization": "dwzhu",
           "score": 27.37,
@@ -5283,7 +5293,7 @@
           }
         },
         {
-          "rank": 270,
+          "rank": 271,
           "model": "sergeyzh/LaBSE-ru-turbo",
           "organization": "sergeyzh",
           "score": 26.93,
@@ -5293,7 +5303,7 @@
           }
         },
         {
-          "rank": 271,
+          "rank": 272,
           "model": "avsolatorio/NoInstruct-small-Embedding-v0",
           "organization": "avsolatorio",
           "score": 26.91,
@@ -5303,7 +5313,7 @@
           }
         },
         {
-          "rank": 272,
+          "rank": 273,
           "model": "avsolatorio/GIST-small-Embedding-v0",
           "organization": "avsolatorio",
           "score": 26.83,
@@ -5313,7 +5323,7 @@
           }
         },
         {
-          "rank": 273,
+          "rank": 274,
           "model": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
           "organization": "laion",
           "score": 26.71,
@@ -5323,7 +5333,7 @@
           }
         },
         {
-          "rank": 274,
+          "rank": 275,
           "model": "intfloat/e5-small",
           "organization": "intfloat",
           "score": 26.62,
@@ -5333,7 +5343,7 @@
           }
         },
         {
-          "rank": 275,
+          "rank": 276,
           "model": "laion/CLIP-ViT-g-14-laion2B-s34B-b88K",
           "organization": "laion",
           "score": 26.55,
@@ -5343,7 +5353,7 @@
           }
         },
         {
-          "rank": 276,
+          "rank": 277,
           "model": "shibing624/text2vec-base-multilingual",
           "organization": "shibing624",
           "score": 26.4,
@@ -5353,7 +5363,7 @@
           }
         },
         {
-          "rank": 277,
+          "rank": 278,
           "model": "jinaai/jina-embedding-b-en-v1",
           "organization": "jinaai",
           "score": 26.04,
@@ -5363,7 +5373,7 @@
           }
         },
         {
-          "rank": 278,
+          "rank": 279,
           "model": "laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
           "organization": "laion",
           "score": 25.98,
@@ -5373,7 +5383,7 @@
           }
         },
         {
-          "rank": 279,
+          "rank": 280,
           "model": "nomic-ai/nomic-embed-text-v1.5",
           "organization": "nomic-ai",
           "score": 25.95,
@@ -5383,7 +5393,7 @@
           }
         },
         {
-          "rank": 280,
+          "rank": 281,
           "model": "abhinand/MedEmbed-small-v0.1",
           "organization": "abhinand",
           "score": 25.75,
@@ -5393,7 +5403,7 @@
           }
         },
         {
-          "rank": 281,
+          "rank": 282,
           "model": "QuanSun/EVA02-CLIP-L-14",
           "organization": "QuanSun",
           "score": 25.74,
@@ -5403,7 +5413,7 @@
           }
         },
         {
-          "rank": 282,
+          "rank": 283,
           "model": "kakaobrain/align-base",
           "organization": "kakaobrain",
           "score": 25.22,
@@ -5413,7 +5423,7 @@
           }
         },
         {
-          "rank": 283,
+          "rank": 284,
           "model": "cointegrated/LaBSE-en-ru",
           "organization": "cointegrated",
           "score": 24.51,
@@ -5423,7 +5433,7 @@
           }
         },
         {
-          "rank": 284,
+          "rank": 285,
           "model": "laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
           "organization": "laion",
           "score": 24.49,
@@ -5433,7 +5443,7 @@
           }
         },
         {
-          "rank": 285,
+          "rank": 286,
           "model": "Snowflake/snowflake-arctic-embed-xs",
           "organization": "Snowflake",
           "score": 24.22,
@@ -5443,7 +5453,7 @@
           }
         },
         {
-          "rank": 286,
+          "rank": 287,
           "model": "sdadas/mmlw-roberta-large",
           "organization": "sdadas",
           "score": 24.17,
@@ -5453,7 +5463,7 @@
           }
         },
         {
-          "rank": 287,
+          "rank": 288,
           "model": "google/siglip-base-patch16-256",
           "organization": "google",
           "score": 24.15,
@@ -5463,7 +5473,7 @@
           }
         },
         {
-          "rank": 288,
+          "rank": 289,
           "model": "Mihaiii/Ivysaur",
           "organization": "Mihaiii",
           "score": 24.05,
@@ -5473,7 +5483,7 @@
           }
         },
         {
-          "rank": 289,
+          "rank": 290,
           "model": "bigscience/sgpt-bloom-7b1-msmarco",
           "organization": "bigscience",
           "score": 23.98,
@@ -5483,7 +5493,7 @@
           }
         },
         {
-          "rank": 290,
+          "rank": 291,
           "model": "sdadas/mmlw-e5-base",
           "organization": "sdadas",
           "score": 23.69,
@@ -5493,7 +5503,7 @@
           }
         },
         {
-          "rank": 291,
+          "rank": 292,
           "model": "sentence-transformers/all-mpnet-base-v2",
           "organization": "sentence-transformers",
           "score": 23.56,
@@ -5503,7 +5513,7 @@
           }
         },
         {
-          "rank": 292,
+          "rank": 293,
           "model": "sentence-transformers/all-MiniLM-L12-v2",
           "organization": "sentence-transformers",
           "score": 23.41,
@@ -5513,7 +5523,7 @@
           }
         },
         {
-          "rank": 293,
+          "rank": 294,
           "model": "google/siglip-base-patch16-224",
           "organization": "google",
           "score": 22.89,
@@ -5523,7 +5533,7 @@
           }
         },
         {
-          "rank": 294,
+          "rank": 295,
           "model": "avsolatorio/GIST-all-MiniLM-L6-v2",
           "organization": "avsolatorio",
           "score": 22.72,
@@ -5533,7 +5543,7 @@
           }
         },
         {
-          "rank": 295,
+          "rank": 296,
           "model": "ai-forever/ru-en-RoSBERTa",
           "organization": "ai-forever",
           "score": 22.65,
@@ -5543,7 +5553,7 @@
           }
         },
         {
-          "rank": 296,
+          "rank": 297,
           "model": "Salesforce/blip-itm-large-coco",
           "organization": "Salesforce",
           "score": 22.63,
@@ -5553,7 +5563,7 @@
           }
         },
         {
-          "rank": 297,
+          "rank": 298,
           "model": "laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K",
           "organization": "laion",
           "score": 22.41,
@@ -5563,7 +5573,7 @@
           }
         },
         {
-          "rank": 298,
+          "rank": 299,
           "model": "sdadas/mmlw-roberta-base",
           "organization": "sdadas",
           "score": 22.09,
@@ -5573,7 +5583,7 @@
           }
         },
         {
-          "rank": 299,
+          "rank": 300,
           "model": "Salesforce/blip-itm-large-flickr",
           "organization": "Salesforce",
           "score": 22.01,
@@ -5583,7 +5593,7 @@
           }
         },
         {
-          "rank": 300,
+          "rank": 301,
           "model": "jinaai/jina-embedding-s-en-v1",
           "organization": "jinaai",
           "score": 21.99,
@@ -5593,7 +5603,7 @@
           }
         },
         {
-          "rank": 301,
+          "rank": 302,
           "model": "sdadas/mmlw-e5-small",
           "organization": "sdadas",
           "score": 21.52,
@@ -5603,7 +5613,7 @@
           }
         },
         {
-          "rank": 302,
+          "rank": 303,
           "model": "brahmairesearch/slx-v0.1",
           "organization": "brahmairesearch",
           "score": 21.41,
@@ -5613,7 +5623,7 @@
           }
         },
         {
-          "rank": 303,
+          "rank": 304,
           "model": "QuanSun/EVA02-CLIP-B-16",
           "organization": "QuanSun",
           "score": 21.41,
@@ -5623,7 +5633,7 @@
           }
         },
         {
-          "rank": 304,
+          "rank": 305,
           "model": "sentence-transformers/all-MiniLM-L6-v2",
           "organization": "sentence-transformers",
           "score": 21.24,
@@ -5633,7 +5643,7 @@
           }
         },
         {
-          "rank": 305,
+          "rank": 306,
           "model": "laion/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
           "organization": "laion",
           "score": 21.18,
@@ -5643,7 +5653,7 @@
           }
         },
         {
-          "rank": 306,
+          "rank": 307,
           "model": "Salesforce/blip-itm-base-coco",
           "organization": "Salesforce",
           "score": 21.1,
@@ -5653,7 +5663,7 @@
           }
         },
         {
-          "rank": 307,
+          "rank": 308,
           "model": "openai/clip-vit-large-patch14",
           "organization": "openai",
           "score": 21.09,
@@ -5663,7 +5673,7 @@
           }
         },
         {
-          "rank": 308,
+          "rank": 309,
           "model": "jinaai/jina-clip-v1",
           "organization": "jinaai",
           "score": 20.89,
@@ -5673,7 +5683,7 @@
           }
         },
         {
-          "rank": 309,
+          "rank": 310,
           "model": "Mihaiii/gte-micro-v4",
           "organization": "Mihaiii",
           "score": 20.32,
@@ -5683,7 +5693,7 @@
           }
         },
         {
-          "rank": 310,
+          "rank": 311,
           "model": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse",
           "organization": "McGill-NLP",
           "score": 20.16,
@@ -5693,7 +5703,7 @@
           }
         },
         {
-          "rank": 311,
+          "rank": 312,
           "model": "Mihaiii/Bulbasaur",
           "organization": "Mihaiii",
           "score": 19.82,
@@ -5703,7 +5713,7 @@
           }
         },
         {
-          "rank": 312,
+          "rank": 313,
           "model": "nomic-ai/nomic-embed-vision-v1.5",
           "organization": "nomic-ai",
           "score": 19.19,
@@ -5713,7 +5723,7 @@
           }
         },
         {
-          "rank": 313,
+          "rank": 314,
           "model": "encord-team/ebind-full",
           "organization": "encord-team",
           "score": 18.55,
@@ -5723,7 +5733,7 @@
           }
         },
         {
-          "rank": 314,
+          "rank": 315,
           "model": "Salesforce/blip-itm-base-flickr",
           "organization": "Salesforce",
           "score": 18.24,
@@ -5733,7 +5743,7 @@
           }
         },
         {
-          "rank": 315,
+          "rank": 316,
           "model": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
           "organization": "laion",
           "score": 17.84,
@@ -5743,7 +5753,7 @@
           }
         },
         {
-          "rank": 316,
+          "rank": 317,
           "model": "Salesforce/blip2-opt-2.7b",
           "organization": "Salesforce",
           "score": 17.6,
@@ -5753,7 +5763,7 @@
           }
         },
         {
-          "rank": 317,
+          "rank": 318,
           "model": "deepvk/USER-base",
           "organization": "deepvk",
           "score": 17.34,
@@ -5763,7 +5773,7 @@
           }
         },
         {
-          "rank": 318,
+          "rank": 319,
           "model": "BAAI/bge-visualized-base",
           "organization": "BAAI",
           "score": 17.07,
@@ -5773,7 +5783,7 @@
           }
         },
         {
-          "rank": 319,
+          "rank": 320,
           "model": "openai/clip-vit-base-patch16",
           "organization": "openai",
           "score": 16.68,
@@ -5783,7 +5793,7 @@
           }
         },
         {
-          "rank": 320,
+          "rank": 321,
           "model": "Salesforce/blip2-opt-6.7b-coco",
           "organization": "Salesforce",
           "score": 16.66,
@@ -5793,7 +5803,7 @@
           }
         },
         {
-          "rank": 321,
+          "rank": 322,
           "model": "Mihaiii/Wartortle",
           "organization": "Mihaiii",
           "score": 16.36,
@@ -5803,7 +5813,7 @@
           }
         },
         {
-          "rank": 322,
+          "rank": 323,
           "model": "sbunlp/fabert",
           "organization": "sbunlp",
           "score": 16.33,
@@ -5813,7 +5823,7 @@
           }
         },
         {
-          "rank": 323,
+          "rank": 324,
           "model": "izhx/udever-bloom-1b1",
           "organization": "izhx",
           "score": 15.91,
@@ -5823,7 +5833,7 @@
           }
         },
         {
-          "rank": 324,
+          "rank": 325,
           "model": "Mihaiii/Venusaur",
           "organization": "Mihaiii",
           "score": 15.05,
@@ -5833,7 +5843,7 @@
           }
         },
         {
-          "rank": 325,
+          "rank": 326,
           "model": "minishlab/potion-base-8M",
           "organization": "minishlab",
           "score": 15.01,
@@ -5843,7 +5853,7 @@
           }
         },
         {
-          "rank": 326,
+          "rank": 327,
           "model": "aari1995/German_Semantic_STS_V2",
           "organization": "aari1995",
           "score": 14.45,
@@ -5853,7 +5863,7 @@
           }
         },
         {
-          "rank": 327,
+          "rank": 328,
           "model": "izhx/udever-bloom-7b1",
           "organization": "izhx",
           "score": 14.25,
@@ -5863,7 +5873,7 @@
           }
         },
         {
-          "rank": 328,
+          "rank": 329,
           "model": "sergeyzh/rubert-tiny-turbo",
           "organization": "sergeyzh",
           "score": 14.24,
@@ -5873,7 +5883,7 @@
           }
         },
         {
-          "rank": 329,
+          "rank": 330,
           "model": "Mihaiii/Squirtle",
           "organization": "Mihaiii",
           "score": 14.23,
@@ -5883,7 +5893,7 @@
           }
         },
         {
-          "rank": 330,
+          "rank": 331,
           "model": "Mihaiii/gte-micro",
           "organization": "Mihaiii",
           "score": 13.73,
@@ -5893,7 +5903,7 @@
           }
         },
         {
-          "rank": 331,
+          "rank": 332,
           "model": "facebook/SONAR",
           "organization": "facebook",
           "score": 13.48,
@@ -5903,7 +5913,7 @@
           }
         },
         {
-          "rank": 332,
+          "rank": 333,
           "model": "minishlab/potion-base-4M",
           "organization": "minishlab",
           "score": 13.44,
@@ -5913,7 +5923,7 @@
           }
         },
         {
-          "rank": 333,
+          "rank": 334,
           "model": "consciousAI/cai-lunaris-text-embeddings",
           "organization": "consciousAI",
           "score": 13.31,
@@ -5923,7 +5933,7 @@
           }
         },
         {
-          "rank": 334,
+          "rank": 335,
           "model": "minishlab/M2V_base_glove_subword",
           "organization": "minishlab",
           "score": 12.97,
@@ -5933,7 +5943,7 @@
           }
         },
         {
-          "rank": 335,
+          "rank": 336,
           "model": "LanguageBind/LanguageBind_Omni",
           "organization": "LanguageBind",
           "score": 12.79,
@@ -5943,7 +5953,7 @@
           }
         },
         {
-          "rank": 336,
+          "rank": 337,
           "model": "minishlab/M2V_base_glove",
           "organization": "minishlab",
           "score": 12.45,
@@ -5953,7 +5963,7 @@
           }
         },
         {
-          "rank": 337,
+          "rank": 338,
           "model": "minishlab/M2V_base_output",
           "organization": "minishlab",
           "score": 12.19,
@@ -5963,7 +5973,7 @@
           }
         },
         {
-          "rank": 338,
+          "rank": 339,
           "model": "silma-ai/silma-embeddding-matryoshka-v0.1",
           "organization": "silma-ai",
           "score": 12.16,
@@ -5973,7 +5983,7 @@
           }
         },
         {
-          "rank": 339,
+          "rank": 340,
           "model": "openai/clip-vit-base-patch32",
           "organization": "openai",
           "score": 11.31,
@@ -5983,7 +5993,7 @@
           }
         },
         {
-          "rank": 340,
+          "rank": 341,
           "model": "m3hrdadfi/roberta-zwnj-wnli-mean-tokens",
           "organization": "m3hrdadfi",
           "score": 11.11,
@@ -5993,7 +6003,7 @@
           }
         },
         {
-          "rank": 341,
+          "rank": 342,
           "model": "m3hrdadfi/bert-zwnj-wnli-mean-tokens",
           "organization": "m3hrdadfi",
           "score": 11.04,
@@ -6003,7 +6013,7 @@
           }
         },
         {
-          "rank": 342,
+          "rank": 343,
           "model": "PartAI/TookaBERT-Base",
           "organization": "PartAI",
           "score": 10.97,
@@ -6013,7 +6023,7 @@
           }
         },
         {
-          "rank": 343,
+          "rank": 344,
           "model": "HooshvareLab/bert-base-parsbert-uncased",
           "organization": "HooshvareLab",
           "score": 10.72,
@@ -6023,7 +6033,7 @@
           }
         },
         {
-          "rank": 344,
+          "rank": 345,
           "model": "minishlab/potion-base-2M",
           "organization": "minishlab",
           "score": 10.68,
@@ -6033,7 +6043,7 @@
           }
         },
         {
-          "rank": 345,
+          "rank": 346,
           "model": "izhx/udever-bloom-3b",
           "organization": "izhx",
           "score": 10.28,
@@ -6043,7 +6053,7 @@
           }
         },
         {
-          "rank": 346,
+          "rank": 347,
           "model": "myrkur/sentence-transformer-parsbert-fa",
           "organization": "myrkur",
           "score": 9.88,
@@ -6053,7 +6063,7 @@
           }
         },
         {
-          "rank": 347,
+          "rank": 348,
           "model": "Omartificial-Intelligence-Space/Arabert-all-nli-triplet-Matryoshka",
           "organization": "Omartificial-Intelligence-Space",
           "score": 9.7,
@@ -6063,7 +6073,7 @@
           }
         },
         {
-          "rank": 348,
+          "rank": 349,
           "model": "cointegrated/rubert-tiny2",
           "organization": "cointegrated",
           "score": 7.92,
@@ -6073,7 +6083,7 @@
           }
         },
         {
-          "rank": 349,
+          "rank": 350,
           "model": "Omartificial-Intelligence-Space/Arabic-mpnet-base-all-nli-triplet",
           "organization": "Omartificial-Intelligence-Space",
           "score": 7.75,
@@ -6083,7 +6093,7 @@
           }
         },
         {
-          "rank": 350,
+          "rank": 351,
           "model": "Jaume/gemma-2b-embeddings",
           "organization": "Jaume",
           "score": 6.75,
@@ -6093,7 +6103,7 @@
           }
         },
         {
-          "rank": 351,
+          "rank": 352,
           "model": "DeepPavlov/rubert-base-cased-sentence",
           "organization": "DeepPavlov",
           "score": 6.27,
@@ -6103,7 +6113,7 @@
           }
         },
         {
-          "rank": 352,
+          "rank": 353,
           "model": "Omartificial-Intelligence-Space/Marbert-all-nli-triplet-Matryoshka",
           "organization": "Omartificial-Intelligence-Space",
           "score": 6.08,
@@ -6113,7 +6123,7 @@
           }
         },
         {
-          "rank": 353,
+          "rank": 354,
           "model": "cointegrated/rubert-tiny",
           "organization": "cointegrated",
           "score": 4.95,
@@ -6123,7 +6133,7 @@
           }
         },
         {
-          "rank": 354,
+          "rank": 355,
           "model": "izhx/udever-bloom-560m",
           "organization": "izhx",
           "score": 4.94,
@@ -6133,7 +6143,7 @@
           }
         },
         {
-          "rank": 355,
+          "rank": 356,
           "model": "Salesforce/blip-image-captioning-large",
           "organization": "Salesforce",
           "score": 4.81,
@@ -6143,7 +6153,7 @@
           }
         },
         {
-          "rank": 356,
+          "rank": 357,
           "model": "ai-forever/sbert_large_mt_nlu_ru",
           "organization": "ai-forever",
           "score": 4.48,
@@ -6153,7 +6163,7 @@
           }
         },
         {
-          "rank": 357,
+          "rank": 358,
           "model": "jinaai/jina-embeddings-v2-small-en",
           "organization": "jinaai",
           "score": 4.18,
@@ -6163,7 +6173,7 @@
           }
         },
         {
-          "rank": 358,
+          "rank": 359,
           "model": "Salesforce/blip-image-captioning-base",
           "organization": "Salesforce",
           "score": 4.18,
@@ -6173,7 +6183,7 @@
           }
         },
         {
-          "rank": 359,
+          "rank": 360,
           "model": "Qwen/Qwen2.5-Omni-3B",
           "organization": "Qwen",
           "score": 4.16,
@@ -6183,7 +6193,7 @@
           }
         },
         {
-          "rank": 360,
+          "rank": 361,
           "model": "DeepPavlov/distilrubert-small-cased-conversational",
           "organization": "DeepPavlov",
           "score": 4.15,
@@ -6193,7 +6203,7 @@
           }
         },
         {
-          "rank": 361,
+          "rank": 362,
           "model": "DeepPavlov/rubert-base-cased",
           "organization": "DeepPavlov",
           "score": 3.78,
@@ -6203,7 +6213,7 @@
           }
         },
         {
-          "rank": 362,
+          "rank": 363,
           "model": "malenia1/ternary-weight-embedding",
           "organization": "malenia1",
           "score": 3.76,
@@ -6213,7 +6223,7 @@
           }
         },
         {
-          "rank": 363,
+          "rank": 364,
           "model": "jinaai/jina-embeddings-v2-base-en",
           "organization": "jinaai",
           "score": 3.61,
@@ -6223,7 +6233,7 @@
           }
         },
         {
-          "rank": 364,
+          "rank": 365,
           "model": "ai-forever/sbert_large_nlu_ru",
           "organization": "ai-forever",
           "score": 3.47,
@@ -6233,7 +6243,7 @@
           }
         },
         {
-          "rank": 365,
+          "rank": 366,
           "model": "laion/larger_clap_general",
           "organization": "laion",
           "score": 3.43,
@@ -6243,7 +6253,7 @@
           }
         },
         {
-          "rank": 366,
+          "rank": 367,
           "model": "Qwen/Qwen2-Audio-7B",
           "organization": "Qwen",
           "score": 3.28,
@@ -6253,7 +6263,7 @@
           }
         },
         {
-          "rank": 367,
+          "rank": 368,
           "model": "laion/larger_clap_music_and_speech",
           "organization": "laion",
           "score": 3.26,
@@ -6263,7 +6273,7 @@
           }
         },
         {
-          "rank": 368,
+          "rank": 369,
           "model": "laion/clap-htsat-unfused",
           "organization": "laion",
           "score": 3.25,
@@ -6273,7 +6283,7 @@
           }
         },
         {
-          "rank": 369,
+          "rank": 370,
           "model": "microsoft/msclap-2023",
           "organization": "microsoft",
           "score": 3.22,
@@ -6283,7 +6293,7 @@
           }
         },
         {
-          "rank": 370,
+          "rank": 371,
           "model": "Qwen/Qwen2.5-Omni-7B",
           "organization": "Qwen",
           "score": 3.19,
@@ -6293,7 +6303,7 @@
           }
         },
         {
-          "rank": 371,
+          "rank": 372,
           "model": "laion/clap-htsat-fused",
           "organization": "laion",
           "score": 3.09,
@@ -6303,7 +6313,7 @@
           }
         },
         {
-          "rank": 372,
+          "rank": 373,
           "model": "microsoft/msclap-2022",
           "organization": "microsoft",
           "score": 3.01,
@@ -6313,7 +6323,7 @@
           }
         },
         {
-          "rank": 373,
+          "rank": 374,
           "model": "microsoft/speecht5_multimodal",
           "organization": "microsoft",
           "score": 2.56,
@@ -6323,7 +6333,7 @@
           }
         },
         {
-          "rank": 374,
+          "rank": 375,
           "model": "OpenMuQ/MuQ-MuLan-large",
           "organization": "OpenMuQ",
           "score": 2.45,
@@ -6333,7 +6343,7 @@
           }
         },
         {
-          "rank": 375,
+          "rank": 376,
           "model": "deepvk/deberta-v1-base",
           "organization": "deepvk",
           "score": 2.44,
@@ -6343,7 +6353,7 @@
           }
         },
         {
-          "rank": 376,
+          "rank": 377,
           "model": "lyrebird/wav2clip",
           "organization": "lyrebird",
           "score": 2.22,
@@ -6353,7 +6363,7 @@
           }
         },
         {
-          "rank": 377,
+          "rank": 378,
           "model": "laion/larger_clap_music",
           "organization": "laion",
           "score": 2.07,
@@ -6363,7 +6373,7 @@
           }
         },
         {
-          "rank": 378,
+          "rank": 379,
           "model": "mteb/baseline-random-encoder",
           "organization": "mteb",
           "score": 0.91,
@@ -7004,7 +7014,7 @@
             "improvability_pct": 17.61,
             "type": "Neural Network",
             "hardware": "GPU",
-            "verified": false
+            "verified": true
           }
         },
         {
@@ -8612,8 +8622,8 @@
       "source_name": "VBench Leaderboard",
       "source_url": "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard",
       "metric": "Total Score (%)",
-      "as_of": "2026-10-19",
-      "notes": "来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-10-19。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 74 行（榜单全表 74 行）。",
+      "as_of": "2026-12-02",
+      "notes": "来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-12-02。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 75 行（榜单全表 75 行）。",
       "rows": [
         {
           "rank": 1,
@@ -8631,6 +8641,20 @@
         },
         {
           "rank": 2,
+          "model": "LakeMeow",
+          "organization": "User Upload",
+          "score": 89.71,
+          "extra": {
+            "certification": "🥈 Silver",
+            "sampled_by": "User Upload",
+            "evaluated_by": "VBench Team",
+            "date": "2026-12-02",
+            "quality_score": "89.42%",
+            "semantic_score": "90.88%"
+          }
+        },
+        {
+          "rank": 3,
           "model": "Vivy-R-Vision-3B",
           "organization": "User Upload",
           "score": 89.69,
@@ -8644,7 +8668,7 @@
           }
         },
         {
-          "rank": 3,
+          "rank": 4,
           "model": "IPOW",
           "organization": "IPOW",
           "score": 88.26,
@@ -8658,7 +8682,7 @@
           }
         },
         {
-          "rank": 4,
+          "rank": 5,
           "model": "Vidu Q1 (2025-04-17)",
           "organization": "ShengShu Team",
           "score": 87.41,
@@ -8672,7 +8696,7 @@
           }
         },
         {
-          "rank": 5,
+          "rank": 6,
           "model": "IPOC (2025-04-14)",
           "organization": "IPOC Team",
           "score": 86.57,
@@ -8686,7 +8710,7 @@
           }
         },
         {
-          "rank": 6,
+          "rank": 7,
           "model": "JT3.5",
           "organization": "JiuTianCV",
           "score": 86.47,
@@ -8700,7 +8724,7 @@
           }
         },
         {
-          "rank": 7,
+          "rank": 8,
           "model": "Wan2.1 (2025-02-24)",
           "organization": "Wan Team",
           "score": 86.22,
@@ -8714,7 +8738,7 @@
           }
         },
         {
-          "rank": 8,
+          "rank": 9,
           "model": "IPOC",
           "organization": "IPOC Team",
           "score": 85.71,
@@ -8728,7 +8752,7 @@
           }
         },
         {
-          "rank": 9,
+          "rank": 10,
           "model": "MiracleVision V5",
           "organization": "MVV Team",
           "score": 85.23,
@@ -8742,7 +8766,7 @@
           }
         },
         {
-          "rank": 10,
+          "rank": 11,
           "model": "Veo 3",
           "organization": "VBench Team",
           "score": 85.06,
@@ -8756,7 +8780,7 @@
           }
         },
         {
-          "rank": 11,
+          "rank": 12,
           "model": "LanDiff",
           "organization": "LanDiff Team",
           "score": 84.87,
@@ -8770,7 +8794,7 @@
           }
         },
         {
-          "rank": 12,
+          "rank": 13,
           "model": "Wan2.1",
           "organization": "Wan Team",
           "score": 84.7,
@@ -8784,7 +8808,7 @@
           }
         },
         {
-          "rank": 13,
+          "rank": 14,
           "model": "Open-Sora-2.0 (2025-03-18)",
           "organization": "Open-Sora Team",
           "score": 84.34,
@@ -8798,7 +8822,7 @@
           }
         },
         {
-          "rank": 14,
+          "rank": 15,
           "model": "Sora",
           "organization": "VBench Team",
           "score": 84.28,
@@ -8812,7 +8836,7 @@
           }
         },
         {
-          "rank": 15,
+          "rank": 16,
           "model": "CausVid(2025-01-02 5s)",
           "organization": "CausVid Team",
           "score": 84.27,
@@ -8826,7 +8850,7 @@
           }
         },
         {
-          "rank": 16,
+          "rank": 17,
           "model": "Wan2.1-T2V-1.3B",
           "organization": "Wan Team",
           "score": 84.26,
@@ -8840,7 +8864,7 @@
           }
         },
         {
-          "rank": 17,
+          "rank": 18,
           "model": "Wan2.2-T2V-A14B (Qwen prompt-optimized)",
           "organization": "VBench Team",
           "score": 84.23,
@@ -8854,7 +8878,7 @@
           }
         },
         {
-          "rank": 18,
+          "rank": 19,
           "model": "CausVid",
           "organization": "CausVid Team",
           "score": 83.88,
@@ -8868,7 +8892,7 @@
           }
         },
         {
-          "rank": 19,
+          "rank": 20,
           "model": "Wan2.1-T2V-14B",
           "organization": "VBench Team",
           "score": 83.69,
@@ -8882,7 +8906,7 @@
           }
         },
         {
-          "rank": 20,
+          "rank": 21,
           "model": "Luma",
           "organization": "VBench Team",
           "score": 83.61,
@@ -8896,7 +8920,7 @@
           }
         },
         {
-          "rank": 21,
+          "rank": 22,
           "model": "Hunyuan Video (2025-05-22)",
           "organization": "VBench Team",
           "score": 83.43,
@@ -8910,7 +8934,7 @@
           }
         },
         {
-          "rank": 22,
+          "rank": 23,
           "model": "EasyAnimateV5.1",
           "organization": "EasyAnimate Team",
           "score": 83.42,
@@ -8924,7 +8948,7 @@
           }
         },
         {
-          "rank": 23,
+          "rank": 24,
           "model": "MiniMax-Video-01",
           "organization": "VBench Team",
           "score": 83.41,
@@ -8938,7 +8962,7 @@
           }
         },
         {
-          "rank": 24,
+          "rank": 25,
           "model": "Kling 1.6",
           "organization": "VBench Team",
           "score": 83.4,
@@ -8952,7 +8976,7 @@
           }
         },
         {
-          "rank": 25,
+          "rank": 26,
           "model": "STIV (Apple)",
           "organization": "Apple Team",
           "score": 83.35,
@@ -8966,7 +8990,7 @@
           }
         },
         {
-          "rank": 26,
+          "rank": 27,
           "model": "Wan2.1-T2V-1.3B (2025-05-03)",
           "organization": "VBench Team",
           "score": 83.31,
@@ -8980,7 +9004,7 @@
           }
         },
         {
-          "rank": 27,
+          "rank": 28,
           "model": "AccVideo",
           "organization": "AccVideo Team",
           "score": 83.28,
@@ -8994,7 +9018,7 @@
           }
         },
         {
-          "rank": 28,
+          "rank": 29,
           "model": "HunyuanVideo (Open-Source Version)",
           "organization": "VBench Team",
           "score": 83.24,
@@ -9008,7 +9032,7 @@
           }
         },
         {
-          "rank": 29,
+          "rank": 30,
           "model": "Wan2.2-T2V-A14B (w/o prompt-optimized)",
           "organization": "VBench Team",
           "score": 82.61,
@@ -9022,7 +9046,7 @@
           }
         },
         {
-          "rank": 30,
+          "rank": 31,
           "model": "Gen-3 (2024-07)",
           "organization": "VBench Team",
           "score": 82.32,
@@ -9036,7 +9060,7 @@
           }
         },
         {
-          "rank": 31,
+          "rank": 32,
           "model": "Vchitect-2.0 (VEnhancer)",
           "organization": "VBench Team",
           "score": 82.24,
@@ -9050,7 +9074,7 @@
           }
         },
         {
-          "rank": 32,
+          "rank": 33,
           "model": "CogVideoX1.5-5B (5s SAT prompt-optimized)",
           "organization": "VBench Team",
           "score": 82.17,
@@ -9064,7 +9088,7 @@
           }
         },
         {
-          "rank": 33,
+          "rank": 34,
           "model": "CogVideoX1.5-5B",
           "organization": "VBench Team",
           "score": 82.01,
@@ -9078,7 +9102,7 @@
           }
         },
         {
-          "rank": 34,
+          "rank": 35,
           "model": "Jimeng",
           "organization": "VBench Team",
           "score": 81.97,
@@ -9092,7 +9116,7 @@
           }
         },
         {
-          "rank": 35,
+          "rank": 36,
           "model": "RepVideo",
           "organization": "VBench Team",
           "score": 81.94,
@@ -9106,7 +9130,7 @@
           }
         },
         {
-          "rank": 36,
+          "rank": 37,
           "model": "CogVideoX-5B (Diffusers)",
           "organization": "VBench Team",
           "score": 81.91,
@@ -9120,7 +9144,7 @@
           }
         },
         {
-          "rank": 37,
+          "rank": 38,
           "model": "Vidu",
           "organization": "VBench Team",
           "score": 81.89,
@@ -9134,7 +9158,7 @@
           }
         },
         {
-          "rank": 38,
+          "rank": 39,
           "model": "Kling (2024-07 high-performance mode)",
           "organization": "VBench Team",
           "score": 81.85,
@@ -9148,7 +9172,7 @@
           }
         },
         {
-          "rank": 39,
+          "rank": 40,
           "model": "Step-Video-T2V",
           "organization": "VBench Team",
           "score": 81.83,
@@ -9162,7 +9186,7 @@
           }
         },
         {
-          "rank": 40,
+          "rank": 41,
           "model": "MAGI-T2V-24B-distill",
           "organization": "VBench Team",
           "score": 81.83,
@@ -9176,7 +9200,7 @@
           }
         },
         {
-          "rank": 41,
+          "rank": 42,
           "model": "Open-Sora-2.0",
           "organization": "Open-Sora Team",
           "score": 81.71,
@@ -9190,7 +9214,7 @@
           }
         },
         {
-          "rank": 42,
+          "rank": 43,
           "model": "CogVideoX-5B (SAT prompt-optimized)",
           "organization": "VBench Team",
           "score": 81.61,
@@ -9204,7 +9228,7 @@
           }
         },
         {
-          "rank": 43,
+          "rank": 44,
           "model": "Vchitect-2.0-2B",
           "organization": "VBench Team",
           "score": 81.57,
@@ -9218,7 +9242,7 @@
           }
         },
         {
-          "rank": 44,
+          "rank": 45,
           "model": "CogVideoX-2B (Diffusers)",
           "organization": "VBench Team",
           "score": 81.55,
@@ -9232,7 +9256,7 @@
           }
         },
         {
-          "rank": 45,
+          "rank": 46,
           "model": "CogVideoX-2B (SAT prompt-optimized)",
           "organization": "VBench Team",
           "score": 80.91,
@@ -9246,7 +9270,7 @@
           }
         },
         {
-          "rank": 46,
+          "rank": 47,
           "model": "Pika-1.0 (2024-06)",
           "organization": "VBench Team",
           "score": 80.69,
@@ -9260,7 +9284,7 @@
           }
         },
         {
-          "rank": 47,
+          "rank": 48,
           "model": "Gen-2 (2023-12)",
           "organization": "VBench Team",
           "score": 80.58,
@@ -9274,7 +9298,7 @@
           }
         },
         {
-          "rank": 48,
+          "rank": 49,
           "model": "VideoCrafter-2.0",
           "organization": "VBench Team",
           "score": 80.44,
@@ -9288,7 +9312,7 @@
           }
         },
         {
-          "rank": 49,
+          "rank": 50,
           "model": "Pika Beta (2023-12)",
           "organization": "VBench Team",
           "score": 80.4,
@@ -9302,7 +9326,7 @@
           }
         },
         {
-          "rank": 50,
+          "rank": 51,
           "model": "AnimateDiff-V2",
           "organization": "VBench Team",
           "score": 80.27,
@@ -9316,7 +9340,7 @@
           }
         },
         {
-          "rank": 51,
+          "rank": 52,
           "model": "Mochi-1",
           "organization": "VBench Team",
           "score": 80.13,
@@ -9330,7 +9354,7 @@
           }
         },
         {
-          "rank": 52,
+          "rank": 53,
           "model": "LTX-Video (5s 768×512)",
           "organization": "VBench Team",
           "score": 80.0,
@@ -9344,7 +9368,7 @@
           }
         },
         {
-          "rank": 53,
+          "rank": 54,
           "model": "OpenSora V1.2 (8s)",
           "organization": "VBench Team",
           "score": 79.76,
@@ -9358,7 +9382,7 @@
           }
         },
         {
-          "rank": 54,
+          "rank": 55,
           "model": "VideoCrafter-1.0",
           "organization": "VBench Team",
           "score": 79.72,
@@ -9372,7 +9396,7 @@
           }
         },
         {
-          "rank": 55,
+          "rank": 56,
           "model": "AnimateLCM",
           "organization": "VBench Team",
           "score": 79.42,
@@ -9386,7 +9410,7 @@
           }
         },
         {
-          "rank": 56,
+          "rank": 57,
           "model": "LTX-2 (Diffusers) (w/o prompt-optimized)",
           "organization": "VBench Team",
           "score": 79.35,
@@ -9400,7 +9424,7 @@
           }
         },
         {
-          "rank": 57,
+          "rank": 58,
           "model": "Show-1",
           "organization": "VBench Team",
           "score": 78.93,
@@ -9414,7 +9438,7 @@
           }
         },
         {
-          "rank": 58,
+          "rank": 59,
           "model": "OpenSoraPlan V1.1",
           "organization": "VBench Team",
           "score": 78.0,
@@ -9428,7 +9452,7 @@
           }
         },
         {
-          "rank": 59,
+          "rank": 60,
           "model": "MAGI-T2V-4.5B-distill",
           "organization": "VBench Team",
           "score": 77.92,
@@ -9442,7 +9466,7 @@
           }
         },
         {
-          "rank": 60,
+          "rank": 61,
           "model": "AnimateDiff-V1",
           "organization": "VBench Team",
           "score": 77.46,
@@ -9456,7 +9480,7 @@
           }
         },
         {
-          "rank": 61,
+          "rank": 62,
           "model": "HiGen",
           "organization": "VBench Team",
           "score": 77.34,
@@ -9470,7 +9494,7 @@
           }
         },
         {
-          "rank": 62,
+          "rank": 63,
           "model": "Latte-1",
           "organization": "VBench Team",
           "score": 77.29,
@@ -9484,7 +9508,7 @@
           }
         },
         {
-          "rank": 63,
+          "rank": 64,
           "model": "OpenSoraPlan V1.3",
           "organization": "VBench Team",
           "score": 77.23,
@@ -9498,7 +9522,7 @@
           }
         },
         {
-          "rank": 64,
+          "rank": 65,
           "model": "LaVie-Interpolation",
           "organization": "VBench Team",
           "score": 77.11,
@@ -9512,7 +9536,7 @@
           }
         },
         {
-          "rank": 65,
+          "rank": 66,
           "model": "LaVie",
           "organization": "VBench Team",
           "score": 77.08,
@@ -9526,7 +9550,7 @@
           }
         },
         {
-          "rank": 66,
+          "rank": 67,
           "model": "InstructVideo (ModelScope)",
           "organization": "VBench Team",
           "score": 76.61,
@@ -9540,7 +9564,7 @@
           }
         },
         {
-          "rank": 67,
+          "rank": 68,
           "model": "OpenSoraPlan V1.2",
           "organization": "VBench Team",
           "score": 75.98,
@@ -9554,7 +9578,7 @@
           }
         },
         {
-          "rank": 68,
+          "rank": 69,
           "model": "Open-Sora",
           "organization": "VBench Team",
           "score": 75.91,
@@ -9568,7 +9592,7 @@
           }
         },
         {
-          "rank": 69,
+          "rank": 70,
           "model": "ModelScope",
           "organization": "VBench Team",
           "score": 75.75,
@@ -9582,7 +9606,7 @@
           }
         },
         {
-          "rank": 70,
+          "rank": 71,
           "model": "OpenSora V1.1",
           "organization": "VBench Team",
           "score": 75.66,
@@ -9596,7 +9620,7 @@
           }
         },
         {
-          "rank": 71,
+          "rank": 72,
           "model": "TF-T2V",
           "organization": "VBench Team",
           "score": 75.38,
@@ -9610,7 +9634,7 @@
           }
         },
         {
-          "rank": 72,
+          "rank": 73,
           "model": "VideoCrafter-0.9",
           "organization": "VBench Team",
           "score": 73.02,
@@ -9624,7 +9648,7 @@
           }
         },
         {
-          "rank": 73,
+          "rank": 74,
           "model": "Mira",
           "organization": "VBench Team",
           "score": 71.87,
@@ -9638,7 +9662,7 @@
           }
         },
         {
-          "rank": 74,
+          "rank": 75,
           "model": "CogVideo",
           "organization": "VBench Team",
           "score": 67.01,

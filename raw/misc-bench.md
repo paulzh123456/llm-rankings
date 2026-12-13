@@ -1,7 +1,7 @@
 # misc-bench — 嵌入/检索与其他专项能力榜单 Top 30
 
 - group: `misc-bench`
-- 生成时间: 2026-11-29T16:36:11+08:00
+- 生成时间: 2026-12-08T13:54:15+08:00
 - 数据表数: 5；失败来源数: 7
 
 ## 总览
@@ -9,10 +9,10 @@
 | # | 表 ID | 类别 | 来源 | 指标 | 数据日期 | 行数 |
 |---|---|---|---|---|---|---|
 | 1 | `mteb_eng_mean` | 文本嵌入/检索（MTEB 英文任务均值） | [MTEB / MMTEB Leaderboard](https://huggingface.co/datasets/mteb/results) | Mean task score (0-100) | 2026-11-07 | 257 |
-| 2 | `mteb_retrieval_mean` | 文本检索（MTEB Retrieval 任务均值） | [MTEB / MMTEB Leaderboard](https://huggingface.co/datasets/mteb/results) | Mean retrieval score (0-100) | 2026-11-07 | 378 |
+| 2 | `mteb_retrieval_mean` | 文本检索（MTEB Retrieval 任务均值） | [MTEB / MMTEB Leaderboard](https://huggingface.co/datasets/mteb/results) | Mean retrieval score (0-100) | 2026-11-07 | 379 |
 | 3 | `tabarena_elo` | 表格机器学习（TabArena Elo） | [TabArena Leaderboard](https://huggingface.co/spaces/TabArena/leaderboard) | Elo (pairwise rating) | 2026-11-06 | 114 |
 | 4 | `opennli_overall` | 自然语言推理 NLI（OpenNLI 综合 skill 分） | [OpenNLI Leaderboard](https://huggingface.co/spaces/dleemiller/open-nli-leaderboard) | Skill score (calibrated, 0-100) | 2026-11-18 | 56 |
-| 5 | `vbench_t2v_total` | 视频生成（VBench 文生视频总分） | [VBench Leaderboard](https://huggingface.co/spaces/Vchitect/VBench_Leaderboard) | Total Score (%) | 2026-10-19 | 74 |
+| 5 | `vbench_t2v_total` | 视频生成（VBench 文生视频总分） | [VBench Leaderboard](https://huggingface.co/spaces/Vchitect/VBench_Leaderboard) | Total Score (%) | 2026-12-02 | 75 |
 
 ## 1. 文本嵌入/检索（MTEB 英文任务均值）
 
@@ -21,7 +21,7 @@
 - **指标**: Mean task score (0-100)
 - **数据日期 (as_of)**: 2026-11-07
 - **行数**: 257
-- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1020 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。
+- **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results（8,926,278 行，10 列），经 datasets-server parquet 端点下载 4 个分片后合并。筛选条件：is_public==True 且 score 非空；**剔除速度类任务**（task_name 匹配 GPU/CPU/Speed/Throughput，如 GPUSpeedTask、CPUSpeedTask）——这些任务的 score 是吞吐量(最高约 76860)而非 0–1 质量分，若不剔除会主导均值；并进一步只保留 score 落在 [-0.5, 1.5] 内的记录（剔除越界的非质量指标）。语言过滤：task 的语言列表中包含 'eng-Latn'（英文任务）。算法：对每个模型，取该模型在全部英文任务上的 score 求算术平均（每个 task_name 一行，按 task_name 去重后取均值）；要求该模型覆盖 ≥100 个不同英文任务才进入排名。共 1026 个英文任务参与。分值为 0–100 折算（原始均值 ×100）。注意：这是本任务自算的聚合口径，非 MTEB 官方榜单页面数值，与官网 MMTEB/English v2 分栏不保证逐一一致。列 organization 由 model_name 的命名空间推导。
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
@@ -289,7 +289,7 @@
 - **来源**: [MTEB / MMTEB Leaderboard](https://huggingface.co/datasets/mteb/results)
 - **指标**: Mean retrieval score (0-100)
 - **数据日期 (as_of)**: 2026-11-07
-- **行数**: 378
+- **行数**: 379
 - **口径说明**: 聚合口径（可复现）：数据源 dataset mteb/results 全量 8,926,278 行；筛选 is_public==True 且 score 非空、**剔除速度类任务**（GPU/CPU/Speed/Throughput）并只保留 score∈[-0.5,1.5]，且 task_name 含 'Retrieval'（检索类任务，覆盖全部语言）；算法：对每个模型在全部检索任务上的 score 求算术平均（按 task_name 去重），要求覆盖 ≥20 个不同检索任务才进入排名；共 479 个检索任务参与。分值为 0–100 折算（原始均值 ×100）。本表为自算聚合口径，非 MTEB 官方页面数值。注：另有『多语言任务（language 字段 >1 种语言）』切片，但该切片以语言识别类任务（NordicLangClassification / IndicLangClassification 等）为绝对主体，不构成有意义的检索能力排名，故未单独出表。
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
@@ -425,253 +425,254 @@
 | 129 | topk-io/topk-embed-v1-xsmall | topk-io | 60.17 | n_tasks=26; scope=Retrieval tasks (all languages) |
 | 130 | VLM2Vec/VLM2Vec-V2.0 | VLM2Vec | 60.13 | n_tasks=24; scope=Retrieval tasks (all languages) |
 | 131 | google/text-embedding-005 | google | 60.11 | n_tasks=29; scope=Retrieval tasks (all languages) |
-| 132 | codefuse-ai/F2LLM-v2-160M | codefuse-ai | 59.91 | n_tasks=137; scope=Retrieval tasks (all languages) |
-| 133 | VAGOsolutions/SauerkrautLM-ColQwen3-2b-v0.1 | VAGOsolutions | 59.62 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 134 | IEITYuan/Yuan-embedding-2.0-en | IEITYuan | 59.58 | n_tasks=67; scope=Retrieval tasks (all languages) |
-| 135 | Alibaba-NLP/gte-Qwen1.5-7B-instruct | Alibaba-NLP | 59.44 | n_tasks=63; scope=Retrieval tasks (all languages) |
-| 136 | ibm-granite/granite-embedding-278m-multilingual | ibm-granite | 59.34 | n_tasks=77; scope=Retrieval tasks (all languages) |
-| 137 | facebook/pe-av-large | facebook | 58.31 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 138 | BidirLM/BidirLM-270M-Embedding | BidirLM | 57.98 | n_tasks=31; scope=Retrieval tasks (all languages) |
-| 139 | vidore/colpali-v1.2 | vidore | 57.64 | n_tasks=56; scope=Retrieval tasks (all languages) |
-| 140 | Haon-Chen/e5-omni-3B | Haon-Chen | 57.35 | n_tasks=105; scope=Retrieval tasks (all languages) |
-| 141 | Qwen/Qwen3-VL-Embedding-2B | Qwen | 57.33 | n_tasks=46; scope=Retrieval tasks (all languages) |
-| 142 | encord-team/ebind-audio-vision | encord-team | 57.2 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 143 | NovaSearch/stella_en_1.5B_v5 | NovaSearch | 57.02 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 144 | mongodb/voyage-multimodal-3 | mongodb | 56.86 | n_tasks=110; scope=Retrieval tasks (all languages) |
-| 145 | HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1 | HIT-TMG | 56.78 | n_tasks=75; scope=Retrieval tasks (all languages) |
-| 146 | HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v2 | HIT-TMG | 56.43 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 147 | intfloat/multilingual-e5-small | intfloat | 56.07 | n_tasks=220; scope=Retrieval tasks (all languages) |
-| 148 | Alibaba-NLP/gme-Qwen2-VL-7B-Instruct | Alibaba-NLP | 56.03 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 149 | infgrad/Jasper-Token-Compression-600M | infgrad | 55.82 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 150 | eagerworks/eager-embed-v1 | eagerworks | 55.8 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 151 | facebook/pe-av-base | facebook | 55.55 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 152 | HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5 | HIT-TMG | 55.53 | n_tasks=35; scope=Retrieval tasks (all languages) |
-| 153 | openai/text-embedding-3-small | openai | 55.16 | n_tasks=76; scope=Retrieval tasks (all languages) |
-| 154 | athrael-soju/ColUltraVBERT | athrael-soju | 54.71 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 155 | vidore/colpali-v1.3 | vidore | 54.61 | n_tasks=73; scope=Retrieval tasks (all languages) |
-| 156 | VAGOsolutions/SauerkrautLM-ColQwen3-1.7b-Turbo-v0.1 | VAGOsolutions | 54.46 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 157 | ibm-granite/granite-embedding-97m-multilingual-r2 | ibm-granite | 54.33 | n_tasks=81; scope=Retrieval tasks (all languages) |
-| 158 | facebook/pe-av-small | facebook | 54.25 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 159 | ibm-granite/granite-embedding-107m-multilingual | ibm-granite | 54.23 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 160 | Omartificial-Intelligence-Space/Arabic-labse-Matryoshka | Omartificial-Intelligence-Space | 53.76 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 161 | BAAI/bge-m3-unsupervised | BAAI | 53.74 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 162 | nanovdr/NanoVDR-S-Multi | nanovdr | 53.48 | n_tasks=64; scope=Retrieval tasks (all languages) |
-| 163 | DataScience-UIBK/uibk-embedding-v1 | DataScience-UIBK | 53.31 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 164 | vidore/colqwen2-v1.0 | vidore | 52.87 | n_tasks=23; scope=Retrieval tasks (all languages) |
-| 165 | Alibaba-NLP/gme-Qwen2-VL-2B-Instruct | Alibaba-NLP | 52.87 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 166 | ibm-granite/granite-embedding-english-r2 | ibm-granite | 52.63 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 167 | codefuse-ai/F2LLM-v2-80M | codefuse-ai | 52.32 | n_tasks=204; scope=Retrieval tasks (all languages) |
-| 168 | KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5 | KaLM-Embedding | 52.06 | n_tasks=65; scope=Retrieval tasks (all languages) |
-| 169 | Hcompany/NeoMME-800M-Retriever | Hcompany | 51.94 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 170 | royokong/e5-v | royokong | 51.87 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 171 | ibm-granite/granite-embedding-small-english-r2 | ibm-granite | 51.75 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 172 | openai/text-embedding-ada-002 | openai | 51.29 | n_tasks=29; scope=Retrieval tasks (all languages) |
-| 173 | w601sxs/b1ade-embed | w601sxs | 50.98 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 174 | mongodb/voyage-large-2-instruct | mongodb | 50.83 | n_tasks=33; scope=Retrieval tasks (all languages) |
-| 175 | VAGOsolutions/SauerkrautLM-ColLFM2-450M-v0.1 | VAGOsolutions | 50.29 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 176 | Omartificial-Intelligence-Space/Arabic-all-nli-triplet-Matryoshka | Omartificial-Intelligence-Space | 50.23 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 177 | sentence-transformers/LaBSE | sentence-transformers | 49.31 | n_tasks=127; scope=Retrieval tasks (all languages) |
-| 178 | sentence-transformers/paraphrase-multilingual-mpnet-base-v2 | sentence-transformers | 49.0 | n_tasks=103; scope=Retrieval tasks (all languages) |
-| 179 | Tevatron/OmniEmbed-v0.1 | Tevatron | 48.33 | n_tasks=105; scope=Retrieval tasks (all languages) |
-| 180 | Hcompany/NeoMME-260M-Retriever | Hcompany | 48.29 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 181 | hotchpotch/bekko-static-embedding-v1 | hotchpotch | 47.75 | n_tasks=73; scope=Retrieval tasks (all languages) |
-| 182 | VAGOsolutions/SauerkrautLM-ColMinistral3-3b-v0.1 | VAGOsolutions | 47.58 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 183 | omarelshehy/arabic-english-sts-matryoshka | omarelshehy | 47.0 | n_tasks=63; scope=Retrieval tasks (all languages) |
-| 184 | RiverRider/motherlode-code-small-en-v0.1 | RiverRider | 46.77 | n_tasks=41; scope=Retrieval tasks (all languages) |
-| 185 | sentence-transformers/gtr-t5-large | sentence-transformers | 43.52 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 186 | mteb/baseline-bm25s-subword | mteb | 43.04 | n_tasks=33; scope=Retrieval tasks (all languages) |
-| 187 | Omartificial-Intelligence-Space/Arabic-MiniLM-L12-v2-all-nli-triplet | Omartificial-Intelligence-Space | 42.67 | n_tasks=66; scope=Retrieval tasks (all languages) |
-| 188 | Gameselo/STS-multilingual-mpnet-base-v2 | Gameselo | 42.2 | n_tasks=64; scope=Retrieval tasks (all languages) |
-| 189 | google/text-embedding-004 | google | 42.0 | n_tasks=29; scope=Retrieval tasks (all languages) |
-| 190 | minishlab/potion-base-32M | minishlab | 41.18 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 191 | MCINext/Hakim-unsup | MCINext | 41.16 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 192 | prdev/mini-gte | prdev | 41.15 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 193 | sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 | sentence-transformers | 40.91 | n_tasks=151; scope=Retrieval tasks (all languages) |
-| 194 | MongoDB/mdbr-leaf-mt | MongoDB | 40.45 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 195 | nvidia/omni-embed-nemotron-3b | nvidia | 40.36 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 196 | sentence-transformers/sentence-t5-large | sentence-transformers | 40.27 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 197 | McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised | McGill-NLP | 40.25 | n_tasks=56; scope=Retrieval tasks (all languages) |
-| 198 | VPLabs/SearchMap_Preview | VPLabs | 40.15 | n_tasks=37; scope=Retrieval tasks (all languages) |
-| 199 | deepvk/USER-bge-m3 | deepvk | 39.57 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 200 | microsoft/xclip-large-patch14 | microsoft | 39.47 | n_tasks=24; scope=Retrieval tasks (all languages) |
-| 201 | MCINext/Hakim | MCINext | 39.15 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 202 | athrael-soju/BiUltraVBERT | athrael-soju | 38.82 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 203 | PartAI/Tooka-SBERT-V2-Large | PartAI | 38.72 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 204 | mteb/baseline-bm25s | mteb | 38.68 | n_tasks=212; scope=Retrieval tasks (all languages) |
-| 205 | yibinlei/LENS-d8000 | yibinlei | 38.2 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 206 | PartAI/Tooka-SBERT-V2-Small | PartAI | 37.86 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 207 | yibinlei/LENS-d4000 | yibinlei | 37.32 | n_tasks=22; scope=Retrieval tasks (all languages) |
-| 208 | minishlab/potion-multilingual-128M | minishlab | 37.15 | n_tasks=204; scope=Retrieval tasks (all languages) |
-| 209 | sentence-transformers/sentence-t5-base | sentence-transformers | 37.15 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 210 | sentence-transformers/static-similarity-mrl-multilingual-v1 | sentence-transformers | 36.93 | n_tasks=206; scope=Retrieval tasks (all languages) |
-| 211 | MCINext/Hakim-small | MCINext | 36.89 | n_tasks=27; scope=Retrieval tasks (all languages) |
-| 212 | Cohere/Cohere-embed-english-v3.0 | Cohere | 35.72 | n_tasks=66; scope=Retrieval tasks (all languages) |
-| 213 | BAAI/bge-base-en | BAAI | 35.12 | n_tasks=30; scope=Retrieval tasks (all languages) |
-| 214 | manu/sentence_croissant_alpha_v0.3 | manu | 35.06 | n_tasks=59; scope=Retrieval tasks (all languages) |
-| 215 | manu/sentence_croissant_alpha_v0.4 | manu | 34.93 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 216 | NovaSearch/stella_en_400M_v5 | NovaSearch | 34.63 | n_tasks=67; scope=Retrieval tasks (all languages) |
-| 217 | intfloat/e5-large-v2 | intfloat | 34.55 | n_tasks=84; scope=Retrieval tasks (all languages) |
-| 218 | BAAI/bge-visualized-m3 | BAAI | 34.5 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 219 | microsoft/xclip-base-patch16 | microsoft | 33.98 | n_tasks=24; scope=Retrieval tasks (all languages) |
-| 220 | manu/sentence_croissant_alpha_v0.2 | manu | 33.49 | n_tasks=57; scope=Retrieval tasks (all languages) |
-| 221 | manveertamber/cadet-embed-base-v1 | manveertamber | 33.37 | n_tasks=50; scope=Retrieval tasks (all languages) |
-| 222 | intfloat/e5-base-v2 | intfloat | 32.9 | n_tasks=94; scope=Retrieval tasks (all languages) |
-| 223 | google/siglip-large-patch16-256 | google | 32.82 | n_tasks=112; scope=Retrieval tasks (all languages) |
-| 224 | nomic-ai/nomic-embed-text-v1-unsupervised | nomic-ai | 32.62 | n_tasks=59; scope=Retrieval tasks (all languages) |
-| 225 | google/siglip-large-patch16-384 | google | 32.46 | n_tasks=120; scope=Retrieval tasks (all languages) |
-| 226 | Snowflake/snowflake-arctic-embed-l | Snowflake | 32.45 | n_tasks=77; scope=Retrieval tasks (all languages) |
-| 227 | Alibaba-NLP/gte-base-en-v1.5 | Alibaba-NLP | 32.44 | n_tasks=25; scope=Retrieval tasks (all languages) |
-| 228 | ibm-granite/granite-embedding-125m-english | ibm-granite | 32.4 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 229 | PartAI/Tooka-SBERT | PartAI | 32.38 | n_tasks=28; scope=Retrieval tasks (all languages) |
-| 230 | thenlper/gte-large | thenlper | 32.34 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 231 | microsoft/xclip-base-patch32 | microsoft | 31.63 | n_tasks=24; scope=Retrieval tasks (all languages) |
-| 232 | BAAI/bge-large-en-v1.5 | BAAI | 31.44 | n_tasks=130; scope=Retrieval tasks (all languages) |
-| 233 | intfloat/e5-large | intfloat | 31.33 | n_tasks=71; scope=Retrieval tasks (all languages) |
-| 234 | WhereIsAI/UAE-Large-V1 | WhereIsAI | 31.16 | n_tasks=78; scope=Retrieval tasks (all languages) |
-| 235 | BAAI/bge-large-en | BAAI | 30.93 | n_tasks=38; scope=Retrieval tasks (all languages) |
-| 236 | avsolatorio/GIST-large-Embedding-v0 | avsolatorio | 30.91 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 237 | BAAI/bge-base-en-v1.5 | BAAI | 30.83 | n_tasks=94; scope=Retrieval tasks (all languages) |
-| 238 | QuanSun/EVA02-CLIP-bigE-14-plus | QuanSun | 30.78 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 239 | Snowflake/snowflake-arctic-embed-m-long | Snowflake | 30.75 | n_tasks=49; scope=Retrieval tasks (all languages) |
-| 240 | google/siglip-so400m-patch14-384 | google | 30.68 | n_tasks=120; scope=Retrieval tasks (all languages) |
-| 241 | mixedbread-ai/mxbai-embed-large-v1 | mixedbread-ai | 30.45 | n_tasks=78; scope=Retrieval tasks (all languages) |
-| 242 | Snowflake/snowflake-arctic-embed-m | Snowflake | 30.39 | n_tasks=81; scope=Retrieval tasks (all languages) |
-| 243 | nomic-ai/nomic-embed-text-v1-ablated | nomic-ai | 30.39 | n_tasks=35; scope=Retrieval tasks (all languages) |
-| 244 | Cohere/Cohere-embed-english-light-v3.0 | Cohere | 30.25 | n_tasks=56; scope=Retrieval tasks (all languages) |
-| 245 | TIGER-Lab/VLM2Vec-Full | TIGER-Lab | 30.05 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 246 | thenlper/gte-base | thenlper | 30.03 | n_tasks=57; scope=Retrieval tasks (all languages) |
-| 247 | TIGER-Lab/VLM2Vec-LoRA | TIGER-Lab | 29.97 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 248 | laion/CLIP-ViT-bigG-14-laion2B-39B-b160k | laion | 29.78 | n_tasks=112; scope=Retrieval tasks (all languages) |
-| 249 | deepfile/embedder-100p | deepfile | 29.76 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 250 | google/siglip-base-patch16-512 | google | 29.5 | n_tasks=120; scope=Retrieval tasks (all languages) |
-| 251 | intfloat/e5-small-v2 | intfloat | 29.21 | n_tasks=83; scope=Retrieval tasks (all languages) |
-| 252 | QuanSun/EVA02-CLIP-bigE-14 | QuanSun | 29.12 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 253 | nomic-ai/nomic-embed-text-v1 | nomic-ai | 28.98 | n_tasks=61; scope=Retrieval tasks (all languages) |
-| 254 | intfloat/e5-base | intfloat | 28.94 | n_tasks=70; scope=Retrieval tasks (all languages) |
-| 255 | google/siglip-base-patch16-256-multilingual | google | 28.84 | n_tasks=120; scope=Retrieval tasks (all languages) |
-| 256 | avsolatorio/GIST-Embedding-v0 | avsolatorio | 28.83 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 257 | Snowflake/snowflake-arctic-embed-m-v1.5 | Snowflake | 28.48 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 258 | ibm-granite/granite-embedding-30m-english | ibm-granite | 28.17 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 259 | sdadas/mmlw-e5-large | sdadas | 28.16 | n_tasks=63; scope=Retrieval tasks (all languages) |
-| 260 | Snowflake/snowflake-arctic-embed-s | Snowflake | 27.96 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 261 | BAAI/bge-small-en-v1.5 | BAAI | 27.87 | n_tasks=101; scope=Retrieval tasks (all languages) |
-| 262 | Haon-Chen/speed-embedding-7b-instruct | Haon-Chen | 27.82 | n_tasks=50; scope=Retrieval tasks (all languages) |
-| 263 | vidore/colSmol-256M | vidore | 27.8 | n_tasks=30; scope=Retrieval tasks (all languages) |
-| 264 | sentence-transformers/static-retrieval-mrl-en-v1 | sentence-transformers | 27.77 | n_tasks=39; scope=Retrieval tasks (all languages) |
-| 265 | google/siglip-base-patch16-384 | google | 27.74 | n_tasks=120; scope=Retrieval tasks (all languages) |
-| 266 | thenlper/gte-small | thenlper | 27.57 | n_tasks=63; scope=Retrieval tasks (all languages) |
-| 267 | sentence-transformers/multi-qa-MiniLM-L6-cos-v1 | sentence-transformers | 27.46 | n_tasks=25; scope=Retrieval tasks (all languages) |
-| 268 | infgrad/stella-base-en-v2 | infgrad | 27.4 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 269 | dwzhu/e5-base-4k | dwzhu | 27.37 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 270 | sergeyzh/LaBSE-ru-turbo | sergeyzh | 26.93 | n_tasks=70; scope=Retrieval tasks (all languages) |
-| 271 | avsolatorio/NoInstruct-small-Embedding-v0 | avsolatorio | 26.91 | n_tasks=50; scope=Retrieval tasks (all languages) |
-| 272 | avsolatorio/GIST-small-Embedding-v0 | avsolatorio | 26.83 | n_tasks=96; scope=Retrieval tasks (all languages) |
-| 273 | laion/CLIP-ViT-H-14-laion2B-s32B-b79K | laion | 26.71 | n_tasks=112; scope=Retrieval tasks (all languages) |
-| 274 | intfloat/e5-small | intfloat | 26.62 | n_tasks=71; scope=Retrieval tasks (all languages) |
-| 275 | laion/CLIP-ViT-g-14-laion2B-s34B-b88K | laion | 26.55 | n_tasks=112; scope=Retrieval tasks (all languages) |
-| 276 | shibing624/text2vec-base-multilingual | shibing624 | 26.4 | n_tasks=72; scope=Retrieval tasks (all languages) |
-| 277 | jinaai/jina-embedding-b-en-v1 | jinaai | 26.04 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 278 | laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K | laion | 25.98 | n_tasks=112; scope=Retrieval tasks (all languages) |
-| 279 | nomic-ai/nomic-embed-text-v1.5 | nomic-ai | 25.95 | n_tasks=66; scope=Retrieval tasks (all languages) |
-| 280 | abhinand/MedEmbed-small-v0.1 | abhinand | 25.75 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 281 | QuanSun/EVA02-CLIP-L-14 | QuanSun | 25.74 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 282 | kakaobrain/align-base | kakaobrain | 25.22 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 283 | cointegrated/LaBSE-en-ru | cointegrated | 24.51 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 284 | laion/CLIP-ViT-L-14-laion2B-s32B-b82K | laion | 24.49 | n_tasks=112; scope=Retrieval tasks (all languages) |
-| 285 | Snowflake/snowflake-arctic-embed-xs | Snowflake | 24.22 | n_tasks=81; scope=Retrieval tasks (all languages) |
-| 286 | sdadas/mmlw-roberta-large | sdadas | 24.17 | n_tasks=65; scope=Retrieval tasks (all languages) |
-| 287 | google/siglip-base-patch16-256 | google | 24.15 | n_tasks=120; scope=Retrieval tasks (all languages) |
-| 288 | Mihaiii/Ivysaur | Mihaiii | 24.05 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 289 | bigscience/sgpt-bloom-7b1-msmarco | bigscience | 23.98 | n_tasks=57; scope=Retrieval tasks (all languages) |
-| 290 | sdadas/mmlw-e5-base | sdadas | 23.69 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 291 | sentence-transformers/all-mpnet-base-v2 | sentence-transformers | 23.56 | n_tasks=140; scope=Retrieval tasks (all languages) |
-| 292 | sentence-transformers/all-MiniLM-L12-v2 | sentence-transformers | 23.41 | n_tasks=100; scope=Retrieval tasks (all languages) |
-| 293 | google/siglip-base-patch16-224 | google | 22.89 | n_tasks=120; scope=Retrieval tasks (all languages) |
-| 294 | avsolatorio/GIST-all-MiniLM-L6-v2 | avsolatorio | 22.72 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 295 | ai-forever/ru-en-RoSBERTa | ai-forever | 22.65 | n_tasks=65; scope=Retrieval tasks (all languages) |
-| 296 | Salesforce/blip-itm-large-coco | Salesforce | 22.63 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 297 | laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K | laion | 22.41 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 298 | sdadas/mmlw-roberta-base | sdadas | 22.09 | n_tasks=65; scope=Retrieval tasks (all languages) |
-| 299 | Salesforce/blip-itm-large-flickr | Salesforce | 22.01 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 300 | jinaai/jina-embedding-s-en-v1 | jinaai | 21.99 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 301 | sdadas/mmlw-e5-small | sdadas | 21.52 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 302 | brahmairesearch/slx-v0.1 | brahmairesearch | 21.41 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 303 | QuanSun/EVA02-CLIP-B-16 | QuanSun | 21.41 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 304 | sentence-transformers/all-MiniLM-L6-v2 | sentence-transformers | 21.24 | n_tasks=106; scope=Retrieval tasks (all languages) |
-| 305 | laion/CLIP-ViT-B-16-DataComp.XL-s13B-b90K | laion | 21.18 | n_tasks=112; scope=Retrieval tasks (all languages) |
-| 306 | Salesforce/blip-itm-base-coco | Salesforce | 21.1 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 307 | openai/clip-vit-large-patch14 | openai | 21.09 | n_tasks=120; scope=Retrieval tasks (all languages) |
-| 308 | jinaai/jina-clip-v1 | jinaai | 20.89 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 309 | Mihaiii/gte-micro-v4 | Mihaiii | 20.32 | n_tasks=90; scope=Retrieval tasks (all languages) |
-| 310 | McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse | McGill-NLP | 20.16 | n_tasks=56; scope=Retrieval tasks (all languages) |
-| 311 | Mihaiii/Bulbasaur | Mihaiii | 19.82 | n_tasks=90; scope=Retrieval tasks (all languages) |
-| 312 | nomic-ai/nomic-embed-vision-v1.5 | nomic-ai | 19.19 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 313 | encord-team/ebind-full | encord-team | 18.55 | n_tasks=105; scope=Retrieval tasks (all languages) |
-| 314 | Salesforce/blip-itm-base-flickr | Salesforce | 18.24 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 315 | laion/CLIP-ViT-B-32-laion2B-s34B-b79K | laion | 17.84 | n_tasks=112; scope=Retrieval tasks (all languages) |
-| 316 | Salesforce/blip2-opt-2.7b | Salesforce | 17.6 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 317 | deepvk/USER-base | deepvk | 17.34 | n_tasks=60; scope=Retrieval tasks (all languages) |
-| 318 | BAAI/bge-visualized-base | BAAI | 17.07 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 319 | openai/clip-vit-base-patch16 | openai | 16.68 | n_tasks=121; scope=Retrieval tasks (all languages) |
-| 320 | Salesforce/blip2-opt-6.7b-coco | Salesforce | 16.66 | n_tasks=58; scope=Retrieval tasks (all languages) |
-| 321 | Mihaiii/Wartortle | Mihaiii | 16.36 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 322 | sbunlp/fabert | sbunlp | 16.33 | n_tasks=28; scope=Retrieval tasks (all languages) |
-| 323 | izhx/udever-bloom-1b1 | izhx | 15.91 | n_tasks=50; scope=Retrieval tasks (all languages) |
-| 324 | Mihaiii/Venusaur | Mihaiii | 15.05 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 325 | minishlab/potion-base-8M | minishlab | 15.01 | n_tasks=67; scope=Retrieval tasks (all languages) |
-| 326 | aari1995/German_Semantic_STS_V2 | aari1995 | 14.45 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 327 | izhx/udever-bloom-7b1 | izhx | 14.25 | n_tasks=41; scope=Retrieval tasks (all languages) |
-| 328 | sergeyzh/rubert-tiny-turbo | sergeyzh | 14.24 | n_tasks=70; scope=Retrieval tasks (all languages) |
-| 329 | Mihaiii/Squirtle | Mihaiii | 14.23 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 330 | Mihaiii/gte-micro | Mihaiii | 13.73 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 331 | facebook/SONAR | facebook | 13.48 | n_tasks=24; scope=Retrieval tasks (all languages) |
-| 332 | minishlab/potion-base-4M | minishlab | 13.44 | n_tasks=67; scope=Retrieval tasks (all languages) |
-| 333 | consciousAI/cai-lunaris-text-embeddings | consciousAI | 13.31 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 334 | minishlab/M2V_base_glove_subword | minishlab | 12.97 | n_tasks=67; scope=Retrieval tasks (all languages) |
-| 335 | LanguageBind/LanguageBind_Omni | LanguageBind | 12.79 | n_tasks=44; scope=Retrieval tasks (all languages) |
-| 336 | minishlab/M2V_base_glove | minishlab | 12.45 | n_tasks=61; scope=Retrieval tasks (all languages) |
-| 337 | minishlab/M2V_base_output | minishlab | 12.19 | n_tasks=67; scope=Retrieval tasks (all languages) |
-| 338 | silma-ai/silma-embeddding-matryoshka-v0.1 | silma-ai | 12.16 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 339 | openai/clip-vit-base-patch32 | openai | 11.31 | n_tasks=74; scope=Retrieval tasks (all languages) |
-| 340 | m3hrdadfi/roberta-zwnj-wnli-mean-tokens | m3hrdadfi | 11.11 | n_tasks=28; scope=Retrieval tasks (all languages) |
-| 341 | m3hrdadfi/bert-zwnj-wnli-mean-tokens | m3hrdadfi | 11.04 | n_tasks=28; scope=Retrieval tasks (all languages) |
-| 342 | PartAI/TookaBERT-Base | PartAI | 10.97 | n_tasks=28; scope=Retrieval tasks (all languages) |
-| 343 | HooshvareLab/bert-base-parsbert-uncased | HooshvareLab | 10.72 | n_tasks=28; scope=Retrieval tasks (all languages) |
-| 344 | minishlab/potion-base-2M | minishlab | 10.68 | n_tasks=67; scope=Retrieval tasks (all languages) |
-| 345 | izhx/udever-bloom-3b | izhx | 10.28 | n_tasks=42; scope=Retrieval tasks (all languages) |
-| 346 | myrkur/sentence-transformer-parsbert-fa | myrkur | 9.88 | n_tasks=28; scope=Retrieval tasks (all languages) |
-| 347 | Omartificial-Intelligence-Space/Arabert-all-nli-triplet-Matryoshka | Omartificial-Intelligence-Space | 9.7 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 348 | cointegrated/rubert-tiny2 | cointegrated | 7.92 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 349 | Omartificial-Intelligence-Space/Arabic-mpnet-base-all-nli-triplet | Omartificial-Intelligence-Space | 7.75 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 350 | Jaume/gemma-2b-embeddings | Jaume | 6.75 | n_tasks=48; scope=Retrieval tasks (all languages) |
-| 351 | DeepPavlov/rubert-base-cased-sentence | DeepPavlov | 6.27 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 352 | Omartificial-Intelligence-Space/Marbert-all-nli-triplet-Matryoshka | Omartificial-Intelligence-Space | 6.08 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 353 | cointegrated/rubert-tiny | cointegrated | 4.95 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 354 | izhx/udever-bloom-560m | izhx | 4.94 | n_tasks=50; scope=Retrieval tasks (all languages) |
-| 355 | Salesforce/blip-image-captioning-large | Salesforce | 4.81 | n_tasks=52; scope=Retrieval tasks (all languages) |
-| 356 | ai-forever/sbert_large_mt_nlu_ru | ai-forever | 4.48 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 357 | jinaai/jina-embeddings-v2-small-en | jinaai | 4.18 | n_tasks=59; scope=Retrieval tasks (all languages) |
-| 358 | Salesforce/blip-image-captioning-base | Salesforce | 4.18 | n_tasks=52; scope=Retrieval tasks (all languages) |
-| 359 | Qwen/Qwen2.5-Omni-3B | Qwen | 4.16 | n_tasks=83; scope=Retrieval tasks (all languages) |
-| 360 | DeepPavlov/distilrubert-small-cased-conversational | DeepPavlov | 4.15 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 361 | DeepPavlov/rubert-base-cased | DeepPavlov | 3.78 | n_tasks=63; scope=Retrieval tasks (all languages) |
-| 362 | malenia1/ternary-weight-embedding | malenia1 | 3.76 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 363 | jinaai/jina-embeddings-v2-base-en | jinaai | 3.61 | n_tasks=62; scope=Retrieval tasks (all languages) |
-| 364 | ai-forever/sbert_large_nlu_ru | ai-forever | 3.47 | n_tasks=68; scope=Retrieval tasks (all languages) |
-| 365 | laion/larger_clap_general | laion | 3.43 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 366 | Qwen/Qwen2-Audio-7B | Qwen | 3.28 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 367 | laion/larger_clap_music_and_speech | laion | 3.26 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 368 | laion/clap-htsat-unfused | laion | 3.25 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 369 | microsoft/msclap-2023 | microsoft | 3.22 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 370 | Qwen/Qwen2.5-Omni-7B | Qwen | 3.19 | n_tasks=83; scope=Retrieval tasks (all languages) |
-| 371 | laion/clap-htsat-fused | laion | 3.09 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 372 | microsoft/msclap-2022 | microsoft | 3.01 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 373 | microsoft/speecht5_multimodal | microsoft | 2.56 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 374 | OpenMuQ/MuQ-MuLan-large | OpenMuQ | 2.45 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 375 | deepvk/deberta-v1-base | deepvk | 2.44 | n_tasks=69; scope=Retrieval tasks (all languages) |
-| 376 | lyrebird/wav2clip | lyrebird | 2.22 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 377 | laion/larger_clap_music | laion | 2.07 | n_tasks=36; scope=Retrieval tasks (all languages) |
-| 378 | mteb/baseline-random-encoder | mteb | 0.91 | n_tasks=38; scope=Retrieval tasks (all languages) |
+| 132 | ibm-granite/granite-embedding-748m-vision-r2 | ibm-granite | 60.07 | n_tasks=64; scope=Retrieval tasks (all languages) |
+| 133 | codefuse-ai/F2LLM-v2-160M | codefuse-ai | 59.91 | n_tasks=137; scope=Retrieval tasks (all languages) |
+| 134 | VAGOsolutions/SauerkrautLM-ColQwen3-2b-v0.1 | VAGOsolutions | 59.62 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 135 | IEITYuan/Yuan-embedding-2.0-en | IEITYuan | 59.58 | n_tasks=67; scope=Retrieval tasks (all languages) |
+| 136 | Alibaba-NLP/gte-Qwen1.5-7B-instruct | Alibaba-NLP | 59.44 | n_tasks=63; scope=Retrieval tasks (all languages) |
+| 137 | ibm-granite/granite-embedding-278m-multilingual | ibm-granite | 59.34 | n_tasks=77; scope=Retrieval tasks (all languages) |
+| 138 | facebook/pe-av-large | facebook | 58.31 | n_tasks=74; scope=Retrieval tasks (all languages) |
+| 139 | BidirLM/BidirLM-270M-Embedding | BidirLM | 57.98 | n_tasks=31; scope=Retrieval tasks (all languages) |
+| 140 | vidore/colpali-v1.2 | vidore | 57.64 | n_tasks=56; scope=Retrieval tasks (all languages) |
+| 141 | Haon-Chen/e5-omni-3B | Haon-Chen | 57.35 | n_tasks=105; scope=Retrieval tasks (all languages) |
+| 142 | Qwen/Qwen3-VL-Embedding-2B | Qwen | 57.33 | n_tasks=46; scope=Retrieval tasks (all languages) |
+| 143 | encord-team/ebind-audio-vision | encord-team | 57.2 | n_tasks=74; scope=Retrieval tasks (all languages) |
+| 144 | NovaSearch/stella_en_1.5B_v5 | NovaSearch | 57.02 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 145 | mongodb/voyage-multimodal-3 | mongodb | 56.86 | n_tasks=110; scope=Retrieval tasks (all languages) |
+| 146 | HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1 | HIT-TMG | 56.78 | n_tasks=75; scope=Retrieval tasks (all languages) |
+| 147 | HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v2 | HIT-TMG | 56.43 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 148 | intfloat/multilingual-e5-small | intfloat | 56.07 | n_tasks=220; scope=Retrieval tasks (all languages) |
+| 149 | Alibaba-NLP/gme-Qwen2-VL-7B-Instruct | Alibaba-NLP | 56.03 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 150 | infgrad/Jasper-Token-Compression-600M | infgrad | 55.82 | n_tasks=74; scope=Retrieval tasks (all languages) |
+| 151 | eagerworks/eager-embed-v1 | eagerworks | 55.8 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 152 | facebook/pe-av-base | facebook | 55.55 | n_tasks=74; scope=Retrieval tasks (all languages) |
+| 153 | HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5 | HIT-TMG | 55.53 | n_tasks=35; scope=Retrieval tasks (all languages) |
+| 154 | openai/text-embedding-3-small | openai | 55.16 | n_tasks=76; scope=Retrieval tasks (all languages) |
+| 155 | athrael-soju/ColUltraVBERT | athrael-soju | 54.71 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 156 | vidore/colpali-v1.3 | vidore | 54.61 | n_tasks=73; scope=Retrieval tasks (all languages) |
+| 157 | VAGOsolutions/SauerkrautLM-ColQwen3-1.7b-Turbo-v0.1 | VAGOsolutions | 54.46 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 158 | ibm-granite/granite-embedding-97m-multilingual-r2 | ibm-granite | 54.33 | n_tasks=81; scope=Retrieval tasks (all languages) |
+| 159 | facebook/pe-av-small | facebook | 54.25 | n_tasks=74; scope=Retrieval tasks (all languages) |
+| 160 | ibm-granite/granite-embedding-107m-multilingual | ibm-granite | 54.23 | n_tasks=74; scope=Retrieval tasks (all languages) |
+| 161 | Omartificial-Intelligence-Space/Arabic-labse-Matryoshka | Omartificial-Intelligence-Space | 53.76 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 162 | BAAI/bge-m3-unsupervised | BAAI | 53.74 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 163 | nanovdr/NanoVDR-S-Multi | nanovdr | 53.48 | n_tasks=64; scope=Retrieval tasks (all languages) |
+| 164 | DataScience-UIBK/uibk-embedding-v1 | DataScience-UIBK | 53.31 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 165 | vidore/colqwen2-v1.0 | vidore | 52.87 | n_tasks=23; scope=Retrieval tasks (all languages) |
+| 166 | Alibaba-NLP/gme-Qwen2-VL-2B-Instruct | Alibaba-NLP | 52.87 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 167 | ibm-granite/granite-embedding-english-r2 | ibm-granite | 52.63 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 168 | codefuse-ai/F2LLM-v2-80M | codefuse-ai | 52.32 | n_tasks=204; scope=Retrieval tasks (all languages) |
+| 169 | KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5 | KaLM-Embedding | 52.06 | n_tasks=65; scope=Retrieval tasks (all languages) |
+| 170 | Hcompany/NeoMME-800M-Retriever | Hcompany | 51.94 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 171 | royokong/e5-v | royokong | 51.87 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 172 | ibm-granite/granite-embedding-small-english-r2 | ibm-granite | 51.75 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 173 | openai/text-embedding-ada-002 | openai | 51.29 | n_tasks=29; scope=Retrieval tasks (all languages) |
+| 174 | w601sxs/b1ade-embed | w601sxs | 50.98 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 175 | mongodb/voyage-large-2-instruct | mongodb | 50.83 | n_tasks=33; scope=Retrieval tasks (all languages) |
+| 176 | VAGOsolutions/SauerkrautLM-ColLFM2-450M-v0.1 | VAGOsolutions | 50.29 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 177 | Omartificial-Intelligence-Space/Arabic-all-nli-triplet-Matryoshka | Omartificial-Intelligence-Space | 50.23 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 178 | sentence-transformers/LaBSE | sentence-transformers | 49.31 | n_tasks=127; scope=Retrieval tasks (all languages) |
+| 179 | sentence-transformers/paraphrase-multilingual-mpnet-base-v2 | sentence-transformers | 49.0 | n_tasks=103; scope=Retrieval tasks (all languages) |
+| 180 | Tevatron/OmniEmbed-v0.1 | Tevatron | 48.33 | n_tasks=105; scope=Retrieval tasks (all languages) |
+| 181 | Hcompany/NeoMME-260M-Retriever | Hcompany | 48.29 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 182 | hotchpotch/bekko-static-embedding-v1 | hotchpotch | 47.75 | n_tasks=73; scope=Retrieval tasks (all languages) |
+| 183 | VAGOsolutions/SauerkrautLM-ColMinistral3-3b-v0.1 | VAGOsolutions | 47.58 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 184 | omarelshehy/arabic-english-sts-matryoshka | omarelshehy | 47.0 | n_tasks=63; scope=Retrieval tasks (all languages) |
+| 185 | RiverRider/motherlode-code-small-en-v0.1 | RiverRider | 46.77 | n_tasks=41; scope=Retrieval tasks (all languages) |
+| 186 | sentence-transformers/gtr-t5-large | sentence-transformers | 43.52 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 187 | mteb/baseline-bm25s-subword | mteb | 43.04 | n_tasks=33; scope=Retrieval tasks (all languages) |
+| 188 | Omartificial-Intelligence-Space/Arabic-MiniLM-L12-v2-all-nli-triplet | Omartificial-Intelligence-Space | 42.67 | n_tasks=66; scope=Retrieval tasks (all languages) |
+| 189 | Gameselo/STS-multilingual-mpnet-base-v2 | Gameselo | 42.2 | n_tasks=64; scope=Retrieval tasks (all languages) |
+| 190 | google/text-embedding-004 | google | 42.0 | n_tasks=29; scope=Retrieval tasks (all languages) |
+| 191 | minishlab/potion-base-32M | minishlab | 41.18 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 192 | MCINext/Hakim-unsup | MCINext | 41.16 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 193 | prdev/mini-gte | prdev | 41.15 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 194 | sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 | sentence-transformers | 40.91 | n_tasks=151; scope=Retrieval tasks (all languages) |
+| 195 | MongoDB/mdbr-leaf-mt | MongoDB | 40.45 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 196 | nvidia/omni-embed-nemotron-3b | nvidia | 40.36 | n_tasks=74; scope=Retrieval tasks (all languages) |
+| 197 | sentence-transformers/sentence-t5-large | sentence-transformers | 40.27 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 198 | McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised | McGill-NLP | 40.25 | n_tasks=56; scope=Retrieval tasks (all languages) |
+| 199 | VPLabs/SearchMap_Preview | VPLabs | 40.15 | n_tasks=37; scope=Retrieval tasks (all languages) |
+| 200 | deepvk/USER-bge-m3 | deepvk | 39.57 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 201 | microsoft/xclip-large-patch14 | microsoft | 39.47 | n_tasks=24; scope=Retrieval tasks (all languages) |
+| 202 | MCINext/Hakim | MCINext | 39.15 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 203 | athrael-soju/BiUltraVBERT | athrael-soju | 38.82 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 204 | PartAI/Tooka-SBERT-V2-Large | PartAI | 38.72 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 205 | mteb/baseline-bm25s | mteb | 38.68 | n_tasks=212; scope=Retrieval tasks (all languages) |
+| 206 | yibinlei/LENS-d8000 | yibinlei | 38.2 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 207 | PartAI/Tooka-SBERT-V2-Small | PartAI | 37.86 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 208 | yibinlei/LENS-d4000 | yibinlei | 37.32 | n_tasks=22; scope=Retrieval tasks (all languages) |
+| 209 | minishlab/potion-multilingual-128M | minishlab | 37.15 | n_tasks=204; scope=Retrieval tasks (all languages) |
+| 210 | sentence-transformers/sentence-t5-base | sentence-transformers | 37.15 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 211 | sentence-transformers/static-similarity-mrl-multilingual-v1 | sentence-transformers | 36.93 | n_tasks=206; scope=Retrieval tasks (all languages) |
+| 212 | MCINext/Hakim-small | MCINext | 36.89 | n_tasks=27; scope=Retrieval tasks (all languages) |
+| 213 | Cohere/Cohere-embed-english-v3.0 | Cohere | 35.72 | n_tasks=66; scope=Retrieval tasks (all languages) |
+| 214 | BAAI/bge-base-en | BAAI | 35.12 | n_tasks=30; scope=Retrieval tasks (all languages) |
+| 215 | manu/sentence_croissant_alpha_v0.3 | manu | 35.06 | n_tasks=59; scope=Retrieval tasks (all languages) |
+| 216 | manu/sentence_croissant_alpha_v0.4 | manu | 34.93 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 217 | NovaSearch/stella_en_400M_v5 | NovaSearch | 34.63 | n_tasks=67; scope=Retrieval tasks (all languages) |
+| 218 | intfloat/e5-large-v2 | intfloat | 34.55 | n_tasks=84; scope=Retrieval tasks (all languages) |
+| 219 | BAAI/bge-visualized-m3 | BAAI | 34.5 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 220 | microsoft/xclip-base-patch16 | microsoft | 33.98 | n_tasks=24; scope=Retrieval tasks (all languages) |
+| 221 | manu/sentence_croissant_alpha_v0.2 | manu | 33.49 | n_tasks=57; scope=Retrieval tasks (all languages) |
+| 222 | manveertamber/cadet-embed-base-v1 | manveertamber | 33.37 | n_tasks=50; scope=Retrieval tasks (all languages) |
+| 223 | intfloat/e5-base-v2 | intfloat | 32.9 | n_tasks=94; scope=Retrieval tasks (all languages) |
+| 224 | google/siglip-large-patch16-256 | google | 32.82 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 225 | nomic-ai/nomic-embed-text-v1-unsupervised | nomic-ai | 32.62 | n_tasks=59; scope=Retrieval tasks (all languages) |
+| 226 | google/siglip-large-patch16-384 | google | 32.46 | n_tasks=120; scope=Retrieval tasks (all languages) |
+| 227 | Snowflake/snowflake-arctic-embed-l | Snowflake | 32.45 | n_tasks=77; scope=Retrieval tasks (all languages) |
+| 228 | Alibaba-NLP/gte-base-en-v1.5 | Alibaba-NLP | 32.44 | n_tasks=25; scope=Retrieval tasks (all languages) |
+| 229 | ibm-granite/granite-embedding-125m-english | ibm-granite | 32.4 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 230 | PartAI/Tooka-SBERT | PartAI | 32.38 | n_tasks=28; scope=Retrieval tasks (all languages) |
+| 231 | thenlper/gte-large | thenlper | 32.34 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 232 | microsoft/xclip-base-patch32 | microsoft | 31.63 | n_tasks=24; scope=Retrieval tasks (all languages) |
+| 233 | BAAI/bge-large-en-v1.5 | BAAI | 31.44 | n_tasks=130; scope=Retrieval tasks (all languages) |
+| 234 | intfloat/e5-large | intfloat | 31.33 | n_tasks=71; scope=Retrieval tasks (all languages) |
+| 235 | WhereIsAI/UAE-Large-V1 | WhereIsAI | 31.16 | n_tasks=78; scope=Retrieval tasks (all languages) |
+| 236 | BAAI/bge-large-en | BAAI | 30.93 | n_tasks=38; scope=Retrieval tasks (all languages) |
+| 237 | avsolatorio/GIST-large-Embedding-v0 | avsolatorio | 30.91 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 238 | BAAI/bge-base-en-v1.5 | BAAI | 30.83 | n_tasks=94; scope=Retrieval tasks (all languages) |
+| 239 | QuanSun/EVA02-CLIP-bigE-14-plus | QuanSun | 30.78 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 240 | Snowflake/snowflake-arctic-embed-m-long | Snowflake | 30.75 | n_tasks=49; scope=Retrieval tasks (all languages) |
+| 241 | google/siglip-so400m-patch14-384 | google | 30.68 | n_tasks=120; scope=Retrieval tasks (all languages) |
+| 242 | mixedbread-ai/mxbai-embed-large-v1 | mixedbread-ai | 30.45 | n_tasks=78; scope=Retrieval tasks (all languages) |
+| 243 | Snowflake/snowflake-arctic-embed-m | Snowflake | 30.39 | n_tasks=81; scope=Retrieval tasks (all languages) |
+| 244 | nomic-ai/nomic-embed-text-v1-ablated | nomic-ai | 30.39 | n_tasks=35; scope=Retrieval tasks (all languages) |
+| 245 | Cohere/Cohere-embed-english-light-v3.0 | Cohere | 30.25 | n_tasks=56; scope=Retrieval tasks (all languages) |
+| 246 | TIGER-Lab/VLM2Vec-Full | TIGER-Lab | 30.05 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 247 | thenlper/gte-base | thenlper | 30.03 | n_tasks=57; scope=Retrieval tasks (all languages) |
+| 248 | TIGER-Lab/VLM2Vec-LoRA | TIGER-Lab | 29.97 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 249 | laion/CLIP-ViT-bigG-14-laion2B-39B-b160k | laion | 29.78 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 250 | deepfile/embedder-100p | deepfile | 29.76 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 251 | google/siglip-base-patch16-512 | google | 29.5 | n_tasks=120; scope=Retrieval tasks (all languages) |
+| 252 | intfloat/e5-small-v2 | intfloat | 29.21 | n_tasks=83; scope=Retrieval tasks (all languages) |
+| 253 | QuanSun/EVA02-CLIP-bigE-14 | QuanSun | 29.12 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 254 | nomic-ai/nomic-embed-text-v1 | nomic-ai | 28.98 | n_tasks=61; scope=Retrieval tasks (all languages) |
+| 255 | intfloat/e5-base | intfloat | 28.94 | n_tasks=70; scope=Retrieval tasks (all languages) |
+| 256 | google/siglip-base-patch16-256-multilingual | google | 28.84 | n_tasks=120; scope=Retrieval tasks (all languages) |
+| 257 | avsolatorio/GIST-Embedding-v0 | avsolatorio | 28.83 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 258 | Snowflake/snowflake-arctic-embed-m-v1.5 | Snowflake | 28.48 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 259 | ibm-granite/granite-embedding-30m-english | ibm-granite | 28.17 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 260 | sdadas/mmlw-e5-large | sdadas | 28.16 | n_tasks=63; scope=Retrieval tasks (all languages) |
+| 261 | Snowflake/snowflake-arctic-embed-s | Snowflake | 27.96 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 262 | BAAI/bge-small-en-v1.5 | BAAI | 27.87 | n_tasks=101; scope=Retrieval tasks (all languages) |
+| 263 | Haon-Chen/speed-embedding-7b-instruct | Haon-Chen | 27.82 | n_tasks=50; scope=Retrieval tasks (all languages) |
+| 264 | vidore/colSmol-256M | vidore | 27.8 | n_tasks=30; scope=Retrieval tasks (all languages) |
+| 265 | sentence-transformers/static-retrieval-mrl-en-v1 | sentence-transformers | 27.77 | n_tasks=39; scope=Retrieval tasks (all languages) |
+| 266 | google/siglip-base-patch16-384 | google | 27.74 | n_tasks=120; scope=Retrieval tasks (all languages) |
+| 267 | thenlper/gte-small | thenlper | 27.57 | n_tasks=63; scope=Retrieval tasks (all languages) |
+| 268 | sentence-transformers/multi-qa-MiniLM-L6-cos-v1 | sentence-transformers | 27.46 | n_tasks=25; scope=Retrieval tasks (all languages) |
+| 269 | infgrad/stella-base-en-v2 | infgrad | 27.4 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 270 | dwzhu/e5-base-4k | dwzhu | 27.37 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 271 | sergeyzh/LaBSE-ru-turbo | sergeyzh | 26.93 | n_tasks=70; scope=Retrieval tasks (all languages) |
+| 272 | avsolatorio/NoInstruct-small-Embedding-v0 | avsolatorio | 26.91 | n_tasks=50; scope=Retrieval tasks (all languages) |
+| 273 | avsolatorio/GIST-small-Embedding-v0 | avsolatorio | 26.83 | n_tasks=96; scope=Retrieval tasks (all languages) |
+| 274 | laion/CLIP-ViT-H-14-laion2B-s32B-b79K | laion | 26.71 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 275 | intfloat/e5-small | intfloat | 26.62 | n_tasks=71; scope=Retrieval tasks (all languages) |
+| 276 | laion/CLIP-ViT-g-14-laion2B-s34B-b88K | laion | 26.55 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 277 | shibing624/text2vec-base-multilingual | shibing624 | 26.4 | n_tasks=72; scope=Retrieval tasks (all languages) |
+| 278 | jinaai/jina-embedding-b-en-v1 | jinaai | 26.04 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 279 | laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K | laion | 25.98 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 280 | nomic-ai/nomic-embed-text-v1.5 | nomic-ai | 25.95 | n_tasks=66; scope=Retrieval tasks (all languages) |
+| 281 | abhinand/MedEmbed-small-v0.1 | abhinand | 25.75 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 282 | QuanSun/EVA02-CLIP-L-14 | QuanSun | 25.74 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 283 | kakaobrain/align-base | kakaobrain | 25.22 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 284 | cointegrated/LaBSE-en-ru | cointegrated | 24.51 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 285 | laion/CLIP-ViT-L-14-laion2B-s32B-b82K | laion | 24.49 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 286 | Snowflake/snowflake-arctic-embed-xs | Snowflake | 24.22 | n_tasks=81; scope=Retrieval tasks (all languages) |
+| 287 | sdadas/mmlw-roberta-large | sdadas | 24.17 | n_tasks=65; scope=Retrieval tasks (all languages) |
+| 288 | google/siglip-base-patch16-256 | google | 24.15 | n_tasks=120; scope=Retrieval tasks (all languages) |
+| 289 | Mihaiii/Ivysaur | Mihaiii | 24.05 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 290 | bigscience/sgpt-bloom-7b1-msmarco | bigscience | 23.98 | n_tasks=57; scope=Retrieval tasks (all languages) |
+| 291 | sdadas/mmlw-e5-base | sdadas | 23.69 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 292 | sentence-transformers/all-mpnet-base-v2 | sentence-transformers | 23.56 | n_tasks=140; scope=Retrieval tasks (all languages) |
+| 293 | sentence-transformers/all-MiniLM-L12-v2 | sentence-transformers | 23.41 | n_tasks=100; scope=Retrieval tasks (all languages) |
+| 294 | google/siglip-base-patch16-224 | google | 22.89 | n_tasks=120; scope=Retrieval tasks (all languages) |
+| 295 | avsolatorio/GIST-all-MiniLM-L6-v2 | avsolatorio | 22.72 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 296 | ai-forever/ru-en-RoSBERTa | ai-forever | 22.65 | n_tasks=65; scope=Retrieval tasks (all languages) |
+| 297 | Salesforce/blip-itm-large-coco | Salesforce | 22.63 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 298 | laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K | laion | 22.41 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 299 | sdadas/mmlw-roberta-base | sdadas | 22.09 | n_tasks=65; scope=Retrieval tasks (all languages) |
+| 300 | Salesforce/blip-itm-large-flickr | Salesforce | 22.01 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 301 | jinaai/jina-embedding-s-en-v1 | jinaai | 21.99 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 302 | sdadas/mmlw-e5-small | sdadas | 21.52 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 303 | brahmairesearch/slx-v0.1 | brahmairesearch | 21.41 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 304 | QuanSun/EVA02-CLIP-B-16 | QuanSun | 21.41 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 305 | sentence-transformers/all-MiniLM-L6-v2 | sentence-transformers | 21.24 | n_tasks=106; scope=Retrieval tasks (all languages) |
+| 306 | laion/CLIP-ViT-B-16-DataComp.XL-s13B-b90K | laion | 21.18 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 307 | Salesforce/blip-itm-base-coco | Salesforce | 21.1 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 308 | openai/clip-vit-large-patch14 | openai | 21.09 | n_tasks=120; scope=Retrieval tasks (all languages) |
+| 309 | jinaai/jina-clip-v1 | jinaai | 20.89 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 310 | Mihaiii/gte-micro-v4 | Mihaiii | 20.32 | n_tasks=90; scope=Retrieval tasks (all languages) |
+| 311 | McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse | McGill-NLP | 20.16 | n_tasks=56; scope=Retrieval tasks (all languages) |
+| 312 | Mihaiii/Bulbasaur | Mihaiii | 19.82 | n_tasks=90; scope=Retrieval tasks (all languages) |
+| 313 | nomic-ai/nomic-embed-vision-v1.5 | nomic-ai | 19.19 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 314 | encord-team/ebind-full | encord-team | 18.55 | n_tasks=105; scope=Retrieval tasks (all languages) |
+| 315 | Salesforce/blip-itm-base-flickr | Salesforce | 18.24 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 316 | laion/CLIP-ViT-B-32-laion2B-s34B-b79K | laion | 17.84 | n_tasks=112; scope=Retrieval tasks (all languages) |
+| 317 | Salesforce/blip2-opt-2.7b | Salesforce | 17.6 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 318 | deepvk/USER-base | deepvk | 17.34 | n_tasks=60; scope=Retrieval tasks (all languages) |
+| 319 | BAAI/bge-visualized-base | BAAI | 17.07 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 320 | openai/clip-vit-base-patch16 | openai | 16.68 | n_tasks=121; scope=Retrieval tasks (all languages) |
+| 321 | Salesforce/blip2-opt-6.7b-coco | Salesforce | 16.66 | n_tasks=58; scope=Retrieval tasks (all languages) |
+| 322 | Mihaiii/Wartortle | Mihaiii | 16.36 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 323 | sbunlp/fabert | sbunlp | 16.33 | n_tasks=28; scope=Retrieval tasks (all languages) |
+| 324 | izhx/udever-bloom-1b1 | izhx | 15.91 | n_tasks=50; scope=Retrieval tasks (all languages) |
+| 325 | Mihaiii/Venusaur | Mihaiii | 15.05 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 326 | minishlab/potion-base-8M | minishlab | 15.01 | n_tasks=67; scope=Retrieval tasks (all languages) |
+| 327 | aari1995/German_Semantic_STS_V2 | aari1995 | 14.45 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 328 | izhx/udever-bloom-7b1 | izhx | 14.25 | n_tasks=41; scope=Retrieval tasks (all languages) |
+| 329 | sergeyzh/rubert-tiny-turbo | sergeyzh | 14.24 | n_tasks=70; scope=Retrieval tasks (all languages) |
+| 330 | Mihaiii/Squirtle | Mihaiii | 14.23 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 331 | Mihaiii/gte-micro | Mihaiii | 13.73 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 332 | facebook/SONAR | facebook | 13.48 | n_tasks=24; scope=Retrieval tasks (all languages) |
+| 333 | minishlab/potion-base-4M | minishlab | 13.44 | n_tasks=67; scope=Retrieval tasks (all languages) |
+| 334 | consciousAI/cai-lunaris-text-embeddings | consciousAI | 13.31 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 335 | minishlab/M2V_base_glove_subword | minishlab | 12.97 | n_tasks=67; scope=Retrieval tasks (all languages) |
+| 336 | LanguageBind/LanguageBind_Omni | LanguageBind | 12.79 | n_tasks=44; scope=Retrieval tasks (all languages) |
+| 337 | minishlab/M2V_base_glove | minishlab | 12.45 | n_tasks=61; scope=Retrieval tasks (all languages) |
+| 338 | minishlab/M2V_base_output | minishlab | 12.19 | n_tasks=67; scope=Retrieval tasks (all languages) |
+| 339 | silma-ai/silma-embeddding-matryoshka-v0.1 | silma-ai | 12.16 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 340 | openai/clip-vit-base-patch32 | openai | 11.31 | n_tasks=74; scope=Retrieval tasks (all languages) |
+| 341 | m3hrdadfi/roberta-zwnj-wnli-mean-tokens | m3hrdadfi | 11.11 | n_tasks=28; scope=Retrieval tasks (all languages) |
+| 342 | m3hrdadfi/bert-zwnj-wnli-mean-tokens | m3hrdadfi | 11.04 | n_tasks=28; scope=Retrieval tasks (all languages) |
+| 343 | PartAI/TookaBERT-Base | PartAI | 10.97 | n_tasks=28; scope=Retrieval tasks (all languages) |
+| 344 | HooshvareLab/bert-base-parsbert-uncased | HooshvareLab | 10.72 | n_tasks=28; scope=Retrieval tasks (all languages) |
+| 345 | minishlab/potion-base-2M | minishlab | 10.68 | n_tasks=67; scope=Retrieval tasks (all languages) |
+| 346 | izhx/udever-bloom-3b | izhx | 10.28 | n_tasks=42; scope=Retrieval tasks (all languages) |
+| 347 | myrkur/sentence-transformer-parsbert-fa | myrkur | 9.88 | n_tasks=28; scope=Retrieval tasks (all languages) |
+| 348 | Omartificial-Intelligence-Space/Arabert-all-nli-triplet-Matryoshka | Omartificial-Intelligence-Space | 9.7 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 349 | cointegrated/rubert-tiny2 | cointegrated | 7.92 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 350 | Omartificial-Intelligence-Space/Arabic-mpnet-base-all-nli-triplet | Omartificial-Intelligence-Space | 7.75 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 351 | Jaume/gemma-2b-embeddings | Jaume | 6.75 | n_tasks=48; scope=Retrieval tasks (all languages) |
+| 352 | DeepPavlov/rubert-base-cased-sentence | DeepPavlov | 6.27 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 353 | Omartificial-Intelligence-Space/Marbert-all-nli-triplet-Matryoshka | Omartificial-Intelligence-Space | 6.08 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 354 | cointegrated/rubert-tiny | cointegrated | 4.95 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 355 | izhx/udever-bloom-560m | izhx | 4.94 | n_tasks=50; scope=Retrieval tasks (all languages) |
+| 356 | Salesforce/blip-image-captioning-large | Salesforce | 4.81 | n_tasks=52; scope=Retrieval tasks (all languages) |
+| 357 | ai-forever/sbert_large_mt_nlu_ru | ai-forever | 4.48 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 358 | jinaai/jina-embeddings-v2-small-en | jinaai | 4.18 | n_tasks=59; scope=Retrieval tasks (all languages) |
+| 359 | Salesforce/blip-image-captioning-base | Salesforce | 4.18 | n_tasks=52; scope=Retrieval tasks (all languages) |
+| 360 | Qwen/Qwen2.5-Omni-3B | Qwen | 4.16 | n_tasks=83; scope=Retrieval tasks (all languages) |
+| 361 | DeepPavlov/distilrubert-small-cased-conversational | DeepPavlov | 4.15 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 362 | DeepPavlov/rubert-base-cased | DeepPavlov | 3.78 | n_tasks=63; scope=Retrieval tasks (all languages) |
+| 363 | malenia1/ternary-weight-embedding | malenia1 | 3.76 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 364 | jinaai/jina-embeddings-v2-base-en | jinaai | 3.61 | n_tasks=62; scope=Retrieval tasks (all languages) |
+| 365 | ai-forever/sbert_large_nlu_ru | ai-forever | 3.47 | n_tasks=68; scope=Retrieval tasks (all languages) |
+| 366 | laion/larger_clap_general | laion | 3.43 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 367 | Qwen/Qwen2-Audio-7B | Qwen | 3.28 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 368 | laion/larger_clap_music_and_speech | laion | 3.26 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 369 | laion/clap-htsat-unfused | laion | 3.25 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 370 | microsoft/msclap-2023 | microsoft | 3.22 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 371 | Qwen/Qwen2.5-Omni-7B | Qwen | 3.19 | n_tasks=83; scope=Retrieval tasks (all languages) |
+| 372 | laion/clap-htsat-fused | laion | 3.09 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 373 | microsoft/msclap-2022 | microsoft | 3.01 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 374 | microsoft/speecht5_multimodal | microsoft | 2.56 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 375 | OpenMuQ/MuQ-MuLan-large | OpenMuQ | 2.45 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 376 | deepvk/deberta-v1-base | deepvk | 2.44 | n_tasks=69; scope=Retrieval tasks (all languages) |
+| 377 | lyrebird/wav2clip | lyrebird | 2.22 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 378 | laion/larger_clap_music | laion | 2.07 | n_tasks=36; scope=Retrieval tasks (all languages) |
+| 379 | mteb/baseline-random-encoder | mteb | 0.91 | n_tasks=38; scope=Retrieval tasks (all languages) |
 
 ## 3. 表格机器学习（TabArena Elo）
 
@@ -731,7 +732,7 @@
 | 45 | LightGBM (tuned) | Microsoft | 1367.0 | elo_ci_95_band=+26/-28; improvability_pct=18.074; type=Tree-based; hardware=CPU; verified=True |
 | 46 | ChimeraBoost (tuned + ensembled) | — | 1367.0 | elo_ci_95_band=+44/-50; improvability_pct=18.391; type=Tree-based; hardware=CPU; verified=True |
 | 47 | CatBoost (default) | Yandex | 1363.0 | elo_ci_95_band=+40/-39; improvability_pct=17.919; type=Tree-based; hardware=CPU; verified=True |
-| 48 | TabPack (default) | Yandex Research | 1360.0 | elo_ci_95_band=+42/-37; improvability_pct=17.61; type=Neural Network; hardware=GPU |
+| 48 | TabPack (default) | Yandex Research | 1360.0 | elo_ci_95_band=+42/-37; improvability_pct=17.61; type=Neural Network; hardware=GPU; verified=True |
 | 49 | XGBoost (tuned + ensembled) | University of Washington | 1359.0 | elo_ci_95_band=+28/-30; improvability_pct=18.181; type=Tree-based; hardware=CPU; verified=True |
 | 50 | LimiX (default) | Stable AI & Tsinghua University | 1351.0 | elo_ci_95_band=+73/-58; improvability_pct=17.927; type=Foundation Model; hardware=GPU |
 | 51 | ModernNCA (tuned) | Nanjing University | 1342.0 | elo_ci_95_band=+36/-37; improvability_pct=18.418; type=Neural Network; hardware=GPU; verified=True |
@@ -872,86 +873,87 @@
 - **category_id**: `vbench_t2v_total`
 - **来源**: [VBench Leaderboard](https://huggingface.co/spaces/Vchitect/VBench_Leaderboard)
 - **指标**: Total Score (%)
-- **数据日期 (as_of)**: 2026-10-19
-- **行数**: 74
-- **口径说明**: 来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-10-19。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 74 行（榜单全表 74 行）。
+- **数据日期 (as_of)**: 2026-12-02
+- **行数**: 75
+- **口径说明**: 来源：Space 的 Gradio 接口 POST https://vchitect-vbench-leaderboard.hf.space/run/get_baseline_df（无参数），返回 Dataframe；排名按该表 Total Score 降序自行编号（榜单页面按字母序展示，无显式 rank 列）。as_of 取本表收录行中最大的 Date 字段（榜内模型提交/评测日期），即 2026-12-02。现役榜：Space lastModified 2026-04-01，但表内存在 2026 年提交记录，仍接受新提交。认证等级含义：🥇 Gold=建模与评测均由 VBench 团队完成；🥈 Silver=合作方采样、VBench 团队评测；🥉 Bronze=模型方自行采样、VBench 团队评测。该表为 VBench 1.0 文生视频（T2V）主榜，含 16 个细粒度维度列，本表仅保留总分及少量汇总列于 extra。本表收录 75 行（榜单全表 75 行）。
 
 | Rank | 模型 | 机构 | 分数 | 备注 |
 |---:|---|---|---:|---|
 | 1 | HiDream-O1-Video | HiDream.ai | 89.74 | certification=🥈 Silver; sampled_by=HiDream.ai; evaluated_by=VBench Team; date=2026-08-07; quality_score=89.43%; semantic_score=90.99% |
-| 2 | Vivy-R-Vision-3B | User Upload | 89.69 | certification=🥈 Silver; sampled_by=User Upload; evaluated_by=VBench Team; date=2026-10-19; quality_score=89.37%; semantic_score=90.98% |
-| 3 | IPOW | IPOW | 88.26 | certification=🥈 Silver; sampled_by=IPOW; evaluated_by=VBench Team; date=2025-08-06; quality_score=87.83%; semantic_score=90.01% |
-| 4 | Vidu Q1 (2025-04-17) | ShengShu Team | 87.41 | certification=🥈 Silver; sampled_by=ShengShu Team; evaluated_by=VBench Team; date=2025-04-21; quality_score=87.28%; semantic_score=87.94% |
-| 5 | IPOC (2025-04-14) | IPOC Team | 86.57 | certification=🥈 Silver; sampled_by=IPOC Team; evaluated_by=VBench Team; date=2025-04-14; quality_score=87.00%; semantic_score=84.84% |
-| 6 | JT3.5 | JiuTianCV | 86.47 | certification=🥈 Silver; sampled_by=JiuTianCV; evaluated_by=VBench Team; date=2025-07-30; quality_score=87.04%; semantic_score=84.19% |
-| 7 | Wan2.1 (2025-02-24) | Wan Team | 86.22 | certification=🥈 Silver; sampled_by=Wan Team; evaluated_by=VBench Team; date=2025-02-24; quality_score=86.67%; semantic_score=84.44% |
-| 8 | IPOC | IPOC Team | 85.71 | certification=🥈 Silver; sampled_by=IPOC Team; evaluated_by=VBench Team; date=2025-02-28; quality_score=86.12%; semantic_score=84.09% |
-| 9 | MiracleVision V5 | MVV Team | 85.23 | certification=🥈 Silver; sampled_by=MVV Team; evaluated_by=VBench Team; date=2025-01-21; quality_score=86.68%; semantic_score=79.43% |
-| 10 | Veo 3 | VBench Team | 85.06 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-08-06; quality_score=85.70%; semantic_score=82.49% |
-| 11 | LanDiff | LanDiff Team | 84.87 | certification=🥈 Silver; sampled_by=LanDiff Team; evaluated_by=VBench Team; date=2025-08-06; quality_score=85.41%; semantic_score=82.72% |
-| 12 | Wan2.1 | Wan Team | 84.7 | certification=🥈 Silver; sampled_by=Wan Team; evaluated_by=VBench Team; date=2025-01-08; quality_score=85.64%; semantic_score=80.95% |
-| 13 | Open-Sora-2.0 (2025-03-18) | Open-Sora Team | 84.34 | certification=🥈 Silver; sampled_by=Open-Sora Team; evaluated_by=VBench Team; date=2025-03-31; quality_score=85.40%; semantic_score=80.12% |
-| 14 | Sora | VBench Team | 84.28 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-01-14; quality_score=85.51%; semantic_score=79.35% |
-| 15 | CausVid(2025-01-02 5s) | CausVid Team | 84.27 | certification=🥈 Silver; sampled_by=CausVid Team; evaluated_by=VBench Team; date=2025-01-02; quality_score=85.65%; semantic_score=78.75% |
-| 16 | Wan2.1-T2V-1.3B | Wan Team | 84.26 | certification=🥈 Silver; sampled_by=Wan Team; evaluated_by=VBench Team; date=2025-03-13; quality_score=85.30%; semantic_score=80.09% |
-| 17 | Wan2.2-T2V-A14B (Qwen prompt-optimized) | VBench Team | 84.23 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2026-02-18; quality_score=85.42%; semantic_score=79.50% |
-| 18 | CausVid | CausVid Team | 83.88 | certification=🥈 Silver; sampled_by=CausVid Team; evaluated_by=VBench Team; date=2024-12-07; quality_score=85.21%; semantic_score=78.57% |
-| 19 | Wan2.1-T2V-14B | VBench Team | 83.69 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-07-25; quality_score=85.59%; semantic_score=76.11% |
-| 20 | Luma | VBench Team | 83.61 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-01-14; quality_score=83.47%; semantic_score=84.17% |
-| 21 | Hunyuan Video (2025-05-22) | VBench Team | 83.43 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-05-22; quality_score=85.07%; semantic_score=76.88% |
-| 22 | EasyAnimateV5.1 | EasyAnimate Team | 83.42 | certification=🥈 Silver; sampled_by=EasyAnimate Team; evaluated_by=VBench Team; date=2025-01-22; quality_score=85.03%; semantic_score=77.01% |
-| 23 | MiniMax-Video-01 | VBench Team | 83.41 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-10-01; quality_score=84.85%; semantic_score=77.65% |
-| 24 | Kling 1.6 | VBench Team | 83.4 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-05-08; quality_score=85.00%; semantic_score=76.99% |
-| 25 | STIV (Apple) | Apple Team | 83.35 | certification=🥈 Silver; sampled_by=Apple Team; evaluated_by=VBench Team; date=2024-12-19; quality_score=84.80%; semantic_score=77.57% |
-| 26 | Wan2.1-T2V-1.3B (2025-05-03) | VBench Team | 83.31 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-05-03; quality_score=85.23%; semantic_score=75.65% |
-| 27 | AccVideo | AccVideo Team | 83.28 | certification=🥈 Silver; sampled_by=AccVideo Team; evaluated_by=VBench Team; date=2025-03-31; quality_score=84.58%; semantic_score=78.06% |
-| 28 | HunyuanVideo (Open-Source Version) | VBench Team | 83.24 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-12-16; quality_score=85.09%; semantic_score=75.82% |
-| 29 | Wan2.2-T2V-A14B (w/o prompt-optimized) | VBench Team | 82.61 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2026-02-18; quality_score=85.03%; semantic_score=72.92% |
-| 30 | Gen-3 (2024-07) | VBench Team | 82.32 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-25; quality_score=84.11%; semantic_score=75.17% |
-| 31 | Vchitect-2.0 (VEnhancer) | VBench Team | 82.24 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-09-20; quality_score=83.54%; semantic_score=77.06% |
-| 32 | CogVideoX1.5-5B (5s SAT prompt-optimized) | VBench Team | 82.17 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-15; quality_score=82.78%; semantic_score=79.76% |
-| 33 | CogVideoX1.5-5B | VBench Team | 82.01 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-04-21; quality_score=82.72%; semantic_score=79.17% |
-| 34 | Jimeng | VBench Team | 81.97 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-15; quality_score=83.29%; semantic_score=76.69% |
-| 35 | RepVideo | VBench Team | 81.94 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-01-16; quality_score=82.70%; semantic_score=78.91% |
-| 36 | CogVideoX-5B (Diffusers) | VBench Team | 81.91 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-03-04; quality_score=83.05%; semantic_score=77.33% |
-| 37 | Vidu | VBench Team | 81.89 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-15; quality_score=83.85%; semantic_score=74.04% |
-| 38 | Kling (2024-07 high-performance mode) | VBench Team | 81.85 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-08-01; quality_score=83.39%; semantic_score=75.68% |
-| 39 | Step-Video-T2V | VBench Team | 81.83 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-03-13; quality_score=84.46%; semantic_score=71.28% |
-| 40 | MAGI-T2V-24B-distill | VBench Team | 81.83 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-08-06; quality_score=84.69%; semantic_score=70.37% |
-| 41 | Open-Sora-2.0 | Open-Sora Team | 81.71 | certification=🥈 Silver; sampled_by=Open-Sora Team; evaluated_by=VBench Team; date=2025-03-14; quality_score=82.10%; semantic_score=80.14% |
-| 42 | CogVideoX-5B (SAT prompt-optimized) | VBench Team | 81.61 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-09-02; quality_score=82.75%; semantic_score=77.04% |
-| 43 | Vchitect-2.0-2B | VBench Team | 81.57 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-09-16; quality_score=82.51%; semantic_score=77.79% |
-| 44 | CogVideoX-2B (Diffusers) | VBench Team | 81.55 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-03-03; quality_score=82.48%; semantic_score=77.81% |
-| 45 | CogVideoX-2B (SAT prompt-optimized) | VBench Team | 80.91 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-08-19; quality_score=82.18%; semantic_score=75.83% |
-| 46 | Pika-1.0 (2024-06) | VBench Team | 80.69 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-29; quality_score=82.92%; semantic_score=71.77% |
-| 47 | Gen-2 (2023-12) | VBench Team | 80.58 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-01-19; quality_score=82.47%; semantic_score=73.03% |
-| 48 | VideoCrafter-2.0 | VBench Team | 80.44 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-04-19; quality_score=82.20%; semantic_score=73.42% |
-| 49 | Pika Beta (2023-12) | VBench Team | 80.4 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-01-19; quality_score=82.68%; semantic_score=71.26% |
-| 50 | AnimateDiff-V2 | VBench Team | 80.27 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-03; quality_score=82.90%; semantic_score=69.75% |
-| 51 | Mochi-1 | VBench Team | 80.13 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-07; quality_score=82.64%; semantic_score=70.08% |
-| 52 | LTX-Video (5s 768×512) | VBench Team | 80.0 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-12-02; quality_score=82.30%; semantic_score=70.79% |
-| 53 | OpenSora V1.2 (8s) | VBench Team | 79.76 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-09-02; quality_score=81.35%; semantic_score=73.39% |
-| 54 | VideoCrafter-1.0 | VBench Team | 79.72 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-01-19; quality_score=81.59%; semantic_score=72.22% |
-| 55 | AnimateLCM | VBench Team | 79.42 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-28; quality_score=82.36%; semantic_score=67.65% |
-| 56 | LTX-2 (Diffusers) (w/o prompt-optimized) | VBench Team | 79.35 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2026-02-04; quality_score=84.10%; semantic_score=60.34% |
-| 57 | Show-1 | VBench Team | 78.93 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-01-19; quality_score=80.42%; semantic_score=72.98% |
-| 58 | OpenSoraPlan V1.1 | VBench Team | 78.0 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-17; quality_score=80.91%; semantic_score=66.38% |
-| 59 | MAGI-T2V-4.5B-distill | VBench Team | 77.92 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-06-10; quality_score=80.98%; semantic_score=65.68% |
-| 60 | AnimateDiff-V1 | VBench Team | 77.46 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-08-02; quality_score=80.24%; semantic_score=66.32% |
-| 61 | HiGen | VBench Team | 77.34 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-20; quality_score=80.35%; semantic_score=65.27% |
-| 62 | Latte-1 | VBench Team | 77.29 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-05; quality_score=79.72%; semantic_score=67.58% |
-| 63 | OpenSoraPlan V1.3 | VBench Team | 77.23 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-07; quality_score=80.14%; semantic_score=65.62% |
-| 64 | LaVie-Interpolation | VBench Team | 77.11 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-02-17; quality_score=79.06%; semantic_score=69.28% |
-| 65 | LaVie | VBench Team | 77.08 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2023-11-23; quality_score=78.78%; semantic_score=70.31% |
-| 66 | InstructVideo (ModelScope) | VBench Team | 76.61 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-09; quality_score=81.56%; semantic_score=56.81% |
-| 67 | OpenSoraPlan V1.2 | VBench Team | 75.98 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-10-29; quality_score=81.51%; semantic_score=53.88% |
-| 68 | Open-Sora | VBench Team | 75.91 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-04-20; quality_score=78.82%; semantic_score=64.28% |
-| 69 | ModelScope | VBench Team | 75.75 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2023-11-23; quality_score=78.05%; semantic_score=66.54% |
-| 70 | OpenSora V1.1 | VBench Team | 75.66 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-17; quality_score=77.74%; semantic_score=67.36% |
-| 71 | TF-T2V | VBench Team | 75.38 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-20; quality_score=80.05%; semantic_score=56.69% |
-| 72 | VideoCrafter-0.9 | VBench Team | 73.02 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2023-11-23; quality_score=74.91%; semantic_score=65.46% |
-| 73 | Mira | VBench Team | 71.87 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-17; quality_score=78.78%; semantic_score=44.21% |
-| 74 | CogVideo | VBench Team | 67.01 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2023-11-23; quality_score=72.06%; semantic_score=46.83% |
+| 2 | LakeMeow | User Upload | 89.71 | certification=🥈 Silver; sampled_by=User Upload; evaluated_by=VBench Team; date=2026-12-02; quality_score=89.42%; semantic_score=90.88% |
+| 3 | Vivy-R-Vision-3B | User Upload | 89.69 | certification=🥈 Silver; sampled_by=User Upload; evaluated_by=VBench Team; date=2026-10-19; quality_score=89.37%; semantic_score=90.98% |
+| 4 | IPOW | IPOW | 88.26 | certification=🥈 Silver; sampled_by=IPOW; evaluated_by=VBench Team; date=2025-08-06; quality_score=87.83%; semantic_score=90.01% |
+| 5 | Vidu Q1 (2025-04-17) | ShengShu Team | 87.41 | certification=🥈 Silver; sampled_by=ShengShu Team; evaluated_by=VBench Team; date=2025-04-21; quality_score=87.28%; semantic_score=87.94% |
+| 6 | IPOC (2025-04-14) | IPOC Team | 86.57 | certification=🥈 Silver; sampled_by=IPOC Team; evaluated_by=VBench Team; date=2025-04-14; quality_score=87.00%; semantic_score=84.84% |
+| 7 | JT3.5 | JiuTianCV | 86.47 | certification=🥈 Silver; sampled_by=JiuTianCV; evaluated_by=VBench Team; date=2025-07-30; quality_score=87.04%; semantic_score=84.19% |
+| 8 | Wan2.1 (2025-02-24) | Wan Team | 86.22 | certification=🥈 Silver; sampled_by=Wan Team; evaluated_by=VBench Team; date=2025-02-24; quality_score=86.67%; semantic_score=84.44% |
+| 9 | IPOC | IPOC Team | 85.71 | certification=🥈 Silver; sampled_by=IPOC Team; evaluated_by=VBench Team; date=2025-02-28; quality_score=86.12%; semantic_score=84.09% |
+| 10 | MiracleVision V5 | MVV Team | 85.23 | certification=🥈 Silver; sampled_by=MVV Team; evaluated_by=VBench Team; date=2025-01-21; quality_score=86.68%; semantic_score=79.43% |
+| 11 | Veo 3 | VBench Team | 85.06 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-08-06; quality_score=85.70%; semantic_score=82.49% |
+| 12 | LanDiff | LanDiff Team | 84.87 | certification=🥈 Silver; sampled_by=LanDiff Team; evaluated_by=VBench Team; date=2025-08-06; quality_score=85.41%; semantic_score=82.72% |
+| 13 | Wan2.1 | Wan Team | 84.7 | certification=🥈 Silver; sampled_by=Wan Team; evaluated_by=VBench Team; date=2025-01-08; quality_score=85.64%; semantic_score=80.95% |
+| 14 | Open-Sora-2.0 (2025-03-18) | Open-Sora Team | 84.34 | certification=🥈 Silver; sampled_by=Open-Sora Team; evaluated_by=VBench Team; date=2025-03-31; quality_score=85.40%; semantic_score=80.12% |
+| 15 | Sora | VBench Team | 84.28 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-01-14; quality_score=85.51%; semantic_score=79.35% |
+| 16 | CausVid(2025-01-02 5s) | CausVid Team | 84.27 | certification=🥈 Silver; sampled_by=CausVid Team; evaluated_by=VBench Team; date=2025-01-02; quality_score=85.65%; semantic_score=78.75% |
+| 17 | Wan2.1-T2V-1.3B | Wan Team | 84.26 | certification=🥈 Silver; sampled_by=Wan Team; evaluated_by=VBench Team; date=2025-03-13; quality_score=85.30%; semantic_score=80.09% |
+| 18 | Wan2.2-T2V-A14B (Qwen prompt-optimized) | VBench Team | 84.23 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2026-02-18; quality_score=85.42%; semantic_score=79.50% |
+| 19 | CausVid | CausVid Team | 83.88 | certification=🥈 Silver; sampled_by=CausVid Team; evaluated_by=VBench Team; date=2024-12-07; quality_score=85.21%; semantic_score=78.57% |
+| 20 | Wan2.1-T2V-14B | VBench Team | 83.69 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-07-25; quality_score=85.59%; semantic_score=76.11% |
+| 21 | Luma | VBench Team | 83.61 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-01-14; quality_score=83.47%; semantic_score=84.17% |
+| 22 | Hunyuan Video (2025-05-22) | VBench Team | 83.43 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-05-22; quality_score=85.07%; semantic_score=76.88% |
+| 23 | EasyAnimateV5.1 | EasyAnimate Team | 83.42 | certification=🥈 Silver; sampled_by=EasyAnimate Team; evaluated_by=VBench Team; date=2025-01-22; quality_score=85.03%; semantic_score=77.01% |
+| 24 | MiniMax-Video-01 | VBench Team | 83.41 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-10-01; quality_score=84.85%; semantic_score=77.65% |
+| 25 | Kling 1.6 | VBench Team | 83.4 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-05-08; quality_score=85.00%; semantic_score=76.99% |
+| 26 | STIV (Apple) | Apple Team | 83.35 | certification=🥈 Silver; sampled_by=Apple Team; evaluated_by=VBench Team; date=2024-12-19; quality_score=84.80%; semantic_score=77.57% |
+| 27 | Wan2.1-T2V-1.3B (2025-05-03) | VBench Team | 83.31 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-05-03; quality_score=85.23%; semantic_score=75.65% |
+| 28 | AccVideo | AccVideo Team | 83.28 | certification=🥈 Silver; sampled_by=AccVideo Team; evaluated_by=VBench Team; date=2025-03-31; quality_score=84.58%; semantic_score=78.06% |
+| 29 | HunyuanVideo (Open-Source Version) | VBench Team | 83.24 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-12-16; quality_score=85.09%; semantic_score=75.82% |
+| 30 | Wan2.2-T2V-A14B (w/o prompt-optimized) | VBench Team | 82.61 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2026-02-18; quality_score=85.03%; semantic_score=72.92% |
+| 31 | Gen-3 (2024-07) | VBench Team | 82.32 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-25; quality_score=84.11%; semantic_score=75.17% |
+| 32 | Vchitect-2.0 (VEnhancer) | VBench Team | 82.24 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-09-20; quality_score=83.54%; semantic_score=77.06% |
+| 33 | CogVideoX1.5-5B (5s SAT prompt-optimized) | VBench Team | 82.17 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-15; quality_score=82.78%; semantic_score=79.76% |
+| 34 | CogVideoX1.5-5B | VBench Team | 82.01 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-04-21; quality_score=82.72%; semantic_score=79.17% |
+| 35 | Jimeng | VBench Team | 81.97 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-15; quality_score=83.29%; semantic_score=76.69% |
+| 36 | RepVideo | VBench Team | 81.94 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-01-16; quality_score=82.70%; semantic_score=78.91% |
+| 37 | CogVideoX-5B (Diffusers) | VBench Team | 81.91 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-03-04; quality_score=83.05%; semantic_score=77.33% |
+| 38 | Vidu | VBench Team | 81.89 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-15; quality_score=83.85%; semantic_score=74.04% |
+| 39 | Kling (2024-07 high-performance mode) | VBench Team | 81.85 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-08-01; quality_score=83.39%; semantic_score=75.68% |
+| 40 | Step-Video-T2V | VBench Team | 81.83 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-03-13; quality_score=84.46%; semantic_score=71.28% |
+| 41 | MAGI-T2V-24B-distill | VBench Team | 81.83 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-08-06; quality_score=84.69%; semantic_score=70.37% |
+| 42 | Open-Sora-2.0 | Open-Sora Team | 81.71 | certification=🥈 Silver; sampled_by=Open-Sora Team; evaluated_by=VBench Team; date=2025-03-14; quality_score=82.10%; semantic_score=80.14% |
+| 43 | CogVideoX-5B (SAT prompt-optimized) | VBench Team | 81.61 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-09-02; quality_score=82.75%; semantic_score=77.04% |
+| 44 | Vchitect-2.0-2B | VBench Team | 81.57 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-09-16; quality_score=82.51%; semantic_score=77.79% |
+| 45 | CogVideoX-2B (Diffusers) | VBench Team | 81.55 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-03-03; quality_score=82.48%; semantic_score=77.81% |
+| 46 | CogVideoX-2B (SAT prompt-optimized) | VBench Team | 80.91 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-08-19; quality_score=82.18%; semantic_score=75.83% |
+| 47 | Pika-1.0 (2024-06) | VBench Team | 80.69 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-29; quality_score=82.92%; semantic_score=71.77% |
+| 48 | Gen-2 (2023-12) | VBench Team | 80.58 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-01-19; quality_score=82.47%; semantic_score=73.03% |
+| 49 | VideoCrafter-2.0 | VBench Team | 80.44 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-04-19; quality_score=82.20%; semantic_score=73.42% |
+| 50 | Pika Beta (2023-12) | VBench Team | 80.4 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-01-19; quality_score=82.68%; semantic_score=71.26% |
+| 51 | AnimateDiff-V2 | VBench Team | 80.27 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-03; quality_score=82.90%; semantic_score=69.75% |
+| 52 | Mochi-1 | VBench Team | 80.13 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-07; quality_score=82.64%; semantic_score=70.08% |
+| 53 | LTX-Video (5s 768×512) | VBench Team | 80.0 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-12-02; quality_score=82.30%; semantic_score=70.79% |
+| 54 | OpenSora V1.2 (8s) | VBench Team | 79.76 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-09-02; quality_score=81.35%; semantic_score=73.39% |
+| 55 | VideoCrafter-1.0 | VBench Team | 79.72 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-01-19; quality_score=81.59%; semantic_score=72.22% |
+| 56 | AnimateLCM | VBench Team | 79.42 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-28; quality_score=82.36%; semantic_score=67.65% |
+| 57 | LTX-2 (Diffusers) (w/o prompt-optimized) | VBench Team | 79.35 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2026-02-04; quality_score=84.10%; semantic_score=60.34% |
+| 58 | Show-1 | VBench Team | 78.93 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-01-19; quality_score=80.42%; semantic_score=72.98% |
+| 59 | OpenSoraPlan V1.1 | VBench Team | 78.0 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-17; quality_score=80.91%; semantic_score=66.38% |
+| 60 | MAGI-T2V-4.5B-distill | VBench Team | 77.92 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2025-06-10; quality_score=80.98%; semantic_score=65.68% |
+| 61 | AnimateDiff-V1 | VBench Team | 77.46 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-08-02; quality_score=80.24%; semantic_score=66.32% |
+| 62 | HiGen | VBench Team | 77.34 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-20; quality_score=80.35%; semantic_score=65.27% |
+| 63 | Latte-1 | VBench Team | 77.29 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-05; quality_score=79.72%; semantic_score=67.58% |
+| 64 | OpenSoraPlan V1.3 | VBench Team | 77.23 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-11-07; quality_score=80.14%; semantic_score=65.62% |
+| 65 | LaVie-Interpolation | VBench Team | 77.11 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-02-17; quality_score=79.06%; semantic_score=69.28% |
+| 66 | LaVie | VBench Team | 77.08 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2023-11-23; quality_score=78.78%; semantic_score=70.31% |
+| 67 | InstructVideo (ModelScope) | VBench Team | 76.61 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-09; quality_score=81.56%; semantic_score=56.81% |
+| 68 | OpenSoraPlan V1.2 | VBench Team | 75.98 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-10-29; quality_score=81.51%; semantic_score=53.88% |
+| 69 | Open-Sora | VBench Team | 75.91 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-04-20; quality_score=78.82%; semantic_score=64.28% |
+| 70 | ModelScope | VBench Team | 75.75 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2023-11-23; quality_score=78.05%; semantic_score=66.54% |
+| 71 | OpenSora V1.1 | VBench Team | 75.66 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-17; quality_score=77.74%; semantic_score=67.36% |
+| 72 | TF-T2V | VBench Team | 75.38 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-06-20; quality_score=80.05%; semantic_score=56.69% |
+| 73 | VideoCrafter-0.9 | VBench Team | 73.02 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2023-11-23; quality_score=74.91%; semantic_score=65.46% |
+| 74 | Mira | VBench Team | 71.87 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2024-07-17; quality_score=78.78%; semantic_score=44.21% |
+| 75 | CogVideo | VBench Team | 67.01 | certification=🥇 Gold; sampled_by=VBench Team; evaluated_by=VBench Team; date=2023-11-23; quality_score=72.06%; semantic_score=46.83% |
 
 ## 失败 / 不可用来源
 
