@@ -462,6 +462,7 @@ TEXT_SUBSET_RULE = (
     "（terminal-bench/SWE/数学等，以全面反映综合能力）；排除 vision/image/video/audio/asr/tts/"
     "webdev/design_arena_models_*（含 uicomponent 等 UI 生成榜）/mteb 及 3D/logo/svg/dataviz/"
     "spatial/vlm/vaani 等多模态与特殊能力榜；价格目录/embedding/rerank 排除。"
+    " 补：排除 design_arena_* / mmmu / screenspot / omni / multimodal 关键词（用户 2026-12-13 收紧）。"
 )
 # 排除关键词（小写子串匹配表 id；命中任一即不属于文本子集）
 TEXT_SUBSET_EXCLUDE = (
@@ -473,6 +474,8 @@ TEXT_SUBSET_EXCLUDE = (
     "movebench",     # official_keepaceai-movebench（3D 动作）
     "multimodalart",  # official_multimodalart-decision-index-leaderboard（图像生成决策指数）
     "vlabench",      # official_vlabench-…-video（视觉-语言-动作，视频）
+    # W714 补：漏网榜关键词（用户 2026-12-13 拍板收紧口径）
+    "design_arena_", "mmmu", "screenspot", "omni", "multimodal",
 )
 
 
