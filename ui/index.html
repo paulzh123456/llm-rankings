@@ -905,13 +905,13 @@ var I18N = {
     "model.colMetric": "指标",
     "model.rBoardsWin": "窗口内榜数",
     "model.rHits": "命中行数（折叠前）",
-    "model.colTextSubset": "文本子集",
+    "model.colTextSubset": "综合能力榜",
     "model.tsVal": "{n} 榜",
     "model.tsMedian": "（位次中位 {p}%）",
     "model.tsNoteTitle": "口径说明（怎么读这张表）",
     "model.tsNote1": "「命中数 / 平均名次」= 全榜覆盖广度，<b>不代表通用能力排序</b>。",
     "model.tsNote2": "「HF」列 = 非 llmstats / openrouter 来源族的兜底桶，含 LMArena、Artificial Analysis 等，<b>不是单一 HuggingFace 榜</b>。",
-    "model.tsNote3": "「文本子集」= 排除多模态与特殊能力榜（vision / audio / asr / tts / webdev / design_arena / mteb / mmmu / screenspot / omni / multimodal 等）后的 <b>{n}</b> 张榜，与免费池管线同口径；<b>已排除 GUI/图表类基准（mmmu / screenspot / omnidocbench 等）</b>；<b>该列为全量榜口径，不随上方时间窗口变化</b>。",
+    "model.tsNote3": "「综合能力榜（8 维：文本 / 推理 / 编码 / 数学 / Agent / 视觉理解 / 文档理解 / 指令遵循）」= 排除多模态与特殊能力榜（vision / audio / asr / tts / webdev / design_arena / mteb / mmmu / screenspot / omni / multimodal 等）后的 <b>{n}</b> 张榜，与免费池管线同口径；<b>已排除 GUI/图表类基准（mmmu / screenspot / omnidocbench 等）</b>；<b>该列为全量榜口径，不随上方时间窗口变化</b>。",
     "model.tsNoteRule": "口径：{rule}（数据日期 {asOf}）",
     "model.gCover": "覆盖范围",
     "model.gRank": "名次表现",
@@ -1423,13 +1423,13 @@ var I18N = {
     "model.colMetric": "Metric",
     "model.rBoardsWin": "Boards in window",
     "model.rHits": "Matched rows (pre-fold)",
-    "model.colTextSubset": "Text subset",
+    "model.colTextSubset": "Overall capability boards",
     "model.tsVal": "{n} boards",
     "model.tsMedian": "(median-pos {p}%)",
     "model.tsNoteTitle": "How to read this table",
     "model.tsNote1": "“Matched rows / avg rank” measure <b>breadth of board coverage</b>, <b>not general capability ranking</b>.",
     "model.tsNote2": "The “HF” column is a catch-all bucket for every non-llmstats / non-openrouter source family — it includes LMArena and Artificial Analysis, so it is <b>not a single HuggingFace board</b>.",
-    "model.tsNote3": "“Text subset” = the <b>{n}</b> boards left after excluding multimodal and special-capability boards (vision / audio / asr / tts / webdev / design_arena / mteb / mmmu / screenspot / omni / multimodal, etc.), the same basis as the free-pool pipeline; <b>GUI / chart benchmarks (mmmu / screenspot / omnidocbench, etc.) are now excluded</b>; <b>this column uses the full-catalog scope and does not change with the time window above</b>.",
+    "model.tsNote3": "“Overall capability boards (8 dims: text / reasoning / coding / math / agent / visual understanding / document understanding / instruction following)” = the <b>{n}</b> boards left after excluding multimodal and special-capability boards (vision / audio / asr / tts / webdev / design_arena / mteb / mmmu / screenspot / omni / multimodal, etc.), the same basis as the free-pool pipeline; <b>GUI / chart benchmarks (mmmu / screenspot / omnidocbench, etc.) are now excluded</b>; <b>this column uses the full-catalog scope and does not change with the time window above</b>.",
     "model.tsNoteRule": "Rule: {rule} (data date {asOf})",
     "model.gCover": "Coverage",
     "model.gRank": "Ranking",
@@ -4219,9 +4219,9 @@ function renderModelView() {
     }
     return "<td class='num ts-cell" + (ts ? "" : " muted") + "'>" + body + "</td>";
   }
-  /* 口径说明：全部由 meta.text_subset 驱动（count / rule / as_of），缺字段时显「—」。 */
+  /* 口径说明：全部由 meta.overall_subset 驱动（count / rule / as_of），缺字段时显「—」。 */
   function tsNoteHtml() {
-    var ts = (D && D.meta && D.meta.text_subset) || null;
+    var ts = (D && D.meta && D.meta.overall_subset) || null;
     var n = (ts && ts.count != null) ? ts.count : "—";
     var nEsc = esc(String(n));
     var rule = (ts && ts.rule) ? esc(String(ts.rule)) : "";

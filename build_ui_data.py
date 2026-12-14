@@ -443,7 +443,7 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
 
 PRICE_BOARD_ID = "openrouter_price_catalog"
 
-# ── 「文本子集」榜口径（W680-B / W683）─────────────────────────────────────────
+# ── 「综合能力榜」榜口径（W680-B / W683）─────────────────────────────────────────
 # 依据：用户 2026-12-08 拍板，基建组配置留档于
 #   D:\Donald\AI-projects\AI-workspace\ops\llm-infra\config\daily-free-models.json
 #   `ranking._categories_comment` 原文：
@@ -456,16 +456,16 @@ PRICE_BOARD_ID = "openrouter_price_catalog"
 # 实现纪律：本文件**自包含**按关键词判定，运行时**不读取**上述跨线配置（配置仅作口径来源留档）。
 # 校验痕迹：2026-12-13 在 337 张 UI 榜上复算得 254 张，与基建配置 `ranking.categories`（254 条）
 #   逐条相等（`ui - cfg` 与 `cfg - ui` 两个差集均为空）。
-TEXT_SUBSET_AS_OF = "2026-12-08"
-TEXT_SUBSET_RULE = (
-    "用户 2026-12-08 拍板：榜分口径扩为『文本子集』——官方异质量表 official_*/cwe_* 保留"
+OVERALL_SUBSET_AS_OF = "2026-12-08"
+OVERALL_SUBSET_RULE = (
+    "用户 2026-12-08 拍板：榜分口径扩为『综合能力榜』——官方异质量表 official_*/cwe_* 保留"
     "（terminal-bench/SWE/数学等，以全面反映综合能力）；排除 vision/image/video/audio/asr/tts/"
     "webdev/design_arena_models_*（含 uicomponent 等 UI 生成榜）/mteb 及 3D/logo/svg/dataviz/"
     "spatial/vlm/vaani 等多模态与特殊能力榜；价格目录/embedding/rerank 排除。"
     " 补：排除 design_arena_* / mmmu / screenspot / omni / multimodal 关键词（用户 2026-12-13 收紧）。"
 )
-# 排除关键词（小写子串匹配表 id；命中任一即不属于文本子集）
-TEXT_SUBSET_EXCLUDE = (
+# 排除关键词（小写子串匹配表 id；命中任一即不属于综合能力榜）
+OVERALL_SUBSET_EXCLUDE = (
     "vision", "vlm", "image", "video", "t2v", "audio", "asr", "tts",
     "webdev", "design_arena_models_", "mteb", "embed", "rerank",
     "price_catalog", "spatial", "vaani", "3d", "logo", "svg", "dataviz",
@@ -479,19 +479,19 @@ TEXT_SUBSET_EXCLUDE = (
 )
 
 
-def is_text_subset_board(cid: str) -> bool:
-    """该榜是否属于「文本子集」（用户 2026-12-08 口径）。"""
+def is_overall_subset_board(cid: str) -> bool:
+    """该榜是否属于「综合能力榜」（用户 2026-12-08 口径）。"""
     low = str(cid).lower()
-    return not any(k in low for k in TEXT_SUBSET_EXCLUDE)
+    return not any(k in low for k in OVERALL_SUBSET_EXCLUDE)
 
 
-def text_subset_board_ids(tables: list[dict]) -> list[str]:
-    """按现行口径筛出文本子集的榜 id（保持 tables 顺序，去重）。"""
+def overall_subset_board_ids(tables: list[dict]) -> list[str]:
+    """按现行口径筛出综合能力榜的榜 id（保持 tables 顺序，去重）。"""
     seen: set[str] = set()
     out: list[str] = []
     for t in tables:
         cid = t.get("id")
-        if cid and cid not in seen and is_text_subset_board(cid):
+        if cid and cid not in seen and is_overall_subset_board(cid):
             seen.add(cid)
             out.append(cid)
     return out
@@ -526,7 +526,7 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict],
             v vendor id        p [输入价, 输出价]   c 上下文长度
             aa [智能, 编码, Agentic]
             e [[board_idx, 该榜最佳名次], ...]   h 命中行数（含变体，仅作参考）
-            ts 文本子集内命中榜数（按榜去重，口径同 e）   tsp 文本子集内位次中位数百分位
+            ts 综合能力榜内命中榜数（按榜去重，口径同 e）   tsp 综合能力榜内位次中位数百分位
                （median(rank/该榜行数)，0–1，3 位小数；无命中为 null）
 
     窗口（1/3/12/全部）由前端按 `boards[idx]` 的表过滤后自算，因此**不做窗口预计算**，
@@ -645,21 +645,21 @@ def build_model_stats(tables: list[dict], by_id: dict[str, dict],
     price_only.sort(key=lambda m: m["n"].lower())
     models.extend(price_only)
 
-    # ── 文本子集命中（用户 2026-12-08 拍板口径）──
-    # ts  = 文本子集内命中榜数（按榜去重，与 e 的最佳名次口径一致）
-    # tsp = 文本子集内位次中位数百分位 = median(rank / 该榜行数)，0–1，3 位小数；无命中 null
-    subset_ids = text_subset_board_ids(tables)
+    # ── 综合能力榜命中（用户 2026-12-08 拍板口径）──
+    # ts  = 综合能力榜内命中榜数（按榜去重，与 e 的最佳名次口径一致）
+    # tsp = 综合能力榜内位次中位数百分位 = median(rank / 该榜行数)，0–1，3 位小数；无命中 null
+    overall_ids = overall_subset_board_ids(tables)
     board_n = {t["id"]: int(t.get("n") or len(t.get("rows") or [])) for t in tables}
-    subset_idx = {board_index[cid] for cid in subset_ids if cid in board_index}
+    overall_idx = {board_index[cid] for cid in overall_ids if cid in board_index}
     for m in models:
         if m.get("price_only") or not m.get("e"):
             m["ts"] = 0
             m["tsp"] = None
             continue
-        hit_bis = [bi for bi, _rank in m["e"] if bi in subset_idx]
+        hit_bis = [bi for bi, _rank in m["e"] if bi in overall_idx]
         fracs = []
         for bi, rank in m["e"]:
-            if bi not in subset_idx:
+            if bi not in overall_idx:
                 continue
             n = board_n.get(boards[bi][0]) or 0
             if n > 0 and isinstance(rank, int) and rank >= 1:
@@ -725,8 +725,8 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict,
         bad.append("boards 里有重复的表 id")
 
     idx = {bid: i for i, bid in enumerate(ids)}
-    # 文本子集重算口径（与 build_model_stats 一致，防止 ts/tsp 漂移）
-    sub_bis = {i for i, bid in enumerate(ids) if is_text_subset_board(bid)}
+    # 综合能力榜重算口径（与 build_model_stats 一致，防止 ts/tsp 漂移）
+    overall_bis = {i for i, bid in enumerate(ids) if is_overall_subset_board(bid)}
     board_n = {t["id"]: int(t.get("n") or len(t.get("rows") or [])) for t in tables}
     want: dict[str, dict[int, int]] = {}
     want_hits: dict[str, int] = {}
@@ -782,8 +782,8 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict,
             if not (0 <= bi < len(ids)) or not isinstance(rank, int) or rank < 1:
                 bad.append(f"{m['n']}: e 项非法 index={bi} rank={rank!r}")
                 break
-        # ts/tsp 必须与「按文本子集重算」一致
-        want_sub = {bi: rank for bi, rank in want.get(k, {}).items() if bi in sub_bis}
+        # ts/tsp 必须与「按综合能力榜重算」一致
+        want_sub = {bi: rank for bi, rank in want.get(k, {}).items() if bi in overall_bis}
         exp_ts = len(want_sub)
         exp_fracs = [rank / board_n[ids[bi]] for bi, rank in want_sub.items()
                      if board_n.get(ids[bi], 0) > 0 and isinstance(rank, int) and rank >= 1]
@@ -825,7 +825,7 @@ def assert_model_stats_consistent(tables: list[dict], stats: dict,
         raise SystemExit("[model_stats 断言失败] " + f"{len(bad)} 处：\n  " + "\n  ".join(bad[:10]))
     print(f"  ✓ model_stats 断言通过：{len(ids)} 张能力榜（已排除价格目录）/ "
           f"{len(stat_models)} 个能力模型与 {len(price_models)} 个仅价格目录条目，"
-          f"按不同榜与最佳名次重算一致；文本子集 {len(sub_bis)} 张榜，ts/tsp 重算一致")
+          f"按不同榜与最佳名次重算一致；综合能力榜 {len(overall_bis)} 张榜，ts/tsp 重算一致")
 
 
 def assert_display_name_unique(models: list[dict]) -> None:
@@ -1884,7 +1884,7 @@ def main(argv: list[str] | None = None) -> int:
     tasks_data = build_tasks(by_id)
     model_stats_data = build_model_stats(tables, by_id, tasks_data)
     assert_display_name_unique(model_stats_data["models"])
-    text_subset_ids = text_subset_board_ids(tables)
+    overall_subset_ids = overall_subset_board_ids(tables)
     data = {
         "meta": {
             "generated_at": stamp.astimezone(TZ).isoformat(timespec="seconds"),
@@ -1902,11 +1902,11 @@ def main(argv: list[str] | None = None) -> int:
             "vendors": build_vendors(tables),
             # 模型查询 / 多模型对比的权威口径（不同榜 + 排除价格目录 + 厂商多数票）
             "model_stats": model_stats_data,
-            # 文本子集口径（用户 2026-12-08 拍板）：models[].ts/tsp 即按此榜集合统计
-            "text_subset": {
-                "count": len(text_subset_ids),
-                "as_of": TEXT_SUBSET_AS_OF,
-                "rule": TEXT_SUBSET_RULE,
+            # 综合能力榜口径（用户 2026-12-08 拍板）：models[].ts/tsp 即按此榜集合统计
+            "overall_subset": {
+                "count": len(overall_subset_ids),
+                "as_of": OVERALL_SUBSET_AS_OF,
+                "rule": OVERALL_SUBSET_RULE,
             },
             # 归一化同源输入：分片模式（data.js 无 rows）下前端也要能判断「base 存在才剥日期」
             "norm_bases": known_base_list(),
