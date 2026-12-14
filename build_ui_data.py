@@ -443,50 +443,99 @@ def build_crosssource(by_id: dict[str, dict]) -> dict:
 
 PRICE_BOARD_ID = "openrouter_price_catalog"
 
-# ── 「综合能力榜」榜口径（W680-B / W683）─────────────────────────────────────────
-# 依据：用户 2026-12-08 拍板，基建组配置留档于
+# ── 「综合能力榜」榜口径（W805-B · 2026-12-14 taxonomy）──────────────────────────
+# 依据：用户 2026-12-14 拍板（W799），基建组配置留档于
 #   D:\Donald\AI-projects\AI-workspace\ops\llm-infra\config\daily-free-models.json
 #   `ranking._categories_comment` 原文：
-#     「用户 2026-12-08 拍板:榜分口径扩为『文本子集』——官方异质量表 official_*/cwe_* 保留
-#      (terminal-bench/SWE/数学等,以全面反映综合能力);排除 vision/image/video/audio/asr/tts/
-#      webdev/design_arena_models_*（含 uicomponent 等 UI 生成榜）/mteb 及 3D/logo/svg/dataviz/
-#      spatial/vlm/vaani 等多模态与特殊能力榜;价格目录/embedding/rerank 排除。生成规则:CSV 332 个 distinct category 按上述
-#      关键词过滤 → 252 条,并入旧 10 类(其中 openrouter_aa_coding/agentic 在 CSV 中 0 行,保留仅为
-#      配置兼容)。as_of=2026-12-08。」
-# 实现纪律：本文件**自包含**按关键词判定，运行时**不读取**上述跨线配置（配置仅作口径来源留档）。
-# 校验痕迹：2026-12-13 在 337 张 UI 榜上复算得 254 张，与基建配置 `ranking.categories`（254 条）
-#   逐条相等（`ui - cfg` 与 `cfg - ui` 两个差集均为空）。
-OVERALL_SUBSET_AS_OF = "2026-12-08"
+#     「用户 2026-12-14 拍板（W799）：『文本子集』升级为『综合能力榜』——8 维（文本/推理/编码/数学/
+#      Agent/视觉理解/文档理解/指令遵循），逐类裁决 335→221（221=taxonomy 纳入综合全集），剔除全部
+#      重复副本（style_control×40 主榜镜像防权重翻倍、exclude_ties×3）、价格目录/性能榜/MTEB/音频/
+#      视频/图像生成/design_arena/3D/spatial/vaani 专才类；幻影类 openrouter_aa_agentic/coding
+#      （CSV 0 行）删除。as_of=2026-12-14，依据 evidence/w799-category-taxonomy.md。」
+# 实现纪律：**自包含**——内嵌 221 条 taxonomy 名单为唯一真源，运行时**不读取**跨线配置。
+# 校验痕迹：2026-12-15 在 337 张 UI 榜上：UI overall 榜集合 == config `ranking.categories`（221 条），
+#   双向差集均为空；`len(OVERALL_SUBSET_CATEGORY_IDS) == 221` 下方有断言。
+OVERALL_SUBSET_AS_OF = "2026-12-14"
 OVERALL_SUBSET_RULE = (
-    "用户 2026-12-08 拍板：榜分口径扩为『综合能力榜』——官方异质量表 official_*/cwe_* 保留"
-    "（terminal-bench/SWE/数学等，以全面反映综合能力）；排除 vision/image/video/audio/asr/tts/"
-    "webdev/design_arena_models_*（含 uicomponent 等 UI 生成榜）/mteb 及 3D/logo/svg/dataviz/"
-    "spatial/vlm/vaani 等多模态与特殊能力榜；价格目录/embedding/rerank 排除。"
-    " 补：排除 design_arena_* / mmmu / screenspot / omni / multimodal 关键词（用户 2026-12-13 收紧）。"
+    "用户 2026-12-14 拍板（W799）：综合能力榜——8 维（文本 / 推理 / 编码 / 数学 / "
+    "Agent / 视觉理解 / 文档理解 / 指令遵循），逐类裁决 335→221（221 = taxonomy 纳入综合全集）；"
+    "剔除全部重复副本（style_control×40 主榜镜像、exclude_ties×3）、价格目录 / 性能榜 / MTEB / "
+    "音频 / 视频 / 图像生成 / design_arena / 3D / spatial / vaani 专才类；幻影类 "
+    "openrouter_aa_agentic / coding（CSV 0 行）删除。as_of=2026-12-14。"
 )
-# 排除关键词（小写子串匹配表 id；命中任一即不属于综合能力榜）
-OVERALL_SUBSET_EXCLUDE = (
-    "vision", "vlm", "image", "video", "t2v", "audio", "asr", "tts",
-    "webdev", "design_arena_models_", "mteb", "embed", "rerank",
-    "price_catalog", "spatial", "vaani", "3d", "logo", "svg", "dataviz",
-    # 以下四项属「多模态 / 3D 特殊能力榜」，但不含上面通用词，按表名精确补充（均一次性特例）：
-    "gameatlas",     # official_allspark-research-gameatlas（3D 游戏资产生成）
-    "movebench",     # official_keepaceai-movebench（3D 动作）
-    "multimodalart",  # official_multimodalart-decision-index-leaderboard（图像生成决策指数）
-    "vlabench",      # official_vlabench-…-video（视觉-语言-动作，视频）
-    # W714 补：漏网榜关键词（用户 2026-12-13 拍板收紧口径）
-    "design_arena_", "mmmu", "screenspot", "omni", "multimodal",
+# 综合能力榜 taxonomy 名单（唯一真源：ops\llm-infra\config\daily-free-models.json 的
+# `ranking.categories`，as_of 2026-12-14 · 221 条，原样抄录、顺序不变）。
+OVERALL_SUBSET_CATEGORY_IDS = (
+    "aa_economics", "aa_engineering", "aa_finance_and_accounting", "aa_healthcare_and_medical",
+    "aa_intelligence", "aa_legal", "aa_strategy_and_ops", "arena_agent",
+    "arena_agent_bash_reliability", "arena_agent_praise_complaint", "arena_agent_steerability", "arena_agent_task_outcome_explicit",
+    "arena_agent_tool_hallucination", "arena_document_overall", "arena_search_factuality_overall", "arena_search_overall",
+    "arena_text_chinese", "arena_text_coding", "arena_text_creative_writing", "arena_text_english",
+    "arena_text_expert", "arena_text_factuality_chinese", "arena_text_factuality_coding", "arena_text_factuality_creative_writing",
+    "arena_text_factuality_english", "arena_text_factuality_expert", "arena_text_factuality_french", "arena_text_factuality_german",
+    "arena_text_factuality_hard_prompts", "arena_text_factuality_hard_prompts_english", "arena_text_factuality_industry_business_and_management_and_financial_operations", "arena_text_factuality_industry_entertainment_and_sports_and_media",
+    "arena_text_factuality_industry_legal_and_government", "arena_text_factuality_industry_life_and_physical_and_social_science", "arena_text_factuality_industry_mathematical", "arena_text_factuality_industry_medicine_and_healthcare",
+    "arena_text_factuality_industry_software_and_it_services", "arena_text_factuality_industry_writing_and_literature_and_language", "arena_text_factuality_instruction_following", "arena_text_factuality_japanese",
+    "arena_text_factuality_korean", "arena_text_factuality_longer_query", "arena_text_factuality_math", "arena_text_factuality_multi_turn",
+    "arena_text_factuality_non_english", "arena_text_factuality_overall", "arena_text_factuality_polish", "arena_text_factuality_russian",
+    "arena_text_factuality_spanish", "arena_text_french", "arena_text_german", "arena_text_hard_prompts",
+    "arena_text_hard_prompts_english", "arena_text_industry_business_and_management_and_financial_operations", "arena_text_industry_entertainment_and_sports_and_media", "arena_text_industry_legal_and_government",
+    "arena_text_industry_life_and_physical_and_social_science", "arena_text_industry_mathematical", "arena_text_industry_medicine_and_healthcare", "arena_text_industry_software_and_it_services",
+    "arena_text_industry_writing_and_literature_and_language", "arena_text_instruction_following", "arena_text_japanese", "arena_text_korean",
+    "arena_text_longer_query", "arena_text_math", "arena_text_multi_turn", "arena_text_non_english",
+    "arena_text_overall", "arena_text_polish", "arena_text_russian", "arena_text_spanish",
+    "arena_vision_captioning", "arena_vision_chinese", "arena_vision_creative_writing", "arena_vision_creative_writing_vision",
+    "arena_vision_diagram", "arena_vision_english", "arena_vision_entity_recognition", "arena_vision_homework",
+    "arena_vision_humor", "arena_vision_ocr", "arena_vision_overall", "bigcode_models_multipl_e",
+    "bigcodebench_complete", "bigcodebench_elo", "bigcodebench_instruct", "cwe_bench_v2",
+    "llmstats_bench_aa_lcr", "llmstats_bench_aider_polyglot", "llmstats_bench_aime_2024", "llmstats_bench_aime_2025",
+    "llmstats_bench_aime_2026", "llmstats_bench_arc_agi_v2", "llmstats_bench_arena_hard_v2", "llmstats_bench_bfcl_v4",
+    "llmstats_bench_browsecomp", "llmstats_bench_charxiv_r", "llmstats_bench_deepswe_1_1", "llmstats_bench_finance_agent_v2",
+    "llmstats_bench_gpqa", "llmstats_bench_gsm8k", "llmstats_bench_humaneval", "llmstats_bench_humanity_s_last_exam",
+    "llmstats_bench_ifeval", "llmstats_bench_livebench", "llmstats_bench_livecodebench_v6", "llmstats_bench_math",
+    "llmstats_bench_mcp_atlas", "llmstats_bench_mmlu", "llmstats_bench_mmlu_pro", "llmstats_bench_mmlu_redux",
+    "llmstats_bench_mmmu", "llmstats_bench_mmmu_pro", "llmstats_bench_osworld_verified", "llmstats_bench_scicode",
+    "llmstats_bench_screenspot_pro", "llmstats_bench_simpleqa", "llmstats_bench_supergpqa", "llmstats_bench_swe_bench_multilingual",
+    "llmstats_bench_swe_bench_pro", "llmstats_bench_swe_bench_verified", "llmstats_bench_tau2_retail", "llmstats_bench_tau2_telecom",
+    "llmstats_bench_tau3_banking", "llmstats_bench_terminal_bench_2", "llmstats_bench_terminal_bench_2_1", "llmstats_bench_toolathlon",
+    "llmstats_rank_agents", "llmstats_rank_biology", "llmstats_rank_chat", "llmstats_rank_code",
+    "llmstats_rank_creativity", "llmstats_rank_economics", "llmstats_rank_finance", "llmstats_rank_frontend_development",
+    "llmstats_rank_general", "llmstats_rank_grounding", "llmstats_rank_healthcare", "llmstats_rank_image_to_text",
+    "llmstats_rank_instruction_following", "llmstats_rank_knowledge", "llmstats_rank_legal", "llmstats_rank_long_context",
+    "llmstats_rank_math", "llmstats_rank_multimodal", "llmstats_rank_physics", "llmstats_rank_reasoning",
+    "llmstats_rank_safety", "llmstats_rank_science", "llmstats_rank_search", "llmstats_rank_spatial_reasoning",
+    "llmstats_rank_structured_output", "llmstats_rank_tool_calling", "llmstats_rank_vision", "llmstats_rank_writing",
+    "official_actava-chi-bench", "official_agents-last-exam-agents-last-exam", "official_allenai-ifbench-test", "official_allenai-olmocr-bench",
+    "official_allspark-research-gameatlas", "official_benchflow-skillsbench", "official_cais-hle", "official_claw-eval-claw-eval",
+    "official_collinear-ai-cwe-bench", "official_collinear-ai-yc-bench", "official_crosbylegal-redlinebench", "official_datacurve-deep-swe",
+    "official_delores-lin-mdpbench", "official_facebook-mmi", "official_facebook-multiloko", "official_futurema-evasionbench",
+    "official_google-physical-engineerings-last-exam", "official_harborframework-terminal-bench", "official_harborframework-terminal-bench-2-0", "official_harborframework-terminal-bench-2-1",
+    "official_harborframework-terminal-bench-science", "official_harness-hub-safeagents-judge-bench", "official_hkust-nlp-toolathlon", "official_hongzhuyi-vdebench",
+    "official_idavidrein-gpqa", "official_intelligencelab-long-horizon-terminal-bench", "official_internlm-wildclawbench", "official_internscience-researchclawbench",
+    "official_joelniklaus-lexam-hard", "official_keepaceai-movebench", "official_lexam-benchmark-lexam", "official_likaixin-screenspot-pro",
+    "official_liquidai-ifstruct-v1-0", "official_llamaindex-extractbench", "official_llamaindex-parsebench", "official_llamaindex-parsebench-2",
+    "official_localllama-typed-decisions", "official_matharena-aime-2026", "official_matharena-hmmt-feb-2026", "official_mbzuai-longshot-bench",
+    "official_meituan-longcat-wbench", "official_menlo-asimov-locomotion-bench", "official_mercor-apex-agents", "official_mercor-apex-v1-extended",
+    "official_mmmu-mmmu-pro", "official_multimodalart-decision-index-leaderboard", "official_openai-gsm8k", "official_paddlepaddle-real5-omnidocbench",
+    "official_scaleai-swe-bench-pro", "official_swe-bench-swe-bench-multilingual", "official_swe-bench-swe-bench-multimodal", "official_swe-bench-swe-bench-verified",
+    "official_tiger-lab-mmlu-pro", "official_vals-ai-finance-agent", "official_vclab-polyu-omnicompass", "official_x-lance-synthdcb",
+    "opennli_overall", "openrouter_aa_intelligence", "openvlm_leaderboard_main", "rh_swe_bench_pro_ansible",
+    "rh_swe_bench_verified", "rh_terminal_bench_2", "swe_arena_agent", "swe_arena_model",
+    "tabarena_elo",
 )
+assert len(OVERALL_SUBSET_CATEGORY_IDS) == 221, len(OVERALL_SUBSET_CATEGORY_IDS)
+assert len(set(OVERALL_SUBSET_CATEGORY_IDS)) == 221, "OVERALL_SUBSET_CATEGORY_IDS 有重复"
+
+_OVERALL_SUBSET_ID_SET = frozenset(OVERALL_SUBSET_CATEGORY_IDS)
 
 
 def is_overall_subset_board(cid: str) -> bool:
-    """该榜是否属于「综合能力榜」（用户 2026-12-08 口径）。"""
-    low = str(cid).lower()
-    return not any(k in low for k in OVERALL_SUBSET_EXCLUDE)
+    """该榜是否属于「综合能力榜」（2026-12-14 taxonomy，221 类名单）。"""
+    return str(cid) in _OVERALL_SUBSET_ID_SET
 
 
 def overall_subset_board_ids(tables: list[dict]) -> list[str]:
-    """按现行口径筛出综合能力榜的榜 id（保持 tables 顺序，去重）。"""
+    """按 taxonomy 名单筛出综合能力榜的榜 id（保持 tables 顺序，去重）。"""
     seen: set[str] = set()
     out: list[str] = []
     for t in tables:

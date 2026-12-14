@@ -911,7 +911,7 @@ var I18N = {
     "model.tsNoteTitle": "口径说明（怎么读这张表）",
     "model.tsNote1": "「命中数 / 平均名次」= 全榜覆盖广度，<b>不代表通用能力排序</b>。",
     "model.tsNote2": "「HF」列 = 非 llmstats / openrouter 来源族的兜底桶，含 LMArena、Artificial Analysis 等，<b>不是单一 HuggingFace 榜</b>。",
-    "model.tsNote3": "「综合能力榜（8 维：文本 / 推理 / 编码 / 数学 / Agent / 视觉理解 / 文档理解 / 指令遵循）」= 排除多模态与特殊能力榜（vision / audio / asr / tts / webdev / design_arena / mteb / mmmu / screenspot / omni / multimodal 等）后的 <b>{n}</b> 张榜，与免费池管线同口径；<b>已排除 GUI/图表类基准（mmmu / screenspot / omnidocbench 等）</b>；<b>该列为全量榜口径，不随上方时间窗口变化</b>。",
+    "model.tsNote3": "「综合能力榜（8 维：文本 / 推理 / 编码 / 数学 / Agent / 视觉理解 / 文档理解 / 指令遵循）」= 按用户 2026-12-14 拍板的 221 类综合能力榜（<b>{n}</b> 张榜），与免费池管线同口径；逐类裁决：纳入综合 221 类，仅专才组用 63 类 / 排除 51 类；已剔除重复副本（style_control 镜像等）、价格目录/性能榜/MTEB/音频/视频/图像生成/design_arena/3D/spatial/vaani 专才类；<b>该列为全量榜口径，不随上方时间窗口变化</b>。",
     "model.tsNoteRule": "口径：{rule}（数据日期 {asOf}）",
     "model.gCover": "覆盖范围",
     "model.gRank": "名次表现",
@@ -1429,7 +1429,7 @@ var I18N = {
     "model.tsNoteTitle": "How to read this table",
     "model.tsNote1": "“Matched rows / avg rank” measure <b>breadth of board coverage</b>, <b>not general capability ranking</b>.",
     "model.tsNote2": "The “HF” column is a catch-all bucket for every non-llmstats / non-openrouter source family — it includes LMArena and Artificial Analysis, so it is <b>not a single HuggingFace board</b>.",
-    "model.tsNote3": "“Overall capability boards (8 dims: text / reasoning / coding / math / agent / visual understanding / document understanding / instruction following)” = the <b>{n}</b> boards left after excluding multimodal and special-capability boards (vision / audio / asr / tts / webdev / design_arena / mteb / mmmu / screenspot / omni / multimodal, etc.), the same basis as the free-pool pipeline; <b>GUI / chart benchmarks (mmmu / screenspot / omnidocbench, etc.) are now excluded</b>; <b>this column uses the full-catalog scope and does not change with the time window above</b>.",
+    "model.tsNote3": "“Overall capability boards (8 dims: text / reasoning / coding / math / agent / visual understanding / document understanding / instruction following)” = the 221-class overall capability taxonomy approved by the user on 2026-12-14 (<b>{n}</b> boards), the same basis as the free-pool pipeline; per-class adjudication: 221 classes included in overall, 63 specialist-group only / 51 excluded; duplicate copies (style_control mirrors, etc.) and specialist classes such as price catalog / performance boards / MTEB / audio / video / image generation / design_arena / 3D / spatial / vaani are removed; <b>this column uses the full-catalog scope and does not change with the time window above</b>.",
     "model.tsNoteRule": "Rule: {rule} (data date {asOf})",
     "model.gCover": "Coverage",
     "model.gRank": "Ranking",
@@ -4206,7 +4206,7 @@ function renderModelView() {
     return "<tr" + (cls ? " class='" + cls + "'" : "") + "><th class='rh' title='" + esc(String(label).replace(/<[^>]*>/g, "")) + "'>" + label + "</th>" +
       st.map(function (x, i) { return fn(x, i); }).join("") + "</tr>";
   }
-  /* 文本子集列：ts = 文本子集命中榜数（缺失=—），tsp = 位次中位百分位 0–1（非空时附注）。
+  /* 综合能力榜列：ts = 综合能力榜命中榜数（缺失=—），tsp = 位次中位百分位 0–1（非空时附注）。
      缺失一律显「—」，不兜底 0、不报错。 */
   function tsCell(x) {
     if (x.m && x.m.price_only) return cellOf("—", true);
