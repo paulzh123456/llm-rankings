@@ -60,7 +60,7 @@ archive/
 ├── v1.3/  role-standards-spec.md  099bc4fd97ea68af  ← 原 …bak-v14-20261209
 │          REBUILD.md
 └── evidence/
-        verify_w490_recompute.py   984400a80bedb359
+        verify_w490_recompute.py   877741ba3949f2bf   179 行 / 8,673 B
         verify_w490_rest.py        0cf87ee305db5b3a
         verify_w494.py             0cfc091221f772a2
         verify_w497.py             c2f2a5673f8dd3de
@@ -84,6 +84,7 @@ archive/
 | 8 | **移动** | `ops/llm-infra/verify_w490_recompute.py`、`verify_w490_rest.py`、`verify_w494.py`、`verify_w497.py`、`verify_w500.py` → `archive/evidence/` | 2026-12-09 | 本项目验证脚本归位（`verify_w6.py` 属另一条线，**未动**） | 移回 `ops/llm-infra/` 即可 |
 | 9 | 检查 | `__pycache__/` | 2026-12-09 | 无（已不存在） | — |
 | 10 | 改名 | `FINAL-MANIFEST.draft.md` → `FINAL-MANIFEST.md` | 2026-12-09 | 草案定名 | 改回即可 |
+| 11 | **合并** | `archive/evidence/verify_w490_recompute.py`：旧版（109 行/4,555 B/`984400a80bedb359`）被更完整新版 `verify_w490_recompute_full.py`（179 行/8,673 B/`877741ba3949f2bf`）取代——文件名保持 `verify_w490_recompute.py` 为正本（与 §3 台账一致），`_full.py` 删除避免两版并存；旧版备份 `verify_w490_recompute.py.bak-w835-20261215-133144` | 2026-12-15 | 用户拍板（W835）：归档区以新版为准合并 | 备份在原目录，移回 `verify_w490_recompute.py` 即回旧版 |
 
 **全程未动**：`csv/all-rankings.csv`（`b9f11f17b1054d17`）、`model_norm.py`（`d315d09476b6330d`）、live 组、`pool.*`、任何定时任务。
 
